@@ -235,6 +235,9 @@ window.webllm = webllm;
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
     <script>
         window.MathJax = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
@@ -1047,6 +1050,10 @@ window.webllm = webllm;
                                 class="px-2 py-0.5 bg-slate-50 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-[10px] text-slate-900 dark:text-slate-300 font-mono">$\Delta$</button>
                         </div>
                         <div class="flex items-end gap-3 w-full">
+                            <label class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 w-11 h-11 rounded-xl flex items-center justify-center cursor-pointer transition shadow-sm shrink-0 mb-0.5">
+                                <i class="fa-solid fa-paperclip text-sm"></i>
+                                <input type="file" id="chat-file-upload" accept=".txt,.docx,.js,.html,.py,.md,text/plain" class="hidden">
+                            </label>
                             <div id="chat-input" contenteditable="true"
                                 data-placeholder="Type a message, physics problem, or use interactive math..."
                                 class="flex-grow bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-800 transition duration-150 overflow-y-auto max-h-[150px] empty:before:content-[attr(data-placeholder)] empty:before:text-slate-800">
@@ -1405,6 +1412,15 @@ window.webllm = webllm;
                                     <option value="thermal">Thermal Specific Heat Dynamics</option>
                                     <option value="quad">Quadratic & Calculus Solver</option>
                                     <option value="natural">Natural Language / Auto-Detect</option>
+                                </select>
+                            </div>
+                            <div class="mt-2">
+                                <label class="text-xs text-slate-800 dark:text-slate-100 font-medium flex items-center justify-between">
+                                    Local AI Engine
+                                    <span class="text-[9px] bg-emerald-500/10 text-emerald-600 px-1.5 rounded">Offline</span>
+                                </label>
+                                <select id="solver-local-model" class="local-model-selector w-full mt-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500">
+                                    <option value="">(Use Cloud API)</option>
                                 </select>
                             </div>
                             <div
@@ -5319,6 +5335,40 @@ window.webllm = webllm;
                 const chatFormEl = document.getElementById('chat-form');
                 const chatInputEl = document.getElementById('chat-input');
                 const chatMessagesEl = document.getElementById('chat-messages');
+                
+                const fileUploadEl = document.getElementById('chat-file-upload');
+                if (fileUploadEl) {
+                    fileUploadEl.addEventListener('change', async function(e) {
+                        const file = e.target.files[0];
+                        if (!file) return;
+                        if (!chatInputEl) return;
+                        
+                        if (file.name.endsWith('.docx')) {
+                            if (window.mammoth) {
+                                const arrayBuffer = await file.arrayBuffer();
+                                try {
+                                    const result = await mammoth.extractRawText({arrayBuffer: arrayBuffer});
+                                    chatInputEl.innerText += "\n[Extracted from " + file.name + "]:\n" + result.value + "\n";
+                                } catch(err) {
+                                    console.error("Error reading docx", err);
+                                    alert("Could not read DOCX file");
+                                }
+                            }
+                        } else {
+                            try {
+                                const text = await file.text();
+                                chatInputEl.innerText += "\n[Extracted from " + file.name + "]:\n" + text + "\n";
+                            } catch(err) {
+                                console.error("Error reading file", err);
+                                alert("Could not read text file");
+                            }
+                        }
+                        e.target.value = ''; // Reset
+                        if (chatInputEl.innerText.trim() !== '') {
+                            chatInputEl.focus();
+                        }
+                    });
+                }
                 const chatTypingEl = document.getElementById('chat-typing');
 
                 if (chatInputEl) {
@@ -5381,12 +5431,23 @@ window.webllm = webllm;
                                 setCognitiveMode('PLANNER_ORCHESTRATOR');
                                 const plannerSys = "You are a multi-agent planner. Output a JSON array of steps: [{\"action\": \"text\", \"prompt\": \"...\"}, {\"action\": \"code\", \"prompt\": \"...\"}]. Only output the JSON.";
                                 
-                                let recentHistory = "";
-                                if (chatMemory.history.length > 0) {
-                                    recentHistory = "Recent Chat History:\n" + chatMemory.history.slice(-4).map(m => `${m.role}: ${m.content}`).join('\n') + "\n\n";
+                                let interpretedText = text;
+                                const textModelKey = localModelSelector.value;
+                                const textEngine = window.modelManager?.activeEngines?.[textModelKey];
+                                if (textEngine) {
+                                    appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="interpreter-status">Interpreter preprocessing prompt...</div>`);
+                                    try {
+                                        const interpretation = await textEngine.chat.completions.create({
+                                            messages: [{ role: 'system', content: "Rephrase the user's prompt into a clear, goal-oriented instruction suitable for a planner. Do NOT answer the prompt. Just rephrase the prompt itself." }, { role: 'user', content: text }]
+                                        });
+                                        interpretedText = interpretation.choices[0].message.content;
+                                        document.getElementById('interpreter-status').innerText = 'Prompt interpreted. Handing off to planner...';
+                                    } catch(e) {
+                                        console.warn("Interpreter failed", e);
+                                    }
                                 }
                                 
-                                const plannerPrompt = `${recentHistory}User Request: ${text}\nGenerate the JSON plan to fulfill the request.`;
+                                const plannerPrompt = `User Request: ${interpretedText}\nGenerate the JSON plan to fulfill the request.`;
                                 
                                 appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="planner-status">Planner devising a strategy...</div>`);
                                 if (chatTypingEl) chatTypingEl.classList.add('hidden');
@@ -5411,7 +5472,10 @@ window.webllm = webllm;
                                     
                                     let finalOutput = "";
                                     
+                                    let currentStepIdx = 1;
                                     for (const step of plan) {
+                                        document.getElementById('planner-status').innerText = `Planner executing step ${currentStepIdx} of ${plan.length}: ${step.action}...`;
+                                        currentStepIdx++;
                                         let stepModelKey = null;
                                         const state = window.modelManager.state;
                                         
