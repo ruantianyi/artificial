@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="dark">
 
 <head>
@@ -5416,14 +5416,14 @@ window.webllm = webllm;
                                 let engine = window.modelManager?.activeEngines?.[plannerKey];
                                 
                                 if (!engine) {
-                                    appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="planner-status">Loading planner engine (${plannerKey}) into memory...</div>`);
+                                    appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="planner-status">Loading planner engine (${plannerKey}) into memory...</div>`, true);
                                     await window.modelManager.triggerWebLLMDownload(plannerKey);
                                     engine = window.modelManager?.activeEngines?.[plannerKey];
                                 }
                                 
                                 if (!engine) {
                                     response = `<div class="no-humanize mb-3 px-3 py-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-[10px] rounded-lg">Planner engine failed to load.</div>`;
-                                    appendBotMessage(response);
+                                    appendBotMessage(response, true);
                                     if (chatTypingEl) chatTypingEl.classList.add('hidden');
                                     return;
                                 }
@@ -5435,10 +5435,10 @@ window.webllm = webllm;
                                 const textModelKey = localModelSelector.value;
                                 const textEngine = window.modelManager?.activeEngines?.[textModelKey];
                                 if (textEngine) {
-                                    appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="interpreter-status">Interpreter preprocessing prompt...</div>`);
+                                    appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="interpreter-status">Interpreter preprocessing prompt...</div>`, true);
                                     try {
                                         const interpretation = await textEngine.chat.completions.create({
-                                            messages: [{ role: 'system', content: "Rephrase the user's prompt into a clear, goal-oriented instruction suitable for a planner. Do NOT answer the prompt. Just rephrase the prompt itself." }, { role: 'user', content: text }]
+                                            messages: [{ role: 'user', content: "Rephrase the user's prompt into a clear, goal-oriented instruction suitable for a planner. Do NOT answer the prompt. Just rephrase the prompt itself.\n\n" + text }]
                                         });
                                         interpretedText = interpretation.choices[0].message.content;
                                         document.getElementById('interpreter-status').innerText = 'Prompt interpreted. Handing off to planner...';
@@ -5449,11 +5449,11 @@ window.webllm = webllm;
                                 
                                 const plannerPrompt = `User Request: ${interpretedText}\nGenerate the JSON plan to fulfill the request.`;
                                 
-                                appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="planner-status">Planner devising a strategy...</div>`);
+                                appendBotMessage(`<div class="text-[10px] text-slate-800 mb-1 italic dark:text-slate-200" id="planner-status">Planner devising a strategy...</div>`, true);
                                 if (chatTypingEl) chatTypingEl.classList.add('hidden');
                                 
                                 const plannerReply = await engine.chat.completions.create({
-                                    messages: [{ role: 'system', content: plannerSys }, { role: 'user', content: plannerPrompt }]
+                                    messages: [{ role: 'user', content: plannerSys + "\n\n" + plannerPrompt }]
                                 });
                                 let planStr = plannerReply.choices[0].message.content;
                                 
@@ -5508,10 +5508,7 @@ window.webllm = webllm;
                                                 : "You are a helpful assistant. Keep it concise.";
                                             
                                             const stepReply = await stepEngine.chat.completions.create({
-                                                messages: [
-                                                    { role: 'system', content: stepSys }, 
-                                                    { role: 'user', content: step.prompt + (finalOutput ? `\n\nContext so far:\n${finalOutput}` : '') }
-                                                ]
+                                                messages: [{ role: 'user', content: stepSys + "\n\n" + step.prompt + (finalOutput ? "\n\nContext so far:\n" + finalOutput : '') }]
                                             });
                                             let stepRes = stepReply.choices[0].message.content;
                                             
@@ -5532,10 +5529,10 @@ window.webllm = webllm;
                                     window.modelManager.triggerWebLLMDownload(plannerKey);
                                     
                                     response = finalOutput;
-                                    appendBotMessage(response);
+                                    appendBotMessage(response, true);
                                 } else {
                                     response = `<div class="no-humanize mb-3 px-3 py-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-[10px] rounded-lg">Planner failed to generate a valid plan.</div>`;
-                                    appendBotMessage(response);
+                                    appendBotMessage(response, true);
                                 }
                             } else if (useLocalModel) {
                                 const modelKey = localModelSelector.value;
@@ -5543,7 +5540,7 @@ window.webllm = webllm;
                                 
                                 if (!engine) {
                                     response = `<div class="no-humanize mb-3 px-3 py-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-[10px] rounded-lg">Local engine not loaded yet. Check model manager.</div>`;
-                                    appendBotMessage(response);
+                                    appendBotMessage(response, true);
                                     if (chatTypingEl) chatTypingEl.classList.add('hidden');
                                     return;
                                 }
@@ -5585,7 +5582,7 @@ window.webllm = webllm;
 
                             if (response !== "") {
                                 if (chatTypingEl) chatTypingEl.classList.add('hidden');
-                                appendBotMessage(response);
+                                appendBotMessage(response, true);
                             }
                             saveState();
 
@@ -6458,3 +6455,5 @@ window.webllm = webllm;
         </script>
         </body>
     </html>
+
+
