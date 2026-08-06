@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 
 <head>
@@ -620,7 +620,7 @@ window.webllm = webllm;
                             class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500">
                             <option value="gemini">Google Gemini</option>
                             <option value="groq">Groq (Llama/Mixtral)</option>
-                            <option value="openrouter">OpenRouter</option>
+                            <option value="openrouter" selected>OpenRouter</option>
                         </select>
                     </div>
                     <div>
@@ -2007,7 +2007,7 @@ window.webllm = webllm;
         <script>
             // Setup state variables
             let apiKey = localStorage.getItem('omni_api_key') || "";
-            let apiProvider = localStorage.getItem('omni_api_provider') || "gemini";
+            let apiProvider = localStorage.getItem('omni_api_provider') || "openrouter";
 
             let isOnlineEngineAvailable = false;
             let currentPersonality = 'alpha';
@@ -4094,11 +4094,14 @@ window.webllm = webllm;
                             models = data.data.map(m => ({ id: m.id, name: m.id }));
                         }
                     } else if (apiProvider === "openrouter") {
-                        const res = await fetch(`https://openrouter.ai/api/v1/models`);
-                        if (res.ok) {
-                            const data = await res.json();
-                            models = data.data.map(m => ({ id: m.id, name: m.name }));
-                        }
+                        models = [
+                            { id: "anthropic/claude-3.5-sonnet", name: "Claude 3.5 Sonnet" },
+                            { id: "anthropic/claude-3.5-haiku", name: "Claude 3.5 Haiku" },
+                            { id: "openai/gpt-4o", name: "GPT-4o" },
+                            { id: "openai/gpt-4o-mini", name: "GPT-4o Mini" },
+                            { id: "meta-llama/llama-3.3-70b-instruct", name: "Llama 3.3 70B" },
+                            { id: "google/gemini-2.5-flash", name: "Gemini 2.5 Flash" }
+                        ];
                     }
                     window.cloudModelsCache = models;
                     populateModelSelectors();
@@ -4107,12 +4110,20 @@ window.webllm = webllm;
                 }
             }
 
-            async function processQueryOnGemini(userQuery, customSystemPrompt = null) {
+            async function processQueryOnGemini(userQuery, customSystemPrompt = null, modelOverride = null) {
                 const systemPrompt = customSystemPrompt || `You are Anthocyan AI, a highly advanced educational virtual assistant. The user is under 18 years old, so you must provide highly academic, safe, clean, healthy, and sophisticated responses. Under no circumstances should you generate suggestive, harmful, violent, or drug-related content. Always use clean LaTeX notation ($...$ and $$...$$) for equations. Provide deep, thorough analyses with absolutely no fluff.`;
 
                 let url = "";
                 let headers = { "Content-Type": "application/json" };
                 let payload = {};
+
+                let selectedCloudModel = modelOverride;
+                if (!selectedCloudModel) {
+                    const selector = document.getElementById('chat-local-model');
+                    if (selector && selector.value && selector.value !== "none" && selector.value !== "cloud") {
+                        selectedCloudModel = selector.value;
+                    }
+                }
 
                 if (apiProvider === "gemini") {
                     url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
@@ -4124,7 +4135,7 @@ window.webllm = webllm;
                     url = `https://api.groq.com/openai/v1/chat/completions`;
                     headers["Authorization"] = `Bearer ${apiKey}`;
                     payload = {
-                        model: "llama3-8b-8192",
+                        model: selectedCloudModel || "llama3-8b-8192",
                         messages: [
                             { role: "system", content: systemPrompt },
                             { role: "user", content: userQuery }
@@ -4133,8 +4144,10 @@ window.webllm = webllm;
                 } else if (apiProvider === "openrouter") {
                     url = `https://openrouter.ai/api/v1/chat/completions`;
                     headers["Authorization"] = `Bearer ${apiKey}`;
+                    headers["HTTP-Referer"] = window.location.origin || "http://localhost";
+                    headers["X-Title"] = "Anthocyan AI";
                     payload = {
-                        model: "google/gemini-2.5-flash",
+                        model: selectedCloudModel || "anthropic/claude-3.5-sonnet",
                         messages: [
                             { role: "system", content: systemPrompt },
                             { role: "user", content: userQuery }
