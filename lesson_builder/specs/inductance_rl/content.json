@@ -1,0 +1,284 @@
+{
+  "slug": "inductance_rl",
+  "title": "Inductance & RL Circuits",
+  "subtitle": "From back emf and RL transients to stored magnetic energy, mutual coupling and transformers — build a working model of how inductors shape every circuit they touch.",
+  "heroLead": "Current, Flux, Inertia",
+  "overview": "Self-inductance, back emf and the RL time constant explained through flux, current and stored magnetic energy, then extended to mutual coupling, inductive reactance and the ideal transformer. Six interactive chapters trace how an inductor stores and releases energy, how two coils share flux, and why transformers only work with alternating current.",
+  "sim": {
+    "type": "circuit",
+    "title": "Inductance Bench: Coil, Flux and Induced EMF",
+    "description": "Sweep the changing field faster through the coil and watch the induced emf grow in proportion to frequency, then read the flux, peak emf and turn count alongside.",
+    "config": { "mode": "induction" },
+    "sliders": [
+      { "key": "frequency", "label": "Field frequency (f)", "min": 5, "max": 120, "step": 1, "value": 50, "unit": "Hz" },
+      { "key": "voltage", "label": "Applied source (V)", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" },
+      { "key": "resistance", "label": "Circuit resistance (R)", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "Ω" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Self-Inductance and Back EMF",
+      "paragraphs": [
+        "Every current-carrying coil threads a magnetic field through its own turns, so the coil is linked by a flux that it creates itself. When the current changes, that <strong>self-induced flux</strong> changes with it, and Faraday's law guarantees an emf appears in the winding. The effect is called <strong>self-inductance</strong>, and the induced emf always opposes the change that produced it. A coil therefore behaves like electrical inertia: it resists any attempt to speed up or slow down the flow of charge through it.",
+        "A coil's self-inductance $L$ is defined as the flux linkage per unit current, $L = N\\Phi_B/I$, and is measured in henries. One henry is one weber-turn per ampere, equivalently one volt-second per ampere. For a long solenoid the value is fixed by geometry alone: $L = \\mu_0 n^2 A \\ell$, where $n$ is turns per metre, $A$ is cross-sectional area and $\\ell$ is length. Filling the core with iron multiplies $L$ by the relative permeability, often by hundreds.",
+        "Because the induced emf is $\\varepsilon = -L\\,dI/dt$, a large inductance or a fast current change produces a large voltage. Opening a switch on a motor winding can drive $dI/dt$ to thousands of amperes per second, so the coil develops hundreds of volts and a spark jumps across the contacts. This is why relay coils carry suppression diodes. The minus sign is Lenz's law in compact form: the induced emf always acts to oppose the change in current that created it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Self-induced emf and solenoid inductance",
+        "tex": "$$\\varepsilon = -L\\frac{dI}{dt}, \\qquad L = \\frac{\\mu_0 N^2 A}{\\ell}$$",
+        "note": "$L$ is the self-inductance in henries, $\\varepsilon$ is the back emf in volts, $dI/dt$ is the rate of change of current, $N$ is the number of turns, $A$ the cross-sectional area and $\\ell$ the length of a long air-cored solenoid."
+      },
+      "figure": {
+        "caption": "A 500-turn air-cored solenoid of length 0.20 m and area 4.0 × 10⁻⁴ m², showing the self-induced flux along its axis and the back emf that opposes a rising current; its inductance is 0.63 mH."
+      },
+      "example": {
+        "title": "Inductance and back emf of a solenoid",
+        "problem": "A long air-cored solenoid of length $0.20\\,\\text{m}$, cross-sectional area $4.0\\times10^{-4}\\,\\text{m}^2$ and $500$ turns carries a current that increases at $5.0\\,\\text{A/s}$. Find its self-inductance and the magnitude of the back emf.",
+        "steps": [
+          "Turns per unit length: $n = N/\\ell = 500/0.20 = 2.5\\times10^{3}\\,\\text{m}^{-1}$.",
+          "Inductance: $L = \\mu_0 n^2 A\\ell = (4\\pi\\times10^{-7})(2.5\\times10^{3})^2(4.0\\times10^{-4})(0.20)$.",
+          "Evaluating: $L = (1.257\\times10^{-6})(6.25\\times10^{6})(8.0\\times10^{-5}) = 6.3\\times10^{-4}\\,\\text{H}$.",
+          "Back emf: $|\\varepsilon| = L\\,dI/dt = (6.28\\times10^{-4})(5.0) = 3.1\\times10^{-3}\\,\\text{V}$."
+        ],
+        "result": "$L \\approx 0.63\\,\\text{mH}$ and $|\\varepsilon| \\approx 3.1\\,\\text{mV}$, directed against the rise in current."
+      },
+      "checks": [
+        {
+          "question": "A solenoid has 800 turns, length 0.40 m and cross-sectional area 5.0 × 10⁻⁴ m² in air. What is its self-inductance in millihenries?",
+          "answer": 1.0,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which property of a coil measures the flux linkage it produces per ampere of current?",
+          "answer": ["self-inductance", "self inductance", "inductance"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Current Growth and the RL Time Constant",
+      "paragraphs": [
+        "Connect a resistor and an inductor in series across a battery and the current cannot jump to its final value. The growing current increases the flux through the inductor, which induces a back emf that opposes the growth. Kirchhoff's loop rule then reads $V = IR + L\\,dI/dt$, a differential equation whose solution is an exponential approach to the steady state $V/R$.",
+        "The approach is governed by the <strong>RL time constant</strong> $\\tau = L/R$, measured in seconds because a henry per ohm equals a second. After one time constant the current has reached $1 - e^{-1} = 63.2\\%$ of its final value; after three, $95.0\\%$; after five, $99.3\\%$. A coil with large inductance and small resistance therefore responds slowly, while a large resistance shortens $\\tau$ even though it also lowers the final current.",
+        "Switch the battery out and the inductor becomes a source. The current decays as $I = I_0 e^{-t/\\tau}$, releasing the energy stored in its field, and the same time constant describes both directions. Practical consequences follow immediately: an inductor slows the rise of current in a motor winding, smooths ripple in a filter, and produces a destructive voltage spike if a switch interrupts its current too quickly."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · RL current growth",
+        "tex": "$$I(t) = \\frac{V}{R}\\left(1 - e^{-t/\\tau}\\right), \\qquad \\tau = \\frac{L}{R}$$",
+        "note": "$I(t)$ is the current after the switch closes, $V$ is the source voltage, $R$ the series resistance, $L$ the inductance and $\\tau$ the time constant; the final steady current is $V/R$."
+      },
+      "figure": {
+        "caption": "Current growth in an RL circuit with V = 12 V, R = 6.0 Ω and L = 0.30 H: the current approaches 2.0 A exponentially, reaching 1.26 A at one time constant (50 ms) and 1.90 A at three."
+      },
+      "example": {
+        "title": "Switch-on transient in an RL circuit",
+        "problem": "A $12\\,\\text{V}$ battery is connected in series with a $6.0\\,\\Omega$ resistor and a $0.30\\,\\text{H}$ inductor. Find the time constant, the final current, and the current after $50\\,\\text{ms}$ and after $150\\,\\text{ms}$.",
+        "steps": [
+          "Time constant: $\\tau = L/R = 0.30/6.0 = 0.050\\,\\text{s} = 50\\,\\text{ms}$.",
+          "Final current: $I_\\infty = V/R = 12/6.0 = 2.0\\,\\text{A}$.",
+          "At $t = \\tau = 50\\,\\text{ms}$: $I = 2.0(1 - e^{-1}) = 2.0(0.632) = 1.26\\,\\text{A}$.",
+          "At $t = 3\\tau = 150\\,\\text{ms}$: $I = 2.0(1 - e^{-3}) = 2.0(0.950) = 1.90\\,\\text{A}$."
+        ],
+        "result": "$\\tau = 50\\,\\text{ms}$, $I_\\infty = 2.0\\,\\text{A}$, $I(50\\,\\text{ms}) = 1.26\\,\\text{A}$ and $I(150\\,\\text{ms}) = 1.90\\,\\text{A}$."
+      },
+      "checks": [
+        {
+          "question": "A 0.60 H inductor is in series with a 30 Ω resistor. What is the time constant, in milliseconds?",
+          "answer": 20,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What name is given to the ratio L/R, which sets how fast an RL current approaches its final value?",
+          "answer": ["time constant", "the time constant", "tau"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: The Shape of an RL Decay",
+        "description": "Set an initial current and a decay rate to see how quickly the exponential falls; a smaller rate leaves the current lingering far longer.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Initial current I₀", "min": 0.5, "max": 5, "step": 0.1, "value": 2.0, "unit": "A" },
+          { "key": "b", "label": "Decay rate (−1/τ)", "min": -0.8, "max": -0.1, "step": 0.02, "value": -0.4, "unit": "s⁻¹" }
+        ]
+      }
+    },
+    {
+      "title": "Energy Stored in a Magnetic Field",
+      "paragraphs": [
+        "Establishing a current in an inductor requires work, because the back emf opposes every increment of charge. That work is stored in the magnetic field and returns to the circuit when the current falls. Integrating $\\varepsilon I\\,dt$ through the rise gives $U = \\tfrac12 L I^2$, the magnetic counterpart of the $\\tfrac12 C V^2$ energy held by a charged capacitor.",
+        "The energy is not spread arbitrarily. Inside a long solenoid the field is uniform, so dividing $U$ by the volume $A\\ell$ gives a <strong>magnetic energy density</strong> $u_B = B^2/(2\\mu_0)$ that depends only on the field strength. A field of one tesla, easily reached in a laboratory electromagnet, corresponds to about $4\\times10^{5}\\,\\text{J/m}^3$ — comparable to four atmospheres of pressure, which is why high-field magnets need heavy structural reinforcement.",
+        "Energy storage in inductors matters in switching power supplies, where a coil shuttles energy from input to output thousands of times each second, and in superconducting magnets, where a lossless coil holds megajoules for hours. Because stored energy must go somewhere, interrupting a large current forces it into an arc across the switch or into a freewheeling diode. That single fact explains most of the protective circuitry found around inductive loads."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Magnetic energy and energy density",
+        "tex": "$$U = \\tfrac12 L I^2, \\qquad u_B = \\frac{B^2}{2\\mu_0}$$",
+        "note": "$U$ is the energy in joules stored by inductance $L$ carrying current $I$, $u_B$ is the energy per unit volume where the flux density is $B$, and $\\mu_0 = 4\\pi\\times10^{-7}\\,\\text{T}\\cdot\\text{m/A}$."
+      },
+      "figure": {
+        "caption": "Stored magnetic energy against current for a 0.30 H inductor. Because U = ½LI², doubling the current from 1.0 A to 2.0 A quadruples the energy from 0.15 J to 0.60 J."
+      },
+      "example": {
+        "title": "Energy and energy density in a coil",
+        "problem": "A $0.30\\,\\text{H}$ inductor carries $2.0\\,\\text{A}$, and its winding occupies a volume of $2.0\\times10^{-4}\\,\\text{m}^3$. Find the stored energy, the magnetic energy density, and the average power released if the field collapses in $5.0\\,\\text{ms}$.",
+        "steps": [
+          "Stored energy: $U = \\tfrac12 L I^2 = 0.5(0.30)(2.0)^2 = 0.60\\,\\text{J}$.",
+          "Energy density: $u_B = U/\\text{volume} = 0.60/(2.0\\times10^{-4}) = 3.0\\times10^{3}\\,\\text{J/m}^3$.",
+          "Collapse time is $t = 5.0\\times10^{-3}\\,\\text{s}$, so the average power is $P = U/t$.",
+          "$P = 0.60/(5.0\\times10^{-3}) = 1.2\\times10^{2}\\,\\text{W}$, delivered to the surrounding circuit."
+        ],
+        "result": "$U = 0.60\\,\\text{J}$, $u_B = 3.0\\,\\text{kJ/m}^3$ and $P_{\\text{avg}} = 120\\,\\text{W}$."
+      },
+      "checks": [
+        {
+          "question": "A 40 mH inductor carries a steady 3.0 A. How much energy is stored in its magnetic field, in joules?",
+          "answer": 0.18,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "In what form does a current-carrying inductor store its energy?",
+          "answer": ["magnetic field", "the magnetic field", "magnetic"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Mutual Inductance",
+      "paragraphs": [
+        "When two coils share a region of space, the flux from one threads the other. A changing current in the primary therefore induces an emf in the secondary even though the two circuits are not connected. The proportionality constant is the <strong>mutual inductance</strong> $M$, defined by $\\varepsilon_2 = -M\\,dI_1/dt$ and measured in henries. Unlike resistance, mutual inductance is symmetric: the same $M$ relates the secondary emf to the primary current change as the reverse.",
+        "For two coaxial solenoids of the same length, with the smaller one inside the larger so that all flux links both, $M = \\mu_0 N_1 N_2 A/\\ell$, where $A$ is the shared cross-sectional area. Real coils leak flux, so it is convenient to write $M = k\\sqrt{L_1 L_2}$, where the <strong>coupling coefficient</strong> $k$ runs from 0 for no shared flux to 1 for perfect coupling. Tight winding on a common iron core pushes $k$ above 0.95; coils a metre apart sit near zero.",
+        "Mutual inductance is the operating principle behind transformers, wireless chargers, induction cooktops and radio-frequency identification tags. It is also a nuisance, because adjacent signal lines couple unwanted transients — which is why twisted pairs and shielded cables exist. In every case the physics is the same: a changing current in one conductor creates a changing flux that drives an emf in another."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Mutual inductance and coupling",
+        "tex": "$$\\varepsilon_2 = -M\\frac{dI_1}{dt}, \\qquad M = k\\sqrt{L_1 L_2}$$",
+        "note": "$M$ is the mutual inductance in henries, $\\varepsilon_2$ the emf induced in the secondary, $dI_1/dt$ the rate of change of primary current, and $k$ the dimensionless coupling coefficient with $0 \\le k \\le 1$."
+      },
+      "figure": {
+        "caption": "Two coaxial solenoids sharing flux: a changing primary current of 50 A/s induces 12 mV in the secondary, with mutual inductance 0.24 mH and a coupling coefficient near 0.95."
+      },
+      "example": {
+        "title": "Emf induced between coupled solenoids",
+        "problem": "Two coaxial solenoids share a length of $0.25\\,\\text{m}$ and cross-sectional area $6.0\\times10^{-4}\\,\\text{m}^2$, with $400$ turns on the primary and $200$ on the secondary. The primary current increases at $50\\,\\text{A/s}$. Find the mutual inductance and the induced secondary emf.",
+        "steps": [
+          "Apply the coaxial result: $M = \\mu_0 N_1 N_2 A/\\ell$.",
+          "Substitute: $M = (4\\pi\\times10^{-7})(400)(200)(6.0\\times10^{-4})/0.25$.",
+          "The numerator is $(1.257\\times10^{-6})(48) = 6.03\\times10^{-5}$, so $M = 2.41\\times10^{-4}\\,\\text{H}$.",
+          "Secondary emf: $|\\varepsilon_2| = M\\,dI_1/dt = (2.41\\times10^{-4})(50) = 1.2\\times10^{-2}\\,\\text{V}$."
+        ],
+        "result": "$M \\approx 0.24\\,\\text{mH}$ and $|\\varepsilon_2| \\approx 12\\,\\text{mV}$, with polarity opposing the rise in primary current."
+      },
+      "checks": [
+        {
+          "question": "A changing primary current of 120 A/s induces 0.30 V in a secondary coil. What is the mutual inductance, in millihenries?",
+          "answer": 2.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which coefficient expresses how much of one coil's flux actually links a second coil, taking values from 0 to 1?",
+          "answer": ["coupling coefficient", "coupling", "k"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Coupling at a Distance",
+        "description": "Sweep the changing field faster and watch the emf induced in the neighbouring winding climb, a direct readout of the rate of change of flux.",
+        "config": { "mode": "induction" },
+        "sliders": [
+          { "key": "frequency", "label": "Field frequency (f)", "min": 5, "max": 120, "step": 1, "value": 50, "unit": "Hz" },
+          { "key": "voltage", "label": "Primary drive (V)", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" }
+        ]
+      }
+    },
+    {
+      "title": "Inductors in Alternating Current",
+      "paragraphs": [
+        "In a direct-current circuit an ideal inductor eventually behaves like a plain wire. Under alternating current the current never settles, so the back emf acts continuously and the coil opposes the flow at every instant. For a sinusoidal current that opposition is summarised by the <strong>inductive reactance</strong> $X_L = \\omega L = 2\\pi f L$, measured in ohms and rising in direct proportion to frequency.",
+        "Reactance lets us reuse Ohm's law for amplitudes and rms values, $V = I X_L$, without ignoring the phase. In a pure inductor the current lags the voltage by exactly $90^\\circ$, remembered as ELI: emf, then voltage, then current, in the order they peak. Doubling the frequency doubles the reactance and halves the current for the same applied voltage, which is why a choke passes low frequencies and blocks high ones.",
+        "Real windings also have resistance, so the total opposition is the <strong>impedance</strong> $Z = \\sqrt{R^2 + X_L^2}$, and the phase lag falls below $90^\\circ$. The ratio $Q = X_L/R$ measures how inductor-like the component is. Loudspeaker crossovers, mains filters and radio tuning circuits all exploit this frequency dependence, steering each band of frequencies into the path where it belongs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Inductive reactance and impedance",
+        "tex": "$$X_L = \\omega L = 2\\pi f L, \\qquad Z = \\sqrt{R^2 + X_L^2}$$",
+        "note": "$X_L$ is the inductive reactance in ohms at angular frequency $\\omega = 2\\pi f$, $L$ is the inductance, and $Z$ is the impedance of a coil that also has winding resistance $R$."
+      },
+      "figure": {
+        "caption": "Inductive reactance against frequency for 0.25 H and 0.10 H coils: X_L grows linearly with f, reaching 94 Ω for the 0.25 H coil at 60 Hz and 31 Ω for the 0.10 H coil at 50 Hz."
+      },
+      "example": {
+        "title": "Reactance and current at mains frequency",
+        "problem": "A coil of inductance $0.25\\,\\text{H}$ and negligible resistance is connected to a $120\\,\\text{V}$ rms source at $60\\,\\text{Hz}$. Find the reactance and the rms current, and state the phase relationship.",
+        "steps": [
+          "Angular frequency: $\\omega = 2\\pi f = 2\\pi(60) = 377\\,\\text{rad/s}$.",
+          "Reactance: $X_L = \\omega L = (377)(0.25) = 94\\,\\Omega$.",
+          "Rms current: $I_{\\text{rms}} = V_{\\text{rms}}/X_L = 120/94.2 = 1.27\\,\\text{A}$.",
+          "Because the coil is purely inductive, the current lags the voltage by $90^\\circ$."
+        ],
+        "result": "$X_L \\approx 94\\,\\Omega$, $I_{\\text{rms}} \\approx 1.27\\,\\text{A}$, and the current lags the voltage by $90^\\circ$."
+      },
+      "checks": [
+        {
+          "question": "What is the inductive reactance, in ohms, of a 0.10 H coil at 50 Hz?",
+          "answer": 31.4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What name is given to a coil's opposition to alternating current, equal to 2πfL?",
+          "answer": ["inductive reactance", "reactance"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Transformers",
+      "paragraphs": [
+        "A transformer is two windings on a shared iron core. Alternating current in the primary creates an alternating flux in the core, and because the same flux threads both windings, Faraday's law gives the same emf per turn in each. The result is the <strong>turns ratio</strong> $V_s/V_p = N_s/N_p$. A secondary with more turns than the primary steps the voltage up; fewer turns step it down.",
+        "Ideal transformers transfer power without loss, so $V_p I_p = V_s I_s$ and $I_s/I_p = N_p/N_s$. Stepping voltage up by ten lowers the current by ten, exactly what long-distance transmission wants, because cable loss grows as $I^2R$. Real units reach 98% efficiency through laminated cores that suppress eddy currents and low-hysteresis steel, though leakage flux and core saturation still limit performance.",
+        "The device cannot work on steady direct current. A constant primary current produces constant flux, so $d\\Phi/dt$ vanishes and no sustained secondary emf appears, apart from a brief pulse when the supply is first connected. Transformers also provide electrical isolation, since the windings touch only through the magnetic field, and current transformers use the same principle to measure large currents safely."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Ideal transformer",
+        "tex": "$$\\frac{V_s}{V_p} = \\frac{N_s}{N_p}, \\qquad V_p I_p = V_s I_s$$",
+        "note": "$V_p$ and $V_s$ are primary and secondary rms voltages, $N_p$ and $N_s$ the corresponding turns, and $I_p$, $I_s$ the rms currents; the power equality holds for an ideal, loss-free transformer."
+      },
+      "figure": {
+        "caption": "An ideal 500:25 turn transformer stepping 240 V rms down to 12 V rms. Both windings carry 0.48 V per turn and transfer 24 W, so the primary current is 0.10 A while the secondary delivers 2.0 A."
+      },
+      "example": {
+        "title": "Stepping 240 V down to 12 V",
+        "problem": "A transformer has $500$ turns on the primary, connected to $240\\,\\text{V}$ rms, and $25$ turns on the secondary. Find the secondary voltage and the primary current when the secondary delivers $2.0\\,\\text{A}$.",
+        "steps": [
+          "Turns ratio: $N_s/N_p = 25/500 = 0.050$.",
+          "Secondary voltage: $V_s = V_p(N_s/N_p) = 240(0.050) = 12\\,\\text{V}$.",
+          "Output power: $P = V_s I_s = (12)(2.0) = 24\\,\\text{W}$.",
+          "Input current from $V_p I_p = P$: $I_p = 24/240 = 0.10\\,\\text{A}$, matching $I_s/20$."
+        ],
+        "result": "$V_s = 12\\,\\text{V}$ rms and $I_p = 0.10\\,\\text{A}$ rms, both sides carrying $24\\,\\text{W}$."
+      },
+      "checks": [
+        {
+          "question": "A transformer with 400 primary turns and 1600 secondary turns is fed with 30 V rms. What secondary voltage, in volts, appears?",
+          "answer": 120,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Why does a transformer fail to produce a sustained output when its primary is connected to a steady direct current?",
+          "answer": ["no changing flux", "constant flux", "flux is constant", "flux does not change", "no change in flux", "steady flux", "no flux change"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Flux Rate into Voltage",
+        "description": "Raise the frequency of the changing field and watch the induced emf climb; the emf follows the rate of change of flux, the same law that fixes a transformer's volts per turn.",
+        "config": { "mode": "induction" },
+        "sliders": [
+          { "key": "frequency", "label": "Field frequency (f)", "min": 20, "max": 120, "step": 1, "value": 50, "unit": "Hz" },
+          { "key": "voltage", "label": "Applied source (V)", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" }
+        ]
+      }
+    }
+  ]
+}

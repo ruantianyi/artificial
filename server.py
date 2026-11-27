@@ -1,6 +1,6 @@
 import os
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, RedirectResponse
@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 app = FastAPI(
     title="Anthocyan AI Web Service",
     description="A Python FastAPI backend serving Anthocyan AI static files and API integrations.",
-    version="7.0"
+    version="8.0"
 )
 
 # Enable CORS for local development
@@ -33,7 +33,7 @@ async def get_info():
     return {
         "workspace": "Anthocyan AI",
         "html_pages_available": sorted(html_files),
-        "active_version": "7.0"
+        "active_version": "8.0"
     }
 
 # Mock API for querying local orbital mechanics rules (based on knowledge_base.js)
@@ -62,17 +62,21 @@ async def query_knowledge_base(q: str):
         "explanation": f"Query '{q}' received. Try querying 'eccentricity', 'energy', or 'velocity' for specific orbital mechanics details."
     }
 
-# Root redirect to help start-up
+# Root router: returning visitors (cookie) open the newest workspace,
+# first-time visitors get the homepage. Direct links are unaffected.
 @app.get("/")
-async def root():
-    """Redirect to the main landing page or serve about.html/7.0.html if available."""
-    if os.path.exists("7.0.html"):
-        return FileResponse("7.0.html")
-    elif os.path.exists("about.html"):
+async def root(request: Request):
+    """Serve 8.0.html to returning visitors, about.html to first-timers."""
+    returning = request.cookies.get("anthocyan_returning") == "1"
+    if returning and os.path.exists("8.0.html"):
+        return FileResponse("8.0.html")
+    if os.path.exists("about.html"):
         return FileResponse("about.html")
+    elif os.path.exists("8.0.html"):
+        return FileResponse("8.0.html")
     return {"message": "Welcome to Anthocyan AI. No entry pages found."}
 
-# Mount static files to serve 7.0.html, 6.4.html, assets, sw.js, manifest.json, etc.
+# Mount static files to serve 8.0.html, about.html, lessons.html, assets, sw.js, manifest.json, etc.
 app.mount("/", StaticFiles(directory=".", html=True), name="static")
 
 if __name__ == "__main__":

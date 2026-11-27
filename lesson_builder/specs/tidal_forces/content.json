@@ -1,0 +1,234 @@
+{
+  "slug": "tidal_forces",
+  "title": "Tidal Forces",
+  "subtitle": "Derive the tidal field from differential gravity, then follow it through ocean tides, tidal locking, the Roche limit, tidal heating, and the destruction of comets.",
+  "heroLead": "The Physics of Tides",
+  "overview": "Tides are gravity's small print: the difference in pull across a body. This lesson builds the tidal field, explains lunar and solar ocean tides, tidal locking, the Roche limit, Io's tidal heating, and the tidal disruption of comets.",
+  "sim": {
+    "type": "orbit",
+    "title": "Tide Lab: Differential Gravity in Orbit",
+    "description": "Change the orbital altitude, eccentricity, and planet mass, and watch how the satellite's path and the tide-raising field respond.",
+    "config": { "mode": "orbit" },
+    "sliders": [
+      { "key": "altitude", "label": "Orbital altitude (h)", "min": 400, "max": 20000, "step": 100, "value": 8000, "unit": "km" },
+      { "key": "eccentricity", "label": "Orbital eccentricity (e)", "min": 0, "max": 0.6, "step": 0.01, "value": 0.2, "unit": "" },
+      { "key": "centralMass", "label": "Planet mass (M)", "min": 0.2, "max": 5, "step": 0.1, "value": 1, "unit": "M⊕" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Differential Gravity and the Tidal Field",
+      "paragraphs": [
+        "Newton's law of gravity treats a planet as pulling on a moon as if all of the planet's mass sat at one point. That approximation is excellent for the moon's center of mass, but every part of the moon is not at the center. The near face is closer to the planet and feels a stronger pull than the far face, while the planet-facing and planet-away directions experience slightly different accelerations. The small difference between these pulls is the <strong>tidal force</strong>.",
+        "Because the field falls as $1/r^2$, the difference across a body of radius $R$ at distance $d$ is set by the field gradient $-2GM/d^3$ multiplied by the body's size. For $R\\ll d$ this gives a <strong>differential acceleration</strong> $\\Delta a\\approx 2GMR/d^3$. Note the steeper $1/d^3$ dependence: tides weaken far faster with distance than gravity itself, so a distant planet can raise almost no tide even while it holds a moon firmly in orbit.",
+        "The direction of the difference matters as much as its size. Along the planet-moon line the near side is pulled toward the planet and the far side is pulled away from it, so the body is stretched along that axis. Across the line, both sides are pulled toward a central point, which squeezes the body inward. The resulting pattern is a pair of bulges on opposite faces with a belt of compression at right angles, the shape that recurs in every tidal diagram in this lesson."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · tidal acceleration across a body",
+        "tex": "$$\\Delta a \\approx \\frac{2GMR}{d^3}, \\qquad \\frac{dg}{dr}=-\\frac{2GM}{r^3}$$",
+        "note": "Here $G=6.674\\times10^{-11}\\,\\text{N}\\cdot\\text{m}^2/\\text{kg}^2$, $M$ is the tide-raising mass, $R$ is the radius of the body being stretched, and $d$ is the center-to-center distance, with the approximation valid when $R\\ll d$."
+      },
+      "figure": {
+        "caption": "The Moon pulls the near face of Earth harder than its far face. With the Moon at 384,400 km, the difference across Earth's 6,371 km radius is 1.1×10⁻⁶ m/s², which stretches Earth along the Moon line and compresses it across it."
+      },
+      "example": {
+        "title": "Tidal acceleration across Earth",
+        "problem": "Earth has radius $R=6.371\\times10^{6}\\,\\text{m}$ and the Moon has mass $M=7.35\\times10^{22}\\,\\text{kg}$ at a distance $d=3.844\\times10^{8}\\,\\text{m}$. Find the differential acceleration between Earth's near and far sides.",
+        "steps": [
+          "Cube the distance: $d^3=(3.844\\times10^{8})^3=5.68\\times10^{25}\\,\\text{m}^3$.",
+          "Form the field gradient: $2GM/d^3=2(6.674\\times10^{-11})(7.35\\times10^{22})/(5.68\\times10^{25})=1.73\\times10^{-13}\\,\\text{s}^{-2}$.",
+          "Multiply by Earth's radius: $\\Delta a=(1.73\\times10^{-13})(6.371\\times10^{6})=1.10\\times10^{-6}\\,\\text{m/s}^2$."
+        ],
+        "result": "$\\Delta a\\approx1.1\\times10^{-6}\\,\\text{m/s}^2$, about one ten-millionth of $g$."
+      },
+      "checks": [
+        { "question": "A planet of mass $6.0\\times10^{24}\\,\\text{kg}$ has a moon of radius $1.0\\times10^{6}\\,\\text{m}$ at a center-to-center distance of $2.0\\times10^{8}\\,\\text{m}$. What differential acceleration stretches the moon, in m/s²?", "answer": 0.0001, "placeholder": "Enter a number" },
+        { "question": "Along which direction is a body stretched by the tide of a planet?", "answer": ["radial", "along the planet-moon line", "along the line joining the centers", "radial direction"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Lunar and Solar Tides on Earth",
+      "paragraphs": [
+        "The Moon raises the dominant tide on Earth, and the Sun raises a smaller one. Comparing the two requires the tide-raising parameter $M/d^3$, not the raw gravitational pull. The Sun's mass is 27 million times the Moon's, but it is about 390 times farther away, and cubing that distance cancels most of the mass advantage. Working the numbers gives a lunar tide-raising acceleration about 2.2 times the solar one.",
+        "Because the two bodies have different orbital periods, their contributions regularly reinforce and oppose each other. At new and full moon the Sun and Moon line up, the bulges add, and <strong>spring tides</strong> occur; at the quarters they are at right angles and the bulges subtract, producing <strong>neap tides</strong>. The lunar day is 24 h 50 min, so most coastlines see two high tides and two low tides in that interval rather than one.",
+        "Equilibrium theory predicts a tide of only about half a metre in open ocean, yet coastal ranges reach several metres. The difference comes from basin geometry, continental shelves, and resonance, which amplify the small astronomical forcing. Tides also dissipate energy: friction in shallow seas drags the bulge slightly ahead of the Moon, producing a torque that slows Earth's rotation and gradually pushes the Moon outward."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · lunar versus solar tide raising",
+        "tex": "$$\\frac{\\Delta a_{\\text{Moon}}}{\\Delta a_{\\text{Sun}}}=\\frac{M_m/d_m^3}{M_s/d_s^3}\\approx2.2$$",
+        "note": "Here $M_m=7.35\\times10^{22}\\,\\text{kg}$ and $d_m=3.844\\times10^{8}\\,\\text{m}$ describe the Moon, while $M_s=1.99\\times10^{30}\\,\\text{kg}$ and $d_s=1.496\\times10^{11}\\,\\text{m}$ describe the Sun; the ratio of the $M/d^3$ terms sets the relative tide height."
+      },
+      "figure": {
+        "caption": "Left: at new and full moon the Sun and Moon align, their tide-raising terms add to 3.2 units, and spring tides follow. Right: at the quarters they are perpendicular, the terms subtract to 1.2 units, and neap tides follow, a ratio of about 2.7."
+      },
+      "example": {
+        "title": "How much stronger is the Moon's tide than the Sun's?",
+        "problem": "Use $M_m=7.35\\times10^{22}\\,\\text{kg}$ at $d_m=3.844\\times10^{8}\\,\\text{m}$ and $M_s=1.99\\times10^{30}\\,\\text{kg}$ at $d_s=1.496\\times10^{11}\\,\\text{m}$. Find the ratio of their tide-raising accelerations, then the spring-to-neap ratio.",
+        "steps": [
+          "Lunar term: $M_m/d_m^3=7.35\\times10^{22}/(5.68\\times10^{25})=1.29\\times10^{-3}\\,\\text{kg/m}^3$.",
+          "Solar term: $M_s/d_s^3=1.99\\times10^{30}/(3.35\\times10^{33})=5.94\\times10^{-4}\\,\\text{kg/m}^3$.",
+          "Divide: $1.29\\times10^{-3}/5.94\\times10^{-4}=2.18$.",
+          "Spring and neap strengths are proportional to $2.18+1$ and $2.18-1$, so the ratio is $3.18/1.18=2.70$."
+        ],
+        "result": "The Moon's tide is 2.2 times the Sun's, and spring tides are about 2.7 times neap tides."
+      },
+      "checks": [
+        { "question": "The Moon's tide-raising term is 2.2 times the Sun's. By what factor is a spring tide larger than a neap tide?", "answer": 2.7, "placeholder": "Enter a number" },
+        { "question": "How many high tides does a coastline usually experience in one lunar day?", "answer": ["2", "two"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: distance and tide strength",
+        "description": "Raise the Moon's orbital altitude and watch how quickly the tide-raising term falls, because it depends on distance cubed.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "altitude", "label": "Moon orbital altitude", "min": 100000, "max": 600000, "step": 10000, "value": 380000, "unit": "km" },
+          { "key": "centralMass", "label": "Planet mass", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "M⊕" }
+        ]
+      }
+    },
+    {
+      "title": "Tidal Locking and Synchronous Rotation",
+      "paragraphs": [
+        "A close moon raises tides on its planet, but the planet also raises tides on the moon. If the moon spins faster than it orbits, its tidal bulge is carried slightly ahead of the planet-moon line by the moon's own rotation. The planet's gravity pulls back on that displaced bulge, creating a <strong>tidal torque</strong> that drains spin angular momentum. The moon's rotation slows until the bulge points at the planet permanently.",
+        "That endpoint is <strong>tidal locking</strong>, also called synchronous rotation: the spin period equals the orbital period, so the same hemisphere always faces the planet. The Moon is locked in a 1:1 state, which is why we never see its far side from Earth. Locking does not mean the moon stops rotating; it turns exactly once per orbit, a rotation measured against the stars and completed in 27.3 days.",
+        "The time needed scales steeply with orbital distance. The tidal torque falls as $a^{-6}$ while the spin angular momentum to be removed grows as $a^2$, so the timescale goes roughly as $a^6$; doubling the orbit multiplies the locking time by 64. Mercury escaped a 1:1 lock because its eccentric orbit makes the solar torque vary around the orbit, trapping it in a 3:2 spin-orbit resonance instead."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · tidal locking timescale",
+        "tex": "$$t_{\\text{lock}}\\approx\\frac{\\omega\\,a^6 m Q}{3GM_p^2R^5k_2}\\propto a^6$$",
+        "note": "Here $\\omega$ is the moon's initial spin rate, $a$ its orbital radius, $m$ and $R$ its mass and radius, $Q$ its tidal quality factor, $k_2$ its Love number, and $M_p$ the planet's mass; only the steep $a^6$ scaling is used in this chapter."
+      },
+      "figure": {
+        "caption": "At four points on its orbit the locked Moon keeps the same hemisphere turned toward Earth, marked by the red dot. The spin period equals the 27.3-day orbital period, a 1:1 resonance, while Mercury sits in a 3:2 spin-orbit resonance."
+      },
+      "example": {
+        "title": "Scaling a locking time",
+        "problem": "A moon at an orbital radius of $2.0\\times10^{8}\\,\\text{m}$ is estimated to lock in 4.0 million years. Estimate the locking time for an identical moon at $4.0\\times10^{8}\\,\\text{m}$.",
+        "steps": [
+          "The radius ratio is $4.0/2.0=2.0$.",
+          "The timescale scales as $a^6$, so the factor is $2.0^6=64$.",
+          "Multiply: $t=4.0\\times64=256$ million years."
+        ],
+        "result": "$t_{\\text{lock}}\\approx2.6\\times10^{8}$ years, sixty-four times longer at twice the distance."
+      },
+      "checks": [
+        { "question": "A moon at $3.0\\times10^{8}\\,\\text{m}$ locks in 10 Myr. Using the $a^6$ scaling, what is the locking time in Myr for the same moon at $1.5\\times10^{8}\\,\\text{m}$?", "answer": 0.156, "placeholder": "Enter a number" },
+        { "question": "In which spin-orbit resonance has Mercury settled because of its orbital eccentricity?", "answer": ["3:2", "3:2 resonance", "three to two", "3:2 spin-orbit resonance"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Roche Limit",
+      "paragraphs": [
+        "A moon held together by its own gravity can survive a tide only if self-gravity wins. The <strong>Roche limit</strong> is the distance at which the tidal stretching across a body equals the acceleration that holds its surface down. Inside it, loose material is lifted off and the body disintegrates. The classical result for a fluid, strengthless body is $d=2.44R_p(\\rho_p/\\rho_s)^{1/3}$, where $R_p$ is the planet's radius.",
+        "The cube root of the density ratio is the physically interesting part. A low-density icy moon is torn apart farther out than a dense rocky one of the same size, which is why Saturn's rings sit inside the Roche limit while its icy moons sit outside. Real bodies also have material strength, so a small rigid rock can survive somewhat inside the fluid limit; the rigid-body limit is closer to 1.3–1.5 planetary radii.",
+        "Rings are the visible signature of the limit. Saturn's main rings extend to about 137,000 km, and a water-ice body at Saturn's density of $687\\,\\text{kg/m}^3$ has a fluid Roche limit near 129,000 km, so ring material is naturally confined inside the zone where it cannot gather into a moon. The same physics sets the minimum spacing of close binary stars and the breakup distance of comets."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · fluid Roche limit",
+        "tex": "$$d_{\\text{Roche}}=2.44\\,R_p\\left(\\frac{\\rho_p}{\\rho_s}\\right)^{1/3}$$",
+        "note": "Here $R_p$ is the planet's radius, $\\rho_p$ its mean density, and $\\rho_s$ the satellite's mean density; the factor 2.44 applies to a fluid body with no tensile strength, and the value is measured from the planet's center."
+      },
+      "figure": {
+        "caption": "Saturn's fluid Roche limit for water ice falls at 129,000 km from the planet's center, shown dashed. Ring particles inside that radius cannot accrete into a moon, while a small moon outside it survives because its self-gravity exceeds the tidal stretch."
+      },
+      "example": {
+        "title": "Saturn's Roche limit for water ice",
+        "problem": "Saturn has radius $R_p=58{,}232\\,\\text{km}$ and mean density $\\rho_p=687\\,\\text{kg/m}^3$. Water ice has $\\rho_s=917\\,\\text{kg/m}^3$. Find the fluid Roche limit and compare it with the outer edge of the main rings at about 137,000 km.",
+        "steps": [
+          "Density ratio: $\\rho_p/\\rho_s=687/917=0.749$.",
+          "Cube root: $0.749^{1/3}=0.908$.",
+          "Multiply: $d=2.44(58{,}232)(0.908)=129{,}000\\,\\text{km}$.",
+          "Compare: $137{,}000-129{,}000=8{,}000\\,\\text{km}$ of ring material lies inside the limit."
+        ],
+        "result": "$d_{\\text{Roche}}\\approx1.29\\times10^{5}\\,\\text{km}$, just inside the outer edge of the A ring."
+      },
+      "checks": [
+        { "question": "A planet has radius 6,400 km and density 4,000 kg/m³; its moon has density 1,000 kg/m³. What is the fluid Roche limit in km?", "answer": 24800, "placeholder": "Enter a number" },
+        { "question": "Is the fluid Roche limit larger or smaller than the limit for a rigid body?", "answer": ["larger", "bigger", "greater"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: approaching the Roche limit",
+        "description": "Lower the moon's altitude toward the planet and increase the planet's mass to see the orbit tighten inside the zone where tides dominate self-gravity.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "altitude", "label": "Moon altitude", "min": 1000, "max": 20000, "step": 500, "value": 9000, "unit": "km" },
+          { "key": "centralMass", "label": "Planet mass", "min": 0.2, "max": 5, "step": 0.1, "value": 1, "unit": "M⊕" }
+        ]
+      }
+    },
+    {
+      "title": "Tidal Heating and Volcanic Moons",
+      "paragraphs": [
+        "A moon in a circular orbit has a constant distance and no tidal flexing. Give it an eccentric orbit and the distance from the planet changes through every revolution. The <strong>tidal bulge</strong> then has to grow and shrink and move across the body, and because the moon is not perfectly elastic, part of that deformation is converted into heat. This is <strong>tidal heating</strong>, and it can exceed the heat a small moon receives from sunlight.",
+        "The dissipation rate rises steeply as the orbit shrinks and as eccentricity grows. A standard estimate gives $\\dot E\\approx\\frac{21}{2}k_2\\frac{GM_p^2R^5}{a^6}ne^2$, so heating falls as $a^{-6}$ and grows as $e^2$. For a moon in a circular orbit $e=0$ and the heating vanishes; a moon with an eccentricity of only 0.004 can still be heated strongly if it orbits close to a giant planet.",
+        "Io is the extreme case: its eccentricity is maintained by the Laplace resonance with Europa and Ganymede, and the resulting flexing drives more than 100 volcanoes and a global heat flow of roughly 100 TW. Enceladus is heated enough to crack its ice shell and vent water vapour from its south pole. Tidal heating therefore makes small icy moons interesting habitable candidates, but only where a resonance keeps the orbit non-circular."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · tidal dissipation rate",
+        "tex": "$$\\dot E\\approx\\frac{21}{2}\\,k_2\\,\\frac{GM_p^2R^5}{a^6}\\,n\\,e^2\\propto\\frac{e^2}{a^6}$$",
+        "note": "Here $k_2$ is the moon's Love number, $M_p$ the planet's mass, $R$ and $a$ the moon's radius and orbital radius, $n$ its mean motion in rad/s, and $e$ its eccentricity; the estimate assumes small eccentricity and synchronous rotation."
+      },
+      "figure": {
+        "caption": "Io's eccentric orbit swings it from periapsis to apoapsis, flexing the body each orbit. Tidal power grows as the square of eccentricity and falls as the sixth power of orbital radius, so a close moon with e = 0.0041 can dissipate about 100 TW."
+      },
+      "example": {
+        "title": "Europa's heating compared with Io's",
+        "problem": "Io orbits at $a=4.22\\times10^{8}\\,\\text{m}$ with $e=0.0041$; Europa orbits at $a=6.71\\times10^{8}\\,\\text{m}$ with $e=0.0094$. Assuming the same $k_2$ and $Q$, find the ratio of Europa's tidal heating rate to Io's.",
+        "steps": [
+          "Radius ratio: $6.71/4.22=1.59$, so the $a^{-6}$ factor is $1.59^6=16.2$.",
+          "Eccentricity ratio: $0.0094/0.0041=2.29$, so the $e^2$ factor is $2.29^2=5.26$.",
+          "Combine: $5.26/16.2=0.325$.",
+          "Europa therefore dissipates about a third as much tidal power as Io."
+        ],
+        "result": "$\\dot E_{\\text{Europa}}/\\dot E_{\\text{Io}}\\approx0.33$."
+      },
+      "checks": [
+        { "question": "If a moon's orbital eccentricity doubles while its semimajor axis is unchanged, by what factor does its tidal heating rate change?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "Which orbital property, maintained by resonance, supplies the flexing that drives Io's volcanoes?", "answer": ["eccentricity", "orbital eccentricity"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Tidal Disruption, Comets, and Cosmic Consequences",
+      "paragraphs": [
+        "The same differential field that raises ocean tides can destroy a body. A comet passing near a planet or near the Sun experiences a strong tidal stretch; if the stretch exceeds the comet's self-gravity and material strength, it breaks into pieces. The fragments continue along almost the same orbit with slightly different velocities, so they spread out into a chain of nuclei along the orbit. Comet Shoemaker–Levy 9 struck Jupiter in 1994 after just such a breakup.",
+        "Tides also shuffle angular momentum between spin and orbit. Earth's rotation carries angular momentum, and the tidal torque transfers it to the Moon's orbital motion. Laser ranging shows the Moon receding at about $3.8\\,\\text{cm/yr}$ while the day lengthens by about $1.8\\,\\text{ms}$ per century. The effect was much stronger when the Moon was closer, because the recession rate falls steeply as the orbit grows.",
+        "Observed tides are therefore a record of orbital history. The Moon is locked and receding; Mars's moon Phobos orbits inside the synchronous radius and spirals inward, to be destroyed or turned into a ring in perhaps 30–50 million years; Mercury's 3:2 resonance and Pluto's binary lock record different outcomes. Tidal disruption events around stars and black holes, and stellar streams in the Galaxy, are the same physics at astronomical scale."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · tidal recession of an orbit",
+        "tex": "$$\\frac{da}{dt}=\\frac{3k_2}{Q}\\,\\frac{m}{M}\\left(\\frac{R}{a}\\right)^{5}na,\\qquad \\frac{da}{dt}\\approx3.8\\,\\text{cm/yr}\\ \\text{for the Moon}$$",
+        "note": "Here $k_2$ and $Q$ are the planet's Love number and tidal quality factor, $m$ and $M$ the moon and planet masses, $R$ the planet's radius, $a$ the orbital radius, and $n$ the mean motion; the numerical value is the measured lunar recession rate."
+      },
+      "figure": {
+        "caption": "Left: a comet crossing inside the disruption radius breaks into fragments that spread along one orbit, as Shoemaker–Levy 9 did before hitting Jupiter. Right: laser ranging shows the Moon receding at 3.8 cm/yr, about 3,800 km in 100 million years, while Earth's day slowly lengthens."
+      },
+      "example": {
+        "title": "How far does the Moon recede in a billion years?",
+        "problem": "The Moon recedes at $3.8\\,\\text{cm/yr}$ and currently orbits at $384{,}400\\,\\text{km}$. Estimate the distance gained over $1.0\\times10^{9}$ years if the rate stayed constant, and express it as a fraction of the present distance.",
+        "steps": [
+          "Convert the rate: $3.8\\,\\text{cm/yr}=3.8\\times10^{-5}\\,\\text{km/yr}$.",
+          "Multiply by the time: $\\Delta a=(3.8\\times10^{-5})(1.0\\times10^{9})=3.8\\times10^{4}\\,\\text{km}$.",
+          "Form the fraction: $3.8\\times10^{4}/3.844\\times10^{5}=0.099$.",
+          "This is an upper bound, because the rate falls as the Moon moves outward."
+        ],
+        "result": "$\\Delta a\\approx38{,}000\\,\\text{km}$, about 10 percent of the present Earth–Moon distance."
+      },
+      "checks": [
+        { "question": "At a recession rate of 3.8 cm/yr, how many kilometres does the Moon move outward in 100 million years?", "answer": 3800, "placeholder": "Enter a number" },
+        { "question": "As the Moon recedes and carries away angular momentum, what happens to Earth's rotation?", "answer": ["slows", "slows down", "decreases", "lengthens"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: a comet's eccentric plunge",
+        "description": "Increase the eccentricity and lower the altitude to watch a small body dive close to the planet, where the tide across it is strongest.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "eccentricity", "label": "Comet eccentricity (e)", "min": 0, "max": 0.85, "step": 0.01, "value": 0.7, "unit": "" },
+          { "key": "altitude", "label": "Periapsis altitude", "min": 400, "max": 8000, "step": 100, "value": 2000, "unit": "km" }
+        ]
+      }
+    }
+  ]
+}

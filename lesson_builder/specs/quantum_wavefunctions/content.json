@@ -1,0 +1,223 @@
+{
+  "slug": "quantum_wavefunctions",
+  "title": "Quantum Wavefunctions and Probability",
+  "subtitle": "Master the quantum wavefunction: turn wavy amplitudes into probabilities with the Born rule, normalize states, predict averages, and see why uncertainty is built into nature.",
+  "heroLead": "The Meaning of",
+  "overview": "Wavefunctions replace trajectories in quantum mechanics. This lesson explains what psi means, how the Born rule turns it into probability, why states must be normalized, how expectation values predict averages, what superposition and measurement do, and why the uncertainty principle limits simultaneous knowledge - all with worked examples and interactive quantum simulators.",
+  "sim": {
+    "type": "quantum",
+    "title": "Wavefunction Lab: States in a Box",
+    "description": "Change the quantum number and the well width to watch the wavefunction gain nodes while its energy level climbs.",
+    "config": { "mode": "box" },
+    "sliders": [
+      { "key": "n", "label": "Quantum number (n)", "min": 1, "max": 6, "step": 1, "value": 2, "unit": "" },
+      { "key": "wellWidth", "label": "Well width (L)", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "nm" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "What a Wavefunction Is",
+      "paragraphs": [
+        "In classical physics the state of a particle is a list of numbers: position and momentum at one instant determine everything that follows. Quantum mechanics replaces that list with a single mathematical object, the <strong>wavefunction</strong> $\\Psi(x,t)$, a complex-valued amplitude that spreads over space and evolves in time. It does not say where the particle is; instead it encodes everything that can be known about the particle, including the odds of every possible measurement outcome. Louis de Broglie first suggested this wavelike description in 1924, proposing that matter with momentum $p$ carries a wavelength $\\lambda=h/p$.",
+        "The wavefunction is complex: at every point it has a real and an imaginary part, or equivalently a magnitude and a phase. Only relative features of this complex field matter physically, because multiplying the whole wavefunction by a constant phase factor $e^{i\\alpha}$ leaves every prediction unchanged. For states of definite energy, called <strong>stationary states</strong>, the time dependence factors out as $\\Psi(x,t)=\\phi(x)e^{-iEt/\\hbar}$, so the spatial shape $\\phi(x)$ simply rotates its phase at frequency $E/\\hbar$. Since observable probabilities depend only on the magnitude, stationary states look frozen in time even though their phase spins furiously.",
+        "Not every function qualifies as a wavefunction: a physical state must be single-valued, finite everywhere, and continuous, with a continuous slope except where the potential energy jumps to infinity. These requirements are not bureaucratic: a kink in $\\psi$ would mean infinite kinetic energy, and a multi-valued function could not give one consistent prediction. The wavefunction must also be square-integrable, meaning $\\int|\\psi|^2dx$ is finite so that probabilities can sum to one. Together these conditions pick out the well-behaved solutions of the Schrodinger equation and discard the mathematical impostors."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Matter waves and stationary states",
+        "tex": "$$\\lambda=\\frac{h}{p},\\qquad \\Psi(x,t)=\\phi(x)e^{-iEt/\\hbar},\\qquad E=\\hbar\\omega$$",
+        "note": "$\\lambda$ is the de Broglie wavelength, $p$ the momentum, $h$ Planck's constant, $\\hbar=h/2\\pi$, $\\phi(x)$ the spatial part of a stationary state of energy $E$, and $\\omega=E/\\hbar$ its phase-rotation frequency."
+      },
+      "figure": { "caption": "Anatomy of a wavefunction: the real and imaginary parts oscillate with wavelength λ = h/p inside a constant envelope, with one full wavelength marked between adjacent peaks." },
+      "example": {
+        "title": "Davisson-Germer wavelength check",
+        "problem": "Electrons accelerated through $54\\,\\text{V}$ gain kinetic energy $K=54\\,\\text{eV}$ and scatter off a nickel crystal with lattice spacing $0.165\\,\\text{nm}$. Compute their de Broglie wavelength and compare it with the lattice spacing.",
+        "steps": [
+          "Convert the energy: $K=54(1.602\\times10^{-19})=8.65\\times10^{-18}\\,\\text{J}$.",
+          "Momentum from $K=p^2/2m$: $p=\\sqrt{2(9.11\\times10^{-31})(8.65\\times10^{-18})}=3.97\\times10^{-24}\\,\\text{kg}\\cdot\\text{m/s}$.",
+          "$\\lambda=h/p=6.626\\times10^{-34}/3.97\\times10^{-24}=1.67\\times10^{-10}\\,\\text{m}=0.167\\,\\text{nm}$.",
+          "This matches the $0.165\\,\\text{nm}$ lattice spacing, so the crystal diffracts electrons like X-rays, confirming matter waves."
+        ],
+        "result": "$\\lambda\\approx0.167\\,\\text{nm}$, essentially equal to the lattice spacing."
+      },
+      "checks": [
+        { "question": "Electrons accelerated through $150\\,\\text{V}$ have kinetic energy $150\\,\\text{eV}$. What is their de Broglie wavelength in nm?", "answer": 0.1, "placeholder": "Enter a number" },
+        { "question": "Is the complex wavefunction itself directly visible in a single measurement?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "The Born Rule: From Waves to Probability",
+      "paragraphs": [
+        "Max Born proposed in 1926 that the wavefunction rules probabilities: the chance of finding the particle between $x$ and $x+dx$ is $|\\Psi(x,t)|^2dx$, where $|\\Psi|^2=\\Psi^*\\Psi$ is the squared magnitude. This <strong>Born rule</strong> turns a complex amplitude into a real, positive number between zero and one, exactly what a probability must be. The quantity $|\\psi|^2$ is called the <strong>probability density</strong>, with units of one over length in one dimension. Where the wavefunction is large the particle is likely to be found; where it vanishes the particle never appears.",
+        "For a finite interval the probability is the area under the density curve: $P(a<x<b)=\\int_a^b|\\psi(x)|^2dx$. When the interval is narrow and the density varies slowly, the integral simplifies to $P\\approx|\\psi(x)|^2\\Delta x$, the height times the width. For example, a density of $2/5\\,\\text{nm}^{-1}$ across a $1/10\\,\\text{nm}$ window gives $P\\approx1/25$, a four percent chance. This area picture explains why tall narrow peaks and low broad humps can carry equal total probability.",
+        "Points where the wavefunction crosses zero are called <strong>nodes</strong>, and the Born rule says the particle is never detected exactly there. The first excited state of a box has one node at the center: a detector there stays silent while detectors on either side click. Quantum probability is also lumpy where classical intuition expects smooth behavior: a classical particle bounces uniformly around a box, but a quantum particle in the ground state is most likely near the middle. Single detections look random; the smooth density curve emerges only after thousands of identical trials."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Born rule",
+        "tex": "$$P(x)\\,dx=|\\psi(x)|^2\\,dx,\\qquad P(a<x<b)=\\int_a^b|\\psi(x)|^2\\,dx$$",
+        "note": "$P(x)\\,dx$ is the probability of finding the particle between $x$ and $x+dx$, $|\\psi|^2=\\psi^*\\psi$ the probability density, and $P(a<x<b)$ the probability for a finite interval."
+      },
+      "figure": { "caption": "Born rule for the n = 2 box state: the wavefunction (indigo) has a node at the center, while the probability density (emerald) peaks at L/4 and 3L/4, with one detection window shaded." },
+      "example": {
+        "title": "Probability near an antinode",
+        "problem": "A particle in a box of width $L=2.0\\,\\text{nm}$ is in the $n=2$ state $\\psi_2=\\sqrt{2/L}\\sin(2\\pi x/L)$. Estimate the probability of detecting it between $x=0.48\\,\\text{nm}$ and $x=0.52\\,\\text{nm}$.",
+        "steps": [
+          "The window center $x=0.50\\,\\text{nm}=L/4$ is an antinode: $\\sin(2\\pi/4)=\\sin(\\pi/2)=1$.",
+          "Density there: $|\\psi_2|^2=(2/L)(1)^2=2/2.0=1.0\\,\\text{nm}^{-1}$.",
+          "Window width $\\Delta x=0.52-0.48=0.040\\,\\text{nm}$, narrow enough that the density is nearly constant.",
+          "$P\\approx|\\psi_2|^2\\Delta x=(1.0)(0.040)=0.040$, about a four percent chance."
+        ],
+        "result": "$P\\approx0.040$ (4%), since the window sits on a probability peak."
+      },
+      "checks": [
+        { "question": "For a box with $L=1.0\\,\\text{nm}$ in the ground state $\\psi_1=\\sqrt{2/L}\\sin(\\pi x/L)$, what is the probability density at the center $x=L/2$, in nm^-1?", "answer": 2.0, "placeholder": "Enter a number" },
+        { "question": "What is the standard name for points where the wavefunction equals zero?", "answer": ["nodes", "node"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: nodes and energy levels",
+        "description": "Step up the quantum number and widen the well to watch each new node appear as the energy ladder shifts.",
+        "config": { "mode": "levels" },
+        "sliders": [
+          { "key": "n", "label": "Quantum number (n)", "min": 1, "max": 6, "step": 1, "value": 2, "unit": "" },
+          { "key": "wellWidth", "label": "Well width (L)", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "nm" }
+        ]
+      }
+    },
+    {
+      "title": "Normalization: Total Probability Is One",
+      "paragraphs": [
+        "Because the particle must be somewhere, the probabilities over all space must add to one. This requirement, $\\int_{-\\infty}^{\\infty}|\\psi(x)|^2dx=1$, is called <strong>normalization</strong>, and any physical wavefunction must satisfy it. Normalization fixes the overall scale of the wavefunction but never its shape: multiplying a normalized state by two gives a function whose probabilities sum to four, which is nonsense until it is scaled back down. Checking that the total area under $|\\psi|^2$ equals one is therefore the fastest sanity test of any proposed state.",
+        "Finding the scale factor is usually straightforward. Write the state with an unknown constant, such as $\\psi=A\\sin(\\pi x/L)$, square it, integrate, and set the result to one: $|A|^2\\int_0^L\\sin^2(\\pi x/L)dx=|A|^2L/2=1$, so $A=\\sqrt{2/L}$ up to an irrelevant phase. The same recipe works for every shape: the constant $A$ always has whatever units make $|\\psi|^2$ a probability density, namely one over square root of length in one dimension. Once $A$ is fixed the state is ready to give honest probabilities for any interval.",
+        "Normalization is preserved in time: if a state starts normalized, the Schrodinger equation keeps it normalized forever, so probability is never created or destroyed. This conservation law can be written as a continuity equation for $|\\psi|^2$ with an associated probability current, mirroring charge conservation in electromagnetism. Idealized states like the pure plane wave $e^{ikx}$ cannot be normalized over infinite space, so physicists confine them to a large box or build normalizable wave packets from them. Whenever a calculation gives probabilities that do not sum to one, the error is in the algebra, not in nature."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Normalization condition",
+        "tex": "$$\\int_{-\\infty}^{\\infty}|\\psi(x)|^2\\,dx=1$$",
+        "note": "The integral of the probability density $|\\psi|^2$ over all space equals one, so the particle is found somewhere with certainty."
+      },
+      "figure": { "caption": "Normalization of a Gaussian packet: the density curve encloses total area exactly 1, with the normalization constant A = 1.06 and width parameter a = 0.50 nm marked." },
+      "example": {
+        "title": "Normalizing a Gaussian packet",
+        "problem": "A particle is described by $\\psi(x)=Ae^{-x^2/(2a^2)}$ with width parameter $a=0.50\\,\\text{nm}$. Find the normalization constant $A$.",
+        "steps": [
+          "Square the state: $|\\psi|^2=A^2e^{-x^2/a^2}$, a Gaussian of width $a$.",
+          "Use $\\int_{-\\infty}^{\\infty}e^{-x^2/a^2}dx=a\\sqrt{\\pi}$ to get $A^2a\\sqrt{\\pi}=1$.",
+          "Solve: $A=(\\pi a^2)^{-1/4}=(\\pi\\times0.25)^{-1/4}=(0.785)^{-1/4}\\,\\text{nm}^{-1/2}$.",
+          "Evaluate: $(0.785)^{-1/4}=1.06$, so $A\\approx1.06\\,\\text{nm}^{-1/2}$."
+        ],
+        "result": "$A\\approx1.06\\,\\text{nm}^{-1/2}$, giving $\\int|\\psi|^2dx=1$."
+      },
+      "checks": [
+        { "question": "A box state $\\psi=A\\sin(\\pi x/L)$ has width $L=2.0\\,\\text{nm}$. What is the normalized value of $A$ in nm^-1/2?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "To what total must all probabilities over space sum?", "answer": ["one", "1"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Expectation Values: Predicting the Average",
+      "paragraphs": [
+        "Quantum mechanics cannot predict the outcome of one position measurement, but it predicts the average over many trials exactly. That average, written $\\langle x\\rangle=\\int x|\\psi(x)|^2dx$, is called the <strong>expectation value</strong>: each possible position weighted by its probability. For a state symmetric about the well center the answer needs no integral, since equal weights on both sides balance at the middle. Expectation values are the bridge between the wavefunction and the numbers an experimenter actually records.",
+        "Other observables get their own recipes: momentum uses the operator $\\hat{p}=-i\\hbar\\,d/dx$ sandwiched between $\\psi^*$ and $\\psi$, giving $\\langle p\\rangle=\\int\\psi^*(-i\\hbar\\,d\\psi/dx)dx$. Every real-valued bound state has $\\langle p\\rangle=0$, which does not mean the particle sits still but that leftward and rightward momenta are equally likely. For an energy eigenstate the energy expectation is simply its eigenvalue, $\\langle E\\rangle=E_n$, because every energy measurement returns that same value. These operator sandwiches generalize to any measurable quantity.",
+        "Averages alone hide how spread out the results are, so physicists also compute the standard deviation $\\Delta x=\\sqrt{\\langle x^2\\rangle-\\langle x\\rangle^2}$, the root-mean-square width of the distribution. A narrow packet has small $\\Delta x$ and repeatable readings; a broad state gives scattered results around the same mean. The same definition gives the momentum spread $\\Delta p$, and the two widths are not independent: squeezing one forces the other to grow. That trade-off is the uncertainty principle, the subject of the final chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Position and momentum averages",
+        "tex": "$$\\langle x\\rangle=\\int x|\\psi(x)|^2\\,dx,\\qquad \\langle p\\rangle=\\int\\psi^*\\left(-i\\hbar\\frac{d}{dx}\\right)\\psi\\,dx$$",
+        "note": "$\\langle x\\rangle$ weights each position by its probability density $|\\psi|^2$, while $\\langle p\\rangle$ sandwiches the momentum operator $-i\\hbar\\,d/dx$ between $\\psi^*$ and $\\psi$."
+      },
+      "figure": { "caption": "Expectation value as a balance point: the n = 2 density rests on a fulcrum at <x> = L/2 = 1.0 nm, with symmetric lobes, a node at the pivot, and the spread Delta x marked." },
+      "example": {
+        "title": "Mean and spread in the ground state",
+        "problem": "A particle in a box of width $L=2.0\\,\\text{nm}$ sits in the ground state. Find the mean position $\\langle x\\rangle$ and the position uncertainty $\\Delta x$, using $\\langle x^2\\rangle=L^2(1/3-1/2\\pi^2)$.",
+        "steps": [
+          "By symmetry the density $|\\psi_1|^2$ mirrors about the center, so $\\langle x\\rangle=L/2=1.0\\,\\text{nm}$ with no integral needed.",
+          "Second moment: $\\langle x^2\\rangle=(2.0)^2(0.3333-0.0507)=4.0\\times0.2827=1.13\\,\\text{nm}^2$.",
+          "Variance: $(\\Delta x)^2=1.13-(1.0)^2=0.13\\,\\text{nm}^2$.",
+          "$\\Delta x=\\sqrt{0.13}=0.36\\,\\text{nm}$, about eighteen percent of the well width."
+        ],
+        "result": "$\\langle x\\rangle=1.0\\,\\text{nm}$ and $\\Delta x\\approx0.36\\,\\text{nm}$."
+      },
+      "checks": [
+        { "question": "A particle in a box of width $L=4.0\\,\\text{nm}$ is in the $n=2$ state. What is $\\langle x\\rangle$ in nm?", "answer": 2.0, "placeholder": "Enter a number" },
+        { "question": "What is the value of the momentum expectation for any real-valued bound state?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: the balance point",
+        "description": "Change the quantum number and well width to confirm the average position stays pinned at the center while the spread grows with the box.",
+        "config": { "mode": "box" },
+        "sliders": [
+          { "key": "n", "label": "Quantum number (n)", "min": 1, "max": 6, "step": 1, "value": 2, "unit": "" },
+          { "key": "wellWidth", "label": "Well width (L)", "min": 0.5, "max": 4, "step": 0.1, "value": 3, "unit": "nm" }
+        ]
+      }
+    },
+    {
+      "title": "Superposition and Measurement",
+      "paragraphs": [
+        "The Schrodinger equation is linear, so any combination of valid states is also a valid state. A <strong>superposition</strong> such as $\\psi=c_1\\psi_1+c_2\\psi_2$ describes one particle whose energy is genuinely undecided, not merely unknown. The squared magnitudes $|c_1|^2$ and $|c_2|^2$ are the probabilities of the two outcomes, and they must sum to one for a normalized state. Because the density $|\\psi|^2$ contains cross terms $c_1^*c_2\\psi_1^*\\psi_2$, the two components interfere like overlapping waves rather than simply adding their probabilities.",
+        "Measuring the energy forces the undecided state to choose. With probability $|c_n|^2$ the detector reports $E_n$, and the wavefunction instantly becomes the corresponding <strong>eigenstate</strong> $\\psi_n$, a process called collapse. A second measurement made immediately afterward returns the same value with certainty, because the state is now purely $\\psi_n$. Between measurements the eigenstates evolve with different phase rates $e^{-iE_nt/\\hbar}$, so a superposition sloshes back and forth while each eigenstate on its own stays put.",
+        "The energy expectation value follows the same weighting idea as position: $\\langle E\\rangle=|c_1|^2E_1+|c_2|^2E_2$. Crucially, no single measurement ever returns this average unless the state was already an eigenstate; each trial yields exactly $E_1$ or $E_2$. The average emerges only across many repetitions, exactly like a loaded die that shows three forty percent of the time without any single face reading two point four. Superposition plus measurement is the engine of quantum technology: qubits live in superpositions, and readout collapses them to definite answers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Superposition and energy average",
+        "tex": "$$\\psi=c_1\\psi_1+c_2\\psi_2,\\qquad |c_1|^2+|c_2|^2=1,\\qquad \\langle E\\rangle=|c_1|^2E_1+|c_2|^2E_2$$",
+        "note": "$c_1$ and $c_2$ are the probability amplitudes for the energy eigenstates $\\psi_1$ and $\\psi_2$, with $|c_n|^2$ the probability of measuring $E_n$."
+      },
+      "figure": { "caption": "Superposition and collapse: the state (psi1 + psi2)/sqrt(2) shows one large lobe from constructive interference and a nearly flat destructive region, then an energy measurement collapses it onto a single eigenstate density." },
+      "example": {
+        "title": "Odds and average in a superposition",
+        "problem": "A box particle is in $\\psi=(3/5)\\psi_1+(4/5)\\psi_2$ with $E_1=2.0\\,\\text{eV}$ and $E_2=8.0\\,\\text{eV}$. Find the outcome probabilities and the energy expectation value.",
+        "steps": [
+          "Probability of $E_1$: $|c_1|^2=(3/5)^2=9/25=0.36$.",
+          "Probability of $E_2$: $|c_2|^2=(4/5)^2=16/25=0.64$; they sum to $1.00$ as required.",
+          "Weight each outcome: $\\langle E\\rangle=0.36(2.0)+0.64(8.0)=0.72+5.12$.",
+          "$\\langle E\\rangle=5.84\\,\\text{eV}$, a value no single measurement ever returns."
+        ],
+        "result": "$P(E_1)=0.36$, $P(E_2)=0.64$, and $\\langle E\\rangle=5.84\\,\\text{eV}$."
+      },
+      "checks": [
+        { "question": "A state $\\psi=(3/5)\\psi_1+(4/5)\\psi_3$ is prepared. What is the probability of measuring energy $E_3$?", "answer": 0.64, "placeholder": "Enter a number" },
+        { "question": "What kind of state is the system left in immediately after an energy measurement?", "answer": ["eigenstate"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Uncertainty Principle",
+      "paragraphs": [
+        "A wave packet narrow in space must combine many wavelengths, and a packet of nearly one wavelength must stretch over a long distance. Since wavelength fixes momentum through $p=h/\\lambda$, this Fourier trade-off becomes physics: the <strong>uncertainty principle</strong> $\\Delta x\\,\\Delta p\\ge\\hbar/2$ limits how sharply position and momentum can be jointly defined. This is not clumsiness of the apparatus but a property of waves themselves; no better microscope can evade it. A particle simply does not possess an exact position and an exact momentum at the same time.",
+        "Confinement therefore costs energy. Squeezing an electron into a region of size $L$ forces $\\Delta p\\ge\\hbar/2L$, giving a minimum kinetic energy of order $\\hbar^2/8mL^2$. The exact box ground state $E_1=h^2/8mL^2$ matches this estimate up to a factor near five, confirming that zero-point motion is uncertainty made visible. This is why atoms do not collapse: pulling the electron closer to the nucleus shrinks $\\Delta x$ but raises $\\Delta p$, and the kinetic price soon outweighs the electrostatic gain, settling the atom at the Bohr radius.",
+        "A second form, $\\Delta E\\,\\Delta t\\ge\\hbar/2$, links the lifetime of a state to the sharpness of its energy. A short-lived excited state has a broad energy linewidth, while the stable ground state is perfectly sharp; spectroscopists read lifetimes directly from line widths. Together the two inequalities set the scale of the quantum world: atoms are angstroms wide and electron volts deep because $\\hbar$, the electron mass, and the electric charge combine to those values. Whenever a problem quotes a tiny confinement, reach for the uncertainty principle before any detailed calculation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Uncertainty relations",
+        "tex": "$$\\Delta x\\,\\Delta p\\ge\\frac{\\hbar}{2},\\qquad \\Delta E\\,\\Delta t\\ge\\frac{\\hbar}{2}$$",
+        "note": "$\\Delta x$ and $\\Delta p$ are the root-mean-square spreads in position and momentum, $\\Delta E$ the energy linewidth, $\\Delta t$ the state lifetime, and $\\hbar=1.055\\times10^{-34}\\,\\text{J}\\cdot\\text{s}$."
+      },
+      "figure": { "caption": "Uncertainty trade-off: a narrow position packet (small Delta x) pairs with a broad momentum distribution (large Delta p), and squeezing one always widens the other with Delta x Delta p >= hbar/2." },
+      "example": {
+        "title": "Confining an electron to an atom",
+        "problem": "An electron is confined to an atomic region with $\\Delta x=0.10\\,\\text{nm}$. Estimate the minimum momentum spread and the corresponding kinetic energy.",
+        "steps": [
+          "$\\Delta p\\ge\\hbar/2\\Delta x=1.055\\times10^{-34}/(2\\times1.0\\times10^{-10})=5.3\\times10^{-25}\\,\\text{kg}\\cdot\\text{m/s}$.",
+          "Typical speed: $\\Delta v=\\Delta p/m=5.3\\times10^{-25}/9.11\\times10^{-31}=5.8\\times10^5\\,\\text{m/s}$.",
+          "Kinetic scale: $K\\approx(\\Delta p)^2/2m=(5.3\\times10^{-25})^2/(1.82\\times10^{-30})=1.5\\times10^{-19}\\,\\text{J}$.",
+          "In electron volts: $K=1.5\\times10^{-19}/1.602\\times10^{-19}\\approx0.95\\,\\text{eV}$, the scale of atomic binding."
+        ],
+        "result": "$\\Delta p\\ge5.3\\times10^{-25}\\,\\text{kg}\\cdot\\text{m/s}$ and $K_{\\min}\\sim0.95\\,\\text{eV}$."
+      },
+      "checks": [
+        { "question": "An electron is first confined to $\\Delta x=0.40\\,\\text{nm}$, then squeezed to $\\Delta x=0.20\\,\\text{nm}$. By what factor does the minimum momentum spread increase?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Can a particle possess an exact position and an exact momentum at the same time?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: squeezing the wavefunction",
+        "description": "Raise the barrier and narrow the confined region to watch the penetration depth shrink as tighter confinement demands a wider momentum spread.",
+        "config": { "mode": "tunnel" },
+        "sliders": [
+          { "key": "barrierHeight", "label": "Barrier height (V)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "eV" },
+          { "key": "wellWidth", "label": "Barrier width (L)", "min": 0.5, "max": 4, "step": 0.1, "value": 1, "unit": "nm" }
+        ]
+      }
+    }
+  ]
+}

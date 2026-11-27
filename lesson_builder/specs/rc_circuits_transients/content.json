@@ -1,0 +1,222 @@
+{
+  "slug": "rc_circuits_transients",
+  "title": "RC Circuits & Transients",
+  "subtitle": "Build the charging and discharging curves of an RC circuit, read the time constant from any curve, and trace where the stored energy goes.",
+  "heroLead": "The Shape of Transients",
+  "overview": "Follow a capacitor through charge and discharge as the current decays exponentially and the voltage approaches its final value. Learn how the product RC fixes the timing, how to read half-lives and rise times from a curve, and why half of the source energy is inevitably lost in the resistor.",
+  "sim": {
+    "type": "circuit",
+    "title": "RC Transient Bench",
+    "description": "Set the source voltage, series resistance and capacitance, then watch the charging and discharging curves reshape as the time constant changes.",
+    "config": { "mode": "rc" },
+    "sliders": [
+      { "key": "voltage", "label": "Source voltage (ε)", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" },
+      { "key": "resistance", "label": "Series resistance (R)", "min": 100, "max": 10000, "step": 100, "value": 1000, "unit": "Ω" },
+      { "key": "capacitance", "label": "Capacitance (C)", "min": 10, "max": 470, "step": 10, "value": 100, "unit": "µF" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Capacitor Charging",
+      "paragraphs": [
+        "Close a switch that connects a battery, a resistor and an uncharged capacitor in series, and charge begins to move. At the first instant the capacitor has no voltage of its own, so the current is limited only by the resistor: $I_0 = \\varepsilon/R$. As charge collects on the plates, a potential difference grows across the capacitor and opposes the battery. The current therefore falls, and with it the rate at which further charge arrives. Equilibrium comes only when the capacitor voltage equals the battery emf.",
+        "Kirchhoff's voltage law for the loop reads $\\varepsilon = iR + q/C$. Substituting $i = dq/dt$ turns it into a first-order differential equation, and its solution is the <strong>charging curve</strong> $q(t) = C\\varepsilon(1 - e^{-t/RC})$. The capacitor voltage follows the same shape, $V_C(t) = \\varepsilon(1 - e^{-t/RC})$, while the current is the derivative $i(t) = (\\varepsilon/R)e^{-t/RC}$. The charge climbs steeply at first and then bends over, approaching its final value asymptotically without ever quite arriving.",
+        "The product $RC$ is the <strong>time constant</strong> $\\tau$, measured in seconds. One time constant after the switch closes, the capacitor has reached $1 - e^{-1} = 63.2\\%$ of its final charge; after five, it is within about 0.7% and is treated as fully charged. The exponential shape is universal. Changing the battery voltage rescales the entire curve without altering $\\tau$, whereas changing $R$ or $C$ stretches or compresses the curve in time."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Charging an RC circuit",
+        "tex": "$$q(t) = C\\varepsilon\\left(1 - e^{-t/\\tau}\\right), \\qquad i(t) = \\frac{\\varepsilon}{R}e^{-t/\\tau}, \\qquad \\tau = RC$$",
+        "note": "$\\varepsilon$ is the source emf, $R$ the series resistance, $C$ the capacitance, $\\tau = RC$ the time constant, $q$ the charge on the capacitor and $i$ the current; the capacitor starts uncharged at $t = 0$."
+      },
+      "figure": { "caption": "A 12 V battery charging a 100 µF capacitor through a 10 kΩ resistor and a closed switch. The current arrow marks the charging direction, the plates carry + and − charge, and the time constant is RC = 1.0 s." },
+      "example": {
+        "title": "Charging a 100 µF capacitor",
+        "problem": "A $12\\,\\text{V}$ battery, a $10\\,\\text{k}\\Omega$ resistor and an uncharged $100\\,\\mu\\text{F}$ capacitor are connected in series with a switch. Find the initial current, the time constant, the capacitor voltage at $t = 1.0\\,\\text{s}$, and the final charge.",
+        "steps": [
+          "At $t = 0$ the capacitor voltage is zero, so the full emf appears across the resistor: $I_0 = \\varepsilon/R = 12/(1.0\\times10^4) = 1.2\\times10^{-3}\\,\\text{A}$.",
+          "The time constant is $\\tau = RC = (1.0\\times10^4)(100\\times10^{-6}) = 1.0\\,\\text{s}$.",
+          "At one time constant, $V_C = 12(1 - e^{-1}) = 12(0.632) = 7.58\\,\\text{V}$.",
+          "The final charge is $Q = C\\varepsilon = (100\\,\\mu\\text{F})(12\\,\\text{V}) = 1.2\\,\\text{mC}$."
+        ],
+        "result": "$I_0 = 1.2\\,\\text{mA}$, $\\tau = 1.0\\,\\text{s}$, $V_C(1.0\\,\\text{s}) = 7.6\\,\\text{V}$, and $Q_{\\text{final}} = 1.2\\,\\text{mC}$."
+      },
+      "checks": [
+        { "question": "A 10 V battery charges a 100 µF capacitor through a 10 kΩ resistor. What is the initial current, in milliamperes?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "What is the voltage across an initially uncharged capacitor at the instant the charging switch is closed?", "answer": ["zero", "0", "0 v"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Discharging a Capacitor",
+      "paragraphs": [
+        "Disconnect the battery from a charged capacitor and connect the plates through a resistor instead, and the stored charge drives a current until the capacitor is empty. The plates now push charge in the direction opposite to the original charging current. At the first instant the full capacitor voltage appears across the resistor, so the current is $V_0/R$; as charge drains away, that voltage and the current fall together. The <strong>discharge</strong> is the mirror image of charging and shares the same time constant.",
+        "With no source in the loop, Kirchhoff's voltage law gives $0 = iR + q/C$. Writing $i = dq/dt$ and separating variables produces $q(t) = Q_0e^{-t/RC}$, where $Q_0$ is the charge at the start of discharge. The voltage obeys the same law, $V(t) = V_0e^{-t/\\tau}$, and the current is $i(t) = -(V_0/R)e^{-t/\\tau}$. The minus sign records the reversal of direction; the magnitude decays exponentially from its initial value.",
+        "One time constant into the discharge, 36.8% of the starting voltage remains; two leave 13.5%, and five leave less than 0.7%. The resistor converts the stored electrical energy into heat, and all of it is gone once the capacitor is empty. Unlike charging, discharging needs no source at all, so a charged capacitor can deliver a transient current long after the supply has been removed, a property that makes stored charge both useful and hazardous."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Discharging an RC circuit",
+        "tex": "$$q(t) = Q_0e^{-t/\\tau}, \\qquad V(t) = V_0e^{-t/\\tau}, \\qquad i(t) = -\\frac{V_0}{R}e^{-t/\\tau}$$",
+        "note": "$Q_0$ and $V_0$ are the charge and voltage at the moment discharge begins, $\\tau = RC$ is the time constant, and the negative sign shows that the discharge current flows opposite to the charging current."
+      },
+      "figure": { "caption": "Voltage against time for a 100 µF capacitor discharging from 12 V through 10 kΩ. Dashed helper lines mark the voltage at one, two and three time constants: 7.58 V, 1.62 V and 0.60 V." },
+      "example": {
+        "title": "Discharging a charged capacitor",
+        "problem": "A $100\\,\\mu\\text{F}$ capacitor is charged to $12\\,\\text{V}$, then discharged through a $10\\,\\text{k}\\Omega$ resistor. Find the time constant, the voltage after $2.0\\,\\text{s}$, and the time for the voltage to fall to $1.0\\,\\text{V}$.",
+        "steps": [
+          "Find the time constant: $\\tau = RC = (1.0\\times10^4)(100\\times10^{-6}) = 1.0\\,\\text{s}$.",
+          "Use the discharge law: $V(2.0) = 12e^{-2.0/1.0} = 12(0.1353) = 1.62\\,\\text{V}$.",
+          "Set $1.0 = 12e^{-t/1.0}$, so $e^{t} = 12$ and $t = \\ln 12 = 2.48\\,\\text{s}$."
+        ],
+        "result": "$\\tau = 1.0\\,\\text{s}$, $V(2.0\\,\\text{s}) = 1.6\\,\\text{V}$, and the voltage reaches $1.0\\,\\text{V}$ after about $2.5\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "A 100 µF capacitor charged to 20 V is discharged through a 10 kΩ resistor. What is its voltage after 2.0 s, in volts?", "answer": 2.71, "placeholder": "Enter a number" },
+        { "question": "Compared with the charging current, the discharge current through the resistor flows in which direction?", "answer": ["opposite", "reverse", "opposite direction", "reversed"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: How R and C Shape a Discharge",
+        "description": "Change the series resistance and capacitance, then compare how quickly the falling voltage approaches zero.",
+        "config": { "mode": "rc" },
+        "sliders": [
+          { "key": "resistance", "label": "Discharge resistance", "min": 100, "max": 10000, "step": 100, "value": 1000, "unit": "Ω" },
+          { "key": "capacitance", "label": "Capacitance", "min": 10, "max": 470, "step": 10, "value": 100, "unit": "µF" }
+        ]
+      }
+    },
+    {
+      "title": "The Time Constant",
+      "paragraphs": [
+        "The <strong>time constant</strong> $\\tau = RC$ is the single number that sets the pace of every RC transient. Its unit follows from the definitions: an ohm is a volt per ampere, a farad is a coulomb per volt, so their product is a coulomb per ampere, which is one second. A $1\\,\\text{k}\\Omega$ resistor with a $1\\,\\text{mF}$ capacitor therefore has $\\tau = 1.0\\,\\text{s}$, while the same resistor with $1\\,\\mu\\text{F}$ has $\\tau = 1.0\\,\\text{ms}$.",
+        "The constant is best read as a milestone rather than a finish time. After one $\\tau$ a charging capacitor reaches 63.2% of its final voltage, and a discharging one falls to 36.8%; after two constants the figures are 86.5% and 13.5%. Because the approach is asymptotic, no finite time gives exactly 100%, so engineers conventionally call the circuit settled after five time constants, when only 0.7% of the change remains.",
+        "The time constant depends on both components and on how they are connected. Adding resistance in series raises $\\tau$, since the same voltage then drives less current; adding capacitance raises it too, because more charge must be moved to reach the same voltage. In a simple two-component loop the value is just the product, but in a network the effective resistance seen by the capacitor and the equivalent capacitance must be used instead."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The RC time constant",
+        "tex": "$$\\tau = RC, \\qquad [\\tau] = \\Omega\\cdot\\text{F} = \\text{s}$$",
+        "note": "$R$ is the resistance in ohms, $C$ the capacitance in farads, and $\\tau$ the time in seconds for the transient to complete 63.2% of its total change."
+      },
+      "figure": { "caption": "A charging curve plotted against time measured in multiples of τ. Markers show 63.2% at 1τ, 86.5% at 2τ, 95.0% at 3τ, 98.2% at 4τ and 99.3% at 5τ, with the unit derivation Ω·F = s alongside." },
+      "example": {
+        "title": "Time constant of a 4.7 kΩ and 47 µF pair",
+        "problem": "A $4.7\\,\\text{k}\\Omega$ resistor is connected in series with a $47\\,\\mu\\text{F}$ capacitor and a switch. Find the time constant and the time at which the circuit is conventionally considered settled.",
+        "steps": [
+          "Convert to base units: $R = 4.7\\times10^3\\,\\Omega$ and $C = 47\\times10^{-6}\\,\\text{F}$.",
+          "Multiply: $\\tau = RC = (4.7\\times10^3)(47\\times10^{-6}) = 0.221\\,\\text{s}$.",
+          "Settling takes about five time constants: $5\\tau = 5(0.221) = 1.10\\,\\text{s}$."
+        ],
+        "result": "$\\tau = 0.221\\,\\text{s}$, so the circuit is treated as settled after about $1.1\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "What is the time constant, in seconds, of a 2.2 kΩ resistor and a 100 µF capacitor?", "answer": 0.22, "placeholder": "Enter a number" },
+        { "question": "The product of a resistance and a capacitance has which SI unit?", "answer": ["second", "seconds", "s"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Exponential Response",
+      "paragraphs": [
+        "Every RC transient is a member of one family of curves. In each equal interval of time the distance still to go shrinks by the same factor, $e^{-1}$, so the same decay law describes current, charge and voltage. This <strong>exponential response</strong> is why engineers can predict a circuit at any moment from three numbers: the starting value, the final value and the time constant. No detailed differential equation has to be solved again for each new source voltage.",
+        "The general form is $x(t) = x_\\infty + (x_0 - x_\\infty)e^{-t/\\tau}$, where $x_0$ is the value at $t = 0$ and $x_\\infty$ the value approached after a long time. Charging sets $x_0 = 0$ and $x_\\infty = \\varepsilon$; discharging sets $x_\\infty = 0$ and $x_0 = V_0$. The initial slope is $(x_\\infty - x_0)/\\tau$, so a straight line with that slope through the starting point reaches the final value in exactly one time constant, although the real curve bends away and takes much longer.",
+        "Two convenient landmarks follow from the algebra. The <strong>half-life</strong> is $t_{1/2} = \\tau\\ln 2 = 0.693\\tau$, the time for the remaining gap to halve. The 10% to 90% rise time is $\\tau\\ln 9 = 2.20\\tau$. On a semilogarithmic plot of the gap against time, every exponential becomes a straight line of slope $-1/\\tau$, which is how oscilloscope traces and logger data are fitted in practice."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · General exponential approach",
+        "tex": "$$x(t) = x_\\infty + (x_0 - x_\\infty)e^{-t/\\tau}, \\qquad t_{1/2} = \\tau\\ln 2$$",
+        "note": "$x_0$ is the value at $t = 0$, $x_\\infty$ the equilibrium value, $\\tau$ the time constant; the half-life $t_{1/2}$ is the time for the remaining gap to the equilibrium to halve."
+      },
+      "figure": { "caption": "Three charging curves with time constants of 0.5 s, 1.0 s and 2.0 s plotted over 4 s. Each curve follows the same exponential law and reaches 63.2% of its final value at its own τ." },
+      "example": {
+        "title": "Half-life and 90% rise time",
+        "problem": "An RC circuit has a time constant of $0.50\\,\\text{s}$. Starting from zero, how long does the voltage take to reach half of its final value, and how long to reach 90%?",
+        "steps": [
+          "For half of the gap closed, $e^{-t/\\tau} = 0.50$, so $t_{1/2} = \\tau\\ln 2$.",
+          "Substitute: $t_{1/2} = (0.50)(0.693) = 0.347\\,\\text{s}$.",
+          "For 90% closed, $e^{-t/\\tau} = 0.10$, so $t = -\\tau\\ln(0.10)$.",
+          "Substitute: $t = (0.50)(2.303) = 1.15\\,\\text{s}$."
+        ],
+        "result": "$t_{1/2} = 0.35\\,\\text{s}$ and the 90% point is reached at $t = 1.15\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "An RC circuit has a time constant of 2.0 s. What is its half-life, in seconds?", "answer": 1.39, "placeholder": "Enter a number" },
+        { "question": "On a plot of capacitor voltage against time, the charging curve has which mathematical shape?", "answer": ["exponential", "exponential curve", "exponential approach"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Same Law, Different Curves",
+        "description": "Vary the source voltage and capacitance to see that the curve changes height or width while the exponential shape stays the same.",
+        "config": { "mode": "rc" },
+        "sliders": [
+          { "key": "voltage", "label": "Source voltage", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" },
+          { "key": "capacitance", "label": "Capacitance", "min": 10, "max": 470, "step": 10, "value": 100, "unit": "µF" }
+        ]
+      }
+    },
+    {
+      "title": "Energy Transfer in RC Circuits",
+      "paragraphs": [
+        "A source must do work to push charge onto a capacitor. The <strong>stored energy</strong> in the field is $U = \\frac{1}{2}CV^2 = \\frac{1}{2}QV$, and for a capacitor charged to the supply emf this equals $\\frac{1}{2}C\\varepsilon^2$. The source, however, delivers $Q\\varepsilon = C\\varepsilon^2$ in total, twice the stored amount. The missing half is dissipated as heat in the series resistance during charging, a result that holds no matter how small $R$ is made.",
+        "During discharge the resistor is the only place energy can go. The stored $\\frac{1}{2}CV^2$ appears as heat, and the instantaneous power is $P = i^2R = V^2/R$. Peak power occurs at the first instant, when the voltage is largest, and then falls exponentially with time constant $\\tau/2$, because power depends on the square of the decaying voltage. The total heat delivered is fixed by the initial stored energy, independent of the discharge resistance.",
+        "These energy facts explain the design of capacitor banks. A camera flash charges a capacitor slowly through a large resistance and then dumps the energy quickly through a small one, producing a bright pulse. A defibrillator stores tens of joules and releases them in milliseconds. The same stored energy is dangerous after power is removed, which is why high-voltage supplies include bleed resistors that discharge capacitors safely."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Stored energy and the charging budget",
+        "tex": "$$U = \\frac{1}{2}CV^2, \\qquad E_{\\text{source}} = C\\varepsilon^2, \\qquad E_R = \\frac{1}{2}C\\varepsilon^2$$",
+        "note": "$U$ is the energy stored in the capacitor, $E_{\\text{source}}$ the total energy supplied while charging from zero, and $E_R$ the energy dissipated in the series resistor, exactly half the supplied energy."
+      },
+      "figure": { "caption": "Energy budget for charging a 100 µF capacitor to 12 V. The source supplies 14.4 mJ, of which 7.2 mJ is stored in the capacitor and 7.2 mJ is dissipated in the resistor." },
+      "example": {
+        "title": "Energy budget for a 100 µF capacitor",
+        "problem": "A $100\\,\\mu\\text{F}$ capacitor is charged from zero to $12\\,\\text{V}$ by an ideal battery through a $1.0\\,\\text{k}\\Omega$ resistor. Find the stored energy, the energy supplied by the battery, the energy dissipated in the resistor, and the peak resistor power.",
+        "steps": [
+          "Stored energy: $U = \\frac{1}{2}C\\varepsilon^2 = \\frac{1}{2}(100\\times10^{-6})(12)^2 = 7.2\\times10^{-3}\\,\\text{J}$.",
+          "Charge supplied: $Q = C\\varepsilon = 1.2\\times10^{-3}\\,\\text{C}$, so the battery supplies $Q\\varepsilon = 1.44\\times10^{-2}\\,\\text{J}$.",
+          "Resistor loss: $E_R = 14.4 - 7.2 = 7.2\\,\\text{mJ}$, exactly half the supplied energy.",
+          "Peak resistor power at $t = 0$: $P = \\varepsilon^2/R = 144/1000 = 0.144\\,\\text{W}$."
+        ],
+        "result": "$U = 7.2\\,\\text{mJ}$, $E_{\\text{source}} = 14.4\\,\\text{mJ}$, $E_R = 7.2\\,\\text{mJ}$, and the peak power is $0.144\\,\\text{W}$."
+      },
+      "checks": [
+        { "question": "How much energy, in millijoules, is stored in a 200 µF capacitor charged to 10 V?", "answer": 10.0, "placeholder": "Enter a number" },
+        { "question": "When an uncharged capacitor is charged from an ideal source through a resistor, what fraction of the source energy ends up stored in the capacitor?", "answer": ["half", "one half", "1/2", "0.5", "50%"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Transients in Practice: Timing and Filtering",
+      "paragraphs": [
+        "RC transients are the basis of simple timing and signal conditioning. A camera flash, a stair-light delay, a switch debounce and the first stage of a 555 timer all exploit the predictable delay set by $\\tau$. Choose $R$ and $C$ whose product is the required interval, then read the threshold at which the capacitor voltage trips the next stage. Because the curve is exponential, a threshold placed at 63.2% of the supply fires after exactly one time constant.",
+        "The same circuit is also a filter. Taking the output across the capacitor gives a <strong>low-pass filter</strong>: low frequencies pass almost unchanged, while high frequencies are attenuated. The <strong>cutoff frequency</strong> is $f_c = 1/(2\\pi RC)$, where the output has fallen to $1/\\sqrt{2}$ of its input, a loss of 3 dB. Above cutoff the gain falls by about 20 dB per decade, so a single RC stage is a gentle filter compared with a multi-pole design.",
+        "Practical design must account for imperfections that textbooks ignore. Electrolytic capacitors have wide tolerance and leak, so a timing interval may drift with temperature and age; ceramic dielectrics lose capacitance under DC bias. High-value resistors raise the time constant but make the circuit sensitive to leakage and noise. Above all, a large capacitor can hold a dangerous charge after the supply is switched off, so a permanent bleed resistor is a safety requirement, not an optional extra."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · RC low-pass cutoff",
+        "tex": "$$f_c = \\frac{1}{2\\pi RC}, \\qquad |H(f_c)| = \\frac{1}{\\sqrt{2}}$$",
+        "note": "$f_c$ is the cutoff frequency in hertz, $R$ the series resistance and $C$ the capacitance; at $f_c$ the output amplitude is $1/\\sqrt{2}$ of the input, a 3 dB reduction."
+      },
+      "figure": { "caption": "Frequency response of an RC low-pass filter with R = 10 kΩ and C = 10 nF. The gain stays near 0 dB, falls through the −3 dB point at fc = 1.59 kHz, and then drops at about 20 dB per decade." },
+      "example": {
+        "title": "Cutoff frequency of an RC filter",
+        "problem": "An RC low-pass filter uses a $10\\,\\text{k}\\Omega$ resistor and a $10\\,\\text{nF}$ capacitor. Find the time constant, the cutoff frequency, and the attenuation at $15.9\\,\\text{kHz}$.",
+        "steps": [
+          "Time constant: $\\tau = RC = (1.0\\times10^4)(10\\times10^{-9}) = 1.0\\times10^{-4}\\,\\text{s}$.",
+          "Cutoff: $f_c = 1/(2\\pi\\tau) = 1/(6.283\\times10^{-4}) = 1.59\\times10^3\\,\\text{Hz}$.",
+          "At $15.9\\,\\text{kHz}$, which is about $10f_c$, the gain is $1/\\sqrt{1+10^2} \\approx 0.10$.",
+          "A gain of 0.10 corresponds to $20\\log_{10}(0.10) = -20\\,\\text{dB}$."
+        ],
+        "result": "$\\tau = 100\\,\\mu\\text{s}$, $f_c = 1.59\\,\\text{kHz}$, and the output at $15.9\\,\\text{kHz}$ is about 10% of the input, or $-20\\,\\text{dB}$."
+      },
+      "checks": [
+        { "question": "An RC low-pass filter uses a 1.0 kΩ resistor and a 100 nF capacitor. What is its cutoff frequency, in hertz?", "answer": 1590, "placeholder": "Enter a number" },
+        { "question": "When the output is taken across the capacitor of an RC circuit, the network acts as which type of filter?", "answer": ["low-pass", "low pass", "lowpass"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Tuning an RC Filter",
+        "description": "Adjust the resistance and capacitance to move the cutoff frequency and see how the transient time and the filtering band change together.",
+        "config": { "mode": "rc" },
+        "sliders": [
+          { "key": "resistance", "label": "Filter resistance", "min": 100, "max": 10000, "step": 100, "value": 1000, "unit": "Ω" },
+          { "key": "capacitance", "label": "Filter capacitance", "min": 10, "max": 470, "step": 10, "value": 100, "unit": "µF" }
+        ]
+      }
+    }
+  ]
+}

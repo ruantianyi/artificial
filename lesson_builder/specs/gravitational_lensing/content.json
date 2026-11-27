@@ -1,0 +1,286 @@
+{
+  "slug": "gravitational_lensing",
+  "title": "Gravitational Lensing",
+  "subtitle": "Bend light with curved spacetime to form Einstein rings, read microlensing light curves, compute magnification, and turn lensing into a dark-matter map.",
+  "heroLead": "Light Bent by Gravity",
+  "overview": "Trace how mass curves spacetime and turns distant galaxies into rings, arcs and multiple images. Derive the deflection angle and Einstein radius, read microlensing light curves, compute magnification, and reconstruct the dark-matter maps that lensing reveals.",
+  "sim": {
+    "type": "relativity",
+    "title": "Lens Lab: Curving Spacetime",
+    "description": "Change the ray offset, lens mass and source distance to see how the light-cone geometry and the bend scale respond.",
+    "config": { "mode": "spacetime" },
+    "sliders": [
+      { "key": "beta", "label": "Ray offset (β)", "min": 0.02, "max": 0.95, "step": 0.01, "value": 0.30, "unit": "" },
+      { "key": "mass", "label": "Lens mass (M)", "min": 0.1, "max": 10, "step": 0.1, "value": 1.0, "unit": "10¹¹ M☉" },
+      { "key": "distance", "label": "Source distance (D_S)", "min": 1.0, "max": 4.0, "step": 0.1, "value": 2.0, "unit": "Gpc" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Light Deflection in Curved Spacetime",
+      "paragraphs": [
+        "Isaac Newton treated light as a stream of corpuscles, so a passing mass should pull each one and bend its path by $2GM/(c^2b)$. Einstein's general relativity predicts exactly twice that angle, because both the curvature of space and the curvature of time guide the light. The factor of two became the decisive test: during the 1919 solar eclipse, Arthur Eddington's teams measured starlight displaced by about $1.75$ arcseconds near the Sun's limb, matching Einstein rather than Newton.",
+        "The deflection is largest for rays that graze the mass and falls as $1/b$, where $b$ is the <strong>impact parameter</strong>, the perpendicular distance between the light ray and the lens centre. For the Sun, $b=R_\\odot=6.96\\times10^8$ m gives $1.75$ arcseconds. A white dwarf is far more compact, so a ray passing only $6000$ km from its centre is bent by hundreds of arcseconds, and a galaxy can deflect a background source by tens of arcseconds across cosmological distances.",
+        "The effect is a <strong>lens</strong>, not a mirror: light is not focused to a point but redirected, so an observer sees the source displaced and often duplicated. Photons have no rest mass; they follow <strong>null geodesics</strong>, the straightest possible paths in curved spacetime. In the weak field the bending is small, so lensing can be computed by adding the deflection to an otherwise straight ray, which is why one formula describes radio waves, visible light and gamma rays alike."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Einstein's deflection angle",
+        "tex": "$$\\alpha=\\frac{4GM}{c^2 b}=\\frac{2R_s}{b},\\qquad R_s=\\frac{2GM}{c^2}$$",
+        "note": "$\\alpha$ is the deflection angle in radians, $M$ the lens mass, $b$ the impact parameter, $c$ the speed of light, and $R_s$ the Schwarzschild radius; the weak-field form holds when $b\\gg R_s$."
+      },
+      "figure": {
+        "caption": "A ray grazing a solar-mass lens with impact parameter b = 2 R☉ is deflected by α = 0.88″, twice the Newtonian corpuscular prediction, as the dashed true direction shows."
+      },
+      "example": {
+        "title": "Deflection by a white dwarf",
+        "problem": "A white dwarf has mass $1.4\\,M_\\odot$ and radius $6000\\,\\text{km}$. Find the deflection angle for light grazing its surface, using $GM_\\odot=1.327\\times10^{20}\\,\\text{m}^3/\\text{s}^2$ and $c=2.998\\times10^8\\,\\text{m/s}$, and express the answer in arcseconds.",
+        "steps": [
+          "Multiply the solar value by the mass ratio: $GM=1.4(1.327\\times10^{20})=1.858\\times10^{20}\\,\\text{m}^3/\\text{s}^2$.",
+          "Form the length scale: $4GM/c^2=4(1.858\\times10^{20})/(8.988\\times10^{16})=8.27\\times10^{3}\\,\\text{m}$.",
+          "Divide by the impact parameter: $\\alpha=8.27\\times10^3/6.0\\times10^6=1.38\\times10^{-3}$ rad.",
+          "Convert to arcseconds: $1.38\\times10^{-3}\\times206265=284$ arcseconds, about $4.7$ arcminutes."
+        ],
+        "result": "$\\alpha\\approx1.4\\times10^{-3}\\,\\text{rad}\\approx284''$, roughly $4.7'$."
+      },
+      "checks": [
+        {
+          "question": "Light grazes the Sun at an impact parameter of $2R_\\odot$. Using $1.75''$ at the limb, what is the deflection in arcseconds?",
+          "answer": 0.88,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "As the impact parameter b increases, does the deflection angle increase or decrease?",
+          "answer": ["decrease", "decreases", "shrink", "shrinks"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "The Einstein Ring",
+      "paragraphs": [
+        "When the lens, the source and the observer lie almost on one line, lensing does something striking: the image of the source is stretched around the lens into a complete circle. This is an <strong>Einstein ring</strong>. Its angular radius is set by the <strong>Einstein radius</strong> $\\theta_E$, the angle at which a ray from the source is bent exactly onto the observer's line of sight. Perfect alignment is rare, but partial rings and arcs are common.",
+        "For a point lens the geometry reduces to the <strong>lens equation</strong> $\\beta=\\theta-\\theta_E^2/\\theta$, where $\\beta$ is the true angular source position and $\\theta$ the image position. Solving the quadratic gives two images at $\\theta_\\pm=\\tfrac12(\\beta\\pm\\sqrt{\\beta^2+4\\theta_E^2})$. When $\\beta=0$ the two solutions merge into a ring of radius $\\theta_E$, and when $\\beta$ is small the ring breaks into a bright arc on one side and a fainter counter-image on the other.",
+        "The Einstein radius grows as the square root of the lens mass and depends on the distances through $D_{LS}/(D_LD_S)$. A solar-mass star halfway to a source at $8$ kpc produces a ring only about a milliarcsecond across, while a $10^{11}\\,M_\\odot$ galaxy at $1$ Gpc can produce a ring of nearly an arcsecond. Galaxy clusters, the most massive lenses, reach tens of arcseconds, which is why their rings and arcs are visible from the ground."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The Einstein radius",
+        "tex": "$$\\theta_E=\\sqrt{\\frac{4GM}{c^2}\\,\\frac{D_{LS}}{D_LD_S}},\\qquad \\beta=\\theta-\\frac{\\theta_E^2}{\\theta}$$",
+        "note": "$\\theta_E$ is the angular Einstein radius in radians, $M$ the lens mass, $D_L$, $D_S$ and $D_{LS}$ the observer–lens, observer–source and lens–source angular-diameter distances; $\\beta$ and $\\theta$ are source and image angles."
+      },
+      "figure": {
+        "caption": "With the source exactly behind a 10¹¹ M☉ lens at 1 Gpc, rays bent by θ_E = 0.64″ reach the observer from every direction, and the face-on view shows the resulting Einstein ring around the lens."
+      },
+      "example": {
+        "title": "The ring of a 10¹¹ M☉ galaxy",
+        "problem": "A galaxy of mass $1.0\\times10^{11}\\,M_\\odot$ lies at $D_L=1.0$ Gpc and lenses a source at $D_S=2.0$ Gpc. Using $M_\\odot=1.989\\times10^{30}\\,\\text{kg}$, find the Einstein radius in arcseconds.",
+        "steps": [
+          "Compute the mass scale: $4GM/c^2=4(6.674\\times10^{-11})(1.0\\times10^{11})(1.989\\times10^{30})/(8.988\\times10^{16})=5.91\\times10^{14}\\,\\text{m}$.",
+          "Form the distance factor: $D_{LS}/(D_LD_S)=1.0/[(1.0)(2.0)]\\,\\text{Gpc}^{-1}=0.50/3.086\\times10^{25}=1.62\\times10^{-26}\\,\\text{m}^{-1}$.",
+          "Multiply the two factors: $5.91\\times10^{14}\\times1.62\\times10^{-26}=9.57\\times10^{-12}$.",
+          "Take the square root and convert: $\\theta_E=3.09\\times10^{-6}$ rad $=0.64''$."
+        ],
+        "result": "$\\theta_E\\approx0.64''$ for a $10^{11}\\,M_\\odot$ lens at 1 Gpc with the source at 2 Gpc."
+      },
+      "checks": [
+        {
+          "question": "An Einstein ring has $\\theta_E=1.0''$. A source sits at $\\beta=0.5\\theta_E$. What is the angular position of the outer image, in arcseconds?",
+          "answer": 1.28,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What image appears when the source, lens and observer are perfectly aligned?",
+          "answer": ["einstein ring", "ring", "a ring"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: where the images form",
+        "description": "Gravitational image positions follow the same quadratic geometry as a thin lens, so move the source and change the focal length to watch the image position and magnification respond.",
+        "config": { "mode": "lens" },
+        "sliders": [
+          { "key": "objectDistance", "label": "Source distance (d_o)", "min": 5, "max": 100, "step": 1, "value": 40, "unit": "cm" },
+          { "key": "focalLength", "label": "Einstein focal length (f)", "min": 2, "max": 50, "step": 1, "value": 12, "unit": "cm" }
+        ]
+      }
+    },
+    {
+      "title": "Strong Lensing: Arcs, Multiple Images and Time Delays",
+      "paragraphs": [
+        "A point mass produces exactly two images of a background source, one outside the Einstein radius and one inside it, on opposite sides of the lens. For an <strong>extended source</strong> the two images are stretched into arcs, because different parts of the source are magnified by different amounts. When the lens is elliptical, as most galaxies are, the critical structure can split the source into four images, the familiar <strong>Einstein cross</strong> or quad configuration.",
+        "The boundaries where magnification formally diverges are the <strong>critical curves</strong> in the image plane and their counterparts, <strong>caustics</strong>, in the source plane. A point source crossing a caustic would become infinitely bright; a real source has finite size, so it brightens sharply and then fades. This is why giant arcs in galaxy clusters are broad and curved rather than infinitely thin, and why the arc width encodes the source's size.",
+        "Strong lenses also act as cosmic clocks. Light travelling along the two image paths covers different distances and crosses different potentials, so a variable source such as a quasar appears to flicker at two different times. The <strong>time delay</strong> between the images is proportional to the Hubble distance and inversely proportional to $H_0$, which makes lensed quasars an independent probe of the expansion rate of the universe."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Image positions for a point lens",
+        "tex": "$$\\theta_\\pm=\\frac{1}{2}\\left(\\beta\\pm\\sqrt{\\beta^2+4\\theta_E^2}\\right)$$",
+        "note": "$\\theta_+$ and $\\theta_-$ are the angular positions of the outer and inner images, $\\beta$ is the true source position, and $\\theta_E$ is the Einstein radius; the two images lie on opposite sides of the lens."
+      },
+      "figure": {
+        "caption": "A 30″ Einstein-radius cluster lens bends a background galaxy into a tangential arc outside the dashed critical curve, while a compact source nearby appears as two point images on opposite sides of the cluster."
+      },
+      "example": {
+        "title": "Locating the two images",
+        "problem": "A lens with $\\theta_E=1.0''$ images a source whose true position is $\\beta=0.6''$. Find the positions of both images and their angular separation.",
+        "steps": [
+          "Square the terms: $\\beta^2+4\\theta_E^2=0.6^2+4(1.0)^2=0.36+4.00=4.36$.",
+          "Take the root: $\\sqrt{4.36}=2.088$.",
+          "Outer image: $\\theta_+=(0.6+2.088)/2=1.344''$.",
+          "Inner image: $\\theta_-=(0.6-2.088)/2=-0.744''$.",
+          "Separation: $1.344-(-0.744)=2.088''$."
+        ],
+        "result": "Images at $+1.34''$ and $-0.74''$, separated by $2.09''$."
+      },
+      "checks": [
+        {
+          "question": "A point lens has $\\theta_E=1.5''$ and a source at $\\beta=0.75''$. What is the position of the outer image, in arcseconds?",
+          "answer": 1.92,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the curve in the image plane on which the magnification of a point source diverges?",
+          "answer": ["critical curve", "critical curves"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Microlensing",
+      "paragraphs": [
+        "<strong>Microlensing</strong> occurs when the lens is a compact object, such as a star, a brown dwarf or a planet, too small to resolve its images. The two images are separated by microarcseconds, far below any telescope's resolution, but their combined brightness still rises as the lens drifts across the line of sight. The result is a smooth, symmetric <strong>Paczyński light curve</strong> that brightens by a factor of a few and then returns to baseline.",
+        "The alignment is described by $u(t)=\\sqrt{u_0^2+(t-t_0)^2/t_E^2}$, where $u_0$ is the closest approach in Einstein radii and $t_E$ the Einstein crossing time. The amplification $A=(u^2+2)/(u\\sqrt{u^2+4})$ peaks at $u_0$ and tends to one far from the event. Because the bending is gravitational, the magnification is <strong>achromatic</strong>: it is the same at every wavelength, so the source's colour stays constant while it brightens.",
+        "Microlensing surveys monitor millions of stars toward the Galactic bulge. A planet orbiting the lens star adds a short, sharp anomaly when its own caustic crosses the source, revealing worlds too cold and too distant for other methods. The duration of an event scales as $\\sqrt{M}$, so a stellar-mass lens typically produces a peak lasting days to weeks, while a planet's signature may last only hours."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Microlensing light curve",
+        "tex": "$$u(t)=\\sqrt{u_0^2+\\frac{(t-t_0)^2}{t_E^2}},\\qquad A(u)=\\frac{u^2+2}{u\\sqrt{u^2+4}}$$",
+        "note": "$u$ is the projected separation in Einstein radii, $u_0$ the minimum separation, $t_0$ the time of closest approach, $t_E$ the Einstein crossing time, and $A$ the total flux magnification."
+      },
+      "figure": {
+        "caption": "A Paczyński light curve for u₀ = 0.30 and t_E = 20 days peaks at A = 3.44, falls to 1.31 one Einstein time later, and returns to the unlensed baseline A = 1 within about two t_E."
+      },
+      "example": {
+        "title": "Peak and tail of a microlensing event",
+        "problem": "A microlensing event has $u_0=0.30$ and $t_E=20$ days. Find the peak magnification and the magnification 20 days after closest approach.",
+        "steps": [
+          "At peak $u=u_0=0.30$, so $u^2+2=0.09+2=2.09$.",
+          "The square root is $\\sqrt{u^2+4}=\\sqrt{4.09}=2.022$, so the denominator is $0.30(2.022)=0.607$.",
+          "Peak: $A_{\\max}=2.09/0.607=3.44$.",
+          "One Einstein time later $u=\\sqrt{0.09+1}=1.044$, giving $A=(1.09+2)/(1.044\\sqrt{5.09})=3.09/2.355=1.31$."
+        ],
+        "result": "$A_{\\max}\\approx3.44$, falling to $A\\approx1.31$ one Einstein time later."
+      },
+      "checks": [
+        {
+          "question": "What is the peak magnification of a microlensing event with $u_0=1.0$?",
+          "answer": 1.34,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Microlensing brightening is independent of wavelength. What one-word term describes this property?",
+          "answer": ["achromatic"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: the shape of a microlensing peak",
+        "description": "Change the event width and peak time to see how a symmetric light curve broadens and how quickly it returns to baseline.",
+        "config": { "mode": "normal" },
+        "sliders": [
+          { "key": "mean", "label": "Peak time (t₀)", "min": -5, "max": 5, "step": 0.1, "value": 0, "unit": "days" },
+          { "key": "sd", "label": "Event width (t_E)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "days" }
+        ]
+      }
+    },
+    {
+      "title": "Magnification",
+      "paragraphs": [
+        "Lensing does not create light; it redistributes it. The surface brightness of a source is conserved, so magnification means the image covers a larger solid angle on the sky. For a point lens, the total magnification is $A=(u^2+2)/(u\\sqrt{u^2+4})$, which tends to one when the source is far from the lens and diverges as $u\\to0$. This is why a lens can make a distant galaxy visible that would otherwise be below a telescope's detection limit.",
+        "Each image has its own magnification, $\\mu_\\pm=\\tfrac12A\\pm\\tfrac12$. The outer image is always brighter and has positive parity; the inner image is fainter, inverted, and lies inside the Einstein radius. Their ratio is close to one when the source is far away, but grows rapidly near alignment, so measuring the flux ratio of the two images tests the lens model and can reveal small-scale structure in the lens galaxy.",
+        "Magnification also carries a subtle bias. Surveys that select lensed sources preferentially find events near the peak, where $A$ is large, so the observed distribution is skewed toward bright images. <strong>Finite-source effects</strong> soften the divergence at $u=0$: a source of finite angular size is magnified by a finite amount, and the shape of the light curve near the peak measures the source's radius relative to the Einstein radius."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Magnification of a point lens",
+        "tex": "$$\\mu_{\\text{tot}}=\\frac{u^2+2}{u\\sqrt{u^2+4}},\\qquad \\mu_\\pm=\\frac{u^2+2}{2u\\sqrt{u^2+4}}\\pm\\frac{1}{2}$$",
+        "note": "$\\mu_{\\text{tot}}$ is the total magnification, $\\mu_+$ and $\\mu_-$ the signed magnifications of the outer and inner images, and $u$ the source separation in Einstein radii; $|\\mu_+|+|\\mu_-|=\\mu_{\\text{tot}}$."
+      },
+      "figure": {
+        "caption": "Total point-lens magnification falls from 2.18 at u = 0.5 to 1.06 at u = 2.0, approaching the unlensed value of 1; the outer image is brighter than the inner image at every separation."
+      },
+      "example": {
+        "title": "Splitting the light between two images",
+        "problem": "For a point lens with source separation $u=0.50$, find the total magnification, the magnification of each image, and the flux ratio $|\\mu_+|/|\\mu_-|$.",
+        "steps": [
+          "Square the separation: $u^2=0.25$, so $u^2+2=2.25$ and $\\sqrt{u^2+4}=\\sqrt{4.25}=2.062$.",
+          "Total: the denominator is $0.50(2.062)=1.031$, so $\\mu_{\\text{tot}}=2.25/1.031=2.18$.",
+          "Split the totals: $\\mu_+=1.09+0.50=1.59$ and $|\\mu_-|=1.09-0.50=0.59$.",
+          "Form the ratio: $1.59/0.59=2.69$."
+        ],
+        "result": "$\\mu_{\\text{tot}}\\approx2.18$, with $\\mu_+\\approx1.59$ and $|\\mu_-|\\approx0.59$, a flux ratio of about $2.7$."
+      },
+      "checks": [
+        {
+          "question": "What is the total magnification for a point lens when the source lies at $u=2.0$ Einstein radii from the axis?",
+          "answer": 1.06,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which image of a point lens is brighter: the one outside the Einstein radius or the one inside it?",
+          "answer": ["outside", "outer", "outer image", "the outer image"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Mapping Dark Matter with Lensing",
+      "paragraphs": [
+        "Most of the mass in a galaxy cluster emits no light, so lensing is one of the few direct ways to map it. <strong>Weak lensing</strong> uses the small, coherent distortion of background galaxy shapes: each galaxy is slightly stretched tangentially around the cluster, and averaging thousands of shapes reveals a shear field even when no single galaxy looks visibly distorted. The shear traces the total mass, dark and baryonic alike.",
+        "The strength of the effect is set by the <strong>convergence</strong> $\\kappa=\\Sigma/\\Sigma_{\\text{crit}}$, where $\\Sigma$ is the projected surface mass density and $\\Sigma_{\\text{crit}}=c^2D_S/(4\\pi GD_LD_{LS})$ is the critical density for multiple images. The observable is the reduced shear $g=\\gamma/(1-\\kappa)$, and inverting the shear field with a Kaiser–Squires reconstruction produces a map of $\\kappa$ and therefore of the mass.",
+        "Such maps show that clusters contain several times more mass than their stars and gas can account for, and that the mass follows a smooth, extended profile rather than the clumpy distribution of galaxies. In the Bullet Cluster, lensing locates most of the mass ahead of the shocked gas, a strong argument for <strong>dark matter</strong>. Cosmic shear surveys now stack billions of galaxy shapes to constrain the dark-matter density and the growth of structure."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Convergence and critical surface density",
+        "tex": "$$\\kappa=\\frac{\\Sigma}{\\Sigma_{\\text{crit}}},\\qquad \\Sigma_{\\text{crit}}=\\frac{c^2D_S}{4\\pi GD_LD_{LS}},\\qquad g=\\frac{\\gamma}{1-\\kappa}$$",
+        "note": "$\\kappa$ is the convergence (projected density in units of the critical density), $\\Sigma$ the surface mass density, $\\gamma$ the shear, $g$ the reduced shear, and $D_L$, $D_S$, $D_{LS}$ the angular-diameter distances."
+      },
+      "figure": {
+        "caption": "Background galaxy images around a cluster are stretched tangentially, tracing a shear field whose reconstruction gives the convergence contours and a mass of 2.2×10¹⁴ M☉ inside θ_E = 30″."
+      },
+      "example": {
+        "title": "Weighing a cluster inside its Einstein radius",
+        "problem": "A galaxy cluster at $D_L=1.0$ Gpc lenses a source at $D_S=2.0$ Gpc with an Einstein radius $\\theta_E=30''$. Using $\\Sigma_{\\text{crit}}=6.95\\,\\text{kg/m}^2$, estimate the mass enclosed within the Einstein radius.",
+        "steps": [
+          "Convert the angle: $\\theta_E=30/206265=1.454\\times10^{-4}$ rad.",
+          "Physical radius: $R_E=\\theta_E D_L=(1.454\\times10^{-4})(3.086\\times10^{25})=4.49\\times10^{21}\\,\\text{m}$.",
+          "Area: $\\pi R_E^2=\\pi(4.49\\times10^{21})^2=6.33\\times10^{43}\\,\\text{m}^2$.",
+          "Mass: $M=\\Sigma_{\\text{crit}}\\pi R_E^2=(6.95)(6.33\\times10^{43})=4.40\\times10^{44}\\,\\text{kg}$.",
+          "Convert to solar masses: $4.40\\times10^{44}/1.989\\times10^{30}=2.21\\times10^{14}\\,M_\\odot$."
+        ],
+        "result": "$M(<\\theta_E)\\approx2.2\\times10^{14}\\,M_\\odot$, typical of a massive galaxy cluster."
+      },
+      "checks": [
+        {
+          "question": "For the same cluster, a lens with $\\theta_E=60''$ encloses how much mass, in units of $10^{14}\\,M_\\odot$? (Mass scales as $\\theta_E^2$.)",
+          "answer": 8.85,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which property of background galaxy images do weak-lensing surveys average to map dark matter?",
+          "answer": ["shape", "shapes", "ellipticity", "ellipticities", "shear"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: mass from a flat rotation curve",
+        "description": "Raise the halo mass and rotation speed to see how a flat rotation curve implies far more enclosed mass than the visible stars provide.",
+        "config": { "mode": "galaxy" },
+        "sliders": [
+          { "key": "centralMass", "label": "Halo mass", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "units" },
+          { "key": "speedFactor", "label": "Rotation speed", "min": 0.4, "max": 2.0, "step": 0.05, "value": 1.0, "unit": "×" }
+        ]
+      }
+    }
+  ]
+}

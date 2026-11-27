@@ -1,0 +1,223 @@
+{
+  "slug": "exponential_logarithmic",
+  "title": "Exponential & Logarithmic Functions",
+  "subtitle": "Master growth and decay, tame logarithms, and read the scales behind pH, earthquakes, sound, and compound interest with confidence.",
+  "heroLead": "The Mathematics of",
+  "overview": "Exponentials describe everything that multiplies: populations, investments, radioactive atoms, and epidemics. Their inverses, the logarithms, turn multiplication into addition and compress vast ranges onto readable scales. This lesson builds both functions from the ground up, derives the log laws, solves growth equations, and applies logarithmic scales and curve fitting to authentic scientific data.",
+  "sim": {
+    "type": "graph",
+    "title": "Growth Lab: Exponential Curves",
+    "description": "Change the initial value and base, then slide the sample point along the curve to read off values.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Initial value (a)", "min": 0.5, "max": 5, "step": 0.5, "value": 1, "unit": "units" },
+      { "key": "b", "label": "Base (b)", "min": 0.2, "max": 3, "step": 0.1, "value": 2, "unit": "" },
+      { "key": "x0", "label": "Sample point (x0)", "min": 0, "max": 5, "step": 0.25, "value": 2, "unit": "units" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Exponential Functions: Repeated Multiplication",
+      "paragraphs": [
+        "An exponential function has the form $f(x)=a\\cdot b^x$, where the <strong>base</strong> $b$ is a positive constant different from 1 and the variable sits in the exponent. Because each unit increase in $x$ multiplies the output by $b$, the function grows by a constant factor rather than a constant amount. When $b>1$ the graph rises ever more steeply, while $0<b<1$ produces decay toward zero.",
+        "The parameter $a=f(0)$ is the <strong>initial value</strong>, the height where the curve crosses the $y$-axis. Changing $a$ stretches the graph vertically without altering its shape, since $a$ simply scales every output. A useful comparison is $2^x$ against $3^x$: both pass through $(0,1)$, but the larger base climbs faster for positive $x$ and hugs the axis more tightly for negative $x$.",
+        "Every exponential with $a>0$ stays positive and has the $x$-axis as a horizontal <strong>asymptote</strong> on one side. For growth ($b>1$) the left tail approaches zero while the right side explodes; for decay the picture is mirrored. This one-sided flattening distinguishes exponentials from polynomials, which eventually cross any horizontal line, and it explains why exponential models saturate detectors or vanish below measurement thresholds."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Exponential form and exponent laws",
+        "tex": "$$f(x)=a\\cdot b^x,\\qquad b^m\\cdot b^n=b^{m+n},\\quad (b^m)^n=b^{mn},\\quad b^{-n}=1/b^n$$",
+        "note": "$a$ is the initial value $f(0)$, $b>0$ with $b\\ne 1$ is the base, and the laws hold for all real exponents $m$ and $n$."
+      },
+      "figure": { "caption": "Exponential curves with base 2, 3, and 1/2: growth curves rise through (0, 1) while the decay curve falls, and all three flatten toward the horizontal asymptote y = 0." },
+      "example": {
+        "title": "Bacteria doubling every 40 minutes",
+        "problem": "A culture starts with $500$ bacteria and doubles every $40$ minutes. How many bacteria are present after $3$ hours of uninterrupted growth?",
+        "steps": [
+          "Convert the time: $3\\,\\text{h}=180\\,\\text{min}$, which is $180/40=4.5$ doubling periods.",
+          "Write the model $N(t)=500\\cdot 2^{t/40}$ with $t$ in minutes, so $N(180)=500\\cdot 2^{4.5}$.",
+          "Evaluate $2^{4.5}=2^4\\cdot\\sqrt{2}=16\\times 1.4142=22.627$.",
+          "Multiply: $N=500\\times 22.627=11\\,314$, about $1.1\\times 10^4$ bacteria."
+        ],
+        "result": "$N\\approx 1.13\\times 10^4$ bacteria after $3$ hours."
+      },
+      "checks": [
+        { "question": "If $g(x)=3\\cdot 2^x$, what is $g(4)$?", "answer": 48, "placeholder": "Enter a number" },
+        { "question": "Does $f(x)=5\\cdot(0.7)^x$ describe growth or decay?", "answer": ["decay"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Number e and Continuous Growth",
+      "paragraphs": [
+        "Many natural processes grow continuously rather than in discrete steps, and their mathematics converges on a special base called <strong>Euler's number</strong>, $e\\approx 2.71828$. Compounding $100\\%$ annual interest $n$ times per year gives $(1+1/n)^n$, and as $n$ grows without bound this expression approaches $e$. The number $e$ is irrational, like $\\pi$, and it appears wherever change is proportional to the current amount.",
+        "Continuous growth is written $A(t)=A_0 e^{kt}$, where $A_0$ is the starting amount and the <strong>continuous rate</strong> $k$ has units of per unit time. Positive $k$ means growth and negative $k$ means decay, with larger $|k|$ giving faster change. The same curve can be written with any base, since $e^{kt}=(e^k)^t$, so $k=\\ln b$ converts a per-period factor $b$ into its continuous equivalent.",
+        "The function $e^x$ is its own derivative, $d(e^x)/dx=e^x$, which is why it dominates calculus and differential equations. Any quantity whose rate of change equals a constant multiple of itself, $dy/dt=ky$, must follow an exponential with base $e$. Bank accounts with continuous compounding, uninhibited bacterial colonies, and cooling objects all obey this rule, differing only in their values of $A_0$ and $k$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Continuous growth and the number e",
+        "tex": "$$A(t)=A_0e^{kt},\\qquad e=\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n,\\qquad \\frac{d}{dx}e^x=e^x$$",
+        "note": "$A_0$ is the initial amount, $k$ the continuous rate per unit time, $t$ the elapsed time, and $e\\approx 2.71828$."
+      },
+      "figure": { "caption": "Yearly compounding (1 + 1/n)^n for n = 1, 2, 4, 12, and 365 rises from 2.0 toward the dashed line e = 2.71828, the limit of continuous growth." },
+      "example": {
+        "title": "Continuous compounding at 4 percent",
+        "problem": "A bank account holds $\\$2000$ at a nominal rate of $4\\%$ per year, compounded continuously. What is the balance after $5$ years?",
+        "steps": [
+          "Use $A=Pe^{rt}$ with $P=2000$, $r=0.04$ per year, and $t=5$ years.",
+          "Compute the exponent: $rt=0.04\\times 5=0.20$.",
+          "Evaluate $e^{0.20}\\approx 1.22140$.",
+          "Multiply: $A=2000\\times 1.22140=2442.80$ dollars."
+        ],
+        "result": "About $\\$2442.80$ after $5$ years."
+      },
+      "checks": [
+        { "question": "If $A(t)=50e^{0.1t}$ grams with $t$ in hours, what is $A(0)$ in grams?", "answer": 50, "placeholder": "Enter a number" },
+        { "question": "Is the continuous rate $k$ positive or negative for a decaying quantity?", "answer": ["negative"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: base controls steepness",
+        "description": "Change the base to compare slow growth, fast growth, and decay on the same axes.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Initial value (a)", "min": 0.5, "max": 5, "step": 0.5, "value": 1, "unit": "units" },
+          { "key": "b", "label": "Base (b)", "min": 0.2, "max": 3, "step": 0.1, "value": 2, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Logarithms: The Inverse of Exponentials",
+      "paragraphs": [
+        "A <strong>logarithm</strong> answers the question 'to what power must the base be raised to get this number?' Formally, $\\log_b x=y$ means exactly $b^y=x$, with $b>0$, $b\\ne 1$, and $x>0$. Since exponentials and logarithms undo each other, $b^{\\log_b x}=x$ and $\\log_b(b^y)=y$, making them inverse functions whose graphs mirror across the line $y=x$.",
+        "Three bases dominate practice: the <strong>common logarithm</strong> $\\log_{10}$, the <strong>natural logarithm</strong> $\\ln=\\log_e$, and the binary logarithm $\\log_2$ used in computing. Scientists write $\\log x$ for base 10 and $\\ln x$ for base $e$, so $\\log 1000=3$ while $\\ln e^2=2$. Every logarithm grows extremely slowly, which is precisely why logarithmic scales can display quantities spanning many orders of magnitude.",
+        "The domain of any logarithm is the positive real numbers, because a positive base raised to a real power can never produce zero or a negative value. Its graph crosses the $x$-axis at $(1,0)$, climbs steeply just right of zero, and flattens as $x$ increases. The vertical line $x=0$ is an <strong>asymptote</strong>: as $x$ approaches zero from the right, $\\log_b x$ dives toward negative infinity for every base $b>1$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Logarithms undo exponentials",
+        "tex": "$$\\log_b x=y\\iff b^y=x,\\qquad b^{\\log_b x}=x,\\qquad \\log_b(b^y)=y$$",
+        "note": "The base satisfies $b>0$ with $b\\ne 1$, the argument satisfies $x>0$, and $\\ln x$ denotes $\\log_e x$."
+      },
+      "figure": { "caption": "The curves y = 2^x and y = log2 x mirror each other across the dashed line y = x, swapping the points (2, 4) and (4, 2), with x = 0 as the logarithm asymptote." },
+      "example": {
+        "title": "Reading powers as logarithms",
+        "problem": "A $1\\,\\text{GB}$ memory chip stores $2^{30}$ bytes. Write the exponent $30$ as a logarithm, then evaluate $\\log_{10} 100000$ and $\\ln(e^{2.5})$.",
+        "steps": [
+          "Since $2^{30}$ bytes means $2$ raised to the $30$, the exponent is $\\log_2(2^{30})=30$.",
+          "$100000=10^5$, so $\\log_{10} 100000=5$.",
+          "$\\ln(e^{2.5})=2.5$ because the natural log undoes the base-$e$ exponential."
+        ],
+        "result": "$\\log_2(2^{30})=30$, $\\log_{10} 100000=5$, and $\\ln(e^{2.5})=2.5$."
+      },
+      "checks": [
+        { "question": "What is $\\log_{10} 100000$?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Are exponentials and logarithms with the same base inverse functions?", "answer": ["yes"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "Logarithm Laws and Equation Solving",
+      "paragraphs": [
+        "Logarithm laws convert multiplication into addition, which is how slide rules and early astronomers tamed enormous products. The <strong>product law</strong> states $\\log_b(MN)=\\log_b M+\\log_b N$: the log of a product is the sum of the logs. It follows directly from exponent addition, since $b^{m+n}=b^m\\cdot b^n$, and it reduces multiplying large numbers to the easier job of adding their logarithms.",
+        "Two companion rules complete the set: the <strong>quotient law</strong> $\\log_b(M/N)=\\log_b M-\\log_b N$ and the <strong>power law</strong> $\\log_b(M^p)=p\\log_b M$. The power law is the workhorse for solving exponential equations, because taking logs of both sides pulls the unknown exponent down into a product. A frequent error is splitting the log of a sum, so remember that $\\log_b(M+N)$ cannot be simplified into $\\log_b M+\\log_b N$.",
+        "The <strong>change-of-base formula</strong>, $\\log_b x=\\ln x/\\ln b$, lets any calculator evaluate any logarithm using only the natural log key. Combined with the power law, it cracks equations like $5\\cdot 3^t=200$: divide by 5, take logs, and isolate $t=\\ln 40/\\ln 3\\approx 3.36$. Always check every candidate against the domain, since exponentiating a logarithmic equation can produce values that force an original argument to be zero or negative."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Product, quotient, power, and change of base",
+        "tex": "$$\\log_b(MN)=\\log_b M+\\log_b N,\\quad \\log_b(M/N)=\\log_b M-\\log_b N,\\quad \\log_b(M^p)=p\\log_b M,\\quad \\log_b x=\\frac{\\ln x}{\\ln b}$$",
+        "note": "$M>0$ and $N>0$ are the arguments, $p$ is any real exponent, and the base satisfies $b>0$ with $b\\ne 1$."
+      },
+      "figure": { "caption": "Iodine-131 decay A = 120(1/2)^(t/8): the activity falls from 120 MBq through 60 and 30 MBq to 15 MBq after 24 days, exactly three half-lives of 8 days." },
+      "example": {
+        "title": "Iodine-131 decay timing",
+        "problem": "Iodine-131 has a half-life of $8.0$ days. A hospital receives a $120\\,\\text{MBq}$ sample. After how many days will only $15\\,\\text{MBq}$ remain?",
+        "steps": [
+          "Write $A(t)=120\\cdot(1/2)^{t/8}$ with $t$ in days and set it equal to $15$.",
+          "Divide by $120$: $(1/2)^{t/8}=15/120=0.125=1/8$.",
+          "Since $1/8=(1/2)^3$, matching exponents gives $t/8=3$.",
+          "Hence $t=24$ days, which is three half-lives."
+        ],
+        "result": "$t=24$ days."
+      },
+      "checks": [
+        { "question": "Solve $2^t=64$. What is $t$?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Can $\\log(M+N)$ be split into $\\log M+\\log N$?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: log base and scale",
+        "description": "Change the logarithm base and vertical scale to see why base 10 suits wide ranges and base e suits calculus.",
+        "config": { "mode": "log" },
+        "sliders": [
+          { "key": "a", "label": "Vertical scale (a)", "min": 0.5, "max": 5, "step": 0.5, "value": 1, "unit": "units" },
+          { "key": "b", "label": "Log base (b)", "min": 1.5, "max": 10, "step": 0.5, "value": 10, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Logarithmic Scales: pH, Decibels, and Magnitude",
+      "paragraphs": [
+        "When data span many powers of ten, a <strong>logarithmic scale</strong> plots the logarithm instead of the raw value, so each equal step multiplies rather than adds. On a base-10 log axis, the marks 1, 10, 100, and 1000 sit evenly spaced, compressing four orders of magnitude into a readable strip. Astronomers, microbiologists, and engineers all rely on this compression to show tiny and gigantic measurements on one graph.",
+        "Three famous scales put this idea to work: $\\text{pH}=-\\log_{10}[H^+]$, sound level $\\beta=10\\log_{10}(I/I_0)$ in <strong>decibels</strong>, and earthquake <strong>magnitude</strong>, where each whole number means roughly 32 times the energy. A solution with pH 3 is ten times as acidic as one with pH 4, and a whisper at 30 dB carries a thousand times the intensity of the hearing threshold. Adding on a log scale always means multiplying the underlying quantity.",
+        "A <strong>semi-log plot</strong> uses a logarithmic vertical axis with a linear horizontal one, and it turns any exponential $y=a\\cdot b^x$ into a straight line. The slope of that line reveals the growth factor, which is how scientists test whether an outbreak or a culture is truly growing exponentially. If the semi-log points curve instead of lining up, the growth factor itself is changing, and a richer model such as the logistic curve is needed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · pH, decibels, and semi-log linearization",
+        "tex": "$$\\text{pH}=-\\log_{10}[H^+],\\qquad \\beta=10\\log_{10}\\frac{I}{I_0},\\qquad \\log_{10} y=\\log_{10} a+x\\log_{10} b$$",
+        "note": "$[H^+]$ is the hydrogen-ion concentration in mol/L, $I/I_0$ the intensity ratio with $I_0=10^{-12}\\,\\text{W/m}^2$, and the last identity linearizes $y=a\\cdot b^x$."
+      },
+      "figure": { "caption": "The pH scale from 0 to 14 with battery acid, lemon juice, coffee, pure water, soap, and bleach marked: each step multiplies hydrogen-ion concentration tenfold." },
+      "example": {
+        "title": "Lemon juice versus coffee",
+        "problem": "Lemon juice has pH $2.0$ and coffee has pH $5.0$. How many times greater is the hydrogen-ion concentration of the lemon juice?",
+        "steps": [
+          "From $\\text{pH}=-\\log_{10}[H^+]$, invert to $[H^+]=10^{-\\text{pH}}$ mol/L.",
+          "Lemon juice: $[H^+]=10^{-2.0}=1.0\\times 10^{-2}\\,\\text{mol/L}$.",
+          "Coffee: $[H^+]=10^{-5.0}=1.0\\times 10^{-5}\\,\\text{mol/L}$.",
+          "Ratio: $10^{-2}/10^{-5}=10^3=1000$."
+        ],
+        "result": "The lemon juice is $1000$ times as concentrated in $H^+$ ions."
+      },
+      "checks": [
+        { "question": "A solution has $[H^+]=1.0\\times 10^{-4}\\,\\text{mol/L}$. What is its pH?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "On a semi-log plot, what shape does a pure exponential trace?", "answer": ["line", "straight line", "linear"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Modeling Growth, Decay, and Limits",
+      "paragraphs": [
+        "Real modeling starts by choosing between discrete compounding, $P_n=P_0(1+r)^n$, and the continuous form $P(t)=P_0e^{kt}$, then fitting the parameters to data. The <strong>doubling time</strong> $T_2=\\ln 2/k$ and <strong>half-life</strong> $T_{1/2}=\\ln 2/\\lambda$ summarize any exponential in a single intuitive number. Given two measurements, their ratio determines the rate: $k=\\ln(P_2/P_1)/(t_2-t_1)$, after which the model can extrapolate or interpolate.",
+        "Nothing grows exponentially forever, because resources run out and crowding slows reproduction. The <strong>logistic model</strong>, $P(t)=K/(1+Ae^{-rt})$, fixes this by bending the curve toward a <strong>carrying capacity</strong> $K$. Early on, when $P$ is tiny compared with $K$, the population grows almost exponentially; near $K$ the factor $(1-P/K)$ chokes growth to zero, producing the famous S-shaped curve of epidemics and technology adoption.",
+        "Fitting an exponential to data is easiest after taking logarithms, since $\\ln P=\\ln P_0+kt$ is linear in $t$. Plotting $\\ln P$ against time and reading the slope gives $k$ directly, a technique called <strong>log-linear regression</strong> that spreads errors evenly across orders of magnitude. Residual checks then decide whether the exponential fits: random scatter around the line supports it, while systematic curvature calls for a logistic or multi-stage model instead."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Doubling time, half-life, and the logistic curve",
+        "tex": "$$T_2=\\frac{\\ln 2}{k},\\qquad T_{1/2}=\\frac{\\ln 2}{\\lambda},\\qquad P(t)=\\frac{K}{1+Ae^{-rt}}$$",
+        "note": "$k$ is the continuous growth rate, $\\lambda>0$ the decay constant, $K$ the carrying capacity, $r$ the logistic growth rate, and $A=(K-P_0)/P_0$."
+      },
+      "figure": { "caption": "Exponential growth P = 10e^(0.5t) races upward without bound while the logistic curve with K = 200 bends into an S-shape that levels at carrying capacity." },
+      "example": {
+        "title": "A rumor spreading logistically",
+        "problem": "A rumor spreads through a school of $1200$ students with logistic rate $r=0.8$ per day, starting from $P_0=10$ students. Predict the number of students who have heard it after $5$ days.",
+        "steps": [
+          "Compute $A=(K-P_0)/P_0=(1200-10)/10=119$.",
+          "Write $P(t)=1200/(1+119e^{-0.8t})$ with $t$ in days.",
+          "At $t=5$: $e^{-0.8\\times 5}=e^{-4.0}\\approx 0.01832$.",
+          "Then $P(5)=1200/(1+119\\times 0.01832)=1200/3.1796\\approx 377$."
+        ],
+        "result": "About $377$ students after $5$ days."
+      },
+      "checks": [
+        { "question": "A culture grows continuously at $k=0.0693$ per hour. What is its doubling time in hours?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What letter denotes the carrying capacity in the logistic model?", "answer": ["k"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: growth factor and horizon",
+        "description": "Raise the growth factor and move the time horizon to compare short-term explosion with long-term limits.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "b", "label": "Growth factor (b)", "min": 0.5, "max": 3, "step": 0.1, "value": 1.5, "unit": "" },
+          { "key": "x0", "label": "Time horizon (x0)", "min": 0, "max": 10, "step": 0.5, "value": 4, "unit": "time units" }
+        ]
+      }
+    }
+  ]
+}

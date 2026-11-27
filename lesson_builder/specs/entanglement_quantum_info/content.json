@@ -1,0 +1,224 @@
+{
+  "slug": "entanglement_quantum_info",
+  "title": "Entanglement & Quantum Information",
+  "subtitle": "Master qubits, superposition, and entanglement, test reality with Bell inequalities, and see how teleportation and quantum keys turn quantum weirdness into working technology.",
+  "heroLead": "The Power of",
+  "overview": "Entanglement links distant particles so strongly that measuring one instantly fixes the other. This lesson builds qubits and superpositions, derives the Bell states, proves no local hidden-variable theory can match quantum predictions, constructs entanglement with gates, and applies it to superdense coding, quantum cryptography, and teleportation.",
+  "sim": {
+    "type": "quantum",
+    "title": "Qubit Lab: Energy Levels of a Two-Level System",
+    "description": "Change the level index, photon energy, and well width to explore how a confined quantum system becomes an addressable qubit.",
+    "config": { "mode": "levels" },
+    "sliders": [
+      { "key": "n", "label": "Level index (n)", "min": 1, "max": 4, "step": 1, "value": 2, "unit": "level" },
+      { "key": "photonEnergy", "label": "Photon energy", "min": 0.5, "max": 10, "step": 0.5, "value": 3, "unit": "eV" },
+      { "key": "wellWidth", "label": "Well width", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "nm" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Qubit: Superposition and Measurement",
+      "paragraphs": [
+        "A classical bit is always 0 or 1, but a <strong>qubit</strong> can exist in a superposition of both values at once. Its general state is $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, where the amplitudes $\\alpha$ and $\\beta$ are complex numbers. The kets $|0\\rangle$ and $|1\\rangle$ form the computational basis, realized physically as the ground and excited states of an atom or the down and up states of an electron spin.",
+        "The <strong>Born rule</strong> connects amplitudes to observable outcomes: measuring the qubit yields 0 with probability $P(0) = |\\alpha|^2$ and 1 with probability $P(1) = |\\beta|^2$. Because exactly one outcome must occur, valid states satisfy the normalization condition $|\\alpha|^2 + |\\beta|^2 = 1$. Measurement is not passive; it collapses the superposition onto the observed basis state, erasing the original amplitudes.",
+        "Superposition states such as $|+\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2}$ give perfectly random 50/50 results in the computational basis, yet they are completely definite states. The relative phase between amplitudes matters: $|-\\rangle = (|0\\rangle - |1\\rangle)/\\sqrt{2}$ also yields 50/50 outcomes but behaves differently in interference experiments. Every single-qubit state can be pictured as a point on the <strong>Bloch sphere</strong>, with $|0\\rangle$ at the north pole and $|1\\rangle$ at the south pole."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Qubit state, normalization, and the Born rule",
+        "tex": "$$|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle, \\qquad |\\alpha|^2 + |\\beta|^2 = 1, \\qquad P(0) = |\\alpha|^2,\\ P(1) = |\\beta|^2$$",
+        "note": "$|\\psi\\rangle$ is the qubit state, $\\alpha$ and $\\beta$ are its complex amplitudes in the computational basis $|0\\rangle$ and $|1\\rangle$, and $P(0)$ and $P(1)$ are the measurement probabilities."
+      },
+      "figure": { "caption": "A Bloch sphere showing the state vector for amplitudes 0.6 and 0.8, with a bar chart giving the Born-rule probabilities P(0) = 0.36 and P(1) = 0.64." },
+      "example": {
+        "title": "Born-rule probabilities for a biased superposition",
+        "problem": "A qubit is prepared in the state $|\\psi\\rangle = 0.6|0\\rangle + 0.8|1\\rangle$. What are the measurement probabilities, and how many zeros do you expect in 1000 repeated measurements?",
+        "steps": [
+          "Check normalization: $|\\alpha|^2 + |\\beta|^2 = 0.36 + 0.64 = 1.00$, so the state is valid.",
+          "Apply the Born rule: $P(0) = |0.6|^2 = 0.36$ and $P(1) = |0.8|^2 = 0.64$.",
+          "For $N = 1000$ identical preparations, the expected counts are $N \\times P$: $1000 \\times 0.36 = 360$ zeros and $1000 \\times 0.64 = 640$ ones.",
+          "The statistical fluctuation is about $\\sqrt{NP(0)P(1)} = \\sqrt{1000 \\times 0.36 \\times 0.64} \\approx 15$, so a typical run gives $360 \\pm 15$ zeros."
+        ],
+        "result": "$P(0) = 0.36$ and $P(1) = 0.64$, giving about 360 zeros and 640 ones in 1000 shots."
+      },
+      "checks": [
+        { "question": "A qubit has amplitude magnitudes $|\\alpha| = 0.6$ and $|\\beta| = 0.8$. In 500 measurements, how many zeros do you expect?", "answer": 180, "placeholder": "Enter a number" },
+        { "question": "After a measurement yields 0, the qubit is left in state $|0\\rangle$. What one word describes this change of the state?", "answer": ["collapse", "projection"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Entanglement and the Bell States",
+      "paragraphs": [
+        "Two qubits live in a four-dimensional space spanned by $|00\\rangle$, $|01\\rangle$, $|10\\rangle$, and $|11\\rangle$. Some two-qubit states factor into independent single-qubit states, but others cannot be written as a product no matter how hard you try. Such non-factorizable states are called <strong>entangled</strong>, and the four <strong>Bell states</strong>, such as $|\\Phi^+\\rangle = (|00\\rangle + |11\\rangle)/\\sqrt{2}$, are the most important examples.",
+        "Measure both qubits of $|\\Phi^+\\rangle$ in the computational basis and the outcomes are perfectly correlated: you get 00 half the time and 11 half the time, never 01 or 10. Yet each qubit alone looks completely random, with $P(0) = P(1) = 1/2$ no matter what anyone does to the other qubit. The information lives in the correlations between the qubits, not in either qubit by itself.",
+        "Entangled pairs are routinely created in laboratories by parametric down-conversion, in which one ultraviolet photon splits into two lower-energy photons with linked polarizations. Sources aboard satellites have distributed entanglement over 1200 km, and ion traps hold entangled pairs steady for minutes. Because the correlations survive any separation, entanglement is treated as a consumable resource, measured in <strong>ebits</strong>, that powers teleportation and quantum cryptography."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Bell state and its correlations",
+        "tex": "$$|\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}, \\qquad P(00) = P(11) = \\frac{1}{2},\\ P(01) = P(10) = 0$$",
+        "note": "$|\\Phi^+\\rangle$ is one of the four maximally entangled Bell states of two qubits, and the probabilities are for joint measurement in the computational basis."
+      },
+      "figure": { "caption": "An entanglement source sending one photon to Alice and one to Bob, with a coincidence table showing 50 percent 00, 50 percent 11, and zero mixed outcomes." },
+      "example": {
+        "title": "Coincidence counts from a Bell pair",
+        "problem": "A source emits 1200 photon pairs in the state $|\\Phi^+\\rangle$. Alice and Bob each measure polarization in the computational basis. How many 00, 11, 01, and 10 events do they expect?",
+        "steps": [
+          "The Born rule gives $P(00) = |1/\\sqrt{2}|^2 = 1/2$ and likewise $P(11) = 1/2$, while the 01 and 10 amplitudes are zero.",
+          "Multiply by the number of pairs: $1200 \\times 1/2 = 600$ events each of type 00 and 11.",
+          "The mixed outcomes have probability zero, so $1200 \\times 0 = 0$ events of type 01 or 10 are expected.",
+          "The correlation $E = P(\\text{same}) - P(\\text{different}) = 1.0 - 0 = 1.0$ confirms perfect agreement."
+        ],
+        "result": "About 600 events of 00 and 600 of 11, with essentially no 01 or 10 events."
+      },
+      "checks": [
+        { "question": "800 pairs in state $|\\Phi^+\\rangle$ are measured in the computational basis. How many 00 outcomes are expected?", "answer": 400, "placeholder": "Enter a number" },
+        { "question": "A two-qubit state that cannot be written as a product of single-qubit states is called what?", "answer": ["entangled", "entanglement"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: Bell-pair measurement statistics",
+        "description": "Measure one qubit from many Bell pairs and watch the 50/50 split between 0 and 1 emerge as you raise the number of shots.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Number of pairs", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "pairs" },
+          { "key": "p", "label": "Probability of 0", "min": 0, "max": 1, "step": 0.05, "value": 0.5, "unit": "fraction" }
+        ]
+      }
+    },
+    {
+      "title": "Bell Inequalities: Ruling Out Local Realism",
+      "paragraphs": [
+        "Einstein, Podolsky, and Rosen argued that quantum mechanics must be incomplete, suggesting hidden variables carried by each particle determine every outcome in advance. Bell turned this philosophy into a testable prediction by deriving inequalities that every <strong>local realistic</strong> theory must obey. Locality means no influence travels faster than light, while realism means measurement reveals pre-existing properties.",
+        "The most used version is the <strong>CHSH inequality</strong>: with two detector settings $a$ and $a'$ for Alice and $b$ and $b'$ for Bob, the combination $S = |E(a,b) - E(a,b') + E(a',b) + E(a',b')|$ of correlation functions can never exceed 2 in any local theory. Quantum mechanics predicts $S = 2\\sqrt{2} \\approx 2.83$ for a Bell state with well-chosen angles, well above the classical ceiling. Experiments therefore just count coincidences at four setting pairs and compute one number.",
+        "Aspect's 1982 experiment first showed the violation with rapidly switched analyzers, and loophole-free tests in 2015 closed the detection and communication loopholes simultaneously. The verdict is decisive: nature cannot be both local and realistic. Importantly, the violation enables no faster-than-light messaging, because each observer's local outcomes remain perfectly random whatever the distant setting."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · CHSH inequality and the quantum violation",
+        "tex": "$$S = |E(a,b) - E(a,b') + E(a',b) + E(a',b')| \\le 2,\\qquad S_{\\mathrm{QM}} = 2\\sqrt{2} \\approx 2.83$$",
+        "note": "$E(a,b)$ is the correlation between outcomes at Alice's setting $a$ and Bob's setting $b$, the bound 2 holds for all local realistic theories, and quantum mechanics reaches $2\\sqrt{2}$ with a Bell state."
+      },
+      "figure": { "caption": "Polarizer wheels showing the optimal CHSH angles a = 0, a' = 45, b = 22.5, b' = 67.5 degrees, beside bars comparing the classical bound S = 2 with the quantum value S = 2.83." },
+      "example": {
+        "title": "Computing S for the optimal angles",
+        "problem": "For photon polarization the quantum correlation is $E = -\\cos(2(a-b))$ with angles in degrees. Using $a = 0$, $a' = 45$, $b = 22.5$, and $b' = 67.5$, compute the CHSH value $S$.",
+        "steps": [
+          "$E(a,b) = -\\cos(2(0 - 22.5)) = -\\cos(-45) = -0.7071$.",
+          "$E(a,b') = -\\cos(2(0 - 67.5)) = -\\cos(-135) = +0.7071$.",
+          "$E(a',b) = -\\cos(2(45 - 22.5)) = -\\cos(45) = -0.7071$ and $E(a',b') = -\\cos(2(45 - 67.5)) = -\\cos(-45) = -0.7071$.",
+          "$S = |-0.7071 - 0.7071 - 0.7071 - 0.7071| = 2.828$, which exceeds the classical bound of 2."
+        ],
+        "result": "$S = 2\\sqrt{2} \\approx 2.83$, a clear violation of the CHSH inequality."
+      },
+      "checks": [
+        { "question": "What is the largest CHSH value $S$ allowed by any local realistic theory?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Bell's theorem rules out theories that are both local and what?", "answer": ["realistic", "realist", "realism"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Quantum Gates: Building and Rotating Qubits",
+      "paragraphs": [
+        "Quantum computations are built from <strong>quantum gates</strong>, unitary operations that rotate qubit states reversibly. The Hadamard gate $H$ turns basis states into superpositions, with $H|0\\rangle = |+\\rangle$ and $H|1\\rangle = |-\\rangle$, while the Pauli $X$ gate flips $|0\\rangle$ and $|1\\rangle$ like a classical NOT. Because every gate is a rotation, no information is erased and every computation can be run backward.",
+        "Entanglement needs a two-qubit gate, and the workhorse is the controlled-NOT or <strong>CNOT</strong>, which flips the target qubit only when the control qubit is 1. Starting from $|00\\rangle$, a Hadamard on the first qubit gives $(|00\\rangle + |10\\rangle)/\\sqrt{2}$, and the CNOT then flips the second bit of the second term, producing $|\\Phi^+\\rangle = (|00\\rangle + |11\\rangle)/\\sqrt{2}$. This two-gate circuit is the standard Bell-state factory.",
+        "Single-qubit rotations plus one entangling gate form a universal set, meaning any quantum computation can be assembled from them. Real hardware implements gates with microwave pulses on superconducting circuits or laser pulses on trapped ions, reaching fidelities above 99.9 percent for single-qubit operations. Tracking how errors accumulate across deep circuits is the central challenge of building useful quantum computers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hadamard and CNOT build a Bell state",
+        "tex": "$$H|0\\rangle = \\frac{|0\\rangle + |1\\rangle}{\\sqrt{2}},\\qquad \\mathrm{CNOT}(H\\otimes I)|00\\rangle = |\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}$$",
+        "note": "$H$ is the Hadamard gate, $I$ is the single-qubit identity, $\\otimes$ denotes the tensor product of the two qubits, and CNOT flips the second qubit exactly when the first is $|1\\rangle$."
+      },
+      "figure": { "caption": "A two-wire quantum circuit with a Hadamard gate and a CNOT gate turning input 00 into the Bell state, with the state after each gate labeled." },
+      "example": {
+        "title": "Following the Bell-state circuit by hand",
+        "problem": "Start with $|00\\rangle$. Apply $H$ to the first qubit, then CNOT with the first qubit as control. What is the state after each step, and what is the probability of measuring 0 on the first qubit at the end?",
+        "steps": [
+          "After the Hadamard: $(H\\otimes I)|00\\rangle = (|0\\rangle + |1\\rangle)|0\\rangle/\\sqrt{2} = (|00\\rangle + |10\\rangle)/\\sqrt{2}$.",
+          "The CNOT flips the target when the control is 1, so $|10\\rangle$ becomes $|11\\rangle$ while $|00\\rangle$ is unchanged.",
+          "Final state: $(|00\\rangle + |11\\rangle)/\\sqrt{2} = |\\Phi^+\\rangle$, exactly the Bell state.",
+          "The first qubit is 0 in the $|00\\rangle$ term only, so $P(0) = |1/\\sqrt{2}|^2 = 0.50$, or 50 percent."
+        ],
+        "result": "The circuit outputs $|\\Phi^+\\rangle$, and the first qubit reads 0 with probability $0.50$."
+      },
+      "checks": [
+        { "question": "A qubit in state $H|0\\rangle$ is measured in the computational basis. What is the probability of outcome 0, in percent?", "answer": 50, "placeholder": "Enter a number" },
+        { "question": "Which two-qubit gate flips its target exactly when the control is 1?", "answer": ["cnot", "controlled-not", "controlled not"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: driving a qubit between levels",
+        "description": "Change the level index and photon energy to see how resonant photons move a qubit between its energy levels.",
+        "config": { "mode": "levels" },
+        "sliders": [
+          { "key": "n", "label": "Level index (n)", "min": 1, "max": 4, "step": 1, "value": 2, "unit": "level" },
+          { "key": "photonEnergy", "label": "Photon energy", "min": 0.5, "max": 10, "step": 0.5, "value": 3, "unit": "eV" }
+        ]
+      }
+    },
+    {
+      "title": "No-Cloning, Superdense Coding, and Quantum Keys",
+      "paragraphs": [
+        "Quantum information obeys a striking restriction: the <strong>no-cloning theorem</strong> proves that no device can copy an unknown quantum state. A cloner would have to map $|\\psi\\rangle|0\\rangle$ to $|\\psi\\rangle|\\psi\\rangle$ for every $|\\psi\\rangle$, but linearity forces a contradiction, since cloning a superposition would demand both a superposition and a product of outputs. Eavesdroppers therefore cannot silently duplicate qubits in transit.",
+        "Entanglement also boosts communication through <strong>superdense coding</strong>: with one shared Bell pair, Alice can send Bob two classical bits by transmitting just one qubit. She applies one of four operations ($I$, $X$, $Z$, or $XZ$) to her half, encoding 00, 01, 10, or 11, and Bob's joint measurement reads out both bits. One qubit plus one ebit carries two classical bits, doubling the naive capacity.",
+        "The most mature application is <strong>BB84 quantum key distribution</strong>, in which Alice sends random bits in randomly chosen bases and Bob measures in random bases. They keep only the matching-basis events as a sifted key, then sacrifice a sample to check for errors. Any intercept-resend eavesdropper guesses the wrong basis half the time and corrupts 25 percent of the key, exposing herself through the error rate."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · No-cloning and the BB84 error rate",
+        "tex": "$$\\text{no unitary } U \\text{ satisfies } U|\\psi\\rangle|0\\rangle = |\\psi\\rangle|\\psi\\rangle \\text{ for all } |\\psi\\rangle,\\qquad \\mathrm{QBER} = 25\\%$$",
+        "note": "$U$ would be a perfect cloning machine, $|\\psi\\rangle$ is any unknown qubit state, and QBER is the quantum bit error rate that an intercept-resend eavesdropper unavoidably causes in BB84."
+      },
+      "figure": { "caption": "The BB84 protocol: random bits sent in plus and cross bases, sifting to matching bases, and a 25 percent error rate revealing an eavesdropper." },
+      "example": {
+        "title": "Spotting Eve in the sifted key",
+        "problem": "Alice and Bob sift a key of 1000 bits, then publicly compare 200 of them to test the line. An eavesdropper has intercepted every photon. How many mismatches do they expect, and what should they conclude?",
+        "steps": [
+          "Eve must guess the basis for each photon and is wrong half the time; a wrong guess randomizes the bit, causing an error with probability $1/2$.",
+          "The overall error rate is therefore $(1/2) \\times (1/2) = 1/4 = 25\\%$.",
+          "In the 200-bit sample they expect $200 \\times 0.25 = 50$ mismatches.",
+          "Observing about 50 errors proves the line is compromised, so they discard the key and try again."
+        ],
+        "result": "They expect about 50 mismatches out of 200, so they abort and discard the key."
+      },
+      "checks": [
+        { "question": "Eve intercepts every photon of a BB84 run. In a 400-bit test sample, about how many errors appear?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "What does the no-cloning theorem forbid making of an unknown quantum state?", "answer": ["copy", "copies", "copying", "clone"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Quantum Teleportation",
+      "paragraphs": [
+        "<strong>Quantum teleportation</strong> transfers an unknown qubit state from Alice to Bob using one shared Bell pair plus two classical bits. Alice performs a joint Bell measurement on her unknown qubit and her half of the pair, which projects Bob's half into one of four states related to the original. She sends the two-bit outcome over an ordinary classical channel such as a phone line.",
+        "Bob then applies a correction chosen by those two bits: do nothing for 00, apply $X$ for 01, apply $Z$ for 10, or apply $XZ$ for 11. After the correction his qubit exactly equals Alice's original state, while her original is destroyed by the measurement. The resource accounting reads 1 ebit plus 2 classical bits yields 1 transmitted qubit, and nothing travels faster than light because the classical bits do the steering.",
+        "Teleportation has been demonstrated over 100 km of fiber and over 1400 km from the Micius satellite to the ground. It is far more than a stunt: quantum repeaters will chain teleportation hops to span continents, and gate teleportation lets computers apply operations using pre-shared entanglement. Together with superdense coding, it shows entanglement interconverting between quantum and classical communication."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Teleportation resource accounting",
+        "tex": "$$1\\ \\text{ebit} + 2\\ \\text{classical bits} \\ge 1\\ \\text{transmitted qubit},\\qquad P(00) = P(01) = P(10) = P(11) = \\frac{1}{4}$$",
+        "note": "One maximally entangled pair plus two ordinary classical bits suffice to transmit one unknown qubit state, and each of Alice's four Bell-measurement outcomes occurs with probability $1/4$."
+      },
+      "figure": { "caption": "The teleportation protocol: Alice's Bell measurement on the unknown qubit and her half of the pair, two classical bits sent to Bob, and his correction restoring the state." },
+      "example": {
+        "title": "Counting teleportation outcomes",
+        "problem": "Alice teleports the state $|\\psi\\rangle = 0.6|0\\rangle + 0.8|1\\rangle$ to Bob 400 times using fresh Bell pairs. How many times does she send each two-bit message, and what does Bob do each time?",
+        "steps": [
+          "Each Bell-measurement outcome has probability $1/4 = 0.25$, independent of the teleported amplitudes.",
+          "Over 400 runs each message occurs about $400 \\times 0.25 = 100$ times.",
+          "Bob applies $I$ for 00, $X$ for 01, $Z$ for 10, and $XZ$ for 11, roughly 100 times each.",
+          "Every run ends with Bob holding exactly $0.6|0\\rangle + 0.8|1\\rangle$, while Alice's originals are all destroyed."
+        ],
+        "result": "Each of the four messages occurs about 100 times, and Bob's matching corrections recover $|\\psi\\rangle$ every time."
+      },
+      "checks": [
+        { "question": "How many classical bits must Alice send to teleport one qubit?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Teleportation needs one Bell pair and two bits sent over an ordinary what kind of channel?", "answer": ["classical"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: detecting the entangled photons",
+        "description": "Raise the photon energy above the detector threshold to register the entangled photons used in teleportation and Bell tests.",
+        "config": { "mode": "photoelectric" },
+        "sliders": [
+          { "key": "photonEnergy", "label": "Photon energy", "min": 1, "max": 6, "step": 0.1, "value": 3, "unit": "eV" },
+          { "key": "barrierHeight", "label": "Detector threshold", "min": 1, "max": 6, "step": 0.1, "value": 2, "unit": "eV" }
+        ]
+      }
+    }
+  ]
+}

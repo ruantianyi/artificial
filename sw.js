@@ -1,7 +1,9 @@
-const CACHE_NAME = 'anthocyan-v7-cache-v2';
+const CACHE_NAME = 'anthocyan-v8-cache-v1';
 
 const urlsToCache = [
-  './7.0.html',
+  './8.0.html',
+  './about.html',
+  './lessons.html',
   './manifest.json'
 ];
 

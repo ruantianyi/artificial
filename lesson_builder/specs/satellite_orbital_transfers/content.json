@@ -1,0 +1,229 @@
+{
+  "slug": "satellite_orbital_transfers",
+  "title": "Satellite Dynamics & Orbital Transfers",
+  "subtitle": "Plan Hohmann transfers, size geostationary orbits, and balance the delta-v budget that decides what a spacecraft can actually do.",
+  "heroLead": "The Mechanics of",
+  "overview": "From the vis-viva equation to the rocket equation, learn how speed, radius, and energy set every orbit. Plan a Hohmann transfer, derive the geostationary radius, compare plane-change costs, and build a delta-v budget that a real mission could fly.",
+  "sim": {
+    "type": "orbit",
+    "title": "Transfer Lab: Hohmann Burns Between Circular Orbits",
+    "description": "Raise the parking orbit or change the central body's mass, then read both burns and the coast time as the transfer ellipse rescales.",
+    "config": { "mode": "transfer" },
+    "sliders": [
+      { "key": "altitude", "label": "Parking orbit altitude", "min": 250, "max": 2000, "step": 10, "value": 400, "unit": "km" },
+      { "key": "centralMass", "label": "Central body mass", "min": 0.5, "max": 2, "step": 0.05, "value": 1, "unit": "M⊕" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Vis-viva Equation: One Formula for Every Orbit",
+      "paragraphs": [
+        "A satellite is never pushed after launch; it coasts along a path set by gravity and its speed. The <strong>vis-viva equation</strong> turns that path into an energy statement, linking speed $v$ at radius $r$ to the orbit's semi-major axis $a$. The constant $\\mu=GM$ is the <strong>standard gravitational parameter</strong>, about $3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$ for Earth. Because the equation needs only $r$ and $a$, it works at perigee, at apogee, and everywhere between.",
+        "The sign of the <strong>specific orbital energy</strong> $\\varepsilon$ sorts every conic section. A bound orbit has $\\varepsilon<0$ and an ellipse; a parabolic escape path has $\\varepsilon=0$; a hyperbolic flyby has $\\varepsilon>0$. In a circular orbit $a=r$, so $v_c=\\sqrt{\\mu/r}$, while the escape speed at the same radius is $\\sqrt{2}$ times larger. This factor of $\\sqrt{2}$ is the entire difference between staying and leaving.",
+        "Speed trades against radius along an ellipse: the satellite moves fastest at perigee and slowest at apogee, but $\\varepsilon$ stays constant. Raising $a$ at fixed $r$ increases speed, and a prograde burn therefore stretches the orbit on the opposite side. This is why mission planners think in terms of energy and $\\Delta v$ rather than position alone; every burn changes $\\varepsilon$, and the resulting $a$ follows from the vis-viva equation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Vis-viva and specific energy",
+        "tex": "$$\\varepsilon=\\frac{v^2}{2}-\\frac{\\mu}{r}=-\\frac{\\mu}{2a}$$",
+        "note": "Here $v$ is speed, $r$ is distance from the focus, $a$ is the semi-major axis, $\\mu=GM$ is the gravitational parameter, and $\\varepsilon$ is the specific orbital energy; the relation holds for every Keplerian orbit."
+      },
+      "figure": { "caption": "An elliptical orbit with Earth at one focus: the satellite is fastest at perigee and slowest at apogee, while the semi-major axis and the constant specific energy fix the speed at every radius." },
+      "example": {
+        "title": "Sizing an orbit from one speed measurement",
+        "problem": "A satellite is observed at $r=8{,}000\\,\\text{km}$ moving at $6.90\\,\\text{km/s}$. Find its semi-major axis and perigee radius, taking $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "steps": [
+          "Circular speed at this radius is $v_c=\\sqrt{\\mu/r}=7.06\\,\\text{km/s}$, so $6.90\\,\\text{km/s}$ is below circular and the point is the apogee.",
+          "$1/a=2/r-v^2/\\mu=2/(8.000\\times10^6)-(6900)^2/(3.986\\times10^{14})$.",
+          "$1/a=2.500\\times10^{-7}-1.1944\\times10^{-7}=1.3056\\times10^{-7}\\,\\text{m}^{-1}$.",
+          "$a=7.66\\times10^6\\,\\text{m}=7{,}660\\,\\text{km}$.",
+          "$r_p=2a-r_a=15{,}320-8{,}000=7{,}320\\,\\text{km}$, about $950\\,\\text{km}$ above the surface."
+        ],
+        "result": "$a\\approx7.66\\times10^3\\,\\text{km}$, $r_p\\approx7.32\\times10^3\\,\\text{km}$"
+      },
+      "checks": [
+        { "question": "A satellite circles Earth at an altitude of $400\\,\\text{km}$. Using $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$ and $R_E=6{,}371\\,\\text{km}$, what is its speed in km/s?", "answer": 7.67, "placeholder": "Enter a number" },
+        { "question": "An orbit with negative specific orbital energy is which kind of conic section?", "answer": ["ellipse", "elliptical", "an ellipse"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Hohmann Transfer: Two Burns Between Circular Orbits",
+      "paragraphs": [
+        "The cheapest common way to move between two circular, coplanar orbits is the <strong>Hohmann transfer</strong>, a half-ellipse tangent to both. The first burn at perigee raises apogee to the target radius; the satellite coasts for half the transfer period; the second burn at apogee circularises the orbit. No other two-burn transfer between the same circles uses less total $\\Delta v$, which is why it dominates mission design.",
+        "Both burns are prograde, yet their jobs differ. At perigee the speed must exceed local circular speed so the orbit stretches outward. At apogee the satellite is moving slower than the target circular speed, so the second burn adds energy again to raise perigee. A common error is to expect a braking burn at apogee; in fact the satellite must speed up to stop falling back toward Earth.",
+        "The transfer ellipse has $a_t=(r_1+r_2)/2$ and eccentricity $e=(r_2-r_1)/(r_2+r_1)$. Its flight time is half the ellipse's period, which grows as $a_t^{3/2}$. For a low Earth orbit to geostationary transfer, the two burns total about $3.89\\,\\text{km/s}$ and the coast lasts $5.27\\,\\text{hours}$. The coast time grows steeply with target radius, while the total $\\Delta v$ approaches the escape value of about $3.2\\,\\text{km/s}$ rather than rising without limit."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hohmann burn budget",
+        "tex": "$$\\Delta v=\\sqrt{\\frac{\\mu}{r_1}}\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)+\\sqrt{\\frac{\\mu}{r_2}}\\left(1-\\sqrt{\\frac{2r_1}{r_1+r_2}}\\right)$$",
+        "note": "Here $r_1$ and $r_2$ are the radii of the circular orbits with $r_2>r_1$; the first term is the perigee burn, the second is the apogee burn, and $\\mu$ is the gravitational parameter of the central body."
+      },
+      "figure": { "caption": "A Hohmann transfer from a 300 km parking orbit to GEO: prograde burn 1 raises apogee, a 5.27 h coast crosses the transfer ellipse, and burn 2 at apogee circularises the orbit at 3.07 km/s." },
+      "example": {
+        "title": "Budgeting a LEO-to-GEO transfer",
+        "problem": "A communications satellite waits in a circular 300 km parking orbit ($r_1=6{,}671\\,\\text{km}$) and must reach GEO ($r_2=42{,}164\\,\\text{km}$). Find both burns and the coast time, using $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "steps": [
+          "$a_t=(6671+42164)/2=24{,}417.5\\,\\text{km}$.",
+          "$v_p=\\sqrt{\\mu(2/r_1-1/a_t)}=10.16\\,\\text{km/s}$, while $v_{c1}=\\sqrt{\\mu/r_1}=7.73\\,\\text{km/s}$, so $\\Delta v_1=2.427\\,\\text{km/s}$.",
+          "At apogee, $v_a=\\sqrt{\\mu(2/r_2-1/a_t)}=1.61\\,\\text{km/s}$ and $v_{c2}=\\sqrt{\\mu/r_2}=3.07\\,\\text{km/s}$, so $\\Delta v_2=1.467\\,\\text{km/s}$.",
+          "Total $\\Delta v=2.427+1.467=3.894\\,\\text{km/s}\\approx3.89\\,\\text{km/s}$.",
+          "Coast time $t=\\pi\\sqrt{a_t^3/\\mu}=1.90\\times10^4\\,\\text{s}=5.27\\,\\text{h}$."
+        ],
+        "result": "$\\Delta v_{\\text{total}}\\approx3.89\\,\\text{km/s}$; transfer time $\\approx5.27\\,\\text{h}$"
+      },
+      "checks": [
+        { "question": "What is the total $\\Delta v$, in km/s, for a Hohmann transfer from a 300 km circular parking orbit to GEO?", "answer": 3.89, "placeholder": "Enter a number" },
+        { "question": "The second Hohmann burn is applied at which point of the transfer ellipse?", "answer": ["apogee", "apoapsis"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: the shape of a transfer ellipse",
+        "description": "Slide eccentricity up from a circle and watch perigee, apogee, and speed split apart exactly as they do on a Hohmann coast.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "eccentricity", "label": "Orbit eccentricity (e)", "min": 0, "max": 0.2, "step": 0.01, "value": 0.15, "unit": "" },
+          { "key": "altitude", "label": "Semi-major altitude (a − R⊕)", "min": 2000, "max": 6000, "step": 100, "value": 3000, "unit": "km" }
+        ]
+      }
+    },
+    {
+      "title": "Geostationary Orbit: Matching Earth's Rotation",
+      "paragraphs": [
+        "A <strong>geostationary orbit</strong> keeps a satellite above the same point on the equator at all times. Two conditions are required: the orbital period must equal one <strong>sidereal day</strong>, 86,164 s, and the orbit must lie in the equatorial plane with zero inclination and zero eccentricity. Then the satellite's angular rate matches Earth's rotation and its ground track shrinks to a single point.",
+        "The radius follows from Kepler's third law. Solving $r=(\\mu T^2/4\\pi^2)^{1/3}$ with the sidereal day gives $42{,}164\\,\\text{km}$ from Earth's centre, an altitude of about $35{,}793\\,\\text{km}$ above the mean surface. The circular speed there is $3.07\\,\\text{km/s}$, and one orbit takes 23 h 56 min of sidereal time, so the satellite's ground position stays fixed as Earth turns.",
+        "Geostationary orbit is crowded and expensive to reach: a satellite must be delivered to GEO with a $3.89\\,\\text{km/s}$ transfer from LEO plus inclination and station-keeping allowances. A <strong>geosynchronous</strong> orbit with the same period but nonzero inclination traces a figure-eight ground track instead of a fixed point. Only the equatorial, circular case earns the name geostationary."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Geostationary radius",
+        "tex": "$$r_{\\text{GEO}}=\\left(\\frac{\\mu T_{\\text{sid}}^{2}}{4\\pi^{2}}\\right)^{1/3}$$",
+        "note": "Here $T_{\\text{sid}}=86{,}164\\,\\text{s}$ is the sidereal day, $\\mu$ is Earth's gravitational parameter, and $r_{\\text{GEO}}$ is measured from Earth's centre; the circular speed is then $v=\\sqrt{\\mu/r_{\\text{GEO}}}$."
+      },
+      "figure": { "caption": "A geostationary satellite circles above the equator once per sidereal day at r = 42,164 km, so it appears fixed over one meridian while Earth turns beneath it." },
+      "example": {
+        "title": "Deriving the geostationary radius",
+        "problem": "Find the orbital radius and speed of a satellite whose period is one sidereal day, $T=86{,}164\\,\\text{s}$, using $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "steps": [
+          "$T^2=(8.6164\\times10^4)^2=7.424\\times10^9\\,\\text{s}^2$.",
+          "$\\mu T^2=3.986\\times10^{14}\\times7.424\\times10^9=2.959\\times10^{24}\\,\\text{m}^3$.",
+          "$r^3=\\mu T^2/(4\\pi^2)=2.959\\times10^{24}/39.48=7.495\\times10^{22}\\,\\text{m}^3$.",
+          "$r=(7.495\\times10^{22})^{1/3}=4.216\\times10^7\\,\\text{m}=42{,}164\\,\\text{km}$.",
+          "$v=2\\pi r/T=2\\pi(4.216\\times10^7)/(8.6164\\times10^4)=3.07\\times10^3\\,\\text{m/s}$."
+        ],
+        "result": "$r\\approx4.22\\times10^7\\,\\text{m}$, $v\\approx3.07\\,\\text{km/s}$"
+      },
+      "checks": [
+        { "question": "What is the circular orbital speed, in km/s, of a satellite in geostationary orbit?", "answer": 3.07, "placeholder": "Enter a number" },
+        { "question": "A geostationary satellite must orbit directly above which feature of Earth?", "answer": ["equator", "the equator", "equatorial plane"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Delta-v Budgets: Paying for Every Metre per Second",
+      "paragraphs": [
+        "Mission design is dominated by a single currency: <strong>delta-v</strong>, the total velocity change a spacecraft must buy with propellant. A <strong>delta-v budget</strong> lists every burn, from launch and orbit raising to plane changes and station-keeping, then adds a margin. Because the burns are vector changes, planners add their magnitudes along the planned sequence rather than subtracting them.",
+        "The propellant cost follows from the <strong>Tsiolkovsky rocket equation</strong>, $\\Delta v=I_{sp}g_0\\ln(m_0/m_f)$. Specific impulse $I_{sp}$ measures exhaust speed in seconds; multiplied by $g_0=9.81\\,\\text{m/s}^2$ it becomes the effective exhaust velocity. The ratio $m_0/m_f$ grows exponentially with $\\Delta v$, so the last kilometre per second is far more expensive than the first: doubling $\\Delta v$ squares the mass ratio.",
+        "For a LEO-to-GEO mission the budget is roughly $9.4\\,\\text{km/s}$ from Earth's surface to LEO, $3.9\\,\\text{km/s}$ for the transfer, and $1.5\\,\\text{km/s}$ to remove a 28.5° launch inclination, plus small station-keeping reserves. Staging helps because each stage discards dry mass that no longer has to be accelerated; reusable vehicles trade some payload for the same reason. A budget without margin is not a plan but a hope."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Tsiolkovsky rocket equation",
+        "tex": "$$\\Delta v=I_{sp}g_0\\ln\\frac{m_0}{m_f}$$",
+        "note": "Here $I_{sp}$ is specific impulse in seconds, $g_0=9.81\\,\\text{m/s}^2$, $m_0$ is the mass before the burn, $m_f$ is the mass after it, and $\\Delta v$ is the velocity change delivered."
+      },
+      "figure": { "caption": "A representative surface-to-GEO delta-v budget: the launch to LEO dominates at about 9.4 km/s, the Hohmann transfer adds 3.9 km/s, and a 28.5° plane change adds about 1.5 km/s." },
+      "example": {
+        "title": "Propellant for a 3.89 km/s transfer",
+        "problem": "A 2,000 kg satellite must receive $\\Delta v=3.89\\,\\text{km/s}$ from a stage with $I_{sp}=320\\,\\text{s}$. Find the mass ratio and the propellant mass, with $g_0=9.81\\,\\text{m/s}^2$.",
+        "steps": [
+          "$v_e=I_{sp}g_0=320\\times9.81=3{,}139\\,\\text{m/s}$.",
+          "$\\Delta v/v_e=3{,}890/3{,}139=1.239$.",
+          "$m_0/m_f=e^{1.239}=3.45$.",
+          "$m_0=3.45\\times2{,}000=6{,}900\\,\\text{kg}$.",
+          "$m_p=m_0-m_f=6{,}900-2{,}000=4{,}900\\,\\text{kg}$."
+        ],
+        "result": "mass ratio $\\approx3.45$; propellant $\\approx4.9\\times10^3\\,\\text{kg}$"
+      },
+      "checks": [
+        { "question": "What mass ratio is required for $\\Delta v=3.89\\,\\text{km/s}$ with $I_{sp}=320\\,\\text{s}$ and $g_0=9.81\\,\\text{m/s}^2$?", "answer": 3.45, "placeholder": "Enter a number" },
+        { "question": "For a fixed $\\Delta v$, what happens to the propellant mass needed if specific impulse increases?", "answer": ["decreases", "lowers", "reduces"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: what a burn buys",
+        "description": "Lower the central body's mass or raise the parking orbit and watch the delta-v budget for the same transfer geometry shrink.",
+        "config": { "mode": "transfer" },
+        "sliders": [
+          { "key": "centralMass", "label": "Central body mass", "min": 0.2, "max": 1.5, "step": 0.05, "value": 1, "unit": "M⊕" },
+          { "key": "altitude", "label": "Parking orbit altitude", "min": 200, "max": 1200, "step": 20, "value": 300, "unit": "km" }
+        ]
+      }
+    },
+    {
+      "title": "Orbital Period and Kepler's Third Law",
+      "paragraphs": [
+        "The <strong>orbital period</strong> $T$ is the time for one complete revolution, and it depends only on the semi-major axis and the central mass. Kepler's third law, $T^2=4\\pi^2a^3/\\mu$, makes this precise: double the semi-major axis and the period grows by $2^{3/2}\\approx2.83$. Because $\\mu$ is fixed for Earth, every satellite with the same $a$ has the same period, whatever its eccentricity or mass.",
+        "Low Earth orbits are fast. At 400 km altitude, $a=6{,}771\\,\\text{km}$ and $T=92.4\\,\\text{min}$, so the ISS circles Earth about 15.6 times a day. At the GPS radius of $26{,}560\\,\\text{km}$ the period is 11.97 hours, and at GEO it is one sidereal day. The Moon, at $384{,}400\\,\\text{km}$, takes 27.3 days, a reminder that period grows steeply with radius.",
+        "Period also sets coverage and launch geometry. A satellite in a 12-hour orbit completes two revolutions per day, and GPS exploits that geometry with six orbital planes. A <strong>sun-synchronous</strong> orbit instead uses a slight inclination and Earth's oblateness to precess once per year, keeping the local solar time of each pass nearly constant. In both cases the period is the first number engineers compute."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Kepler's third law",
+        "tex": "$$T=2\\pi\\sqrt{\\frac{a^3}{\\mu}}$$",
+        "note": "Here $T$ is the orbital period, $a$ is the semi-major axis, and $\\mu=GM$ is the gravitational parameter of the central body; for Earth $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$."
+      },
+      "figure": { "caption": "Orbital period against semi-major axis on logarithmic axes: the T proportional to a to the 3/2 line passes through the ISS at 92 min, GPS at 12 h, GEO at 24 h, and the Moon at 27.3 days." },
+      "example": {
+        "title": "The period of a GPS satellite",
+        "problem": "A GPS satellite orbits with semi-major axis $a=26{,}560\\,\\text{km}$. Find its period in hours and compare it with the 92.4 min period of the ISS at $a=6{,}771\\,\\text{km}$.",
+        "steps": [
+          "$a=2.656\\times10^7\\,\\text{m}$, so $a^3=1.874\\times10^{22}\\,\\text{m}^3$.",
+          "$a^3/\\mu=1.874\\times10^{22}/(3.986\\times10^{14})=4.701\\times10^7\\,\\text{s}^2$.",
+          "$\\sqrt{a^3/\\mu}=6.856\\times10^3\\,\\text{s}$.",
+          "$T=2\\pi(6.856\\times10^3)=4.308\\times10^4\\,\\text{s}=11.97\\,\\text{h}$.",
+          "Ratio $=11.97/1.540=7.77$, matching $(26{,}560/6{,}771)^{3/2}=7.77$."
+        ],
+        "result": "$T\\approx12.0\\,\\text{h}$, about $7.8$ times the ISS period"
+      },
+      "checks": [
+        { "question": "What is the orbital period, in hours, of a satellite with semi-major axis $26{,}560\\,\\text{km}$?", "answer": 12.0, "placeholder": "Enter a number" },
+        { "question": "Compared with a low Earth orbit, does a satellite in a higher circular orbit move faster or slower?", "answer": ["slower"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Mission Design: Plane Changes, Escape, and the Real Budget",
+      "paragraphs": [
+        "Orbits rarely share a plane. Changing inclination by $\\Delta i$ at speed $v$ costs $\\Delta v=2v\\sin(\\Delta i/2)$, a burn applied perpendicular to the velocity. The cost rises with speed, so a plane change is cheapest where the spacecraft moves slowest, typically at high apogee. This is why launch sites near the equator are prized: they start closer to the equatorial plane.",
+        "Leaving Earth altogether requires <strong>escape velocity</strong>, $\\sqrt{2}$ times circular speed at the same radius. From a circular orbit the extra $\\Delta v$ is only $(\\sqrt{2}-1)v_c$, about $1.27\\,\\text{km/s}$ from GEO but $3.2\\,\\text{km/s}$ from LEO. A <strong>bi-elliptic transfer</strong> can beat a Hohmann transfer for radius ratios above 11.94 by coasting far out, because the extra burn is cheap at enormous distance.",
+        "Real budgets combine these effects and add margin. A launch to LEO, a transfer, a combined apogee burn and plane change, and years of station-keeping can total more than $14\\,\\text{km/s}$. Engineers compare chemical, electric, and reusable options by asking not only for $\\Delta v$ but for the propellant mass that $\\Delta v$ implies, because the rocket equation punishes every extra metre per second."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Cost of a plane change",
+        "tex": "$$\\Delta v_{\\text{plane}}=2v\\sin\\frac{\\Delta i}{2}$$",
+        "note": "Here $v$ is the orbital speed where the burn occurs and $\\Delta i$ is the inclination change; the burn is perpendicular to the velocity, so it changes direction without adding orbital energy."
+      },
+      "figure": { "caption": "Plane-change delta-v against inclination change for speeds of 3.07 km/s at GEO and 7.67 km/s in LEO; a 28.5° change costs 1.51 km/s at GEO but 3.78 km/s in LEO." },
+      "example": {
+        "title": "Removing a launch inclination at GEO",
+        "problem": "A satellite reaches GEO at $v=3.075\\,\\text{km/s}$ but carries a 28.5° inclination from its launch site. Find the plane-change cost, then the extra delta-v needed to escape from GEO.",
+        "steps": [
+          "$\\Delta i/2=14.25^\\circ$ and $\\sin14.25^\\circ=0.2462$.",
+          "$\\Delta v_{\\text{plane}}=2(3.075)(0.2462)=1.514\\,\\text{km/s}\\approx1.51\\,\\text{km/s}$.",
+          "Escape speed at GEO is $\\sqrt{2}\\,v=4.349\\,\\text{km/s}$.",
+          "Extra beyond circular is $4.349-3.075=1.274\\,\\text{km/s}$.",
+          "Combined $=1.514+1.274=2.79\\,\\text{km/s}$."
+        ],
+        "result": "plane change $\\approx1.51\\,\\text{km/s}$; plane change plus escape $\\approx2.79\\,\\text{km/s}$"
+      },
+      "checks": [
+        { "question": "What is the $\\Delta v$, in km/s, to change inclination by 28.5° at a speed of 3.075 km/s?", "answer": 1.51, "placeholder": "Enter a number" },
+        { "question": "Is a plane change cheaper at low or high orbital speed?", "answer": ["low speed", "lower speed", "low"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: stretching toward escape",
+        "description": "Raise the semi-major axis and increase eccentricity to watch periapsis speed climb and the ellipse stretch toward an escape path.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "altitude", "label": "Semi-major altitude (a − R⊕)", "min": 25000, "max": 42000, "step": 500, "value": 35793, "unit": "km" },
+          { "key": "eccentricity", "label": "Orbit eccentricity (e)", "min": 0, "max": 0.7, "step": 0.01, "value": 0.6, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

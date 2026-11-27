@@ -1,0 +1,221 @@
+{
+  "slug": "semiconductors_diodes",
+  "title": "Semiconductors & Diodes",
+  "subtitle": "Follow electrons and holes from energy bands through doped silicon, across the p-n junction, and into the rectifier and Zener circuits that turn alternating current into steady, regulated power.",
+  "heroLead": "The Physics of",
+  "overview": "Trace how band gaps and doping create mobile charge carriers, how the p-n junction builds a built-in potential, and how that barrier produces the diode's one-way conduction. Then apply the exponential diode law to half-wave, full-wave and bridge rectifiers, capacitor filters, Zener regulators and LEDs.",
+  "sim": {
+    "type": "circuit",
+    "title": "Junction Bench: Forward and Reverse Bias",
+    "description": "Set the applied voltage, load resistance and filter capacitance, then watch the diode's operating point and the current it passes.",
+    "config": { "mode": "dc" },
+    "sliders": [
+      { "key": "voltage", "label": "Applied voltage (V)", "min": 0, "max": 1.2, "step": 0.02, "value": 0.7, "unit": "V" },
+      { "key": "resistance", "label": "Load resistance (R)", "min": 10, "max": 1000, "step": 10, "value": 100, "unit": "Ω" },
+      { "key": "capacitance", "label": "Filter capacitance (C)", "min": 10, "max": 2200, "step": 10, "value": 1000, "unit": "µF" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Energy Bands and the Band Gap",
+      "paragraphs": [
+        "In a solid, the discrete energy levels of isolated atoms merge into continuous <strong>energy bands</strong>. Electrons fill these bands from the lowest energy upward until the available states are exhausted. The highest filled band at absolute zero is the <strong>valence band</strong>, and the next empty band is the <strong>conduction band</strong>. The energy gap between them, the <strong>band gap</strong> $E_g$, determines whether the material behaves as a conductor, a semiconductor or an insulator.",
+        "Metals have partially filled bands, so electrons accelerate under the smallest applied field and conduct readily. Insulators have gaps of several electron-volts, and thermal energy at room temperature, about $0.026\\,\\text{eV}$, cannot promote a useful number of electrons across them. Semiconductors sit between the two: silicon has $E_g = 1.12\\,\\text{eV}$ at 300 K and germanium about $0.67\\,\\text{eV}$, low enough that heating or illumination creates measurable numbers of mobile carriers.",
+        "A photon can lift an electron across the gap only if its energy exceeds $E_g$. That absorption threshold explains why silicon responds to visible and near-infrared light out to roughly $1.1\\,\\mu\\text{m}$, while wide-gap materials such as gallium nitride stay transparent in the visible until the ultraviolet. The same relation reversed produces light: electron-hole recombination across the gap emits photons with energy close to $E_g$, the basis of light-emitting and laser diodes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Band gap to cutoff wavelength",
+        "tex": "$$E_g = \\frac{hc}{\\lambda} \\qquad\\Longleftrightarrow\\qquad \\lambda = \\frac{1240\\,\\text{eV}\\cdot\\text{nm}}{E_g\\,(\\text{eV})}$$",
+        "note": "$E_g$ is the band gap in electron-volts, $h$ is Planck's constant, $c$ is the speed of light, and $\\lambda$ is the longest photon wavelength able to excite an electron across the gap; the constant 1240 eV·nm is $hc$ in convenient units."
+      },
+      "figure": { "caption": "Band diagrams for a conductor, silicon and an insulator. The conductor has a partly filled band; silicon shows a 1.12 eV gap with a thermally excited electron in the conduction band; the insulator shows a gap above 5 eV that thermal energy cannot bridge." },
+      "example": {
+        "title": "Cutoff wavelength of silicon",
+        "problem": "Silicon has a band gap of $1.12\\,\\text{eV}$. What is the longest wavelength of light that can create an electron-hole pair in it?",
+        "steps": [
+          "Start from the photon-energy relation $E_g = hc/\\lambda$ and rearrange to $\\lambda = hc/E_g$.",
+          "Insert $hc = 1240\\,\\text{eV}\\cdot\\text{nm}$ and $E_g = 1.12\\,\\text{eV}$: $\\lambda = 1240/1.12$.",
+          "Evaluate: $\\lambda = 1107\\,\\text{nm}$, which rounds to $1.11\\,\\mu\\text{m}$ in the near infrared."
+        ],
+        "result": "$\\lambda_{\\max} \\approx 1.11\\,\\mu\\text{m}$; longer wavelengths carry too little energy to cross the gap."
+      },
+      "checks": [
+        { "question": "A photon has wavelength 620 nm. Using $E = 1240/\\lambda$ with $\\lambda$ in nanometres, what is its energy in electron-volts?", "answer": 2.0, "placeholder": "Enter a number" },
+        { "question": "A crystalline material has a band gap of about 9 eV at room temperature. Which class of solid does it belong to?", "answer": ["insulator"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Doping and Charge Carriers",
+      "paragraphs": [
+        "Pure silicon is an <strong>intrinsic semiconductor</strong>: every conduction electron leaves behind a vacant bond state called a <strong>hole</strong>, so the electron and hole concentrations are equal, $n = p = n_i$. At 300 K, $n_i \\approx 1.0\\times10^{10}\\,\\text{cm}^{-3}$ for silicon, a tiny fraction of the roughly $5\\times10^{22}$ atoms per cubic centimetre. Generation by thermal energy and recombination balance dynamically, and both carrier types move, though holes drift more slowly because they represent the coordinated motion of many bonded electrons.",
+        "<strong>Doping</strong> deliberately introduces impurity atoms that raise one carrier type by many orders of magnitude. A <strong>pentavalent</strong> atom such as phosphorus has five valence electrons; four complete the bonds to neighbouring silicon atoms and the fifth is loosely bound, so it is easily donated to the conduction band. Such an impurity is a <strong>donor</strong> and produces <strong>n-type</strong> material, in which electrons are the <strong>majority carriers</strong> and holes the minority.",
+        "A <strong>trivalent</strong> atom such as boron has only three valence electrons and accepts one from the lattice, creating a hole; it is an <strong>acceptor</strong> and yields <strong>p-type</strong> material, where holes are the majority. Doping never destroys electrical neutrality: each donor contributes a fixed positive ion and one mobile electron, so the crystal as a whole stays neutral. The <strong>mass-action law</strong> $np = n_i^2$ links the two populations, so raising one concentration inevitably suppresses the other."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Mass-action law",
+        "tex": "$$n\\,p = n_i^2$$",
+        "note": "$n$ is the electron concentration and $p$ the hole concentration in cm$^{-3}$, while $n_i$ is the intrinsic carrier concentration of the same material at the same temperature; the product is fixed by temperature, not by doping."
+      },
+      "figure": { "caption": "A silicon lattice doped with phosphorus on the left and boron on the right. The pentavalent donor sits 0.045 eV below the conduction band and donates an electron; the trivalent acceptor sits 0.045 eV above the valence band and creates a hole." },
+      "example": {
+        "title": "Minority-carrier concentration in n-type silicon",
+        "problem": "Silicon at 300 K has $n_i = 1.0\\times10^{10}\\,\\text{cm}^{-3}$. A sample is doped so that the electron concentration is $n = 5.0\\times10^{16}\\,\\text{cm}^{-3}$. Find the hole concentration.",
+        "steps": [
+          "Write the mass-action law for the unknown hole density: $p = n_i^2 / n$.",
+          "Square the intrinsic concentration: $n_i^2 = (1.0\\times10^{10})^2 = 1.0\\times10^{20}\\,\\text{cm}^{-6}$.",
+          "Divide by the electron density: $p = 1.0\\times10^{20} / 5.0\\times10^{16} = 2.0\\times10^{3}\\,\\text{cm}^{-3}$."
+        ],
+        "result": "$p = 2.0\\times10^{3}\\,\\text{cm}^{-3}$, about thirteen orders of magnitude below the electron density."
+      },
+      "checks": [
+        { "question": "A silicon sample has $n_i = 1.5\\times10^{10}\\,\\text{cm}^{-3}$ and an electron concentration of $4.5\\times10^{15}\\,\\text{cm}^{-3}$. What is the hole concentration, in cm$^{-3}$?", "answer": 50000, "placeholder": "Enter a number" },
+        { "question": "In p-type silicon, which carrier is the majority carrier?", "answer": ["holes", "hole"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Conductivity versus Doping",
+        "description": "Raise the applied voltage and lower the sample resistance to see how heavier doping increases the current for the same field.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Applied voltage", "min": 0.5, "max": 10, "step": 0.5, "value": 3, "unit": "V" },
+          { "key": "resistance", "label": "Sample resistance", "min": 10, "max": 5000, "step": 10, "value": 1000, "unit": "Ω" }
+        ]
+      }
+    },
+    {
+      "title": "The p-n Junction and Depletion Region",
+      "paragraphs": [
+        "When p-type and n-type regions share a single crystal, the large concentration difference drives electrons to diffuse into the p side and holes into the n side. Each carrier that crosses leaves behind a fixed, ionised dopant atom, so a narrow <strong>depletion region</strong> forms that holds charge but almost no mobile carriers. Uncovered negative acceptor ions on the p side and positive donor ions on the n side create an electric field directed from n to p.",
+        "That field opposes further diffusion. Equilibrium arrives when the diffusion current exactly cancels the <strong>drift current</strong>, leaving a <strong>built-in potential</strong> $V_{bi}$ across the junction: about $0.7\\,\\text{V}$ for silicon at room temperature and $0.3\\,\\text{V}$ for germanium. The depletion width narrows under forward bias and widens under reverse bias, because an external field either opposes or reinforces the built-in field.",
+        "The built-in potential depends only logarithmically on doping, rising by roughly $60\\,\\text{mV}$ per decade of impurity concentration at 300 K. The depletion width responds far more strongly, varying inversely with the square root of the doping on the lightly doped side. That asymmetry matters in design, because the lightly doped side fixes the breakdown voltage of a power device while the heavily doped side keeps series resistance low."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Built-in potential",
+        "tex": "$$V_{bi} = \\frac{kT}{q}\\ln\\!\\left(\\frac{N_A N_D}{n_i^2}\\right)$$",
+        "note": "$N_A$ and $N_D$ are the acceptor and donor concentrations in cm$^{-3}$, $k$ is Boltzmann's constant, $T$ the absolute temperature, $q$ the elementary charge, and $kT/q \\approx 25.9\\,\\text{mV}$ at 300 K."
+      },
+      "figure": { "caption": "Charge and potential across a silicon p-n junction with acceptor and donor densities of 1.0×10^16 cm^-3. The depletion region spans x = -1.8 µm to +1.8 µm, the space-charge density changes sign at the metallurgical junction, and the potential rises smoothly to a built-in value of 0.72 V." },
+      "example": {
+        "title": "Built-in potential of a symmetric junction",
+        "problem": "A silicon junction at 300 K has $N_A = N_D = 1.0\\times10^{16}\\,\\text{cm}^{-3}$ and $n_i = 1.0\\times10^{10}\\,\\text{cm}^{-3}$. Calculate $V_{bi}$, taking $kT/q = 0.0259\\,\\text{V}$.",
+        "steps": [
+          "Form the doping ratio: $N_A N_D / n_i^2 = (10^{16})(10^{16})/(10^{10})^2 = 10^{32}/10^{20} = 1.0\\times10^{12}$.",
+          "Take the natural logarithm: $\\ln(1.0\\times10^{12}) = 27.63$.",
+          "Multiply by the thermal voltage: $V_{bi} = 0.0259 \\times 27.63 = 0.716\\,\\text{V}$."
+        ],
+        "result": "$V_{bi} \\approx 0.72\\,\\text{V}$, matching the familiar forward knee of a silicon diode."
+      },
+      "checks": [
+        { "question": "For a silicon junction at 300 K with $N_A = N_D = 1.0\\times10^{17}\\,\\text{cm}^{-3}$ and $n_i = 1.0\\times10^{10}\\,\\text{cm}^{-3}$, calculate $V_{bi}$ in volts using $kT/q = 0.0259\\,\\text{V}$.", "answer": 0.83, "placeholder": "Enter a number" },
+        { "question": "What is the name of the junction region that contains fixed ionised dopants and almost no mobile carriers?", "answer": ["depletion", "depletion region", "space charge"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Diode Characteristic",
+      "paragraphs": [
+        "Forward bias lowers the junction barrier. Once the applied voltage approaches $V_{bi}$, a large population of majority carriers can surmount it, and the current climbs exponentially rather than linearly. On a silicon diode this <strong>knee</strong> appears near $0.6$–$0.7\\,\\text{V}$, after which small voltage changes produce large current changes. A diode is therefore strongly <strong>non-ohmic</strong>: its resistance is not a constant but a property of the operating point.",
+        "Reverse bias raises the barrier and blocks majority-carrier flow, leaving only a small <strong>reverse saturation current</strong> supplied by thermally generated minority carriers. For silicon this is typically nanoamperes to microamperes and roughly doubles for every $10\\,\\text{K}$ rise in temperature. Beyond a rated <strong>reverse breakdown</strong> voltage the field becomes strong enough to free carriers by impact ionisation, and current rises sharply; ordinary rectifiers are damaged, while Zener diodes are designed for this region.",
+        "For circuit work the exponential <strong>Shockley equation</strong> is exact enough, but the <strong>constant-drop model</strong> is often handier: treat the diode as a switch that is open below $0.7\\,\\text{V}$ and a fixed $0.7\\,\\text{V}$ source above it. The <strong>small-signal resistance</strong> $r_d = nV_T/I$ describes how the operating point wiggles in response to a tiny superimposed signal, and it falls as the bias current rises."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Shockley diode equation",
+        "tex": "$$I = I_s\\left(e^{V/(nV_T)} - 1\\right), \\qquad V_T = \\frac{kT}{q} \\approx 25.9\\,\\text{mV at 300 K}$$",
+        "note": "$I$ is the forward current, $I_s$ the reverse saturation current, $V$ the voltage across the junction, $n$ the ideality factor (1 to 2), and $V_T$ the thermal voltage; the equation also describes reverse bias, where $I \\to -I_s$."
+      },
+      "figure": { "caption": "Current-voltage characteristic of a silicon diode on a compressed current axis. Forward conduction rises steeply past the 0.7 V knee, reverse current sits near -1 µA, and avalanche breakdown begins near -60 V." },
+      "example": {
+        "title": "Forward voltage at a given current",
+        "problem": "A silicon diode at 300 K has $I_s = 2.0\\times10^{-12}\\,\\text{A}$ and an ideality factor $n = 1$. What forward voltage produces a current of $10\\,\\text{mA}$?",
+        "steps": [
+          "Rearrange the Shockley equation: $V = nV_T\\ln\\left(I/I_s + 1\\right)$.",
+          "Form the current ratio: $I/I_s = 1.0\\times10^{-2} / 2.0\\times10^{-12} = 5.0\\times10^{9}$.",
+          "Evaluate the logarithm: $\\ln(5.0\\times10^{9}) = 22.33$.",
+          "Multiply by the thermal voltage: $V = 0.0259 \\times 22.33 = 0.578\\,\\text{V}$."
+        ],
+        "result": "$V \\approx 0.58\\,\\text{V}$; a decade more current would add only about $60\\,\\text{mV}$."
+      },
+      "checks": [
+        { "question": "A diode is modelled with ideality factor $n = 2$ at 300 K, where $V_T = 25.9\\,\\text{mV}$. By how many volts does the forward voltage rise for each tenfold increase in current?", "answer": 0.12, "placeholder": "Enter a number" },
+        { "question": "Before breakdown, the small reverse current of a diode is carried mainly by which class of carriers?", "answer": ["minority carriers", "minority", "minority carrier"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Bias Sweep",
+        "description": "Sweep the applied voltage through the knee and vary the load resistance to see how sharply the diode current turns on.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Applied voltage", "min": 0.2, "max": 1.0, "step": 0.01, "value": 0.7, "unit": "V" },
+          { "key": "resistance", "label": "Series resistance", "min": 10, "max": 500, "step": 5, "value": 100, "unit": "Ω" }
+        ]
+      }
+    },
+    {
+      "title": "Rectifiers and Smoothing",
+      "paragraphs": [
+        "A <strong>rectifier</strong> converts alternating current into current that flows in one direction. In the simplest <strong>half-wave</strong> circuit a single diode passes the positive half-cycle and blocks the negative one, so the load sees pulses at the line frequency. The output is far from steady, and the diode must withstand a <strong>peak inverse voltage</strong> equal to the peak secondary voltage, twice the peak if a capacitor is fitted.",
+        "A <strong>full-wave</strong> rectifier uses both half-cycles. The centre-tap version needs two diodes and a split secondary, while the <strong>bridge</strong> version uses four diodes and an ordinary secondary. In both cases the ripple frequency doubles to twice the line frequency, which makes smoothing far easier. A bridge conducts through two diodes in series, so the peak output is about $1.4\\,\\text{V}$ below the secondary peak.",
+        "A <strong>smoothing capacitor</strong> charges to the peak and discharges into the load between peaks. The resulting <strong>ripple</strong> is approximately $\\Delta V = I_L/(f C)$, where $f$ is the ripple frequency and $I_L$ the load current. Larger capacitance or a lighter load reduces ripple, but heavy loads draw more charge per cycle and sag the average output, a limitation quantified by the <strong>regulation</strong> of the supply."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Peak-to-peak ripple",
+        "tex": "$$\\Delta V_{pp} \\approx \\frac{I_L}{f\\,C}$$",
+        "note": "$I_L$ is the steady load current in amperes, $C$ the smoothing capacitance in farads, and $f$ the ripple frequency: the line frequency for half-wave, twice the line frequency for full-wave and bridge rectifiers."
+      },
+      "figure": { "caption": "A four-diode bridge rectifier fed from a 12 V rms secondary. The output charges a 2200 µF capacitor to 15.6 V peak, and the discharge between peaks leaves 2.3 V of ripple at 0.50 A load." },
+      "example": {
+        "title": "Ripple from a bridge supply",
+        "problem": "A bridge rectifier runs from a $50\\,\\text{Hz}$ mains supply and feeds a $0.50\\,\\text{A}$ load through a $2200\\,\\mu\\text{F}$ smoothing capacitor. Estimate the peak-to-peak ripple.",
+        "steps": [
+          "A bridge gives two pulses per cycle, so the ripple frequency is $f = 2 \\times 50 = 100\\,\\text{Hz}$.",
+          "Convert the capacitance: $C = 2200\\,\\mu\\text{F} = 2.2\\times10^{-3}\\,\\text{F}$.",
+          "Apply the ripple relation: $\\Delta V = I_L/(fC) = 0.50/(100 \\times 2.2\\times10^{-3})$.",
+          "Evaluate: $\\Delta V = 0.50/0.22 = 2.27\\,\\text{V}$ peak to peak."
+        ],
+        "result": "$\\Delta V_{pp} \\approx 2.3\\,\\text{V}$, about 15 percent of the peak output."
+      },
+      "checks": [
+        { "question": "A half-wave rectifier works from a 50 Hz supply, feeds 0.20 A into a load, and uses a 1000 µF smoothing capacitor. What is the peak-to-peak ripple, in volts?", "answer": 4.0, "placeholder": "Enter a number" },
+        { "question": "Which rectifier configuration uses four diodes and needs no centre-tapped transformer?", "answer": ["bridge", "bridge rectifier", "full-wave bridge"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Zener Regulators, LEDs and Photodiodes",
+      "paragraphs": [
+        "A <strong>Zener diode</strong> is doped heavily so that it breaks down at a controlled, low reverse voltage and survives the experience. Operated in that region it holds its terminals near a nearly constant $V_Z$, so it can <strong>regulate</strong> a load against changes in input voltage or load current. A series resistor sets the current, and the design problem is to keep the Zener current between the minimum needed for regulation and the maximum the package can dissipate.",
+        "A <strong>light-emitting diode</strong> is a forward-biased junction built from a direct-gap semiconductor. Each electron that recombines with a hole releases a photon of energy close to the band gap, so the colour follows the material: red GaAsP near $1.9\\,\\text{V}$, green InGaN near $2.5\\,\\text{V}$, blue GaN near $3.2\\,\\text{V}$. LEDs are far more efficient than filament lamps because almost all the input energy leaves as light rather than heat.",
+        "A <strong>photodiode</strong> runs in reverse bias, where its thin depletion region converts absorbed photons into electron-hole pairs that the field sweeps apart as a <strong>photocurrent</strong> proportional to illumination. A <strong>Schottky diode</strong> replaces the p-n junction with a metal-semiconductor contact, giving a lower forward drop of roughly $0.3\\,\\text{V}$ and no stored minority charge, so it switches fast enough for switching power supplies."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Zener shunt regulator",
+        "tex": "$$I_S = \\frac{V_{in} - V_Z}{R_S}, \\qquad I_Z = I_S - I_L$$",
+        "note": "$V_{in}$ is the unregulated input, $V_Z$ the Zener voltage, $R_S$ the series resistor, $I_L$ the load current, and $I_Z$ the current that actually flows through the Zener; the diode must dissipate $P_Z = V_Z I_Z$."
+      },
+      "figure": { "caption": "A 5.1 V Zener shunt regulator running from a 12 V input through a 220 Ω series resistor into a 1 kΩ load. The 31.4 mA supply current splits into 5.1 mA to the load and 26.3 mA through the Zener, which dissipates 134 mW." },
+      "example": {
+        "title": "Currents in a Zener regulator",
+        "problem": "A $5.1\\,\\text{V}$ Zener is fed from a $12\\,\\text{V}$ supply through a $220\\,\\Omega$ series resistor and drives a $1.0\\,\\text{k}\\Omega$ load. Find the Zener current and its power dissipation.",
+        "steps": [
+          "Find the current through the series resistor: $I_S = (12 - 5.1)/220 = 6.9/220 = 0.0314\\,\\text{A}$.",
+          "Find the load current: $I_L = 5.1/1000 = 5.1\\,\\text{mA}$.",
+          "Subtract to get the Zener current: $I_Z = 31.4 - 5.1 = 26.3\\,\\text{mA}$.",
+          "Compute the dissipation: $P_Z = V_Z I_Z = 5.1 \\times 0.0263 = 0.134\\,\\text{W}$."
+        ],
+        "result": "$I_Z = 26.3\\,\\text{mA}$ and $P_Z \\approx 134\\,\\text{mW}$, within a typical 500 mW Zener rating."
+      },
+      "checks": [
+        { "question": "A 6.2 V Zener is connected from a 15 V supply through a 330 Ω resistor with no load. What current flows through the Zener, in milliamperes?", "answer": 26.7, "placeholder": "Enter a number" },
+        { "question": "An LED emits light when its junction is operated in which bias condition?", "answer": ["forward", "forward bias", "forward-biased", "forward biased"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Ripple versus Frequency",
+        "description": "Raise the source frequency and the supply voltage to see how the smoothing capacitor's ripple and peak output respond.",
+        "config": { "mode": "ac" },
+        "sliders": [
+          { "key": "frequency", "label": "Ripple frequency", "min": 50, "max": 120, "step": 10, "value": 100, "unit": "Hz" },
+          { "key": "voltage", "label": "Peak supply voltage", "min": 5, "max": 24, "step": 1, "value": 16, "unit": "V" }
+        ]
+      }
+    }
+  ]
+}

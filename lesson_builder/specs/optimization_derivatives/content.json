@@ -1,0 +1,224 @@
+{
+  "slug": "optimization_derivatives",
+  "title": "Optimization with Derivatives",
+  "subtitle": "Learn to locate maxima and minima with derivatives, test critical points with confidence, and solve real design problems from fenced fields to minimum-cost cans.",
+  "heroLead": "The Calculus of",
+  "overview": "This lesson turns derivatives into a practical optimization toolkit. You will find critical points, apply the first- and second-derivative tests, read concavity and inflection, compare candidates on closed intervals, and model applied problems with constraints, finishing with Lagrange multipliers, worked examples, and interactive graph experiments.",
+  "sim": {
+    "type": "graph",
+    "title": "Optimum Explorer: Shape the Curve, Find the Extrema",
+    "description": "Adjust the coefficients to reshape the cubic and watch its peak, valley, and inflection point move.",
+    "config": { "mode": "cubic" },
+    "sliders": [
+      { "key": "a", "label": "Leading coefficient (a)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Quadratic coefficient (b)", "min": -6, "max": 6, "step": 0.5, "value": -6, "unit": "" },
+      { "key": "c", "label": "Linear coefficient (c)", "min": -5, "max": 10, "step": 0.5, "value": 9, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Critical Points and Fermat's Theorem",
+      "paragraphs": [
+        "Optimization asks for the largest or smallest value a function attains, whether that means maximum profit, minimum cost, or shortest travel time. A function $f$ has a <strong>local maximum</strong> at $x = c$ when $f(c)$ is at least as large as every nearby value, and a <strong>local minimum</strong> where $f(c)$ is at most as large as its neighbors. These peaks and valleys are the first suspects in any search for the best possible outcome.",
+        "Fermat's theorem says that if $f$ has a local extremum at an interior point $c$ and the derivative exists there, then $f'(c) = 0$. Geometrically the tangent line goes flat at a smooth peak or valley, so its slope must vanish. A <strong>critical point</strong> is any interior point where $f'(c) = 0$ or $f'(c)$ does not exist, and every interior local extremum of a function must occur at such a point.",
+        "The converse is false, so a critical point need not be an extremum at all. The cubic $g(x) = x^3$ has $g'(0) = 0$ yet climbs straight through the origin, while $h(x) = |x|$ has a sharp minimum where no derivative exists. Endpoints of a restricted domain also need separate attention, since Fermat's reasoning applies only inside an open interval. Later chapters give tests that sort genuine maxima and minima from impostors."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fermat's theorem and critical points",
+        "tex": "$$f'(c) = 0 \\text{ at a smooth interior extremum, and } c \\text{ is critical if } f'(c) = 0 \\text{ or } f'(c) \\text{ is undefined}$$",
+        "note": "$f$ is the function, $c$ an interior point of its domain, $f'$ the first derivative, and a critical point is where the derivative is zero or undefined."
+      },
+      "figure": { "caption": "A smooth curve with a peak at (1, 6) and a valley at (3, 2) where flat red tangent segments show f'(x) = 0, plus a separate V-shaped cusp where the derivative is undefined." },
+      "example": {
+        "title": "Cart momentarily at rest",
+        "problem": "A cart moves along a track with position $s(t) = t^3 - 6t^2 + 9t + 2$ in meters, where $t$ is time in seconds. Find the times when the cart is momentarily at rest.",
+        "steps": [
+          "Velocity is the derivative: $v(t) = s'(t) = 3t^2 - 12t + 9 = 3(t^2 - 4t + 3)$ in m/s.",
+          "Set velocity to zero: $t^2 - 4t + 3 = 0$, which factors as $(t - 1)(t - 3) = 0$.",
+          "Hence $t = 1$ s and $t = 3$ s are stationary points, and the polynomial derivative exists everywhere, so there are no singular points.",
+          "Positions: $s(1) = 1 - 6 + 9 + 2 = 6$ m and $s(3) = 27 - 54 + 27 + 2 = 2$ m."
+        ],
+        "result": "$t = 1\\,\\text{s}$ and $t = 3\\,\\text{s}$, with $s(1) = 6\\,\\text{m}$ and $s(3) = 2\\,\\text{m}$."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^2 - 8x + 3$, the only critical point is at $x = ?$", "answer": 4.0, "placeholder": "Enter a number" },
+        { "question": "What is the standard name for a point where the derivative is zero or undefined?", "answer": ["critical point", "critical"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The First-Derivative Test",
+      "paragraphs": [
+        "The sign of the first derivative tells you which way the graph is heading. A function $f$ is <strong>increasing</strong> on an interval where $f'(x) > 0$ and <strong>decreasing</strong> where $f'(x) < 0$, because a positive slope pushes each new value higher while a negative slope drags it lower. Plotting these sign intervals on a number line turns an abstract formula into a clear map of rises and falls.",
+        "The <strong>first-derivative test</strong> classifies a critical point by watching the sign change around it. If $f'$ changes from positive to negative at $c$, then $f$ rises into $c$ and falls away, so $c$ is a local maximum. If the sign changes from negative to positive, $c$ is a local minimum, and if the sign stays the same on both sides, $c$ is neither.",
+        "To apply the test, list the critical points in order, then sample the derivative at one test point inside each gap between them. For $f(x) = x^3 - 6x^2 + 9x + 2$ the critical points $x = 1$ and $x = 3$ split the line into three intervals with signs $+$, $-$, $+$. Reading left to right gives a rise, a fall, and a rise, so $x = 1$ is a local maximum and $x = 3$ is a local minimum."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - First-derivative test",
+        "tex": "$$f' > 0 \\Rightarrow f \\text{ increasing}, \\qquad f' < 0 \\Rightarrow f \\text{ decreasing}, \\qquad +\\to- \\Rightarrow \\text{local max}, \\quad -\\to+ \\Rightarrow \\text{local min}$$",
+        "note": "$f'$ is the first derivative on an interval, $+$ and $-$ are its signs on either side of a critical point $c$, and each arrow shows the sign change direction."
+      },
+      "figure": { "caption": "Sign chart of V'(t) = 3(t - 1)(t - 3) with plus, minus, plus intervals, test values V'(0) = 9, V'(2) = -3, V'(4) = 9, and arrows showing a rise to a local maximum at t = 1 and a fall to a local minimum at t = 3." },
+      "example": {
+        "title": "Rising and falling tank volume",
+        "problem": "The volume of water in a tank $t$ hours after noon is $V(t) = t^3 - 6t^2 + 9t + 12$ in cubic meters for $0 \\le t \\le 4$. Use the first-derivative test to classify each critical point.",
+        "steps": [
+          "Differentiate: $V'(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$ in cubic m per hour, with critical points at $t = 1$ h and $t = 3$ h.",
+          "Test $t = 0$: $V'(0) = 9 > 0$, so the volume is rising before $t = 1$ h.",
+          "Test $t = 2$: $V'(2) = 12 - 24 + 9 = -3 < 0$, so the volume falls between $t = 1$ h and $t = 3$ h.",
+          "Test $t = 4$: $V'(4) = 48 - 48 + 9 = 9 > 0$, so the volume rises after $t = 3$ h, making $t = 1$ h a local maximum and $t = 3$ h a local minimum."
+        ],
+        "result": "$t = 1\\,\\text{h}$ is a local maximum with $V = 16\\,\\text{m}^3$, and $t = 3\\,\\text{h}$ is a local minimum with $V = 12\\,\\text{m}^3$."
+      },
+      "checks": [
+        { "question": "Using $V'(t) = 3t^2 - 12t + 9$, what is $V'(2)$ in cubic m per hour?", "answer": -3.0, "placeholder": "Enter a number" },
+        { "question": "If the derivative changes from negative to positive at a critical point, is it a local maximum or a local minimum?", "answer": ["minimum", "local minimum", "min"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: sign of the derivative",
+        "description": "Move the probe point along the curve and watch the tangent slope change sign at each peak and valley.",
+        "config": { "mode": "derivative" },
+        "sliders": [
+          { "key": "a", "label": "Curve shape (a)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "x0", "label": "Probe position (x0)", "min": -5, "max": 5, "step": 0.5, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Concavity and the Second-Derivative Test",
+      "paragraphs": [
+        "Concavity describes which way a curve bends. A graph is <strong>concave up</strong> on an interval where $f''(x) > 0$, shaped like a cup that holds water, and <strong>concave down</strong> where $f''(x) < 0$, shaped like an arch that sheds it. Equivalently the slope $f'$ itself is increasing on concave-up stretches and decreasing on concave-down ones, so the tangent lines lie below the curve in the first case and above it in the second.",
+        "An <strong>inflection point</strong> is a point where the concavity changes from up to down or from down to up, so the curve bends through its own tangent line. Candidates satisfy $f''(x) = 0$ or occur where $f''$ is undefined, but only a genuine sign change in $f''$ confirms the inflection. For the cubic $f(x) = x^3 - 6x^2 + 9x + 2$, the second derivative $f''(x) = 6x - 12$ vanishes at $x = 2$, exactly halfway between the maximum and the minimum.",
+        "The <strong>second-derivative test</strong> classifies a stationary point $c$ with a single evaluation: if $f''(c) > 0$ the graph cups upward and $c$ is a local minimum, while $f''(c) < 0$ means it arches downward and $c$ is a local maximum. When $f''(c) = 0$ the test is inconclusive, and the point may be a maximum, a minimum, or an inflection point. In that case fall back on the first-derivative test, which never needs the second derivative at all."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Concavity and the second-derivative test",
+        "tex": "$$f''(x) > 0 \\Rightarrow \\text{concave up}, \\quad f''(x) < 0 \\Rightarrow \\text{concave down}, \\quad f'(c) = 0 \\text{ plus } f''(c) > 0 \\Rightarrow \\text{local min},\\ f''(c) < 0 \\Rightarrow \\text{local max}$$",
+        "note": "$f''$ is the second derivative, concavity describes the bending direction of the graph, $c$ is a stationary point with $f'(c) = 0$, and the test is inconclusive when $f''(c) = 0$."
+      },
+      "figure": { "caption": "The cubic f(x) = x^3 - 6x^2 + 9x + 2 with concave-down shading near the maximum at x = 1, concave-up shading near the minimum at x = 3, and the inflection point at x = 2 where f''(x) = 0." },
+      "example": {
+        "title": "Most profitable output level",
+        "problem": "A firm models daily profit as $P(x) = -2x^2 + 120x - 500$ in dollars, where $x$ is the number of units sold. Use the second-derivative test to classify the critical point and find the maximum profit.",
+        "steps": [
+          "Marginal profit is $P'(x) = -4x + 120$ in dollars per unit, and setting it to zero gives $x = 30$ units.",
+          "The second derivative is $P''(x) = -4$ dollars per unit squared, negative everywhere, so the graph is concave down at every point.",
+          "Since $P'(30) = 0$ and $P''(30) = -4 < 0$, the second-derivative test says $x = 30$ is a local maximum.",
+          "Profit there is $P(30) = -2(900) + 120(30) - 500 = -1800 + 3600 - 500 = 1300$ dollars."
+        ],
+        "result": "$x = 30\\,\\text{units}$ gives the maximum profit of $1300$ dollars."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^3 - 6x^2 + 9x + 2$, what is $f''(3)$?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "What is the standard name for a point where the concavity of a graph changes?", "answer": ["inflection point", "inflection"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Absolute Extrema on Closed Intervals",
+      "paragraphs": [
+        "A local extremum is only the best nearby, while an <strong>absolute maximum</strong> or <strong>absolute minimum</strong> is the best across the entire domain under study. The <strong>Extreme Value Theorem</strong> guarantees that a continuous function on a closed interval $[a, b]$ attains both an absolute maximum and an absolute minimum somewhere in that interval. Without closedness or continuity this promise fails, as $f(x) = 1/x$ on $(0, 1]$ shows by growing without bound near zero.",
+        "The <strong>closed-interval method</strong> finds these global champions with a short checklist. First list every critical point strictly inside $(a, b)$, then evaluate $f$ at each of those points and at the two endpoints $a$ and $b$. The largest of these values is the absolute maximum and the smallest is the absolute minimum, with no derivative test needed because every candidate has been compared directly.",
+        "Endpoints win surprisingly often, which is why skipping them is the most common optimization error. On $[0, 4]$ the cubic $f(x) = x^3 - 6x^2 + 9x + 2$ has interior values $f(1) = 6$ and $f(3) = 2$ but endpoint values $f(0) = 2$ and $f(4) = 6$. The absolute maximum $6$ is shared by the interior peak and the right endpoint, while the absolute minimum $2$ is shared by the valley and the left endpoint."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Closed-interval method",
+        "tex": "$$\\text{Candidates: } x = a,\\ x = b,\\ \\text{and every } c \\in (a, b) \\text{ with } f'(c) = 0 \\text{ or } f'(c) \\text{ undefined}$$",
+        "note": "$[a, b]$ is the closed interval, $f$ is continuous on it, $c$ ranges over interior critical points, and the absolute maximum and minimum are the largest and smallest candidate values."
+      },
+      "figure": { "caption": "The temperature curve T(t) on the closed interval [0, 4] with dots at the interior critical points (1, 18) and (3, 14) and squares at the endpoints (0, 14) and (4, 18), showing the absolute maximum 18 and minimum 14 each shared twice." },
+      "example": {
+        "title": "Hottest and coldest greenhouse hour",
+        "problem": "The temperature in a greenhouse $t$ hours after 6 am is $T(t) = t^3 - 6t^2 + 9t + 14$ in deg C for $0 \\le t \\le 4$. Find the absolute maximum and absolute minimum temperatures.",
+        "steps": [
+          "Differentiate: $T'(t) = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$ in deg C per hour, with interior critical points $t = 1$ h and $t = 3$ h.",
+          "Evaluate at the critical points: $T(1) = 1 - 6 + 9 + 14 = 18$ deg C and $T(3) = 27 - 54 + 27 + 14 = 14$ deg C.",
+          "Evaluate at the endpoints: $T(0) = 14$ deg C and $T(4) = 64 - 96 + 36 + 14 = 18$ deg C.",
+          "Comparing $14$, $18$, $14$, $18$: the absolute maximum is $18$ deg C and the absolute minimum is $14$ deg C."
+        ],
+        "result": "Absolute maximum $18\\,\\text{deg C}$ at $t = 1\\,\\text{h}$ and $t = 4\\,\\text{h}$; absolute minimum $14\\,\\text{deg C}$ at $t = 0\\,\\text{h}$ and $t = 3\\,\\text{h}$."
+      },
+      "checks": [
+        { "question": "For the greenhouse temperature $T$ above, what is $T(4)$ in deg C?", "answer": 18.0, "placeholder": "Enter a number" },
+        { "question": "Besides interior critical points, which two locations must always be checked on a closed interval?", "answer": ["endpoints", "endpoint", "the endpoints"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: endpoints versus peaks",
+        "description": "Reshape the parabola and watch the absolute maximum jump between the vertex and the interval endpoints.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Curvature (a)", "min": -2, "max": 2, "step": 0.1, "value": -1, "unit": "" },
+          { "key": "b", "label": "Slope shift (b)", "min": -5, "max": 5, "step": 0.5, "value": 2, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Applied Optimization: Building and Solving Models",
+      "paragraphs": [
+        "Applied problems begin as words, so the first job is to translate them into mathematics. Draw a diagram, name every quantity with a variable, and write the <strong>objective function</strong> you want to maximize or minimize. Then use the given facts to write a <strong>constraint equation</strong> linking the variables, and record the realistic domain, since negative lengths or infinite supplies would make the answer meaningless.",
+        "Next eliminate all but one variable by solving the constraint and substituting into the objective. Differentiate the resulting single-variable function, find its critical points, and confirm the winner with a derivative test or the closed-interval method. Always finish by answering the original question in plain language with units, and check that the result is plausible: a fencepost spacing of three millimeters should raise suspicion.",
+        "A farmer with $200$ m of fence who builds a rectangular pen against a straight barn needs fence on only three sides. If $x$ is the depth out from the barn, the width is $200 - 2x$ and the area is $A(x) = x(200 - 2x)$. The derivative $A'(x) = 200 - 4x$ vanishes at $x = 50$ m, giving a $50$ m by $100$ m pen with area $5000$ square meters, the largest any such pen can reach."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Single-variable optimization strategy",
+        "tex": "$$\\text{Maximize or minimize } f(x) \\text{ subject to a constraint: substitute, solve } f'(x) = 0,\\ \\text{test, and check endpoints}$$",
+        "note": "$f$ is the objective function of one variable after substitution, $f'$ is its derivative, and endpoints means the boundary of the realistic domain."
+      },
+      "figure": { "caption": "An open-top box built from a 60 cm square sheet with corner cuts of side x, next to the volume curve V(x) = x(60 - 2x)^2 peaking at x = 10 cm with volume 16000 cubic cm." },
+      "example": {
+        "title": "Largest box from a square sheet",
+        "problem": "An open-top box is made by cutting equal squares of side $x$ from the corners of a $60$ cm by $60$ cm sheet and folding up the sides. What cut size maximizes the volume?",
+        "steps": [
+          "After cutting, the base is $(60 - 2x)$ cm by $(60 - 2x)$ cm and the height is $x$ cm, so $V(x) = x(60 - 2x)^2$ for $0 < x < 30$.",
+          "Expand: $V(x) = 4x^3 - 240x^2 + 3600x$ in cubic cm, so $V'(x) = 12x^2 - 480x + 3600 = 12(x - 10)(x - 30)$.",
+          "Critical points are $x = 10$ cm and $x = 30$ cm; reject $x = 30$ since the base would vanish, and $V''(10) = 24(10) - 480 = -240 < 0$ confirms a maximum.",
+          "$V(10) = 10(60 - 20)^2 = 10(1600) = 16000$ cubic cm."
+        ],
+        "result": "$x = 10\\,\\text{cm}$ gives the largest box, with volume $16000\\,\\text{cm}^3$ (16 liters)."
+      },
+      "checks": [
+        { "question": "For the box above with cut size $x = 10$ cm, what is the base side length in cm?", "answer": 40.0, "placeholder": "Enter a number" },
+        { "question": "What is the standard name for the function you want to maximize or minimize?", "answer": ["objective function", "objective"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Constrained Optimization and Lagrange Multipliers",
+      "paragraphs": [
+        "Some problems keep two variables tied together by an equation, such as fixing the volume of a can while minimizing its surface area. Substitution still works when the constraint solves easily, but many realistic constraints resist that treatment. <strong>Constrained optimization</strong> studies methods that handle the objective and the constraint side by side instead of forcing one variable out.",
+        "The <strong>method of Lagrange multipliers</strong> says that at an optimum of $f(x, y)$ subject to $g(x, y) = k$, the gradient vectors are parallel: $\\nabla f = \\lambda \\nabla g$ for some number $\\lambda$. Geometrically the level curves of the objective just touch the constraint curve instead of crossing it, so no nearby feasible step can improve the value. Solving the system $f_x = \\lambda g_x$, $f_y = \\lambda g_y$, $g = k$ yields the candidate points.",
+        "For a cylindrical can of fixed volume $V = 1000$ cubic cm, minimizing the surface $S = 2\\pi r^2 + 2\\pi r h$ gives height equal to diameter, $h = 2r$. The Lagrange conditions give $r^3 = 500/\\pi$ in cubic cm, so $r$ falls between $5$ and $6$ cm while $h$ falls between $10$ and $11$ cm, using about $554$ square cm of metal. As always, compare candidates and boundary behavior before declaring a winner, since the multiplier system only lists suspects."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Lagrange multiplier conditions",
+        "tex": "$$\\nabla f = \\lambda \\nabla g, \\qquad g(x, y) = k, \\qquad f_x = \\lambda g_x,\\ f_y = \\lambda g_y$$",
+        "note": "$f$ is the objective function, $g = k$ is the constraint equation, $\\nabla$ denotes the gradient vector of partial derivatives, and $\\lambda$ is the Lagrange multiplier."
+      },
+      "figure": { "caption": "A cylindrical can of volume 1000 cubic cm next to the surface-area curve S(r) with its vertical asymptote at r = 0 and minimum at r = 5.42 cm, h = 10.84 cm, where the height equals the diameter." },
+      "example": {
+        "title": "Minimum-surface cylindrical can",
+        "problem": "A cylindrical can must hold $V = 1000$ cubic cm. Find the radius $r$ and height $h$ that minimize the surface area $S = 2\\pi r^2 + 2\\pi r h$.",
+        "steps": [
+          "Constraint: $\\pi r^2 h = 1000$, so $h = 1000/(\\pi r^2)$ in cm.",
+          "Substitute: $S(r) = 2\\pi r^2 + 2\\pi r(1000/(\\pi r^2)) = 2\\pi r^2 + 2000/r$ in square cm.",
+          "$S'(r) = 4\\pi r - 2000/r^2 = 0$ gives $r^3 = 500/\\pi = 159.15$, so $r = 5.42$ cm and $h = 1000/(\\pi(5.42)^2) = 10.84$ cm.",
+          "$S''(r) = 4\\pi + 4000/r^3 > 0$ for all $r > 0$, confirming a minimum, and $S = 2\\pi(5.42)^2 + 2000/5.42 = 184.6 + 369.0 = 553.6$ square cm."
+        ],
+        "result": "$r = 5.42\\,\\text{cm}$ and $h = 10.84\\,\\text{cm}$ (so $h = 2r$), with minimum area about $554\\,\\text{cm}^2$."
+      },
+      "checks": [
+        { "question": "For the optimal can above, what is the ratio $h/r$ of height to radius?", "answer": 2.0, "placeholder": "Enter a number" },
+        { "question": "The auxiliary number in the Lagrange equations is called a what?", "answer": ["multiplier", "lagrange multiplier"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: why the interior optimum wins",
+        "description": "Shrink the radius toward zero and watch the surface area blow up, confirming the interior critical point is a true minimum.",
+        "config": { "mode": "rational" },
+        "sliders": [
+          { "key": "a", "label": "Area scale (a)", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "" },
+          { "key": "c", "label": "Volume constant (c)", "min": 500, "max": 2000, "step": 100, "value": 1000, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

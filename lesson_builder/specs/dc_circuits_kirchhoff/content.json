@@ -1,0 +1,222 @@
+{
+  "slug": "dc_circuits_kirchhoff",
+  "title": "DC Circuits & Kirchhoff's Laws",
+  "subtitle": "Master Ohm's law, series and parallel networks, Kirchhoff's voltage and current laws, and the power limits of real batteries through worked loops and live circuit experiments.",
+  "heroLead": "The Rules of Current",
+  "overview": "Analyze series, parallel and multi-loop circuits using Ohm's law and Kirchhoff's rules. This lesson builds from resistance and current division to closed-loop voltage sums and junction current balances, then applies power and internal resistance to real batteries and loads.",
+  "sim": {
+    "type": "circuit",
+    "title": "DC Circuit Bench: Ohm's Law and Power",
+    "description": "Set the source voltage and load resistance, then read how current, voltage drop and power drawn by the load respond.",
+    "config": { "mode": "dc" },
+    "sliders": [
+      { "key": "voltage", "label": "Source voltage (V)", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" },
+      { "key": "resistance", "label": "Load resistance (R)", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "Ω" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Ohm's Law and Resistance",
+      "paragraphs": [
+        "A <strong>direct current</strong> (DC) circuit drives charge steadily in one direction around a closed conducting path. The simplest quantitative model relates the potential difference across a conductor to the current through it. For many metallic conductors held at constant temperature this relationship is linear, and the component is called <strong>ohmic</strong>. The constant of proportionality is the <strong>resistance</strong>, measured in ohms (Ω) and denoted $R$.",
+        "<strong>Ohm's law</strong> is written $V = IR$, where $V$ is the potential difference in volts, $I$ the current in amperes, and $R$ the resistance in ohms. A larger resistance permits less current for the same applied voltage, while a larger voltage drives more current through a fixed resistance. The relation defines resistance rather than describing every material: diodes and filament lamps are <strong>non-ohmic</strong> because their resistance changes with the operating point.",
+        "On a graph of voltage against current, an ohmic resistor gives a straight line through the origin with slope $R$; plotting current against voltage instead gives slope $1/R$. Doubling the voltage doubles the current only while the temperature remains fixed. Real resistors warm as current flows, so their resistance can drift, and manufacturers quote a power rating that keeps this drift and overheating within safe limits."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Ohm's law",
+        "tex": "$$V = IR$$",
+        "note": "Here $V$ is the potential difference across the resistor in volts, $I$ the current through it in amperes, and $R$ its resistance in ohms; the relation holds for an ohmic conductor at constant temperature."
+      },
+      "figure": { "caption": "Voltage plotted against current for a 20 Ω ohmic resistor. The straight line through the origin has slope equal to the resistance, and the dashed helper lines mark the point V = 16 V at I = 0.80 A." },
+      "example": {
+        "title": "Voltage across a resistor",
+        "problem": "A $150\\,\\Omega$ resistor carries a steady current of $40\\,\\text{mA}$. What potential difference appears across it?",
+        "steps": [
+          "Convert the current to base units: $I = 40\\,\\text{mA} = 0.040\\,\\text{A}$.",
+          "Write Ohm's law for the unknown voltage: $V = IR$.",
+          "Substitute the values: $V = (0.040\\,\\text{A})(150\\,\\Omega) = 6.0\\,\\text{V}$."
+        ],
+        "result": "$V = 6.0\\,\\text{V}$ across the resistor."
+      },
+      "checks": [
+        { "question": "A 24 V source is connected across an 8.0 Ω resistor. What current flows, in amperes?", "answer": 3.0, "placeholder": "Enter a number" },
+        { "question": "For an ohmic conductor at constant temperature, the slope of a voltage-versus-current graph equals which quantity?", "answer": ["resistance", "r"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Series Circuits and Voltage Division",
+      "paragraphs": [
+        "Components are connected in <strong>series</strong> when they lie on a single continuous path, so the same current passes through every element. The source voltage is shared among the components rather than delivered whole to each one. This makes series wiring useful for current control and for dividing a supply into smaller potential differences. Breaking the path anywhere stops the current everywhere, which is why a failed bulb in an old series string extinguishes the entire chain.",
+        "The <strong>equivalent resistance</strong> of a series chain is the sum of the individual resistances: $R_{\\text{eq}} = R_1 + R_2 + \\cdots + R_n$. Adding another resistor always raises the total, because charge must pass through one more obstacle. With total current $I = V/R_{\\text{eq}}$ fixed by the source, the voltage across element $k$ is $V_k = IR_k$. The largest resistance therefore receives the largest share of the source voltage.",
+        "Series circuits behave predictably when one value changes. Increasing any single resistance lowers the current, which in turn lowers the voltage across every other element. A <strong>voltage divider</strong> exploits this: two resistors across a supply produce an output proportional to one resistance. Because the current is common to all elements, a single ammeter inserted anywhere in the loop reads the same value, provided the loop is not broken."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Series resistance and voltage drops",
+        "tex": "$$R_{\\text{eq}} = R_1 + R_2 + \\cdots + R_n, \\qquad V_k = I R_k$$",
+        "note": "$R_{\\text{eq}}$ is the single resistance equivalent to the whole chain, $I$ is the common current, and $V_k$ is the potential difference across resistor $R_k$."
+      },
+      "figure": { "caption": "A 12 V source driving 0.20 A through three series resistors of 10 Ω, 20 Ω and 30 Ω. The voltage drops of 2.0 V, 4.0 V and 6.0 V add to the supply voltage." },
+      "example": {
+        "title": "Current and voltage in a series chain",
+        "problem": "Resistors of $10\\,\\Omega$, $20\\,\\Omega$ and $30\\,\\Omega$ are connected in series across a $12\\,\\text{V}$ battery of negligible internal resistance. Find the current and the voltage across the $20\\,\\Omega$ resistor.",
+        "steps": [
+          "Add the resistances: $R_{\\text{eq}} = 10 + 20 + 30 = 60\\,\\Omega$.",
+          "Find the common current: $I = V/R_{\\text{eq}} = 12/60 = 0.20\\,\\text{A}$.",
+          "Find the required voltage drop: $V_{20} = IR = (0.20)(20) = 4.0\\,\\text{V}$.",
+          "Check the full loop: $2.0 + 4.0 + 6.0 = 12\\,\\text{V}$, matching the source."
+        ],
+        "result": "$I = 0.20\\,\\text{A}$ and $V_{20} = 4.0\\,\\text{V}$."
+      },
+      "checks": [
+        { "question": "Resistors of 15 Ω and 35 Ω are connected in series across a 10 V supply. What current flows, in amperes?", "answer": 0.2, "placeholder": "Enter a number" },
+        { "question": "In a series circuit, which quantity is the same through every component?", "answer": ["current"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Voltage Division in Series",
+        "description": "Adjust the supply voltage and the first resistance to watch the current and the share of voltage taken by a fixed second resistor.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Supply voltage", "min": 3, "max": 24, "step": 1, "value": 12, "unit": "V" },
+          { "key": "resistance", "label": "First resistance R₁", "min": 2, "max": 40, "step": 1, "value": 10, "unit": "Ω" }
+        ]
+      }
+    },
+    {
+      "title": "Parallel Circuits and Current Division",
+      "paragraphs": [
+        "Components are connected in <strong>parallel</strong> when they share the same two nodes, so each branch experiences the same potential difference. The total current from the source splits among the branches in inverse proportion to their resistances: a low-resistance branch carries more current. Unlike a series chain, one broken branch does not interrupt the others, which is why household wiring uses parallel connections.",
+        "For parallel resistors the reciprocals add: $1/R_{\\text{eq}} = 1/R_1 + 1/R_2 + \\cdots + 1/R_n$. The equivalent resistance is always smaller than the smallest branch resistance, because adding a path gives charge more routes through the circuit. For two resistors the convenient form is $R_{\\text{eq}} = R_1R_2/(R_1+R_2)$. Branch current follows Ohm's law individually: $I_k = V/R_k$, and the branch currents sum to the source current.",
+        "Parallel networks are common in power distribution because every appliance receives the full supply voltage and can be switched independently. Adding a branch lowers the equivalent resistance and raises the total current drawn from the source. That extra current must be supplied by the source and carried by the connecting wires, so fuses and circuit breakers are rated for the combined load rather than for a single branch."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Parallel resistance and branch current",
+        "tex": "$$\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\cdots + \\frac{1}{R_n}, \\qquad I_k = \\frac{V}{R_k}$$",
+        "note": "$R_{\\text{eq}}$ is the equivalent resistance of the parallel network, $V$ is the common branch voltage, and $I_k$ is the current through branch $R_k$."
+      },
+      "figure": { "caption": "A 12 V supply connected across parallel branches of 6 Ω and 3 Ω. The 2.0 A and 4.0 A branch currents combine to give the 6.0 A source current." },
+      "example": {
+        "title": "Equivalent resistance and branch currents",
+        "problem": "Resistors of $6\\,\\Omega$ and $3\\,\\Omega$ are connected in parallel across a $12\\,\\text{V}$ supply. Find the equivalent resistance, the total current, and the current in each branch.",
+        "steps": [
+          "Use the two-resistor form: $R_{\\text{eq}} = (6)(3)/(6+3) = 18/9 = 2.0\\,\\Omega$.",
+          "Find the total current: $I = V/R_{\\text{eq}} = 12/2.0 = 6.0\\,\\text{A}$.",
+          "Find the branch currents: $I_6 = 12/6 = 2.0\\,\\text{A}$ and $I_3 = 12/3 = 4.0\\,\\text{A}$.",
+          "Check the junction: $2.0 + 4.0 = 6.0\\,\\text{A}$, matching the source current."
+        ],
+        "result": "$R_{\\text{eq}} = 2.0\\,\\Omega$, $I = 6.0\\,\\text{A}$, with branch currents $2.0\\,\\text{A}$ and $4.0\\,\\text{A}$."
+      },
+      "checks": [
+        { "question": "A 20 Ω resistor and a 5 Ω resistor are connected in parallel. What is their equivalent resistance, in ohms?", "answer": 4.0, "placeholder": "Enter a number" },
+        { "question": "In a parallel circuit, which quantity is the same across each branch?", "answer": ["voltage", "potential difference"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Kirchhoff's Voltage Law",
+      "paragraphs": [
+        "<strong>Kirchhoff's voltage law</strong> (KVL) states that the algebraic sum of potential changes around any closed loop is zero. The rule follows from the fact that electrostatic potential is a state function: returning to the starting point must return to the starting potential. In other words, the energy gained by charge from sources equals the energy lost in resistors and other elements around the loop.",
+        "Applying KVL requires a consistent sign convention. Choose a traversal direction, then record a rise as positive and a drop as negative, or the reverse; either choice works if it is used consistently. For a simple loop with one source and several resistors, the source emf equals the sum of the resistive drops: $\\varepsilon = I R_1 + I R_2 + \\cdots$. A resistor traversed in the direction of current contributes a drop.",
+        "Multi-loop circuits need one KVL equation per independent loop, combined with Kirchhoff's current law at the junctions. The equations are linear in the unknown currents, so they can be solved by substitution or by elimination. A common mistake is to include the same loop twice or to reverse a sign halfway through. Marking assumed current directions on the diagram before writing equations prevents most sign errors."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Loop voltage balance",
+        "tex": "$$\\sum_{\\text{closed loop}} \\Delta V = 0 \\quad\\Longleftrightarrow\\quad \\varepsilon = \\sum_k I R_k$$",
+        "note": "The first form sums every potential change around a closed path; the second applies to a single-source loop, where $\\varepsilon$ is the source emf and $I R_k$ is the drop across each resistor."
+      },
+      "figure": { "caption": "A single loop containing a 12 V source and resistors of 4 Ω and 8 Ω. Traversing the loop gives +12 V − 4 V − 8 V = 0, illustrating Kirchhoff's voltage law." },
+      "example": {
+        "title": "Checking a loop with KVL",
+        "problem": "A $12\\,\\text{V}$ battery of negligible internal resistance is connected in series with a $5\\,\\Omega$ resistor and a $7\\,\\Omega$ resistor. Use Kirchhoff's voltage law to find the current and verify the loop sum.",
+        "steps": [
+          "Find the total resistance: $R_{\\text{eq}} = 5 + 7 = 12\\,\\Omega$.",
+          "Find the current: $I = \\varepsilon/R_{\\text{eq}} = 12/12 = 1.0\\,\\text{A}$.",
+          "Compute the drops: $V_5 = (1.0)(5) = 5.0\\,\\text{V}$ and $V_7 = (1.0)(7) = 7.0\\,\\text{V}$.",
+          "Traverse the loop: $+12 - 5.0 - 7.0 = 0\\,\\text{V}$, so KVL is satisfied."
+        ],
+        "result": "$I = 1.0\\,\\text{A}$, and the loop sum is $+12\\,\\text{V} - 5.0\\,\\text{V} - 7.0\\,\\text{V} = 0$."
+      },
+      "checks": [
+        { "question": "A 10 V source drives current through a 6 Ω and a 4 Ω resistor in series. What is the voltage across the 6 Ω resistor, in volts?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "Kirchhoff's voltage law is a statement of conservation of which quantity?", "answer": ["energy"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Balancing a Closed Loop",
+        "description": "Change the source voltage and the series resistance, then confirm that the source emf always equals the sum of the resistive drops.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Source emf", "min": 3, "max": 24, "step": 1, "value": 12, "unit": "V" },
+          { "key": "resistance", "label": "Loop resistance", "min": 2, "max": 30, "step": 1, "value": 12, "unit": "Ω" }
+        ]
+      }
+    },
+    {
+      "title": "Kirchhoff's Current Law",
+      "paragraphs": [
+        "<strong>Kirchhoff's current law</strong> (KCL) states that the total current entering a junction equals the total current leaving it. The law is a statement of conservation of charge: charge cannot accumulate at an ideal node in a steady-state circuit. A junction with three wires, for example, might receive $5.0\\,\\text{A}$ and deliver $2.0\\,\\text{A}$ and $3.0\\,\\text{A}$ along its two outgoing branches.",
+        "In symbols, $\\sum I_{\\text{in}} = \\sum I_{\\text{out}}$. The rule applies to any closed boundary as well as to a single node. If a current is drawn in the wrong direction, the algebra simply returns a negative value, which means the actual flow is opposite to the arrow. Consistency matters more than guessing directions correctly in advance.",
+        "KCL and KVL together supply enough independent equations to solve a network of unknown branch currents. For a circuit with $n$ nodes, KCL gives $n-1$ independent node equations; the remaining equations come from KVL around the independent loops. This systematic approach replaces ad hoc reasoning and scales from two-branch splits to complex multi-loop networks with several sources."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Junction current balance",
+        "tex": "$$\\sum I_{\\text{in}} = \\sum I_{\\text{out}}$$",
+        "note": "The sum of currents flowing into a junction equals the sum flowing out; currents assigned an assumed direction that prove negative simply flow the opposite way."
+      },
+      "figure": { "caption": "A junction receiving 5.0 A and splitting into branches of 2.0 A and 3.0 A. The currents entering and leaving the node balance, illustrating Kirchhoff's current law." },
+      "example": {
+        "title": "Completing a junction balance",
+        "problem": "At a junction, $4.0\\,\\text{A}$ enters from the main wire. Two outgoing branches carry $1.2\\,\\text{A}$ and $1.8\\,\\text{A}$. Find the current in the third outgoing branch.",
+        "steps": [
+          "Write KCL for the junction: $I_{\\text{in}} = I_1 + I_2 + I_3$.",
+          "Substitute the known values: $4.0 = 1.2 + 1.8 + I_3$.",
+          "Solve for the unknown: $I_3 = 4.0 - 3.0 = 1.0\\,\\text{A}$."
+        ],
+        "result": "$I_3 = 1.0\\,\\text{A}$ leaving the junction."
+      },
+      "checks": [
+        { "question": "A junction receives 6 A and sends 2 A along one outgoing wire. What current, in amperes, must leave along the only other outgoing wire?", "answer": 4.0, "placeholder": "Enter a number" },
+        { "question": "Kirchhoff's current law expresses conservation of which quantity?", "answer": ["charge", "electric charge"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Power and Internal Resistance",
+      "paragraphs": [
+        "Electrical <strong>power</strong> is the rate at which a circuit transfers energy. A component carrying current $I$ with potential difference $V$ across it dissipates or delivers $P = IV$. Using Ohm's law, this can be rewritten as $P = I^2R = V^2/R$, convenient when either current or voltage is known. In a resistor the energy becomes heat, which is why power ratings are printed on components.",
+        "A real source such as a battery has an <strong>internal resistance</strong> $r$ in series with its emf $\\varepsilon$. When current flows, part of the emf is lost inside the source, so the <strong>terminal voltage</strong> is $V_{\\text{terminal}} = \\varepsilon - Ir$. The terminal voltage therefore falls as the current rises. A short circuit draws the maximum current $\\varepsilon/r$ and can damage the source through rapid internal heating.",
+        "Energy delivered to an external load is $P_{\\text{ext}} = I^2R$, while energy wasted inside the source is $I^2r$. The efficiency is $R/(R+r)$, so a small internal resistance is desirable for power delivery. The maximum power transfer theorem states that a source delivers the most power to a load when $R = r$; at that point the efficiency is only 50 percent, a trade-off between power and efficiency."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Power and terminal voltage",
+        "tex": "$$P = IV = I^2R = \\frac{V^2}{R}, \\qquad V_{\\text{terminal}} = \\varepsilon - Ir$$",
+        "note": "$P$ is the power in watts, $\\varepsilon$ the source emf, $r$ the internal resistance, and $V_{\\text{terminal}}$ the voltage available to the external circuit when current $I$ flows."
+      },
+      "figure": { "caption": "A real battery with emf 12 V and internal resistance 0.5 Ω driving 2.0 A through a 5.5 Ω load. The terminal voltage is 11 V, and 2.0 W is dissipated inside the battery." },
+      "example": {
+        "title": "Terminal voltage and power budget",
+        "problem": "A battery has emf $12\\,\\text{V}$ and internal resistance $0.5\\,\\Omega$. It is connected to a $5.5\\,\\Omega$ load. Find the current, the terminal voltage, the power delivered to the load, and the power wasted inside the battery.",
+        "steps": [
+          "Add the internal and external resistance: $R_{\\text{total}} = 0.5 + 5.5 = 6.0\\,\\Omega$.",
+          "Find the current: $I = \\varepsilon/R_{\\text{total}} = 12/6.0 = 2.0\\,\\text{A}$.",
+          "Find the terminal voltage: $V_{\\text{terminal}} = 12 - (2.0)(0.5) = 11\\,\\text{V}$.",
+          "Find the load power: $P_{\\text{ext}} = I^2R = (2.0)^2(5.5) = 22\\,\\text{W}$.",
+          "Find the internal loss: $P_{\\text{int}} = I^2r = (2.0)^2(0.5) = 2.0\\,\\text{W}$."
+        ],
+        "result": "$I = 2.0\\,\\text{A}$, $V_{\\text{terminal}} = 11\\,\\text{V}$, $P_{\\text{ext}} = 22\\,\\text{W}$, and $P_{\\text{int}} = 2.0\\,\\text{W}$."
+      },
+      "checks": [
+        { "question": "A battery of emf 9 V and internal resistance 1 Ω is connected to an 8 Ω resistor. What is the terminal voltage, in volts?", "answer": 8.0, "placeholder": "Enter a number" },
+        { "question": "As a real battery supplies more current, what happens to its terminal voltage?", "answer": ["decreases", "drops", "falls"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: Load Power and Internal Loss",
+        "description": "Vary the supply voltage and load resistance to see how terminal voltage and delivered power change as the current grows.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Battery emf", "min": 3, "max": 24, "step": 1, "value": 12, "unit": "V" },
+          { "key": "resistance", "label": "External load", "min": 1, "max": 50, "step": 0.5, "value": 5.5, "unit": "Ω" }
+        ]
+      }
+    }
+  ]
+}

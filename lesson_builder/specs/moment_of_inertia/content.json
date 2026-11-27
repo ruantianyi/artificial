@@ -1,0 +1,224 @@
+{
+  "slug": "moment_of_inertia",
+  "title": "Moment of Inertia",
+  "subtitle": "Master the integral definition of rotational inertia, the parallel-axis theorem, standard shapes, composite bodies, and the energy of rolling motion.",
+  "heroLead": "The Physics of Spinning Mass",
+  "overview": "Moment of inertia decides how hard it is to start or stop a rotation. This lesson builds it from the integral definition, proves the parallel-axis theorem, tabulates the standard shapes, extends the method to composite bodies and cut-outs, and finishes with rolling motion, energy, and the shape race down a ramp.",
+  "sim": {
+    "type": "rotation",
+    "title": "Inertia Lab: Torque, Shape, and Spin",
+    "description": "Choose a moment of inertia and an applied torque, then watch the angular acceleration respond as α = τ/I and the rim accelerate at a = αR.",
+    "config": { "mode": "disk" },
+    "sliders": [
+      { "key": "torque", "label": "Applied torque (τ)", "min": 0.5, "max": 10, "step": 0.5, "value": 3, "unit": "N·m" },
+      { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.05, "max": 2, "step": 0.05, "value": 0.5, "unit": "kg·m²" },
+      { "key": "radius", "label": "Body radius (R)", "min": 0.1, "max": 0.8, "step": 0.05, "value": 0.3, "unit": "m" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "What Rotational Inertia Measures",
+      "paragraphs": [
+        "Every object resists a change in its rotational motion, but that resistance is not simply its mass. A long rod spun about its centre is easy to turn, while the same rod spun about one end feels far heavier. The quantity that captures this is the <strong>moment of inertia</strong> $I$, also called rotational inertia. It depends on how mass is distributed about the chosen axis, not merely on how much mass there is.",
+        "For a collection of point masses the definition is a sum: each mass is multiplied by the square of its perpendicular distance from the axis, and the products are added. For a continuous body the sum becomes an integral, $I = \\int r^2\\,dm$, where $dm$ is a mass element and $r$ its distance from the axis. The square is what makes distribution matter so much: mass twice as far from the axis contributes four times as much inertia.",
+        "The unit of moment of inertia is $\\text{kg·m}^2$, mass times distance squared. In rotational dynamics it plays exactly the role that mass plays in linear dynamics, because Newton's second law becomes $\\tau = I\\alpha$: a given torque produces less angular acceleration when $I$ is larger. Since a rigid body can be spun about infinitely many axes, a moment of inertia is meaningless unless the axis is stated."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The integral definition of inertia",
+        "tex": "$$I = \\int r^2\\,dm = \\sum_i m_i r_i^2$$",
+        "note": "I is the moment of inertia in kg·m², r is the perpendicular distance of each mass element dm from the chosen axis, and the sum form applies to discrete point masses."
+      },
+      "figure": { "caption": "Four 0.50 kg masses at the corners of a 0.40 m square, each 0.283 m from a central axis perpendicular to the page; the total moment of inertia is 0.160 kg·m²." },
+      "example": {
+        "title": "Inertia of four masses at the corners of a square",
+        "problem": "Four $0.50\\,\\text{kg}$ masses sit at the corners of a square of side $0.40\\,\\text{m}$. Find the moment of inertia about an axis through the centre perpendicular to the square.",
+        "steps": [
+          "The perpendicular distance from the centre to a corner is half the diagonal: $r = \\dfrac{0.40\\sqrt{2}}{2} = 0.283\\,\\text{m}$.",
+          "Square that distance: $r^2 = (0.283)^2 = 0.0800\\,\\text{m}^2$.",
+          "Add the four identical contributions: $I = 4 \\times 0.50 \\times 0.0800$.",
+          "Evaluate: $I = 0.160\\,\\text{kg·m}^2$."
+        ],
+        "result": "$I = 0.160\\,\\text{kg·m}^2$ about the stated axis."
+      },
+      "checks": [
+        { "question": "Two $0.50\\,\\text{kg}$ point masses are fixed at $0.20\\,\\text{m}$ and $0.40\\,\\text{m}$ from an axis. What is their total moment of inertia about that axis, in kg·m²?", "answer": 0.1, "placeholder": "Enter a number" },
+        { "question": "In the rotational law $\\tau = I\\alpha$, which linear-motion quantity does $I$ replace?", "answer": ["mass"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Parallel-Axis Theorem",
+      "paragraphs": [
+        "Most shapes are tabulated about an axis through the centre of mass, yet real objects often pivot elsewhere: a door turns on its hinges and a baton spins about a point near one end. The <strong>parallel-axis theorem</strong> converts between such axes. It states that the moment of inertia about any axis equals the moment of inertia about a parallel axis through the centre of mass plus $Md^2$, where $M$ is the total mass and $d$ the perpendicular separation of the axes.",
+        "The theorem follows directly from the integral definition. Write each element's position as its centre-of-mass position plus the offset of the new axis and expand $r^2$; the result is three terms. The cross term contains $\\int \\vec{r}_{\\text{cm}}\\,dm$, which vanishes by the definition of the centre of mass. What survives is $\\int r_{\\text{cm}}^2\\,dm$, the centre-of-mass inertia, plus the constant $Md^2$.",
+        "Two conditions matter in practice. The new axis must be parallel to the centre-of-mass axis, and $d$ is measured perpendicular to both. Because $Md^2$ is never negative, the centre-of-mass axis yields the smallest possible inertia among parallel axes, which is why a rod is easiest to spin about its midpoint. Any offset, however small, adds inertia rather than removing it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Parallel-axis theorem",
+        "tex": "$$I = I_{\\text{cm}} + Md^2$$",
+        "note": "I_cm is the moment of inertia about an axis through the centre of mass, M is the total mass, d is the perpendicular distance to the new axis, and the two axes must be parallel."
+      },
+      "figure": { "caption": "A 1.2 kg, 1.00 m rod pivoted at one end: I_cm = 0.100 kg·m² about the centre axis, plus Md² = 0.300 kg·m² for d = 0.500 m, giving I = 0.400 kg·m²." },
+      "example": {
+        "title": "A rod pivoted at one end",
+        "problem": "A uniform rod of mass $1.2\\,\\text{kg}$ and length $1.00\\,\\text{m}$ is pivoted about an axis through one end, perpendicular to the rod. Use the parallel-axis theorem to find its moment of inertia.",
+        "steps": [
+          "For a rod about its centre, $I_{\\text{cm}} = \\dfrac{ML^2}{12} = \\dfrac{1.2(1.00)^2}{12} = 0.100\\,\\text{kg·m}^2$.",
+          "The end axis is parallel and separated by $d = L/2 = 0.500\\,\\text{m}$.",
+          "Add the offset term: $Md^2 = 1.2(0.500)^2 = 0.300\\,\\text{kg·m}^2$.",
+          "Total: $I = 0.100 + 0.300 = 0.400\\,\\text{kg·m}^2$."
+        ],
+        "result": "$I = 0.400\\,\\text{kg·m}^2$, matching the standard result $ML^2/3$."
+      },
+      "checks": [
+        { "question": "A uniform disc of mass $2.0\\,\\text{kg}$ and radius $0.30\\,\\text{m}$ turns about an axis through its rim, parallel to its central axis. Using $I_{\\text{cm}} = \\frac{1}{2}MR^2$, find its moment of inertia in kg·m².", "answer": 0.27, "placeholder": "Enter a number" },
+        { "question": "Which parallel axis gives the smallest moment of inertia: the one through the centre of mass, or one offset from it?", "answer": ["centre of mass", "center of mass", "the centre of mass", "the center of mass"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: what Md² adds",
+        "description": "Raise the inertia slider to stand in for moving the spin axis further from the centre of mass, and watch how much the same torque is slowed down.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "inertia", "label": "Total inertia (I)", "min": 0.1, "max": 2, "step": 0.1, "value": 0.4, "unit": "kg·m²" },
+          { "key": "torque", "label": "Applied torque (τ)", "min": 1, "max": 12, "step": 0.5, "value": 4, "unit": "N·m" }
+        ]
+      }
+    },
+    {
+      "title": "Inertia of the Standard Shapes",
+      "paragraphs": [
+        "Tabulated shapes are the building blocks of every calculation, because composite bodies are assembled from them. About an axis through its centre, a uniform rod of length $L$ has $I = ML^2/12$; a hoop of radius $R$ has $I = MR^2$; a solid disc or cylinder has $I = \\frac{1}{2}MR^2$; a solid sphere has $I = \\frac{2}{5}MR^2$; and a thin spherical shell has $I = \\frac{2}{3}MR^2$. Every entry except the rod is a numerical factor times $MR^2$; for the rod the length plays the role of the radius.",
+        "The coefficient records how far the mass sits from the axis. A hoop places every kilogram at distance $R$, so its coefficient is 1, the largest of the list, while a solid disc spreads mass between the centre and the rim and falls to $0.5$. A solid sphere packs even more mass near its centre and reaches $0.4$, so hollow bodies of equal mass and radius always have the larger inertia.",
+        "Engineering summarises any shape with the <strong>radius of gyration</strong> $k$, defined by $I = Mk^2$. It is the distance at which the entire mass would have to sit to produce the same inertia. For a solid disc $k = R/\\sqrt{2} \\approx 0.707R$, while for a hoop $k = R$. Whenever a table supplies a coefficient, dividing by the mass and taking a square root recovers $k$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Shape factor and radius of gyration",
+        "tex": "$$I = cMR^2 \\qquad k = \\sqrt{\\frac{I}{M}}$$",
+        "note": "For a body of mass M and radius R, c is the dimensionless shape factor (1 for a hoop, 1/2 for a solid disc, 2/5 for a solid sphere); k is the radius of gyration, the distance at which all the mass would give the same inertia."
+      },
+      "figure": { "caption": "Shape factor c in I = cMR² for four bodies of equal mass and radius: hoop 1.00, hollow sphere 0.67, solid disc 0.50, and solid sphere 0.40." },
+      "example": {
+        "title": "Solid sphere versus thin shell",
+        "problem": "A solid sphere and a thin spherical shell both have mass $2.0\\,\\text{kg}$ and radius $0.20\\,\\text{m}$. Compare their moments of inertia about a diameter.",
+        "steps": [
+          "Compute the common scale: $MR^2 = 2.0 \\times (0.20)^2 = 0.0800\\,\\text{kg·m}^2$.",
+          "Solid sphere: $I = \\frac{2}{5}(0.0800) = 0.0320\\,\\text{kg·m}^2$.",
+          "Hollow shell: $I = \\frac{2}{3}(0.0800) = 0.0533\\,\\text{kg·m}^2$.",
+          "The shell's inertia is larger by the factor $\\frac{2/3}{2/5} = 1.67$."
+        ],
+        "result": "$I_{\\text{solid}} = 0.032\\,\\text{kg·m}^2$ and $I_{\\text{hollow}} = 0.053\\,\\text{kg·m}^2$."
+      },
+      "checks": [
+        { "question": "A uniform disc of mass $4.0\\,\\text{kg}$ and radius $0.25\\,\\text{m}$ spins about its central axis. What is its moment of inertia in kg·m²?", "answer": 0.125, "placeholder": "Enter a number" },
+        { "question": "For the same mass and radius, which body has the greater moment of inertia about a diameter: a solid sphere or a thin spherical shell?", "answer": ["thin spherical shell", "spherical shell", "hollow sphere", "shell"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Composite Bodies and Cut-Outs",
+      "paragraphs": [
+        "Real hardware is rarely a single textbook shape. A <strong>composite body</strong> can be split into parts whose individual inertias are known, and the total is the sum of the parts. Each part is evaluated about the required axis, using the parallel-axis theorem whenever its own centre of mass is offset, and the results are added. Because inertia is a scalar, no vector directions are needed; the arithmetic is ordinary addition.",
+        "A cut-out is handled by the same logic with a minus sign. A hole is a region of missing mass, so its contribution is subtracted from the inertia of the uncut body. The hole's own inertia is computed as though the cavity were filled, about the same axis, and then negated. This <strong>superposition</strong> works because the defining integral is linear in the density.",
+        "Two cautions keep the arithmetic honest. Distances must be measured from the common axis, not from each part's own centre, so a part far from the axis contributes a large $md^2$ term even when its own inertia is small. Every part must also use consistent density and thickness assumptions, because mixing materials requires weighting each term by the correct share of the mass. This reasoning underlies flywheel design, where heavy rims are placed far from the axle."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Superposition for composite bodies",
+        "tex": "$$I_{\\text{total}} = \\sum_i \\left(I_{\\text{cm},i} + m_i d_i^2\\right)$$",
+        "note": "Each part i contributes its own centre-of-mass inertia plus m_i d_i², where d_i is the perpendicular distance from the overall axis to that part's centre of mass; subtract the term for a hole."
+      },
+      "figure": { "caption": "A 2.0 kg hoop of radius 0.30 m with two 1.0 kg point masses fixed at opposite points on the rim; the contributions add to 0.180 + 0.180 = 0.360 kg·m² about the central axis." },
+      "example": {
+        "title": "A weighted hoop",
+        "problem": "A thin hoop of mass $2.0\\,\\text{kg}$ and radius $0.30\\,\\text{m}$ carries two small $1.0\\,\\text{kg}$ masses clamped at opposite ends of a diameter. Find the moment of inertia about the central axis perpendicular to the hoop's plane.",
+        "steps": [
+          "Hoop about its centre: $I_{\\text{hoop}} = MR^2 = 2.0(0.30)^2 = 0.180\\,\\text{kg·m}^2$.",
+          "Each point mass sits at $d = 0.30\\,\\text{m}$ from the axis, so each contributes $md^2 = 1.0(0.30)^2 = 0.090\\,\\text{kg·m}^2$.",
+          "Add both masses: $2 \\times 0.090 = 0.180\\,\\text{kg·m}^2$.",
+          "Total: $I = 0.180 + 0.180 = 0.360\\,\\text{kg·m}^2$."
+        ],
+        "result": "$I = 0.360\\,\\text{kg·m}^2$ about the central axis."
+      },
+      "checks": [
+        { "question": "A thin hoop of mass $1.5\\,\\text{kg}$ and radius $0.20\\,\\text{m}$ has two $0.50\\,\\text{kg}$ point masses fixed at opposite points on its rim. Find the moment of inertia about the central axis perpendicular to the hoop's plane, in kg·m².", "answer": 0.1, "placeholder": "Enter a number" },
+        { "question": "How is the moment of inertia of a hole treated when computing the inertia of a body with a cavity?", "answer": ["subtracted", "subtract", "it is subtracted", "negative"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: energy stored in a flywheel",
+        "description": "Add rim mass with the inertia slider and spin the body faster to see how rotational energy grows as half of I times omega squared.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "inertia", "label": "Rim-heavy inertia (I)", "min": 0.1, "max": 2.5, "step": 0.1, "value": 0.8, "unit": "kg·m²" },
+          { "key": "omega0", "label": "Spin rate (ω₀)", "min": 5, "max": 60, "step": 1, "value": 25, "unit": "rad/s" }
+        ]
+      }
+    },
+    {
+      "title": "Rolling Without Slipping",
+      "paragraphs": [
+        "A wheel that <strong>rolls without slipping</strong> has a contact point that is instantaneously at rest. That single condition links the two kinds of motion: the centre travels a distance $v\\,dt$ while the wheel turns through $d\\theta$, and matching the arc length gives $v = \\omega R$. Differentiating gives $a = \\alpha R$. A wheel that spins faster than this skids; one that spins slower is dragged.",
+        "Rolling motion therefore carries two stores of kinetic energy. The centre of mass translates with $\\frac{1}{2}Mv^2$, and the body rotates about its centre with $\\frac{1}{2}I_{\\text{cm}}\\omega^2$. Because $\\omega = v/R$, the two combine into one expression in which the rotational share of the energy is $I/(MR^2)$ divided by $1 + I/(MR^2)$. A hoop splits its energy evenly, while a solid sphere puts only two sevenths into spin.",
+        "Friction is essential to rolling, yet in the ideal case it does no work, because the contact point never slides. Static friction spins the wheel up as it descends, converting translational tendency into rotation. Without friction the wheel would slide down a ramp rather than roll, and with too little friction it slips and the relation $v = \\omega R$ fails. This is why cars need grip to accelerate and why wheels spin on wet roads."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Kinetic energy of a rolling body",
+        "tex": "$$K = \\frac{1}{2}Mv^2\\left(1 + \\frac{I}{MR^2}\\right) = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2$$",
+        "note": "M is the mass, v the centre-of-mass speed, I the moment of inertia about the centre of mass, R the rolling radius, and ω = v/R the angular speed."
+      },
+      "figure": { "caption": "A solid sphere of radius 0.10 m rolling at 3.0 m/s: v = ωR gives ω = 30 rad/s, with 9.0 J of translational and 3.6 J of rotational energy." },
+      "example": {
+        "title": "Energy of a rolling sphere",
+        "problem": "A solid sphere of mass $2.0\\,\\text{kg}$ and radius $0.10\\,\\text{m}$ rolls without slipping at $3.0\\,\\text{m/s}$. Find its total kinetic energy.",
+        "steps": [
+          "Moment of inertia: $I = \\frac{2}{5}MR^2 = 0.40(2.0)(0.0100) = 0.0080\\,\\text{kg·m}^2$.",
+          "Rolling condition: $\\omega = v/R = 3.0/0.10 = 30\\,\\text{rad/s}$.",
+          "Translational energy: $\\frac{1}{2}(2.0)(3.0)^2 = 9.0\\,\\text{J}$.",
+          "Rotational energy: $\\frac{1}{2}(0.0080)(30)^2 = 3.6\\,\\text{J}$, so the total is $12.6\\,\\text{J}$."
+        ],
+        "result": "$K = 12.6\\,\\text{J}$, of which $3.6/12.6 = 2/7$, about 29%, is rotational."
+      },
+      "checks": [
+        { "question": "A solid cylinder of mass $5.0\\,\\text{kg}$ and radius $0.20\\,\\text{m}$ rolls without slipping at $2.0\\,\\text{m/s}$. What is its total kinetic energy in joules?", "answer": 15, "placeholder": "Enter a number" },
+        { "question": "At the instant a wheel rolls without slipping, what is the speed of the point of the wheel in contact with the ground?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Rolling Races and Design",
+      "paragraphs": [
+        "Set several shapes rolling down one incline and the winner is decided by a single ratio, $I/(MR^2)$. Energy conservation gives $MgH = \\frac{1}{2}Mv^2\\left(1 + I/(MR^2)\\right)$, so a smaller ratio leaves more of the released energy for translation and produces a faster descent. Mass cancels completely, and so does radius, which is why a marble and a bowling ball of the same shape tie exactly.",
+        "For a ramp of angle $\\theta$ the acceleration follows by differentiating the energy relation: $a = \\dfrac{g\\sin\\theta}{1 + I/(MR^2)}$. The ranking is fixed by the shape coefficients. A solid sphere ($0.40$) beats a solid cylinder ($0.50$), which beats a thin spherical shell ($0.67$), which beats a hoop ($1.00$). On a $30^\\circ$ ramp the sphere accelerates at $3.50\\,\\text{m/s}^2$ while the hoop manages only $2.45\\,\\text{m/s}^2$.",
+        "The same ratio explains engineering choices. A flywheel stores energy in $\\frac{1}{2}I\\omega^2$, so mass is concentrated at the rim where the $r^2$ term is large, and composite rims achieve this efficiently. A vehicle wheel wants the opposite, keeping material near the axle so that less torque is spent accelerating the spin. Rolling bodies with similar shape factors, such as a coin and a uniform disc, behave almost identically."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Acceleration down an incline",
+        "tex": "$$a = \\frac{g\\sin\\theta}{1 + I/(MR^2)}$$",
+        "note": "g is the gravitational acceleration, θ the incline angle, and I/(MR²) the dimensionless shape factor; both mass and radius cancel from the result."
+      },
+      "figure": { "caption": "Acceleration down a 30° incline for four shapes: solid sphere 3.50, solid cylinder 3.27, hollow sphere 2.94, and hoop 2.45 m/s²." },
+      "example": {
+        "title": "A sphere races a hoop",
+        "problem": "A solid sphere and a thin hoop, both of mass $0.50\\,\\text{kg}$ and radius $0.05\\,\\text{m}$, roll without slipping from rest down a $30^\\circ$ incline. Find each acceleration and the ratio of their times to cover $2.0\\,\\text{m}$ of ramp.",
+        "steps": [
+          "Solid sphere: $I/(MR^2) = 2/5 = 0.400$, so $a = 9.81\\sin 30^\\circ/1.400 = 3.50\\,\\text{m/s}^2$.",
+          "Hoop: $I/(MR^2) = 1$, so $a = 9.81\\sin 30^\\circ/2.00 = 2.45\\,\\text{m/s}^2$.",
+          "From $s = \\frac{1}{2}at^2$ with $s = 2.0\\,\\text{m}$: $t = \\sqrt{4.0/3.50} = 1.07\\,\\text{s}$ for the sphere and $t = \\sqrt{4.0/2.45} = 1.28\\,\\text{s}$ for the hoop.",
+          "Divide the times: $1.28/1.07 = 1.20$."
+        ],
+        "result": "The sphere accelerates at $3.50\\,\\text{m/s}^2$ and arrives in $1.07\\,\\text{s}$; the hoop accelerates at $2.45\\,\\text{m/s}^2$ and arrives in $1.28\\,\\text{s}$, $1.20$ times later."
+      },
+      "checks": [
+        { "question": "A thin hoop rolls without slipping down a $30^\\circ$ incline. Taking $g = 9.81\\,\\text{m/s}^2$, what is its acceleration in m/s²? Give two decimal places.", "answer": 2.45, "placeholder": "Enter a number" },
+        { "question": "A hollow spherical shell and a solid sphere of equal mass and radius roll without slipping from rest down the same ramp. Which reaches the bottom first?", "answer": ["solid sphere", "sphere", "the solid sphere"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: shape factor on a ramp",
+        "description": "Set the body's inertia and radius, release it on the ramp, and compare the translational and rotational shares of the same total energy.",
+        "config": { "mode": "rolling" },
+        "sliders": [
+          { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.02, "max": 1, "step": 0.01, "value": 0.2, "unit": "kg·m²" },
+          { "key": "radius", "label": "Rolling radius (R)", "min": 0.05, "max": 0.3, "step": 0.01, "value": 0.15, "unit": "m" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "slug": "center_of_mass",
+  "title": "Center of Mass & Stability",
+  "subtitle": "Find the balance point of any body, predict when it will tip, and use torques and center-of-mass motion to solve real balance problems.",
+  "heroLead": "The Physics of",
+  "overview": "Center of mass turns a complicated object into a single point you can track. This lesson shows how to locate it for particles and composite plates, how it moves under Newton's laws, and how its height above the base decides whether a crate, a van or a loaded shelf stays upright.",
+  "sim": {
+    "type": "collision",
+    "title": "Recoil Lab: center of mass on a frictionless track",
+    "description": "Push two carts apart and watch the center-of-mass marker stay put while the lighter cart moves faster.",
+    "config": { "mode": "recoil" },
+    "sliders": [
+      { "key": "m1", "label": "Left cart mass (m₁)", "min": 1, "max": 10, "step": 0.5, "value": 2, "unit": "kg" },
+      { "key": "m2", "label": "Right cart mass (m₂)", "min": 1, "max": 10, "step": 0.5, "value": 6, "unit": "kg" },
+      { "key": "v1", "label": "Push-off speed (v₁)", "min": 1, "max": 8, "step": 0.5, "value": 4, "unit": "m/s" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "What the Center of Mass Is",
+      "paragraphs": [
+        "Every extended body can be treated as though its entire mass were concentrated at a single point called the <strong>center of mass</strong>. For a system of particles, that point is the mass-weighted average of their positions. Push a pencil across a table and the point that follows a smooth, simple path is usually not the tip but the center of mass. This single point lets us describe the motion of a complicated object with one position vector.",
+        "The definition is most useful on a line, where only one coordinate matters. For two masses $m_1$ and $m_2$ at positions $x_1$ and $x_2$, the balance point sits closer to the larger mass and divides the distance between them in the inverse ratio of the masses. In three dimensions the same rule applies independently to each coordinate, so $x$, $y$ and $z$ are each a weighted average of the parts.",
+        "The center of mass is a property of the mass distribution, not a material point. It can lie outside the object: the center of mass of a ring is at its empty middle, and a boomerang's lies in the air between its arms. Gravity acts on the whole body as if its weight were applied at this point, which is why the same location is also called the center of gravity in a uniform field."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Mass-weighted average",
+        "tex": "$$\\vec{r}_{\\text{cm}}=\\frac{\\sum_i m_i\\vec{r}_i}{\\sum_i m_i}$$",
+        "note": "$m_i$ is the mass of particle $i$, $\\vec{r}_i$ is its position vector, and the denominator is the total mass $M$; the location is a physical point that does not depend on which origin you measure positions from."
+      },
+      "figure": {
+        "caption": "Two blocks of 2.0 kg and 6.0 kg on a light rod. The center of mass at x = 0.90 m lies three times closer to the 6.0 kg block."
+      },
+      "example": {
+        "title": "Balancing two blocks on a line",
+        "problem": "A 2.0 kg block sits at $x=0$ and a 6.0 kg block sits at $x=1.20\\,\\text{m}$ on a light rod. Where is the center of mass?",
+        "steps": [
+          "Total mass: $M=2.0+6.0=8.0\\,\\text{kg}$.",
+          "Sum the mass-position products: $\\sum m_i x_i=(2.0)(0)+(6.0)(1.20)=7.2\\,\\text{kg}\\cdot\\text{m}$.",
+          "Divide by the total mass: $x_{\\text{cm}}=7.2/8.0=0.90\\,\\text{m}$."
+        ],
+        "result": "$x_{\\text{cm}}=0.90\\,\\text{m}$ from the 2.0 kg block, three-quarters of the way toward the heavier one."
+      },
+      "checks": [
+        {
+          "question": "Two masses, 1.0 kg at $x=0$ and 3.0 kg at $x=0.80\\,\\text{m}$, lie on a light rod. What is the center-of-mass position in meters?",
+          "answer": 0.6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the name of the point at which an object's whole weight can be considered to act?",
+          "answer": ["center of mass", "centre of mass", "center of gravity", "centre of gravity"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Composite Bodies: Plates, Beams and Holes",
+      "paragraphs": [
+        "Most real objects are <strong>composite bodies</strong>: a hammer, a table or a loaded shelf is a collection of simpler parts. To find the center of mass, split the object into shapes whose individual centers you already know, such as rectangles, triangles and circles. Treat each part as a particle located at its own centroid, then apply the mass-weighted average to the whole collection.",
+        "For a uniform sheet of constant thickness, mass is proportional to area, so areas can replace masses. A plate made of two rectangles is handled by computing $A_1x_1 + A_2x_2$ and dividing by $A_1 + A_2$, then repeating the sum for $y$. Because the calculation is linear, the order of the parts does not matter, and any convenient origin gives the same physical point once the result is converted back to real coordinates.",
+        "Holes are handled with <strong>negative area</strong>. A removed region contributes the same as a part of matching size and shape with its mass subtracted, which shifts the center of mass away from the cut. Symmetry is the quickest check: if a composite body has a line of symmetry, its center of mass must lie on that line, so one coordinate is known before any arithmetic begins."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Areas instead of masses",
+        "tex": "$$x_{\\text{cm}}=\\frac{A_1x_1+A_2x_2}{A_1+A_2}$$",
+        "note": "For a uniform lamina, $A_i$ is the area of part $i$ and $x_i$ is the x-coordinate of its centroid; use a negative area for a hole and repeat the same expression for $y$."
+      },
+      "figure": {
+        "caption": "An L-shaped plate made from a 2.0 cm × 6.0 cm rectangle and a 4.0 cm × 2.0 cm rectangle. The combined center of mass at (2.2, 2.2) cm sits just outside the metal."
+      },
+      "example": {
+        "title": "Center of mass of an L-shaped plate",
+        "problem": "An L-shaped metal plate is built from a $2.0\\,\\text{cm}\\times 6.0\\,\\text{cm}$ vertical rectangle and a $4.0\\,\\text{cm}\\times 2.0\\,\\text{cm}$ horizontal rectangle joined along the bottom edge, with the outer corner at the origin. Find its center of mass.",
+        "steps": [
+          "Vertical part: area $A_1=12\\,\\text{cm}^2$, centroid $(1.0,3.0)\\,\\text{cm}$.",
+          "Horizontal part: area $A_2=8.0\\,\\text{cm}^2$, centroid $(4.0,1.0)\\,\\text{cm}$.",
+          "$x_{\\text{cm}}=(12\\times1.0+8.0\\times4.0)/20=44/20=2.2\\,\\text{cm}$.",
+          "$y_{\\text{cm}}=(12\\times3.0+8.0\\times1.0)/20=44/20=2.2\\,\\text{cm}$."
+        ],
+        "result": "$(x,y)_{\\text{cm}}=(2.2,2.2)\\,\\text{cm}$, on the diagonal of the L and just outside the metal itself."
+      },
+      "checks": [
+        {
+          "question": "Two rectangles form a plate: one of area $4.0\\,\\text{cm}^2$ with centroid at $x=1.0\\,\\text{cm}$ and one of area $12\\,\\text{cm}^2$ with centroid at $x=5.0\\,\\text{cm}$. What is $x_{\\text{cm}}$ in centimeters?",
+          "answer": 4.0,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "When a hole is cut from a uniform plate, is its area added or subtracted in the center-of-mass calculation?",
+          "answer": ["subtracted", "subtract"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "vector",
+        "title": "Mini Experiment: sliding one part of a composite body",
+        "description": "Move part A's position in the plane and compare its position vector with part B's; the balance point of the pair is the mass-weighted point on the line joining them.",
+        "config": { "mode": "vectors" },
+        "sliders": [
+          { "key": "ax", "label": "Part A x-position", "min": -3, "max": 3, "step": 0.1, "value": 1, "unit": "m" },
+          { "key": "ay", "label": "Part A y-position", "min": -3, "max": 3, "step": 0.1, "value": 2, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Motion of the Center of Mass",
+      "paragraphs": [
+        "Newton's laws apply to the center of mass itself. For any system of particles, the vector sum of external forces equals the total mass times the acceleration of the center of mass. Internal forces, such as the push between two colliding carts, come in equal and opposite pairs and cancel from that sum. A spinning, exploding or vibrating object therefore follows the same trajectory as a single particle would.",
+        "During a collision the center of mass keeps its velocity unless an outside force acts. Two carts on a frictionless track may speed up, slow down, deform and heat up, yet a marker at their center of mass glides at constant velocity straight through the impact. This is why the velocity of the center of mass, $v_{\\text{cm}} = \\sum m_i v_i / M$, is unchanged by the collision: momentum conservation and center-of-mass motion are two views of the same law.",
+        "When the net external force is zero, the center of mass stays at rest or moves uniformly. A firework exploding at the top of its arc scatters fragments in all directions, but their center of mass continues along the original parabola until air resistance matters. The same reasoning explains recoil: a cannon and its shell share a center of mass that stays put horizontally, so the shell's forward momentum is balanced by the cannon's backward momentum."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Newton's law for a system",
+        "tex": "$$\\vec{F}_{\\text{ext}}=M\\vec{a}_{\\text{cm}}$$",
+        "note": "The net external force on a system equals its total mass $M$ times the acceleration of its center of mass; internal forces cancel in pairs."
+      },
+      "figure": {
+        "caption": "After a spring pushes two carts apart on a frictionless track, the 2.0 kg cart moves at 6.0 m/s and the 6.0 kg cart at 2.0 m/s. The center-of-mass marker does not move."
+      },
+      "example": {
+        "title": "A firework bursts at rest",
+        "problem": "A 3.0 kg firework is at rest when it explodes into two pieces. The 1.0 kg piece moves east at $6.0\\,\\text{m/s}$. Find the velocity of the 2.0 kg piece and the velocity of the center of mass.",
+        "steps": [
+          "The explosion supplies no external impulse, so total momentum stays zero.",
+          "$p=0=(1.0)(6.0)+(2.0)v_2$.",
+          "$2.0v_2=-6.0$, so $v_2=-3.0\\,\\text{m/s}$, that is, $3.0\\,\\text{m/s}$ west.",
+          "$v_{\\text{cm}}=[(1.0)(6.0)+(2.0)(-3.0)]/3.0=0\\,\\text{m/s}$."
+        ],
+        "result": "The heavier piece moves at $3.0\\,\\text{m/s}$ west, and the center of mass remains at rest."
+      },
+      "checks": [
+        {
+          "question": "A 2.0 kg cart moves east at $3.0\\,\\text{m/s}$ while a 4.0 kg cart is at rest. What is the velocity of their center of mass in m/s?",
+          "answer": 1.0,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Do internal forces change the velocity of a system's center of mass?",
+          "answer": ["no", "never", "false"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Stability and Tipping",
+      "paragraphs": [
+        "An object resting on a surface is supported wherever it touches the ground. The region containing all those contact points is its <strong>base of support</strong>. The object stays upright as long as the vertical line through its center of mass passes through that base. Push the center of mass beyond the edge and the weight produces a torque about the contact edge that rotates the body over instead of restoring it.",
+        "This gives a simple test for <strong>tipping</strong>. Tilt the object by an angle $\\theta$ and its center of mass moves sideways relative to the pivot edge until it lies directly above that edge. At that moment $h_{\\text{cm}}\\sin\\theta = (b/2)\\cos\\theta$, where $b$ is the base width. Dividing both sides by $h_{\\text{cm}}\\cos\\theta$ gives $\\tan\\theta_{\\text{tip}} = b/(2h_{\\text{cm}})$, so a low, wide object resists tipping far better than a tall, narrow one.",
+        "Tipping is not the same as sliding. Whether an object tips before it slides depends on the base width, the height of the center of mass and the coefficient of friction. On a high-friction surface a tall block tips, while a wide block on ice slides. The restoring torque from gravity also explains why a pushed box rocks back when released if its center of mass has not yet passed over the edge."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Critical tipping angle",
+        "tex": "$$\\tan\\theta_{\\text{tip}}=\\frac{b}{2h_{\\text{cm}}}$$",
+        "note": "$b$ is the width of the base in the tipping direction and $h_{\\text{cm}}$ is the height of the center of mass above the pivot edge."
+      },
+      "figure": {
+        "caption": "A crate 0.60 m wide whose center of mass is 0.90 m above the floor. The tipping angle is set by tan θ = (0.30 m)/(0.90 m), giving θ = 18.4°."
+      },
+      "example": {
+        "title": "Will the crate tip?",
+        "problem": "A crate is $0.60\\,\\text{m}$ wide and $1.20\\,\\text{m}$ tall. Its center of mass is $0.90\\,\\text{m}$ above the floor. At what tilt angle does it begin to tip?",
+        "steps": [
+          "Half the base width: $b/2=0.30\\,\\text{m}$.",
+          "$\\tan\\theta_{\\text{tip}}=0.30/0.90=0.333$.",
+          "$\\theta_{\\text{tip}}=\\arctan(0.333)=18.4^\\circ$."
+        ],
+        "result": "The crate tips at about $18^\\circ$, so a modest tilt is enough to topple it."
+      },
+      "checks": [
+        {
+          "question": "A box is $0.80\\,\\text{m}$ wide with its center of mass $0.80\\,\\text{m}$ above the floor. At what tilt angle, in degrees, does it begin to tip?",
+          "answer": 26.6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the region containing all the contact points of an object with the ground called?",
+          "answer": ["base of support", "support base", "base"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "forces",
+        "title": "Mini Experiment: tipping versus sliding on a ramp",
+        "description": "Raise the ramp angle and change the load mass to see when a tall block tips before it slides.",
+        "config": { "mode": "incline" },
+        "sliders": [
+          { "key": "mass", "label": "Load mass", "min": 5, "max": 50, "step": 1, "value": 20, "unit": "kg" },
+          { "key": "angle", "label": "Ramp angle", "min": 0, "max": 40, "step": 1, "value": 10, "unit": "°" }
+        ]
+      }
+    },
+    {
+      "title": "Balance Problems and Torque",
+      "paragraphs": [
+        "A rigid body with no tendency to rotate is in <strong>rotational equilibrium</strong>: the sum of torques about any point is zero. Torque is force times lever arm, $\\tau = Fd$, where $d$ is the perpendicular distance from the pivot to the line of action of the force. On a balanced beam, the clockwise torques from weights on one side equal the counterclockwise torques on the other.",
+        "A <strong>seesaw</strong> illustrates the rule. Two children balance when $m_1gd_1 = m_2gd_2$, so the heavier child sits closer to the pivot and gravity cancels from both sides in a uniform field. A small mass far out can balance a large mass close in, which is the principle behind a lever, a wheelbarrow and a crane counterweight.",
+        "Real balance problems add the weight of the beam and the reaction forces at the supports. Choose the pivot at an unknown support so its torque vanishes, then sum moments about that point to get the other support force in one equation. Verify the answer by checking that the support forces add to the total weight. If a beam is uniform, its weight acts at its midpoint, which is also its center of mass."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Torque balance",
+        "tex": "$$\\sum\\tau=0 \\quad\\Longleftrightarrow\\quad m_1d_1=m_2d_2$$",
+        "note": "$m_i$ are the masses and $d_i$ their perpendicular distances from the pivot; $g$ cancels when both weights sit in the same uniform gravitational field."
+      },
+      "figure": {
+        "caption": "A meter stick balanced at 50 cm with a 200 g mass at the 20 cm mark and a 500 g mass at the 62 cm mark. The torques on both sides equal 0.59 N·m."
+      },
+      "example": {
+        "title": "Balancing a meter stick",
+        "problem": "A uniform meter stick is pivoted at its $50\\,\\text{cm}$ mark. A $200\\,\\text{g}$ mass hangs at the $20\\,\\text{cm}$ mark. Where must a $500\\,\\text{g}$ mass be hung to balance the stick?",
+        "steps": [
+          "Distance from the pivot: $d_1=50-20=30\\,\\text{cm}$.",
+          "Balance torques: $(200)(30)=(500)d_2$.",
+          "$6000=500d_2$, so $d_2=12\\,\\text{cm}$.",
+          "Place it $12\\,\\text{cm}$ on the other side: $50+12=62\\,\\text{cm}$."
+        ],
+        "result": "The $500\\,\\text{g}$ mass hangs at the $62\\,\\text{cm}$ mark."
+      },
+      "checks": [
+        {
+          "question": "A $3.0\\,\\text{kg}$ mass sits $0.40\\,\\text{m}$ from a seesaw pivot. What mass, in kilograms, must sit $0.60\\,\\text{m}$ from the pivot on the other side to balance it?",
+          "answer": 2.0,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Moving a fixed mass farther from a pivot does what to its torque?",
+          "answer": ["increases", "increase"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Designing for Stability",
+      "paragraphs": [
+        "Engineers treat stability as a design variable. Lowering the center of mass, widening the track or base, and adding ballast near the bottom all increase the tipping angle. A double-decker bus is stable on a straight road but rolls more easily in a turn because the inertia of its high center of mass is carried outward while friction acts at road level, creating a torque about the outer wheels.",
+        "Extra mass placed high is the classic mistake. When a load of mass $m_l$ is added at height $h_l$ to a body of mass $m_b$ whose center of mass is at $h_b$, the combined center of mass is the weighted average $(m_bh_b + m_lh_l)/(m_b+m_l)$. A roof box on a car raises the center of mass much more than the same load in the boot, which is why roof racks carry strict weight limits.",
+        "Stability also depends on the direction of the threat. A bookshelf tips forward if pulled, sideways if leaned on, and its narrowest direction sets the limit. Fastening it to the wall, widening its feet or loading heavy items on the lowest shelf all help. A tightrope walker's long pole works differently: it barely changes the center of mass but gives the walker a large rotational inertia, so a tilt develops slowly and can be corrected."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Center of mass with an added load",
+        "tex": "$$h_{\\text{cm}}=\\frac{m_bh_b+m_lh_l}{m_b+m_l}$$",
+        "note": "$m_b$ and $h_b$ describe the base body, $m_l$ and $h_l$ the added load, and all heights are measured from the same reference level."
+      },
+      "figure": {
+        "caption": "A van with its center of mass at 0.70 m, and the same van with a 600 kg roof load that raises the center of mass to 1.00 m and lowers the critical tilt angle to 38.7°."
+      },
+      "example": {
+        "title": "Loading a van",
+        "problem": "A van of mass $1800\\,\\text{kg}$ has its center of mass $0.70\\,\\text{m}$ above the road. A $600\\,\\text{kg}$ load is strapped to the roof at $1.90\\,\\text{m}$. Find the new center-of-mass height and the critical tilt angle if the track is $1.60\\,\\text{m}$ wide.",
+        "steps": [
+          "Weighted heights: $1800\\times0.70=1260\\,\\text{kg}\\cdot\\text{m}$ and $600\\times1.90=1140\\,\\text{kg}\\cdot\\text{m}$.",
+          "Total mass: $1800+600=2400\\,\\text{kg}$.",
+          "$h_{\\text{cm}}=(1260+1140)/2400=1.00\\,\\text{m}$.",
+          "$\\tan\\theta=(1.60/2)/1.00=0.80$, so $\\theta=\\arctan(0.80)=38.7^\\circ$."
+        ],
+        "result": "The loaded van's center of mass rises to $1.00\\,\\text{m}$ and it tips at about $39^\\circ$."
+      },
+      "checks": [
+        {
+          "question": "A $1000\\,\\text{kg}$ machine has its center of mass $0.60\\,\\text{m}$ high. A $500\\,\\text{kg}$ counterweight is added at $1.80\\,\\text{m}$. What is the new center-of-mass height in meters?",
+          "answer": 1.0,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "To make a tall bookshelf harder to tip, should heavy items go on the top shelf or the bottom shelf?",
+          "answer": ["bottom", "the bottom", "bottom shelf", "lowest shelf"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: how center-of-mass height sets the rocking rate",
+        "description": "Change the height of the center of mass and the rocking amplitude, then compare how quickly the object rocks back.",
+        "config": { "mode": "pendulum" },
+        "sliders": [
+          { "key": "length", "label": "CM height above pivot", "min": 0.2, "max": 2, "step": 0.1, "value": 0.8, "unit": "m" },
+          { "key": "amplitude", "label": "Rocking amplitude", "min": 1, "max": 20, "step": 1, "value": 8, "unit": "°" }
+        ]
+      }
+    }
+  ]
+}

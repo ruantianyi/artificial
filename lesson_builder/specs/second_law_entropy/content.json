@@ -1,0 +1,221 @@
+{
+  "slug": "second_law_entropy",
+  "title": "Second Law & Entropy",
+  "subtitle": "Master entropy from two classic statements of the second law to Carnot limits, Boltzmann counting, and the arrow of time, with engines, reservoirs, and worked numbers throughout.",
+  "heroLead": "The Physics of",
+  "overview": "Entropy governs which processes can happen and how well engines can run. This lesson states the second law, defines entropy for reversible and irreversible changes, derives the Carnot limit, counts microstates with Boltzmann, and follows total entropy to the arrow of time, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "thermo",
+    "title": "Carnot Lab: Reservoirs and Efficiency",
+    "description": "Set the hot and cold reservoir temperatures and the compression ratio to watch the Carnot efficiency and the PV loop respond.",
+    "config": { "mode": "carnot" },
+    "sliders": [
+      { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 1000, "step": 20, "value": 600, "unit": "K" },
+      { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 100, "max": 500, "step": 10, "value": 300, "unit": "K" },
+      { "key": "ratio", "label": "Compression ratio (r)", "min": 2, "max": 12, "step": 0.5, "value": 8, "unit": "x" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Two Statements of the Second Law",
+      "paragraphs": [
+        "The first law of thermodynamics says energy is conserved, but it never says which direction a process runs. A hot cup of coffee cools in a cold room, yet a cold cup never warms itself by cooling the room further, even though both directions conserve energy. The <strong>second law of thermodynamics</strong> supplies the missing rule: it restricts the direction of spontaneous processes and sets limits on converting heat into work. Every heat engine, refrigerator, and chemical reaction obeys it.",
+        "The <strong>Kelvin-Planck statement</strong> says no device operating in a cycle can convert heat from a single reservoir completely into work. Some heat must always be rejected to a colder reservoir, so every engine has an exhaust. The <strong>Clausius statement</strong> says no device operating in a cycle can transfer heat from a colder body to a hotter body without work input. A refrigerator that moved heat uphill for free would violate it.",
+        "These two statements are equivalent: violating one lets you build a machine that violates the other. Imagine a perfect engine that turned heat $Q_h$ from a hot reservoir entirely into work $W$. Using that work to drive an ordinary refrigerator would pump extra heat from cold to hot with no net work, breaking the Clausius rule. Real processes therefore share a common feature called <strong>irreversibility</strong>: left alone, systems evolve toward equilibrium and never spontaneously reverse. Entropy will quantify exactly what changes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Heat engine efficiency",
+        "tex": "$$e = \\frac{W}{Q_h} = 1 - \\frac{Q_c}{Q_h}, \\qquad W = Q_h - Q_c$$",
+        "note": "$e$ is the thermal efficiency, $W$ the net work per cycle, $Q_h$ the heat absorbed from the hot reservoir, and $Q_c$ the heat rejected to the cold reservoir."
+      },
+      "figure": { "caption": "A heat engine between reservoirs at 600 K and 300 K: it absorbs Qh = 800 J, delivers W = 300 J of work, and rejects Qc = 500 J, for an efficiency of 37.5%." },
+      "example": {
+        "title": "Work and efficiency of a simple engine",
+        "problem": "A cyclic engine absorbs $800\\,\\text{J}$ from its hot reservoir and rejects $500\\,\\text{J}$ to its cold reservoir each cycle. Find the work output and the thermal efficiency.",
+        "steps": [
+          "First law for one cycle: the working fluid returns to its start, so net work equals net heat: $W = Q_h - Q_c = 800 - 500 = 300\\,\\text{J}$.",
+          "Efficiency is work out over heat in: $e = W/Q_h = 300/800 = 0.375$.",
+          "As a percentage $e = 37.5\\%$, with $500\\,\\text{J}$ dumped as exhaust to the cold reservoir."
+        ],
+        "result": "$W = 300\\,\\text{J}$ and $e = 37.5\\%$."
+      },
+      "checks": [
+        { "question": "A cyclic engine absorbs $1200\\,\\text{J}$ from its hot reservoir and rejects $900\\,\\text{J}$ to its cold reservoir. How much work does it deliver per cycle, in J?", "answer": 300, "placeholder": "Enter a number" },
+        { "question": "Must a cyclic heat engine reject some heat to a colder reservoir: yes or no?", "answer": ["yes"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "Reversible and Irreversible Processes",
+      "paragraphs": [
+        "A <strong>reversible process</strong> is an idealized change that can be run backward with no trace left on the universe. It must be <strong>quasistatic</strong>, passing through a continuous sequence of equilibrium states, and free of friction, turbulence, or finite temperature gaps. A gas expanding against a piston loaded with tiny grains of sand, removed one grain at a time, approaches this ideal. Adding the grains back one by one restores both the gas and the surroundings exactly.",
+        "Real processes are <strong>irreversible</strong> because they involve dissipation or unrestrained change. Friction turns ordered work into random thermal motion that cannot be fully recovered, and heat flowing across a finite temperature difference cannot be made to flow back without help. A free expansion, where gas rushes into a vacuum, is violently nonequilibrium: no sequence of tiny steps can undo it without outside intervention. Every real engine therefore performs worse than a reversible one operating between the same reservoirs.",
+        "Reversible processes matter because they set the best possible performance any device can reach. Sadi Carnot proved that no engine between two reservoirs can beat a reversible engine, so the reversible case draws a ceiling that engineers can approach but never cross. Reversibility also defines the quantity at the heart of this lesson: the <strong>entropy</strong> change of a system is the heat added reversibly divided by temperature, $dS = dQ_{rev}/T$. Because entropy is a state function, this integral depends only on the endpoints, even for irreversible paths."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Entropy as a state function",
+        "tex": "$$dS = \\frac{dQ_{rev}}{T}, \\qquad \\Delta S = \\int_A^B \\frac{dQ_{rev}}{T}$$",
+        "note": "$S$ is entropy, $dQ_{rev}$ the heat added along a reversible path at absolute temperature $T$, and $A$ and $B$ the initial and final equilibrium states."
+      },
+      "figure": { "caption": "Reversible quasistatic compression with sand grains added one by one, retraced exactly, versus irreversible free expansion into a vacuum with no equilibrium path back; entropy is defined along the reversible path." },
+      "example": {
+        "title": "Entropy lost by a hot block",
+        "problem": "A large metal block held at $500\\,\\text{K}$ delivers $2000\\,\\text{J}$ of heat reversibly to a heat engine. Compute the entropy change of the block.",
+        "steps": [
+          "For heat exchanged at constant temperature, $\\Delta S = Q_{rev}/T$, with heat leaving counted negative.",
+          "Substitute: $\\Delta S = -2000/500 = -4.0\\,\\text{J/K}$.",
+          "The negative sign means the block becomes more ordered as energy leaves; the engine plus cold reservoir must gain at least $4.0\\,\\text{J/K}$ overall."
+        ],
+        "result": "$\\Delta S = -4.0\\,\\text{J/K}$."
+      },
+      "checks": [
+        { "question": "A reservoir at $400\\,\\text{K}$ gains $2000\\,\\text{J}$ of heat in a reversible step. What is its entropy change in J/K?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Entropy is a state function, not a path function: true or false?", "answer": ["true"], "placeholder": "Enter true or false" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: tracing reversible paths",
+        "description": "Change the hot temperature and compression ratio to see how reversible isotherms and adiabats shift on the PV diagram.",
+        "config": { "mode": "pv" },
+        "sliders": [
+          { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 800, "step": 20, "value": 600, "unit": "K" },
+          { "key": "ratio", "label": "Compression ratio (r)", "min": 2, "max": 12, "step": 0.5, "value": 8, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Entropy: Definition and Calculations",
+      "paragraphs": [
+        "Entropy $S$ measures how spread out energy has become, and its SI unit is joules per kelvin ($\\text{J/K}$). For any process between equilibrium states, the change is $\\Delta S = \\int dQ_{rev}/T$ evaluated along any reversible path joining them. For heat $Q$ exchanged reversibly at constant temperature, this simplifies to $\\Delta S = Q_{rev}/T$. Heat entering a system raises its entropy, while heat leaving lowers it.",
+        "When temperature changes, the $1/T$ weighting means the same heat produces less entropy at high temperature. Warming an object of heat capacity $C$ from $T_1$ to $T_2$ gives $\\Delta S = \\int C\\,dT/T = C \\ln(T_2/T_1)$ for constant $C$. Mixing and phase changes create entropy too: melting ice absorbs latent heat at fixed temperature, so its entropy jumps by $mL_f/T$. These formulas all share one idea: entropy tracks energy dispersal per unit of thermal agitation already present.",
+        "Entropy is extensive: doubling the amount of substance doubles the entropy change. Tables of standard molar entropies let chemists compute reaction entropy changes as products minus reactants, just like enthalpy. The crucial point is that these are system changes only; the second law governs the <strong>total entropy of system plus surroundings</strong>. A system can lose entropy, as water freezing into ice does, provided the surroundings gain at least as much. That balance decides whether a process can occur spontaneously."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Entropy change at fixed and varying temperature",
+        "tex": "$$\\Delta S = \\frac{Q_{rev}}{T}, \\qquad \\Delta S = \\int_{T_1}^{T_2}\\frac{C\\,dT}{T} = C\\ln\\frac{T_2}{T_1}$$",
+        "note": "$Q_{rev}$ is heat added reversibly at temperature $T$, $C$ the heat capacity, and $T_1$ and $T_2$ the initial and final temperatures; the logarithmic form assumes constant $C$."
+      },
+      "figure": { "caption": "Three entropy calculations from one definition: isothermal heat gives +3.0 J/K, melting 0.50 kg of ice gives +612 J/K, and warming with C = 100 J/K gives +28.8 J/K, with 1/T weighting sketched below." },
+      "example": {
+        "title": "Entropy of melting ice",
+        "problem": "A $0.50\\,\\text{kg}$ block of ice at $0^{\\circ}\\text{C}$ ($273\\,\\text{K}$) melts completely at constant temperature. The latent heat of fusion is $3.34\\times10^{5}\\,\\text{J/kg}$. Find the entropy change of the ice.",
+        "steps": [
+          "Heat absorbed: $Q = mL_f = (0.50)(3.34\\times10^{5}) = 1.67\\times10^{5}\\,\\text{J}$.",
+          "Melting is isothermal, so $\\Delta S = Q_{rev}/T$.",
+          "$\\Delta S = 1.67\\times10^{5}/273 = 612\\,\\text{J/K}$.",
+          "Large and positive: liquid water has far more microstates than the ordered crystal."
+        ],
+        "result": "$\\Delta S \\approx 612\\,\\text{J/K}$."
+      },
+      "checks": [
+        { "question": "A system absorbs $900\\,\\text{J}$ reversibly at a constant $300\\,\\text{K}$. What is its entropy change in J/K?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Heat entering a system raises its entropy, while heat leaving lowers it. Does heat entering raise or lower entropy?", "answer": ["raise", "raises"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Carnot Cycle and Its Efficiency Limit",
+      "paragraphs": [
+        "The <strong>Carnot cycle</strong> is a reversible engine cycle with four strokes: isothermal expansion at $T_h$, adiabatic expansion down to $T_c$, isothermal compression at $T_c$, and adiabatic compression back to $T_h$. On a $P$-$V$ diagram it forms a closed loop whose enclosed area equals the net work output. Because every step is reversible, the cycle can run backward as a refrigerator with the same magnitudes of heat and work. No other cycle between the same temperatures can be more efficient.",
+        "For the reversible Carnot cycle, the entropy lost by the hot reservoir equals the entropy gained by the cold one, so $Q_h/T_h = Q_c/T_c$. Combining this with the first law $W = Q_h - Q_c$ gives the <strong>Carnot efficiency</strong> $e_{max} = 1 - T_c/T_h$, with temperatures in kelvin. The formula shows that efficiency rises when the hot reservoir gets hotter or the cold reservoir gets colder. It also shows that $100\\%$ efficiency would require $T_c = 0$ or $T_h$ infinite, both impossible in practice.",
+        "Real power plants fall well short of the Carnot limit because of friction, finite-rate heat transfer, and turbine losses. A coal plant with steam at $800\\,\\text{K}$ exhausting to $300\\,\\text{K}$ has a Carnot ceiling of $62.5\\%$, yet typically delivers about $35\\%$. Engineers still chase the limit by raising boiler temperatures with superalloys and lowering condenser pressure. The gap between actual and Carnot efficiency measures how much room for improvement thermodynamics allows."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Carnot efficiency",
+        "tex": "$$e_{max} = 1 - \\frac{T_c}{T_h}, \\qquad \\frac{Q_h}{T_h} = \\frac{Q_c}{T_c}$$",
+        "note": "$e_{max}$ is the highest efficiency any engine can reach between reservoirs at absolute temperatures $T_h$ and $T_c$; $Q_h$ and $Q_c$ are the heats exchanged with each reservoir per cycle."
+      },
+      "figure": { "caption": "The Carnot cycle on a P-V diagram: isothermal expansion at 600 K, adiabatic expansion, isothermal compression at 300 K, and adiabatic compression back to the start, enclosing work W = 1000 J at 50% efficiency." },
+      "example": {
+        "title": "A Carnot engine between 600 K and 300 K",
+        "problem": "A Carnot engine operates between $600\\,\\text{K}$ and $300\\,\\text{K}$ and absorbs $2000\\,\\text{J}$ per cycle from the hot reservoir. Find its efficiency, the work output, and the heat rejected.",
+        "steps": [
+          "$e_{max} = 1 - T_c/T_h = 1 - 300/600 = 0.50$.",
+          "$W = e\\,Q_h = (0.50)(2000) = 1000\\,\\text{J}$.",
+          "$Q_c = Q_h - W = 2000 - 1000 = 1000\\,\\text{J}$, which also satisfies $Q_c = Q_h\\,T_c/T_h$."
+        ],
+        "result": "$e = 50\\%$, $W = 1000\\,\\text{J}$, $Q_c = 1000\\,\\text{J}$."
+      },
+      "checks": [
+        { "question": "A Carnot engine works between $800\\,\\text{K}$ and $200\\,\\text{K}$. What is its maximum efficiency as a decimal?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "Can any engine operating between the same two reservoirs beat a Carnot engine: yes or no?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: chasing the Carnot limit",
+        "description": "Raise the hot reservoir or lower the cold one and watch the maximum efficiency climb toward its ceiling.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 1000, "step": 20, "value": 600, "unit": "K" },
+          { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 100, "max": 500, "step": 10, "value": 300, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Microstates and Boltzmann Entropy",
+      "paragraphs": [
+        "Macroscopic thermodynamics has a microscopic explanation rooted in counting arrangements. A <strong>macrostate</strong> specifies bulk properties like pressure and temperature, while a <strong>microstate</strong> specifies the position and velocity of every molecule. Many microstates correspond to the same macrostate, and the count of them is called the <strong>multiplicity</strong> $\\Omega$. Systems evolve toward macrostates with the largest multiplicity simply because random motion is overwhelmingly likely to land there.",
+        "Ludwig Boltzmann connected multiplicity to entropy with $S = k_B \\ln \\Omega$, where $k_B = 1.38\\times10^{-23}\\,\\text{J/K}$ is the Boltzmann constant. The logarithm makes entropy additive: doubling the system squares $\\Omega$ but doubles $\\ln \\Omega$. When an ideal gas expands isothermally from $V_1$ to $V_2$, each molecule gains a factor $V_2/V_1$ in positional multiplicity, giving $\\Delta S = Nk_B \\ln(V_2/V_1) = nR\\ln(V_2/V_1)$. This microscopic result exactly matches the macroscopic integral of $dQ_{rev}/T$.",
+        "This counting picture explains why the second law is statistical rather than absolute. Air molecules could all crowd into one corner of a room, but the multiplicity of that macrostate is vanishingly small compared with uniform filling. For $10^{23}$ molecules the odds are so lopsided that uniform density is effectively certain. Entropy increase is therefore the universe drifting from rare, ordered arrangements toward common, disordered ones. Order can still be created locally, but only by exporting even more disorder elsewhere."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boltzmann entropy and isothermal expansion",
+        "tex": "$$S = k_B \\ln \\Omega, \\qquad \\Delta S = nR\\ln\\frac{V_2}{V_1}$$",
+        "note": "$k_B$ is the Boltzmann constant, $\\Omega$ the multiplicity of the macrostate, $n$ the moles of ideal gas, $R$ the gas constant, and $V_1$ and $V_2$ the initial and final volumes."
+      },
+      "figure": { "caption": "Four particles shared between two halves: 4-0 has Omega = 1 and S = 0, 3-1 has Omega = 4, and 2-2 has Omega = 6 with the highest entropy, illustrating S = k ln(Omega)." },
+      "example": {
+        "title": "Entropy of isothermal doubling",
+        "problem": "One mole of ideal gas at $300\\,\\text{K}$ expands isothermally and reversibly from $10\\,\\text{L}$ to $20\\,\\text{L}$. Find the entropy change.",
+        "steps": [
+          "For an isothermal ideal-gas change, $\\Delta S = nR\\ln(V_2/V_1)$.",
+          "Substitute $n = 1.00\\,\\text{mol}$ and $R = 8.314\\,\\text{J/(mol K)}$: $\\Delta S = (1.00)(8.314)\\ln(20/10)$.",
+          "$\\ln 2 = 0.693$, so $\\Delta S = 8.314 \\times 0.693 = 5.76\\,\\text{J/K}$.",
+          "Positive, as expected: the gas occupies twice the volume with twice the positional multiplicity per molecule."
+        ],
+        "result": "$\\Delta S = 5.76\\,\\text{J/K}$."
+      },
+      "checks": [
+        { "question": "Two moles of ideal gas double their volume in an isothermal expansion. Using $R = 8.314\\,\\text{J/(mol K)}$, what is the entropy change in J/K? Round to two decimals.", "answer": 11.53, "placeholder": "Enter a number" },
+        { "question": "A gas expands freely into a vacuum. Does its entropy increase or decrease?", "answer": ["increase", "increases"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Entropy of the Universe and the Arrow of Time",
+      "paragraphs": [
+        "The most general form of the second law states that the <strong>entropy of the universe never decreases</strong>: $\\Delta S_{univ} = \\Delta S_{sys} + \\Delta S_{surr} \\ge 0$. Reversible processes hold the total constant, while every irreversible process increases it. The entropy created measures lost opportunity: energy spreads so thinly that less of it can do work. Engineers call the remaining useful fraction <strong>exergy</strong>, which friction and unrestrained heat flow steadily destroy.",
+        "Because total entropy only grows, it defines the <strong>arrow of time</strong>: the past is the direction of lower entropy. Microscopic laws run equally well forward and backward, yet broken eggs never reassemble because the ordered past is one microstate among astronomically many disordered futures. The universe began in a remarkably low-entropy state and has been unwinding ever since. If expansion ends in uniform equilibrium, the result is the <strong>heat death</strong>: no gradients, no engines, no life.",
+        "The same accounting governs refrigerators and heat pumps, which run engine cycles in reverse. Their performance is measured by the <strong>coefficient of performance</strong>, $COP = Q_c/W$ for cooling, with a Carnot ceiling of $T_c/(T_h - T_c)$. Pumping heat uphill always creates entropy in the surroundings through the work input, keeping $\\Delta S_{univ}$ positive. Understanding entropy thus pays off twice: it explains cosmic history and guides the design of every thermal machine."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Universe entropy and cooling performance",
+        "tex": "$$\\Delta S_{univ} = \\Delta S_{sys} + \\Delta S_{surr} \\ge 0, \\qquad COP_{cool} = \\frac{Q_c}{W} \\le \\frac{T_c}{T_h - T_c}$$",
+        "note": "$\\Delta S_{univ}$ is the total entropy change of system plus surroundings, and $COP_{cool}$ the cooling coefficient of performance with heat $Q_c$ removed per work $W$ between $T_c$ and $T_h$."
+      },
+      "figure": { "caption": "1000 J flowing from 500 K to 300 K creates +1.33 J/K of universe entropy, and the S_univ versus time curve climbs from an ordered past toward heat death; cooling performance is capped by COP = Tc/(Th-Tc)." },
+      "example": {
+        "title": "Entropy created by heat flow",
+        "problem": "A $1000\\,\\text{J}$ pulse of heat flows spontaneously from a reservoir at $500\\,\\text{K}$ to one at $300\\,\\text{K}$. Compute the entropy change of each reservoir and of the universe.",
+        "steps": [
+          "Entropy lost by the hot reservoir: $\\Delta S_{hot} = -Q/T_h = -1000/500 = -2.00\\,\\text{J/K}$.",
+          "Entropy gained by the cold reservoir: $\\Delta S_{cold} = +Q/T_c = +1000/300 = +3.33\\,\\text{J/K}$.",
+          "Total: $\\Delta S_{univ} = -2.00 + 3.33 = +1.33\\,\\text{J/K}$.",
+          "Positive, so the flow is spontaneous and irreversible; the reverse would need work input."
+        ],
+        "result": "$\\Delta S_{univ} = +1.33\\,\\text{J/K} > 0$."
+      },
+      "checks": [
+        { "question": "$600\\,\\text{J}$ flows spontaneously from a $600\\,\\text{K}$ reservoir to a $300\\,\\text{K}$ reservoir. What is the total entropy change of the universe in J/K?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Can the total entropy of the universe ever decrease: yes or no?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: entropy created by heat flow",
+        "description": "Change the hot temperature and the entropy exchanged to see why heat dumped to a cold reservoir always creates net entropy.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 800, "step": 20, "value": 600, "unit": "K" },
+          { "key": "entropy", "label": "Entropy exchanged (S)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "J/K" }
+        ]
+      }
+    }
+  ]
+}

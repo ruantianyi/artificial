@@ -1,0 +1,221 @@
+{
+  "slug": "viscosity_poiseuille",
+  "title": "Viscosity & Poiseuille Flow",
+  "subtitle": "Master viscosity, laminar pipe flow, and the fourth-power law that links pressure, radius, and flow, from oil viscometers to blood circulation.",
+  "heroLead": "The Physics of",
+  "overview": "Viscosity governs every slow flow, from honey to bloodstream. This lesson defines shear stress and the Reynolds number, derives the Hagen-Poiseuille law and its parabolic profile, analyzes Stokes drag and terminal velocity, and applies hydraulic resistance to pipe networks and viscometry, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "fluid",
+    "title": "Viscous Flow Lab: Pressure, Radius, and Flow Rate",
+    "description": "Change the flow speed, pipe constriction, and fluid density to see how viscosity resists motion and how pipe geometry controls the flow rate.",
+    "config": { "mode": "viscous" },
+    "sliders": [
+      { "key": "speed", "label": "Flow speed (v)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "m/s" },
+      { "key": "areaRatio", "label": "Pipe area ratio (A/A0)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" },
+      { "key": "density", "label": "Fluid density (rho)", "min": 500, "max": 1500, "step": 50, "value": 1000, "unit": "kg/m3" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Viscosity and Newton's Law of Shear",
+      "paragraphs": [
+        "When neighboring layers of a fluid slide past each other, faster layers drag slower ones along and slower ones hold faster ones back. This internal friction is <strong>viscosity</strong>, denoted $\\eta$ (eta), and it controls everything from honey pouring slowly to oil lubricating an engine. Isaac Newton proposed the simplest model: the shear stress $\\tau$, force per unit area between layers, is proportional to the velocity gradient $dv/dy$ perpendicular to the flow.",
+        "Newton's law of viscosity reads $\\tau = \\eta\\,dv/dy$, where the <strong>shear rate</strong> $dv/dy$ measures how quickly velocity changes across the gap and has units of inverse seconds. The SI unit of dynamic viscosity is the pascal-second ($\\text{Pa}\\cdot\\text{s}$), equal to one $\\text{N}\\cdot\\text{s}/\\text{m}^2$, while water at room temperature has $\\eta \\approx 1.0 \\times 10^{-3}\\,\\text{Pa}\\cdot\\text{s}$ and honey is roughly ten thousand times thicker. Fluids that obey this linear law, including water, air, and light oils, are called <strong>Newtonian fluids</strong>.",
+        "Not every fluid is Newtonian: paint thins when brushed, ketchup refuses to pour until shaken, and cornstarch slurry stiffens under a sudden blow. These <strong>non-Newtonian fluids</strong> have an effective viscosity that depends on the shear rate or its history, so a single number cannot describe them. Viscosity also depends strongly on temperature, falling sharply for liquids as they warm and rising gently for gases, which is why motor oils carry ratings like 5W-30 that specify performance across a temperature range."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Newton's law of viscosity",
+        "tex": "$$\\tau = \\eta\\,\\frac{dv}{dy}$$",
+        "note": "$\\tau$ is the shear stress (force per unit area), $\\eta$ the dynamic viscosity in $\\text{Pa}\\cdot\\text{s}$, and $dv/dy$ the shear rate, the velocity gradient perpendicular to the flow; it applies exactly to Newtonian fluids in laminar shear."
+      },
+      "figure": { "caption": "Shear flow between a moving top plate at speed U and a fixed bottom plate, showing the linear velocity profile, the shear rate dv/dy, and the shear stress tau acting on the fluid layers." },
+      "example": {
+        "title": "Dragging a plate over an oil film",
+        "problem": "A flat plate of area $0.20\\,\\text{m}^2$ slides at $0.50\\,\\text{m/s}$ over a $2.0\\,\\text{mm}$ oil film of viscosity $0.10\\,\\text{Pa}\\cdot\\text{s}$ on a fixed surface. Find the drag force on the plate.",
+        "steps": [
+          "Shear rate across the film: $dv/dy \\approx U/h = 0.50/0.0020 = 250\\,\\text{s}^{-1}$.",
+          "Shear stress from Newton's law: $\\tau = \\eta\\,dv/dy = (0.10)(250) = 25\\,\\text{Pa}$.",
+          "Drag force on the plate: $F = \\tau A = (25)(0.20) = 5.0\\,\\text{N}$."
+        ],
+        "result": "$F = 5.0\\,\\text{N}$, opposing the plate motion."
+      },
+      "checks": [
+        { "question": "An oil with viscosity $0.050\\,\\text{Pa}\\cdot\\text{s}$ is sheared at $U = 0.40\\,\\text{m/s}$ across a $1.0\\,\\text{mm}$ gap. What is the shear stress in Pa?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "What fluid property does the coefficient eta in Newton's law of viscosity measure?", "answer": ["viscosity"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Laminar Flow, Turbulence, and the Reynolds Number",
+      "paragraphs": [
+        "At low speeds flow is smooth and orderly: fluid particles follow parallel paths called <strong>streamlines</strong>, and dye injected into the stream stays in a thin thread. This regime is <strong>laminar flow</strong>, and it dominates inside narrow tubes, thin films, and slow biological flows. Raise the speed past a threshold and the order collapses into <strong>turbulent flow</strong>, a chaotic tangle of swirls and eddies that mixes dye across the whole cross-section and greatly increases drag and pressure loss.",
+        "Osborne Reynolds discovered in 1883 that the transition is governed by a single dimensionless ratio, the <strong>Reynolds number</strong> $Re = \\rho v D/\\eta$, which compares inertial forces that amplify disturbances against viscous forces that damp them. Here $\\rho$ is the fluid density, $v$ a typical speed, $D$ a characteristic size such as the pipe diameter, and $\\eta$ the dynamic viscosity. Because every unit cancels, two geometrically similar flows with the same Reynolds number behave identically, which lets engineers test scale models of aircraft and ships in wind and water tunnels.",
+        "For flow in a smooth round pipe the experimental rule is sharp: below about $Re \\approx 2300$ disturbances die out and the flow stays laminar, while above about $Re \\approx 4000$ it is usually fully turbulent, with an unpredictable transitional band between. These critical values shift with wall roughness, entrance conditions, and vibrations, so careful laboratories can keep pipe flow laminar past $Re = 10\\,000$ while a rough inlet trips turbulence much earlier. Knowing which side of the boundary a design sits on decides which formulas apply, since laminar and turbulent flows obey completely different resistance laws."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Reynolds number",
+        "tex": "$$Re = \\frac{\\rho v D}{\\eta}$$",
+        "note": "$\\rho$ is the fluid density, $v$ the mean flow speed, $D$ the pipe diameter (the characteristic length), and $\\eta$ the dynamic viscosity; pipe flow is laminar below $Re \\approx 2300$ and usually turbulent above $Re \\approx 4000$."
+      },
+      "figure": { "caption": "Laminar streamlines beside turbulent eddies in a pipe, with a Reynolds number scale marking the laminar, transitional, and turbulent bands at 2300 and 4000." },
+      "example": {
+        "title": "Checking the regime in a water pipe",
+        "problem": "Water ($\\rho = 1000\\,\\text{kg/m}^3$, $\\eta = 1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$) flows at $0.20\\,\\text{m/s}$ through a pipe of diameter $1.0\\,\\text{cm}$. Compute the Reynolds number and state the flow regime.",
+        "steps": [
+          "Insert the data: $Re = (1000)(0.20)(0.010)/(1.0\\times10^{-3})$.",
+          "Numerator: $(1000)(0.20)(0.010) = 2.0$, so $Re = 2.0/10^{-3} = 2000$.",
+          "Since $2000 < 2300$, disturbances decay and the flow is laminar, so Poiseuille's law applies."
+        ],
+        "result": "$Re = 2000$: laminar flow."
+      },
+      "checks": [
+        { "question": "Water at $0.30\\,\\text{m/s}$ flows in a pipe of diameter $1.0\\,\\text{cm}$ ($\\rho = 1000\\,\\text{kg/m}^3$, $\\eta = 1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$). What is the Reynolds number?", "answer": 3000, "placeholder": "Enter a number" },
+        { "question": "A smooth-pipe flow has Reynolds number 500. Is it laminar or turbulent?", "answer": ["laminar"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: speed versus flow regime",
+        "description": "Raise the flow speed and density to push the Reynolds number from the laminar band into turbulence.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed (v)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "m/s" },
+          { "key": "density", "label": "Fluid density (rho)", "min": 500, "max": 1500, "step": 50, "value": 1000, "unit": "kg/m3" }
+        ]
+      }
+    },
+    {
+      "title": "The Hagen-Poiseuille Law",
+      "paragraphs": [
+        "In 1840 Jean Poiseuille, studying blood flow through narrow tubes, found that the volume flow rate depends on the tube radius to the fourth power. The <strong>Hagen-Poiseuille law</strong> states that for steady laminar flow of a Newtonian fluid in a long straight circular tube, $Q = \\pi R^4 \\Delta P/(8\\eta L)$, where $\\Delta P$ is the pressure drop driving the flow over length $L$. Halving the radius therefore cuts the flow sixteen-fold at fixed pressure, which is why a slightly narrowed artery or clogged pipe loses far more capacity than intuition suggests.",
+        "The law can be read as an Ohm's-law analogy for fluids: $Q = \\Delta P/R_h$, where the <strong>hydraulic resistance</strong> $R_h = 8\\eta L/(\\pi R^4)$ plays the role of electrical resistance. Pressure drop acts like voltage and volume flow rate like current, so engineers analyze pipe networks with the same series and parallel rules used for circuits. Long thin tubes have enormous resistance, while doubling the radius divides the resistance by sixteen, making diameter by far the most powerful design lever.",
+        "Poiseuille's law rests on strict assumptions: fully developed laminar flow, a Newtonian fluid, a rigid straight tube of constant circular cross-section, no slip at the wall, and negligible entrance and exit effects. Real flows need an entrance length of order $0.05\\,Re\\cdot D$ before the parabolic profile establishes itself, and pulsatile blood flow or soft compliant vessels violate steadiness. Whenever $Re$ climbs past the laminar limit the resistance grows faster than linear in $Q$, and turbulent friction-factor formulas such as the Darcy-Weisbach relation must take over."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hagen-Poiseuille law",
+        "tex": "$$Q = \\frac{\\pi R^4\\,\\Delta P}{8\\eta L}$$",
+        "note": "$Q$ is the volume flow rate in $\\text{m}^3/\\text{s}$, $R$ the tube radius, $\\Delta P$ the pressure drop over length $L$, and $\\eta$ the dynamic viscosity; valid only for steady laminar flow of a Newtonian fluid in a long straight circular tube."
+      },
+      "figure": { "caption": "A horizontal pipe of radius R and length L with inlet and outlet pressures P1 and P2 driving a flow rate Q, plus bars showing that doubling R multiplies Q by sixteen." },
+      "example": {
+        "title": "Water flow through a small tube",
+        "problem": "Water ($\\eta = 1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$) is driven by a pressure drop of $2000\\,\\text{Pa}$ through a straight tube of radius $1.0\\,\\text{mm}$ and length $0.50\\,\\text{m}$. Find the volume flow rate and confirm the flow is laminar.",
+        "steps": [
+          "Fourth power of the radius: $R^4 = (1.0\\times10^{-3})^4 = 1.0\\times10^{-12}\\,\\text{m}^4$.",
+          "Poiseuille's law: $Q = \\pi(1.0\\times10^{-12})(2000)/(8\\times10^{-3}\\times0.50) = 6.28\\times10^{-9}/4.0\\times10^{-3}$.",
+          "Result: $Q = 1.57\\times10^{-6}\\,\\text{m}^3/\\text{s} = 1.57\\,\\text{mL/s}$.",
+          "Laminar check: $v_{avg} = Q/(\\pi R^2) = 0.50\\,\\text{m/s}$, so $Re = \\rho v D/\\eta = (1000)(0.50)(0.0020)/10^{-3} = 1000$, safely laminar."
+        ],
+        "result": "$Q = 1.57\\times10^{-6}\\,\\text{m}^3/\\text{s}$ (about $1.6\\,\\text{mL/s}$)."
+      },
+      "checks": [
+        { "question": "A pipe radius is doubled while pressure drop, length, and viscosity stay fixed. By what factor does the Poiseuille flow rate increase?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "In the hydraulic Ohm's law Q = ΔP/R_h, which quantity plays the role of electric current?", "answer": ["flow rate", "flow", "q"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Parabolic Velocity Profile and Wall Shear",
+      "paragraphs": [
+        "Across the tube the speed is not uniform: fluid clings to the wall while the center races ahead, so the velocity profile is a paraboloid of revolution. The exact result is $v(r) = (\\Delta P/(4\\eta L))(R^2 - r^2)$, where $r$ is the distance from the axis, and it follows from balancing the pressure force on each cylindrical shell against viscous shear. This is the <strong>no-slip condition</strong> in action: $v = 0$ at $r = R$ and maximum on the axis at $r = 0$, with concentric shells sliding over one another like a telescope.",
+        "The centerline speed is $v_{max} = \\Delta P\\,R^2/(4\\eta L)$, exactly twice the cross-sectional average $v_{avg} = Q/(\\pi R^2) = v_{max}/2$, a fixed two-to-one ratio that is the fingerprint of laminar pipe flow. This factor of two gives a quick consistency check: measure the centerline speed with a probe and halve it to estimate the mean flow. Turbulent profiles look nothing like this, since eddies mix momentum across the pipe and flatten the core into a blunt, nearly uniform plug with steep gradients only near the wall.",
+        "Shear stress inside the tube grows linearly from zero on the axis to its maximum at the wall, $\\tau_w = R\\,\\Delta P/(2L)$, where the fluid pulls hardest on the pipe. Wall shear sets the pumping power: multiplying the pressure drop by the flow rate gives $P = Q\\,\\Delta P$, the rate at which the pump does work against viscosity. Endothelial cells lining blood vessels sense this same wall shear stress and use it as a signal to regulate vessel diameter, linking the physics of Poiseuille flow directly to cardiovascular health."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Parabolic profile and centerline speed",
+        "tex": "$$v(r) = \\frac{\\Delta P}{4\\eta L}\\,(R^2 - r^2),\\qquad v_{max} = \\frac{\\Delta P\\,R^2}{4\\eta L} = 2\\,v_{avg}$$",
+        "note": "$v(r)$ is the speed at radius $r$ from the axis, $v_{max}$ the centerline speed, $v_{avg} = Q/(\\pi R^2)$ the mean speed, $R$ the tube radius, $\\Delta P$ the pressure drop over length $L$, and $\\eta$ the viscosity."
+      },
+      "figure": { "caption": "The parabolic velocity profile across a pipe diameter, with v = 0 at both walls, v_max on the axis, the v_avg = v_max/2 line, and arrows showing wall shear stress." },
+      "example": {
+        "title": "Centerline speed in the example tube",
+        "problem": "For the tube of the previous chapter ($R = 1.0\\,\\text{mm}$, $L = 0.50\\,\\text{m}$, $\\Delta P = 2000\\,\\text{Pa}$, water with $\\eta = 1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$), find the centerline speed, the mean speed, and the speed at half the radius.",
+        "steps": [
+          "Centerline speed: $v_{max} = (2000)(1.0\\times10^{-3})^2/(4\\times10^{-3}\\times0.50) = 2.0\\times10^{-3}/2.0\\times10^{-3} = 1.0\\,\\text{m/s}$.",
+          "Mean speed is half the peak: $v_{avg} = v_{max}/2 = 0.50\\,\\text{m/s}$, matching $Q/(\\pi R^2)$ from the previous chapter.",
+          "At half radius the parabola gives $v(R/2) = v_{max}(1 - 1/4) = 0.75\\,\\text{m/s}$."
+        ],
+        "result": "$v_{max} = 1.0\\,\\text{m/s}$ and $v_{avg} = 0.50\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "The pressure drop in the example tube is halved to $1000\\,\\text{Pa}$. What is the new centerline speed in m/s?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "Where in the tube cross-section is the laminar flow speed greatest?", "answer": ["center", "centre", "axis", "centerline"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: constriction versus speed",
+        "description": "Narrow the pipe with the area ratio slider and watch the local speed rise as the same flow squeezes through.",
+        "config": { "mode": "viscous" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed (v)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "m/s" },
+          { "key": "areaRatio", "label": "Pipe area ratio (A/A0)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Stokes Drag and Terminal Velocity",
+      "paragraphs": [
+        "A small sphere creeping through a viscous fluid at low Reynolds number feels a drag force proportional to its speed, radius, and the fluid viscosity. <strong>Stokes' law</strong> gives $F_d = 6\\pi\\eta r v$, valid when the particle Reynolds number $Re_p = \\rho v d/\\eta$ stays well below one so that inertia is negligible. The six-pi factor comes from integrating pressure and shear stress over the sphere surface, with pressure contributing one third and viscous shear two thirds of the total drag.",
+        "Drop a ball into honey and it quickly stops accelerating: gravity pulls down while buoyancy and Stokes drag push up, and the speed where they balance is the <strong>terminal velocity</strong>. Setting $mg = F_b + F_d$ with the sphere volume $(4/3)\\pi r^3$ gives $v_t = 2r^2g(\\rho_p - \\rho_f)/(9\\eta)$, where $\\rho_p$ and $\\rho_f$ are the particle and fluid densities. Because $v_t$ scales as $r^2$, a grain twice as wide settles four times faster, which is why centrifuges and sedimentation tanks sort particles so effectively by size.",
+        "Every terminal-velocity calculation must be checked against the low-Reynolds assumption it rests on: compute $Re_p$ with the answer and confirm it is below about one, switching to empirical drag curves when it is not. Millikan's oil-drop experiment is the most famous application, balancing electric force against gravity and Stokes drag to measure the electron charge. The same formula sizes fog droplets that hang in air for hours, predicts how fast silt settles in reservoirs, and calibrates falling-sphere viscometers that time a ball through oil."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Stokes drag and terminal velocity",
+        "tex": "$$F_d = 6\\pi\\eta r v,\\qquad v_t = \\frac{2r^2g(\\rho_p-\\rho_f)}{9\\eta}$$",
+        "note": "$F_d$ is the Stokes drag on a sphere of radius $r$ moving at speed $v$, $v_t$ its terminal settling speed, $g$ gravity, $\\rho_p$ and $\\rho_f$ the particle and fluid densities, and $\\eta$ the viscosity; valid only when $Re_p = \\rho v d/\\eta$ is well below one."
+      },
+      "figure": { "caption": "A sphere settling in oil with weight, buoyancy, and Stokes drag arrows balancing at terminal velocity, beside a v(t) curve rising toward v_t = 7.5 cm/s." },
+      "example": {
+        "title": "A steel ball settling in oil",
+        "problem": "A steel ball of radius $1.0\\,\\text{mm}$ ($\\rho_p = 7800\\,\\text{kg/m}^3$) sinks in oil ($\\rho_f = 900\\,\\text{kg/m}^3$, $\\eta = 0.20\\,\\text{Pa}\\cdot\\text{s}$). Find its terminal velocity and verify the Stokes regime.",
+        "steps": [
+          "Density difference: $\\rho_p - \\rho_f = 7800 - 900 = 6900\\,\\text{kg/m}^3$.",
+          "Terminal velocity: $v_t = 2(1.0\\times10^{-3})^2(9.8)(6900)/(9\\times0.20) = 0.135/1.8$.",
+          "Result: $v_t = 0.075\\,\\text{m/s} = 7.5\\,\\text{cm/s}$ downward.",
+          "Verify the regime: $Re_p = (900)(0.075)(0.0020)/0.20 = 0.68 < 1$, so Stokes' law is valid."
+        ],
+        "result": "$v_t = 7.5\\,\\text{cm/s}$ downward."
+      },
+      "checks": [
+        { "question": "A sphere of radius $5.0\\,\\text{mm}$ falls at $0.20\\,\\text{m/s}$ through oil with $\\eta = 0.40\\,\\text{Pa}\\cdot\\text{s}$. What is the Stokes drag in mN?", "answer": 7.54, "placeholder": "Enter a number" },
+        { "question": "What is the net force on a sphere falling at its terminal velocity?", "answer": ["zero"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Pipe Networks, Blood Flow, and Viscometry",
+      "paragraphs": [
+        "Real pipe systems combine many segments, and the hydraulic-resistance analogy makes them solvable: resistances in series add, $R_{tot} = R_1 + R_2$, while parallel branches combine like conductances, $1/R_{tot} = 1/R_1 + 1/R_2$. Because resistance scales as $1/R^4$, a single narrow segment dominates a series chain, whereas adding one wide parallel branch can carry almost the entire flow. This is why a clogged filter chokes a whole line and why bypass grafts restore circulation around a blocked artery.",
+        "Blood circulation is the most studied Poiseuille network: the heart maintains a pressure head of about $100\\,\\text{mmHg}$, and the $R^4$ law explains why arterioles, the narrowest actively controlled vessels, dominate total peripheral resistance. Small muscular adjustments of arteriole radius give the body fine control of blood pressure and local flow, since a ten percent constriction raises resistance by over fifty percent. Physicians exploit the same physics in reverse, estimating cardiac output and vessel health from measured pressure drops and flow rates.",
+        "Viscosity measurement turns these laws into laboratory tools: a <strong>capillary viscometer</strong> times flow through a calibrated tube and inverts Poiseuille's law, while a <strong>falling-sphere viscometer</strong> drops a ball of known size and density and inverts the terminal-velocity formula. Rotational viscometers instead shear fluid in the gap between cylinders and read the torque, covering non-Newtonian fluids whose viscosity varies with shear rate. Together these instruments guard the quality of paints, foods, fuels, and pharmaceuticals, where a small viscosity shift signals a bad batch."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hydraulic resistance and network rules",
+        "tex": "$$R_h = \\frac{8\\eta L}{\\pi R^4},\\qquad R_{series} = R_1+R_2,\\qquad \\frac{1}{R_{parallel}} = \\frac{1}{R_1}+\\frac{1}{R_2}$$",
+        "note": "$R_h$ is the hydraulic resistance of one tube ($Q = \\Delta P/R_h$), $R_1$ and $R_2$ the resistances of two segments, combined by addition in series and by reciprocal addition in parallel, exactly like electrical resistors."
+      },
+      "figure": { "caption": "Two capillaries in series carrying the same flow Q, with 94 percent of the pressure drop across the narrow tube, beside a falling-sphere viscometer timing a ball through oil." },
+      "example": {
+        "title": "Two capillaries in series",
+        "problem": "Two water capillaries in series each have length $0.20\\,\\text{m}$, with radii $R_1 = 1.0\\,\\text{mm}$ and $R_2 = 0.50\\,\\text{mm}$. A total pressure drop of $5000\\,\\text{Pa}$ drives the flow. Find the flow rate ($\\eta = 1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$).",
+        "steps": [
+          "Wide tube: $R_{h1} = 8(10^{-3})(0.20)/(\\pi(10^{-3})^4) = 5.09\\times10^{8}\\,\\text{Pa}\\cdot\\text{s}/\\text{m}^3$.",
+          "Halved radius means sixteen times the resistance: $R_{h2} = 16R_{h1} = 8.15\\times10^{9}$ in the same units.",
+          "Series total: $R_{tot} = 5.09\\times10^{8} + 8.15\\times10^{9} = 8.66\\times10^{9}\\,\\text{Pa}\\cdot\\text{s}/\\text{m}^3$.",
+          "Flow rate: $Q = \\Delta P/R_{tot} = 5000/8.66\\times10^{9} = 5.78\\times10^{-7}\\,\\text{m}^3/\\text{s} = 0.58\\,\\text{mL/s}$."
+        ],
+        "result": "$Q = 0.58\\,\\text{mL/s}$, with 94 percent of the pressure drop across the narrow tube."
+      },
+      "checks": [
+        { "question": "Two capillaries in series have hydraulic resistances 4.0 and 8.0 in the same arbitrary units. What is the total resistance?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "In a series chain of tubes, which segment dominates the total resistance, the widest or the narrowest?", "answer": ["narrowest"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: constriction versus resistance",
+        "description": "Shrink the pipe area ratio and feel the hydraulic resistance climb steeply toward the fourth-power law.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "areaRatio", "label": "Pipe area ratio (A/A0)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" },
+          { "key": "density", "label": "Fluid density (rho)", "min": 500, "max": 1500, "step": 50, "value": 1000, "unit": "kg/m3" }
+        ]
+      }
+    }
+  ]
+}

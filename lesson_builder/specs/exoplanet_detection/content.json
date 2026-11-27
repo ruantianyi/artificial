@@ -1,0 +1,224 @@
+{
+  "slug": "exoplanet_detection",
+  "title": "Exoplanet Detection",
+  "subtitle": "Learn to weigh unseen worlds from starlight alone, reading transit dips and Doppler wobbles to measure planet sizes, masses, orbits, and the atmospheres that might harbor life.",
+  "heroLead": "The Search for",
+  "overview": "More than five thousand planets are known around other stars, yet almost none were ever seen directly. This lesson shows how astronomers find them: transit dips that reveal a planet's size, stellar wobbles that reveal its mass, orbital laws that place it, temperate zones that could host oceans, and spectra that hint at life.",
+  "sim": {
+    "type": "graph",
+    "title": "Wobble Lab: the Radial-Velocity Curve",
+    "description": "Change the semi-amplitude, orbital frequency, and phase to see how a planet's mass and period shape its star's velocity curve.",
+    "config": { "mode": "sin" },
+    "sliders": [
+      { "key": "a", "label": "RV semi-amplitude (K)", "min": 1, "max": 120, "step": 1, "value": 55, "unit": "m/s" },
+      { "key": "b", "label": "Orbital frequency (2π/P)", "min": 0.2, "max": 3, "step": 0.05, "value": 1.49, "unit": "rad/day" },
+      { "key": "c", "label": "Phase offset (φ)", "min": 0, "max": 6.28, "step": 0.1, "value": 0, "unit": "rad" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Catching Shadows: the Transit Method",
+      "paragraphs": [
+        "Thousands of planets are now known around other stars, yet almost none were found by taking a picture. A star outshines its planets by factors of millions to billions, so astronomers hunt for indirect fingerprints instead. The most fruitful is the <strong>transit</strong>: a small dip in starlight when a planet crosses the face of its star as seen from Earth. NASA's Kepler mission stared at 150,000 stars for four years and caught thousands of these miniature eclipses.",
+        "A transit happens only when the orbit is viewed nearly <strong>edge-on</strong>, with the planet's path carrying it across the stellar disk. For randomly oriented orbits the chance is about the star's radius divided by the orbital distance, $P\\approx R_s/a$. A hot Jupiter at $0.05\\,\\text{AU}$ transits roughly one time in eleven, while an Earth twin at $1\\,\\text{AU}$ transits only once in about two hundred. This geometric lottery is why transit surveys must monitor enormous numbers of stars.",
+        "Each dip repeats once per orbit, so the spacing between transits directly measures the orbital period $P$. Typical dips last a few hours and remove anywhere from one percent of the light for a giant planet down to a few parts per million for small ones. Not every dip is a planet: grazing binary stars, starspots, and blended background binaries can all imitate the signal. Astronomers therefore confirm candidates with additional transits plus independent evidence, usually a measured mass from the star's wobble."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Geometric transit probability",
+        "tex": "$$P_{\\text{transit}}\\approx\\frac{R_s}{a}$$",
+        "note": "$R_s$ is the stellar radius, $a$ the orbital semi-major axis, and the approximation assumes random orbit orientations with $R_s$ much smaller than $a$."
+      },
+      "figure": { "caption": "An edge-on planetary orbit seen from the side: the planet crosses the face of its star along our line of sight, blocking about 1% of the light, while a tilted orbit misses the disk and shows no transit." },
+      "example": {
+        "title": "Odds of catching a hot Jupiter",
+        "problem": "A Jupiter-size planet orbits a Sun-like star ($R_s=0.00465\\,\\text{AU}$) at $a=0.05\\,\\text{AU}$. What fraction of random viewing angles shows transits, and how many such systems must a survey monitor per expected detection?",
+        "steps": [
+          "Geometric probability: $P=R_s/a=0.00465/0.05=0.093$.",
+          "As a percentage that is $9.3\\%$, or roughly one system in eleven.",
+          "A survey must therefore monitor about $1/0.093\\approx11$ hot-Jupiter systems per expected transiting one.",
+          "The other ten are still there; their orbits are simply tilted away from our line of sight."
+        ],
+        "result": "$P\\approx0.093\\approx9.3\\%$, about one detection per eleven systems surveyed."
+      },
+      "checks": [
+        { "question": "A planet orbits at $a=0.10\\,\\text{AU}$ around a star with $R_s=0.00465\\,\\text{AU}$. What is the geometric transit probability?", "answer": 0.0465, "placeholder": "Enter a number" },
+        { "question": "Transits are visible only when the orbit is viewed nearly which way?", "answer": ["edge-on", "edge on"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Transit Depth and the Planet's Radius",
+      "paragraphs": [
+        "During the flat middle of a transit the planet covers a fixed fraction of the stellar disk, so the light drops by the ratio of the two areas. This fractional drop is the <strong>transit depth</strong>, $\\delta=(R_p/R_s)^2$, and it is the primary observable of every light curve. A Jupiter-size planet crossing a Sun-size star gives $\\delta\\approx1\\%$, while an Earth-size planet gives only about $84$ parts per million. Kepler's photometry reached precisions near $30$ parts per million, just good enough to find Earth-size worlds.",
+        "Depth alone measures the radius ratio $R_p/R_s$, not the planet's radius directly. Astronomers therefore pair every transit with a model of the host star, using its spectrum, parallax distance, and brightness to pin down $R_s$ to a few percent. The dip's duration and the steepness of its ingress and egress add more: together they constrain the scaled orbital distance $a/R_s$ and the <strong>impact parameter</strong>, which measures how centrally the planet crosses the disk.",
+        "Real light curves are never perfectly box-shaped because stars are darker near their limbs than at their centers. This <strong>limb darkening</strong> rounds the bottom of the dip and must be modeled to recover an unbiased radius. Grazing transits that only clip the star's edge look V-shaped instead of flat-bottomed and yield weaker radii. And radius alone never reveals composition: a puffy gas dwarf and a rocky super-Earth can share the same size while differing in mass by a factor of several."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Transit depth",
+        "tex": "$$\\delta=\\left(\\frac{R_p}{R_s}\\right)^2$$",
+        "note": "$\\delta$ is the fractional flux drop at mid-transit, $R_p$ the planet radius, and $R_s$ the stellar radius, for a central transit of a uniformly bright disk."
+      },
+      "figure": { "caption": "A transit light curve of relative flux versus time: the flux drops by depth 1.0% during the 3.0 hour event, with ingress, a flat bottom, and egress marked, matching a planet one-tenth the star's radius." },
+      "example": {
+        "title": "Sizing a planet from a 0.5% dip",
+        "problem": "A planet transits a Sun-like star ($R_s=6.96\\times10^{8}\\,\\text{m}$) with a measured depth $\\delta=0.005$. Assume a central transit of a uniform disk. Find the planet's radius in meters and in Earth radii ($R_e=6.371\\times10^{6}\\,\\text{m}$).",
+        "steps": [
+          "Radius ratio from the depth: $R_p/R_s=\\sqrt{\\delta}=\\sqrt{0.005}=0.0707$.",
+          "Planet radius: $R_p=0.0707(6.96\\times10^{8})=4.92\\times10^{7}\\,\\text{m}$.",
+          "In Earth radii: $4.92\\times10^{7}/6.371\\times10^{6}=7.7\\,R_e$.",
+          "That is about $0.69$ Jupiter radii: a Saturn-size world, though its mass is still unknown."
+        ],
+        "result": "$R_p\\approx4.9\\times10^{7}\\,\\text{m}\\approx7.7\\,R_e$."
+      },
+      "checks": [
+        { "question": "A planet with radius one-tenth of its star transits centrally. What fraction of the star's light is blocked?", "answer": 0.01, "placeholder": "Enter a number" },
+        { "question": "If the transit depth quadruples while the star is unchanged, the planet's radius has...", "answer": ["doubled", "double"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: depth versus planet size",
+        "description": "Grow the radius ratio and watch the readout f(x0), the transit depth, climb as the square of planet size.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "x0", "label": "Radius ratio (Rp/Rs)", "min": 0.01, "max": 0.2, "step": 0.005, "value": 0.1, "unit": "" },
+          { "key": "a", "label": "Depth scale (limb darkening)", "min": 0.5, "max": 1.5, "step": 0.05, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Orbital Periods and Kepler's Third Law",
+      "paragraphs": [
+        "A single dip gives a size, but only a repeating signal gives an orbit. When the same dip returns after a fixed interval, that interval is the <strong>orbital period</strong> $P$, typically days for the close-in giants that transit surveys find most easily. Kepler's third law then converts the period into a physical distance: for a circular orbit, $P^2=4\\pi^2a^3/(GM_s)$, where $M_s$ is the stellar mass. Measure $P$ and model $M_s$, and the semi-major axis $a$ follows.",
+        "A convenient scaling form compares every system to the Earth-Sun benchmark: $(P/1\\,\\text{yr})^2=(a/1\\,\\text{AU})^3(M_{\\text{sun}}/M_s)$. The first exoplanet found around a Sun-like star, 51 Pegasi b, has a period of just $4.23$ days, placing it about seven times closer to its star than Mercury is to the Sun. Such <strong>hot Jupiters</strong> were a surprise because giant planets were expected to form far out, so their existence forced astronomers to rethink how planets migrate through young disks.",
+        "The exact shape of the dip carries orbital clues beyond the period. A transit that arrives early or late, or lasts longer than a circular orbit allows, betrays an <strong>eccentric</strong> path or even gravitational tugs from unseen sibling planets. Close-in planets usually have circular orbits because tides raised on the planet damp eccentricity quickly. Combining the period with the transit duration even yields the star's mean density, a valuable cross-check on stellar models."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Kepler's third law",
+        "tex": "$$P^2=\\frac{4\\pi^2a^3}{GM_s}$$",
+        "note": "$P$ is the orbital period, $a$ the semi-major axis, $G$ Newton's constant, and $M_s$ the stellar mass, assuming the planet's mass is negligible and the orbit is circular."
+      },
+      "figure": { "caption": "A log-log plot of orbital period versus distance: a hot Jupiter at 0.05 AU and 4.23 days, Earth at 1 AU and 1 year, and Jupiter at 5.2 AU and 11.9 years all fall on the Kepler line of slope 3/2." },
+      "example": {
+        "title": "Placing 51 Pegasi b",
+        "problem": "51 Pegasi b orbits a $1.05\\,M_{\\text{sun}}$ star ($M_{\\text{sun}}=1.989\\times10^{30}\\,\\text{kg}$) every $P=4.23\\,\\text{days}=3.65\\times10^{5}\\,\\text{s}$. Find its semi-major axis in meters and in AU ($1\\,\\text{AU}=1.496\\times10^{11}\\,\\text{m}$).",
+        "steps": [
+          "Stellar mass: $M_s=1.05(1.989\\times10^{30})=2.09\\times10^{30}\\,\\text{kg}$.",
+          "Solve Kepler's law for $a$: $a^3=GM_sP^2/(4\\pi^2)=(6.674\\times10^{-11})(2.09\\times10^{30})(3.65\\times10^{5})^2/39.48$.",
+          "$a^3=4.72\\times10^{29}\\,\\text{m}^3$, so $a=(4.72\\times10^{29})^{1/3}=7.78\\times10^{9}\\,\\text{m}$.",
+          "In AU: $7.78\\times10^{9}/1.496\\times10^{11}=0.052\\,\\text{AU}$, over seven times closer than Mercury."
+        ],
+        "result": "$a\\approx7.8\\times10^{9}\\,\\text{m}\\approx0.052\\,\\text{AU}$."
+      },
+      "checks": [
+        { "question": "A planet orbits a solar-mass star with a period of $8\\,\\text{yr}$. What is its semi-major axis in AU?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "Repeated transits spaced by a fixed interval directly measure the planet's...", "answer": ["period", "orbital period"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Radial-Velocity Method",
+      "paragraphs": [
+        "A planet does not orbit a stationary star: both bodies circle their common center of mass, so the star traces a small reflex orbit of its own. As the star moves toward and away from us, its spectral lines shift blueward and redward by the Doppler effect, $\\Delta\\lambda/\\lambda=v_r/c$. This periodic wobble is the <strong>radial-velocity</strong> signal, and it revealed the first exoplanets around Sun-like stars years before the first transits were ever caught.",
+        "The observable is the velocity semi-amplitude $K$, half the peak-to-peak swing of the star's line-of-sight speed. It grows with planet mass and shrinks with orbital period and stellar mass: $K\\propto M_p\\sin i\\,P^{-1/3}M_s^{-2/3}$. Jupiter pulls the Sun by $12.5\\,\\text{m/s}$, a hot Jupiter like 51 Pegasi b pulls by about $56\\,\\text{m/s}$, and Earth manages only $9\\,\\text{cm/s}$. Because only the line-of-sight motion is seen, the method yields $M_p\\sin i$, a lower limit on the true mass.",
+        "The real payoff comes from combining methods. A transiting planet must have inclination $i\\approx90°$, so $\\sin i\\approx1$ and the radial-velocity minimum mass becomes the true mass. Mass divided by the transit volume gives the bulk <strong>density</strong>, which separates rocky super-Earths near $5\\,\\text{g/cm}^3$ from puffy gas giants below $1\\,\\text{g/cm}^3$. The curve's shape adds the eccentricity: circular orbits give pure sine waves, while eccentric ones give skewed, sawtooth-like wobbles."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Radial-velocity semi-amplitude",
+        "tex": "$$K=\\left(\\frac{2\\pi G}{P}\\right)^{1/3}\\frac{M_p\\sin i}{M_s^{2/3}\\sqrt{1-e^2}}$$",
+        "note": "$K$ is the stellar velocity semi-amplitude, $P$ the period, $M_p$ the planet mass, $i$ the orbital inclination, $M_s$ the stellar mass, and $e$ the eccentricity."
+      },
+      "figure": { "caption": "A radial-velocity curve of stellar speed versus time: a sine wave of semi-amplitude 55.9 m/s and period 4.23 days, with blueshift when the star approaches and redshift when it recedes." },
+      "example": {
+        "title": "Weighing 51 Pegasi b",
+        "problem": "51 Pegasi b has $P=4.23\\,\\text{days}=3.65\\times10^{5}\\,\\text{s}$ and $K=55.9\\,\\text{m/s}$ around a $M_s=2.09\\times10^{30}\\,\\text{kg}$ star, with $e\\approx0$. Find $M_p\\sin i$ in kg and in Jupiter masses ($M_J=1.898\\times10^{27}\\,\\text{kg}$).",
+        "steps": [
+          "Orbital factor: $(2\\pi G/P)^{1/3}=(2\\pi(6.674\\times10^{-11})/3.65\\times10^{5})^{1/3}=1.05\\times10^{-5}$ in SI units.",
+          "Stellar factor: $M_s^{2/3}=(2.09\\times10^{30})^{2/3}=1.63\\times10^{20}\\,\\text{kg}^{2/3}$.",
+          "Rearrange for mass: $M_p\\sin i=K\\,M_s^{2/3}(P/2\\pi G)^{1/3}=55.9(1.63\\times10^{20})/1.05\\times10^{-5}$.",
+          "$M_p\\sin i=8.7\\times10^{26}\\,\\text{kg}=0.46\\,M_J$, a lower limit close to half of Jupiter."
+        ],
+        "result": "$M_p\\sin i\\approx8.7\\times10^{26}\\,\\text{kg}\\approx0.46\\,M_J$."
+      },
+      "checks": [
+        { "question": "Jupiter induces $K=12.5\\,\\text{m/s}$ on the Sun. An otherwise identical system with twice the planet mass gives what $K$ in m/s?", "answer": 25, "placeholder": "Enter a number" },
+        { "question": "Without a transit, the radial-velocity method yields only the planet's minimum...", "answer": ["mass"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: seeing the stellar wobble",
+        "description": "Raise the emission frequency and watch the wavefronts bunch on the side the star moves toward and stretch behind it.",
+        "config": { "mode": "doppler" },
+        "sliders": [
+          { "key": "frequency", "label": "Emission frequency", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "Hz" },
+          { "key": "wavelength", "label": "Rest wavelength", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "The Habitable Zone",
+      "paragraphs": [
+        "Size and mass say what a planet is, but temperature says whether its surface could hold liquid water. Averaging the absorbed starlight over the whole globe gives the <strong>equilibrium temperature</strong> $T_{\\text{eq}}$, the temperature a dark, airless ball would settle at. The <strong>habitable zone</strong> is the ring of orbits where this temperature lets water stay liquid, conventionally between the runaway-greenhouse inner edge and the maximum-greenhouse outer edge.",
+        "For a planet of albedo $A$ at distance $d$ from a star of luminosity $L_s$, the balance reads $T_{\\text{eq}}=[L_s(1-A)/(16\\pi\\sigma d^2)]^{1/4}$. Earth, with $A\\approx0.3$, has $T_{\\text{eq}}\\approx255\\,\\text{K}$, well below freezing; its actual $288\\,\\text{K}$ surface comes from the greenhouse effect of water vapor and carbon dioxide. Venus shows the failure mode: similar size and sunlight to Earth, yet a runaway greenhouse baked it to $735\\,\\text{K}$.",
+        "Because starlight dilutes as $1/d^2$, each zone boundary sits at a distance proportional to $\\sqrt{L_s}$. Around the Sun the conservative zone spans roughly $0.95$ to $1.67\\,\\text{AU}$, holding Earth but excluding Venus and Mars. Around dim red dwarfs the zone hugs the star at hundredths of an AU, where planets are likely tidally locked and battered by flares. The zone marks where oceans are possible, not where life is guaranteed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Planetary equilibrium temperature",
+        "tex": "$$T_{\\text{eq}}=\\left[\\frac{L_s(1-A)}{16\\pi\\sigma d^2}\\right]^{1/4}$$",
+        "note": "$T_{\\text{eq}}$ is the equilibrium temperature, $L_s$ the stellar luminosity, $A$ the Bond albedo, $\\sigma$ the Stefan-Boltzmann constant, and $d$ the orbital distance."
+      },
+      "figure": { "caption": "The Sun's habitable zone as an emerald ring from 0.95 to 1.67 AU: Venus at 0.72 AU sits too close and Mars at 1.52 AU skirts the outer edge, while Earth at 1.00 AU lies inside." },
+      "example": {
+        "title": "Earth's equilibrium temperature",
+        "problem": "Earth orbits at $d=1.496\\times10^{11}\\,\\text{m}$ from a $L_s=3.828\\times10^{26}\\,\\text{W}$ Sun with albedo $A=0.3$. Compute $T_{\\text{eq}}$ using $\\sigma=5.67\\times10^{-8}\\,\\text{W/m}^2/\\text{K}^4$.",
+        "steps": [
+          "Absorbed power factor: $L_s(1-A)=3.828\\times10^{26}(0.7)=2.68\\times10^{26}\\,\\text{W}$.",
+          "Geometric factor: $16\\pi\\sigma d^2=16\\pi(5.67\\times10^{-8})(1.496\\times10^{11})^2=6.38\\times10^{16}$ in SI units.",
+          "Ratio: $2.68\\times10^{26}/6.38\\times10^{16}=4.20\\times10^{9}\\,\\text{K}^4$.",
+          "Fourth root: $T_{\\text{eq}}=(4.20\\times10^{9})^{1/4}=255\\,\\text{K}$, about $33\\,\\text{K}$ below the actual surface."
+        ],
+        "result": "$T_{\\text{eq}}\\approx255\\,\\text{K}$, with the greenhouse effect supplying the rest."
+      },
+      "checks": [
+        { "question": "A planet with Earth's albedo intercepts 16 times Earth's stellar flux. By what factor is its equilibrium temperature higher?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Earth's surface is warmer than its equilibrium temperature mainly because of the...", "answer": ["greenhouse", "greenhouse effect"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Atmospheres and Biosignatures",
+      "paragraphs": [
+        "When a planet transits, a thin ring of its atmosphere filters starlight before it reaches us, adding wavelength-dependent absorption on top of the geometric dip. Comparing the depth inside and outside molecular bands is <strong>transmission spectroscopy</strong>, and it has already caught water, carbon dioxide, and sulfur dioxide in hot-Jupiter skies. The signal scales with the atmospheric <strong>scale height</strong> $H=k_BT/(\\mu g)$, which stretches past $200\\,\\text{km}$ on hot, puffy giants but only $8.5\\,\\text{km}$ on Earth.",
+        "The dream target is a <strong>biosignature</strong>: a gas, or combination of gases, that life maintains far from chemical equilibrium. Oxygen alone is ambiguous because sunlight splitting water or carbon dioxide can build it up without biology. But oxygen together with methane is compelling, since the two destroy each other quickly and must both be replenished; on Earth, photosynthesis and methanogens do the job. Carbon dioxide plus water plus temperate conditions would flag a world worth a closer look.",
+        "Reading these fingerprints is brutally hard. Clouds and hazes can flatten spectra into featureless lines, stellar spots can fake molecular bands, and every candidate biosignature needs context from the planet's mass, temperature, and host star. The James Webb Space Telescope now probes gas giants and a few rocky worlds, while proposed direct-imaging flagships would separate an Earth twin's own faint light from its star. Detection has become census; characterization is the next frontier."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Atmospheric scale height",
+        "tex": "$$H=\\frac{k_BT}{\\mu g}$$",
+        "note": "$H$ is the e-folding height of the atmosphere, $k_B$ Boltzmann's constant, $T$ the temperature, $\\mu$ the mean mass per molecule, and $g$ the surface gravity."
+      },
+      "figure": { "caption": "A transmission spectrum of transit depth versus wavelength: absorption peaks of water near 1.4 and 2.7 microns, methane near 3.3 microns, and carbon dioxide near 4.3 microns rise above the baseline set by the planet's solid disk." },
+      "example": {
+        "title": "How puffy is a hot Jupiter",
+        "problem": "A hot Jupiter has $T=1500\\,\\text{K}$, mean molecular mass $\\mu=2.3\\,\\text{amu}=3.82\\times10^{-27}\\,\\text{kg}$, and $g=25\\,\\text{m/s}^2$. Compute its scale height with $k_B=1.381\\times10^{-23}\\,\\text{J/K}$ and compare with Earth's $8.5\\,\\text{km}$.",
+        "steps": [
+          "Thermal energy: $k_BT=(1.381\\times10^{-23})(1500)=2.07\\times10^{-20}\\,\\text{J}$.",
+          "Weight per molecule: $\\mu g=(3.82\\times10^{-27})(25)=9.55\\times10^{-26}\\,\\text{N}$.",
+          "Scale height: $H=2.07\\times10^{-20}/9.55\\times10^{-26}=2.17\\times10^{5}\\,\\text{m}\\approx220\\,\\text{km}$.",
+          "Ratio to Earth: $220/8.5\\approx26$, so spectral features span tens of times more altitude."
+        ],
+        "result": "$H\\approx2.2\\times10^{5}\\,\\text{m}\\approx220\\,\\text{km}$, about 26 times Earth's."
+      },
+      "checks": [
+        { "question": "An atmosphere at $300\\,\\text{K}$ has scale height $10\\,\\text{km}$ with fixed composition and gravity. What is $H$ in km at $600\\,\\text{K}$?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "Oxygen plus methane together are compelling because the pair sits far from chemical...", "answer": ["equilibrium"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: puffy atmospheres",
+        "description": "Heat the atmosphere and watch the scale height readout grow as the density profile stretches to higher altitudes.",
+        "config": { "mode": "atmosphere" },
+        "sliders": [
+          { "key": "temperature", "label": "Atmospheric temperature", "min": 100, "max": 1500, "step": 10, "value": 300, "unit": "K" },
+          { "key": "particles", "label": "Molecules shown", "min": 10, "max": 300, "step": 10, "value": 120, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

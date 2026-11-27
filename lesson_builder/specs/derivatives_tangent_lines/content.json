@@ -1,0 +1,218 @@
+{
+  "slug": "derivatives_tangent_lines",
+  "title": "Derivatives & Tangent Lines",
+  "subtitle": "Master the derivative from first principles to tangent lines, learning the rules, rates of change, and linear approximations that power calculus.",
+  "heroLead": "The Calculus of",
+  "overview": "The derivative measures how fast things change. This lesson builds it from secant slopes and the difference quotient, proves the essential rules, constructs tangent and normal lines, applies derivatives to velocity and related rates, and finishes with linearization and differentials for practical approximation.",
+  "sim": {
+    "type": "graph",
+    "title": "Derivative Lab: Slopes and Tangent Lines",
+    "description": "Change the curve coefficients and slide the point of tangency to watch the tangent slope and derivative value update.",
+    "config": { "mode": "derivative" },
+    "sliders": [
+      { "key": "a", "label": "Leading coefficient (a)", "min": -2, "max": 3, "step": 0.5, "value": 1, "unit": "" },
+      { "key": "c", "label": "Constant term (c)", "min": -5, "max": 5, "step": 1, "value": 0, "unit": "" },
+      { "key": "x0", "label": "Point of tangency (x0)", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Secant Lines and Average Rate of Change",
+      "paragraphs": [
+        "Suppose a car travels from mile marker 20 to mile marker 140 in two hours. The ratio of distance covered to time elapsed, 60 miles per hour, is an <strong>average rate of change</strong>: it tells you the overall pace but nothing about stops or speeding along the way. In general, for a function $f$ that changes from $f(a)$ to $f(b)$, the average rate of change over the interval is $\\frac{f(b)-f(a)}{b-a}$. Every average rate is a slope: rise divided by run.",
+        "On a graph, the average rate of change is the slope of the <strong>secant line</strong> joining the points $(a, f(a))$ and $(b, f(b))$. Writing $b = a + h$ gives the <strong>difference quotient</strong> $\\frac{f(a+h)-f(a)}{h}$, which measures the change in output per unit change in input over a step of size $h$. Its units are output units per input unit, such as meters per second for a position function. A positive quotient means the function is rising overall, while a negative one means it is falling.",
+        "Average rates can mislead when a quantity varies unevenly. A falling stone covers little distance in its first second and much more in its third, yet the average velocity over three seconds reports a single middle value. To capture what is happening at one instant, we must shrink the interval toward zero and watch the average rate settle down. That limiting value is the <strong>instantaneous rate of change</strong>, the central idea of this lesson, and the next chapter defines it precisely."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Average rate of change and the difference quotient",
+        "tex": "$$v_{avg} = \\frac{\\Delta f}{\\Delta x} = \\frac{f(b)-f(a)}{b-a} = \\frac{f(a+h)-f(a)}{h}$$",
+        "note": "$f(a)$ and $f(b)$ are the function values at the interval endpoints, $h = b - a$ is the step size, and the quotient gives the slope of the secant line in output units per input unit."
+      },
+      "figure": { "caption": "Secant line through P(1, 1) and Q(3, 9) on f(x) = x^2: run 2 and rise 8 give an average rate of change of 4." },
+      "example": {
+        "title": "Average velocity of a falling stone",
+        "problem": "A stone dropped from rest has fallen $s(t) = 4.9t^2$ meters after $t$ seconds. Find its average velocity between $t = 1\\,\\text{s}$ and $t = 3\\,\\text{s}$.",
+        "steps": [
+          "Position at the start: $s(1) = 4.9(1)^2 = 4.9\\,\\text{m}$.",
+          "Position at the end: $s(3) = 4.9(9) = 44.1\\,\\text{m}$.",
+          "Average velocity: $v_{avg} = \\frac{44.1 - 4.9}{3 - 1} = \\frac{39.2}{2} = 19.6\\,\\text{m/s}$."
+        ],
+        "result": "$v_{avg} = 19.6\\,\\text{m/s}$ downward."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^2$, what is the average rate of change between $x = 1$ and $x = 4$?", "answer": 5.0, "placeholder": "Enter a number" },
+        { "question": "Does the slope of a secant line give the average or the instantaneous rate of change?", "answer": ["average"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Derivative as a Limit",
+      "paragraphs": [
+        "The <strong>derivative</strong> of $f$ at $x$ is the limit of the difference quotient as the step $h$ approaches zero: $f'(x) = \\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h}$. Read it as the slope of the tangent line, or the instantaneous rate of change of output with respect to input. Equivalent notations include $\\frac{df}{dx}$, $\\frac{d}{dx}f(x)$, and $y'$, each naming the same limiting slope. Whenever this limit exists, we say $f$ is <strong>differentiable</strong> at $x$.",
+        "Geometrically, shrinking $h$ slides the second point of a secant line toward the first, and the secant pivots into the <strong>tangent line</strong> that just touches the curve at $(x, f(x))$. The derivative $f'(a)$ is exactly the slope of that tangent. This picture also shows when differentiation fails: at a sharp corner the secants from the left and right approach different slopes, and at a jump or vertical tangent the limit does not produce a finite number. A function must be continuous at a point to be differentiable there.",
+        "Computing a derivative directly from the limit is called differentiating from <strong>first principles</strong>. The algebra follows a fixed pattern: expand $f(x+h)$, subtract $f(x)$, divide by $h$, and let $h$ go to zero. For $f(x) = x^2$, the quotient simplifies to $2x + h$, so the limit is $2x$: the parabola is steeper farther from the origin. Although the shortcut rules of the next chapter soon replace this labor, every rule is proved by exactly this limiting process."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Limit definition of the derivative",
+        "tex": "$$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h}$$",
+        "note": "$f(x+h)$ and $f(x)$ are neighboring function values, $h$ is the shrinking step, and the limit is the tangent slope, also written $df/dx$ or $y'$."
+      },
+      "figure": { "caption": "Secant slopes 1.5 and 1.25 for h = 2 and h = 1 approach the tangent slope 1 at A(2, 1) on f(x) = x^2/4 as h goes to 0." },
+      "example": {
+        "title": "First-principles derivative at a point",
+        "problem": "Use the limit definition to find the derivative of $f(x) = 3x^2$ at $x = 2$.",
+        "steps": [
+          "Expand the shifted value: $f(2+h) = 3(2+h)^2 = 3(4 + 4h + h^2) = 12 + 12h + 3h^2$.",
+          "Subtract and divide: $\\frac{f(2+h) - f(2)}{h} = \\frac{12h + 3h^2}{h} = 12 + 3h$.",
+          "Take the limit: $f'(2) = \\lim_{h \\to 0}(12 + 3h) = 12$."
+        ],
+        "result": "$f'(2) = 12$."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^2$, the derivative is $f'(x) = 2x$. What is $f'(3)$?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "What geometric object has slope equal to f'(a): the secant line or the tangent line?", "answer": ["tangent line", "tangent"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: secants approaching the tangent",
+        "description": "Move the point of tangency and change the leading coefficient to see secant slopes settle onto the tangent slope.",
+        "config": { "mode": "derivative" },
+        "sliders": [
+          { "key": "x0", "label": "Point of tangency (x0)", "min": -3, "max": 3, "step": 0.5, "value": 2, "unit": "" },
+          { "key": "a", "label": "Leading coefficient (a)", "min": -2, "max": 3, "step": 0.5, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Derivative Rules",
+      "paragraphs": [
+        "The <strong>power rule</strong> says that for any real exponent $n$, $\\frac{d}{dx}x^n = nx^{n-1}$: bring the exponent down and subtract one. Combined with the constant-multiple and sum rules, it differentiates every polynomial term by term. Constants vanish, since a flat graph has slope zero, and each power of $x$ drops one degree. For example, $\\frac{d}{dx}(4x^3 + 7x - 5) = 12x^2 + 7$, a computation that takes seconds once the pattern is trusted.",
+        "Products and quotients need their own rules because the derivative of a product is not the product of the derivatives. The <strong>product rule</strong> states $(fg)' = f'g + fg'$, and the <strong>quotient rule</strong> states $\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$. A quick check shows why: the derivative of $x \\cdot x$ is $2x$ by the power rule, and the product rule gives $1 \\cdot x + x \\cdot 1 = 2x$, while naive multiplication of derivatives would wrongly give $1$.",
+        "The <strong>chain rule</strong> differentiates compositions by multiplying the outer derivative by the inner derivative: $\\frac{d}{dx}f(g(x)) = f'(g(x)) \\cdot g'(x)$. In Leibniz form it looks like fraction cancellation, $\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$, where $u = g(x)$ is the inner function. To differentiate $(3x^2 + 1)^4$, take $4(3x^2+1)^3$ times the inner derivative $6x$. Forgetting that final inner factor is the most common differentiation error, so always ask what is inside what."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Power, product, and chain rules",
+        "tex": "$$\\frac{d}{dx}x^n = nx^{n-1},\\qquad (fg)' = f'g + fg',\\qquad \\frac{d}{dx}f(g(x)) = f'(g(x)) \\cdot g'(x)$$",
+        "note": "$n$ is any real exponent, $f$ and $g$ are differentiable functions of $x$, and $g(x)$ is the inner function whose derivative multiplies the outer derivative."
+      },
+      "figure": { "caption": "Tangent slopes 2, 4, and 6 at x = 1, 2, 3 on f(x) = x^2 become the plotted points (1, 2), (2, 4), (3, 6) of the derivative line f'(x) = 2x." },
+      "example": {
+        "title": "Differentiating a polynomial",
+        "problem": "Find $f'(2)$ for $f(x) = 4x^3 - 2x^2 + 5x - 7$.",
+        "steps": [
+          "Differentiate term by term: $f'(x) = 12x^2 - 4x + 5$, and the constant $-7$ vanishes.",
+          "Substitute $x = 2$: $f'(2) = 12(4) - 4(2) + 5 = 48 - 8 + 5$.",
+          "Simplify: $f'(2) = 45$, so the tangent at $x = 2$ rises 45 units per unit of $x$."
+        ],
+        "result": "$f'(2) = 45$."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^4$, the derivative is $f'(x) = 4x^3$. What is $f'(2)$?", "answer": 32, "placeholder": "Enter a number" },
+        { "question": "What is the derivative of any constant function?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Tangent and Normal Lines",
+      "paragraphs": [
+        "Once the derivative supplies the slope, the <strong>tangent line</strong> at $x = a$ follows from point-slope form: $y = f(a) + f'(a)(x - a)$. The line passes through $(a, f(a))$ and rises with slope $f'(a)$, matching both the height and the direction of the curve at that point. Finding it is a three-step routine: evaluate the function, evaluate the derivative, and substitute into the formula. The result is the best straight-line description of the curve near $a$.",
+        "The <strong>normal line</strong> at the same point is perpendicular to the tangent, so its slope is the negative reciprocal $-1/f'(a)$, provided $f'(a)$ is nonzero. In optics and mechanics the normal direction is often more important than the tangent: light reflects symmetrically about the normal, and contact forces act along it. When $f'(a) = 0$ the tangent is horizontal and the normal is the vertical line $x = a$. When the tangent itself is vertical, the normal is horizontal.",
+        "Tangent lines also reveal where a graph is flat, rising, or falling. Where $f'(a) > 0$ the tangent slopes upward and the function is increasing; where $f'(a) < 0$ it slopes downward and the function is decreasing. Points with $f'(a) = 0$ have horizontal tangents and are candidates for peaks and valleys, the starting point of optimization. Reading these slopes directly from a derivative graph is a skill worth practicing before moving on."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Tangent and normal lines at x = a",
+        "tex": "$$y = f(a) + f'(a)(x-a),\\qquad m_{normal} = -\\frac{1}{f'(a)}$$",
+        "note": "$f(a)$ is the function value at the point, $f'(a)$ is the tangent slope there, and the normal slope is its negative reciprocal."
+      },
+      "figure": { "caption": "Tangent line of slope 1 and perpendicular normal line of slope -1 at A(4, 2) on f(x) = x^2/8, with a right-angle marker." },
+      "example": {
+        "title": "Tangent line to a parabola",
+        "problem": "Find the equation of the tangent line to $f(x) = x^2 - 3x$ at $a = 4$.",
+        "steps": [
+          "Evaluate the function: $f(4) = 16 - 12 = 4$, so the point is $(4, 4)$.",
+          "Evaluate the derivative: $f'(x) = 2x - 3$, so $f'(4) = 8 - 3 = 5$.",
+          "Substitute: $y = 4 + 5(x - 4) = 5x - 16$; check that $x = 4$ gives $y = 4$."
+        ],
+        "result": "$y = 5x - 16$."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^3$, the derivative is $f'(x) = 3x^2$. What is the slope of the tangent line at $x = 2$?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "The normal line is perpendicular to which line: the secant line or the tangent line?", "answer": ["tangent line", "tangent"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: tangent versus normal",
+        "description": "Slide the point of tangency along the curve to see the tangent and normal lines pivot while staying perpendicular.",
+        "config": { "mode": "derivative" },
+        "sliders": [
+          { "key": "x0", "label": "Point of tangency (x0)", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "" },
+          { "key": "c", "label": "Constant term (c)", "min": -5, "max": 5, "step": 1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Derivatives as Rates of Change",
+      "paragraphs": [
+        "If $s(t)$ gives position in meters at time $t$ in seconds, then <strong>velocity</strong> is its derivative $v(t) = s'(t)$ in meters per second, and <strong>acceleration</strong> is the second derivative $a(t) = v'(t) = s''(t)$ in meters per second squared. The sign of velocity tells the direction of motion, while the sign of acceleration tells whether the speed is growing or shrinking. Speed itself is the absolute value $|v(t)|$, always nonnegative.",
+        "Rates of change appear far beyond motion. The derivative of a cost function is the <strong>marginal cost</strong>: the price of producing one more unit. The derivative of a fluid volume is a flow rate, the derivative of a charge is a current, and the derivative of a population is its growth rate. In each case the derivative answers how fast, with units of output per unit input, and the chain rule converts between related rates when one quantity depends on another.",
+        "When two changing quantities are linked by an equation, differentiating both sides with respect to time gives a <strong>related-rates</strong> equation connecting their rates. A rising balloon links volume and radius, a sliding ladder links its top and bottom positions, and a filling tank links depth and volume. The strategy never changes: write the geometric relation, differentiate implicitly, then substitute the known instantaneous values. Units must balance on both sides, which catches most algebra slips."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Velocity and acceleration",
+        "tex": "$$v(t) = \\frac{ds}{dt},\\qquad a(t) = \\frac{dv}{dt} = \\frac{d^2s}{dt^2}$$",
+        "note": "$s(t)$ is position at time $t$, $v(t)$ is velocity in distance per unit time, and $a(t)$ is acceleration in distance per unit time squared."
+      },
+      "figure": { "caption": "Position curve s(t) = 5t^2 with tangent slope v = 20 m/s at t = 2 s, steeper than the secant average of 10 m/s from t = 0 to t = 2." },
+      "example": {
+        "title": "Velocity of a tossed ball",
+        "problem": "A ball tossed upward has height $s(t) = 20t - 4.9t^2$ meters after $t$ seconds. Find its velocity at $t = 1.5\\,\\text{s}$ and its acceleration.",
+        "steps": [
+          "Differentiate the height: $v(t) = s'(t) = 20 - 9.8t\\,\\text{m/s}$.",
+          "At $t = 1.5$: $v = 20 - 9.8(1.5) = 20 - 14.7 = 5.3\\,\\text{m/s}$ upward.",
+          "Differentiate again: $a(t) = v'(t) = -9.8\\,\\text{m/s}^2$, constant downward gravity."
+        ],
+        "result": "$v = 5.3\\,\\text{m/s}$ upward with $a = -9.8\\,\\text{m/s}^2$."
+      },
+      "checks": [
+        { "question": "For $s(t) = 3t^2 + 2t$ meters, velocity is $v(t) = 6t + 2$ m/s. What is the velocity at $t = 4$ s, in m/s?", "answer": 26, "placeholder": "Enter a number" },
+        { "question": "If velocity is decreasing over time, is the acceleration positive or negative?", "answer": ["negative"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Linearization and Differentials",
+      "paragraphs": [
+        "Close to the point of tangency, a differentiable curve is nearly straight: zoom in far enough and the graph merges with its tangent line. The <strong>linearization</strong> of $f$ at $a$ names that line as a function, $L(x) = f(a) + f'(a)(x - a)$, and $L(x)$ approximates $f(x)$ for $x$ near $a$. The approximation is exact at $x = a$ and degrades as $|x - a|$ grows, faster where the curve bends sharply.",
+        "Writing $dx$ for a small change in $x$ gives the <strong>differential</strong> $dy = f'(a)\\,dx$, the change along the tangent line rather than along the curve. Engineers use it to propagate measurement error: if a disk radius near $10\\,\\text{cm}$ is off by one millimeter, its area $\\pi r^2$ shifts by about $2\\pi\\,\\text{cm}^2$ per millimeter of error. The true change differs only by higher-order terms in $dx$, negligible when $dx$ is small.",
+        "Linearization powers far more than hand estimates. Newton's method for solving $f(x) = 0$ repeatedly replaces the curve by its tangent line and follows it to the axis, often gaining several correct digits per step. In physics, the small-angle rules $\\sin x \\approx x$ and $\\cos x \\approx 1 - x^2/2$ are linearizations that simplify pendulums and waves. Whenever a nonlinear problem resists exact solution, its tangent line is the first and most reliable approximation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Linearization and the differential",
+        "tex": "$$L(x) = f(a) + f'(a)(x-a),\\qquad dy = f'(a)\\,dx$$",
+        "note": "$L(x)$ is the tangent-line approximation to $f$ near $x = a$, and $dy$ is the differential giving the tangent-line change for a small input change $dx$."
+      },
+      "figure": { "caption": "Linearization L(x) = 2 + (x - 4)/4 hugging f(x) = sqrt(x) near a = 4: L(4.1) = 2.025 matches the true 2.0248, while the error reaches 0.05 by x = 6." },
+      "example": {
+        "title": "Approximating a square root",
+        "problem": "Use linearization of $f(x) = \\sqrt{x}$ at $a = 4$ to estimate $\\sqrt{4.1}$.",
+        "steps": [
+          "Base value and slope: $f(4) = 2$ and $f'(x) = \\frac{1}{2\\sqrt{x}}$, so $f'(4) = \\frac{1}{4}$.",
+          "Linearization: $L(x) = 2 + \\frac{1}{4}(x - 4)$.",
+          "Evaluate: $L(4.1) = 2 + \\frac{0.1}{4} = 2.025$, against the true $2.0248$."
+        ],
+        "result": "$\\sqrt{4.1} \\approx 2.025$ (true value $2.0248$)."
+      },
+      "checks": [
+        { "question": "For $f(x) = x^2$ at $a = 3$, the linearization is $L(x) = 9 + 6(x - 3)$. What is $L(3.1)$?", "answer": 9.6, "placeholder": "Enter a number" },
+        { "question": "Near the point of tangency, is the linearization an exact value or an approximation?", "answer": ["approximation", "approximate"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: linearization accuracy",
+        "description": "Move the center of the linearization and adjust the curve to see where the tangent stays close and where error grows.",
+        "config": { "mode": "derivative" },
+        "sliders": [
+          { "key": "x0", "label": "Center of linearization (x0)", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "" },
+          { "key": "b", "label": "Linear coefficient (b)", "min": -3, "max": 3, "step": 0.5, "value": 0, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

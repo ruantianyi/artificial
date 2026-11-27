@@ -1,0 +1,221 @@
+{
+  "slug": "thermal_radiation",
+  "title": "Thermal Radiation & Stefan-Boltzmann",
+  "subtitle": "Master blackbody spectra, the T⁴ law, and Wien's shift, then weigh starlight, read planetary temperatures, and follow Earth's energy balance from sunlight to escaping infrared.",
+  "heroLead": "The Light of Heat",
+  "overview": "Every warm object glows with a spectrum set by its temperature alone. This lesson builds the blackbody toolkit: Kirchhoff's law, the Stefan-Boltzmann T⁴ law, Wien's displacement law, and emissivity, then applies them to light bulbs, human skin, stars, and Earth's 255 K energy balance.",
+  "sim": {
+    "type": "graph",
+    "title": "Radiation Lab: Blackbody Power",
+    "description": "Raise the temperature and watch radiated power climb steeply; then lower the emissivity or shrink the area to scale it back in proportion.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Emissivity (ε)", "min": 0.05, "max": 1.0, "step": 0.05, "value": 1.0, "unit": "" },
+      { "key": "b", "label": "Temperature (T)", "min": 200, "max": 3000, "step": 50, "value": 1000, "unit": "K" },
+      { "key": "c", "label": "Surface area (A)", "min": 0.1, "max": 10, "step": 0.1, "value": 1.0, "unit": "m²" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Blackbody Ideal",
+      "paragraphs": [
+        "Every object warmer than absolute zero radiates electromagnetic waves, and the cleanest possible radiator is the <strong>blackbody</strong>: a surface that absorbs every photon striking it and emits the maximum spectrum its temperature allows. A small hole in a heated hollow box realizes this ideal, because light entering the hole bounces many times inside and is almost surely absorbed before it can escape. The glow emerging from the hole therefore depends only on the box temperature, never on the wall material or shape.",
+        "In thermal equilibrium every surface obeys Kirchhoff's law of radiation: its <strong>emissivity</strong> equals its <strong>absorptivity</strong> at each wavelength, temperature, and angle. A surface that soaks up 90 percent of red light must also emit red light at 90 percent of the blackbody rate, while a polished mirror that reflects nearly everything is forced to be a feeble emitter. This is why the blackened side of a Leslie cube radiates strongly while its shiny side stays dim, even though both faces share one temperature.",
+        "Real materials only approximate the ideal, so physicists describe each surface with an emissivity between zero and one that measures its efficiency relative to a blackbody. Soot and flat black paint reach about 0.95, human skin about 0.97, while polished aluminum sits near 0.05 and radiates almost nothing. Stars are remarkably good blackbodies because their glowing gas absorbs and re-emits light countless times, which is why the laws of this lesson read stellar temperatures straight from starlight."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Kirchhoff's law of thermal radiation",
+        "tex": "$$\\varepsilon(\\lambda,T)=\\alpha(\\lambda,T),\\qquad \\varepsilon=\\alpha=1\\ \\text{for an ideal blackbody}$$",
+        "note": "$\\varepsilon$ is the emissivity (emitted fraction of the blackbody spectrum) and $\\alpha$ the absorptivity (absorbed fraction of incoming light), both evaluated at the same wavelength $\\lambda$, temperature $T$, and angle."
+      },
+      "figure": { "caption": "A heated hollow box at 1000 K with a pinhole: entering light bounces many times and is absorbed, so the hole acts as an ideal blackbody with absorptivity 1, and the escaping glow depends only on temperature." },
+      "example": {
+        "title": "Soot versus polished steel",
+        "problem": "Two plates sit side by side in a furnace at $500\\,\\text{K}$. One is coated with soot ($\\varepsilon=0.95$) and the other is polished steel ($\\varepsilon=0.10$). Compute the emitted exitance of each plate and their ratio.",
+        "steps": [
+          "Blackbody exitance at 500 K: $M_b=\\sigma T^4=(5.67\\times10^{-8})(500)^4=(5.67\\times10^{-8})(6.25\\times10^{10})=3.54\\times10^{3}\\,\\text{W/m}^2$.",
+          "Soot plate: $M=\\varepsilon M_b=(0.95)(3544)=3367\\,\\text{W/m}^2$.",
+          "Polished plate: $M=(0.10)(3544)=354\\,\\text{W/m}^2$.",
+          "Ratio: $3367/354=9.5$, exactly the emissivity ratio $0.95/0.10$, as Kirchhoff's law requires."
+        ],
+        "result": "$M_{\\text{soot}}\\approx3.37\\times10^{3}\\,\\text{W/m}^2$ and $M_{\\text{steel}}\\approx354\\,\\text{W/m}^2$, a factor of $9.5$ apart."
+      },
+      "checks": [
+        { "question": "A gray panel with $\\varepsilon=0.80$ sits at a temperature where $\\sigma T^4=1000\\,\\text{W/m}^2$. What is its emitted exitance in W/m²?", "answer": 800, "placeholder": "Enter a number" },
+        { "question": "A mirror-polished plate reflects almost all incident light. By Kirchhoff's law, is it a good or a poor thermal emitter?", "answer": ["poor"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Stefan-Boltzmann Law",
+      "paragraphs": [
+        "The total power radiated per unit area by a blackbody grows as the fourth power of its absolute temperature, $M=\\sigma T^4$, where the Stefan-Boltzmann constant is $\\sigma=5.67\\times10^{-8}\\,\\text{W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}$. This <strong>fourth-power law</strong> makes radiation explosively sensitive to temperature: warming a surface from 300 K to 600 K multiplies its glow sixteenfold, not twofold. Every temperature in radiation formulas must be absolute kelvin, because the law counts thermal energy measured from absolute zero.",
+        "Real surfaces radiate a fraction $\\varepsilon$ of the blackbody value, giving $M=\\varepsilon\\sigma T^4$ for a gray body with constant emissivity. A stove element at 800 K pours out about $23\\,\\text{kW/m}^2$, more than fifty times the $459\\,\\text{W/m}^2$ leaving a room-temperature wall, which is why you feel its heat across the kitchen. Engineers exploit the same scaling in reverse: furnace designers multiply small hot areas into huge heat flows, while cryogenic engineers polish shields to keep $\\varepsilon$ tiny.",
+        "Because radiated power pins down temperature so sharply, a brightness measurement becomes a thermometer: optical pyrometers read furnace temperatures from their glow, and astronomers weigh stellar heat from starlight. The fourth power also explains stellar extravagance, since a star twice as hot as the Sun shines sixteen times brighter per square metre of surface. In the next chapters this law will price the light bill of bulbs, skin, planets, and stars."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Stefan-Boltzmann law",
+        "tex": "$$M=\\varepsilon\\sigma T^4,\\qquad \\sigma=5.67\\times10^{-8}\\,\\text{W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}$$",
+        "note": "$M$ is the radiated exitance in watts per square metre, $\\varepsilon$ the emissivity (1 for a blackbody), $\\sigma$ the Stefan-Boltzmann constant, and $T$ the absolute temperature in kelvin."
+      },
+      "figure": { "caption": "Radiated exitance versus temperature: at 1000 K a blackbody emits 56.7 kW/m², and at 2000 K it emits 907 kW/m², sixteen times more, showing the steep T⁴ climb." },
+      "example": {
+        "title": "The 60-watt filament",
+        "problem": "A blackbody filament ($\\varepsilon=1$) of area $1.3\\times10^{-5}\\,\\text{m}^2$ runs at $3000\\,\\text{K}$. What total power does it radiate?",
+        "steps": [
+          "Fourth power of temperature: $T^4=(3000)^4=8.1\\times10^{13}\\,\\text{K}^4$.",
+          "Blackbody exitance: $M=\\sigma T^4=(5.67\\times10^{-8})(8.1\\times10^{13})=4.59\\times10^{6}\\,\\text{W/m}^2$.",
+          "Total power: $P=MA=(4.59\\times10^{6})(1.3\\times10^{-5})=59.7\\,\\text{W}$."
+        ],
+        "result": "$P\\approx60\\,\\text{W}$, so a patch of barely $13\\,\\text{mm}^2$ at 3000 K radiates like a classic bulb."
+      },
+      "checks": [
+        { "question": "A black surface at $1000\\,\\text{K}$ radiates $M=\\sigma T^4$. What is $M$ in W/m²?", "answer": 56700, "placeholder": "Enter a number" },
+        { "question": "A furnace is heated from 1500 K to 3000 K. Does its radiated power double or increase sixteenfold?", "answer": ["sixteenfold", "increase sixteenfold", "increases sixteenfold", "16-fold", "16x"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: the T⁴ climb",
+        "description": "Sweep the temperature upward at fixed emissivity and watch radiated power climb far faster than the temperature itself.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "b", "label": "Temperature (T)", "min": 500, "max": 2500, "step": 50, "value": 1000, "unit": "K" },
+          { "key": "a", "label": "Emissivity (ε)", "min": 0.1, "max": 1.0, "step": 0.1, "value": 1.0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Wien's Displacement Law",
+      "paragraphs": [
+        "Hotter bodies not only glow brighter, they glow bluer: the peak of the blackbody spectrum slides toward shorter wavelengths as temperature rises. <strong>Wien's displacement law</strong> captures the slide exactly, $\\lambda_{\\max}T=b$ with $b=2898\\,\\mu\\text{m}\\cdot\\text{K}$, so doubling the temperature halves the peak wavelength. A cooling ember shifts from yellow to deep red for the same reason a warming horseshoe climbs from dull red toward orange.",
+        "The Sun at 5778 K peaks near $502\\,\\text{nm}$ in the green, yet sunlight looks white because the broad spectrum floods every cone in the eye at once. Human skin at 310 K peaks near $9.4\\,\\mu\\text{m}$, deep in the thermal infrared, which is why people shine brightly in night-vision cameras while remaining invisible to ordinary ones. Astronomers sort stars by this color code: blue Rigel burns near 12,000 K while red Betelgeuse smoulders near 3600 K.",
+        "Lighting engineers borrow the same scale as <strong>color temperature</strong>: a 2700 K bulb glows warm amber like a sunset, while a 6500 K panel mimics cool noon daylight. The law works in reverse too, turning a measured peak into a temperature without any thermometer touching the object. Dust, filters, and non-blackbody surfaces can distort the reading, so careful observers fit the whole spectrum rather than trusting one wavelength alone."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Wien's displacement law",
+        "tex": "$$\\lambda_{\\max}T=b,\\qquad b=2.898\\times10^{-3}\\,\\text{m}\\cdot\\text{K}=2898\\,\\mu\\text{m}\\cdot\\text{K}$$",
+        "note": "$\\lambda_{\\max}$ is the wavelength of the spectrum peak, $T$ the absolute temperature in kelvin, and $b$ Wien's displacement constant."
+      },
+      "figure": { "caption": "Blackbody spectra at 3000, 4000, and 5000 K peak at 966, 724, and 580 nm: hotter curves stand taller and their peaks march leftward along the Wien line through the shaded visible band." },
+      "example": {
+        "title": "A blue-white star",
+        "problem": "A star's spectrum peaks at $350\\,\\text{nm}$. Estimate its surface temperature and name its color class.",
+        "steps": [
+          "Convert the peak to micrometres: $350\\,\\text{nm}=0.350\\,\\mu\\text{m}$.",
+          "Invert Wien's law: $T=b/\\lambda_{\\max}=2898/0.350=8280\\,\\text{K}$.",
+          "A temperature near 8300 K with a blue-leaning peak marks an A-type blue-white star."
+        ],
+        "result": "$T\\approx8.3\\times10^{3}\\,\\text{K}$, an A-type blue-white star."
+      },
+      "checks": [
+        { "question": "Human skin radiates at about $310\\,\\text{K}$. What is its peak wavelength in micrometres?", "answer": 9.35, "placeholder": "Enter a number" },
+        { "question": "As a star heats up, does its spectrum peak shift toward the red or toward the blue?", "answer": ["blue", "toward the blue", "bluer", "the blue"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Emissivity and Gray Bodies",
+      "paragraphs": [
+        "The emissivity $\\varepsilon$ compresses all material behavior into one number: the fraction of blackbody radiation a surface actually emits, from 0 for a perfect mirror to 1 for a blackbody. A <strong>gray body</strong> keeps $\\varepsilon$ constant across wavelengths, a fair approximation for soot, brick, and skin, while polished metals and selective coatings vary wildly with wavelength. Measured totals tell the story: polished aluminum 0.05, window glass 0.90, brick 0.93, water 0.96, and human skin 0.97.",
+        "Every surface also drinks in radiation from its surroundings, so what matters for heating or cooling is the net exchange $P_{\\text{net}}=\\varepsilon\\sigma A(T^4-T_{\\text{surr}}^4)$. When the surroundings are colder, the surface loses energy; when they are hotter, it gains energy, and at equal temperatures the two streams cancel exactly. Frost can therefore glitter on a roof while the air stays above freezing: the roof radiates to the frigid sky faster than the mild air can warm it.",
+        "Engineers sculpt emissivity to steer heat without moving parts: thermos flasks wear low-emissivity silvering, cool roofs pair high solar reflectance with high infrared emissivity, and spacecraft wrap themselves in multilayer insulation. Selective surfaces can even beat the gray-body compromise, absorbing sunlight fiercely while barely emitting in the infrared. The same selectivity drives the greenhouse effect, where gases transparent to sunshine turn nearly black to Earth's outgoing glow."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Net radiative exchange",
+        "tex": "$$P_{\\text{net}}=\\varepsilon\\sigma A\\,(T^4-T_{\\text{surr}}^4)$$",
+        "note": "$P_{\\text{net}}$ is the net radiated power in watts (positive for cooling), $A$ the surface area, $T$ the surface temperature, and $T_{\\text{surr}}$ the effective temperature of the surroundings, both in kelvin."
+      },
+      "figure": { "caption": "Total emissivity of four surfaces at 400 K: polished aluminum 0.05 emits 73 W/m² while brick 0.93, skin 0.97, and a blackbody 1.0 emit 1350, 1408, and 1452 W/m² from the same 1452 W/m² blackbody budget." },
+      "example": {
+        "title": "Standing in a cool room",
+        "problem": "Bare skin of area $1.8\\,\\text{m}^2$ at $306\\,\\text{K}$ with $\\varepsilon=0.97$ faces room walls at $293\\,\\text{K}$. Find the net radiative heat loss.",
+        "steps": [
+          "Fourth powers: $306^4=8.77\\times10^{9}$ and $293^4=7.37\\times10^{9}$, so $T^4-T_{\\text{surr}}^4=1.40\\times10^{9}\\,\\text{K}^4$.",
+          "Blackbody flux difference: $\\sigma\\Delta T^4=(5.67\\times10^{-8})(1.40\\times10^{9})=79.4\\,\\text{W/m}^2$.",
+          "Apply emissivity and area: $P_{\\text{net}}=(0.97)(79.4)(1.8)=139\\,\\text{W}$."
+        ],
+        "result": "$P_{\\text{net}}\\approx139\\,\\text{W}$, comparable to a bright incandescent bulb and a large share of resting heat loss."
+      },
+      "checks": [
+        { "question": "A plate with $A=0.50\\,\\text{m}^2$ and $\\varepsilon=0.90$ sits at $400\\,\\text{K}$ in $300\\,\\text{K}$ surroundings. What is its net radiated power in W?", "answer": 446.5, "placeholder": "Enter a number" },
+        { "question": "A thermos flask is silvered so that its emissivity is high or low?", "answer": ["low"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: gray versus black",
+        "description": "Drag the emissivity from a black 1.0 down toward polished metal and watch the whole radiation curve sink in proportion.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Emissivity (ε)", "min": 0.05, "max": 1.0, "step": 0.05, "value": 1.0, "unit": "" },
+          { "key": "b", "label": "Surface temperature (T)", "min": 250, "max": 1500, "step": 25, "value": 800, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Planetary Energy Balance",
+      "paragraphs": [
+        "Earth intercepts sunlight with its cross-section $\\pi R^2$ yet radiates from its whole surface $4\\pi R^2$, so the solar constant $S_0=1361\\,\\text{W/m}^2$ is diluted by a factor of four before it can balance outgoing infrared. About 30 percent of the incoming light reflects straight back to space, a fraction called the <strong>albedo</strong>, leaving $S_0(1-\\alpha)/4\\approx238\\,\\text{W/m}^2$ absorbed on average. Dividing by area first and then balancing fluxes is the whole trick of planetary energy budgets.",
+        "Setting absorbed sunlight equal to emitted infrared, $S_0(1-\\alpha)/4=\\sigma T_{\\text{eq}}^4$, gives Earth's effective temperature $T_{\\text{eq}}=255\\,\\text{K}$, or $-18^\\circ\\text{C}$. The actual surface averages a comfortable $288\\,\\text{K}$ because greenhouse gases absorb the outgoing infrared and re-radiate part of it back downward, adding about 33 K of blanketing. Mars, with its thin air, sits near its bare 210 K equilibrium, while Venus bakes at 737 K under a runaway greenhouse hundreds of kelvin above its own equilibrium.",
+        "Small shifts in albedo or blanketing move the equilibrium, and feedbacks amplify the nudge: melting ice darkens the planet so it absorbs more, while warming air holds more water vapor that traps further heat. Satellites confirm the ledger directly, measuring about $238\\,\\text{W/m}^2$ of sunlight absorbed and the same total leaving as reflected light plus infrared. Reading a planet's temperature from this balance is the same skill astronomers use to judge whether a distant exoplanet could keep liquid water."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Planetary equilibrium temperature",
+        "tex": "$$\\frac{S_0(1-\\alpha)}{4}=\\sigma T_{\\text{eq}}^4,\\qquad T_{\\text{eq}}=\\left[\\frac{S_0(1-\\alpha)}{4\\sigma}\\right]^{1/4}$$",
+        "note": "$S_0$ is the solar constant in W/m², $\\alpha$ the Bond albedo (reflected fraction), the factor 4 the ratio of emitting area to intercepting disk, and $T_{\\text{eq}}$ the effective blackbody temperature in kelvin."
+      },
+      "figure": { "caption": "Earth's energy budget: 1361 W/m² of sunlight strikes the disk, 30 percent reflects away, and the remaining 238 W/m² average balances infrared emission at an effective 255 K." },
+      "example": {
+        "title": "Earth without greenhouse gases",
+        "problem": "Compute Earth's equilibrium temperature for $S_0=1361\\,\\text{W/m}^2$ and albedo $\\alpha=0.30$, and compare with the observed $288\\,\\text{K}$ surface average.",
+        "steps": [
+          "Absorbed flux: $S_0(1-\\alpha)/4=(1361)(0.70)/4=238\\,\\text{W/m}^2$.",
+          "Fourth power: $T_{\\text{eq}}^4=238/\\sigma=238/(5.67\\times10^{-8})=4.20\\times10^{9}\\,\\text{K}^4$.",
+          "Fourth root: $T_{\\text{eq}}=(4.20\\times10^{9})^{1/4}=255\\,\\text{K}$, since $255^4=4.23\\times10^{9}$.",
+          "The 33 K gap to 288 K measures the greenhouse blanketing of Earth's atmosphere."
+        ],
+        "result": "$T_{\\text{eq}}\\approx255\\,\\text{K}$ ($-18^\\circ\\text{C}$), about $33\\,\\text{K}$ below the actual surface average."
+      },
+      "checks": [
+        { "question": "The Moon has albedo $0.12$ at the same solar constant. Its equilibrium temperature is about what, in K?", "answer": 270, "placeholder": "Enter a number" },
+        { "question": "Earth's surface is warmer than its 255 K equilibrium mainly because of what effect?", "answer": ["greenhouse effect", "the greenhouse effect", "greenhouse", "greenhouse warming"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Stars, Luminosity, and Everyday Heat",
+      "paragraphs": [
+        "A star is a giant blackbody sphere, so its total luminosity combines surface area with the Stefan-Boltzmann law: $L=4\\pi R^2\\sigma T^4$. Both knobs matter enormously: doubling the radius quadruples the light, while doubling the temperature multiplies it sixteenfold. This single formula organizes the Hertzsprung-Russell diagram, where hot blue giants blaze millions of times brighter than cool red dwarfs.",
+        "The Sun radiates $L=3.83\\times10^{26}\\,\\text{W}$ from a surface at 5778 K, a figure astronomers use as the yardstick for every other star. Sirius A, with 1.71 solar radii and 9940 K, outshines the Sun about twenty-sixfold, while Betelgeuse compensates its chilly 3600 K with a radius some 764 times the Sun's. Comparing stars through ratios cancels the constants entirely, leaving pure powers of radius and temperature.",
+        "The same physics prices everyday heat: an incandescent filament wastes most of its power as invisible infrared, which is why LEDs that skip thermal emission use a tenth of the energy. Thermal cameras, furnaces, kilns, and climate models all solve the exchange equation of Chapter 4 at their core. Whenever you estimate a glow, a cooling rate, or a habitable temperature, you are spending the blackbody toolkit this lesson built."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Stellar luminosity",
+        "tex": "$$L=4\\pi R^2\\sigma T^4$$",
+        "note": "$L$ is the total radiated power in watts, $R$ the stellar radius in metres, $\\sigma$ the Stefan-Boltzmann constant, and $T$ the effective surface temperature in kelvin."
+      },
+      "figure": { "caption": "Three stars with the Sun's radius at 3000, 5778, and 12000 K shine with 0.073, 1, and 18.6 solar luminosities: equal size, yet the hottest outshines the coolest 250-fold by the T⁴ law." },
+      "example": {
+        "title": "How bright is Sirius A?",
+        "problem": "Sirius A has radius $1.71\\,R_\\odot$ and temperature $9940\\,\\text{K}$ ($T_\\odot=5778\\,\\text{K}$). Find its luminosity in solar units.",
+        "steps": [
+          "Radius factor: $(R/R_\\odot)^2=(1.71)^2=2.92$.",
+          "Temperature ratio: $T/T_\\odot=9940/5778=1.720$.",
+          "Fourth power: $(1.720)^4=8.76$.",
+          "Combine: $L/L_\\odot=(2.92)(8.76)=25.6$."
+        ],
+        "result": "$L\\approx25.6\\,L_\\odot$, matching the measured value of about 25 solar luminosities."
+      },
+      "checks": [
+        { "question": "A star with the Sun's radius but twice its temperature has what luminosity in solar units?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "Betelgeuse is cool but hugely luminous, mainly because of its very large what?", "answer": ["radius", "size", "surface area", "area"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: why hot giants dominate",
+        "description": "Raise the stellar temperature or radius and watch luminosity climb ever more steeply under the combined R² and T⁴ laws.",
+        "config": { "mode": "cubic" },
+        "sliders": [
+          { "key": "a", "label": "Temperature (T)", "min": 2500, "max": 12000, "step": 100, "value": 5778, "unit": "K" },
+          { "key": "b", "label": "Radius (R)", "min": 0.1, "max": 5.0, "step": 0.1, "value": 1.0, "unit": "solar radii" }
+        ]
+      }
+    }
+  ]
+}

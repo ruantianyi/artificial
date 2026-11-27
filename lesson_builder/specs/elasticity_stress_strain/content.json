@@ -1,0 +1,222 @@
+{
+  "slug": "elasticity_stress_strain",
+  "title": "Elasticity & Stress-Strain",
+  "subtitle": "Learn how loads become stress and strain, use Young's modulus to predict stretch, and choose materials that are stiff, strong and safe.",
+  "heroLead": "The Physics of",
+  "overview": "Stress and strain turn a load on a real object into numbers a material can answer. This lesson follows the linear elastic regime, computes extension with Young's modulus, accounts for stored strain energy, and explains when a part yields or fractures, ending with the indices that drive material selection.",
+  "sim": {
+    "type": "forces",
+    "title": "Elastic Loading Lab: force, area and stretch",
+    "description": "Apply a load to the specimen, vary its mass and the loading angle, then watch how the axial stress and elastic strain respond.",
+    "config": { "mode": "elastic" },
+    "sliders": [
+      { "key": "applied", "label": "Applied load (F)", "min": 0, "max": 800, "step": 10, "value": 200, "unit": "N" },
+      { "key": "mass", "label": "Specimen mass (m)", "min": 1, "max": 50, "step": 1, "value": 10, "unit": "kg" },
+      { "key": "angle", "label": "Loading angle (θ)", "min": 0, "max": 60, "step": 1, "value": 20, "unit": "°" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Stress and strain: load without size",
+      "paragraphs": [
+        "Any solid can be pulled, pushed or twisted, and the first job of engineering is to describe that load without reference to the size of the object. <strong>Stress</strong> measures the internal force per unit area, $\\sigma = F/A$, in pascals, where one pascal is one newton per square metre. A tensile stress pulls material apart, a compressive stress squeezes it together, and a shear stress slides one layer past another. Spreading the same force over a larger area always lowers the stress.",
+        "<strong>Strain</strong> is the accompanying deformation, written as a fraction of the original length, $\\varepsilon = \\Delta L/L_0$. Because both quantities are lengths, strain is dimensionless; it is often quoted in microstrain or as a percentage. A strain of $2.0\\times10^{-3}$ means a 2 m rod lengthens by 4 mm. Stress and strain are independent of specimen size in a way that raw force and extension are not, which is exactly why material tables record them.",
+        "For most metals, ceramics and polymers at small deformation, stress and strain are proportional: double the stress and the strain doubles with it. This linear regime is called <strong>elastic</strong> behaviour, and it is reversible, because the atoms return to their equilibrium spacing once the load is released. Above a few tenths of a percent of strain the line bends and permanent deformation may begin. Everything that follows in this lesson is built on the two definitions above."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · stress and strain",
+        "tex": "$$\\sigma = \\frac{F}{A}, \\qquad \\varepsilon = \\frac{\\Delta L}{L_0}$$",
+        "note": "$\\sigma$ is normal stress in pascals, $F$ the axial force in newtons, $A$ the cross-sectional area in square metres, $\\Delta L$ the change in length and $L_0$ the original length; $F$ must act perpendicular to the cross-section."
+      },
+      "figure": { "caption": "A rod of original length L₀ and area A is pulled by equal and opposite forces, stretching to L₀ + ΔL; the section view shows the force spread over the cross-section as stress σ = F/A." },
+      "example": {
+        "title": "Stress and strain in a steel tie rod",
+        "problem": "A steel tie rod of diameter 10 mm and length 2.0 m carries an axial tension of $15.7\\,\\text{kN}$ and stretches by 2.0 mm. Find the tensile stress in MPa and the strain.",
+        "steps": [
+          "Cross-sectional area: $A = \\pi (d/2)^2 = \\pi (0.005\\,\\text{m})^2 = 7.85\\times10^{-5}\\,\\text{m}^2$.",
+          "Axial stress: $\\sigma = F/A = 1.57\\times10^{4}\\,\\text{N} / 7.85\\times10^{-5}\\,\\text{m}^2 = 2.0\\times10^{8}\\,\\text{Pa}$.",
+          "Convert to megapascals: $2.0\\times10^{8}\\,\\text{Pa} = 200\\,\\text{MPa}$.",
+          "Strain: $\\varepsilon = \\Delta L/L_0 = 2.0\\,\\text{mm} / 2000\\,\\text{mm} = 1.0\\times10^{-3}$."
+        ],
+        "result": "$\\sigma = 200\\,\\text{MPa}$ and $\\varepsilon = 1.0\\times10^{-3}$, that is 0.10 %."
+      },
+      "checks": [
+        { "question": "A 20 mm diameter tie rod carries a 62.8 kN tensile load. What is the stress in MPa?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "Written in base SI units, what is one pascal equal to? Give the force unit per area unit.", "answer": ["n/m2", "newton per square metre", "newtons per square metre", "n/m²", "newton per square meter"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Young's modulus: the slope of the line",
+      "paragraphs": [
+        "The constant of proportionality between stress and strain is the <strong>Young's modulus</strong> $E$, the slope of the linear part of the stress-strain curve, $E = \\sigma/\\varepsilon$. It has the units of stress, pascals, and is quoted in gigapascals for engineering materials. A stiff material resists elastic deformation strongly, so a large $E$ gives a small strain for a given stress. Steel at about 200 GPa is close to three times stiffer than aluminium at 69 GPa.",
+        "Substituting the definitions of stress and strain gives the working form $E = F L_0/(A\\,\\Delta L)$, which predicts elastic extension straight from a load. Rearranged, $\\Delta L = F L_0/(AE)$. The extension grows with load and with length and falls with area and modulus, which is why long slender members sag and why doubling a rod's diameter cuts its stretch to a quarter. Modulus is a property of the material, not of the shape.",
+        "Young's modulus says nothing about strength. Glass has roughly the stiffness of aluminium yet breaks at a small fraction of the stress, while rubber has a modulus thousands of times smaller and still stretches enormously before failing. In design, the modulus tells you how much a part will deflect in service and the strength tells you when it will break. Both numbers are needed, and neither can be inferred from the other."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Young's modulus",
+        "tex": "$$E = \\frac{\\sigma}{\\varepsilon} = \\frac{F\\,L_0}{A\\,\\Delta L}$$",
+        "note": "$E$ is Young's modulus in pascals, $\\sigma$ the applied normal stress, $\\varepsilon$ the resulting strain, $F$ the axial load, $L_0$ the original length, $A$ the cross-sectional area and $\\Delta L$ the extension; the relation holds only in the linear elastic region."
+      },
+      "figure": { "caption": "The linear elastic branch of a stress-strain curve, with a gradient triangle showing that the slope Δσ/Δε equals Young's modulus E; a second, shallower line marks a more compliant material." },
+      "example": {
+        "title": "Elongation of an aluminium wire",
+        "problem": "An aluminium wire of length 1.5 m and cross-sectional area $1.0\\,\\text{mm}^2$ ($1.0\\times10^{-6}\\,\\text{m}^2$) hangs a load of 138 N. Aluminium has $E = 69\\,\\text{GPa}$. Find the stress, the strain and the extension.",
+        "steps": [
+          "Stress: $\\sigma = F/A = 138\\,\\text{N} / 1.0\\times10^{-6}\\,\\text{m}^2 = 1.38\\times10^{8}\\,\\text{Pa} = 138\\,\\text{MPa}$.",
+          "Strain from the modulus: $\\varepsilon = \\sigma/E = 1.38\\times10^{8} / 6.9\\times10^{10} = 2.0\\times10^{-3}$.",
+          "Extension: $\\Delta L = \\varepsilon L_0 = 2.0\\times10^{-3} \\times 1.5\\,\\text{m} = 3.0\\times10^{-3}\\,\\text{m}$."
+        ],
+        "result": "$\\Delta L = 3.0\\,\\text{mm}$ at a working stress of $138\\,\\text{MPa}$."
+      },
+      "checks": [
+        { "question": "A 2.0 m steel wire with $E = 200\\,\\text{GPa}$ reaches a strain of $1.5\\times10^{-3}$. What is the stress in MPa?", "answer": 300, "placeholder": "Enter a number" },
+        { "question": "Which of the two quantities, stress or strain, is dimensionless?", "answer": ["strain", "engineering strain"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: ringing a stiffer specimen",
+        "description": "Raise the frequency to represent a stiffer specimen under the same mass; the amplitude sets how much elastic energy is stored each cycle.",
+        "config": { "mode": "spring" },
+        "sliders": [
+          { "key": "frequency", "label": "Oscillation frequency (f)", "min": 0.5, "max": 8, "step": 0.1, "value": 2, "unit": "Hz" },
+          { "key": "amplitude", "label": "Amplitude (A)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Elastic potential energy",
+      "paragraphs": [
+        "Stretching a material stores energy in the distorted bonds, and that energy is recovered when the load is removed. For a linear spring of stiffness $k$ stretched by $x$, the work done is the area under the force-extension line, $U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$. The factor of one half appears because the force grows from zero to $F$ along the way; using the full force over the full extension would double-count the work.",
+        "Dividing by volume gives the <strong>elastic energy density</strong> $u = \\frac{1}{2}\\sigma\\varepsilon = \\sigma^2/(2E)$, a material property measured in joules per cubic metre. Since the strain is squared, doubling the stress on a given material quadruples the energy stored per unit volume. Metals store only a few hundred kilojoules per cubic metre before they yield, which is why springs are wound from tough spring steel rather than from a brittle ceramic.",
+        "Elastic energy governs buffers, springs, archery bows and the rebound of a ball. A bumper designed to absorb 200 J must be stiff enough not to bottom out yet compliant enough not to jolt the occupants, a trade-off set entirely by $k$. As long as the material remains elastic, all of the stored energy comes back; beyond the elastic limit the surplus is spent on permanent deformation and heat."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · stored elastic energy",
+        "tex": "$$U = \\frac{1}{2}F\\,\\Delta L = \\frac{1}{2}\\sigma\\varepsilon\\,V$$",
+        "note": "$U$ is the elastic potential energy in joules, $F$ the final axial force, $\\Delta L$ the extension, $\\sigma$ and $\\varepsilon$ the stress and strain, and $V$ the deformed volume; the relation assumes linear elastic behaviour."
+      },
+      "figure": { "caption": "Force-extension graph for a linearly elastic member: the shaded triangular area under the line is the stored energy U = ½FΔL, and the gradient of the line is the axial stiffness k = F/ΔL." },
+      "example": {
+        "title": "Energy stored in a loaded tie rod",
+        "problem": "The steel rod of Chapter 1 has $L_0 = 2.0\\,\\text{m}$, $A = 7.85\\times10^{-5}\\,\\text{m}^2$ and carries $200\\,\\text{MPa}$ at a strain of $1.0\\times10^{-3}$. How much elastic energy does it store?",
+        "steps": [
+          "Volume: $V = A L_0 = 7.85\\times10^{-5} \\times 2.0 = 1.57\\times10^{-4}\\,\\text{m}^3$.",
+          "Energy density: $u = \\frac{1}{2}\\sigma\\varepsilon = 0.5 \\times 2.0\\times10^{8} \\times 1.0\\times10^{-3} = 1.0\\times10^{5}\\,\\text{J/m}^3$.",
+          "Total energy: $U = uV = 1.0\\times10^{5} \\times 1.57\\times10^{-4} = 15.7\\,\\text{J}$.",
+          "Cross-check with force and extension: $U = \\frac{1}{2}F\\Delta L = 0.5 \\times 1.57\\times10^{4} \\times 2.0\\times10^{-3} = 15.7\\,\\text{J}$."
+        ],
+        "result": "$U = 15.7\\,\\text{J}$, about the energy needed to lift a 1.6 kg mass by one metre."
+      },
+      "checks": [
+        { "question": "A spring of stiffness $800\\,\\text{N/m}$ is stretched by 0.25 m. How many joules does it store?", "answer": 25, "placeholder": "Enter a number" },
+        { "question": "At constant modulus, doubling the strain multiplies the stored energy per unit volume by what factor?", "answer": ["quadruples", "quadruple", "four times", "4 times", "4"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Yield, plastic flow and fracture",
+      "paragraphs": [
+        "The straight portion of the stress-strain curve ends at the <strong>proportional limit</strong>, and just beyond it lies the <strong>elastic limit</strong>, the largest stress from which the material still returns to its original length. Push further and the material reaches the <strong>yield point</strong>, where slip of atomic planes produces permanent plastic strain. In ductile metals the yield strength is usually defined by the 0.2 % offset construction, because the transition is a gentle curve rather than a sharp kink.",
+        "After yielding, the material still carries load, often right up to an <strong>ultimate tensile strength</strong> reached when necking begins. Past that peak the cross-section shrinks locally, the load falls and the specimen finally separates. Measured against the original area the engineering stress drops after the peak, while true stress based on the current neck area keeps rising, which is why the two curves differ. Brittle materials such as cast iron and glass skip the plateau almost entirely.",
+        "The failure mode matters as much as the failure stress. A ductile steel beam visibly bends before it breaks, giving warning and absorbing energy on the way. A brittle ceramic may shatter with no measurable plastic strain, so its design stress must stay far below its flaw-sensitive strength. Scratches, corrosion pits and sharp corners concentrate stress severalfold and can turn an apparently ductile component into a brittle one."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · yield and ultimate strength",
+        "tex": "$$\\sigma_y = \\frac{F_y}{A_0}, \\qquad \\sigma_u = \\frac{F_{\\max}}{A_0}$$",
+        "note": "$F_y$ is the load at which measurable permanent set begins, $F_{\\max}$ the greatest load carried, and $A_0$ the original cross-sectional area in square metres; using $A_0$ gives engineering stress rather than true stress."
+      },
+      "figure": { "caption": "A full engineering stress-strain curve: linear elastic rise, yield point, strain hardening to the ultimate tensile strength, necking, and fracture, with a dashed brittle curve that fails before any plateau." },
+      "example": {
+        "title": "Safe load on an aluminium tie",
+        "problem": "A 6061-T6 aluminium rod has a cross-sectional area of $1.2\\times10^{-4}\\,\\text{m}^2$, a yield strength of 275 MPa and an ultimate strength of 310 MPa. Find the load at yield and the greatest working load allowed by a safety factor of 2.0 against yielding.",
+        "steps": [
+          "Load at yield: $F_y = \\sigma_y A_0 = 2.75\\times10^{8} \\times 1.2\\times10^{-4} = 3.3\\times10^{4}\\,\\text{N}$.",
+          "Allowable load: $F_{\\text{allow}} = F_y/\\text{SF} = 3.3\\times10^{4} / 2.0 = 1.65\\times10^{4}\\,\\text{N}$.",
+          "Check the stress at that load: $\\sigma = F_{\\text{allow}}/A_0 = 1.65\\times10^{4} / 1.2\\times10^{-4} = 1.375\\times10^{8}\\,\\text{Pa}$, half of yield."
+        ],
+        "result": "$F_y = 33\\,\\text{kN}$ and $F_{\\text{allow}} = 16.5\\,\\text{kN}$."
+      },
+      "checks": [
+        { "question": "A steel bar of cross-section $2.0\\times10^{-4}\\,\\text{m}^2$ has a yield strength of 250 MPa. At what load, in kN, does it begin to yield?", "answer": 50, "placeholder": "Enter a number" },
+        { "question": "What is the name of the stress at which permanent deformation first appears?", "answer": ["yield point", "yield strength", "yield stress", "elastic limit"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "forces",
+        "title": "Mini Experiment: when does the block slip?",
+        "description": "Tilt the ramp to raise the shear component acting along the surface; when it overcomes friction the block slides, just as slip on a crystal plane marks the onset of yield.",
+        "config": { "mode": "incline" },
+        "sliders": [
+          { "key": "angle", "label": "Ramp angle (θ)", "min": 5, "max": 80, "step": 1, "value": 25, "unit": "°" },
+          { "key": "mu", "label": "Friction coefficient (μ)", "min": 0.05, "max": 0.9, "step": 0.05, "value": 0.3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Material selection: specific stiffness and strength",
+      "paragraphs": [
+        "Choosing a material is a matching problem, and the property to maximise depends on which constraint dominates. For a tie rod of fixed length that must not stretch more than $\\delta$ under a load $F$, the required area is $A = FL/(E\\delta)$, so its mass is $m = \\rho A L = \\rho F L^2/(E\\delta)$. Mass therefore scales with $\\rho/E$, and a light, stiff design maximises the <strong>specific stiffness</strong> $E/\\rho$, measured in square metres per second squared.",
+        "For a part that must not yield, the same argument replaces $E$ with the yield strength, so the relevant figure of merit becomes the <strong>specific strength</strong> $\\sigma_y/\\rho$. The two indices can rank materials quite differently. Metals cluster near $E/\\rho \\approx 25\\times10^{6}\\,\\text{m}^2/\\text{s}^2$, so swapping steel for aluminium barely changes the mass of a stiffness-limited rod, even though it transforms a strength-limited one. Carbon-fibre composites, near $90\\times10^{6}\\,\\text{m}^2/\\text{s}^2$, beat both on stiffness.",
+        "Real selection also weighs cost, toughness, corrosion, service temperature and manufacturability. <strong>Ashby charts</strong> plot one index against another on logarithmic axes so whole material families, from foams to ceramics, can be compared at a glance. Goals such as minimum environmental impact or maximum fatigue life simply become different guide lines on the same chart. A safe design adds a <strong>safety factor</strong>, holding the working stress a known fraction below the measured failure strength."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · material indices",
+        "tex": "$$\\text{index}_{\\text{stiff}} = \\frac{E}{\\rho}, \\qquad \\text{index}_{\\text{strength}} = \\frac{\\sigma_y}{\\rho}$$",
+        "note": "$E$ is Young's modulus (Pa), $\\sigma_y$ the yield strength (Pa) and $\\rho$ the density (kg/m³); the stiffness index applies to parts limited by deflection and the strength index to parts limited by yielding."
+      },
+      "figure": { "caption": "Bar chart of specific stiffness E/ρ for steel, titanium, aluminium, carbon-fibre composite, oak and bone, showing that metals cluster near 25 × 10⁶ m²/s² while the composite reaches about 90 × 10⁶ m²/s²." },
+      "example": {
+        "title": "Mass of a stiffness-limited tie rod",
+        "problem": "A tie rod 1.0 m long must carry 50 kN without extending more than 0.50 mm. Compare the required mass in steel ($E = 200\\,\\text{GPa}$, $\\rho = 7850\\,\\text{kg/m}^3$), aluminium ($E = 69\\,\\text{GPa}$, $\\rho = 2700\\,\\text{kg/m}^3$) and carbon-fibre composite ($E = 150\\,\\text{GPa}$, $\\rho = 1600\\,\\text{kg/m}^3$).",
+        "steps": [
+          "Required area: $A = FL/(E\\delta) = 5.0\\times10^{4} \\times 1.0 / (E \\times 5.0\\times10^{-4}) = 1.0\\times10^{8}/E$.",
+          "Steel: $A = 1.0\\times10^{8}/2.0\\times10^{11} = 5.0\\times10^{-4}\\,\\text{m}^2$, so $m = 7850 \\times 5.0\\times10^{-4} = 3.9\\,\\text{kg}$.",
+          "Aluminium: $A = 1.0\\times10^{8}/6.9\\times10^{10} = 1.45\\times10^{-3}\\,\\text{m}^2$, so $m = 2700 \\times 1.45\\times10^{-3} = 3.9\\,\\text{kg}$.",
+          "Composite: $A = 1.0\\times10^{8}/1.5\\times10^{11} = 6.7\\times10^{-4}\\,\\text{m}^2$, so $m = 1600 \\times 6.7\\times10^{-4} = 1.1\\,\\text{kg}$."
+        ],
+        "result": "Steel and aluminium each need about $3.9\\,\\text{kg}$; the composite needs only $1.1\\,\\text{kg}$."
+      },
+      "checks": [
+        { "question": "A steel has $E = 200\\,\\text{GPa}$ and $\\rho = 7850\\,\\text{kg/m}^3$. What is its specific stiffness, in units of $10^{6}\\,\\text{m}^2/\\text{s}^2$?", "answer": 25.5, "placeholder": "Enter a number" },
+        { "question": "For a tie rod that must not stretch beyond a fixed limit, which property should be maximised?", "answer": ["specific stiffness", "specific modulus", "e/rho"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Design check: stiffness, strength and margin",
+      "paragraphs": [
+        "A complete elastic design checks two things: deflection and strength. The deflection check uses the modulus and the geometry, $\\delta = FL/(AE)$, and asks whether the part is stiff enough for its job. The strength check uses the yield or ultimate strength together with a safety factor, $\\text{SF} = \\sigma_{\\text{fail}}/\\sigma_{\\text{allow}}$, and asks whether the part carries the load with margin. Passing one check says nothing at all about the other.",
+        "Take a lifting cable that must raise 30 kN. High-strength steel wire with a 1200 MPa yield strength and a 50 mm² section works at 600 MPa, a factor of two against yield. The same cable across a 5 m span also stretches by $\\delta = FL/(AE)$, which with $E = 200\\,\\text{GPa}$ comes to 15 mm: acceptable for a crane, unacceptable for a precision instrument. Both numbers came from the same two material properties.",
+        "In service, fatigue, temperature and corrosion erode the margin the calculation assumed. Repeated loading can crack a component at a stress well below its yield strength, and a corroded section has less area than the drawing promises. Good practice therefore pairs calculation with inspection and derating, and uses redundant load paths where the consequences of failure are severe. The elastic model tells you the margin; it does not guarantee that the margin survives the years."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · safety factor and extension",
+        "tex": "$$\\text{SF} = \\frac{\\sigma_{\\text{fail}}}{\\sigma_{\\text{allow}}}, \\qquad \\delta = \\frac{FL}{AE}$$",
+        "note": "$\\sigma_{\\text{fail}}$ is the yield or ultimate strength, $\\sigma_{\\text{allow}}$ the working stress, and the extension $\\delta$ is for a uniform elastic member of length $L$, area $A$ and modulus $E$ under axial load $F$."
+      },
+      "figure": { "caption": "Design-check diagram: the working stress sits at half the yield strength, leaving a safety margin, while the same load produces a 15 mm extension over a 5 m cable that must stay within an allowable deflection band." },
+      "example": {
+        "title": "Checking the same rod twice",
+        "problem": "A 4.0 m tie rod of area $1.2\\times10^{-4}\\,\\text{m}^2$ and $E = 200\\,\\text{GPa}$ carries 15 kN. Its yield strength is 250 MPa, the required safety factor is 2.0 and the deflection limit is 3 mm. Does it pass both checks?",
+        "steps": [
+          "Working stress: $\\sigma = F/A = 1.5\\times10^{4} / 1.2\\times10^{-4} = 1.25\\times10^{8}\\,\\text{Pa} = 125\\,\\text{MPa}$.",
+          "Safety factor achieved: $\\text{SF} = 250/125 = 2.0$, exactly the requirement.",
+          "Extension: $\\Delta L = FL/(AE) = 1.5\\times10^{4} \\times 4.0 / (1.2\\times10^{-4} \\times 2.0\\times10^{11}) = 6.0\\times10^{4}/2.4\\times10^{7} = 2.5\\times10^{-3}\\,\\text{m}$.",
+          "Compare with the 3 mm limit: 2.5 mm is inside it, so the deflection check also passes."
+        ],
+        "result": "$\\text{SF} = 2.0$ and $\\Delta L = 2.5\\,\\text{mm}$; the rod is acceptable on both criteria."
+      },
+      "checks": [
+        { "question": "A cable with a breaking load of 1.5 MN is designed for a working load of 250 kN. What safety factor does that give?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Which failure mode gives almost no visible plastic warning before the part separates?", "answer": ["brittle fracture", "brittle failure", "brittle"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "energy",
+        "title": "Mini Experiment: stiffness against mass",
+        "description": "Compare a stiff, light spring with a compliant, heavy one and watch how stiffness and mass together set the stored energy and the sag under load.",
+        "config": { "mode": "spring" },
+        "sliders": [
+          { "key": "springK", "label": "Spring stiffness (k)", "min": 50, "max": 1500, "step": 25, "value": 400, "unit": "N/m" },
+          { "key": "mass", "label": "Suspended mass (m)", "min": 1, "max": 20, "step": 1, "value": 5, "unit": "kg" }
+        ]
+      }
+    }
+  ]
+}

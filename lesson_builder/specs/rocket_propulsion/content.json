@@ -1,0 +1,233 @@
+{
+  "slug": "rocket_propulsion",
+  "title": "Rocket Propulsion",
+  "subtitle": "Derive the rocket equation from momentum flux, then use it to balance thrust, mass ratio, staging, and specific impulse against the delta-v a mission demands.",
+  "heroLead": "The Physics of Thrust",
+  "overview": "Rockets are momentum machines. This lesson derives thrust from the exhaust momentum flux, integrates it into the Tsiolkovsky rocket equation, and shows how mass ratio, staging, and specific impulse decide whether a vehicle can reach orbit or stays on the pad.",
+  "sim": {
+    "type": "collision",
+    "title": "Thrust Lab: Build a Rocket's Delta-v",
+    "description": "Vary the dry mass, propellant load, and exhaust speed to see how the ideal delta-v responds and where the mass ratio stops helping.",
+    "config": { "mode": "rocket" },
+    "sliders": [
+      { "key": "m1", "label": "Dry mass (m_f)", "min": 500, "max": 3000, "step": 100, "value": 1000, "unit": "kg" },
+      { "key": "m2", "label": "Propellant mass (m_p)", "min": 1000, "max": 12000, "step": 500, "value": 4000, "unit": "kg" },
+      { "key": "v1", "label": "Exhaust speed (v_e)", "min": 1500, "max": 4500, "step": 100, "value": 3000, "unit": "m/s" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Thrust from Momentum Flux",
+      "paragraphs": [
+        "Every rocket carries both its fuel and its oxidizer, so it can operate where there is no air at all. Inside the combustion chamber, propellants burn and expand into a hot gas that is accelerated through a nozzle to a very high speed. The engine does not push against the atmosphere; it pushes on its own exhaust, and by Newton's third law the exhaust pushes back on the vehicle with equal and opposite force.",
+        "The quantitative statement is a <strong>momentum flux</strong> balance. In a short time $dt$ the engine expels a mass $dm=\\dot m\\,dt$ at exhaust speed $v_e$, so it gives that gas momentum $\\dot m v_e\\,dt$. The vehicle must gain the opposite momentum, which means the momentum thrust is $F=\\dot m v_e$. If the nozzle exit pressure differs from the surrounding pressure, a pressure term $(p_e-p_a)A_e$ adds to or subtracts from this momentum thrust.",
+        "<strong>Thrust</strong> is therefore controlled by two quantities: how much mass leaves each second and how fast it leaves. A large engine can achieve the same thrust as a small one by burning more propellant at a lower exhaust speed, but the faster exhaust gives more thrust per kilogram of propellant consumed. This distinction becomes decisive in the next chapter, where exhaust speed and mass ratio together set the total velocity change a rocket can deliver."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · thrust from momentum flux",
+        "tex": "$$F=\\dot m\\,v_e+(p_e-p_a)A_e$$",
+        "note": "Here $\\dot m$ is the propellant mass flow in kg/s, $v_e$ the exhaust speed relative to the vehicle, $p_e$ the nozzle exit pressure, $p_a$ the ambient pressure, and $A_e$ the exit area; the second term is zero when the exhaust is perfectly expanded."
+      },
+      "figure": {
+        "caption": "A steady engine expelling 250 kg/s at 3200 m/s gives 800 kN of momentum thrust, and an exit pressure of 60 kPa acting on 1.2 m² in vacuum adds another 72 kN, for 872 kN total."
+      },
+      "example": {
+        "title": "Thrust of a vacuum engine",
+        "problem": "A vacuum test of a rocket engine measures a propellant flow of $250\\,\\text{kg/s}$, an exhaust speed of $3200\\,\\text{m/s}$, an exit area of $1.2\\,\\text{m}^2$, and an exit pressure of $60\\,\\text{kPa}$. With the ambient pressure effectively zero, find the total thrust.",
+        "steps": [
+          "Momentum thrust: $\\dot m v_e=(250)(3200)=800{,}000\\,\\text{N}$.",
+          "Pressure thrust: $(p_e-p_a)A_e=(60{,}000-0)(1.2)=72{,}000\\,\\text{N}$.",
+          "Add the two contributions: $F=800{,}000+72{,}000=872{,}000\\,\\text{N}$."
+        ],
+        "result": "$F=872\\,\\text{kN}$."
+      },
+      "checks": [
+        { "question": "An engine expels 120 kg/s at 2500 m/s, and the pressure term is negligible. What thrust does it produce, in kN?", "answer": 300, "placeholder": "Enter a number" },
+        { "question": "Which quantity is carried away by the exhaust to produce thrust?", "answer": ["momentum", "linear momentum", "momentum flux"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Tsiolkovsky Rocket Equation",
+      "paragraphs": [
+        "Consider a rocket drifting in empty space, far from any planet, with no external forces acting on it. At some instant its mass is $m$ and its speed is $v$; a moment later its mass has decreased by a small amount $dm$ (with $dm<0$) because it ejected propellant backward at exhaust speed $v_e$ relative to the rocket. Working in an inertial frame, momentum conservation requires $m\\,dv=-v_e\\,dm$, and because $dm$ is negative the rocket's speed increases when the exhaust leaves.",
+        "Integrating from the initial mass $m_0$ to the final mass $m_f$ gives the <strong>Tsiolkovsky rocket equation</strong>, $\\Delta v=v_e\\ln(m_0/m_f)$. The result contains no burn rate and no thrust: a gentle burn and a violent one produce the same ideal velocity change if they consume the same propellant at the same exhaust speed. Only the exhaust speed and the ratio of initial to final mass matter. The logarithm is the reason extra propellant yields diminishing returns.",
+        "In practice the equation gives an optimistic ideal $\\Delta v$, because gravity and air resistance also act during a real ascent. Even so, it sets the design target. Reaching low Earth orbit requires roughly $9.4\\,\\text{km/s}$ of ideal velocity once losses are included, and with a chemical exhaust speed near $3.2\\,\\text{km/s}$ that demands a mass ratio of about $e^{9.4/3.2}\\approx19$. Such numbers explain why launch vehicles are almost entirely propellant by mass."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · the rocket equation",
+        "tex": "$$\\Delta v=v_e\\ln\\frac{m_0}{m_f}$$",
+        "note": "Here $\\Delta v$ is the ideal velocity change in m/s, $v_e$ the effective exhaust speed, $m_0$ the mass at ignition, and $m_f$ the mass after the propellant is spent; the relation assumes no gravity, drag, or steering losses."
+      },
+      "figure": {
+        "caption": "For an exhaust speed of 3.0 km/s the rocket equation gives a logarithmic rise: a mass ratio of 8 yields 6.24 km/s, while reaching 9.0 km/s requires a mass ratio near 20."
+      },
+      "example": {
+        "title": "Delta-v of an upper stage",
+        "problem": "An upper stage has an initial mass of $120{,}000\\,\\text{kg}$ and a final mass of $15{,}000\\,\\text{kg}$. Its engine exhausts gas at $3.0\\,\\text{km/s}$. Find the ideal velocity change.",
+        "steps": [
+          "Form the mass ratio: $R=m_0/m_f=120{,}000/15{,}000=8.0$.",
+          "Take the natural logarithm: $\\ln 8.0=2.079$.",
+          "Multiply by the exhaust speed: $\\Delta v=(3.0)(2.079)=6.24\\,\\text{km/s}$."
+        ],
+        "result": "$\\Delta v=6.24\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "A stage has $v_e=2000\\,\\text{m/s}$ and a mass ratio of 10. What is its ideal delta-v in m/s?", "answer": 4605, "placeholder": "Enter a number" },
+        { "question": "Which quantity appears inside the logarithm of the rocket equation?", "answer": ["mass ratio", "the mass ratio", "ratio of initial to final mass"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "collision",
+        "title": "Mini Experiment: exhaust speed and delta-v",
+        "description": "Hold the vehicle mass fixed and raise the exhaust speed to watch the ideal delta-v grow in direct proportion to v_e.",
+        "config": { "mode": "rocket" },
+        "sliders": [
+          { "key": "m1", "label": "Vehicle mass (m₀)", "min": 1000, "max": 8000, "step": 500, "value": 5000, "unit": "kg" },
+          { "key": "v1", "label": "Exhaust speed (v_e)", "min": 1500, "max": 4500, "step": 100, "value": 3000, "unit": "m/s" }
+        ]
+      }
+    },
+    {
+      "title": "Mass Ratio and the Tyranny of the Exponential",
+      "paragraphs": [
+        "The <strong>mass ratio</strong> $R=m_0/m_f$ compares the vehicle's mass at ignition with its mass after all the propellant in that stage has been consumed. Equivalently, the <strong>propellant mass fraction</strong> is $1-1/R$, the share of the initial mass that can be burned. A rocket with $R=10$ is nine-tenths propellant by mass, leaving only one-tenth for tanks, engines, structure, and payload. These two numbers summarize the design constraint more directly than any drawing.",
+        "Rearranging the rocket equation gives $R=e^{\\Delta v/v_e}$, so the required mass ratio grows exponentially with the mission's velocity change. At an exhaust speed of $3.0\\,\\text{km/s}$, a $3\\,\\text{km/s}$ mission needs $R=e\\approx2.7$, but a $9\\,\\text{km/s}$ mission needs $R=e^3\\approx20$. Each additional kilometre per second costs a multiplicative factor, not a fixed amount of propellant. The penalty falls hardest on the final mass, which must include the payload.",
+        "Engineers attack the problem from both sides. Raising $v_e$ lowers the exponent, which is why high-energy propellants and efficient nozzles matter. Reducing dry mass raises $R$ for the same propellant load, so lightweight tanks, composite structures, and fewer engines can pay for themselves many times over. The payload sits inside $m_f$ and cannot be discarded, so every kilogram of payload is far more expensive than a kilogram of propellant at liftoff."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · mass ratio and propellant fraction",
+        "tex": "$$R=\\frac{m_0}{m_f}=e^{\\Delta v/v_e},\\qquad \\frac{m_p}{m_0}=1-\\frac{1}{R}$$",
+        "note": "Here $R$ is the dimensionless mass ratio, $m_p=m_0-m_f$ is the propellant mass, and the propellant fraction is the burned mass divided by the liftoff mass; both expressions follow directly from the rocket equation."
+      },
+      "figure": {
+        "caption": "At a mass ratio of 20 a 400 t rocket is 380 t propellant; only 12 t of structure and 8 t of payload remain, a propellant mass fraction of 95 percent."
+      },
+      "example": {
+        "title": "Propellant needed for a 9 km/s mission",
+        "problem": "A mission needs $9.0\\,\\text{km/s}$ of ideal velocity change, and the engine exhaust speed is $3.0\\,\\text{km/s}$. The payload, structure, and engines that must remain at burnout have a combined mass of $20{,}000\\,\\text{kg}$. Find the required mass ratio, liftoff mass, and propellant mass fraction.",
+        "steps": [
+          "Use the inverted rocket equation: $R=e^{\\Delta v/v_e}=e^{9.0/3.0}=e^3=20.09$.",
+          "Liftoff mass: $m_0=Rm_f=(20.09)(20{,}000)=401{,}800\\,\\text{kg}$.",
+          "Propellant mass: $m_p=m_0-m_f=401{,}800-20{,}000=381{,}800\\,\\text{kg}$.",
+          "Mass fraction: $m_p/m_0=381{,}800/401{,}800=0.950$, or 95.0 percent."
+        ],
+        "result": "$R\\approx20.1$, $m_0\\approx402\\,\\text{t}$, and 95.0 percent of the liftoff mass is propellant."
+      },
+      "checks": [
+        { "question": "A stage has a mass ratio of 12 and $v_e=2500\\,\\text{m/s}$. What is its ideal delta-v in m/s?", "answer": 6212, "placeholder": "Enter a number" },
+        { "question": "Is delta-v proportional to the mass ratio or to its logarithm?", "answer": ["logarithm", "its logarithm", "log", "logarithm of mass ratio"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Staging: Discarding Dead Mass",
+      "paragraphs": [
+        "When a stage runs out of propellant, its empty tanks and engines are dead mass that later stages would otherwise have to accelerate. <strong>Staging</strong> solves this by jettisoning the spent stage and igniting the next one. Each stage obeys its own rocket equation, and the ideal velocity changes simply add, so $\\Delta v_{\\text{total}}=\\sum_i v_{e,i}\\ln(m_{0,i}/m_{f,i})$. The mass $m_{f,i}$ of an early stage includes the entire upper stack it is still carrying at burnout.",
+        "Staging helps because the exponential in the rocket equation punishes every kilogram carried to the end. Removing a stage's structure before the next burn lowers the mass that the upper stage must push. A two-stage vehicle can therefore reach a given $\\Delta v$ with less total propellant than a single stage, even though it carries extra engines, interstage structure, and separation hardware. The gain is largest when the first stage is a large fraction of the stack.",
+        "The trade-off is complexity. Every separation event adds hardware, mass, and a failure mode, and each engine operates over a narrower range of ambient pressure. Optimal staging usually distributes $\\Delta v$ fairly evenly across stages when their exhaust speeds and structural fractions are similar, though solid boosters deliberately sacrifice efficiency for liftoff thrust. Designers compare total mass, reliability, and cost, not $\\Delta v$ alone, when they choose the number of stages."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · staged delta-v",
+        "tex": "$$\\Delta v_{\\text{total}}=\\sum_{i=1}^{N} v_{e,i}\\ln\\frac{m_{0,i}}{m_{f,i}}$$",
+        "note": "Each stage $i$ contributes its own exhaust speed $v_{e,i}$ times the logarithm of its mass ratio; $m_{0,i}$ is the mass at that stage's ignition and $m_{f,i}$ its mass at burnout, including any stages still attached."
+      },
+      "figure": {
+        "caption": "A two-stage vehicle whose boosters and upper stage each have a mass ratio of 5 delivers 4.51 km/s from the first stage and 5.47 km/s from the second, for 9.98 km/s in total."
+      },
+      "example": {
+        "title": "Delta-v of a two-stage vehicle",
+        "problem": "A two-stage vehicle leaves the pad with $100\\,\\text{t}$. Stage 1 burns down to $20\\,\\text{t}$ at burnout and then separates, leaving a $15\\,\\text{t}$ upper stack. The upper stage burns down to $3\\,\\text{t}$. The exhaust speeds are $2.8\\,\\text{km/s}$ and $3.4\\,\\text{km/s}$. Find the total ideal delta-v.",
+        "steps": [
+          "Stage 1 mass ratio: $100/20=5$, so $\\Delta v_1=(2.8)(\\ln 5)=(2.8)(1.609)=4.51\\,\\text{km/s}$.",
+          "Stage 2 mass ratio: $15/3=5$, so $\\Delta v_2=(3.4)(1.609)=5.47\\,\\text{km/s}$.",
+          "Add the stage contributions: $\\Delta v_{\\text{total}}=4.51+5.47=9.98\\,\\text{km/s}$."
+        ],
+        "result": "$\\Delta v_{\\text{total}}=9.98\\,\\text{km/s}$, enough to cover a typical 9.4 km/s launch budget with a small margin."
+      },
+      "checks": [
+        { "question": "Two stages each have $v_e=3000\\,\\text{m/s}$, with mass ratios 6 and 4. What is the total ideal delta-v in m/s?", "answer": 9534, "placeholder": "Enter a number" },
+        { "question": "What is jettisoned at staging to improve the mass ratio?", "answer": ["empty tanks", "empty tank", "dead mass", "empty propellant tanks"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "collision",
+        "title": "Mini Experiment: dry mass versus propellant",
+        "description": "Change the stage's dry mass and propellant load to see how quickly the mass ratio falls when structure grows.",
+        "config": { "mode": "rocket" },
+        "sliders": [
+          { "key": "m1", "label": "Stage dry mass", "min": 1000, "max": 10000, "step": 500, "value": 5000, "unit": "kg" },
+          { "key": "m2", "label": "Propellant mass", "min": 20000, "max": 120000, "step": 5000, "value": 80000, "unit": "kg" }
+        ]
+      }
+    },
+    {
+      "title": "Specific Impulse and Exhaust Speed",
+      "paragraphs": [
+        "<strong>Specific impulse</strong> $I_{sp}$ measures how effectively an engine converts propellant into thrust. It is defined as thrust divided by the weight flow of propellant, $I_{sp}=F/(\\dot m g_0)$, where $g_0=9.81\\,\\text{m/s}^2$ is standard gravity. The result has units of seconds, a historical convention that lets engineers compare engines of very different sizes. A higher specific impulse means more thrust for the same propellant consumption.",
+        "For a simple momentum-only engine, $I_{sp}=v_e/g_0$, so 300 s corresponds to an exhaust speed of about $2.94\\,\\text{km/s}$. Chemical rockets are limited by the energy released per kilogram of propellant: kerosene and liquid oxygen reach roughly 280–310 s at sea level, while hydrogen and oxygen reach 360–450 s in vacuum. Ion thrusters exceed 3000 s, but their thrust is tiny, so they are used for slow orbital adjustments rather than liftoff.",
+        "In the rocket equation the exhaust speed can be replaced by $I_{sp}g_0$, giving $\\Delta v=I_{sp}g_0\\ln(m_0/m_f)$. Because $I_{sp}$ appears outside the logarithm, a ten percent improvement in specific impulse produces a ten percent improvement in ideal $\\Delta v$ for a fixed mass ratio. This leverage is why engine efficiency is pursued so aggressively, even when the resulting propellant is denser, colder, or harder to handle."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · specific impulse",
+        "tex": "$$I_{sp}=\\frac{F}{\\dot m\\,g_0}=\\frac{v_e}{g_0}\\quad\\Rightarrow\\quad v_e=I_{sp}g_0$$",
+        "note": "Here $I_{sp}$ is measured in seconds, $F$ is thrust in newtons, $\\dot m$ is propellant mass flow in kg/s, and $g_0=9.81\\,\\text{m/s}^2$ converts between specific impulse and effective exhaust speed."
+      },
+      "figure": {
+        "caption": "Specific impulse spans a wide range: a solid motor near 240 s, kerosene-oxygen near 310 s, hydrogen-oxygen near 450 s, and an ion thruster above 3000 s on a broken axis."
+      },
+      "example": {
+        "title": "Specific impulse from a test stand",
+        "problem": "A test stand measures $760\\,\\text{kN}$ of thrust at a propellant flow of $250\\,\\text{kg/s}$. Find the engine's specific impulse and its effective exhaust speed.",
+        "steps": [
+          "Weight flow of propellant: $\\dot m g_0=(250)(9.81)=2452.5\\,\\text{N/s}$.",
+          "Specific impulse: $I_{sp}=F/(\\dot m g_0)=760{,}000/2452.5=309.9\\,\\text{s}$.",
+          "Exhaust speed: $v_e=I_{sp}g_0=(309.9)(9.81)=3040\\,\\text{m/s}$.",
+          "Check: $\\dot m v_e=(250)(3040)=760{,}000\\,\\text{N}$, matching the measured thrust."
+        ],
+        "result": "$I_{sp}\\approx310\\,\\text{s}$ and $v_e\\approx3.04\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "An engine has a specific impulse of 320 s. What is its effective exhaust speed in m/s? Use $g_0=9.81\\,\\text{m/s}^2$.", "answer": 3139, "placeholder": "Enter a number" },
+        { "question": "What are the units of specific impulse in the definition $I_{sp}=F/(\\dot m g_0)$?", "answer": ["seconds", "s"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "From the Pad to Orbit: Putting It Together",
+      "paragraphs": [
+        "A launch is not a free-space burn. While the vehicle climbs, gravity removes velocity at roughly $g\\sin\\gamma$ each second, and the atmosphere removes more through drag. The <strong>delta-v budget</strong> adds these losses to the orbital velocity: about $7.8\\,\\text{km/s}$ for low Earth orbit, $1.5$–$2.0\\,\\text{km/s}$ of gravity loss, and $0.1$–$0.2\\,\\text{km/s}$ of drag. A practical launcher therefore needs roughly $9.4$–$9.6\\,\\text{km/s}$ of ideal capability.",
+        "The vehicle must also leave the pad. Its liftoff <strong>thrust-to-weight ratio</strong> $F/(m_0g_0)$ must exceed one, and a value near $1.3$–$1.5$ limits gravity losses without adding excessive engine mass. The flight then pitches over, trading vertical climb for horizontal speed, because orbit is reached by moving sideways fast enough that the curved Earth falls away beneath the vehicle. Upper stages use larger vacuum nozzles and enjoy higher specific impulse.",
+        "These pieces close the design loop. A chosen engine fixes $I_{sp}$; the structural and payload masses fix the mass ratio; staging determines how the available $\\Delta v$ is distributed; and the loss budget sets the target. If the sum falls short, the designer must raise the mass ratio, add a stage, improve $I_{sp}$, or reduce payload. Reusable boosters add one more constraint, because propellant reserved for landing is propellant that cannot be used to accelerate the payload."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · launch budget and liftoff condition",
+        "tex": "$$\\Delta v_{\\text{required}}=v_{\\text{orbit}}+\\Delta v_{\\text{gravity}}+\\Delta v_{\\text{drag}},\\qquad \\frac{F}{m_0g_0}>1$$",
+        "note": "Here $v_{\\text{orbit}}\\approx7.8\\,\\text{km/s}$ for low Earth orbit, the gravity and drag terms are losses, and $F/(m_0g_0)$ is the liftoff thrust-to-weight ratio, which must exceed one for the vehicle to rise."
+      },
+      "figure": {
+        "caption": "The 9.5 km/s launch budget combines 7.8 km/s of orbital speed, 1.5 km/s of gravity loss, and 0.2 km/s of drag, while the 480 t vehicle's 6.4 MN of thrust gives a liftoff thrust-to-weight ratio of 1.36."
+      },
+      "example": {
+        "title": "Checking a launch vehicle's budget",
+        "problem": "A launch vehicle lifts off with a total mass of $480{,}000\\,\\text{kg}$ and a first-stage thrust of $6.4\\,\\text{MN}$. It must supply $7.8\\,\\text{km/s}$ of orbital velocity plus $1.5\\,\\text{km/s}$ of gravity loss and $0.2\\,\\text{km/s}$ of drag, and its ideal capability is $9.6\\,\\text{km/s}$. Find its liftoff thrust-to-weight ratio and decide whether the budget closes.",
+        "steps": [
+          "Liftoff weight: $m_0g_0=(480{,}000)(9.81)=4.71\\times10^6\\,\\text{N}$.",
+          "Thrust-to-weight ratio: $F/(m_0g_0)=(6.4\\times10^6)/(4.71\\times10^6)=1.36$.",
+          "Required delta-v: $7.8+1.5+0.2=9.5\\,\\text{km/s}$.",
+          "Compare with capability: $9.6-9.5=0.1\\,\\text{km/s}$ of margin, so the budget closes."
+        ],
+        "result": "The liftoff thrust-to-weight ratio is $1.36$, and the vehicle has a $0.1\\,\\text{km/s}$ delta-v margin."
+      },
+      "checks": [
+        { "question": "A 300 t vehicle has 4.2 MN of liftoff thrust. What is its thrust-to-weight ratio? Use $g_0=9.81\\,\\text{m/s}^2$.", "answer": 1.43, "placeholder": "Enter a number" },
+        { "question": "Which two losses are added to orbital velocity in the launch delta-v budget?", "answer": ["gravity and drag", "gravity, drag", "gravity loss and drag"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "collision",
+        "title": "Mini Experiment: closing the launch budget",
+        "description": "Raise the exhaust speed and reduce the liftoff mass to see how the ideal delta-v approaches the 9.5 km/s launch budget.",
+        "config": { "mode": "rocket" },
+        "sliders": [
+          { "key": "m1", "label": "Liftoff mass (m₀)", "min": 200000, "max": 800000, "step": 20000, "value": 480000, "unit": "kg" },
+          { "key": "v1", "label": "Exhaust speed (v_e)", "min": 2500, "max": 4500, "step": 100, "value": 3200, "unit": "m/s" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "slug": "descriptive_statistics_regression",
+  "title": "Descriptive Statistics & Regression",
+  "subtitle": "Summarize any data set with centers and spreads, measure how two variables move together, and fit least-squares lines you can trust, diagnose, and use for honest predictions.",
+  "heroLead": "The Story in Data",
+  "overview": "Raw numbers hide patterns until you summarize them well. This lesson builds the core toolkit of descriptive statistics: centers, spreads, and shapes of distributions, then correlation, least-squares regression, and residual checks, with a hands-on scatter-plot simulator and worked examples using real numbers and units throughout.",
+  "sim": {
+    "type": "stats",
+    "title": "Scatter Lab: Slope, Intercept, and Noise",
+    "description": "Change the true slope, intercept, and scatter to see how a data cloud forms around its underlying line.",
+    "config": { "mode": "scatter" },
+    "sliders": [
+      { "key": "slope", "label": "True slope", "min": -2, "max": 3, "step": 0.1, "value": 1.2, "unit": "y/x" },
+      { "key": "intercept", "label": "True intercept", "min": -5, "max": 10, "step": 0.5, "value": 2, "unit": "y" },
+      { "key": "noise", "label": "Scatter (noise)", "min": 0, "max": 3, "step": 0.1, "value": 0.5, "unit": "y" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Centers of Data: Mean, Median, and Mode",
+      "paragraphs": [
+        "A data set of hundreds of commutes, test scores, or reaction times is impossible to read row by row, so descriptive statistics compresses it into a few honest numbers. The most basic summary is a measure of <strong>center</strong>: a single value that represents the typical observation. The arithmetic <strong>mean</strong>, written $\\bar{x}=\\frac{1}{n}\\sum x_i$, adds every value and divides by the count $n$. It uses all the data, which makes it efficient but also sensitive to extremes.",
+        "The <strong>median</strong> is the middle value after sorting the data: half the observations lie below it and half above. For an odd count it is the center entry; for an even count it is the average of the two middle entries. The <strong>mode</strong> is simply the most frequent value, the only center defined for categorical data such as blood types. Because the median only cares about order, moving the largest value even higher cannot budge it.",
+        "In a symmetric bell-shaped distribution the three centers agree, but skewness pulls them apart: a long right tail of very high values drags the mean above the median, while a left tail drags it below. Income is the classic example, where a few billionaires lift the mean far above the median salary most people earn. Report the median for skewed data such as prices or waiting times, the mean for symmetric measurements, and always name which center you chose."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Mean, median, and mode",
+        "tex": "$$\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i,\\qquad \\text{median}=x_{((n+1)/2)},\\qquad \\text{mode}=\\text{most frequent value}$$",
+        "note": "$\\bar{x}$ is the sample mean of $n$ observations $x_i$, the median is the middle ordered value (average the two middle values when $n$ is even), and the mode is the value that occurs most often."
+      },
+      "figure": { "caption": "Dot plot of seven commute times in minutes: six cluster near 24 while one outlier sits at 60, with dashed lines marking the mode and median at 24 min and the mean pulled up to 29.1 min." },
+      "example": {
+        "title": "Commute times with one bad day",
+        "problem": "Seven morning commutes, in minutes, are $22$, $25$, $24$, $60$, $23$, $26$, and $24$. The $60$-minute trip was a crash on the highway. Compute the mean, median, and mode, and say which center best describes a typical commute.",
+        "steps": [
+          "Sort the data: $22$, $23$, $24$, $24$, $25$, $26$, $60$. The sum is $22+23+24+24+25+26+60=204\\,\\text{min}$.",
+          "Mean: $\\bar{x}=204/7=29.1\\,\\text{min}$, pulled upward by the single $60$-minute outlier.",
+          "Median: the 4th of 7 ordered values is $24\\,\\text{min}$; mode: $24\\,\\text{min}$ occurs twice, more than any other value.",
+          "The median and mode ($24\\,\\text{min}$) describe the typical commute; the mean overstates it by about $5\\,\\text{min}$."
+        ],
+        "result": "$\\bar{x}=29.1\\,\\text{min}$, median $=24\\,\\text{min}$, mode $=24\\,\\text{min}$; the median is the honest typical value."
+      },
+      "checks": [
+        { "question": "Five quiz scores are $4$, $8$, $6$, $10$, and $2$ points. What is their mean in points?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "Which measure of center is most affected by a single extreme outlier?", "answer": ["mean"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Spread: Variance and Standard Deviation",
+      "paragraphs": [
+        "Two classes can share the same mean score of $75$ yet look nothing alike: one clusters tightly between $70$ and $80$ while the other sprawls from $40$ to $100$. A center without a <strong>spread</strong> hides that difference, so every honest summary pairs them. The simplest spread is the <strong>range</strong>, maximum minus minimum, but it depends on only two observations. Real analysis needs a spread that uses every value.",
+        "The <strong>sample variance</strong> $s^2$ averages the squared distances of each observation from the mean, $s^2=\\frac{1}{n-1}\\sum(x_i-\\bar{x})^2$. Squaring keeps positive and negative deviations from cancelling and penalizes large ones. Dividing by $n-1$ rather than $n$ corrects for using the estimated mean and makes $s^2$ an unbiased estimator of the population variance. The <strong>standard deviation</strong> $s=\\sqrt{s^2}$ restores the original units, so it can be reported alongside the mean.",
+        "For roughly bell-shaped data the empirical rule gives a quick reading: about $68\\%$ of values fall within one standard deviation of the mean, $95\\%$ within two, and nearly all within three. A battery rated $50\\pm1.6$ hours is therefore far more consistent than one rated $50\\pm8$ hours, even though both centers match. When data are skewed, pair the median with quartiles instead, but for symmetric measurements the mean and standard deviation remain the standard summary."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Sample variance and standard deviation",
+        "tex": "$$s^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i-\\bar{x})^2,\\qquad s=\\sqrt{s^2}$$",
+        "note": "$s^2$ is the sample variance of $n$ observations $x_i$ about their mean $\\bar{x}$, and $s$ is the standard deviation in the same units as the data; dividing by $n-1$ gives an unbiased estimate of the population variance."
+      },
+      "figure": { "caption": "Battery lifetimes plotted against a mean line at 50.0 h with a shaded band marking plus or minus one standard deviation (1.58 h), with each of the five battery values labelled." },
+      "example": {
+        "title": "How consistent are these batteries?",
+        "problem": "Five batteries last $48$, $52$, $50$, $49$, and $51$ hours in a lab test. Compute the mean, the sample variance, and the sample standard deviation.",
+        "steps": [
+          "Mean: $\\bar{x}=(48+52+50+49+51)/5=250/5=50.0\\,\\text{h}$.",
+          "Deviations from $50$: $-2$, $+2$, $0$, $-1$, $+1$ hours; squaring gives $4$, $4$, $0$, $1$, $1\\,\\text{h}^2$.",
+          "Sum of squared deviations: $4+4+0+1+1=10\\,\\text{h}^2$, so $s^2=10/(5-1)=2.5\\,\\text{h}^2$.",
+          "$s=\\sqrt{2.5}=1.58\\,\\text{h}$, so the batch is rated $50.0\\pm1.6$ hours."
+        ],
+        "result": "$\\bar{x}=50.0\\,\\text{h}$, $s^2=2.5\\,\\text{h}^2$, $s\\approx1.58\\,\\text{h}$."
+      },
+      "checks": [
+        { "question": "Three rods measure $10$, $12$, and $14\\,\\text{cm}$. What is their sample standard deviation in cm?", "answer": 2.0, "placeholder": "Enter a number" },
+        { "question": "The variance of a data set is $9\\,\\text{m}^2$. Which quantity is reported in meters: variance or standard deviation?", "answer": ["standard deviation", "sd"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: noise and sample size",
+        "description": "Raise the noise to spread the cloud wider, then raise n to see the underlying line show through the scatter.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "noise", "label": "Scatter (noise)", "min": 0, "max": 3, "step": 0.1, "value": 0.5, "unit": "y" },
+          { "key": "n", "label": "Sample size (n)", "min": 5, "max": 100, "step": 1, "value": 20, "unit": "points" }
+        ]
+      }
+    },
+    {
+      "title": "How Variables Move Together: Correlation",
+      "paragraphs": [
+        "Center and spread describe one variable at a time, but science often asks how two variables move together: do taller people weigh more, do more study hours raise scores? The first step is always a <strong>scatterplot</strong>, with the explanatory variable $x$ on the horizontal axis and the response $y$ on the vertical. Its <strong>direction</strong> (upward or downward), <strong>strength</strong> (tight or loose cloud), and <strong>form</strong> (straight or curved) tell you at a glance whether a line is worth fitting.",
+        "The <strong>covariance</strong> averages the products of paired deviations, $\\text{cov}(x,y)=\\frac{1}{n-1}\\sum(x_i-\\bar{x})(y_i-\\bar{y})$. Points in the upper-right and lower-left quadrants contribute positive products, so a positive covariance means above-average $x$ tends to pair with above-average $y$. But its units, $x$-units times $y$-units, make values hard to compare. Dividing by both standard deviations removes the units and produces <strong>Pearson correlation</strong> $r=\\text{cov}/(s_xs_y)$, always between $-1$ and $1$.",
+        "Values near $1$ or $-1$ signal a tight linear cloud, while values near $0$ mean no linear association, though a strong curve such as a parabola can still hide behind $r=0$. Roughly, $|r|>0.7$ is strong, $0.3$ to $0.7$ moderate, and below $0.3$ weak, but context rules: in noisy human data $0.4$ may matter greatly. Above all, correlation never proves <strong>causation</strong>: ice-cream sales and drownings correlate because summer drives both, not because one causes the other."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Pearson correlation",
+        "tex": "$$r=\\frac{\\sum_{i=1}^{n}(x_i-\\bar{x})(y_i-\\bar{y})}{\\sqrt{\\sum(x_i-\\bar{x})^2\\sum(y_i-\\bar{y})^2}}=\\frac{\\text{cov}(x,y)}{s_xs_y},\\qquad -1\\le r\\le 1$$",
+        "note": "$r$ is the unitless Pearson correlation between $x$ and $y$, $\\text{cov}(x,y)$ their covariance, and $s_x$, $s_y$ their standard deviations; its sign gives the direction and its magnitude the strength of the linear association."
+      },
+      "figure": { "caption": "Three scatterplots side by side: a tight rising cloud with r = 0.98, a formless cloud with r = 0.05, and a tight falling cloud with r = -0.90, each with its mean point marked." },
+      "example": {
+        "title": "Study hours versus exam scores",
+        "problem": "Five students study $2$, $4$, $6$, $8$, $10$ hours and score $55$, $60$, $70$, $75$, $90$ points. Compute the Pearson correlation between study time and score.",
+        "steps": [
+          "Means: $\\bar{x}=30/5=6.0\\,\\text{h}$, $\\bar{y}=350/5=70.0$ points.",
+          "Paired products $(x_i-\\bar{x})(y_i-\\bar{y})$: $(-4)(-15)+(-2)(-10)+(0)(0)+(2)(5)+(4)(20)=60+20+0+10+80=170$.",
+          "Sums of squares: $SS_x=16+4+0+4+16=40\\,\\text{h}^2$, $SS_y=225+100+0+25+400=750$ points$^2$.",
+          "$r=170/\\sqrt{40\\times750}=170/173.2=0.981$, a very strong positive linear association."
+        ],
+        "result": "$r\\approx0.98$: study time and score rise together almost in lockstep."
+      },
+      "checks": [
+        { "question": "A data set has covariance $12$ with $s_x=3$ and $s_y=5$ (compatible units). What is the Pearson correlation $r$?", "answer": 0.8, "placeholder": "Enter a number" },
+        { "question": "Two variables have correlation $r=0.9$. Does that prove one causes the other?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "The Least-Squares Regression Line",
+      "paragraphs": [
+        "Once a scatterplot shows a straight-line pattern, the natural next step is to draw the line that best summarizes it. The <strong>least-squares regression line</strong> $\\hat{y}=b_0+b_1x$ is the line that minimizes the sum of squared vertical <strong>residuals</strong>, $SSE=\\sum(y_i-\\hat{y}_i)^2$. Squaring treats over- and under-predictions equally and punishes large misses, so the line balances the whole cloud instead of chasing any single point.",
+        "Calculus gives beautifully simple formulas: the slope is $b_1=r(s_y/s_x)=S_{xy}/S_{xx}$ and the intercept is $b_0=\\bar{y}-b_1\\bar{x}$. Because of that second equation, the line always passes through the mean point $(\\bar{x},\\bar{y})$, the center of the cloud. The slope inherits its sign from $r$ and carries units of $y$ per $x$, such as points per hour, while the intercept is the predicted $y$ when $x=0$, meaningful only if zero lies near the data.",
+        "A fitted line is a prediction machine: plug in any $x$ within the observed range and read off $\\hat{y}$. Predicting inside that range is <strong>interpolation</strong> and usually safe; predicting far outside it is <strong>extrapolation</strong> and often wrong, because trends bend, saturate, or stop. A line fit to children aged $2$ to $10$ cannot predict adult heights. Always report the $x$-range your data cover and refuse predictions beyond it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Least-squares slope and intercept",
+        "tex": "$$\\hat{y}=b_0+b_1x,\\qquad b_1=r\\,\\frac{s_y}{s_x}=\\frac{S_{xy}}{S_{xx}},\\qquad b_0=\\bar{y}-b_1\\bar{x}$$",
+        "note": "$\\hat{y}$ is the predicted response, $b_1$ the slope in $y$-units per $x$-unit, $b_0$ the intercept, $r$ the correlation, $s_x$ and $s_y$ the standard deviations, and $(\\bar{x},\\bar{y})$ the mean point the line always passes through."
+      },
+      "figure": { "caption": "Scatterplot of the five study points with the least-squares line y = 44.5 + 4.25x, the mean point (6.0, 70.0) highlighted, and one vertical residual segment showing a 3.5-point prediction error." },
+      "example": {
+        "title": "Predicting scores from study time",
+        "problem": "Use the study data from the last chapter ($S_{xy}=170$, $S_{xx}=40\\,\\text{h}^2$, $\\bar{x}=6.0\\,\\text{h}$, $\\bar{y}=70.0$ points) to find the regression line and predict the score of a student who studies $7.0$ hours.",
+        "steps": [
+          "Slope: $b_1=S_{xy}/S_{xx}=170/40=4.25$ points per hour.",
+          "Intercept: $b_0=\\bar{y}-b_1\\bar{x}=70.0-4.25\\times6.0=70.0-25.5=44.5$ points.",
+          "Line: $\\hat{y}=44.5+4.25x$, passing through $(6.0,70.0)$ as required.",
+          "At $x=7.0\\,\\text{h}$: $\\hat{y}=44.5+4.25\\times7.0=44.5+29.75=74.25$, about $74$ points."
+        ],
+        "result": "$\\hat{y}=44.5+4.25x$; a $7.0$-hour student is predicted to score about $74$ points."
+      },
+      "checks": [
+        { "question": "A regression has $\\bar{x}=10$, $\\bar{y}=30$, and slope $b_1=2$. What is the intercept $b_0$?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "Least squares minimizes the sum of the residuals or the sum of the squared residuals?", "answer": ["squared residuals", "squared", "sum of squared residuals"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: fit the line by hand",
+        "description": "Move the slope and intercept sliders until your line threads the cloud, then compare your guess with the least-squares fit.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Slope guess", "min": -1, "max": 3, "step": 0.1, "value": 1.2, "unit": "y/x" },
+          { "key": "intercept", "label": "Intercept guess", "min": -5, "max": 10, "step": 0.5, "value": 2, "unit": "y" }
+        ]
+      }
+    },
+    {
+      "title": "How Good Is the Fit? R-Squared and Prediction",
+      "paragraphs": [
+        "Any cloud gets a least-squares line, but some lines deserve far more trust than others. The total variation in $y$ is $SST=\\sum(y_i-\\bar{y})^2$, and the line splits it into explained variation $SSR=\\sum(\\hat{y}_i-\\bar{y})^2$ plus leftover <strong>residual variation</strong> $SSE=\\sum(y_i-\\hat{y}_i)^2$, with $SST=SSR+SSE$. A line that hugs the points leaves a tiny $SSE$; a line through a formless cloud leaves nearly all of $SST$ unexplained.",
+        "The <strong>coefficient of determination</strong> $R^2=1-SSE/SST=SSR/SST$ reports the fraction of $y$-variation the line explains, from $0$ (nothing) to $1$ (a perfect fit). In simple linear regression it equals the squared correlation, $R^2=r^2$, so our study data with $r=0.981$ give $R^2=0.963$: about $96\\%$ of score variation is explained by study time. Multiply by $100$ to quote it as a percentage, and remember the rest belongs to other factors and noise.",
+        "A high $R^2$ still does not bless every prediction: the line predicts averages, not individuals, and its uncertainty grows as you move away from $\\bar{x}$. Prediction intervals for a single new observation are always wider than confidence intervals for the mean response at the same $x$. And a strong $R^2$ never proves the model is right, since curves, outliers, and hidden third variables can all inflate or deflate it, which is why residual plots get the final chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · R-squared",
+        "tex": "$$R^2=1-\\frac{SSE}{SST}=\\frac{SSR}{SST},\\qquad R^2=r^2\\ \\text{(simple linear regression)}$$",
+        "note": "$SST$ is the total sum of squares about $\\bar{y}$, $SSE$ the residual sum of squares about the line, $SSR$ the explained sum of squares, and $r$ the Pearson correlation; $R^2$ is the fraction of $y$-variation explained by the regression."
+      },
+      "figure": { "caption": "Decomposition of variation for one study point: the total deviation from the mean splits into an explained segment along the line and a residual segment, with R-squared = 0.963 shown as 96.3 percent explained." },
+      "example": {
+        "title": "How much variation does study time explain?",
+        "problem": "For the study data, $SS_y=SST=750$ points$^2$ and the fitted line is $\\hat{y}=44.5+4.25x$. Compute $SSE$ and $R^2$, and interpret the result.",
+        "steps": [
+          "Predictions: $53.0$, $61.5$, $70.0$, $78.5$, $87.0$ points at $x=2$, $4$, $6$, $8$, $10$ hours.",
+          "Residuals $y-\\hat{y}$: $2.0$, $-1.5$, $0.0$, $-3.5$, $3.0$ points; squaring and summing gives $SSE=4+2.25+0+12.25+9=27.5$ points$^2$.",
+          "$R^2=1-27.5/750=1-0.0367=0.963$, matching $r^2=0.981^2=0.963$.",
+          "About $96.3\\%$ of the variation in exam scores is explained by study time; only $3.7\\%$ remains as residual variation."
+        ],
+        "result": "$SSE=27.5$ points$^2$, $R^2\\approx0.963$: study time explains about $96\\%$ of score variation."
+      },
+      "checks": [
+        { "question": "A regression has $SST=200$ and $SSE=50$ (same squared units). What is $R^2$?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "If $r=0.6$, the regression explains more or less than half the variation in y?", "answer": ["less"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Residuals, Outliers, and Honest Regression",
+      "paragraphs": [
+        "A regression is only as honest as its <strong>residuals</strong>, $e_i=y_i-\\hat{y}_i$, the signed misses the line leaves behind. Plotting residuals against $x$ or against $\\hat{y}$ magnifies flaws the scatterplot hides: a healthy plot is a formless horizontal band around zero, since the least-squares residuals always sum to zero. Any structure in that band is the data telling you the straight-line model is incomplete.",
+        "Learn the three warning shapes. A curve in the residuals means the true relationship bends, so fit a nonlinear model or transform a variable. A <strong>fan shape</strong> widening with $x$ means the scatter grows, violating the constant-spread assumption behind standard errors and intervals. And a lone point far from the band is an <strong>outlier</strong>: check whether it is a recording error, and refit without it to see how much the slope depends on one observation.",
+        "Points far from $\\bar{x}$ carry high <strong>leverage</strong>: they can tilt the whole line, and when they do they are called <strong>influential points</strong>. Always ask whether your conclusion survives their removal. The remaining traps are classic: extrapolating beyond the data, mistaking correlation for causation, and computing $r$ on a restricted range that hides the real association. Plot first, fit second, diagnose with residuals, and report the range, the $R^2$, and the checks you ran."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Residuals",
+        "tex": "$$e_i=y_i-\\hat{y}_i=y_i-(b_0+b_1x_i),\\qquad \\sum_{i=1}^{n}e_i=0$$",
+        "note": "$e_i$ is the residual of observation $i$, the difference between the observed $y_i$ and the fitted value $\\hat{y}_i$; least-squares residuals always sum to zero and a healthy residual plot shows no pattern."
+      },
+      "figure": { "caption": "Two residual plots: a healthy random band around zero on the left and a fan shape widening with x plus one large outlier on the right, each with the zero line drawn." },
+      "example": {
+        "title": "Spotting an influential exam score",
+        "problem": "The study line $\\hat{y}=44.5+4.25x$ predicts scores in points for $x$ in hours. A sixth student reports $12.0$ hours of study but scores only $60$ points. Compute the residual and judge whether the point is an outlier with high leverage.",
+        "steps": [
+          "Predicted score: $\\hat{y}=44.5+4.25\\times12.0=44.5+51.0=95.5$ points.",
+          "Residual: $e=60-95.5=-35.5$ points, more than ten times any original residual (largest was $-3.5$).",
+          "Leverage: $x=12.0\\,\\text{h}$ lies $6.0\\,\\text{h}$ above $\\bar{x}=6.0\\,\\text{h}$, beyond all original data ($2$ to $10\\,\\text{h}$), so leverage is high.",
+          "Verdict: a huge residual plus extreme $x$ makes this point an outlier and almost surely influential; check the record and refit without it."
+        ],
+        "result": "$e=-35.5$ points at $x=12.0\\,\\text{h}$: an outlier with high leverage that must be investigated, not silently kept."
+      },
+      "checks": [
+        { "question": "An observation has $y=20.0$ and fitted value $\\hat{y}=17.5$ (same units). What is its residual?", "answer": 2.5, "placeholder": "Enter a number" },
+        { "question": "A residual plot shows a clear U-shaped curve. Is a straight-line model appropriate: yes or no?", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: signal versus noise",
+        "description": "Fix the slope and crank up the noise to watch the fit collapse as the residuals swallow the line.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "True slope", "min": -1, "max": 3, "step": 0.1, "value": 1.2, "unit": "y/x" },
+          { "key": "noise", "label": "Scatter (noise)", "min": 0, "max": 3, "step": 0.1, "value": 0.5, "unit": "y" }
+        ]
+      }
+    }
+  ]
+}

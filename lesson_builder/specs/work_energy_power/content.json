@@ -1,0 +1,237 @@
+{
+  "slug": "work_energy_power",
+  "title": "Work, Energy & Power",
+  "subtitle": "Master the energy ledger of mechanics: compute work, apply the work-energy theorem, build potential-energy curves, and rate machines by power.",
+  "heroLead": "The Physics of",
+  "overview": "Learn how forces transfer energy in mechanics, why the work-energy theorem shortcuts force problems, and how potential-energy curves reveal stability. Build power estimates for machines and account for friction as thermal energy in every real system.",
+  "sim": {
+    "type": "energy",
+    "title": "Energy Track Lab: ramp, friction and thermal loss",
+    "description": "Change the mass, release height and friction coefficient, then watch kinetic, potential and thermal energy trade places as the block slides.",
+    "config": { "mode": "ramp" },
+    "sliders": [
+      { "key": "mass", "label": "Block mass (m)", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "kg" },
+      { "key": "height", "label": "Release height (h)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "m" },
+      { "key": "mu", "label": "Friction coefficient (µ)", "min": 0, "max": 0.8, "step": 0.05, "value": 0.1, "unit": "ratio" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Work Done by a Force",
+      "paragraphs": [
+        "In physics, <strong>work</strong> is the energy transferred to or from an object when a force acts while the object moves. It is a scalar, measured in joules, where one joule equals one newton-metre. A force only does work when it has a component along the displacement; pushing hard against a wall that never moves transfers no energy at all.",
+        "For a constant force, work equals the product of force and displacement multiplied by the cosine of the angle between them, $W = Fd\\cos\\theta$. The cosine sorts the component of force along the motion: a helper pushing in the direction of travel does positive work, friction pointing backwards does negative work, and a force at $90^\\circ$ does none. Lifting a box at constant speed, your upward force does positive work equal to $mgh$.",
+        "When the force changes along the path, the simple product fails and we add the contributions of many small displacements. In the limit, work becomes the integral $W=\\int F_x\\,dx$, which is the area under a force-versus-position graph. A stretched spring illustrates this: its force grows with extension, so the work you do in stretching it is the triangular area beneath the line, giving $W=\\tfrac12 kx^2$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · work from a constant force",
+        "tex": "$$W = Fd\\cos\\theta$$",
+        "note": "Here $F$ is the constant force, $d$ the displacement magnitude and $\\theta$ the angle between force and displacement; $W$ is measured in joules."
+      },
+      "figure": {
+        "caption": "A crate pulled by a rope at $30^\\circ$: the tension splits into a horizontal component that does work and a vertical component that does none."
+      },
+      "example": {
+        "title": "Pulling a crate with a rope",
+        "problem": "A worker drags a $40\\,\\text{kg}$ crate $12\\,\\text{m}$ across a level floor with a rope that makes $30^\\circ$ above the horizontal. The tension is $150\\,\\text{N}$. How much work does the tension do on the crate?",
+        "steps": [
+          "Identify the constant force, displacement and angle: $F = 150\\,\\text{N}$, $d = 12\\,\\text{m}$ and $\\theta = 30^\\circ$.",
+          "Substitute into $W = Fd\\cos\\theta$: $W = (150)(12)\\cos 30^\\circ$.",
+          "Evaluate the cosine: $\\cos 30^\\circ = 0.866$.",
+          "Multiply: $W = 150 \\times 12 \\times 0.866 = 1558.8\\,\\text{J}$."
+        ],
+        "result": "$W \\approx 1.56 \\times 10^3\\,\\text{J}$, or about $1.6\\,\\text{kJ}$."
+      },
+      "checks": [
+        { "question": "A $60\\,\\text{N}$ force pushes a box $4.0\\,\\text{m}$ in the direction of the force. How much work is done, in joules?", "answer": 240, "placeholder": "Enter a number" },
+        { "question": "A force acts at $90^\\circ$ to an object's displacement. How much work does it do?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Work-Energy Theorem",
+      "paragraphs": [
+        "The <strong>work-energy theorem</strong> states that the net work done on an object equals its change in kinetic energy, $W_{\\text{net}} = \\Delta K$. The theorem follows directly from Newton's second law combined with constant-acceleration kinematics, but it holds for varying forces too. It converts a force problem into an energy ledger: add the work from every force, then compare with the before-and-after kinetic energies.",
+        "Each force contributes its own signed work. The normal force and gravity on a horizontal floor usually do zero work because they are perpendicular to motion, while kinetic friction removes energy and reduces $K$. If the net work is positive, the object speeds up; if negative, it slows down; if zero, its speed stays the same even though its velocity direction may change.",
+        "The theorem is especially useful when forces vary or when details of the path are complicated, because only the net work and the endpoint speeds matter. For a crate sliding down a rough ramp, compute the work from gravity and friction separately, add them, and set the total equal to $\\tfrac12 m v_f^2 - \\tfrac12 m v_i^2$. This approach often avoids finding accelerations and times altogether."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · net work changes kinetic energy",
+        "tex": "$$W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2$$",
+        "note": "$W_{\\text{net}}$ is the sum of the work done by all forces, $m$ is the mass, and $u$ and $v$ are the initial and final speeds; $K$ is kinetic energy in joules."
+      },
+      "figure": {
+        "caption": "Work-energy bar chart: $60\\,\\text{kJ}$ of initial kinetic energy plus $315\\,\\text{kJ}$ of net work gives $375\\,\\text{kJ}$ of final kinetic energy for the car in the example."
+      },
+      "example": {
+        "title": "Boosting a car's speed",
+        "problem": "A $1200\\,\\text{kg}$ car accelerates along a straight road from $10\\,\\text{m/s}$ to $25\\,\\text{m/s}$. Ignoring air resistance, what is the net work done on the car?",
+        "steps": [
+          "Find the initial kinetic energy: $K_i = \\tfrac12(1200)(10)^2 = 60{,}000\\,\\text{J}$.",
+          "Find the final kinetic energy: $K_f = \\tfrac12(1200)(25)^2 = 375{,}000\\,\\text{J}$.",
+          "Apply the work-energy theorem: $W_{\\text{net}} = K_f - K_i = 375{,}000 - 60{,}000$.",
+          "Subtract: $W_{\\text{net}} = 315{,}000\\,\\text{J}$."
+        ],
+        "result": "$W_{\\text{net}} = 3.15 \\times 10^5\\,\\text{J} = 315\\,\\text{kJ}$."
+      },
+      "checks": [
+        { "question": "A $2.0\\,\\text{kg}$ object starts from rest and reaches $6.0\\,\\text{m/s}$. What net work was done on it, in joules?", "answer": 36, "placeholder": "Enter a number" },
+        { "question": "The net work done on an object equals its change in which quantity?", "answer": ["kinetic energy", "kinetic"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "forces",
+        "title": "Mini Experiment: work on an incline",
+        "description": "Change the mass and slope to watch the gravitational work feed the block's kinetic energy.",
+        "config": { "mode": "incline" },
+        "sliders": [
+          { "key": "mass", "label": "Block mass", "min": 1, "max": 20, "step": 1, "value": 5, "unit": "kg" },
+          { "key": "angle", "label": "Incline angle", "min": 5, "max": 60, "step": 1, "value": 30, "unit": "°" }
+        ]
+      }
+    },
+    {
+      "title": "Conservative Forces and Potential Energy",
+      "paragraphs": [
+        "A <strong>conservative force</strong> is one for which the work between two points does not depend on the path taken. Gravity and the ideal spring force are conservative, so we can assign each configuration a <strong>potential energy</strong> $U$ and write the work done by that force as $W = -\\Delta U$. Friction is not conservative: its work depends on distance travelled, and no single potential energy function can describe it.",
+        "For a mass near Earth's surface, gravitational potential energy is $U_g = mgh$, measured from a chosen reference height. The choice of zero is arbitrary, but once made it must be used consistently. For a spring obeying Hooke's law, the stored energy is $U_s = \\tfrac12 kx^2$, where $x$ is the extension from equilibrium and $k$ is the spring constant.",
+        "With only conservative forces acting, the <strong>mechanical energy</strong> $E = K + U$ stays constant. A ball dropped from rest trades $mgh$ of potential energy for $\\tfrac12 mv^2$ of kinetic energy, and its speed at the bottom is $\\sqrt{2gh}$ regardless of mass. This conservation law lets us skip force calculations and compare energies at two convenient points."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · gravitational and elastic potential energy",
+        "tex": "$$U_g = mgh, \\qquad U_s = \\tfrac{1}{2}kx^2$$",
+        "note": "$m$ is mass, $g$ the gravitational field strength, $h$ the height above the reference level, $k$ the spring constant and $x$ the extension from equilibrium."
+      },
+      "figure": {
+        "caption": "A frictionless hill track: a $500\\,\\text{kg}$ cart holds $98\\,\\text{kJ}$ of potential energy at $20\\,\\text{m}$, $58.9\\,\\text{kJ}$ at $12\\,\\text{m}$, and only $24.5\\,\\text{kJ}$ at $5\\,\\text{m}$ as kinetic energy grows."
+      },
+      "example": {
+        "title": "Dropping a ball from a shelf",
+        "problem": "A $0.50\\,\\text{kg}$ ball is held $2.4\\,\\text{m}$ above the floor and released from rest. Using $g = 9.81\\,\\text{m/s}^2$ and ignoring air resistance, find its gravitational potential energy relative to the floor and its speed just before impact.",
+        "steps": [
+          "Calculate the stored energy: $U_g = mgh = (0.50)(9.81)(2.4) = 11.77\\,\\text{J}$.",
+          "Mechanical energy is conserved, so all of it becomes kinetic energy at the floor: $\\tfrac12 mv^2 = 11.77\\,\\text{J}$.",
+          "Solve for speed: $v = \\sqrt{2gh} = \\sqrt{2(9.81)(2.4)}$.",
+          "Evaluate: $v = \\sqrt{47.09} = 6.86\\,\\text{m/s}$."
+        ],
+        "result": "$U_g \\approx 11.8\\,\\text{J}$ and $v \\approx 6.9\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "A $2.0\\,\\text{kg}$ book sits on a shelf $1.5\\,\\text{m}$ above the floor. What is its gravitational potential energy relative to the floor, in joules? Use $g = 9.81\\,\\text{m/s}^2$.", "answer": 29.4, "placeholder": "Enter a number" },
+        { "question": "Friction depends on the path taken, so it is which kind of force?", "answer": ["nonconservative", "non-conservative", "dissipative"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Power",
+      "paragraphs": [
+        "<strong>Power</strong> is the rate at which work is done or energy is transferred. The average power is work divided by the time interval, $P = W/t$, and the SI unit is the watt, where one watt equals one joule per second. A $100\\,\\text{W}$ lamp converts $100\\,\\text{J}$ of electrical energy every second, while a $2\\,\\text{kW}$ kettle converts energy twenty times faster.",
+        "Instantaneous power uses the rate at that moment and can be written $P = Fv\\cos\\theta$ for a force moving an object at speed $v$. Doubling the speed of a car at constant driving force doubles the power needed, but the drag force itself grows with speed, so the required power rises even faster on a real road. This is why high-speed travel is so fuel-hungry.",
+        "The <strong>efficiency</strong> of a device is the useful output power divided by the total input power, expressed as a fraction or percentage. A motor drawing $2.0\\,\\text{kW}$ and delivering $1.5\\,\\text{kW}$ of mechanical power is 75 percent efficient; the rest becomes thermal energy in windings and bearings. Power ratings and efficiency together determine the energy bill, because energy is power multiplied by time."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · average and instantaneous power",
+        "tex": "$$P = \\frac{W}{t} = Fv\\cos\\theta$$",
+        "note": "$W$ is work, $t$ is elapsed time, $F$ the force, $v$ the speed and $\\theta$ the angle between force and velocity; $P$ is measured in watts."
+      },
+      "figure": {
+        "caption": "Power versus speed for a constant $400\\,\\text{N}$ driving force: $P = Fv$ rises linearly, reaching $800\\,\\text{W}$ at $2.0\\,\\text{m/s}$ and $1200\\,\\text{W}$ at $3.0\\,\\text{m/s}$."
+      },
+      "example": {
+        "title": "Power of a climbing hiker",
+        "problem": "A $70\\,\\text{kg}$ hiker climbs a vertical height of $500\\,\\text{m}$ in $1.5\\,\\text{h}$. Taking $g = 9.81\\,\\text{m/s}^2$, estimate her average useful power output.",
+        "steps": [
+          "Convert the time: $t = 1.5\\,\\text{h} = 1.5 \\times 3600 = 5400\\,\\text{s}$.",
+          "Work done against gravity: $W = mgh = (70)(9.81)(500) = 343{,}350\\,\\text{J}$.",
+          "Average power: $P = W/t = 343{,}350/5400$.",
+          "Evaluate: $P \\approx 63.6\\,\\text{W}$."
+        ],
+        "result": "$P \\approx 64\\,\\text{W}$."
+      },
+      "checks": [
+        { "question": "A motor does $3000\\,\\text{J}$ of work in $6.0\\,\\text{s}$. What is its average power, in watts?", "answer": 500, "placeholder": "Enter a number" },
+        { "question": "Power measures the rate of transferring which quantity?", "answer": ["energy", "work"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "energy",
+        "title": "Mini Experiment: power to lift",
+        "description": "Adjust the load and lift height to see how raising a mass through a greater height demands more work and power.",
+        "config": { "mode": "power" },
+        "sliders": [
+          { "key": "mass", "label": "Load mass", "min": 10, "max": 100, "step": 5, "value": 50, "unit": "kg" },
+          { "key": "height", "label": "Lift height", "min": 1, "max": 10, "step": 0.5, "value": 3, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Energy Diagrams",
+      "paragraphs": [
+        "An <strong>energy diagram</strong> plots potential energy $U$ against position, turning the shape of a force into a picture. The force is the negative slope of the curve, $F_x = -dU/dx$, so a descending slope pushes the object in the $+x$ direction. At points where the slope is zero the force vanishes, and these positions are <strong>equilibrium</strong> points.",
+        "A horizontal line drawn at the total energy $E$ intersects the curve at the <strong>turning points</strong>, where all energy is potential and the object momentarily stops. Between two turning points the motion is bound, oscillating back and forth in a potential well. Above the curve the kinetic energy is positive; below the curve no physical motion exists because kinetic energy cannot be negative.",
+        "Curve shape classifies equilibrium. A local minimum is a stable equilibrium: a small push produces a restoring force, as at the bottom of a valley. A local maximum is unstable, because a small displacement lets the object slide away. Flat regions are neutral equilibria, and the curvature at the minimum sets the small-oscillation frequency."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · force from a potential energy curve",
+        "tex": "$$F_x = -\\frac{dU}{dx}$$",
+        "note": "$U$ is the potential energy as a function of position $x$; the force points downhill, opposite the slope of the energy curve."
+      },
+      "figure": {
+        "caption": "Energy diagram for $U(x)=3x^2-12x+5$: the curve bottoms out at $x=2\\,\\text{m}$ and $U=-7\\,\\text{J}$, a stable equilibrium where the force is zero."
+      },
+      "example": {
+        "title": "Locating a stable equilibrium",
+        "problem": "A particle moves in the potential $U(x) = 3x^2 - 12x + 5$ joules, with $x$ in metres. Find the equilibrium position and determine whether it is stable.",
+        "steps": [
+          "Differentiate: $dU/dx = 6x - 12$.",
+          "Set the slope to zero: $6x - 12 = 0$, so $x = 2.0\\,\\text{m}$.",
+          "Evaluate the potential there: $U(2) = 3(4) - 12(2) + 5 = -7\\,\\text{J}$.",
+          "Check curvature: $d^2U/dx^2 = 6 > 0$, so the curve opens upward and the point is a minimum."
+        ],
+        "result": "The equilibrium is at $x = 2.0\\,\\text{m}$ with $U = -7\\,\\text{J}$, and it is stable."
+      },
+      "checks": [
+        { "question": "For $U(x) = 2x^2 - 8x$ joules, at what position $x$, in metres, is the force zero?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "At a local maximum of an energy curve, the equilibrium is which kind?", "answer": ["unstable"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Energy Accounting with Friction",
+      "paragraphs": [
+        "Real systems lose mechanical energy to <strong>thermal energy</strong> through friction and drag. Kinetic friction of magnitude $f_k$ acting over a distance $d$ transfers energy $f_k d$ into the surfaces, raising their temperature. This energy is not destroyed: it spreads into microscopic motion of atoms, so the total energy of the universe is still conserved even though the mechanical part shrinks.",
+        "We account for dissipation by writing $K_i + U_i = K_f + U_f + f_k d$ for a block sliding without other external work. Unlike gravity, friction's work depends on the path length, so a longer route removes more energy and leaves less kinetic energy at the bottom. The <strong>energy audit</strong> must include every force that acts along the motion.",
+        "Efficiency connects this bookkeeping to engineering. Engines convert chemical or electrical energy into work, and the rejected thermal energy limits efficiency; no real machine reaches 100 percent. A power station rated at $600\\,\\text{MW}$ of thermal input and $240\\,\\text{MW}$ of electrical output is 40 percent efficient, with the remaining $360\\,\\text{MW}$ carried away as heat by cooling water and exhaust."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · mechanical energy with friction",
+        "tex": "$$K_i + U_i = K_f + U_f + f_k d$$",
+        "note": "$K$ and $U$ are kinetic and potential energy, $f_k$ the kinetic friction magnitude and $d$ the sliding distance; the rightmost term is the thermal energy generated."
+      },
+      "figure": {
+        "caption": "Energy flow for a $5.0\\,\\text{kg}$ block sliding down the rough ramp: $98\\,\\text{J}$ of initial potential energy splits into $42\\,\\text{J}$ of thermal energy and $56\\,\\text{J}$ of kinetic energy."
+      },
+      "example": {
+        "title": "Block sliding down a rough ramp",
+        "problem": "A $5.0\\,\\text{kg}$ block starts from rest and slides $4.0\\,\\text{m}$ down a ramp inclined at $30^\\circ$. The coefficient of kinetic friction is $0.25$. Find the thermal energy generated and the block's speed at the bottom. Use $g = 9.81\\,\\text{m/s}^2$.",
+        "steps": [
+          "Height drop: $h = (4.0)\\sin 30^\\circ = 2.0\\,\\text{m}$, so $U_i = mgh = (5.0)(9.81)(2.0) = 98.1\\,\\text{J}$.",
+          "Friction magnitude: $f_k = \\mu_k mg\\cos 30^\\circ = (0.25)(5.0)(9.81)(0.866) = 10.6\\,\\text{N}$.",
+          "Thermal energy: $E_{\\text{th}} = f_k d = (10.6)(4.0) = 42.5\\,\\text{J}$.",
+          "Remaining kinetic energy: $K_f = 98.1 - 42.5 = 55.6\\,\\text{J}$.",
+          "Speed: $v = \\sqrt{2K_f/m} = \\sqrt{2(55.6)/5.0} = \\sqrt{22.2} = 4.7\\,\\text{m/s}$."
+        ],
+        "result": "About $42.5\\,\\text{J}$ becomes thermal energy, and $v \\approx 4.7\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "A $10\\,\\text{kg}$ crate slides $5.0\\,\\text{m}$ while kinetic friction has magnitude $20\\,\\text{N}$. How much thermal energy is generated, in joules?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Kinetic friction converts mechanical energy mainly into which form?", "answer": ["thermal energy", "thermal", "heat"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: damping drains energy",
+        "description": "Adjust the amplitude and damping to watch a spring oscillator lose mechanical energy to thermal energy.",
+        "config": { "mode": "energy" },
+        "sliders": [
+          { "key": "amplitude", "label": "Initial amplitude", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+          { "key": "damping", "label": "Damping ratio", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "ratio" }
+        ]
+      }
+    }
+  ]
+}
