@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 app = FastAPI(
     title="Anthocyan AI Web Service",
     description="A Python FastAPI backend serving Anthocyan AI static files and API integrations.",
-    version="8.0"
+    version="8.1"
 )
 
 # Enable CORS for local development
@@ -33,7 +33,7 @@ async def get_info():
     return {
         "workspace": "Anthocyan AI",
         "html_pages_available": sorted(html_files),
-        "active_version": "8.0"
+        "active_version": "8.1"
     }
 
 # Mock API for querying local orbital mechanics rules (based on knowledge_base.js)
@@ -66,17 +66,17 @@ async def query_knowledge_base(q: str):
 # first-time visitors get the homepage. Direct links are unaffected.
 @app.get("/")
 async def root(request: Request):
-    """Serve 8.0.html to returning visitors, about.html to first-timers."""
+    """Serve 8.1.html to returning visitors, about.html to first-timers."""
     returning = request.cookies.get("anthocyan_returning") == "1"
-    if returning and os.path.exists("8.0.html"):
-        return FileResponse("8.0.html")
+    if returning and os.path.exists("8.1.html"):
+        return FileResponse("8.1.html")
     if os.path.exists("about.html"):
         return FileResponse("about.html")
-    elif os.path.exists("8.0.html"):
-        return FileResponse("8.0.html")
+    elif os.path.exists("8.1.html"):
+        return FileResponse("8.1.html")
     return {"message": "Welcome to Anthocyan AI. No entry pages found."}
 
-# Mount static files to serve 8.0.html, about.html, lessons.html, assets, sw.js, manifest.json, etc.
+# Mount static files to serve 8.1.html, about.html, lessons.html, assets, sw.js, manifest.json, etc.
 app.mount("/", StaticFiles(directory=".", html=True), name="static")
 
 if __name__ == "__main__":
