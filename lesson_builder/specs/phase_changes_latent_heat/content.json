@@ -1,222 +1,282 @@
 {
   "slug": "phase_changes_latent_heat",
-  "title": "Phase Changes & Latent Heat",
-  "subtitle": "Master heating curves, phase diagrams, and the Clausius-Clapeyron equation to predict melting, boiling, and supercritical behavior from energy and pressure.",
+  "title": "Phase Changes and Latent Heat",
+  "subtitle": "Follow energy through melting, boiling, and condensation as you read heating curves, phase diagrams, and the Clausius-Clapeyron relation.",
   "heroLead": "The Physics of",
-  "overview": "Why does boiling water stay at 100 °C while you keep heating it? This lesson explains latent heat, heating curves, and calorimetry, reads pressure-temperature phase diagrams, derives the Clausius-Clapeyron relation for boiling and melting curves, explores supercooling and nucleation, and ends at the critical point where liquid and vapor become one fluid.",
+  "overview": "From ice cubes to supercritical steam, this lesson traces every phase boundary with heating curves and pressure-temperature diagrams. You will compute latent-heat energy flows, apply Clausius-Clapeyron to vapor pressure, locate triple and critical points, and explain supercooling in clouds and laboratories.",
   "sim": {
     "type": "thermo",
-    "title": "Phase Lab: Boiling, Pressure, and the Dome",
-    "description": "Raise the boiler temperature and compression ratio to cross the liquid-vapor dome and watch the boiling point and latent heat respond.",
+    "title": "Heating Lab: Melting and Boiling",
+    "description": "Raise the heater temperature and lower the surroundings, then watch the sample melt, boil, and ride through its plateaus.",
     "config": { "mode": "pv" },
     "sliders": [
-      { "key": "Th", "label": "Boiler temperature (Th)", "min": 300, "max": 800, "step": 10, "value": 600, "unit": "K" },
-      { "key": "Tc", "label": "Condenser temperature (Tc)", "min": 200, "max": 500, "step": 10, "value": 300, "unit": "K" },
-      { "key": "ratio", "label": "Compression ratio", "min": 2, "max": 16, "step": 0.5, "value": 8, "unit": ":1" }
+      { "key": "Th", "label": "Heater temperature", "min": 250, "max": 600, "step": 5, "value": 450, "unit": "K" },
+      { "key": "Tc", "label": "Surroundings temperature", "min": 200, "max": 350, "step": 5, "value": 273, "unit": "K" },
+      { "key": "entropy", "label": "Sample disorder factor", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" }
     ]
   },
   "chapters": [
     {
-      "title": "Sensible Heat, Latent Heat, and the Heating Curve",
+      "title": "Phases and the Molecular Picture",
       "paragraphs": [
-        "Matter on Earth appears as solid, liquid, or gas, and heating or cooling can convert one phase into another. Warming a solid usually raises its temperature through <strong>sensible heat</strong>, $Q = mc\\Delta T$, where $m$ is mass, $c$ is specific heat, and $\\Delta T$ is the temperature change. But at the melting or boiling point added heat stops raising the temperature and instead breaks the bonds that hold the old phase together.",
-        "A <strong>heating curve</strong> plots temperature against heat added and makes this pattern visible as alternating slopes and plateaus. For ice starting at $-20\\,^{\\circ}\\text{C}$, the temperature climbs to $0\\,^{\\circ}\\text{C}$, stalls while the ice melts, climbs again to $100\\,^{\\circ}\\text{C}$, stalls while the water boils, then climbs as steam. Each flat segment is a phase change happening at constant temperature while heat flows in.",
-        "Microscopically, sensible heat raises the average kinetic energy of molecules while <strong>latent heat</strong> pays the potential-energy cost of pulling them apart. That is why the plateaus exist: the thermometer reads kinetic energy, which waits while bonds break. For water the latent heat of vaporization ($2\\,260\\,\\text{kJ/kg}$) is almost seven times the latent heat of fusion ($334\\,\\text{kJ/kg}$), because boiling separates molecules completely while melting only loosens them."
+        "A <strong>phase</strong> is a region of matter whose physical properties, such as density and structure, are essentially uniform throughout. In a solid, molecules are locked into a vibrating lattice with fixed neighbors and a definite shape. In a liquid, molecules stay in close contact but slide freely past one another, so the fluid keeps its volume yet takes the shape of its container. In a gas, molecules fly almost independently with large separations, filling whatever vessel holds them.",
+        "Temperature measures the average translational kinetic energy of these molecules through $E_k = 3k_BT/2$ for an ideal gas, where $k_B$ is the Boltzmann constant. Heating a solid makes its molecules vibrate more violently until some break free of their lattice sites and the solid begins to melt. Cooling reverses the story: slower molecules stick together, so vapor condenses and liquid freezes once attractions overwhelm thermal motion.",
+        "Pressure joins temperature as the second great control knob of phase behavior. Squeezing a gas forces molecules closer together until attractions can grab hold and liquefaction begins, which is why high-pressure cylinders store gases as liquids. Density jumps mark most transitions: liquid water near $1000\\,\\text{kg/m}^3$ becomes steam nearly two thousand times less dense, while the unusual expansion of ice below $4^\\circ\\text{C}$ lets lakes freeze from the top down."
       ],
       "formula": {
-        "heading": "KEY RELATION · Sensible and latent heat",
-        "tex": "$$Q = mc\\Delta T \\;\\; \\text{(sensible)}, \\qquad Q = mL \\;\\; \\text{(latent)}$$",
-        "note": "$m$ is mass, $c$ the specific heat of the current phase, $\\Delta T$ the temperature change, and $L$ the specific latent heat ($L_f$ for fusion, $L_v$ for vaporization)."
+        "heading": "KEY RELATION - molecular kinetic energy",
+        "tex": "$$E_k = \\frac{3}{2} k_B T$$",
+        "note": "Ek is the average translational kinetic energy per molecule, kB = 1.38e-23 J/K is the Boltzmann constant, and T is the absolute temperature in kelvin."
       },
-      "figure": { "caption": "Heating curve of 1.0 kg of water from ice at -20 °C to steam: temperature climbs along three sloped segments and stalls at 0 °C while 334 kJ melts the ice and at 100 °C while 2,260 kJ boils the water." },
+      "figure": { "caption": "Molecular arrangements in solid, liquid, and gas with density and motion arrows for each phase." },
       "example": {
-        "title": "Heating ice into warm water",
-        "problem": "How much heat is needed to convert $0.20\\,\\text{kg}$ of ice at $-10\\,^{\\circ}\\text{C}$ into liquid water at $30\\,^{\\circ}\\text{C}$ at 1 atm? Use $c_{\\text{ice}} = 2\\,100\\,\\text{J/(kg·K)}$, $L_f = 334\\,\\text{kJ/kg}$, and $c_{\\text{water}} = 4\\,186\\,\\text{J/(kg·K)}$.",
+        "title": "Kinetic energy at room temperature",
+        "problem": "Estimate the average translational kinetic energy of one air molecule at $T = 300\\,\\text{K}$ using $k_B = 1.38 \\times 10^{-23}\\,\\text{J/K}$.",
         "steps": [
-          "Warm the ice to the melting point: $Q_1 = mc_{\\text{ice}}\\Delta T = (0.20)(2\\,100)(10) = 4\\,200\\,\\text{J}$.",
-          "Melt it at $0\\,^{\\circ}\\text{C}$: $Q_2 = mL_f = (0.20)(334\\,000) = 66\\,800\\,\\text{J}$.",
-          "Warm the meltwater: $Q_3 = mc_{\\text{water}}\\Delta T = (0.20)(4\\,186)(30) = 25\\,116\\,\\text{J}$.",
-          "Add all three stages: $Q = Q_1 + Q_2 + Q_3 = 4\\,200 + 66\\,800 + 25\\,116 = 96\\,116\\,\\text{J} \\approx 96\\,\\text{kJ}$."
+          "Insert the numbers: $E_k = 1.5 \\times (1.38 \\times 10^{-23}) \\times 300$.",
+          "Multiply $1.38 \\times 10^{-23} \\times 300 = 4.14 \\times 10^{-21}\\,\\text{J}$.",
+          "Multiply by $3/2$: $E_k = 6.21 \\times 10^{-21}\\,\\text{J}$."
         ],
-        "result": "$Q \\approx 96\\,\\text{kJ}$, about two-thirds of it latent heat."
+        "result": "$E_k = 6.21 \\times 10^{-21}\\,\\text{J}$ per molecule."
       },
       "checks": [
-        { "question": "How much energy in kJ is needed to melt $0.25\\,\\text{kg}$ of ice at $0\\,^{\\circ}\\text{C}$? Use $L_f = 334\\,\\text{kJ/kg}$.", "answer": 83.5, "placeholder": "Enter a number" },
-        { "question": "While pure ice melts steadily at 1 atm, which quantity stays constant: temperature or heat flow?", "answer": ["temperature"], "placeholder": "Enter a keyword" }
+        { "question": "How many times denser is liquid water (~1000 kg/m3) than steam (~0.6 kg/m3)? Round to the nearest hundred.", "answer": 1700, "placeholder": "Enter a number" },
+        { "question": "What term names a region of matter with uniform physical properties throughout?", "answer": ["phase"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Latent Heats and Calorimetry",
+      "title": "Heating Curves and Sensible Heat",
       "paragraphs": [
-        "Calorimetry applies energy conservation to heat exchanges inside an insulated container, where the <strong>first law</strong> reduces to the statement that all heat flows sum to zero, $\\sum Q_i = 0$. Each term is either sensible, $Q = mc(T_f - T_i)$, with its sign set by warming or cooling, or latent, $Q = \\pm mL$, positive when the sample absorbs heat. Writing one term per sample and per stage turns any mixture problem into algebra.",
-        "The numbers explain why steam and ice dominate heating and cooling. Water has $L_f = 334\\,\\text{kJ/kg}$ and $L_v = 2\\,260\\,\\text{kJ/kg}$, so condensing $1\\,\\text{kg}$ of steam releases about five times the energy freed by cooling the same mass of water from boiling to freezing. Vaporization costs far more than fusion because boiling breaks nearly every intermolecular bond while melting only disorders the lattice. Ethanol, with $L_v = 841\\,\\text{kJ/kg}$, evaporates far more cheaply, which is why alcohol splashed on skin feels cold.",
-        "The standard method is to guess the final state, write the balance, then check the guess for consistency. Assume, for example, that all the ice melts and the equilibrium temperature lands between the plateaus; if the computed $T_f$ comes out below $0\\,^{\\circ}\\text{C}$ or above $100\\,^{\\circ}\\text{C}$, the guess was wrong and some sample never finished its transition. Final states cling to $0\\,^{\\circ}\\text{C}$ or $100\\,^{\\circ}\\text{C}$ whenever latent heat is still being exchanged, because a coexisting mixture cannot change temperature until one phase is gone."
+        "A <strong>heating curve</strong> plots temperature against the heat added to a sample, and its shape tells the whole thermal story at a glance. Sloped sections show <strong>sensible heat</strong>, energy that raises temperature while the phase stays fixed, with steeper slopes for substances of lower specific heat. Flat sections, called plateaus, show energy flowing in with no temperature change at all, and those plateaus are the signature of a phase change in progress.",
+        "The energy of any sloped section follows $Q = mc\\Delta T$, where $m$ is mass, $c$ the specific heat capacity, and $\\Delta T$ the temperature change. Liquid water has an unusually large $c = 4186\\,\\text{J/(kg K)}$, so oceans and radiators store enormous energy per degree. Aluminum, with $c$ near $900\\,\\text{J/(kg K)}$, heats roughly four times faster per kilogram, which is why thin pans respond so quickly on a stove.",
+        "Reading a full curve from ice to steam reveals five stages: warming ice, melting, warming water, boiling, and warming steam. The boiling plateau is far longer than the melting plateau because vaporization demands far more energy per kilogram than fusion. Calorimetry experiments exploit exactly this bookkeeping, balancing heat lost by one body against heat gained by another to solve for unknown masses or specific heats."
       ],
       "formula": {
-        "heading": "KEY RELATION · Calorimetry energy balance",
-        "tex": "$$\\sum_i Q_i = 0, \\qquad Q = mc(T_f - T_i) \\;\\; \\text{or} \\;\\; Q = \\pm mL$$",
-        "note": "The sum runs over every sample and every stage, $T_f$ is the common final temperature, and the latent term takes a plus sign when the sample melts or vaporizes and a minus sign when it freezes or condenses."
+        "heading": "KEY RELATION - sensible heat",
+        "tex": "$$Q = mc\\Delta T$$",
+        "note": "Q is the heat added in joules, m the mass in kg, c the specific heat capacity in J/(kg K), and Delta-T the temperature change in kelvin."
       },
-      "figure": { "caption": "Calorimetry balance for 0.10 kg of ice at 0 °C mixed with 0.40 kg of water at 50 °C: the hot water loses 43.5 kJ while melting absorbs 33.4 kJ and warming the meltwater absorbs 10.1 kJ, leaving the mixture at 24 °C." },
+      "figure": { "caption": "A heating curve from ice to steam showing sloped sensible-heat sections and flat melting and boiling plateaus." },
       "example": {
-        "title": "Ice water equilibrium",
-        "problem": "A well insulated cup holds $0.40\\,\\text{kg}$ of water at $50\\,^{\\circ}\\text{C}$. A $0.10\\,\\text{kg}$ block of ice at $0\\,^{\\circ}\\text{C}$ is added. Find the final equilibrium temperature. Use $L_f = 334\\,\\text{kJ/kg}$ and $c = 4\\,186\\,\\text{J/(kg·K)}$.",
+        "title": "Warming two kilograms of water",
+        "problem": "How much heat warms $2.0\\,\\text{kg}$ of liquid water from $20^\\circ\\text{C}$ to $80^\\circ\\text{C}$ with $c = 4186\\,\\text{J/(kg K)}$?",
         "steps": [
-          "Energy to melt all the ice: $Q_{\\text{melt}} = (0.10)(334\\,000) = 33\\,400\\,\\text{J}$.",
-          "The most the hot water can supply, cooling to $0\\,^{\\circ}\\text{C}$, is $(0.40)(4\\,186)(50) = 83\\,720\\,\\text{J}$, which exceeds the melting cost, so all the ice melts and $T_f > 0\\,^{\\circ}\\text{C}$.",
-          "Balance heat gained against heat lost: $33\\,400 + (0.10)(4\\,186)T_f = (0.40)(4\\,186)(50 - T_f)$.",
-          "$33\\,400 + 418.6\\,T_f = 83\\,720 - 1\\,674.4\\,T_f$, so $2\\,093\\,T_f = 50\\,320$ and $T_f = 24.0\\,^{\\circ}\\text{C}$."
+          "Temperature change $\\Delta T = 80 - 20 = 60\\,\\text{K}$.",
+          "Apply $Q = mc\\Delta T = 2.0 \\times 4186 \\times 60$.",
+          "Compute $2.0 \\times 4186 = 8372$, then $8372 \\times 60 = 502320\\,\\text{J}$."
         ],
-        "result": "$T_f \\approx 24\\,^{\\circ}\\text{C}$, between the two plateaus as assumed."
+        "result": "$Q = 5.02 \\times 10^5\\,\\text{J}$ (about $502\\,\\text{kJ}$)."
       },
       "checks": [
-        { "question": "How much energy in kJ is needed to vaporize $0.050\\,\\text{kg}$ of water at $100\\,^{\\circ}\\text{C}$? Use $L_v = 2\\,260\\,\\text{kJ/kg}$.", "answer": 113, "placeholder": "Enter a number" },
-        { "question": "In an insulated container the algebraic sum of all heat flows equals what number?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+        { "question": "Warming 2.0 kg of water by 60 K with c = 4186 J/(kg K) needs how many joules? Give the nearest whole joule.", "answer": 502320, "placeholder": "Enter a number" },
+        { "question": "What adjective describes heat that changes temperature without changing phase?", "answer": ["sensible"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
-        "type": "gas",
-        "title": "Mini Experiment: heating through a plateau",
-        "description": "Raise the temperature past the melting and boiling points and add particles to see the total latent heat grow while the plateau temperatures stay fixed.",
-        "config": { "mode": "kinetic" },
+        "type": "thermo",
+        "title": "Mini Experiment: slope versus plateau",
+        "description": "Change the heater setting and watch sloped warming sections alternate with flat phase-change plateaus.",
+        "config": { "mode": "pv" },
         "sliders": [
-          { "key": "temperature", "label": "Temperature (T)", "min": 250, "max": 450, "step": 5, "value": 300, "unit": "K" },
-          { "key": "particles", "label": "Particle count (N)", "min": 20, "max": 300, "step": 10, "value": 120, "unit": "particles" }
+          { "key": "Th", "label": "Heater temperature", "min": 250, "max": 600, "step": 5, "value": 450, "unit": "K" },
+          { "key": "Tc", "label": "Surroundings temperature", "min": 200, "max": 350, "step": 5, "value": 273, "unit": "K" }
         ]
       }
     },
     {
-      "title": "Reading a Pressure-Temperature Phase Diagram",
+      "title": "Latent Heat of Fusion",
       "paragraphs": [
-        "A <strong>phase diagram</strong> maps which phase is stable at each pressure and temperature, with regions of solid, liquid, and vapor separated by coexistence curves. Along any curve two phases sit in equilibrium; crossing it by heating, cooling, compressing, or expanding converts one phase into the other. The vaporization curve ends at the critical point, while the fusion and sublimation curves meet it at the triple point where all three phases coexist.",
-        "Water and carbon dioxide show how different the same map can look. Water has a triple point near $0\\,^{\\circ}\\text{C}$ at a pressure under one hundredth of an atmosphere, with a fusion curve that leans left, toward lower temperature at higher pressure, because ice is less dense than liquid water. Carbon dioxide has its triple point near $-57\\,^{\\circ}\\text{C}$ at about $5\\,\\text{atm}$, above atmospheric pressure, so dry ice at 1 atm crosses directly from solid to vapor and never forms a liquid.",
-        "Paths across the diagram predict everyday processes. Heating at 1 atm moves horizontally and crosses the fusion curve at the <strong>normal melting point</strong> and the vaporization curve at the <strong>normal boiling point</strong>, $0\\,^{\\circ}\\text{C}$ and $100\\,^{\\circ}\\text{C}$ for water. Squeezing a vapor at constant temperature moves vertically and liquefies it, but only below the critical temperature; above it no pressure can force a distinct liquid to appear."
+        "The <strong>latent heat of fusion</strong> $L_f$ is the energy per kilogram needed to melt a solid at its melting point with no temperature change. For ice at $0^\\circ\\text{C}$, $L_f = 334\\,\\text{kJ/kg}$, so melting one kilogram of ice absorbs as much energy as warming that kilogram of water by about $80\\,\\text{K}$. At the molecular level this energy breaks lattice bonds rather than speeding molecules, which is why the thermometer stands still while ice cubes shrink.",
+        "Freezing releases exactly the same energy in reverse, and that symmetry protects orchards and roads alike. Farmers spray crops with water before a frost because each freezing gram surrenders $334\\,\\text{J}$, holding blossoms near $0^\\circ\\text{C}$ through the night. The total energy for melting mass $m$ is $Q = mL_f$, and calorimetry problems chain this term with sensible-heat terms as the sample warms, melts, then warms again.",
+        "Different solids span an enormous range of fusion energies because their bonding differs so greatly. Lead melts for only $23\\,\\text{kJ/kg}$ thanks to weak metallic bonding, while the strong hydrogen-bond network of ice demands far more. Alloys complicate the picture with melting ranges instead of single points, freezing first into a slush of crystals plus liquid that engineers read from binary phase diagrams."
       ],
       "formula": {
-        "heading": "KEY RELATION · Gibbs phase rule",
-        "tex": "$$F = C - P + 2$$",
-        "note": "$C$ is the number of components, $P$ the number of coexisting phases, and $F$ the degrees of freedom; for pure water a single phase has $F = 2$, a coexistence curve has $F = 1$, and the triple point has $F = 0$."
+        "heading": "KEY RELATION - latent heat of fusion",
+        "tex": "$$Q = mL_f$$",
+        "note": "Q is the heat absorbed during melting in joules, m the melted mass in kg, and Lf the specific latent heat of fusion in J/kg at the melting point."
       },
-      "figure": { "caption": "Pressure-temperature phase diagram of water (not to scale): solid, liquid, and vapor regions meet at the triple point T at 0.01 °C, the vaporization curve ends at the critical point C at 374 °C, and the dashed 1 atm line marks melting at 0 °C and boiling at 100 °C." },
+      "figure": { "caption": "Ice melting at 0 C with bond-breaking diagram and the energy bar worth 334 kJ per kilogram." },
       "example": {
-        "title": "Counting freedom at the triple point",
-        "problem": "A sealed rigid cell holds pure water with ice, liquid, and vapor present at $0.01\\,^{\\circ}\\text{C}$ and $611.7\\,\\text{Pa}$. Use the Gibbs phase rule to show this state is fixed, and find the degrees of freedom when only ice and water remain.",
+        "title": "Melting half a kilogram of ice",
+        "problem": "How much energy melts $0.50\\,\\text{kg}$ of ice at $0^\\circ\\text{C}$ if $L_f = 334\\,\\text{kJ/kg}$?",
         "steps": [
-          "Pure water has one component, $C = 1$; with three phases $P = 3$ the rule gives $F = C - P + 2 = 1 - 3 + 2 = 0$.",
-          "$F = 0$ means neither temperature nor pressure can shift while all three phases coexist, so the triple point is a single fixed point at $0.01\\,^{\\circ}\\text{C}$ and $611.7\\,\\text{Pa}$ ($273.16\\,\\text{K}$).",
-          "After the vapor is pumped out, $P = 2$ and $F = 1 - 2 + 2 = 1$.",
-          "With one degree of freedom the system can slide along the melting curve, but pressure and temperature can no longer vary independently."
+          "Use $Q = mL_f = 0.50 \\times 334\\,\\text{kJ/kg}$.",
+          "Multiply: $0.50 \\times 334 = 167$.",
+          "Attach units: $167\\,\\text{kJ}$ absorbed with no temperature change."
         ],
-        "result": "The triple point is fixed ($F = 0$); ice-water coexistence has $F = 1$."
+        "result": "$Q = 167\\,\\text{kJ}$."
       },
       "checks": [
-        { "question": "Pure water exists as liquid only in a sealed cell. Using $F = C - P + 2$ with $C = 1$ and $P = 1$, how many degrees of freedom does it have?", "answer": 2, "placeholder": "Enter a number" },
-        { "question": "What is the name of the unique point where solid, liquid, and vapor coexist?", "answer": ["triple point"], "placeholder": "Enter a keyword" }
+        { "question": "Melting 0.50 kg of ice with Lf = 334 kJ/kg absorbs how many kJ?", "answer": 167, "placeholder": "Enter a number" },
+        { "question": "What process releases latent heat when liquid turns to solid?", "answer": ["freezing", "solidification"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Latent Heat of Vaporization",
+      "paragraphs": [
+        "The <strong>latent heat of vaporization</strong> $L_v$ is the energy per kilogram needed to boil a liquid at its boiling point, and it dwarfs every other thermal term. Water demands $L_v = 2260\\,\\text{kJ/kg}$, nearly seven times its heat of fusion, because vaporization must separate molecules completely against their full mutual attraction. This huge appetite for energy makes evaporation a powerful coolant: sweat, swamp coolers, and industrial cooling towers all dump heat by sacrificing a little water to vapor.",
+        "Condensation returns the identical energy, which is why a steam burn at $100^\\circ\\text{C}$ is far worse than a hot-water burn at the same temperature. When $m$ kilograms condense on skin, they deposit $Q = mL_v$ on top of the sensible cooling of the resulting water. Power stations exploit the same release in reverse, condensing exhaust steam to reclaim heat and to collapse vapor volume so pumps can recirculate liquid water cheaply.",
+        "Vaporization energy falls as temperature climbs toward the critical point, where liquid and vapor merge and $L_v$ shrinks to zero. Refrigerators shuttle a working fluid around this cycle, evaporating it in cold coils to absorb heat and condensing it in warm coils to reject heat. Choosing refrigerants with convenient boiling points and large latent heats is what makes the whole cycle compact and efficient."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - latent heat of vaporization",
+        "tex": "$$Q = mL_v$$",
+        "note": "Q is the heat absorbed during boiling in joules, m the vaporized mass in kg, and Lv the specific latent heat of vaporization in J/kg at the boiling point."
+      },
+      "figure": { "caption": "Water boiling at 100 C with escaping molecules and the 2260 kJ per kilogram energy bar beside a cooling sweat drop." },
+      "example": {
+        "title": "Boiling a quarter kilogram of water",
+        "problem": "How much energy boils $0.25\\,\\text{kg}$ of water at $100^\\circ\\text{C}$ if $L_v = 2260\\,\\text{kJ/kg}$?",
+        "steps": [
+          "Use $Q = mL_v = 0.25 \\times 2260\\,\\text{kJ/kg}$.",
+          "Multiply: $0.25 \\times 2260 = 565$.",
+          "Attach units: $565\\,\\text{kJ}$ absorbed at constant temperature."
+        ],
+        "result": "$Q = 565\\,\\text{kJ}$."
+      },
+      "checks": [
+        { "question": "Boiling 0.25 kg of water with Lv = 2260 kJ/kg absorbs how many kJ?", "answer": 565, "placeholder": "Enter a number" },
+        { "question": "What cooling process removes heat by turning liquid into vapor on skin?", "answer": ["evaporation", "sweating"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: boiling plateau length",
+        "description": "Raise the heater power and compare how long the boiling plateau lasts against the melting plateau.",
+        "config": { "mode": "pv" },
+        "sliders": [
+          { "key": "Th", "label": "Heater temperature", "min": 250, "max": 600, "step": 5, "value": 500, "unit": "K" },
+          { "key": "entropy", "label": "Sample disorder factor", "min": 0.2, "max": 3, "step": 0.1, "value": 1.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Reading Phase Diagrams",
+      "paragraphs": [
+        "A <strong>phase diagram</strong> maps which phase is stable at each combination of pressure and temperature, with boundary curves marking where two phases coexist in equilibrium. The solid-liquid line, the liquid-vapor dome, and the solid-vapor sublimation curve all meet at the <strong>triple point</strong>, the unique pressure and temperature where solid, liquid, and vapor share equilibrium. For water the triple point sits at $0.01^\\circ\\text{C}$ and $611\\,\\text{Pa}$, and it anchors the definitions of temperature scales.",
+        "Crossing a boundary vertically by heating at fixed pressure reproduces the familiar melting and boiling sequence, while crossing horizontally by compression at fixed temperature liquefies vapor without any heating. The sublimation curve describes dry ice and freezer-burned food, where solid turns directly to vapor below the triple-point pressure. Each point on a boundary fixes both transition temperature and equilibrium vapor pressure at once.",
+        "The solid-liquid boundary of water tilts left, so higher pressure lowers the melting point, while almost every other substance tilts right. Skaters and glaciers exploit this anomaly on a small scale, though frictional heating does most of the work under a blade. The Gibbs <strong>phase rule</strong> $F = C - P + 2$ counts the degrees of freedom: one component with two phases in equilibrium leaves a single free variable along a boundary curve."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gibbs phase rule",
+        "tex": "$$F = C - P + 2$$",
+        "note": "F is the degrees of freedom, C the number of components, and P the number of coexisting phases in equilibrium."
+      },
+      "figure": { "caption": "A pressure-temperature phase diagram with solid, liquid, and vapor regions, triple point, and boundary curves." },
+      "example": {
+        "title": "Degrees of freedom on a boundary",
+        "problem": "Pure water ($C = 1$) boils with liquid and vapor coexisting ($P = 2$). How many degrees of freedom remain?",
+        "steps": [
+          "Apply $F = C - P + 2 = 1 - 2 + 2$.",
+          "Compute: $1 - 2 + 2 = 1$.",
+          "Interpret: fixing temperature fixes the boiling pressure, so one variable stays free."
+        ],
+        "result": "$F = 1$ degree of freedom."
+      },
+      "checks": [
+        { "question": "For pure water with liquid and vapor coexisting, what is F = C - P + 2?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "What point marks the pressure and temperature where solid, liquid, and vapor coexist?", "answer": ["triple point", "triplepoint"], "placeholder": "Enter a keyword" }
       ]
     },
     {
       "title": "The Clausius-Clapeyron Equation",
       "paragraphs": [
-        "Coexistence curves are not arbitrary: their slopes follow from requiring the two phases to have equal <strong>chemical potential</strong> along the curve. The result is the <strong>Clausius-Clapeyron equation</strong>, $dP/dT = L/(T\\,\\Delta v)$, where $L$ is the molar latent heat and $\\Delta v$ the molar volume change across the transition. Because $L$ and $T$ are positive, the sign of the slope is the sign of $\\Delta v$: melting curves usually slope upward since liquids take more room than solids.",
-        "Water is the famous exception: ice floats, so $\\Delta v < 0$ for melting and the fusion curve slopes downward at about $-14\\,\\text{MPa/K}$ near $0\\,^{\\circ}\\text{C}$. For vaporization the volume change is huge and positive, so vapor pressure climbs steeply with temperature. Treating the vapor as an ideal gas and neglecting the liquid volume gives the integrated form $\\ln(P_2/P_1) = -(L/R)(1/T_2 - 1/T_1)$, which predicts boiling points, vapor pressures, and dew points from a single reference measurement.",
-        "The applications surround us. A pressure cooker at $200\\,\\text{kPa}$ pushes the boiling point to about $120\\,^{\\circ}\\text{C}$ and cooks food faster, while climbers at $70\\,\\text{kPa}$ get pasta water that boils near $90\\,^{\\circ}\\text{C}$ and cooks it slowly. Freeze-drying holds food below the triple-point pressure so ice sublimates away, and pressure-melting of ice plays a supporting role in glacier sliding, though frictional heating does most of the work under skates."
+        "The <strong>Clausius-Clapeyron equation</strong> predicts how equilibrium vapor pressure climbs with temperature along any phase boundary. Its integrated form $\\ln(P_2/P_1) = -(L/R)(1/T_2 - 1/T_1)$ shows that a modest warming produces an exponential surge in vapor pressure because escaping molecules gain energy from the Boltzmann tail. Meteorologists use it to explain why a warmer atmosphere holds roughly seven percent more moisture per degree of warming.",
+        "The latent heat $L$ in the numerator sets the steepness: substances with large $L$ have sharply rising vapor-pressure curves and correspondingly fast-falling boiling points on mountaintops. Rearranged, the same equation extracts latent heats from measured vapor-pressure data by plotting $\\ln P$ against $1/T$ and reading the slope $-L/R$. Laboratory vapor-pressure thermometry leans on exactly this straight-line form for calibration.",
+        "Boiling begins when vapor pressure equals the surrounding pressure, so the equation also predicts boiling points at altitude or under vacuum. Water boils near $93^\\circ\\text{C}$ in mile-high cities and near room temperature in a strong vacuum chamber, which is how freeze-drying removes ice without melting it. Pressure cookers invert the trick, raising pressure to push the boiling point above $100^\\circ\\text{C}$ and cook food faster."
       ],
       "formula": {
-        "heading": "KEY RELATION · Clausius-Clapeyron equation",
-        "tex": "$$\\frac{dP}{dT} = \\frac{L}{T\\,\\Delta v}, \\qquad \\ln\\frac{P_2}{P_1} = -\\frac{L}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)$$",
-        "note": "$P$ is the coexistence pressure, $T$ the absolute temperature, $L$ the molar latent heat, $\\Delta v$ the molar volume change, and $R = 8.314\\,\\text{J/(mol·K)}$; the second form applies to liquid-vapor equilibrium with the vapor treated as an ideal gas."
+        "heading": "KEY RELATION - Clausius-Clapeyron",
+        "tex": "$$\\ln\\frac{P_2}{P_1} = -\\frac{L}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)$$",
+        "note": "P1 and P2 are vapor pressures at absolute temperatures T1 and T2, L the molar latent heat in J/mol, and R = 8.314 J/(mol K)."
       },
-      "figure": { "caption": "Vapor-pressure curve of water from the integrated Clausius-Clapeyron equation: 101.3 kPa at 100 °C at sea level, 70 kPa at 90 °C on a mountain, and 200 kPa at 120 °C in a pressure cooker, with slope dP/dT = L/(T Δv)." },
+      "figure": { "caption": "Exponential vapor-pressure curve with two dated points, the ln P versus 1 over T straight line, and boiling point markers." },
       "example": {
-        "title": "Boiling point on a mountain",
-        "problem": "A climber camps where the pressure is $P_2 = 70\\,\\text{kPa}$. At what temperature does water boil? Use the sea-level reference $P_1 = 101.3\\,\\text{kPa}$ at $T_1 = 373\\,\\text{K}$ with $L = 40.7\\,\\text{kJ/mol}$ and $R = 8.314\\,\\text{J/(mol·K)}$.",
+        "title": "Vapor pressure of water at 50 C",
+        "problem": "Water has $P_1 = 3.17\\,\\text{kPa}$ at $T_1 = 298\\,\\text{K}$ with $L = 44\\,\\text{kJ/mol}$. Estimate $P_2$ at $T_2 = 323\\,\\text{K}$ using $R = 8.314\\,\\text{J/(mol K)}$.",
         "steps": [
-          "Reference point: $P_1 = 101.3\\,\\text{kPa}$ at $T_1 = 373\\,\\text{K}$; target $P_2 = 70\\,\\text{kPa}$ with $L = 40.7\\,\\text{kJ/mol}$ and $R = 8.314\\,\\text{J/(mol·K)}$.",
-          "$\\ln(P_2/P_1) = \\ln(70/101.3) = -0.369$.",
-          "Solve $-(L/R)(1/T_2 - 1/T_1) = -0.369$: $1/T_2 = 1/373 + 0.369\\,(8.314/40\\,700) = 2.681\\times10^{-3} + 7.54\\times10^{-5} = 2.756\\times10^{-3}\\,\\text{K}^{-1}$.",
-          "$T_2 = 363\\,\\text{K} = 90\\,^{\\circ}\\text{C}$."
+          "Compute $1/T_2 - 1/T_1 = 1/323 - 1/298 = -2.60 \\times 10^{-4}\\,\\text{K}^{-1}$.",
+          "Multiply $-(44000/8.314) \\times (-2.60 \\times 10^{-4}) = 1.37$.",
+          "Exponentiate: $P_2 = 3.17 \\times e^{1.37} = 3.17 \\times 3.94 = 12.3\\,\\text{kPa}$."
         ],
-        "result": "$T_b \\approx 363\\,\\text{K} \\approx 90\\,^{\\circ}\\text{C}$."
+        "result": "$P_2 = 12.3\\,\\text{kPa}$."
       },
       "checks": [
-        { "question": "A pressure cooker holds $200\\,\\text{kPa}$. Using $L = 40.7\\,\\text{kJ/mol}$ and the reference point $101.3\\,\\text{kPa}$ at $373\\,\\text{K}$, the boiling point is approximately what temperature in °C?", "answer": 120, "placeholder": "Enter a number" },
-        { "question": "Raising the external pressure raises or lowers the boiling point of water?", "answer": ["raises", "raise", "increases", "increase"], "placeholder": "Enter a keyword" }
+        { "question": "Water vapor pressure rises from 3.17 kPa at 298 K to what kPa at 323 K with L = 44 kJ/mol? Give one decimal.", "answer": 12.3, "placeholder": "Enter a number" },
+        { "question": "Boiling begins when vapor pressure equals what surrounding quantity?", "answer": ["atmospheric pressure", "pressure", "ambient pressure"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: pressure shifts the boiling point",
-        "description": "Raise the compression ratio to increase the pressure and watch the boiling temperature climb along the coexistence curve.",
+        "title": "Mini Experiment: vapor pressure surge",
+        "description": "Warm the liquid reservoir and watch its equilibrium vapor pressure climb exponentially.",
         "config": { "mode": "pv" },
         "sliders": [
-          { "key": "Th", "label": "Boiler temperature (Th)", "min": 350, "max": 500, "step": 5, "value": 373, "unit": "K" },
-          { "key": "ratio", "label": "Compression ratio", "min": 2, "max": 16, "step": 0.5, "value": 8, "unit": ":1" }
+          { "key": "Th", "label": "Liquid temperature", "min": 250, "max": 600, "step": 5, "value": 350, "unit": "K" },
+          { "key": "Tc", "label": "Surroundings temperature", "min": 200, "max": 350, "step": 5, "value": 298, "unit": "K" }
         ]
       }
     },
     {
-      "title": "Nucleation, Supercooling, and Metastability",
+      "title": "The Critical Point",
       "paragraphs": [
-        "First-order transitions do not start everywhere at once: the new phase must first appear as tiny nuclei that pay a surface-energy cost before bulk energy pays them back. This competition creates a free-energy barrier, so a pure liquid can linger below its freezing point with nowhere for freezing to begin, a state called <strong>supercooling</strong>. Dust, scratches, and deliberately added seed crystals provide <strong>heterogeneous nucleation</strong> sites that lower the barrier and start the transition.",
-        "Supercooled water is dramatic to watch. A bottle cooled carefully to $-8\\,^{\\circ}\\text{C}$ stays liquid until a tap triggers freezing, and the temperature then jumps back to $0\\,^{\\circ}\\text{C}$ in a rebound called <strong>recalescence</strong> as the freed latent heat warms the mixture. The mirror image is <strong>superheating</strong>: water in a smooth, clean container can exceed $100\\,^{\\circ}\\text{C}$ in a microwave and then erupt violently when disturbed, which is why a wooden stick or rough cup is safer.",
-        "The <strong>Kelvin equation</strong> quantifies the barrier: the vapor pressure $P$ over a droplet of radius $r$ exceeds the flat-surface value $P_0$ because surface tension squeezes small drops. Below a critical radius droplets evaporate instead of growing, so clouds need aerosol particles to seed droplets and bubble chambers need ions to seed boiling. Engineers exploit the same physics in reverse, using cloud seeding, controlled seed crystals, and tempered chocolate to choose which crystal structure nucleates."
+        "Every liquid-vapor boundary ends at a <strong>critical point</strong>, the temperature and pressure beyond which liquid and gas become indistinguishable. For water this point lies at $T_c = 374^\\circ\\text{C}$ and $P_c = 22.1\\,\\text{MPa}$, while carbon dioxide reaches it at a mild $31^\\circ\\text{C}$ and $7.4\\,\\text{MPa}$. Above $T_c$ no amount of compression can liquefy the fluid, because thermal motion permanently defeats the attractions that define a liquid surface.",
+        "Near the critical point, compressibility and heat capacity spike dramatically, and the fluid turns milky with <strong>critical opalescence</strong> as density fluctuations scatter light. Engineers exploit these anomalies: supercritical carbon dioxide decaffeinates coffee and dry-cleans delicate fabrics, while supercritical water oxidizes hazardous waste completely. Power plants run steam cycles above the critical pressure to avoid boiling instabilities in their boilers.",
+        "Reduced variables $T_r = T/T_c$ and $P_r = P/P_c$ collapse the phase diagrams of many fluids onto nearly identical curves, a pattern called the <strong>law of corresponding states</strong>. This similarity lets engineers predict the behavior of exotic refrigerants from data on familiar ones. Below the critical temperature, however, the meniscus between liquid and vapor always returns, and latent heat reappears at every crossing."
       ],
       "formula": {
-        "heading": "KEY RELATION · Kelvin equation for curved surfaces",
-        "tex": "$$\\ln\\frac{P}{P_0} = \\frac{2\\gamma V_m}{rRT}$$",
-        "note": "$P$ is the vapor pressure over a droplet of radius $r$, $P_0$ the value over a flat surface, $\\gamma$ the surface tension, $V_m$ the molar volume of the liquid, $R$ the gas constant, and $T$ the absolute temperature."
+        "heading": "KEY RELATION - reduced temperature",
+        "tex": "$$T_r = \\frac{T}{T_c} \\quad\\text{and}\\quad P_r = \\frac{P}{P_c}$$",
+        "note": "Tr and Pr are the reduced temperature and pressure, and Tc and Pc the critical temperature and pressure in absolute units."
       },
-      "figure": { "caption": "Temperature history of water supercooled to -8 °C: steady cooling below the 0 °C freezing line, a sharp recalescence jump back to 0 °C when nucleation is triggered, a freezing plateau while ice and water coexist, then cooling of solid ice." },
+      "figure": { "caption": "Liquid-vapor dome ending at the critical point with supercritical region, meniscus photos, and reduced-variable axes." },
       "example": {
-        "title": "Vapor pressure over tiny droplets",
-        "problem": "At $25\\,^{\\circ}\\text{C}$ water has surface tension $\\gamma = 0.072\\,\\text{N/m}$ and molar volume $V_m = 18\\,\\text{cm}^3\\text{/mol}$. By what factor does the equilibrium vapor pressure over a droplet of radius $10\\,\\text{nm}$ exceed the flat-surface value, and what happens for a $2\\,\\text{nm}$ droplet?",
+        "title": "Reduced state of steam",
+        "problem": "Steam sits at $T = 748\\,\\text{K}$ and $P = 11.05\\,\\text{MPa}$. Given water $T_c = 647\\,\\text{K}$ and $P_c = 22.1\\,\\text{MPa}$, find $T_r$ and $P_r$.",
         "steps": [
-          "Convert to SI units: $V_m = 18\\times10^{-6}\\,\\text{m}^3\\text{/mol}$, $T = 298\\,\\text{K}$, $r = 10\\times10^{-9}\\,\\text{m}$.",
-          "Kelvin exponent: $2\\gamma V_m/(rRT) = 2(0.072)(18\\times10^{-6})/((10\\times10^{-9})(8.314)(298)) = 2.592\\times10^{-6}/2.478\\times10^{-5} = 0.105$.",
-          "$P/P_0 = e^{0.105} = 1.11$: the 10 nm droplet needs 11% supersaturation to survive.",
-          "At $r = 2\\,\\text{nm}$ the exponent is five times larger, $0.523$, so $P/P_0 = e^{0.523} = 1.69$: smaller embryos evaporate unless the vapor is strongly supersaturated."
+          "Compute $T_r = 748/647 = 1.156$, about $1.16$.",
+          "Compute $P_r = 11.05/22.1 = 0.50$.",
+          "Since $T_r > 1$, the fluid is supercritical and no meniscus exists."
         ],
-        "result": "$P/P_0 \\approx 1.11$ at $10\\,\\text{nm}$ and $\\approx 1.69$ at $2\\,\\text{nm}$."
+        "result": "$T_r = 1.16$ and $P_r = 0.50$; supercritical."
       },
       "checks": [
-        { "question": "A $0.50\\,\\text{kg}$ sample of water supercooled to $-5\\,^{\\circ}\\text{C}$ is triggered and jumps to $0\\,^{\\circ}\\text{C}$. How many grams freeze? Use $c = 4\\,186\\,\\text{J/(kg·K)}$ and $L_f = 334\\,000\\,\\text{J/kg}$.", "answer": 31.3, "placeholder": "Enter a number" },
-        { "question": "Liquid water cooled below $0\\,^{\\circ}\\text{C}$ at 1 atm without freezing is called what?", "answer": ["supercooled", "supercooled water"], "placeholder": "Enter a keyword" }
+        { "question": "Steam at 748 K with water Tc = 647 K has what reduced temperature Tr? Give two decimals.", "answer": 1.16, "placeholder": "Enter a number" },
+        { "question": "What fluid state exists above the critical temperature where liquid and gas merge?", "answer": ["supercritical", "supercritical fluid"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "The Critical Point and Supercritical Fluids",
+      "title": "Supercooling and Nucleation",
       "paragraphs": [
-        "Follow the vaporization curve upward and the coexisting liquid and vapor grow ever more alike: the liquid expands, the vapor densifies, and the latent heat shrinks. At the <strong>critical point</strong> ($T_c$, $P_c$) the two phases merge completely and the meniscus vanishes. Water reaches this state at $374\\,^{\\circ}\\text{C}$ and $22\\,\\text{MPa}$, while carbon dioxide needs only $31\\,^{\\circ}\\text{C}$ and about $7\\,\\text{MPa}$, which is why CO2 is the convenient laboratory supercritical fluid.",
-        "Beyond the critical point there is no distinct liquid or gas, only a <strong>supercritical fluid</strong> whose density can be tuned continuously from gas-like to liquid-like by squeezing. Isotherms on a $P$-$V$ diagram flatten as $T$ approaches $T_c$ from above, and exactly at $T_c$ the critical isotherm has a flat inflection at the critical point. Response functions diverge there: the compressibility, the heat capacity, and the scattering of light all spike, the last producing the milky shimmer called <strong>critical opalescence</strong>.",
-        "The van der Waals equation captures this behavior with two constants, $a$ for attraction and $b$ for excluded volume, and predicts $T_c = 8a/(27Rb)$ and $P_c = a/(27b^2)$. Supercritical carbon dioxide puts the physics to work: it diffuses like a gas but dissolves like a liquid, so it decaffeinates coffee, dry-cleans delicately, and carries chromatography samples without toxic solvents. The lesson generalizes: a vapor below $T_c$ can be liquefied by compression, but a gas above $T_c$ cannot, no matter how hard you squeeze."
+        "<strong>Supercooling</strong> happens when a liquid drops below its freezing point yet stays liquid because no crystal nucleus has formed to start solidification. Cloud droplets routinely survive to $-20^\\circ\\text{C}$, and laboratory water in smooth bottles can reach $-10^\\circ\\text{C}$ before a tap or a dust grain triggers instant freezing. The liquid is metastable: it holds extra order-ready molecules, but the first tiny crystal pays a surface-energy cost that delays the transition.",
+        "<strong>Nucleation</strong> theory balances that surface cost against the bulk energy gained by freezing, predicting a critical nucleus size that shrinks as supercooling deepens. <strong>Heterogeneous nucleation</strong> on dust, walls, or silver-iodide seeds needs only slight supercooling, which is why cloud seeding and ice-nucleating bacteria work. <strong>Homogeneous nucleation</strong> in perfectly pure water demands tens of degrees of supercooling before random fluctuations assemble a viable crystal.",
+        "Superheating mirrors the effect above the boiling point, letting microwaved water erupt violently when disturbed, so stirrers and rough cups are genuine safety devices. Food science and metallurgy exploit controlled nucleation: ice-cream makers freeze fast for tiny crystals, while foundries seed melts to refine grain structure. The degree of supercooling $\\Delta T = T_m - T$ quantifies the driving force in every case."
       ],
       "formula": {
-        "heading": "KEY RELATION · van der Waals equation and critical constants",
-        "tex": "$$\\left(P + a\\frac{n^2}{V^2}\\right)(V - nb) = nRT, \\qquad T_c = \\frac{8a}{27Rb}, \\; P_c = \\frac{a}{27b^2}$$",
-        "note": "$P$, $V$, $T$ are pressure, volume, and temperature of $n$ moles, $R$ the gas constant, $a$ the attraction constant, $b$ the excluded volume per mole, and ($T_c$, $P_c$) the critical temperature and pressure."
+        "heading": "KEY RELATION - degree of supercooling",
+        "tex": "$$\\Delta T = T_m - T$$",
+        "note": "Delta-T is the supercooling in kelvin, Tm the equilibrium melting temperature, and T the actual liquid temperature below Tm."
       },
-      "figure": { "caption": "Pressure-volume isotherms near the critical point: the subcritical isotherm cuts through the green coexistence dome with a flat Maxwell segment, the critical isotherm has an inflection at point C, and the supercritical isotherm falls smoothly through the single-fluid region." },
+      "figure": { "caption": "Supercooled droplet below 0 C with a nucleation seed triggering a freezing front and released latent heat." },
       "example": {
-        "title": "Predicting the critical point of CO2",
-        "problem": "Carbon dioxide has van der Waals constants $a = 3.592\\,\\text{L}^2\\cdot\\text{bar/mol}^2$ and $b = 0.04267\\,\\text{L/mol}$. Predict its critical temperature and pressure using $R = 0.08314\\,\\text{L}\\cdot\\text{bar/(mol·K)}$ and compare with the measured $304\\,\\text{K}$ and $7.38\\,\\text{MPa}$.",
+        "title": "Supercooling in a cloud droplet",
+        "problem": "A cloud droplet stays liquid at $T = -12^\\circ\\text{C}$ while $T_m = 0^\\circ\\text{C}$. Find the supercooling and the latent heat released per kilogram when it finally freezes ($L_f = 334\\,\\text{kJ/kg}$).",
         "steps": [
-          "$T_c = 8a/(27Rb) = 8(3.592)/(27(0.08314)(0.04267)) = 28.736/0.0958 = 300\\,\\text{K}$.",
-          "$300\\,\\text{K} = 27\\,^{\\circ}\\text{C}$, within 2% of the measured $31\\,^{\\circ}\\text{C}$ ($304\\,\\text{K}$).",
-          "$P_c = a/(27b^2) = 3.592/(27(0.04267)^2) = 73.1\\,\\text{bar} = 7.31\\,\\text{MPa}$.",
-          "The measured $P_c = 7.38\\,\\text{MPa}$ agrees to 1%: two constants capture the scale of the critical point."
+          "Supercooling $\\Delta T = 0 - (-12) = 12\\,\\text{K}$.",
+          "Freezing one kilogram releases $Q = mL_f = 1.0 \\times 334 = 334\\,\\text{kJ}$.",
+          "That burst warms the droplet back toward $0^\\circ\\text{C}$, a process called recalescence."
         ],
-        "result": "$T_c \\approx 300\\,\\text{K}$ and $P_c \\approx 7.3\\,\\text{MPa}$."
+        "result": "$\\Delta T = 12\\,\\text{K}$ with $334\\,\\text{kJ/kg}$ released."
       },
       "checks": [
-        { "question": "The critical pressure of CO2 is $7.38\\,\\text{MPa}$. A vessel holding CO2 at $3.69\\,\\text{MPa}$ is at what reduced pressure $P_r = P/P_c$?", "answer": 0.5, "placeholder": "Enter a number" },
-        { "question": "Above the critical temperature, can isothermal compression alone produce a distinct liquid phase?", "answer": ["no", "cannot", "never"], "placeholder": "Enter a keyword" }
+        { "question": "A droplet liquid at -12 C with Tm = 0 C has what supercooling in K?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "What process starts freezing on a seed particle or surface at slight supercooling?", "answer": ["heterogeneous nucleation", "nucleation"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
-        "type": "gas",
-        "title": "Mini Experiment: crossing the critical point",
-        "description": "Push the temperature past the critical value at fixed volume and watch the liquid-vapor meniscus vanish into a single supercritical fluid.",
-        "config": { "mode": "kinetic" },
+        "type": "thermo",
+        "title": "Mini Experiment: triggering freezing",
+        "description": "Deepen the supercooling below zero, then add seeds and watch the metastable liquid snap into ice.",
+        "config": { "mode": "pv" },
         "sliders": [
-          { "key": "temperature", "label": "Temperature (T)", "min": 250, "max": 500, "step": 5, "value": 300, "unit": "K" },
-          { "key": "volume", "label": "Volume (V)", "min": 1, "max": 20, "step": 0.5, "value": 10, "unit": "L" }
+          { "key": "Tc", "label": "Droplet temperature", "min": 200, "max": 300, "step": 1, "value": 261, "unit": "K" },
+          { "key": "entropy", "label": "Seed concentration", "min": 0.2, "max": 3, "step": 0.1, "value": 0.5, "unit": "" }
         ]
       }
     }

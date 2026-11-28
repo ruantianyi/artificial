@@ -77,7 +77,8 @@ for (const slug of slugs) {
     const labels = (svg.match(/<text[\s>]/g) || []).length;
     if (labels < 3) v.push(`fig${i + 1} has ${labels} <text> labels (want >=3)`);
     if (/<script|foreignObject|javascript:|on\w+=/i.test(svg)) v.push(`fig${i + 1} unsafe SVG content`);
-    if (f.caption) captions.add(f.caption.trim().toLowerCase());
+    if (f.caption !== undefined && typeof f.caption !== 'string') v.push(`fig${i + 1} caption is not a string`);
+    else if (f.caption) captions.add(f.caption.trim().toLowerCase());
   });
   if (captions.size < figs.length) v.push(`duplicate figure captions (${captions.size}/${figs.length} unique)`);
   const qs = Array.isArray(quiz) ? quiz : (quiz.quiz || quiz.questions || []);

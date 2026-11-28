@@ -1,225 +1,492 @@
 {
-  "slug": "dimensional_analysis",
-  "title": "Dimensional Analysis & Scaling",
-  "subtitle": "Master the bookkeeping of physical dimensions, derive relations with the pi theorem, and predict how forces, flows, and living things change when their size changes.",
-  "heroLead": "The Physics of",
-  "overview": "Dimensions are the grammar of physics: they constrain every equation before any data arrive. This lesson builds the SI dimensional system, tests homogeneity, applies the Buckingham pi theorem to derive relations, matches dimensionless groups for similarity, and follows scaling laws from ship models to metabolism, while showing precisely where dimensional reasoning stops.",
-  "sim": {
-    "type": "graph",
-    "title": "Scaling Lab: Which Term Dominates as Size Grows",
-    "description": "Set the three coefficients of a cost curve and watch the fixed overhead dominate at small size while the quadratic surface term takes over at large size.",
-    "config": { "mode": "quadratic" },
-    "sliders": [
-      { "key": "a", "label": "Quadratic coefficient (a)", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "J/m²" },
-      { "key": "b", "label": "Linear coefficient (b)", "min": 0, "max": 5, "step": 0.1, "value": 2, "unit": "J/m" },
-      { "key": "c", "label": "Fixed term (c)", "min": 0, "max": 10, "step": 0.5, "value": 3, "unit": "J" }
-    ]
-  },
   "chapters": [
     {
-      "title": "SI Dimensions and the Base Quantities",
+      "title": "Base Dimensions and Units",
       "paragraphs": [
-        "Every physical quantity can be built from a short list of <strong>base dimensions</strong>. The SI system fixes seven: mass $M$, length $L$, time $T$, electric current $I$, thermodynamic temperature $\\Theta$, amount of substance $N$, and luminous intensity $J$. Mechanics uses only the first three, so any mechanical quantity has a dimension of the form $M^{a}L^{b}T^{c}$. The exponents $a$, $b$, and $c$ are the complete dimensional signature of the quantity, independent of whether you measure mass in kilograms or in slugs.",
-        "Derived quantities inherit their dimensions by multiplication and division. Velocity is length over time, $[v]=LT^{-1}$; acceleration adds another inverse time, $[a]=LT^{-2}$; force is mass times acceleration, $[F]=MLT^{-2}$; and energy is force times distance, $[E]=ML^{2}T^{-2}$. The SI units follow directly: the newton is $1\\,\\text{kg}\\cdot\\text{m}/\\text{s}^{2}$ and the joule is $1\\,\\text{kg}\\cdot\\text{m}^{2}/\\text{s}^{2}$. Notice that a <strong>unit</strong> is a particular yardstick, while a <strong>dimension</strong> is the kind of yardstick.",
-        "Dimensions survive changes of units because they record the kind of quantity, not its size. One mile and $1609$ metres share the dimension $L$, and the conversion factor $1609$ is itself dimensionless. Any ratio of two quantities with the same dimension is a pure number, which is why strain, refractive index, and efficiency carry no units. This is the seed of the whole subject: genuine physical statements are expressed through dimensionless combinations, and dimensional bookkeeping exposes statements that are not."
+        "Every physical quantity carries <strong>dimensions</strong> built from seven SI base dimensions: length $L$, mass $M$, time $T$, current $I$, temperature $\\Theta$, amount $N$, and luminous intensity $J$. Velocity has dimensions $LT^{-1}$, force has $MLT^{-2}$, and energy has $ML^2T^{-2}$. Dimensions describe the kind of quantity, while units such as meters or feet fix the measuring scale within that kind.",
+        "The SI system anchors each base dimension to an exact physical standard: the meter to the speed of light, the second to atomic oscillations, and the kilogram to the Planck constant. Derived units combine these bricks: the newton is $kg \\cdot m/s^2$ and the joule is $kg \\cdot m^2/s^2$. Reading a unit therefore reveals the dimensions hiding inside it, a skill every later chapter relies on.",
+        "Dimension symbols travel inside square brackets, so $[F] = MLT^{-2}$ states the dimensions of force compactly. Two quantities can share dimensions yet differ physically, like torque and energy, which warns against equating everything with matching dimensions. Still, dimensions catch most equation errors instantly, because any valid formula must balance them exactly."
       ],
       "formula": {
-        "heading": "KEY RELATION · Dimensional signatures",
-        "tex": "$$[v]=LT^{-1},\\quad [a]=LT^{-2},\\quad [F]=MLT^{-2},\\quad [E]=ML^{2}T^{-2},\\quad [P]=ML^{2}T^{-3}$$",
-        "note": "Square brackets mean the dimensions of a quantity; exponents add under multiplication and subtract under division, with $M$, $L$, and $T$ the mass, length, and time base dimensions."
+        "heading": "KEY RELATION - dimensions of force",
+        "tex": "$$[F] = MLT^{-2}$$",
+        "note": "F is force, M mass, L length, T time; it follows from F = ma with acceleration carrying LT^-2, valid in any consistent unit system."
       },
-      "figure": { "caption": "The base dimensions M, L and T combine into velocity, acceleration, force, energy, power, and pressure, each shown with its exponent string and SI unit." },
+      "figure": {
+        "caption": "Table of the seven SI base dimensions with symbols and example derived quantities."
+      },
       "example": {
-        "title": "Dimensions of the gravitational constant",
-        "problem": "Newton's law of gravitation is $F=G\\,m_1m_2/r^{2}$. Find the dimensions and SI unit of $G$, then check the value for two $1.0\\,\\text{kg}$ masses $1.0\\,\\text{m}$ apart that attract with $6.674\\times10^{-11}\\,\\text{N}$.",
+        "title": "Dimensions of pressure",
+        "problem": "Pressure is force per unit area. Find its dimensions.",
         "steps": [
-          "Solve the law for the constant: $G=F\\,r^{2}/(m_1m_2)$.",
-          "Insert dimensions: $[G]=[F]\\,L^{2}/M^{2}=(MLT^{-2})(L^{2})/M^{2}$.",
-          "Collect exponents: mass $1-2=-1$, length $1+2=3$, time $-2$, so $[G]=M^{-1}L^{3}T^{-2}$.",
-          "The unit is $\\text{m}^{3}\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$. Substituting gives $G=(6.674\\times10^{-11})(1.0)^{2}/(1.0)(1.0)=6.674\\times10^{-11}\\,\\text{m}^{3}\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$."
+          "Force has $[F] = MLT^{-2}$ and area has $[A] = L^2$.",
+          "Divide: $[p] = MLT^{-2}/L^2 = ML^{-1}T^{-2}$.",
+          "So pressure shares dimensions with energy density and stress."
         ],
-        "result": "$[G]=M^{-1}L^{3}T^{-2}$, so $G=6.674\\times10^{-11}\\,\\text{m}^{3}\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$."
+        "result": "$[p] = ML^{-1}T^{-2}$."
       },
       "checks": [
-        { "question": "Power is energy delivered per unit time. When power is written as $M^{a}L^{b}T^{c}$, what is the exponent $c$ of time?", "answer": -3, "placeholder": "Enter a number" },
-        { "question": "What dimension does the ratio of two lengths have?", "answer": ["dimensionless", "none"], "placeholder": "Enter a keyword" }
+        {
+          "question": "How many SI base dimensions are there?",
+          "answer": 7,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which base dimension does the meter measure?",
+          "answer": [
+            "length",
+            "l"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
       "title": "Dimensional Homogeneity",
       "paragraphs": [
-        "The <strong>principle of dimensional homogeneity</strong> says that every term joined by $+$, $-$, $=$, or an inequality must carry the same dimensions. Adding a length to a time is meaningless, so a formula that does it is wrong regardless of the numbers substituted. Homogeneity is a necessary condition rather than a sufficient one: a dimensionally consistent equation can still be missing a factor of two, or an entire term that the physics requires.",
-        "Test a candidate by reducing each term to base dimensions. For $s=ut+\\tfrac12at^{2}$, the first term is $LT^{-1}\\cdot T=L$ and the second is $LT^{-2}\\cdot T^{2}=L$, matching the left side. A candidate such as $v=u+at^{2}$ fails at once, because the right side is a length while the left side is a speed. This check catches the most common algebra slips, including forgetting to square a time or dividing where you should multiply.",
-        "Functions and exponents impose stricter rules. Arguments of sine, cosine, exponential, and logarithm must be dimensionless, because $\\sin(3\\,\\text{kg})$ has no meaning; the product $\\omega t$ inside $\\sin\\omega t$ must therefore be a pure number, which fixes $[\\omega]=T^{-1}$. Every factor in an exponent must likewise cancel, so in $y=Ae^{-kx}$ the constant $k$ carries $L^{-1}$ when $x$ is a length, while $A$ carries the dimension of $y$."
+        "A valid equation obeys <strong>dimensional homogeneity</strong>: every added term must carry identical dimensions, and both sides must match. The kinematic formula $s = ut + \\frac{1}{2}at^2$ passes because $ut$ and $at^2$ each reduce to length. Pure numbers like $1/2$ and function arguments of sine or exponentials must be dimensionless, which restricts how transcendental functions can appear.",
+        "Homogeneity checking is the fastest error filter in physics: a stray $v^2$ added to a velocity term exposes a mistake before any number is plugged in. Constants in empirical formulas carry whatever dimensions balance the equation, so the drag constant hides its units inside. Whenever a derivation ends with mismatched dimensions, the algebra is certainly wrong somewhere upstream.",
+        "Angles in radians, counts, and ratios are already dimensionless, so they slide into any formula freely. Logarithms and exponentials likewise demand dimensionless inputs, which is why decay laws write $e^{-t/\\tau}$ with a time constant dividing $t$. Building this checking habit now pays off in every quantitative chapter that follows."
       ],
       "formula": {
-        "heading": "KEY RELATION · Homogeneity and dimensionless arguments",
-        "tex": "$$[\\,s\\,]=[\\,ut\\,]=[\\tfrac12at^{2}]=L,\\qquad [\\omega t]=1,\\qquad [kx]=1$$",
-        "note": "All additive terms and both sides of an equality share one dimension, and every argument of a transcendental function or exponent must be dimensionless."
+        "heading": "KEY RELATION - homogeneity rule",
+        "tex": "$$[LHS] = [RHS]\\quad\\text{for every term}$$",
+        "note": "Both sides of an equation and every summed term must share the same dimension combination; pure numbers and function arguments must be dimensionless."
       },
-      "figure": { "caption": "Two equations checked term by term: s = ut + ½at² reduces to L on every term, while v = u + at² sets a speed against a length and is rejected." },
+      "figure": {
+        "caption": "A balance scale comparing the dimensions of each term in s = ut + at-squared."
+      },
       "example": {
-        "title": "Checking an energy formula",
-        "problem": "A student writes the mechanical energy of a falling stone as $E=\\tfrac12mv^{2}+mgh$. Show that the expression is dimensionally homogeneous, and state what dimensions alone cannot confirm.",
+        "title": "Checking free fall",
+        "problem": "Does $v^2 = 2gh$ balance dimensionally? Verify it.",
         "steps": [
-          "Kinetic term: $[\\tfrac12mv^{2}]=M(LT^{-1})^{2}=ML^{2}T^{-2}$, since the factor $\\tfrac12$ is dimensionless.",
-          "Potential term: $[mgh]=M(LT^{-2})(L)=ML^{2}T^{-2}$.",
-          "Both terms equal the dimension of energy, so the sum is homogeneous and the two terms may be added.",
-          "Dimensions cannot supply the coefficient $\\tfrac12$, nor prove that kinetic energy uses $v^{2}$ rather than $v$; those facts need dynamics."
+          "Left side: $[v^2] = (LT^{-1})^2 = L^2T^{-2}$.",
+          "Right side: $[g] = LT^{-2}$ times $[h] = L$ gives $L^2T^{-2}$.",
+          "Both sides match, so the equation is homogeneous."
         ],
-        "result": "Both terms are $ML^{2}T^{-2}$, so the formula is homogeneous, but the factor $\\tfrac12$ is invisible to dimensional analysis."
+        "result": "Both sides are $L^2T^{-2}$; homogeneous."
       },
       "checks": [
-        { "question": "In $y=Ae^{-kx}$ with $x$ measured in metres, what is the exponent of $L$ in the dimension of $k$?", "answer": -1, "placeholder": "Enter a number" },
-        { "question": "Can dimensional analysis tell you whether the factor in $s=\\tfrac12at^{2}$ is $\\tfrac12$ or $\\tfrac14$?", "answer": ["no"], "placeholder": "Enter yes or no" }
+        {
+          "question": "Energy has dimensions M L-squared T-to-minus-2. How many distinct base dimensions appear?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What property must every term of a valid equation share?",
+          "answer": [
+            "homogeneity",
+            "homogeneous",
+            "same dimensions"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
-        "type": "energy",
-        "title": "Mini Experiment: two terms in the same currency",
-        "description": "Change the mass and release height and watch potential energy turn into kinetic energy; both terms are joules, so homogeneity lets them be added.",
-        "config": { "mode": "ramp" },
+        "type": "graph",
+        "title": "Mini Experiment: term checker",
+        "description": "Vary the powers and watch which term combinations balance dimensionally.",
+        "config": {
+          "mode": "quadratic"
+        },
         "sliders": [
-          { "key": "mass", "label": "Block mass (m)", "min": 2, "max": 20, "step": 0.5, "value": 5, "unit": "kg" },
-          { "key": "height", "label": "Release height (h)", "min": 0.5, "max": 10, "step": 0.5, "value": 5, "unit": "m" }
+          {
+            "key": "a",
+            "label": "Length power",
+            "min": 0,
+            "max": 3,
+            "step": 0.5,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "b",
+            "label": "Time power",
+            "min": -3,
+            "max": 0,
+            "step": 0.5,
+            "value": -1,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Scaling Laws",
+      "paragraphs": [
+        "When one quantity depends on another through a <strong>power law</strong> $y = kx^n$, scaling the input by a factor $s$ scales the output by $s^n$. Doubling the side of a cube multiplies its volume by $2^3 = 8$ while its surface grows only by $2^2 = 4$. This mismatch between volume and surface scaling governs everything from cooking times to animal metabolism and structural strength.",
+        "The exponent $n$ is the whole story on a log-log plot, where power laws become straight lines of slope $n$. A slope of 2 signals area-like behavior, 3 signals volume-like behavior, and fractional slopes hint at fractal or network effects. Measuring the slope from data therefore identifies the mechanism without knowing the constant $k$ at all.",
+        "Engineers exploit scaling deliberately: wind-tunnel forces scale with area, heat loss scales with surface, and weight scales with volume. Small models survive stresses that would crush giants, which is why ants lift multiples of their weight while elephants need pillar legs. Reading any design through its scaling exponent reveals limits that raw numbers hide."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - power-law scaling",
+        "tex": "$$y = kx^n \\;\\Rightarrow\\; \\frac{y_2}{y_1} = s^n$$",
+        "note": "y is the scaled quantity, k a constant, x the size variable, n the exponent, and s the size ratio; it holds for pure power laws."
+      },
+      "figure": {
+        "caption": "Cubes at side 1 and side 2 showing surface growing 4x while volume grows 8x."
+      },
+      "example": {
+        "title": "Cube scaling",
+        "problem": "A cube of side $2$ cm is enlarged to side $4$ cm. By what factor does its volume grow?",
+        "steps": [
+          "Size ratio is $s = 4/2 = 2$.",
+          "Volume scales as $s^3 = 2^3 = 8$.",
+          "Surface would grow only by $2^2 = 4$."
+        ],
+        "result": "Volume grows by $8$."
+      },
+      "checks": [
+        {
+          "question": "A sphere radius doubles. By what factor does its surface area grow?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What curve shape on a log-log plot reveals a power law?",
+          "answer": [
+            "line",
+            "straight line",
+            "linear"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Deriving the Pendulum Period",
+      "paragraphs": [
+        "Dimensional analysis can derive formulas, not just check them. Suppose a pendulum period $T$ depends only on length $L$, gravity $g$, and mass $m$: write $T = kL^ag^b m^c$ with unknown powers. Matching dimensions gives $T^1 = L^{a+b}T^{-2b}M^c$, so $c = 0$, $-2b = 1$, and $a + b = 0$. The mass cancels and $T = k\\sqrt{L/g}$, with only the pure number $k$ left to experiment. For a one-meter string under Earth gravity this predicts a period near two seconds up to the constant factor, which is why the method is so powerful for guessing scalings before solving equations.",
+        "That mass cancellation is a genuine prediction: a heavy bob and a light bob swing with equal periods. Solving the dynamics or timing real swings fixes $k = 2\\pi$, giving $T = 2\\pi\\sqrt{L/g}$. A one-meter pendulum therefore ticks with $T = 2\\pi\\sqrt{1/9.81} \\approx 2.0$ s, the heartbeat of every grandfather clock. Galileo reportedly timed swinging chandeliers with his pulse and noticed this mass independence centuries before the dimensional argument made it obvious.",
+        "The method generalizes: list the relevant variables, solve the exponent equations, and isolate dimensionless groups for experiment. Whatever cannot be fixed dimensionally collapses into a single constant or curve. This is how engineers guess fan laws, wave speeds, and blast radii before solving full equations."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - pendulum period",
+        "tex": "$$T = 2\\pi\\sqrt{\\frac{L}{g}}$$",
+        "note": "T is the small-angle period, L the pendulum length, g gravity, and 2pi the dimensionless constant fixed by dynamics or measurement."
+      },
+      "figure": {
+        "caption": "A pendulum with length, gravity, and period labels showing T growing with the square root of L."
+      },
+      "example": {
+        "title": "Grandfather clock",
+        "problem": "A clock pendulum has $L = 1.00$ m with $g = 9.81$ m/s-squared. Find its period.",
+        "steps": [
+          "$T = 2\\pi\\sqrt{1.00/9.81} = 2\\pi(0.3193)$.",
+          "$2\\pi(0.3193) = 2.006$ s.",
+          "Rounded, the clock ticks about once every $2.0$ s."
+        ],
+        "result": "$T = 2.0\\,\\text{s}$."
+      },
+      "checks": [
+        {
+          "question": "A pendulum has length 4.00 m with g = 9.81. What is its period in seconds?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which variable cancels out of the pendulum period: mass or length?",
+          "answer": [
+            "mass",
+            "m"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: period versus length",
+        "description": "Stretch the pendulum length and confirm the period grows as the square root.",
+        "config": {
+          "mode": "quadratic"
+        },
+        "sliders": [
+          {
+            "key": "a",
+            "label": "Length factor",
+            "min": 0.25,
+            "max": 4,
+            "step": 0.25,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "x0",
+            "label": "Gravity",
+            "min": 1,
+            "max": 25,
+            "step": 0.5,
+            "value": 9.81,
+            "unit": ""
+          }
         ]
       }
     },
     {
       "title": "The Buckingham Pi Theorem",
       "paragraphs": [
-        "The <strong>Buckingham pi theorem</strong> converts a list of variables into a shorter list of dimensionless groups. If a problem involves $n$ variables whose dimensions span only $k$ independent base dimensions, the physics can be written using $n-k$ independent <strong>dimensionless groups</strong>, usually denoted $\\Pi_1,\\Pi_2,\\dots$. The theorem invents no physics; it removes redundancy and tells you how many independent experiments a problem really requires before its behaviour is pinned down.",
-        "The recipe is mechanical. List every variable that could matter, write each one's dimensions as a row of exponents, and find the rank $k$ of that matrix. Choose $k$ <strong>repeating variables</strong> that contain all the base dimensions between them and do not combine into a group by themselves. Multiply each remaining variable by powers of the repeating set, demand that the product be dimensionless, and solve the resulting linear equations for the exponents.",
-        "For a pendulum the relevant variables are the period $t$, length $l$, gravity $g$, and bob mass $m$. There are four variables and three dimensions, so exactly one group exists. Choosing $l$, $g$, and $m$ as repeating variables and requiring $t\\,l^{a}g^{b}m^{c}$ to be dimensionless gives $a=-\\tfrac12$, $b=\\tfrac12$, $c=0$, so the group is $t\\sqrt{g/l}$. Hence $t=C\\sqrt{l/g}$, where the constant $C=2\\pi$ comes from dynamics and not from dimensions."
+        "When many variables matter, the <strong>Buckingham pi theorem</strong> compresses them into a few dimensionless groups. If $n$ variables involve $k$ independent base dimensions, the physics reduces to $n - k$ independent dimensionless products called pi groups. Six flow variables in three dimensions collapse to three groups, turning a six-dimensional experiment into a plottable curve.",
+        "Building groups is systematic: pick $k$ repeating variables spanning all dimensions, then combine each remaining variable with them to cancel dimensions. Drag on a sphere uses velocity, size, and density as repeaters, pairing force into a drag coefficient and viscosity into the Reynolds number. Different repeater choices give equivalent group sets, so any complete set describes the same physics.",
+        "The theorem never reveals the function linking the groups, only that one exists: $\\Pi_1 = f(\\Pi_2)$. A single wind-tunnel sweep then maps that curve for all sizes and speeds at once. This compression from many variables to one relationship is why dimensionless analysis dominates fluid mechanics, heat transfer, and structural testing worldwide."
       ],
       "formula": {
-        "heading": "KEY RELATION · Pi theorem and the pendulum group",
-        "tex": "$$n-k=4-3=1,\\qquad \\Pi=t\\sqrt{\\frac{g}{l}},\\qquad t=C\\sqrt{\\frac{l}{g}},\\qquad C=2\\pi$$",
-        "note": "$n$ counts the variables, $k$ the independent dimensions, $t$ is the period, $l$ the length, $g$ the gravitational acceleration, and $C$ a dimensionless constant that dimensional analysis leaves free."
+        "heading": "KEY RELATION - pi theorem count",
+        "tex": "$$p = n - k$$",
+        "note": "p is the number of independent pi groups, n the number of physical variables, and k the number of independent base dimensions; the groups link as Pi_1 = f(Pi_2, ...)."
       },
-      "figure": { "caption": "The pi-theorem pipeline for a pendulum: four variables with an exponent matrix of rank three produce one dimensionless group, and the period follows as C times the square root of l over g." },
+      "figure": {
+        "caption": "A variable-to-group funnel showing six flow variables compressing into three pi groups."
+      },
       "example": {
-        "title": "Predicting a pendulum's period",
-        "problem": "Use the pi-theorem result $t=C\\sqrt{l/g}$ to find the period of a pendulum with $l=1.00\\,\\text{m}$ at $g=9.81\\,\\text{m}/\\text{s}^{2}$, taking $C=2\\pi$.",
+        "title": "Counting pi groups",
+        "problem": "Pipe flow involves pressure drop, velocity, diameter, length, density, and viscosity: $n = 6$ variables in $k = 3$ dimensions. How many pi groups result?",
         "steps": [
-          "Form the ratio inside the root: $l/g=1.00/9.81=0.1019\\,\\text{s}^{2}$.",
-          "Take the square root: $\\sqrt{0.1019}=0.3192\\,\\text{s}$.",
-          "Multiply by $2\\pi=6.283$: $t=6.283\\times0.3192$.",
-          "$t=2.006\\,\\text{s}$, and the result is independent of the bob mass."
+          "Groups equal $p = n - k = 6 - 3$.",
+          "So $p = 3$ independent groups.",
+          "One experiment mapping three groups replaces thousands of raw trials."
         ],
-        "result": "$t\\approx2.01\\,\\text{s}$ for a one-metre pendulum, regardless of the bob's mass."
+        "result": "$p = 3$ groups."
       },
       "checks": [
-        { "question": "How long does a $4.00\\,\\text{m}$ pendulum take for one full period at $g=9.81\\,\\text{m}/\\text{s}^{2}$? Use $t=2\\pi\\sqrt{l/g}$ and give seconds.", "answer": 4.01, "placeholder": "Enter a number" },
-        { "question": "In the pendulum problem with variables $t$, $l$, $g$, and $m$, which variable drops out of the dimensionless group?", "answer": ["m", "mass", "bob mass"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A problem involves 7 variables spanning 3 base dimensions. How many pi groups result?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What theorem compresses n variables into n minus k dimensionless groups?",
+          "answer": [
+            "buckingham",
+            "pi",
+            "buckingham pi"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Dimensionless Numbers and Similarity",
+      "title": "Similarity and Scale Models",
       "paragraphs": [
-        "Dividing one force by another, or one time scale by another, produces a <strong>dimensionless number</strong> that compares two competing effects. The <strong>Reynolds number</strong> $\\mathrm{Re}=\\rho vL/\\mu$ weighs inertia against viscosity; the <strong>Froude number</strong> $\\mathrm{Fr}=v/\\sqrt{gL}$ weighs inertia against gravity; the <strong>Mach number</strong> $\\mathrm{Ma}=v/c$ weighs flow speed against the speed of sound. Each is a pure ratio, so its value means the same thing in every unit system.",
-        "Two flows with the same Reynolds number look the same after rescaling, a property called <strong>dynamic similarity</strong>. That is the logic of wind tunnels and towing tanks: a 1:20 model can reproduce the vortex pattern of a full aircraft, provided the test matches the relevant groups. When one test cannot match every group, engineers match the dominant number and apply corrections for the rest, or they test at full scale.",
-        "Similarity has three layers. <strong>Geometric similarity</strong> requires every length ratio to match, <strong>kinematic similarity</strong> requires every velocity ratio to match, and dynamic similarity requires every force ratio to match. Only the last guarantees identical flow patterns. A model that is geometrically similar but tested at the wrong Reynolds number can look convincing while producing forces that scale incorrectly, which is why the choice of matched group is a physical decision, not a bookkeeping one."
+        "Two flows behave identically when their dimensionless groups match, a principle called <strong>dynamic similarity</strong>. A 1:50 ship model in a towing tank reproduces full-scale waves if its Froude number $v/\\sqrt{gL}$ equals the real ship value. Matching the right groups transfers model measurements to the prototype with quantitative confidence.",
+        "Complete similarity demands matching every relevant group, which is often impossible: Reynolds and Froude scaling pull model speed in opposite directions. Engineers then preserve the dominant group and correct the rest analytically. Ship tanks match Froude and extrapolate friction, while low-speed wind tunnels match Reynolds and tolerate gravity effects.",
+        "Geometric similarity starts the chain: every model length must scale by one ratio, including surface roughness everywhere. Kinematic similarity aligns velocity patterns, and dynamic similarity aligns force ratios. Together they let a desktop rig safely certify bridges, aircraft, and dams worldwide before full-scale construction begins."
       ],
       "formula": {
-        "heading": "KEY RELATION · Three everyday dimensionless numbers",
-        "tex": "$$\\mathrm{Re}=\\frac{\\rho vL}{\\mu}=\\frac{vL}{\\nu},\\qquad \\mathrm{Fr}=\\frac{v}{\\sqrt{gL}},\\qquad \\mathrm{Ma}=\\frac{v}{c}$$",
-        "note": "$\\rho$ is density, $\\mu$ dynamic viscosity, $\\nu=\\mu/\\rho$ kinematic viscosity, $v$ a characteristic speed, $L$ a characteristic length, $g$ gravitational acceleration, and $c$ the local sound speed."
+        "heading": "KEY RELATION - Froude similarity",
+        "tex": "$$\\frac{v_m}{\\sqrt{gL_m}} = \\frac{v}{\\sqrt{gL}}$$",
+        "note": "Model speed v_m and length L_m must hold the same Froude ratio as full-scale v and L under gravity g; it governs wave-dominated flows."
       },
-      "figure": { "caption": "A 1:10 ship model and its prototype: Froude number is matched at 0.27 for both, while Reynolds numbers differ by more than a decade, so wave resistance scales correctly but viscous drag does not." },
+      "figure": {
+        "caption": "A ship model beside a full-size ship with matching Froude wave patterns."
+      },
       "example": {
-        "title": "Reynolds number in a water pipe",
-        "problem": "Water with $\\rho=1000\\,\\text{kg}/\\text{m}^{3}$ and $\\mu=1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$ flows at $v=2.0\\,\\text{m}/\\text{s}$ through a pipe of diameter $5.0\\,\\text{cm}$. Compute $\\mathrm{Re}$ and state whether the flow is laminar or turbulent.",
+        "title": "Model speed",
+        "problem": "A 1:25 ship model is tested at $2.0$ m/s. What full-scale speed gives the same Froude number?",
         "steps": [
-          "Convert the diameter to metres: $L=5.0\\,\\text{cm}=0.050\\,\\text{m}$.",
-          "Numerator: $\\rho vL=(1000)(2.0)(0.050)=100\\,\\text{kg}/(\\text{m}\\cdot\\text{s})$.",
-          "Divide by viscosity: $\\mathrm{Re}=100/(1.0\\times10^{-3})=1.0\\times10^{5}$.",
-          "Pipe flow becomes turbulent above roughly $4000$, so this flow is firmly turbulent."
+          "Speed scales as $\\sqrt{L}$, so the ratio is $\\sqrt{25} = 5$.",
+          "Full speed is $2.0 \\times 5 = 10.0$ m/s.",
+          "Wave patterns then match exactly between model and ship."
         ],
-        "result": "$\\mathrm{Re}=1.0\\times10^{5}$, comfortably inside the turbulent regime."
+        "result": "$v = 10.0\\,\\text{m/s}$."
       },
       "checks": [
-        { "question": "Oil with $\\nu=1.0\\times10^{-6}\\,\\text{m}^{2}/\\text{s}$ flows at $1.0\\,\\text{m}/\\text{s}$ through a pipe of diameter $0.10\\,\\text{m}$. What is $\\mathrm{Re}$?", "answer": 100000, "placeholder": "Enter a number" },
-        { "question": "A 1:10 model ship is towed to study wave-making resistance. Which dimensionless group must match the full-size ship?", "answer": ["froude", "froude number", "fr"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "fluid",
-        "title": "Mini Experiment: building up a Reynolds number",
-        "description": "Raise the flow speed or the channel depth and watch the flow switch character as the Reynolds number grows in proportion to both.",
-        "config": { "mode": "viscous" },
-        "sliders": [
-          { "key": "speed", "label": "Flow speed (v)", "min": 0.1, "max": 3, "step": 0.1, "value": 0.5, "unit": "m/s" },
-          { "key": "depth", "label": "Channel depth (L)", "min": 0.01, "max": 1, "step": 0.01, "value": 0.1, "unit": "m" }
-        ]
-      }
-    },
-    {
-      "title": "Scaling Laws: How Size Rewrites Physics",
-      "paragraphs": [
-        "If a shape is enlarged uniformly by a factor $\\lambda$, every length multiplies by $\\lambda$, every area by $\\lambda^{2}$, and every volume by $\\lambda^{3}$. This is the <strong>square–cube law</strong>, and it makes size a physical variable rather than a mere label. A bone's strength lives in its cross-section and grows as $\\lambda^{2}$, while its load grows with body mass as $\\lambda^{3}$, so the stress inside the bone rises in proportion to $\\lambda$.",
-        "Living systems do not scale isometrically. <strong>Allometric scaling</strong> fits measurements with power laws $Y=Y_0M^{b}$, where $M$ is body mass and the exponent $b$ is the slope of the fitted line on log–log axes. Kleiber's law puts basal metabolic rate near $M^{3/4}$, heart rate near $M^{-1/4}$, and lifespan near $M^{1/4}$. Those fractional exponents are signatures of transport networks and exchange surfaces, not of simple geometry.",
-        "Engineering scaling follows the same logic with different exponents. Heat generated inside a machine grows with volume as $\\lambda^{3}$, while heat escapes through its surface as $\\lambda^{2}$, so large machines need proportionally more cooling. Rocket mass ratios, bridge spans, and turbine blades all stop behaving geometrically once another term takes over at large size. Recognising which exponent governs a regime is the practical core of scaling."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Geometric scaling and allometry",
-        "tex": "$$A\\propto L^{2},\\qquad V\\propto L^{3},\\qquad Y=Y_0M^{b},\\qquad \\frac{\\text{strength}}{\\text{weight}}\\propto\\frac{L^{2}}{L^{3}}=\\frac{1}{L}$$",
-        "note": "$L$ is a characteristic length, $A$ area, $V$ volume, $M$ mass, $Y$ a measured biological or engineering quantity, $b$ the allometric exponent (the log–log slope), and $Y_0$ a constant carrying the units of $Y$."
-      },
-      "figure": { "caption": "Left: doubling every length multiplies area by 4 and volume by 8. Right: basal metabolic rate against body mass on log–log axes, a straight line of slope 0.75 through mouse, rat, human, and elephant." },
-      "example": {
-        "title": "Doubling an animal's size",
-        "problem": "A mammal of mass $70\\,\\text{kg}$ is scaled isometrically so that every length doubles. Find its new mass and the factor by which the stress in its leg bones increases.",
-        "steps": [
-          "Volume and mass scale as $\\lambda^{3}$, so $m'=70\\times2^{3}=70\\times8=560\\,\\text{kg}$.",
-          "Bone cross-sectional area scales as $\\lambda^{2}$, so $A'=4A$.",
-          "Stress is load divided by area: $\\sigma'/\\sigma=(m'/m)/(A'/A)=8/4=2$.",
-          "The doubled animal's bones carry twice the stress, which is why large mammals have disproportionately thick limbs."
-        ],
-        "result": "Mass rises to $560\\,\\text{kg}$ and bone stress doubles; a giant of exactly this shape is not viable."
-      },
-      "checks": [
-        { "question": "An object's length is tripled while its shape is held fixed. By what factor does its volume increase?", "answer": 27, "placeholder": "Enter a number" },
-        { "question": "Which grows faster when an animal is scaled up isometrically, its surface area or its volume?", "answer": ["volume"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "What Dimensions Cannot Tell You",
-      "paragraphs": [
-        "Dimensional analysis fixes the form of a relation but not its content. It cannot supply dimensionless constants, so it gives a pendulum period as $\\sqrt{l/g}$ times some unknown number rather than $2\\pi\\sqrt{l/g}$. Worse, it cannot detect a variable you forgot to include: leave viscosity out of a drag problem and you still obtain a dimensionally perfect formula, but one that fails badly at low speed.",
-        "Real laws often hide a function of a dimensionless group rather than a constant. Drag is written $F=C_D(\\mathrm{Re})\\,\\tfrac12\\rho v^{2}A$, where $C_D$ is not a number but a curve: about $24/\\mathrm{Re}$ for slow flow, a plateau near $0.4$ at moderate $\\mathrm{Re}$, and a sharp drop near $3\\times10^{5}$. Dimensions correctly predict that the coefficient is dimensionless, and only experiment or computation reveals its shape.",
-        "There is also the fallacy of attaching dimensions to arguments. An angle, a strain, a Mach number, and a pH value are all pure numbers, and writing $\\sin\\theta$ with $\\theta$ in degrees is a numerical convention rather than a dimensional statement. Treating a dimensionless quantity as if it carried units is one of the most common scoring errors in dimensional checking, and it produces answers that look rigorous while being meaningless."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Form without the function",
-        "tex": "$$F=C_D(\\mathrm{Re})\\,\\tfrac12\\rho v^{2}A,\\qquad C_D=\\frac{F}{\\tfrac12\\rho v^{2}A},\\qquad C_D\\approx\\frac{24}{\\mathrm{Re}}\\ \\text{for small Re}$$",
-        "note": "$C_D$ is the dimensionless drag coefficient, a function of Reynolds number; $\\rho$ is fluid density, $v$ speed, and $A$ frontal area, while the factor $24$ and the shape of $C_D$ come from solving the flow, not from dimensions."
-      },
-      "figure": { "caption": "Drag coefficient of a sphere against Reynolds number: the Stokes tail 24/Re, the plateau near 0.4, and the drag crisis near 3×10⁵ form a curve that dimensional analysis can label but never predict." },
-      "example": {
-        "title": "The first nuclear test, by dimensions only",
-        "problem": "A strong explosion releases energy $E$ into air of density $\\rho$. Assume the blast radius $R$ depends only on $E$, $t$, and $\\rho$. Use the pi theorem to find the scaling, then estimate $R$ at $t=0.10\\,\\text{s}$ for $E=8.4\\times10^{13}\\,\\text{J}$ and $\\rho=1.2\\,\\text{kg}/\\text{m}^{3}$ with $C\\approx1$.",
-        "steps": [
-          "Four variables and three dimensions give $n-k=1$ group. Try $R=C\\,E^{a}t^{b}\\rho^{c}$.",
-          "Length: $1=2a-3c$; time: $0=-2a+b$; mass: $0=a+c$.",
-          "Solving gives $a=\\tfrac15$, $b=\\tfrac25$, $c=-\\tfrac15$, so $R=C(E t^{2}/\\rho)^{1/5}$.",
-          "Evaluate: $E t^{2}/\\rho=(8.4\\times10^{13})(0.010)/1.2=7.0\\times10^{11}$.",
-          "Then $R=(7.0\\times10^{11})^{1/5}\\approx2.3\\times10^{2}\\,\\text{m}$."
-        ],
-        "result": "$R\\approx230\\,\\text{m}$, an order-of-magnitude estimate obtained without solving a single fluid equation."
-      },
-      "checks": [
-        { "question": "In the blast scaling $R=C(Et^{2}/\\rho)^{1/5}$, what is the exponent of time?", "answer": 0.4, "placeholder": "Enter a number" },
-        { "question": "Which fluid property must be included to describe drag correctly at very low speeds?", "answer": ["viscosity", "viscous", "dynamic viscosity"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 1:16 model keeps Froude similarity. By what factor does full-scale speed exceed model speed?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What kind of similarity means all dimensionless force ratios match?",
+          "answer": [
+            "dynamic similarity",
+            "dynamic",
+            "similarity"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: a constant dimensions cannot give",
-        "description": "Vary the amplitude and the decay coefficient of an exponential; dimensions fix the units of the coefficient but never its value.",
-        "config": { "mode": "exp" },
+        "title": "Mini Experiment: scale the model",
+        "description": "Shrink the model length and find the test speed that holds similarity.",
+        "config": {
+          "mode": "quadratic"
+        },
         "sliders": [
-          { "key": "a", "label": "Amplitude (a)", "min": 0.5, "max": 5, "step": 0.1, "value": 1, "unit": "units" },
-          { "key": "b", "label": "Decay coefficient (b)", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "1/m" }
+          {
+            "key": "a",
+            "label": "Scale ratio",
+            "min": 1,
+            "max": 50,
+            "step": 1,
+            "value": 25,
+            "unit": ""
+          },
+          {
+            "key": "b",
+            "label": "Model speed",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.1,
+            "value": 2,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Drag and the Reynolds Number",
+      "paragraphs": [
+        "Fluid resistance organizes around the <strong>Reynolds number</strong> $Re = \\rho vL/\\mu$, the ratio of inertial to viscous forces. Creeping flow below $Re \\approx 1$ is smooth and reversible, pipe flow turns turbulent near $Re \\approx 4000$, and a car at highway speed flies near $Re \\approx 10^7$. One number thus forecasts the whole flow regime across scales. Engineers therefore test small scale models in wind tunnels and translate results by matching Reynolds numbers rather than raw speeds.",
+        "Drag itself follows $F = \\frac{1}{2}\\rho v^2 C_d A$, where the <strong>drag coefficient</strong> $C_d$ depends mainly on shape and Reynolds number. Streamlining cuts $C_d$ from about $1.0$ for a flat plate toward $0.05$ for a teardrop. Because force grows with velocity squared, doubling speed quadruples drag and octuples the power needed to sustain it. Cyclists drafting in a race exploit exactly this quadratic penalty, since sitting in sheltered air slashes the power a rider must sustain.",
+        "Water at $1000$ kg/m-cubed flowing $2$ m/s past a $0.5$ m hull with viscosity $10^{-3}$ Pa-s gives $Re = 10^6$, firmly turbulent. Model tests at the same Reynolds number reproduce the same $C_d$ curve, closing the loop with similarity. Reading any flow through its Reynolds number is the core habit of this chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Reynolds number",
+        "tex": "$$Re = \\frac{\\rho v L}{\\mu}$$",
+        "note": "Re is the Reynolds number, rho fluid density, v speed, L a characteristic length, and mu dynamic viscosity; it is dimensionless and sets the flow regime."
+      },
+      "figure": {
+        "caption": "A drag curve of Cd versus Reynolds number with laminar, transition, and turbulent zones marked."
+      },
+      "example": {
+        "title": "Turbulent or not",
+        "problem": "Water ($\\rho = 1000$, $\\mu = 0.001$) flows $1$ m/s past a $0.1$ m plate. Find $Re$.",
+        "steps": [
+          "$Re = (1000)(1)(0.1)/0.001 = 100/0.001$.",
+          "$Re = 100000$.",
+          "Well above $4000$, so the boundary layer is turbulent."
+        ],
+        "result": "$Re = 100000$."
+      },
+      "checks": [
+        {
+          "question": "Air flows 10 m/s past a 1 m wing with density 1.2 and viscosity 0.000018. Re is about 670000. At Re 670000 the flow is turbulent: enter 1 for turbulent, 0 for laminar.",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What dimensionless number is the ratio of inertial to viscous forces?",
+          "answer": [
+            "reynolds",
+            "re",
+            "reynolds number"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Dimensionless Constants of Nature",
+      "paragraphs": [
+        "Some numbers carry no dimensions at all and therefore mean the same to every observer in the universe. The <strong>fine-structure constant</strong> $\\alpha \\approx 1/137$ sets the strength of electromagnetism, blending charge, Planck constant, and light speed into pure number. No choice of meters or seconds can change it, which makes it a true fingerprint of nature.",
+        "Dimensionless ratios also flag regimes: the Mach number divides speed by sound speed, the Froude number divides inertia by gravity waves, and efficiency divides useful output by input. Each ratio near one marks a transition, like compressibility biting at $M \\approx 0.3$ or open-channel waves turning critical at $Fr = 1$. Reading ratios near unity spots physics about to change character.",
+        "Because pi groups are unit-free, a Martian engineer and a terrestrial one agree on every curve in this lesson. Constants like $\\alpha$ invite the deepest question: why these values and not others. Whatever the answer, dimensionless thinking guarantees that the question itself is well posed in any unit system."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - fine-structure constant",
+        "tex": "$$\\alpha = \\frac{e^2}{4\\pi\\varepsilon_0\\hbar c} \\approx \\frac{1}{137}$$",
+        "note": "Alpha is the dimensionless fine-structure constant built from charge e, vacuum permittivity, Planck constant, and light speed c; it gauges electromagnetic strength."
+      },
+      "figure": {
+        "caption": "A number line of key dimensionless ratios with Mach 1, Froude 1, and alpha marked."
+      },
+      "example": {
+        "title": "Alpha arithmetic",
+        "problem": "The fine-structure constant is $\\alpha \\approx 1/137$. What is $1/\\alpha$ approximately?",
+        "steps": [
+          "Invert the fraction: $1/\\alpha \\approx 137$.",
+          "More precisely $137.036$.",
+          "That pure number is identical in every unit system."
+        ],
+        "result": "$1/\\alpha \\approx 137$."
+      },
+      "checks": [
+        {
+          "question": "The Mach number near 0.3 marks compressibility effects. What Mach value is the threshold: 0.3, 1, or 5? Enter 0.3, 1, or 5.",
+          "answer": 0.3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What kind of number means the same in every unit system?",
+          "answer": [
+            "dimensionless",
+            "pure number",
+            "pure"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: ratios near one",
+        "description": "Sweep speed across sound speed and watch the Mach regime flip at one.",
+        "config": {
+          "mode": "exp"
+        },
+        "sliders": [
+          {
+            "key": "a",
+            "label": "Speed",
+            "min": 50,
+            "max": 500,
+            "step": 10,
+            "value": 200,
+            "unit": ""
+          },
+          {
+            "key": "b",
+            "label": "Sound speed",
+            "min": 200,
+            "max": 400,
+            "step": 10,
+            "value": 343,
+            "unit": ""
+          }
         ]
       }
     }
-  ]
+  ],
+  "slug": "dimensional_analysis",
+  "title": "Dimensional Analysis and Scaling",
+  "subtitle": "Use dimensions and dimensionless groups to predict formulas, test equations, and scale models to full size.",
+  "heroLead": "The Power of",
+  "overview": "From SI base dimensions to the Buckingham pi theorem, this lesson builds scaling fluency step by step. You will check homogeneity, derive the pendulum period, form dimensionless groups, and scale wind-tunnel models to full-size vehicles.",
+  "sim": {
+    "type": "graph",
+    "title": "Scaling Lab: Power Laws",
+    "description": "Change the coefficient and exponent, then watch the scaling curve steepen or flatten.",
+    "config": {
+      "mode": "exp"
+    },
+    "sliders": [
+      {
+        "key": "a",
+        "label": "Coefficient",
+        "min": 0.1,
+        "max": 5,
+        "step": 0.1,
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "key": "b",
+        "label": "Exponent",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.1,
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "key": "c",
+        "label": "Offset",
+        "min": 0,
+        "max": 10,
+        "step": 0.5,
+        "value": 0,
+        "unit": ""
+      }
+    ]
+  }
 }

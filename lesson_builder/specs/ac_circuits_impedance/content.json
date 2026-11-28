@@ -1,224 +1,505 @@
 {
-  "slug": "ac_circuits_impedance",
-  "title": "AC Circuits & Impedance",
-  "subtitle": "Move from rotating phasors and reactance to full impedance, series resonance and power factor, using live AC measurements to connect every formula to a circuit you can adjust.",
-  "heroLead": "The Phasor View of",
-  "overview": "Build a working understanding of alternating current: phasors and rms values, capacitive and inductive reactance, complex impedance, series RLC resonance, and real, reactive and apparent power. Worked examples and interactive AC benches show how frequency shifts current, voltage and power factor in practical circuits.",
-  "sim": {
-    "type": "circuit",
-    "title": "AC Impedance Bench: Resistance, Capacitance and Frequency",
-    "description": "Set the source voltage, capacitance and drive frequency, then read how the reactance, impedance, rms current and phase angle respond.",
-    "config": { "mode": "ac" },
-    "sliders": [
-      { "key": "voltage", "label": "Source voltage (V)", "min": 5, "max": 30, "step": 1, "value": 12, "unit": "V" },
-      { "key": "capacitance", "label": "Capacitance (C)", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "µF" },
-      { "key": "frequency", "label": "Frequency (f)", "min": 10, "max": 200, "step": 5, "value": 50, "unit": "Hz" }
-    ]
+ "slug": "ac_circuits_impedance",
+ "title": "AC Circuits and Impedance",
+ "subtitle": "Master phasors, reactance, and impedance so you can analyze RLC circuits, hit resonance, and fix power factor like an engineer.",
+ "heroLead": "The Physics of",
+ "overview": "From spinning phasors to crossover filters, this lesson builds AC analysis step by step. You will compute reactance, combine impedance, find resonance, budget real power, and place filter corners in real audio and power circuits with confidence.",
+ "sim": {
+  "type": "circuit",
+  "title": "RLC Circuit Lab: Impedance and Resonance",
+  "description": "Sweep the source frequency and resistance, then watch current, phase, and power respond.",
+  "config": {
+   "mode": "ac"
   },
-  "chapters": [
-    {
-      "title": "Alternating Current and the Phasor Picture",
-      "paragraphs": [
-        "An <strong>alternating current</strong> reverses direction periodically, and the usual source is a sinusoidally varying emf. Its instantaneous value is $v(t) = V_p \\sin(\\omega t + \\phi)$, where $V_p$ is the peak voltage, $\\omega$ the angular frequency and $\\phi$ the phase at $t = 0$. The angular frequency follows the supply frequency through $\\omega = 2\\pi f$, so a 50 Hz supply completes fifty cycles each second with $\\omega \\approx 314\\,\\text{rad/s}$.",
-        "A rotating <strong>phasor</strong> is a vector of length $V_p$ turning anticlockwise at $\\omega$, and its vertical projection reproduces the sinusoid. Because every voltage and current in a linear circuit shares the same frequency, phasors can be frozen at one instant and compared by length and angle. Adding sinusoids then becomes vector addition, which is why phasor diagrams organise AC analysis. The angle between two phasors is the <strong>phase difference</strong> that controls power transfer.",
-        "Meters and ratings quote <strong>rms</strong> values rather than peak values, because a sinusoid's rms value produces the same heating in a resistor as a steady current of that size. For a sine wave $V_{\\text{rms}} = V_p/\\sqrt{2}$, so a 230 V mains supply has a peak near 325 V. The average of a full sinusoid over one cycle is zero, so it carries no net charge, yet its energy delivery is steady and nonzero."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Sinusoid, angular frequency and rms",
-        "tex": "$$v(t) = V_p \\sin(\\omega t + \\phi), \\qquad \\omega = 2\\pi f, \\qquad V_{\\text{rms}} = \\frac{V_p}{\\sqrt{2}}$$",
-        "note": "$V_p$ is the peak voltage, $\\omega$ the angular frequency in rad/s, $\\phi$ the phase offset in radians, $f$ the ordinary frequency in hertz, and $V_{\\text{rms}}$ the root-mean-square value of the sinusoid."
-      },
-      "figure": { "caption": "A 340 V peak, 50 Hz sinusoid plotted against time for one 20 ms period, beside the rotating phasor that generates it. The dashed lines mark the 240 V rms level and the vertical projection that gives the instantaneous voltage." },
-      "example": {
-        "title": "Peak value, angular frequency and period",
-        "problem": "A sinusoidal supply has an rms voltage of $120\\,\\text{V}$ and a frequency of $60\\,\\text{Hz}$. Find its peak voltage, angular frequency and period, then write $v(t)$ assuming zero phase.",
-        "steps": [
-          "Peak voltage: $V_p = \\sqrt{2}\\,V_{\\text{rms}} = 1.414(120) = 169.7\\,\\text{V}$.",
-          "Angular frequency: $\\omega = 2\\pi f = 2\\pi(60) = 377\\,\\text{rad/s}$.",
-          "Period: $T = 1/f = 1/60 = 0.0167\\,\\text{s} = 16.7\\,\\text{ms}$.",
-          "Assemble the waveform: $v(t) = 169.7\\sin(377\\,t)\\,\\text{V}$."
-        ],
-        "result": "$V_p \\approx 170\\,\\text{V}$, $\\omega \\approx 377\\,\\text{rad/s}$ and $T = 16.7\\,\\text{ms}$."
-      },
-      "checks": [
-        { "question": "A sinusoidal voltage has an rms value of 200 V. What is its peak value, in volts?", "answer": 282.8, "placeholder": "Enter a number" },
-        { "question": "Over one complete cycle, what is the average value of a sinusoidal current?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Reactance: Capacitors and Inductors",
-      "paragraphs": [
-        "A capacitor stores charge on two separated plates, so a sinusoidal drive must push charge on and off those plates every cycle. The opposition this presents is the <strong>capacitive reactance</strong> $X_C = 1/(\\omega C)$, which falls as either frequency or capacitance increases. A large capacitor at high frequency offers an easy path, while a small capacitor at low frequency nearly blocks the current. Reactance is measured in ohms, but it arises from stored electric energy rather than dissipation.",
-        "An inductor opposes any change of current by developing a magnetic field. Its <strong>inductive reactance</strong> is $X_L = \\omega L$, rising in direct proportion to frequency and inductance. At DC an ideal inductor is a short circuit, while at high frequency it becomes a strong obstacle. The two reactances therefore move in opposite directions as the frequency rises, one falling and one climbing, and that contrast underlies filters, tuned circuits and resonance.",
-        "Reactance also fixes the phase. In a capacitor the current leads the voltage by a quarter cycle, because charge must flow before a voltage can build. In an inductor the current lags by a quarter cycle, because the induced emf opposes the growth of current. These shifts of plus or minus $90^\\circ$ explain why reactances cannot be added arithmetically to resistance: they are perpendicular in the phasor plane and must be combined geometrically."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Reactance of a capacitor and an inductor",
-        "tex": "$$X_C = \\frac{1}{\\omega C}, \\qquad X_L = \\omega L, \\qquad \\omega = 2\\pi f$$",
-        "note": "$C$ is capacitance in farads, $L$ is inductance in henries, $\\omega$ is the angular frequency in rad/s, and both reactances are measured in ohms; the formulas apply to ideal elements driven by a sinusoid."
-      },
-      "figure": { "caption": "Reactance against frequency for a 50 µF capacitor and a 20 mH inductor. Capacitive reactance falls as 1/f while inductive reactance rises linearly, and the two curves cross at 159 Hz with both equal to 20 Ω." },
-      "example": {
-        "title": "Reactance of a capacitor and an inductor",
-        "problem": "A $100\\,\\mu\\text{F}$ capacitor and a $50\\,\\text{mH}$ inductor are used on a $50\\,\\text{Hz}$ supply. Calculate the reactance of each component.",
-        "steps": [
-          "Angular frequency: $\\omega = 2\\pi(50) = 314\\,\\text{rad/s}$.",
-          "Capacitive reactance: $X_C = 1/(\\omega C) = 1/[(314)(100\\times10^{-6})] = 31.8\\,\\Omega$.",
-          "Inductive reactance: $X_L = \\omega L = (314)(0.050) = 15.7\\,\\Omega$.",
-          "Compare: at this frequency the capacitor opposes the current about twice as strongly as the inductor."
-        ],
-        "result": "$X_C = 31.8\\,\\Omega$ and $X_L = 15.7\\,\\Omega$ at 50 Hz."
-      },
-      "checks": [
-        { "question": "A 10 mH inductor is used at 1.0 kHz. What is its inductive reactance, in ohms?", "answer": 62.8, "placeholder": "Enter a number" },
-        { "question": "In an inductor, does the current lead or lag the applied voltage?", "answer": ["lag", "lags", "lagging"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "circuit",
-        "title": "Mini Experiment: Reactance versus Frequency",
-        "description": "Raise the frequency and watch the capacitor's reactance fall, the impedance settle toward R, and the phase angle move toward zero.",
-        "config": { "mode": "ac" },
-        "sliders": [
-          { "key": "frequency", "label": "Drive frequency", "min": 10, "max": 500, "step": 10, "value": 50, "unit": "Hz" },
-          { "key": "capacitance", "label": "Capacitance", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "µF" }
-        ]
-      }
-    },
-    {
-      "title": "Impedance: Combining R, L and C",
-      "paragraphs": [
-        "In a series RLC circuit the same current passes through every element, so the voltages add as phasors. The resistor voltage lies along the current, the inductor voltage leads by $90^\\circ$ and the capacitor voltage lags by $90^\\circ$. Combining the perpendicular contributions gives the <strong>impedance</strong>, $Z = \\sqrt{R^2 + (X_L - X_C)^2}$, the total opposition to alternating current measured in ohms.",
-        "Impedance replaces resistance in Ohm's law for AC: $V_{\\text{rms}} = I_{\\text{rms}}Z$. The <strong>phase angle</strong> between source voltage and current obeys $\\tan\\phi = (X_L - X_C)/R$. A positive net reactance makes the circuit inductive and the current lag; a negative value makes it capacitive and the current lead. Only the resistor dissipates energy, while the reactances store energy and return it to the source each cycle.",
-        "Writing impedance as a complex number, $Z = R + j(X_L - X_C)$, turns series combinations into vector addition with magnitude $\\sqrt{R^2 + X^2}$ and argument $\\phi$. Parallel networks combine reciprocals instead, $1/Z = 1/Z_1 + 1/Z_2$. In every case the magnitudes never simply add: a resistor and a reactance of equal size give an impedance of $R\\sqrt{2}$, not $2R$, because the two contributions are a quarter cycle apart."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Series impedance and phase angle",
-        "tex": "$$Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad \\tan\\phi = \\frac{X_L - X_C}{R}$$",
-        "note": "$R$ is resistance in ohms, $X_L$ and $X_C$ are the inductive and capacitive reactances in ohms, $Z$ is the impedance magnitude in ohms, and $\\phi$ is the angle by which the voltage leads the current."
-      },
-      "figure": { "caption": "Impedance triangle for a series circuit with R = 40 Ω, XL = 70 Ω and XC = 40 Ω. The 30 Ω net reactance is perpendicular to the resistance, giving Z = 50 Ω and a phase angle of 36.9° with the current lagging." },
-      "example": {
-        "title": "Impedance and phase of a series RLC circuit",
-        "problem": "A series circuit has $R = 40\\,\\Omega$, $X_L = 70\\,\\Omega$ and $X_C = 40\\,\\Omega$, and is driven by $100\\,\\text{V}$ rms. Find the impedance, the phase angle and the rms current.",
-        "steps": [
-          "Net reactance: $X_L - X_C = 70 - 40 = 30\\,\\Omega$.",
-          "Impedance: $Z = \\sqrt{40^2 + 30^2} = \\sqrt{1600 + 900} = 50\\,\\Omega$.",
-          "Phase angle: $\\tan\\phi = 30/40 = 0.750$, so $\\phi = 36.9^\\circ$ with the current lagging.",
-          "Current: $I_{\\text{rms}} = V_{\\text{rms}}/Z = 100/50 = 2.0\\,\\text{A}$."
-        ],
-        "result": "$Z = 50\\,\\Omega$, $\\phi = 36.9^\\circ$ (inductive) and $I_{\\text{rms}} = 2.0\\,\\text{A}$."
-      },
-      "checks": [
-        { "question": "In a series RLC circuit, R = 30 Ω, XL = 50 Ω and XC = 10 Ω. What is the impedance, in ohms?", "answer": 50, "placeholder": "Enter a number" },
-        { "question": "When XL equals XC, the impedance of a series RLC circuit equals which circuit quantity?", "answer": ["resistance", "r", "the resistance"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Series RLC Resonance",
-      "paragraphs": [
-        "As the driving frequency of a series RLC circuit changes, the inductive reactance grows while the capacitive reactance falls, so their difference passes through zero at one particular frequency. That condition is <strong>resonance</strong>. Because the impedance is $\\sqrt{R^2 + (X_L - X_C)^2}$, it drops to its smallest possible value, $R$. At resonance the current reaches its maximum for a given source voltage and the phase angle is zero, so the circuit looks purely resistive.",
-        "The <strong>resonant frequency</strong> is found by setting the two reactances equal. The result, $f_0 = 1/(2\\pi\\sqrt{LC})$, depends only on inductance and capacitance, not on resistance. How sharply the circuit responds is measured by the quality factor $Q = (1/R)\\sqrt{L/C}$, which is also the ratio of $f_0$ to the <strong>bandwidth</strong>, the span of frequencies over which the current stays above $1/\\sqrt{2}$ of its peak.",
-        "At resonance the voltages across the inductor and capacitor can each exceed the source voltage, because each is $IX$ while the source supplies only $IR$. In a high-$Q$ circuit this magnification can reach hundreds of volts and damage components. Energy oscillates between the inductor's magnetic field and the capacitor's electric field, and the source replenishes only what the resistor dissipates, which is why the current settles at its largest steady value."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Resonant frequency, quality factor and bandwidth",
-        "tex": "$$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\qquad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\qquad \\Delta f = \\frac{f_0}{Q}$$",
-        "note": "$L$ is inductance in henries, $C$ is capacitance in farads, $R$ is series resistance in ohms, $f_0$ is the resonant frequency in hertz, $Q$ is dimensionless, and $\\Delta f$ is the half-power bandwidth."
-      },
-      "figure": { "caption": "Current against frequency for a series RLC circuit with L = 100 mH, C = 10 µF, R = 10 Ω and a 20 V rms source. The peak of 2.0 A occurs at 159 Hz, and the 1.41 A half-power level defines a 15.9 Hz bandwidth." },
-      "example": {
-        "title": "Resonant frequency and quality factor",
-        "problem": "A series circuit has $L = 100\\,\\text{mH}$, $C = 10\\,\\mu\\text{F}$ and $R = 10\\,\\Omega$. Find its resonant frequency and quality factor, then find the rms current at resonance when driven by $20\\,\\text{V}$ rms.",
-        "steps": [
-          "$LC = (0.100)(10\\times10^{-6}) = 1.0\\times10^{-6}\\,\\text{s}^2$, so $\\sqrt{LC} = 1.0\\times10^{-3}\\,\\text{s}$.",
-          "$f_0 = 1/[2\\pi(1.0\\times10^{-3})] = 159\\,\\text{Hz}$.",
-          "$Q = (1/R)\\sqrt{L/C} = (1/10)\\sqrt{0.100/10^{-5}} = (1/10)(100) = 10$.",
-          "At resonance $Z = R$, so $I_{\\text{rms}} = 20/10 = 2.0\\,\\text{A}$, and the bandwidth is $f_0/Q = 15.9\\,\\text{Hz}$."
-        ],
-        "result": "$f_0 \\approx 159\\,\\text{Hz}$, $Q = 10$, $I_{\\text{rms}} = 2.0\\,\\text{A}$ and $\\Delta f = 15.9\\,\\text{Hz}$."
-      },
-      "checks": [
-        { "question": "A series RLC circuit has L = 10 mH and C = 10 µF. What is its resonant frequency, in hertz?", "answer": 503.3, "placeholder": "Enter a number" },
-        { "question": "At resonance, what is the phase angle between the source voltage and the current, in degrees?", "answer": ["zero", "zero degrees", "0 degrees"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "circuit",
-        "title": "Mini Experiment: Where Reactance Equals Resistance",
-        "description": "Sweep the frequency to find the point where the capacitor's reactance falls to match the series resistance, the same balance that sets resonance in an RLC loop.",
-        "config": { "mode": "ac" },
-        "sliders": [
-          { "key": "frequency", "label": "Drive frequency", "min": 10, "max": 1000, "step": 10, "value": 160, "unit": "Hz" },
-          { "key": "resistance", "label": "Series resistance", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "Ω" }
-        ]
-      }
-    },
-    {
-      "title": "Power in AC Circuits",
-      "paragraphs": [
-        "Instantaneous power is the product of instantaneous voltage and current, and it oscillates at twice the supply frequency. The quantity that matters for equipment is its average, the <strong>real power</strong> $P$. When voltage and current are in phase, $P = V_{\\text{rms}}I_{\\text{rms}}$. When they are separated by the angle $\\phi$, only the current component along the voltage transfers net energy, so the average becomes $P = V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi$.",
-        "The product $V_{\\text{rms}}I_{\\text{rms}}$, measured in volt-amperes, is the <strong>apparent power</strong> $S$, and it determines the size of transformers, cables and generators. The <strong>reactive power</strong> $Q = V_{\\text{rms}}I_{\\text{rms}}\\sin\\phi$, measured in var, is energy shuttling into fields and back without net transfer. The three quantities form a right triangle, $S^2 = P^2 + Q^2$, with $P$ horizontal, $Q$ vertical and $S$ as the hypotenuse.",
-        "The ratio $P/S = \\cos\\phi$ is the <strong>power factor</strong>. A factor of one means voltage and current are aligned, so every ampere delivers useful power; a factor near zero means a large current circulates while doing almost nothing. Utilities charge industrial customers penalties for low power factors because the same cables and transformers must carry a larger current, and motors, transformers and ballasts are typically inductive loads with lagging factors."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Real, apparent and reactive power",
-        "tex": "$$P = V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi, \\qquad S = V_{\\text{rms}}I_{\\text{rms}}, \\qquad Q = V_{\\text{rms}}I_{\\text{rms}}\\sin\\phi$$",
-        "note": "$V_{\\text{rms}}$ and $I_{\\text{rms}}$ are root-mean-square values, $\\phi$ is the phase angle by which voltage leads current, $P$ is real power in watts, $S$ apparent power in volt-amperes, and $Q$ reactive power in var."
-      },
-      "figure": { "caption": "Power triangle for an induction motor drawing 6.0 A at 240 V with power factor 0.75. The 1440 VA apparent power splits into 1080 W of real power and 952 var of reactive power at a phase angle of 41.4°." },
-      "example": {
-        "title": "Real, apparent and reactive power",
-        "problem": "An induction motor draws $6.0\\,\\text{A}$ rms from a $240\\,\\text{V}$ rms supply at a power factor of $0.75$. Find the apparent, real and reactive power and the phase angle.",
-        "steps": [
-          "Apparent power: $S = (240)(6.0) = 1440\\,\\text{VA}$.",
-          "Real power: $P = S\\cos\\phi = (1440)(0.75) = 1080\\,\\text{W}$.",
-          "Phase angle: $\\phi = \\cos^{-1}(0.75) = 41.4^\\circ$.",
-          "Reactive power: $Q = S\\sin\\phi = (1440)(0.661) = 952\\,\\text{var}$."
-        ],
-        "result": "$S = 1.44\\,\\text{kVA}$, $P = 1.08\\,\\text{kW}$, $Q = 952\\,\\text{var}$ and $\\phi = 41.4^\\circ$."
-      },
-      "checks": [
-        { "question": "A load draws 5.0 A rms at 120 V rms with a power factor of 0.60. What real power does it consume, in watts?", "answer": 360, "placeholder": "Enter a number" },
-        { "question": "What name is given to the product of rms voltage and rms current in an AC circuit?", "answer": ["apparent power"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Power Factor Correction",
-      "paragraphs": [
-        "Most industrial loads are inductive, so their current lags the supply voltage and the power factor falls below one. A <strong>capacitor bank</strong> connected in parallel with the load supplies reactive current locally. Capacitor current leads the voltage by $90^\\circ$, directly opposing the lagging reactive current of the motor, so the total line current shrinks and moves into phase with the supply. Real power is unchanged; only the circulating reactive current is reduced.",
-        "Correction is designed from reactive power. If the load takes real power $P$, with phase angle $\\phi_1$ before correction and $\\phi_2$ after, then the capacitor must deliver $Q_C = P(\\tan\\phi_1 - \\tan\\phi_2)$. Both angles follow from the stated power factors through $\\cos\\phi$. The capacitor sees the full supply voltage, so its reactive power is fixed by its reactance alone. Since $Q_C = V_{\\text{rms}}^2/X_C$ and $X_C = 1/(\\omega C)$, the required capacitance is $C = Q_C/(\\omega V_{\\text{rms}}^2)$.",
-        "Over-correction must be avoided, because a leading power factor draws the same extra line current as a lagging one. Capacitors are therefore switched in steps as the load changes, and harmonic-rich installations may need detuned reactors to protect the capacitors from resonant overcurrent. The benefit is a smaller apparent power for the same real power, which frees transformer capacity and cuts resistive losses in cables."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Capacitor sizing for power factor correction",
-        "tex": "$$Q_C = P(\\tan\\phi_1 - \\tan\\phi_2), \\qquad C = \\frac{Q_C}{\\omega V_{\\text{rms}}^2}$$",
-        "note": "$P$ is the real power in watts, $\\phi_1$ and $\\phi_2$ are the phase angles before and after correction, $Q_C$ is the reactive power the capacitor supplies in var, and $V_{\\text{rms}}$ is the supply voltage."
-      },
-      "figure": { "caption": "Power triangles before and after correction of a 5.0 kW load at 400 V. Adding 3.46 kvar of capacitive reactive power reduces apparent power from 7.14 kVA at power factor 0.70 to 5.26 kVA at 0.95, while real power stays at 5.0 kW." },
-      "example": {
-        "title": "Sizing a power factor correction capacitor",
-        "problem": "A factory load of $5.0\\,\\text{kW}$ operates at $400\\,\\text{V}$ rms and $50\\,\\text{Hz}$ with a power factor of $0.70$. What capacitance raises the power factor to $0.95$?",
-        "steps": [
-          "Initial angle: $\\phi_1 = \\cos^{-1}(0.70) = 45.6^\\circ$, so $\\tan\\phi_1 = 1.020$.",
-          "Target angle: $\\phi_2 = \\cos^{-1}(0.95) = 18.2^\\circ$, so $\\tan\\phi_2 = 0.329$.",
-          "Reactive power to supply: $Q_C = 5000(1.020 - 0.329) = 3455\\,\\text{var}$.",
-          "Capacitance: $C = Q_C/(\\omega V^2) = 3455/[(314)(400)^2] = 6.88\\times10^{-5}\\,\\text{F}$."
-        ],
-        "result": "$C \\approx 68.8\\,\\mu\\text{F}$, connected in parallel with the load."
-      },
-      "checks": [
-        { "question": "A 2.0 kW load at 230 V rms and 50 Hz has a power factor of 0.80 to be raised to 0.95. What capacitance is required, in microfarads?", "answer": 50.7, "placeholder": "Enter a number" },
-        { "question": "Adding a capacitor in parallel with an inductive load has what effect on the power factor?", "answer": ["increases it", "raises it", "increases", "raises", "improves", "improves it"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "circuit",
-        "title": "Mini Experiment: Capacitor Current for Correction",
-        "description": "Adjust the supply frequency and capacitance to see the capacitor's reactance fall and its reactive current rise, the effect used to cancel a lagging load current.",
-        "config": { "mode": "ac" },
-        "sliders": [
-          { "key": "frequency", "label": "Supply frequency", "min": 10, "max": 200, "step": 5, "value": 50, "unit": "Hz" },
-          { "key": "capacitance", "label": "Capacitor bank", "min": 10, "max": 500, "step": 10, "value": 70, "unit": "µF" }
-        ]
-      }
-    }
+  "sliders": [
+   {
+    "key": "voltage",
+    "label": "Source voltage",
+    "min": 1,
+    "max": 240,
+    "step": 1,
+    "value": 120,
+    "unit": "V"
+   },
+   {
+    "key": "frequency",
+    "label": "Source frequency",
+    "min": 10,
+    "max": 1000,
+    "step": 5,
+    "value": 60,
+    "unit": "Hz"
+   },
+   {
+    "key": "resistance",
+    "label": "Circuit resistance",
+    "min": 1,
+    "max": 200,
+    "step": 1,
+    "value": 30,
+    "unit": "ohm"
+   }
   ]
+ },
+ "chapters": [
+  {
+   "title": "AC Basics and Phasors",
+   "paragraphs": [
+    "Alternating current reverses direction sinusoidally, $V(t) = V_{max}\\sin(\\omega t)$, with angular frequency $\\omega = 2\\pi f$ set by the source. Household mains at $60$ Hz completes a full cycle every $16.7$ ms, swinging from zero to peak to zero and back again. Because the sign flips each half cycle, average voltage is zero and engineers instead quote the root-mean-square value $V_{rms} = V_{max}/\\sqrt{2}$.",
+    "A <strong>phasor</strong> is a rotating arrow whose length equals the amplitude and whose angle equals the phase; its projection on the vertical axis reproduces the live sinusoid. Adding two AC voltages becomes vector addition of their phasors, which is far easier than adding shifted sine waves point by point. Phasor diagrams turn AC analysis into geometry: lengths give amplitudes and angles give leads and lags.",
+    "RMS values let AC power match DC intuition: $120$ V RMS across a resistor delivers the same heat as $120$ V DC, even though the peak reaches $170$ V. Europe's $230$ V RMS mains peaks at $325$ V by the same $\\sqrt{2}$ rule. Every formula in this lesson uses RMS values unless a peak is named explicitly, so converting first is the habit that prevents factor-of-$\\sqrt{2}$ errors."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - RMS and angular frequency",
+    "tex": "$$V_{rms} = \\frac{V_{max}}{\\sqrt{2}} \\quad\\text{and}\\quad \\omega = 2\\pi f$$",
+    "note": "V_rms is the effective voltage, V_max the peak, omega angular frequency in rad/s, and f frequency in Hz; T = 1/f is the period."
+   },
+   "figure": {
+    "caption": [
+     "A sine wave with peak and RMS levels marked beside its rotating phasor."
+    ]
+   },
+   "example": {
+    "title": "Peak of household mains",
+    "problem": "US mains supply $V_{rms} = 120$ V. Find the peak voltage.",
+    "steps": [
+     "Rule $V_{max} = \\sqrt{2}\\,V_{rms}$.",
+     "Substitute: $1.414 \\times 120 = 169.7$.",
+     "$V_{max} = 170\\,\\mathrm{V}$."
+    ],
+    "result": "$V_{max} = 170\\,\\mathrm{V}$."
+   },
+   "checks": [
+    {
+     "question": "European mains supply 230 V RMS. What is the peak in V? (Use 325.)",
+     "answer": 325,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "What rotating arrow represents an AC sinusoid?",
+     "answer": [
+      "phasor"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ]
+  },
+  {
+   "title": "Resistors in AC Circuits",
+   "paragraphs": [
+    "A resistor in an AC circuit obeys Ohm's law at every instant: $V(t) = I(t)R$, so current and voltage rise and fall together. Voltage and current are <strong>in phase</strong>, meaning their zero crossings and peaks coincide with no lead or lag. The phasor diagram shows two arrows pointing the same way, growing and shrinking in lockstep through the cycle.",
+    "RMS arithmetic carries over unchanged: $I_{rms} = V_{rms}/R$ and the average power is $P = V_{rms}I_{rms} = V_{rms}^2/R$. A $120$ V RMS source across $60$ ohm drives $2.0$ A RMS and dissipates $240$ W, exactly as in DC. Frequency never enters these relations, so a resistor looks identical at $60$ Hz and $6$ kHz. A bench check confirms it: measure the resistor voltage and current at both frequencies and both ratios agree within meter tolerance.",
+    "Heaters, incandescent bulbs, and dummy loads exploit this frequency independence for predictable power. Measuring an unknown resistor with AC still yields $R = V_{rms}/I_{rms}$, the same ratio as with a battery. Resistors therefore anchor every AC analysis: they set the in-phase baseline against which inductors and capacitors reveal their shifts."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - AC resistor",
+    "tex": "$$I_{rms} = \\frac{V_{rms}}{R} \\quad\\text{and}\\quad P = V_{rms}I_{rms}$$",
+    "note": "I_rms is RMS current, V_rms RMS voltage, R resistance in ohms, and P average power in watts; voltage and current share phase."
+   },
+   "figure": {
+    "caption": [
+     "Voltage and current sine waves perfectly aligned with twin phasors."
+    ]
+   },
+   "example": {
+    "title": "Heater current and power",
+    "problem": "A $120$ V RMS source drives a $60$ ohm heater. Find the RMS current and power.",
+    "steps": [
+     "Current $I_{rms} = 120/60 = 2.0\\,\\mathrm{A}$.",
+     "Power $P = V_{rms}I_{rms} = 120 \\times 2.0$.",
+     "$I_{rms} = 2.0\\,\\mathrm{A}$, $P = 240\\,\\mathrm{W}$."
+    ],
+    "result": "$I_{rms} = 2.0\\,\\mathrm{A}$ and $P = 240\\,\\mathrm{W}$."
+   },
+   "checks": [
+    {
+     "question": "A 120 V RMS source drives a 30 ohm resistor. What is the current in A?",
+     "answer": 4,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "In a resistor, voltage and current are in what relation?",
+     "answer": [
+      "in phase",
+      "in-phase",
+      "inphase"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ],
+   "miniSim": {
+    "type": "circuit",
+    "title": "Mini Experiment: resistance sets the current",
+    "description": "Change the source voltage and resistance to confirm Ohm's law with AC.",
+    "config": {
+     "mode": "ac"
+    },
+    "sliders": [
+     {
+      "key": "voltage",
+      "label": "Source voltage",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "value": 120,
+      "unit": "V"
+     },
+     {
+      "key": "resistance",
+      "label": "Circuit resistance",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "value": 30,
+      "unit": "ohm"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Inductive Reactance",
+   "paragraphs": [
+    "An inductor in an AC circuit opposes current change with an EMF that grows with frequency, acting as a frequency-dependent resistance called <strong>inductive reactance</strong>, $X_L = \\omega L = 2\\pi fL$. A $0.10$ H coil shows only $37.7$ ohm at $60$ Hz but $377$ ohm at $600$ Hz, so the same coil passes bass and blocks hiss. Reactance is measured in ohms yet dissipates no power, because the energy shuttles in and out of the field.",
+    "The current through an inductor <strong>lags</strong> the voltage by a quarter cycle ($90^\\circ$): voltage peaks first while current is still climbing. In phasor terms the current arrow points $90^\\circ$ behind the voltage arrow, rotating together forever. This lag is the AC fingerprint of inductance and the mirror image of capacitor behavior.",
+    "Chokes, ballasts, and crossover coils exploit rising $X_L$ to block highs while sparing lows. Sizing one is direct: pick $L = X_L/(2\\pi f)$ for the blocking needed at the working frequency. Remember that DC sees $f = 0$ and hence zero reactance, so an ideal coil passes steady current freely once the start-up transient has settled."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - inductive reactance",
+    "tex": "$$X_L = \\omega L = 2\\pi fL$$",
+    "note": "X_L is reactance in ohms, omega angular frequency in rad/s, f frequency in Hz, and L inductance in henrys; current lags voltage by 90 degrees."
+   },
+   "figure": {
+    "caption": [
+     "Voltage peaking a quarter cycle before current with lagging phasors."
+    ]
+   },
+   "example": {
+    "title": "Choke reactance at mains",
+    "problem": "Find $X_L$ for a $0.10$ H choke at $60$ Hz.",
+    "steps": [
+     "Rule $X_L = 2\\pi fL$.",
+     "Substitute: $2\\pi \\times 60 \\times 0.10 = 37.7$.",
+     "$X_L = 37.7\\,\\Omega$."
+    ],
+    "result": "$X_L = 37.7\\,\\Omega$."
+   },
+   "checks": [
+    {
+     "question": "A 0.20 H coil works at 50 Hz. What is XL in ohm? (Use 62.8.)",
+     "answer": 62.8,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "In an inductor, the current does what relative to the voltage: leads or lags?",
+     "answer": [
+      "lags",
+      "lag"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ]
+  },
+  {
+   "title": "Capacitive Reactance",
+   "paragraphs": [
+    "A capacitor in an AC circuit passes current by repeatedly charging and discharging its plates, with opposition called <strong>capacitive reactance</strong>, $X_C = 1/(\\omega C) = 1/(2\\pi fC)$. Higher frequency means less charge per half cycle and lower reactance: a $100$ microfarad capacitor shows $26.5$ ohm at $60$ Hz but only $0.265$ ohm at $6$ kHz. Like inductance, reactance stores rather than burns energy.",
+    "The current through a capacitor <strong>leads</strong> the voltage by a quarter cycle: current peaks while the plates are still filling. Its phasor points $90^\\circ$ ahead of voltage, the exact opposite of an inductor. Remember the mnemonic: in a capacitor current comes first, voltage follows; in an inductor voltage leads, current lags behind.",
+    "Coupling capacitors, touchscreen sensors, and power-factor banks all exploit falling $X_C$. A series capacitor blocks DC entirely ($f = 0$ gives infinite reactance) while passing AC signals, which is how amplifiers isolate their bias levels. Sizing reverses the inductor rule: pick $C = 1/(2\\pi fX_C)$ for the reactance wanted at the working frequency."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - capacitive reactance",
+    "tex": "$$X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi fC}$$",
+    "note": "X_C is reactance in ohms, C capacitance in farads, and f frequency in Hz; current leads voltage by 90 degrees."
+   },
+   "figure": {
+    "caption": [
+     "Current peaking a quarter cycle before voltage with leading phasors."
+    ]
+   },
+   "example": {
+    "title": "Coupling capacitor at mains",
+    "problem": "Find $X_C$ for a $100$ microfarad capacitor at $60$ Hz.",
+    "steps": [
+     "Rule $X_C = 1/(2\\pi fC)$.",
+     "Substitute: $1/(2\\pi \\times 60 \\times 10^{-4}) = 26.5$.",
+     "$X_C = 26.5\\,\\Omega$."
+    ],
+    "result": "$X_C = 26.5\\,\\Omega$."
+   },
+   "checks": [
+    {
+     "question": "A 50 microfarad capacitor works at 60 Hz. What is XC in ohm? (Use 53.1.)",
+     "answer": 53.1,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "In a capacitor, the current does what relative to the voltage: leads or lags?",
+     "answer": [
+      "leads",
+      "lead"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ],
+   "miniSim": {
+    "type": "circuit",
+    "title": "Mini Experiment: capacitance passes highs",
+    "description": "Sweep the source frequency and resistance to see capacitive reactance fall.",
+    "config": {
+     "mode": "ac"
+    },
+    "sliders": [
+     {
+      "key": "frequency",
+      "label": "Source frequency",
+      "min": 10,
+      "max": 1000,
+      "step": 5,
+      "value": 60,
+      "unit": "Hz"
+     },
+     {
+      "key": "resistance",
+      "label": "Circuit resistance",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "value": 30,
+      "unit": "ohm"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Impedance: The Whole Opposition",
+   "paragraphs": [
+    "Real circuits mix resistance with both reactances, and the total opposition is the <strong>impedance</strong> $Z$. For a series RLC branch the reactances subtract, $X = X_L - X_C$, and geometry gives $Z = \\sqrt{R^2 + X^2}$ with phase $\\phi = \\arctan(X/R)$. A $30$ ohm resistor with $40$ ohm of net inductive reactance presents $50$ ohm at $\\phi = 53^\\circ$, the familiar 3-4-5 triangle. Swap the inductor for a larger capacitor and the sign of the angle flips while the magnitude rule stays the same.",
+    "Current follows $I_{rms} = V_{rms}/Z$ and lags the voltage by $\\phi$ when $X$ is positive, leads when negative. With $120$ V RMS across that $50$ ohm branch the current is $2.4$ A lagging by $53^\\circ$. Phasor addition of the resistor drop (in phase) and the net reactive drop ($90^\\circ$ away) reproduces the same hypotenuse without any calculus.",
+    "Impedance matching decides how much signal moves between stages: maximum power transfers when load impedance equals source impedance. Headphone, antenna, and audio-line ratings in ohms are impedance magnitudes at working frequencies, not DC resistances. Measure $V_{rms}/I_{rms}$ and the phase shift, and you have weighed the whole branch in two numbers."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - series impedance",
+    "tex": "$$Z = \\sqrt{R^2 + (X_L - X_C)^2} \\quad\\text{and}\\quad \\phi = \\arctan\\frac{X}{R}$$",
+    "note": "Z is impedance magnitude in ohms, R resistance, X_L and X_C reactances, X their difference, and phi the voltage-current phase angle."
+   },
+   "figure": {
+    "caption": [
+     "An impedance triangle with R, net X, and hypotenuse Z labeled."
+    ]
+   },
+   "example": {
+    "title": "Current through a series branch",
+    "problem": "A branch has $R = 30$ ohm and net $X_L = 40$ ohm driven at $120$ V RMS. Find $Z$ and the current.",
+    "steps": [
+     "Magnitude $Z = \\sqrt{30^2 + 40^2} = \\sqrt{2500} = 50\\,\\Omega$.",
+     "Current $I_{rms} = 120/50 = 2.4\\,\\mathrm{A}$.",
+     "Phase $\\phi = \\arctan(40/30) = 53^\\circ$ lagging."
+    ],
+    "result": "$Z = 50\\,\\Omega$ with $I_{rms} = 2.4\\,\\mathrm{A}$ lagging by $53^\\circ$."
+   },
+   "checks": [
+    {
+     "question": "A branch has R = 60 ohm and net X = 80 ohm. What is Z in ohm?",
+     "answer": 100,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "What complex quantity combines resistance and reactance?",
+     "answer": [
+      "impedance",
+      "z"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ]
+  },
+  {
+   "title": "RLC Resonance",
+   "paragraphs": [
+    "When $X_L$ equals $X_C$ they cancel, leaving the resistor alone: the series branch hits <strong>resonance</strong> with minimum impedance $Z = R$ and maximum current. Equality $2\\pi f_0L = 1/(2\\pi f_0C)$ solves to $f_0 = 1/(2\\pi\\sqrt{LC})$, the resonant frequency. A $0.10$ H coil with $100$ microfarad resonates at $50.3$ Hz, where even a small drive produces a large current. Push the source a few hertz either way and the current visibly sags, which is how a tuner operator knows the peak is centered.",
+    "At resonance the inductor and capacitor voltages are large but opposite, cancelling at the terminals while each can dwarf the source. This voltage magnification is measured by the quality factor $Q = \\omega_0L/R$: higher $Q$ means a sharper peak and larger internal voltages. Radio tuners exploit sharp resonance to select one station among hundreds crowded on the dial.",
+    "Detuning either way raises $Z$ symmetrically on a logarithmic sweep, tracing the classic resonance curve with half-power bandwidth $f_0/Q$. Quartz crystals reach $Q$ above ten thousand for clocks, while lossy coils give broad humps for filters. Finding resonance is therefore finding where the reactances match, and everything else follows from $R$ alone."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - resonant frequency",
+    "tex": "$$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$$",
+    "note": "f_0 is the resonant frequency in Hz, L inductance in henrys, and C capacitance in farads; at f_0, X_L = X_C and Z = R."
+   },
+   "figure": {
+    "caption": [
+     "A resonance curve peaking at f0 with bandwidth marked."
+    ]
+   },
+   "example": {
+    "title": "Tuning a demo circuit",
+    "problem": "A circuit has $L = 0.10$ H and $C = 100$ microfarad. Find the resonant frequency.",
+    "steps": [
+     "Product $LC = 0.10 \\times 10^{-4} = 10^{-5}$, so $\\sqrt{LC} = 0.003162$.",
+     "Denominator $2\\pi \\times 0.003162 = 0.01987$.",
+     "$f_0 = 1/0.01987 = 50.3\\,\\mathrm{Hz}$."
+    ],
+    "result": "$f_0 = 50.3\\,\\mathrm{Hz}$."
+   },
+   "checks": [
+    {
+     "question": "A circuit has L = 0.040 H and C = 100 microfarad. What is f0 in Hz? (Use 79.6.)",
+     "answer": 79.6,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "What condition makes a series branch resonate with Z = R?",
+     "answer": [
+      "resonance",
+      "resonant",
+      "xl equals xc"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ],
+   "miniSim": {
+    "type": "circuit",
+    "title": "Mini Experiment: finding the peak",
+    "description": "Sweep the source frequency through resonance to locate maximum current.",
+    "config": {
+     "mode": "ac"
+    },
+    "sliders": [
+     {
+      "key": "frequency",
+      "label": "Source frequency",
+      "min": 10,
+      "max": 1000,
+      "step": 5,
+      "value": 60,
+      "unit": "Hz"
+     },
+     {
+      "key": "voltage",
+      "label": "Source voltage",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "value": 120,
+      "unit": "V"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Power and Power Factor",
+   "paragraphs": [
+    "Only resistance consumes average power in AC: inductors and capacitors borrow and return energy each quarter cycle. With phase $\\phi$ between voltage and current, the average power is $P = V_{rms}I_{rms}\\cos\\phi$, where <strong>power factor</strong> $\\cos\\phi = R/Z$ measures the in-phase fraction. A $120$ V, $2.0$ A load at $\\phi = 60^\\circ$ draws $240$ VA but consumes only $120$ W.",
+    "Low power factor wastes capacity: utilities must supply the full apparent power $S = V_{rms}I_{rms}$ in volt-amperes while billing only real watts. Industrial plants with large motors run lagging near $0.7$ and install capacitor banks to cancel the inductive reactance, lifting $\\cos\\phi$ toward unity. The capacitors draw leading current that offsets the lagging motor current at the meter.",
+    "Household bills ignore power factor, but grid operators and large facilities manage it constantly. Synchronous condensers, static VAR compensators, and tuned banks all trade leading against lagging reactance in real time. Whether correcting a factory or reading a nameplate, the recipe is fixed: find $\\phi$ from $Z$, take its cosine, and multiply by $VI$."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - average AC power",
+    "tex": "$$P = V_{rms}I_{rms}\\cos\\phi \\quad\\text{with}\\quad \\cos\\phi = \\frac{R}{Z}$$",
+    "note": "P is average power in watts, V_rms I_rms apparent power in VA, phi the phase angle, and cos-phi the power factor between 0 and 1."
+   },
+   "figure": {
+    "caption": [
+     "A power triangle with real, reactive, and apparent power labeled."
+    ]
+   },
+   "example": {
+    "title": "Real power of a lagging load",
+    "problem": "A load draws $2.0$ A at $120$ V RMS with $\\phi = 60^\\circ$. Find the average power.",
+    "steps": [
+     "Power factor $\\cos 60^\\circ = 0.50$.",
+     "Apparent power $120 \\times 2.0 = 240\\,\\mathrm{VA}$.",
+     "$P = 240 \\times 0.50 = 120\\,\\mathrm{W}$."
+    ],
+    "result": "$P = 120\\,\\mathrm{W}$."
+   },
+   "checks": [
+    {
+     "question": "A load draws 1.5 A at 120 V RMS in phase. What power in W?",
+     "answer": 180,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "What ratio R/Z measures the in-phase fraction of power?",
+     "answer": [
+      "power factor",
+      "power-factor",
+      "cos phi"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ]
+  },
+  {
+   "title": "Filters and Everyday AC Design",
+   "paragraphs": [
+    "Frequency-selective circuits steer signals by exploiting $X_L$ and $X_C$: a series capacitor passes highs and blocks lows, while a series inductor does the reverse. A simple RC high-pass places the capacitor in series and taps output across the resistor; swapping the two parts builds a low-pass instead. The boundary sits at the corner frequency $f_c = 1/(2\\pi RC)$, where output power halves.",
+    "A $1.0$ kilo-ohm resistor with $0.10$ microfarad gives $f_c = 1592$ Hz, a natural treble control for audio. Speaker crossovers stack such stages so woofers receive bass and tweeters receive brilliance, each driver working where it shines. Tone knobs, equalizers, and anti-aliasing filters are the same idea scaled across the spectrum.",
+    "AC design follows one recipe: convert peaks to RMS, compute $X_L$ and $X_C$ at the working frequency, combine into $Z$ and $\\phi$, then read current and power. Check resonance where reactances match, correct power factor where motors lag, and place filter corners where bands must split. With phasors, impedance, resonance, and power factor in hand, every circuit in this lesson reduces to arithmetic."
+   ],
+   "formula": {
+    "heading": "KEY RELATION - RC corner frequency",
+    "tex": "$$f_c = \\frac{1}{2\\pi RC}$$",
+    "note": "f_c is the half-power corner frequency in Hz, R resistance in ohms, and C capacitance in farads; gain is 0.707 at f_c."
+   },
+   "figure": {
+    "caption": [
+     "High-pass and low-pass response curves crossing at the corner frequency."
+    ]
+   },
+   "example": {
+    "title": "Treble control corner",
+    "problem": "An RC stage has $R = 1.0$ kilo-ohm and $C = 0.10$ microfarad. Find the corner frequency.",
+    "steps": [
+     "Product $RC = 1000 \\times 10^{-7} = 10^{-4}\\,\\mathrm{s}$.",
+     "Denominator $2\\pi \\times 10^{-4} = 6.283 \\times 10^{-4}$.",
+     "$f_c = 1/(6.283 \\times 10^{-4}) = 1592\\,\\mathrm{Hz}$."
+    ],
+    "result": "$f_c = 1592\\,\\mathrm{Hz}$."
+   },
+   "checks": [
+    {
+     "question": "An RC stage has R = 2.0 kilo-ohm and C = 0.10 microfarad. What is fc in Hz? (Use 796.)",
+     "answer": 796,
+     "placeholder": "Enter a number"
+    },
+    {
+     "question": "What circuit passes some frequencies while blocking others?",
+     "answer": [
+      "filter",
+      "crossover",
+      "filters"
+     ],
+     "placeholder": "Enter a keyword"
+    }
+   ],
+   "miniSim": {
+    "type": "circuit",
+    "title": "Mini Experiment: hearing the corner",
+    "description": "Sweep the source frequency past the corner to hear highs fade or pass.",
+    "config": {
+     "mode": "ac"
+    },
+    "sliders": [
+     {
+      "key": "frequency",
+      "label": "Source frequency",
+      "min": 10,
+      "max": 1000,
+      "step": 5,
+      "value": 60,
+      "unit": "Hz"
+     },
+     {
+      "key": "resistance",
+      "label": "Circuit resistance",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "value": 30,
+      "unit": "ohm"
+     }
+    ]
+   }
+  }
+ ]
 }

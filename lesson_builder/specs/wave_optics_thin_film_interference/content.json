@@ -1,0 +1,487 @@
+{
+  "slug": "wave_optics_thin_film_interference",
+  "title": "Thin-Film Interference and Wave Optics",
+  "subtitle": "From phasors to anti-reflection coatings, learn to predict thin-film color, read Newton rings, and wield interferometers precisely.",
+  "heroLead": "The Wave Optics of",
+  "overview": "From superposition to holograms, this lesson builds thin-film fluency step by step. You will add phasors, count phase flips, apply bright-dark conditions, design coatings, and measure with interferometers.",
+  "sim": {
+    "type": "optics",
+    "title": "Thin-Film Lab: Color by Thickness",
+    "description": "Change the film index and thickness to sweep reflected colors through constructive and destructive bands.",
+    "config": {
+      "mode": "thinfilm"
+    },
+    "sliders": [
+      {
+        "key": "index",
+        "label": "Film index",
+        "min": 1,
+        "max": 2.5,
+        "step": 0.01,
+        "value": 1.33,
+        "unit": ""
+      },
+      {
+        "key": "slitSpacing",
+        "label": "Film thickness",
+        "min": 0,
+        "max": 1000,
+        "step": 5,
+        "value": 280,
+        "unit": "nm"
+      },
+      {
+        "key": "objectDistance",
+        "label": "Wavelength",
+        "min": 380,
+        "max": 750,
+        "step": 1,
+        "value": 550,
+        "unit": "nm"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Waves, Superposition, and Phase",
+      "paragraphs": [
+        "Light is a transverse electromagnetic wave with wavelength $\\lambda$, frequency $f$, and speed $v = f\\lambda$, equal to $c/n$ inside a medium of index $n$. The <strong>phase</strong> $\\phi = 2\\pi x/\\lambda$ records where each point sits in its oscillation cycle, and phase differences decide everything in interference. Two waves in step reinforce, while waves half a cycle apart cancel.",
+        "The <strong>superposition principle</strong> adds electric fields point by point: $E_{total} = E_1 + E_2$ at every instant and position. Detectors respond to time-averaged intensity $I \\propto \\langle E^2 \\rangle$, so phase controls brightness through the cross term $2E_1E_2\\cos\\delta$. Constructive interference ($\\delta = 2m\\pi$) quadruples the single-wave intensity for equal amplitudes, while destructive interference ($\\delta = (2m+1)\\pi$) drives it to zero. A useful sanity check is that doubling both amplitudes doubles the field but quadruples bright-fringe intensity, the hallmark nonlinear signature of interference.",
+        "Thin-film color is superposition with a built-in delay: one reflection leaves immediately while a second dives through the film and returns late. The extra optical path plus any reflection phase flips select which wavelengths survive. Every soap-bubble hue you have admired is this arithmetic made visible, and the chapters ahead quantify each contribution."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - two-wave intensity",
+        "tex": "$$I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\delta$$",
+        "note": "I is total intensity, I1 and I2 the single-wave intensities, delta the phase difference; delta picks constructive or destructive."
+      },
+      "figure": {
+        "caption": "Two sine waves adding in phase to double amplitude and out of phase to cancel flat."
+      },
+      "example": {
+        "title": "Equal waves in and out of phase",
+        "problem": "Two beams each of intensity $I_0 = 4.0\\,\\text{units}$ overlap. Find the total for zero phase difference and for a half-cycle difference.",
+        "steps": [
+          "In phase: $\\delta = 0$, $\\cos\\delta = 1$, so $I = 4 + 4 + 2(4)(1) = 16.0$ units.",
+          "Out of phase: $\\delta = \\pi$, $\\cos\\delta = -1$, so $I = 4 + 4 - 8 = 0$.",
+          "The cross term carries all the interference physics."
+        ],
+        "result": "$16.0$ units constructive and $0$ destructive."
+      },
+      "checks": [
+        {
+          "question": "Two beams of 4.0 units each interfere constructively. Total intensity?",
+          "answer": 16,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What principle adds wave fields point by point?",
+          "answer": [
+            "superposition"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Huygens, Coherence, and Path Difference",
+      "paragraphs": [
+        "The <strong>Huygens principle</strong> treats every wavefront point as a source of secondary wavelets whose envelope forms the next front. Reflection, refraction, and diffraction all follow from adding these wavelets with correct delays. A thin film simply offers two competing routes whose wavelet sums arrive with different phases.",
+        "Interference demands <strong>coherence</strong>: a stable phase relationship over the observation time. Temporal coherence lasts about $\\tau_c \\approx \\lambda^2/(c\\,\\Delta\\lambda)$, barely a few waves for white sunlight but kilometers for stabilized lasers. Spatial coherence requires a small source angle, which is why fringes sharpen through pinholes and why direct sun still works for nearly equal paths.",
+        "The workhorse quantity is <strong>optical path length</strong> $OPL = n \\times d$, the vacuum-equivalent distance light effectively travels. Phase difference follows as $\\delta = (2\\pi/\\lambda_0) \\times \\Delta(OPL)$, with $\\lambda_0$ the vacuum wavelength. Whenever two routes differ by whole vacuum wavelengths they reinforce; half-integer differences cancel, the rule every later condition invokes. Glass of index $1.5$ and thickness one micron therefore counts as $1.5$ microns of travel, shifting the fringe order by several whole wavelengths of green light."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - optical path phase",
+        "tex": "$$\\delta = \\frac{2\\pi}{\\lambda_0}\\,\\Delta(n d)$$",
+        "note": "delta is phase difference, lambda0 vacuum wavelength, Delta(nd) the optical-path difference between the two routes."
+      },
+      "figure": {
+        "caption": "Huygens wavelets rebuilding a front with two film routes of different optical path."
+      },
+      "example": {
+        "title": "Path difference in glass",
+        "problem": "Two routes through glass ($n = 1.5$) differ in thickness by $d = 200\\,\\text{nm}$ for $\\lambda_0 = 600\\,\\text{nm}$. Find the phase difference.",
+        "steps": [
+          "Optical difference: $\\Delta(nd) = 1.5 \\times 200 = 300\\,\\text{nm}$.",
+          "Fraction: $300/600 = 0.50$ vacuum wavelengths.",
+          "Phase: $\\delta = 2\\pi \\times 0.50 = \\pi$, exactly destructive."
+        ],
+        "result": "$\\delta = \\pi$: the routes cancel."
+      },
+      "checks": [
+        {
+          "question": "Routes differ by 300 nm optical path at lambda0 = 600 nm. Phase in units of pi (use 1)?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What property names a stable phase relationship between waves?",
+          "answer": [
+            "coherence"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: path versus color",
+        "description": "Stretch the film thickness and watch one wavelength flip bright to dark.",
+        "config": {
+          "mode": "thinfilm"
+        },
+        "sliders": [
+          {
+            "key": "slitSpacing",
+            "label": "Film thickness",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "value": 280,
+            "unit": "nm"
+          },
+          {
+            "key": "objectDistance",
+            "label": "Wavelength",
+            "min": 380,
+            "max": 750,
+            "step": 1,
+            "value": 550,
+            "unit": "nm"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Two-Beam Interference: Young and Michelson",
+      "paragraphs": [
+        "The double slit splits one wavefront into two coherent beams whose screen pattern obeys $d\\sin\\theta = m\\lambda$ for bright fringes. Fringe spacing $\\Delta y = \\lambda L/d$ directly measures wavelength: red spreads wider than blue for identical geometry. Every two-beam device replays this geometry with different hardware for splitting and recombining. Thomas Young recorded the first clear bands around 1801, and measuring fringe separation with a ruler and lamp still yields wavelengths accurate to a few percent.",
+        "The <strong>Michelson interferometer</strong> divides amplitude at a half-silvered beamsplitter, sends halves down perpendicular arms, and recombines them after reflection. Moving one mirror by $\\lambda/4$ flips bright to dark, so counting fringes measures displacement to nanometers. Michelson and Morley used this sensitivity to hunt the ether wind and found none, clearing the path to relativity.",
+        "Both instruments prove that intensity carries phase information amplified far beyond raw length scales. A mirror shift of $100\\,\\text{nm}$ sweeps visible fringes anyone can count. Thin films are simply Michelson arms folded into a single layer, with the two surfaces playing splitter and mirrors at once."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - double-slit fringes",
+        "tex": "$$d\\sin\\theta = m\\lambda \\quad\\text{and}\\quad \\Delta y = \\frac{\\lambda L}{d}$$",
+        "note": "d is slit spacing, theta fringe angle, m an integer, lambda wavelength, L screen distance, Delta y fringe spacing."
+      },
+      "figure": {
+        "caption": "Double-slit fringe spacing beside a Michelson interferometer with its movable mirror."
+      },
+      "example": {
+        "title": "Measuring with fringes",
+        "problem": "Slits spaced $d = 0.25\\,\\text{mm}$ sit $L = 1.0\\,\\text{m}$ from a screen showing $\\Delta y = 2.2\\,\\text{mm}$ spacing. Find the wavelength.",
+        "steps": [
+          "Rearrange: $\\lambda = d\\,\\Delta y/L$.",
+          "Insert: $\\lambda = (2.5 \\times 10^{-4})(2.2 \\times 10^{-3})/1.0 = 5.5 \\times 10^{-7}\\,\\text{m}$.",
+          "Convert: $5.5 \\times 10^{-7}\\,\\text{m} = 550\\,\\text{nm}$, green light."
+        ],
+        "result": "$\\lambda = 550\\,\\text{nm}$."
+      },
+      "checks": [
+        {
+          "question": "Slits 0.25 mm, screen 1.0 m, spacing 2.2 mm: wavelength in nm (use 550)?",
+          "answer": 550,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What device splits amplitude with a half-silvered mirror?",
+          "answer": [
+            "michelson",
+            "michelson interferometer",
+            "interferometer"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Thin-Film Conditions and Phase Flips",
+      "paragraphs": [
+        "A film of index $n$ and thickness $t$ delays the second reflection by $2nt$ at near-normal incidence, traversed twice. Reflection itself can add half a wave: light bouncing off a higher-index medium suffers a <strong>half-wave phase flip</strong> of $\\pi$, while reflection off lower index adds nothing. Counting flips decides whether the round trip reinforces or cancels.",
+        "For a soap film in air both outer reflections match (air-to-film flips, film-to-air does not), leaving one net flip: bright films satisfy $2nt = (m + 1/2)\\lambda$ and dark films $2nt = m\\lambda$. Oil on water follows the same rule with its own index. White light therefore paints each thickness its own surviving color, which is why spreading oil shimmers through the rainbow.",
+        "Glass coated with a lower-index film flips the logic: with one flip still net, the same pair of conditions applies but indices differ, and designers pick $t$ to kill a target wavelength. Anti-reflection coatings use exactly this cancellation, previewing chapter 6. Always draw both reflections, mark the flips, then apply the path condition."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - thin film in air",
+        "tex": "$$2nt = \\left(m + \\tfrac{1}{2}\\right)\\lambda\\ \\text{bright}, \\quad 2nt = m\\lambda\\ \\text{dark}$$",
+        "note": "n is film index, t thickness, m an integer, lambda vacuum wavelength; one net half-wave flip applies for a film in air."
+      },
+      "figure": {
+        "caption": "Two reflections off a thin film with the double-pass delay and the half-wave flip marked."
+      },
+      "example": {
+        "title": "Green-canceling soap film",
+        "problem": "A soap film ($n = 1.33$) shows dark green $\\lambda = 550\\,\\text{nm}$ reflection at $m = 1$. Find its thickness.",
+        "steps": [
+          "Dark condition: $2nt = m\\lambda = 550\\,\\text{nm}$.",
+          "Solve: $t = 550/(2 \\times 1.33) = 550/2.66 = 207\\,\\text{nm}$.",
+          "Thinner films ($m = 0$) would need $t = 0$, so $207\\,\\text{nm}$ is the first real answer."
+        ],
+        "result": "$t \\approx 207\\,\\text{nm}$ kills green reflection."
+      },
+      "checks": [
+        {
+          "question": "Soap film n = 1.33 dark at 550 nm, m = 1: thickness in nm (use 207)?",
+          "answer": 207,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What half-wave shift occurs reflecting off higher index?",
+          "answer": [
+            "phase flip",
+            "half-wave flip",
+            "pi shift"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: flip the color",
+        "description": "Tune thickness through the bright and dark conditions for green.",
+        "config": {
+          "mode": "thinfilm"
+        },
+        "sliders": [
+          {
+            "key": "slitSpacing",
+            "label": "Film thickness",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "value": 280,
+            "unit": "nm"
+          },
+          {
+            "key": "index",
+            "label": "Film index",
+            "min": 1,
+            "max": 2.5,
+            "step": 0.01,
+            "value": 1.33,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Newton Rings and Wedge Films",
+      "paragraphs": [
+        "Place a convex lens on flat glass and the air gap $t$ grows with radius $r$ as $t \\approx r^2/2R$, producing circular <strong>Newton rings</strong>. The air film sits between two glass surfaces, so both reflections flip and the net flip is zero: dark rings obey $2t = m\\lambda$ with a dark central spot where the glasses touch. Counting rings outward measures the lens radius or the wavelength with striking precision.",
+        "A slight tilt between two plates forms a <strong>wedge film</strong> whose straight Fizeau fringes map thickness contours like a topographic survey. Each dark line steps the gap by $\\lambda/2$, so twenty fringes across a $5\\,\\text{cm}$ plate reveal a wedge angle near $10^{-4}$ radians. Opticians read these fringes to certify flats and lenses before coating them.",
+        "Both patterns share the thin-film logic with varying $t$: scan position, convert to thickness, apply the bright-dark condition. Reflected and transmitted patterns complement each other because energy is conserved: whatever reflection cancels, transmission passes. This complementarity lets inspectors cross-check polished surfaces optically without ever touching the delicate glass."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Newton ring radii",
+        "tex": "$$r_m^2 = m\\lambda R \\quad\\text{(dark rings)}$$",
+        "note": "rm is the mth dark-ring radius, lambda wavelength, R lens radius of curvature; the center is dark from the zero net flip."
+      },
+      "figure": {
+        "caption": "Newton rings from a lens on glass with gap profile t = r squared over 2R."
+      },
+      "example": {
+        "title": "Lens radius from rings",
+        "problem": "The 10th dark ring ($m = 10$) of $\\lambda = 550\\,\\text{nm}$ light sits at $r = 3.0\\,\\text{mm}$. Find the lens radius $R$.",
+        "steps": [
+          "Use $R = r^2/(m\\lambda) = (3.0 \\times 10^{-3})^2/(10 \\times 5.5 \\times 10^{-7})$.",
+          "Numerator $9.0 \\times 10^{-6}$ over $5.5 \\times 10^{-6}$ gives $1.64\\,\\text{m}$.",
+          "A gentle $1.6\\,\\text{m}$ curve makes millimeter rings."
+        ],
+        "result": "$R \\approx 1.64\\,\\text{m}$."
+      },
+      "checks": [
+        {
+          "question": "10th dark ring at 3.0 mm with 550 nm light: lens radius in m (use 1.64)?",
+          "answer": 1.64,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What circular fringes form between a lens and flat glass?",
+          "answer": [
+            "newton rings",
+            "newton"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Coatings, Colors, and Iridescence",
+      "paragraphs": [
+        "An <strong>anti-reflection coating</strong> kills glare by arranging exact cancellation: index $n_c = \\sqrt{n_{air}n_{glass}}$ and thickness $t = \\lambda/4n_c$ make the two reflections equal and opposite. For glass ($n = 1.52$) the ideal index is $1.23$, approximated by magnesium fluoride at $1.38$, cutting reflection from $4\\%$ to about $1\\%$ per surface. Camera lenses stack several such layers to suppress many wavelengths at once.",
+        "High-reflection stacks invert the goal: alternating quarter-wave layers of high and low index add reflections in phase, reaching $99.9\\%$ reflectivity for laser mirrors. The same physics colors nature: butterfly scales, beetle shells, and peacock feathers are photonic stacks tuned by evolution. Unlike pigments, these <strong>structural colors</strong> never fade because no molecules absorb.",
+        "Iridescence follows from angle dependence: tilting the film lengthens the internal path by $1/\\cos\\theta$, sliding the surviving color blueward. Soap bubbles, oil slicks, and opals all shift hue as you move. Designers exploit the shift for security holograms and color-shifting inks that photocopiers cannot reproduce. The same physics guards banknotes: tilt the genuine note and the color-shifting patch slides from green to magenta while copies stay fixed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - quarter-wave coating",
+        "tex": "$$n_c = \\sqrt{n_{air}\\,n_{glass}} \\quad\\text{and}\\quad t = \\frac{\\lambda}{4n_c}$$",
+        "note": "nc is the ideal coating index and t its thickness for wavelength lambda; the quarter wave makes reflections cancel."
+      },
+      "figure": {
+        "caption": "Quarter-wave anti-reflection layer canceling glare beside a multilayer laser mirror stack."
+      },
+      "example": {
+        "title": "Coating for green lenses",
+        "problem": "Design a single $MgF_2$ coating ($n_c = 1.38$) to kill $\\lambda = 550\\,\\text{nm}$ reflection on glass.",
+        "steps": [
+          "Quarter-wave: $t = \\lambda/(4n_c) = 550/(4 \\times 1.38)$.",
+          "Denominator $5.52$, so $t = 99.6\\,\\text{nm}$, about $100\\,\\text{nm}$.",
+          "Residual reflection drops to near one percent at green."
+        ],
+        "result": "Coat $t \\approx 100\\,\\text{nm}$ of fluoride."
+      },
+      "checks": [
+        {
+          "question": "MgF2 coating n = 1.38 kills 550 nm: thickness in nm (use 100)?",
+          "answer": 100,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What fade-proof color comes from structure not pigment?",
+          "answer": [
+            "structural color",
+            "structural",
+            "iridescence"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: design a coating",
+        "description": "Match index and quarter-wave thickness to null the reflection.",
+        "config": {
+          "mode": "refraction"
+        },
+        "sliders": [
+          {
+            "key": "index",
+            "label": "Film index",
+            "min": 1,
+            "max": 2.5,
+            "step": 0.01,
+            "value": 1.33,
+            "unit": ""
+          },
+          {
+            "key": "slitSpacing",
+            "label": "Film thickness",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "value": 280,
+            "unit": "nm"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Interferometry: Measuring with Light Itself",
+      "paragraphs": [
+        "Interferometers turn wavelength into a ruler: the <strong>Fabry-Perot etalon</strong> bounces light between parallel mirrors, transmitting only $2nt = m\\lambda$ resonances with razor-sharp peaks. Laser cavities are etalons with gain, and gravitational-wave detectors are kilometer Michelsons sensing $10^{-19}\\,\\text{m}$ mirror shifts. Counting fringes converts motion, index, or gravity into integers anyone can trust.",
+        "Multiple-beam interference sharpens fringes dramatically: with mirror reflectivity $R$, the finesse $F = \\pi\\sqrt{R}/(1-R)$ sets peak narrowness, reaching hundreds in laser gyroscopes. Fiber <strong>Bragg gratings</strong> write periodic index steps that reflect one wavelength selectively, monitoring bridges and wings for strain. Each device trades brightness for precision, resolving what no ruler could.",
+        "The strategy generalizes: split coherently, delay differentially, recombine, and count. Whether the arms span nanometers in a film or kilometers in LIGO, the governing equation is still optical path modulo wavelength. Mastering thin films therefore unlocks the precision metrology behind modern physics, astronomy, and engineering alike."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - etalon resonance",
+        "tex": "$$2nt = m\\lambda \\quad\\text{(transmitted peaks)}$$",
+        "note": "n is gap index, t mirror spacing, m an integer, lambda transmitted wavelength; finesse sharpens peaks with mirror reflectivity."
+      },
+      "figure": {
+        "caption": "Fabry-Perot etalon resonances with sharp transmission peaks at integer wavelengths."
+      },
+      "example": {
+        "title": "Etalon spacing for green",
+        "problem": "An air etalon ($n = 1$) transmits $\\lambda = 550\\,\\text{nm}$ at order $m = 100$. What is its mirror spacing?",
+        "steps": [
+          "Use $2t = m\\lambda = 100 \\times 550 = 55000\\,\\text{nm}$.",
+          "Halve: $t = 27500\\,\\text{nm} = 27.5\\,\\mu\\text{m}$.",
+          "Neighboring orders sit $5.5\\,\\text{nm}$ apart in spacing."
+        ],
+        "result": "$t = 27.5\\,\\mu\\text{m}$ for the 100th green peak."
+      },
+      "checks": [
+        {
+          "question": "Air etalon transmits 550 nm at m = 100: spacing in micrometers (use 27.5)?",
+          "answer": 27.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What kilometer-scale detector senses 1e-19 m mirror shifts?",
+          "answer": [
+            "ligo"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Fibers, Holograms, and Your Turn",
+      "paragraphs": [
+        "Total internal reflection guides light through <strong>optical fibers</strong> with astonishing fidelity, yet thin-film stacks decide which signals survive bends and junctions. Bragg gratings inside the core reflect selected channels, multiplexing dozens of colors down one strand. Submarine cables carry continents of data on interference-managed glass thinner than a hair.",
+        "Holograms record full wavefronts: a reference beam interferes with object light in a thick emulsion, storing both amplitude and phase as fringe planes. Illumination reconstructs the original wave, floating a three-dimensional image in air. Modern holographic sights, data storage, and augmented-reality waveguides all descend from this 1947 Dennis Gabor idea.",
+        "You now command the complete thin-film toolkit: draw both rays, mark phase flips, compute $2nt$, and pick bright or dark. Apply it to puddles, lenses, butterfly wings, and fiber links with equal confidence. Wherever color appears without pigment, interference is the artist, and you can read its signature quantitatively."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - fiber Bragg reflection",
+        "tex": "$$\\lambda_B = 2n_{eff}\\Lambda$$",
+        "note": "lambdaB is the reflected Bragg wavelength, neff the fiber effective index, Lambda the grating period; strain shifts Lambda measurably."
+      },
+      "figure": {
+        "caption": "Fiber Bragg grating reflecting one channel with hologram fringes storing a wavefront."
+      },
+      "example": {
+        "title": "Bragg channel design",
+        "problem": "A fiber grating has $n_{eff} = 1.45$ and period $\\Lambda = 535\\,\\text{nm}$. Which telecom wavelength does it reflect?",
+        "steps": [
+          "Apply $\\lambda_B = 2n_{eff}\\Lambda = 2 \\times 1.45 \\times 535$.",
+          "Multiply: $2.90 \\times 535 = 1551.5\\,\\text{nm}$.",
+          "That sits in the standard C-band near $1550\\,\\text{nm}$."
+        ],
+        "result": "$\\lambda_B \\approx 1552\\,\\text{nm}$."
+      },
+      "checks": [
+        {
+          "question": "Fiber grating neff = 1.45, period 535 nm: Bragg wavelength in nm (use 1552)?",
+          "answer": 1552,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What recorded fringe planes reconstruct 3D wavefronts?",
+          "answer": [
+            "hologram",
+            "holograms",
+            "holography"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: pick a channel",
+        "description": "Tune the grating period to park reflection on a telecom band.",
+        "config": {
+          "mode": "grating"
+        },
+        "sliders": [
+          {
+            "key": "slitSpacing",
+            "label": "Film thickness",
+            "min": 0,
+            "max": 1000,
+            "step": 5,
+            "value": 280,
+            "unit": "nm"
+          },
+          {
+            "key": "index",
+            "label": "Film index",
+            "min": 1,
+            "max": 2.5,
+            "step": 0.01,
+            "value": 1.33,
+            "unit": ""
+          }
+        ]
+      }
+    }
+  ]
+}

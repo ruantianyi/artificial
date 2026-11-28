@@ -1,223 +1,488 @@
 {
   "slug": "angular_momentum",
   "title": "Angular Momentum",
-  "subtitle": "Follow angular momentum from a single particle to a spinning galaxy, and see why a skater speeds up, a gyroscope refuses to fall, and planets sweep equal areas in equal times.",
-  "heroLead": "The Physics of",
-  "overview": "Angular momentum is the hidden ledger of every rotation. This lesson defines it for particles and rigid bodies, derives its conservation law, shows how changing moment of inertia changes spin, explains gyroscopic precession, and applies it to orbits and rotational collisions, with interactive simulators and worked examples throughout.",
+  "subtitle": "Grasp rotational momentum, its conservation, and its fingerprints from skaters and gyroscopes to planets and pulsars.",
+  "heroLead": "The Spin That",
+  "overview": "From the cross product to collapsing stars, this lesson teaches angular momentum definition, conservation through shape changes, spinning skaters, gyroscopic precession, orbital motion, rolling stability, reaction-wheel spacecraft control, and the cosmic spin-up of pulsars.",
   "sim": {
     "type": "rotation",
-    "title": "Spin Lab: Angular Momentum Under Changing Inertia",
-    "description": "Set an initial spin, then change the moment of inertia and radius to watch angular speed respond while L = Iω stays fixed.",
-    "config": { "mode": "skater" },
+    "title": "Skater Lab: Conserving Spin",
+    "description": "Pull the arms in to shrink inertia and watch spin rate climb while total angular momentum stays fixed.",
+    "config": {
+      "mode": "skater"
+    },
     "sliders": [
-      { "key": "omega0", "label": "Initial angular speed (ω₀)", "min": 0, "max": 12, "step": 0.5, "value": 3, "unit": "rad/s" },
-      { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.1, "max": 3.0, "step": 0.1, "value": 1.0, "unit": "kg·m²" },
-      { "key": "radius", "label": "Mass radius (r)", "min": 0.2, "max": 1.5, "step": 0.1, "value": 0.5, "unit": "m" }
+      {
+        "key": "inertia",
+        "label": "Body inertia",
+        "min": 0.5,
+        "max": 8,
+        "step": 0.1,
+        "value": 4,
+        "unit": "kg·m²"
+      },
+      {
+        "key": "omega0",
+        "label": "Initial spin",
+        "min": 0,
+        "max": 12,
+        "step": 0.1,
+        "value": 2,
+        "unit": "rad/s"
+      },
+      {
+        "key": "torque",
+        "label": "External torque",
+        "min": 0,
+        "max": 5,
+        "step": 0.1,
+        "value": 0,
+        "unit": "N·m"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Angular Momentum of a Particle and a Rigid Body",
+      "title": "What Angular Momentum Is",
       "paragraphs": [
-        "Angular momentum is the rotational counterpart of linear momentum. For a single particle it is defined as $\\vec{L}=\\vec{r}\\times\\vec{p}$, the cross product of the position vector from a chosen origin and the particle's momentum. The magnitude is $L=mvr\\sin\\theta$, where $\\theta$ is the angle between $\\vec{r}$ and $\\vec{v}$, so a particle moving directly toward or away from the origin carries no angular momentum about it. The SI unit is $\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
-        "For a rigid body rotating about a fixed axis, the definition collapses to a simple product: $L=I\\omega$, where $I=\\sum m_ir_i^2$ is the <strong>moment of inertia</strong> about that axis and $\\omega$ is the angular velocity. The direction of $\\vec{L}$ lies along the axis, with its sense given by the <strong>right-hand rule</strong>: curl the fingers of your right hand in the direction of rotation and your thumb points along $\\vec{L}$. A counterclockwise spin seen from the tip of the axis has positive angular momentum.",
-        "Angular momentum depends on the origin you choose, which is why the same motion can look different to two observers. A car driving along a straight highway has zero angular momentum about a point on its path, yet a large one about a roadside lamp, equal to $mvb$ where $b$ is the perpendicular distance from the lamp to the road. This origin dependence matters because conservation laws apply only about points or axes where the net external torque vanishes."
+        "A spinning ice skater, a flying frisbee, and an orbiting planet all carry <strong>angular momentum</strong>, the rotational counterpart of linear momentum. For a particle it is defined as $\\vec{L} = \\vec{r} \\times \\vec{p}$, the cross product of position and momentum, with magnitude $L = rmv\\sin\\phi$. Like torque, it depends on the choice of origin, and like momentum it obeys a conservation law that governs everything from atoms to galaxies.",
+        "Direction follows the right-hand rule: curl your fingers along the rotation and your thumb points along $\\vec{L}$. A counterclockwise wheel viewed from above carries upward angular momentum, while clockwise spin points it downward. This vector character lets angular momenta add and cancel, so two counter-rotating wheels can sum to zero total spin even while each part whirls furiously.",
+        "Units of kilogram-meters-squared per second reveal angular momentum as motion spread across space: mass times velocity times lever distance. A light object far from the axis can match a heavy one nearby, which is why a distant planet carries enormous orbital angular momentum despite its modest speed. Grasping $\\vec{r} \\times \\vec{p}$ as twist-about-a-point makes every later conservation argument intuitive."
       ],
       "formula": {
-        "heading": "KEY RELATION · Angular momentum of a particle and a rigid body",
-        "tex": "$$\\vec{L}=\\vec{r}\\times\\vec{p},\\qquad L=r\\,p\\sin\\theta=mvr\\sin\\theta,\\qquad L=I\\omega$$",
-        "note": "$\\vec{r}$ is the position from the chosen origin, $\\vec{p}=m\\vec{v}$ the momentum, $\\theta$ the angle between them, $I$ the moment of inertia about the rotation axis, and $\\omega$ the angular velocity."
+        "heading": "KEY RELATION · angular momentum of a particle",
+        "tex": "$$\\vec{L} = \\vec{r} \\times \\vec{p} \\quad\\text{so}\\quad L = rmv\\sin\\phi$$",
+        "note": "Here r is the distance from the origin, p = mv the linear momentum, and phi the angle between the position and momentum vectors."
       },
-      "figure": { "caption": "A particle at position r moving with momentum p: the angular momentum L = r × p points out of the page, with magnitude rp sin θ = mvr sin θ." },
+      "figure": {
+        "caption": "A particle orbiting an origin with position, momentum, and angular momentum vectors shown."
+      },
       "example": {
-        "title": "Earth's spin angular momentum",
-        "problem": "Treat Earth as a uniform solid sphere of mass $5.97\\times10^{24}\\,\\text{kg}$ and radius $6.37\\times10^{6}\\,\\text{m}$, turning once every $86\\,400\\,\\text{s}$. Estimate the magnitude of its spin angular momentum.",
+        "title": "Orbital angular momentum of a ball",
+        "problem": "A $0.50\\,\\text{kg}$ ball on a $1.2\\,\\text{m}$ string circles at $3.0\\,\\text{m/s}$ perpendicular to the string. What is its angular momentum about the center?",
         "steps": [
-          "Moment of inertia about a diameter: $I=\\frac{2}{5}MR^2=0.40(5.97\\times10^{24})(6.37\\times10^{6})^2=9.69\\times10^{37}\\,\\text{kg}\\cdot\\text{m}^2$.",
-          "Angular speed: $\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{86\\,400}=7.27\\times10^{-5}\\,\\text{rad/s}$.",
-          "Multiply the two quantities: $L=I\\omega=(9.69\\times10^{37})(7.27\\times10^{-5})$.",
-          "$L=7.05\\times10^{33}\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$, directed along the rotation axis toward the north celestial pole."
+          "Motion is perpendicular to the string, so $\\sin\\phi = 1$.",
+          "$p = mv = 0.50 \\times 3.0 = 1.5\\,\\text{kg}\\cdot\\text{m/s}$.",
+          "$L = rp = 1.2 \\times 1.5 = 1.8\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$."
         ],
-        "result": "$L\\approx7.0\\times10^{33}\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$."
+        "result": "The ball carries $1.8\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ about the center."
       },
       "checks": [
-        { "question": "A solid sphere of mass $2.0\\,\\text{kg}$ and radius $0.10\\,\\text{m}$ spins at $5.0\\,\\text{rad/s}$ about a diameter. What is its angular momentum in kg·m²/s?", "answer": 0.04, "placeholder": "Enter a number" },
-        { "question": "A particle moves in a straight line past a point that is not on its path. Does it have nonzero angular momentum about that point?", "answer": ["yes"], "placeholder": "Enter yes or no" }
+        {
+          "question": "A 2.0 kg mass moves at 3.0 m/s perpendicular to a 4.0 m position vector. What is L in kg·m²/s?",
+          "answer": 24,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which hand rule gives the direction of the angular momentum vector?",
+          "answer": [
+            "right-hand rule",
+            "right hand rule",
+            "right hand"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
+    },
+    {
+      "title": "Moment of Inertia Revisited",
+      "paragraphs": [
+        "Extended bodies rotate as wholes, so tracking every particle separately is wasteful; the <strong>moment of inertia</strong> $I = \\sum m_i r_i^2$ bundles the mass distribution into one number. Angular momentum of a rigid body about its symmetry axis is then simply $L = I\\omega$, mirroring $p = mv$ with inertia playing the role of mass. Mass far from the axis counts quadratically, which is why hoops resist spinning far more than discs of equal mass.",
+        "Standard shapes carry famous factors worth memorizing: a hoop gives $MR^2$, a solid disc $MR^2/2$, a solid sphere $2MR^2/5$, and a thin rod about its center $ML^2/12$. Each factor encodes how that shape spreads mass around its axis. Engineers choose cross-sections deliberately, hollowing shafts to save weight where radius contributes little and flanging rims where it contributes most.",
+        "Because $I$ depends on the axis, the same object spins differently about different lines: a rod twirls easily about its long axis but resists end-over-end rotation. This axis dependence drives athletes to reshape themselves mid-spin and machines to balance rotors precisely. Whenever a problem states a rotation, the first task is always identifying the correct $I$ for that exact axis."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · rigid-body angular momentum",
+        "tex": "$$L = I\\omega$$",
+        "note": "I is the moment of inertia about the rotation axis in kg m squared and omega is the angular velocity in rad/s."
+      },
+      "figure": {
+        "caption": "Hoop, disc, and sphere of equal mass and radius with their moments of inertia compared."
+      },
+      "example": {
+        "title": "Disc angular momentum",
+        "problem": "A solid disc of $2.0\\,\\text{kg}$ and radius $0.30\\,\\text{m}$ spins at $10\\,\\text{rad/s}$. What is its angular momentum?",
+        "steps": [
+          "Disc inertia: $I = MR^2/2 = 2.0(0.30)^2/2 = 0.090\\,\\text{kg}\\cdot\\text{m}^2$.",
+          "Multiply by angular speed: $L = 0.090 \\times 10 = 0.90\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$."
+        ],
+        "result": "The disc carries $0.90\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$."
+      },
+      "checks": [
+        {
+          "question": "A hoop of 3.0 kg and radius 0.50 m spins at 4.0 rad/s. What is L in kg·m²/s?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which quantity plays the role of mass in the relation L = Iω?",
+          "answer": [
+            "moment of inertia",
+            "inertia",
+            "rotational inertia"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Lab: inertia shapes spin",
+        "description": "Compare hoop and disc inertia to feel why mass placement sets spin momentum.",
+        "config": {
+          "mode": "disk"
+        },
+        "sliders": [
+          {
+            "key": "inertia",
+            "label": "Wheel inertia",
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "value": 1,
+            "unit": "kg·m²"
+          },
+          {
+            "key": "omega0",
+            "label": "Spin rate",
+            "min": 0,
+            "max": 12,
+            "step": 0.1,
+            "value": 4,
+            "unit": "rad/s"
+          }
+        ]
+      }
     },
     {
       "title": "Conservation of Angular Momentum",
       "paragraphs": [
-        "The rotational form of Newton's second law states that the net external torque equals the rate of change of angular momentum, $\\tau_{\\text{net}}=dL/dt$. When no net external torque acts about an axis, the angular momentum about that axis cannot change: it is <strong>conserved</strong>. Internal torques, such as friction inside a spinning system or the forces between two colliding bodies, always occur in equal and opposite pairs, so they redistribute angular momentum within the system without altering the total.",
-        "A spinning ice skater demonstrates the law dramatically. With arms outstretched she has a large moment of inertia and rotates slowly; pulling her arms inward reduces $I$ and, because $L=I\\omega$ is fixed, her angular speed rises. If her moment of inertia halves, her angular velocity doubles. Nothing external has pushed her around; she has merely rearranged her own mass closer to the rotation axis, and the conserved quantity responds.",
-        "Conservation of angular momentum does not mean conservation of rotational kinetic energy. Since $K=\\frac{1}{2}I\\omega^2=L^2/(2I)$, reducing $I$ at fixed $L$ raises the kinetic energy. The extra energy comes from muscular work done pulling the arms inward against the outward tendency of the moving mass; the skater must exert force through a distance. Conversely, letting the arms drift outward slows the spin and releases stored rotational energy."
+        "When no net external torque acts, total <strong>angular momentum</strong> stays exactly constant, even as bodies deform, collide, or explode. This conservation law mirrors momentum conservation but guards rotation instead of translation, and it holds about any fixed origin the analyst chooses. Internal torques between parts cancel pairwise, so gears, muscles, and gravity within the system can redistribute spin but never create or destroy its total.",
+        "The classic demonstration is a skater pulling in outstretched arms: $I$ shrinks, so $\\omega$ must grow to keep $I\\omega$ fixed, and the spin visibly quickens. Divers, gymnasts, and cats righting themselves in mid-air all choreograph the same trade, borrowing spin speed from shape changes. No external twist is ever applied; the redistribution is entirely internal bookkeeping of a conserved total.",
+        "Collisions obey the law as well: two discs that stick together after touching end with the vector sum of their prior angular momenta. Friction at the contact supplies the internal torque that merges their spins, and the combined body rotates at the intermediate rate the conservation equation predicts. Any problem with no external axle torque is solved by equating total $L$ before and after."
       ],
       "formula": {
-        "heading": "KEY RELATION · Torque, conservation, and rotational energy",
-        "tex": "$$\\tau_{\\text{net}}=\\frac{dL}{dt},\\qquad L=I\\omega=\\text{constant}\\ \\ (\\tau_{\\text{net}}=0),\\qquad K=\\frac{L^2}{2I}$$",
-        "note": "$\\tau_{\\text{net}}$ is the net external torque about the chosen axis, $L$ the angular momentum, $I$ the moment of inertia, $\\omega$ the angular speed, and $K$ the rotational kinetic energy."
+        "heading": "KEY RELATION · conservation of angular momentum",
+        "tex": "$$I_1\\omega_1 = I_2\\omega_2 \\quad\\text{(no external torque)}$$",
+        "note": "Subscripts 1 and 2 mark before and after a shape change or merger, with total L identical on both sides."
       },
-      "figure": { "caption": "A skater pulling her arms inward: moment of inertia falls from 4.0 to 1.5 kg·m² while L = Iω stays fixed, so angular speed rises from 1.5 to 4.0 rev/s; the graph shows I and ω trading places along L = 6.0 in these units." },
+      "figure": {
+        "caption": "A skater with arms out and arms in, showing inertia shrinking and spin rate growing."
+      },
       "example": {
-        "title": "A skater pulls in her arms",
-        "problem": "A skater spinning at $1.5\\,\\text{rev/s}$ with arms outstretched has moment of inertia $I_i=4.0\\,\\text{kg}\\cdot\\text{m}^2$. She pulls her arms in, reducing her moment of inertia to $I_f=1.5\\,\\text{kg}\\cdot\\text{m}^2$. Find her new angular speed and the change in rotational kinetic energy.",
+        "title": "Skater pulls arms in",
+        "problem": "A skater spins at $2.0\\,\\text{rev/s}$ with $I_1 = 4.0\\,\\text{kg}\\cdot\\text{m}^2$, then pulls arms in to $I_2 = 1.6\\,\\text{kg}\\cdot\\text{m}^2$. What is the new spin rate?",
         "steps": [
-          "Initial angular speed in rad/s: $\\omega_i=1.5\\times2\\pi=9.42\\,\\text{rad/s}$.",
-          "Conserved angular momentum: $L=I_i\\omega_i=(4.0)(9.42)=37.7\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
-          "After pulling in: $\\omega_f=L/I_f=37.7/1.5=25.1\\,\\text{rad/s}$, which is $4.0\\,\\text{rev/s}$.",
-          "$K_i=\\frac{1}{2}(4.0)(9.42)^2=178\\,\\text{J}$ and $K_f=\\frac{1}{2}(1.5)(25.1)^2=473\\,\\text{J}$, so her muscles supply about $295\\,\\text{J}$."
+          "Conservation: $I_1\\omega_1 = I_2\\omega_2$.",
+          "$\\omega_2 = I_1\\omega_1/I_2 = 4.0(2.0)/1.6 = 5.0\\,\\text{rev/s}$.",
+          "Halving inertia more than doubles the spin."
         ],
-        "result": "$\\omega_f\\approx4.0\\,\\text{rev/s}\\approx25\\,\\text{rad/s}$, with rotational kinetic energy rising from about $178\\,\\text{J}$ to $473\\,\\text{J}$."
+        "result": "The skater spins at $5.0\\,\\text{rev/s}$."
       },
       "checks": [
-        { "question": "A skater with moment of inertia $3.0\\,\\text{kg}\\cdot\\text{m}^2$ spins at $2.0\\,\\text{rad/s}$ and pulls in to $1.0\\,\\text{kg}\\cdot\\text{m}^2$. What is her new angular speed in rad/s?", "answer": 6.0, "placeholder": "Enter a number" },
-        { "question": "When the skater pulls her arms inward, does her angular speed increase or decrease?", "answer": ["increase", "increases"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A system with I = 6.0 kg·m² spins at 2.0 rad/s. If I drops to 3.0 kg·m², what is the new spin in rad/s?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What must be zero externally for total angular momentum to stay conserved?",
+          "answer": [
+            "torque",
+            "net torque",
+            "external torque"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "The Spinning Skater and Diver",
+      "paragraphs": [
+        "Figure skaters turn practice into physics theater by controlling their <strong>moment of inertia</strong> with arm and leg placement. Starting in a slow open spin with $I$ large, they draw everything inward and erupt into a blur, sometimes tripling their rotation rate in under a second. The work they do pulling inward against centrifugal feeling becomes extra rotational kinetic energy, so they spin faster and more energetically than before.",
+        "Divers run the same law in reverse during somersaults: tucking tight minimizes $I$ for rapid rotation, then opening up maximizes it to stop cleanly at the water. Timing the transitions determines how many flips fit into the fall, and judges reward the control this timing displays. Springboard divers additionally manage the split between translation and rotation set at takeoff.",
+        "Coaches quantify these moves with slow-motion video and tabulated segment inertias, prescribing exactly when to tuck and extend. A ten-percent tighter tuck yields roughly ten percent more rotation per second, a margin that decides medals. The lesson generalizes: whenever spin rate must change without external help, reshape the mass distribution."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · spin-up by tucking",
+        "tex": "$$\\frac{\\omega_2}{\\omega_1} = \\frac{I_1}{I_2}$$",
+        "note": "The ratio of final to initial spin equals the inverse ratio of inertias, so halving I doubles the spin rate."
+      },
+      "figure": {
+        "caption": "A diver moving from layout to tuck to layout with spin rate rising and falling."
+      },
+      "example": {
+        "title": "Diver tuck spin-up",
+        "problem": "A diver leaves the board at $1.5\\,\\text{rev/s}$ in layout with $I_1 = 12\\,\\text{kg}\\cdot\\text{m}^2$ and tucks to $I_2 = 4.0\\,\\text{kg}\\cdot\\text{m}^2$. What is the tuck spin rate?",
+        "steps": [
+          "Ratio $I_1/I_2 = 12/4.0 = 3.0$.",
+          "$\\omega_2 = 3.0 \\times 1.5 = 4.5\\,\\text{rev/s}$.",
+          "Opening reverses the change before entry."
+        ],
+        "result": "The tucked diver spins at $4.5\\,\\text{rev/s}$."
+      },
+      "checks": [
+        {
+          "question": "A skater at 1.0 rev/s cuts inertia from 5.0 to 2.0 kg·m². What is the new rate in rev/s?",
+          "answer": 2.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Pulling the arms inward changes the spin by altering which property?",
+          "answer": [
+            "moment of inertia",
+            "inertia"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "rotation",
-        "title": "Mini Experiment: inertia versus spin",
-        "description": "Change the skater's moment of inertia at fixed angular momentum and watch the angular speed move the opposite way.",
-        "config": { "mode": "skater" },
+        "title": "Mini Lab: tuck and spin up",
+        "description": "Shrink the inertia mid-spin and watch the rotation rate jump to conserve momentum.",
+        "config": {
+          "mode": "skater"
+        },
         "sliders": [
-          { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.2, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "kg·m²" },
-          { "key": "omega0", "label": "Initial angular speed (ω₀)", "min": 0, "max": 10, "step": 0.5, "value": 4, "unit": "rad/s" }
+          {
+            "key": "inertia",
+            "label": "Tucked inertia",
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "value": 1.6,
+            "unit": "kg·m²"
+          },
+          {
+            "key": "omega0",
+            "label": "Entry spin",
+            "min": 0,
+            "max": 12,
+            "step": 0.1,
+            "value": 2,
+            "unit": "rad/s"
+          }
         ]
       }
-    },
-    {
-      "title": "Changing the Moment of Inertia",
-      "paragraphs": [
-        "Moment of inertia is the rotational measure of how mass is distributed about an axis: $I=\\sum m_ir_i^2$, or $I=\\int r^2\\,dm$ for a continuous body. Two objects of equal mass can have very different moments of inertia. A hoop with all its mass at radius $R$ has $I=MR^2$, while a uniform solid disk of the same mass and radius has only $I=\\frac{1}{2}MR^2$, because much of its mass sits closer to the axis.",
-        "Standard results make quick estimates possible: a solid sphere has $I=\\frac{2}{5}MR^2$, a thin rod about its centre has $I=\\frac{1}{12}ML^2$, and a point mass at distance $d$ contributes $md^2$. The <strong>parallel-axis theorem</strong>, $I=I_{\\text{cm}}+Md^2$, shifts the axis from the centre of mass to a parallel line a distance $d$ away. Because $d$ is squared, moving a mass even a little farther from the axis increases $I$ appreciably, which is why long batons resist twisting far more than short ones.",
-        "Changing the moment of inertia is the practical way to control rotation when angular momentum is conserved. A diver tucks to spin fast and opens out to slow down before entry; a satellite uses reaction wheels and deployable booms to alter its attitude; a collapsing gas cloud shrinks and spins up into a disk. In each case $L$ stays fixed while $I$ changes, so $\\omega=L/I$ follows automatically. The same principle explains why a raw egg spins differently from a hard-boiled one."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Moment of inertia and the parallel-axis theorem",
-        "tex": "$$I=\\sum_i m_ir_i^2,\\qquad I=I_{\\text{cm}}+Md^2,\\qquad \\omega=\\frac{L}{I}$$",
-        "note": "$m_i$ is a point mass at distance $r_i$ from the axis, $I_{\\text{cm}}$ the moment about a parallel axis through the centre of mass, $M$ the total mass, and $d$ the distance between the two axes."
-      },
-      "figure": { "caption": "Moment of inertia depends on mass distribution: a hoop has I = MR², a solid disk ½MR², and a solid sphere ⅖MR² for the same M and R, while the parallel-axis theorem adds Md² when the axis is shifted by d." },
-      "example": {
-        "title": "Clay dropped on a spinning disk",
-        "problem": "A uniform disk of mass $20\\,\\text{kg}$ and radius $0.40\\,\\text{m}$ spins at $12\\,\\text{rad/s}$ about its vertical axis. A $5.0\\,\\text{kg}$ lump of clay lands gently on the rim and sticks. Find the new angular speed.",
-        "steps": [
-          "$I_{\\text{disk}}=\\frac{1}{2}MR^2=\\frac{1}{2}(20)(0.40)^2=1.6\\,\\text{kg}\\cdot\\text{m}^2$.",
-          "Initial angular momentum: $L=I_{\\text{disk}}\\omega_i=(1.6)(12)=19.2\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
-          "The clay acts as a point mass at the rim: $I_{\\text{clay}}=(5.0)(0.40)^2=0.80\\,\\text{kg}\\cdot\\text{m}^2$, so $I_f=1.6+0.80=2.4\\,\\text{kg}\\cdot\\text{m}^2$.",
-          "$\\omega_f=L/I_f=19.2/2.4=8.0\\,\\text{rad/s}$, with no external torque about the axis."
-        ],
-        "result": "$\\omega_f=8.0\\,\\text{rad/s}$, two-thirds of the original angular speed."
-      },
-      "checks": [
-        { "question": "A uniform solid cylinder has mass $4.0\\,\\text{kg}$ and radius $0.50\\,\\text{m}$. What is its moment of inertia about its central axis, in kg·m²?", "answer": 0.5, "placeholder": "Enter a number" },
-        { "question": "If mass is moved farther from the rotation axis, does the moment of inertia increase or decrease?", "answer": ["increase", "increases"], "placeholder": "Enter a keyword" }
-      ]
     },
     {
       "title": "Gyroscopes and Precession",
       "paragraphs": [
-        "A gyroscope is a rapidly spinning rotor mounted so that its axle can turn freely. Its angular momentum vector lies along the axle. If the axle is horizontal and supported at one end, gravity pulls the centre of mass downward, producing a torque $\\vec{\\tau}=\\vec{r}\\times M\\vec{g}$ that is perpendicular to both the axle and the vertical. Because $\\vec{\\tau}=d\\vec{L}/dt$, the torque changes the direction of $\\vec{L}$ rather than its length, and the axle swings slowly around a horizontal circle.",
-        "This motion is called <strong>precession</strong>. For a fast rotor the precession angular speed is approximately $\\Omega=\\tau/L=Mgr/(I\\omega)$, where $r$ is the distance from the pivot to the centre of mass and $I\\omega$ is the spin angular momentum. The $\\Omega\\propto1/\\omega$ dependence is the signature of gyroscopic behaviour: spin the wheel faster and it precesses more slowly. The vector relation $\\vec{\\tau}=\\vec{\\Omega}\\times\\vec{L}$ fixes the direction of the sweep.",
-        "Gyroscopes stabilise ships, aircraft, cameras and spacecraft because a large $L$ resists any change in orientation; the same effect helps keep a bicycle upright at speed. Ring-laser and fibre-optic gyroscopes measure rotation without moving parts by detecting shifts in counter-propagating light. On a cosmic scale, the Sun and Moon torque Earth's equatorial bulge, making its axis precess once every 26,000 years, which slowly shifts the celestial poles and the equinoxes."
+        "A spinning <strong>gyroscope</strong> resists changes to its axis because tilting it would rotate its large angular momentum vector, demanding a hefty torque. Gravity pulling on an offset gyroscope therefore cannot topple it directly; instead the axis sweeps sideways in a stately circle called <strong>precession</strong>. Bicycle wheels, tops, and footballs in flight all borrow this stiffness to hold their orientation against disturbance.",
+        "Precession rate follows from torque over angular momentum: a heavier overhang or slower spin makes the axis circle faster, while a fast rotor barely drifts. The relation $\\Omega = \\tau/L$ captures it, with $\\Omega$ the precession angular speed. Friction slowly bleeds $L$ away, so a toy gyroscope precesses ever faster as it droops until it finally succumbs and falls.",
+        "Navigation exploits gyroscopic stiffness in aircraft attitude indicators and ship stabilizers that hold a reference direction for hours. Control-moment gyroscopes steer space stations by trading angular momentum with the hull rather than firing thrusters. From toys to telescopes, the same vector law turns rapid spin into rock-steady pointing."
       ],
       "formula": {
-        "heading": "KEY RELATION · Torque and gyroscopic precession",
-        "tex": "$$\\vec{\\tau}=\\vec{r}\\times\\vec{F}=\\frac{d\\vec{L}}{dt},\\qquad \\Omega=\\frac{\\tau}{L}=\\frac{Mgr}{I\\omega}$$",
-        "note": "$\\tau$ is the torque about the pivot, $L$ the spin angular momentum, $M$ the rotor mass, $r$ the pivot-to-centre distance, $I$ the moment of inertia about the spin axis, and $\\Omega$ the precession angular speed."
+        "heading": "KEY RELATION · steady precession",
+        "tex": "$$\\Omega = \\frac{\\tau}{L} = \\frac{mgr}{I\\omega}$$",
+        "note": "Omega is the precession rate, mgr the gravitational torque on overhang r, and I omega the spin angular momentum."
       },
-      "figure": { "caption": "A gyroscope supported at one end: gravity produces a torque τ = Mgr perpendicular to the spin angular momentum L, so the axle precesses around a horizontal circle at Ω = τ/L = 0.147 rad/s, with a top-view inset showing L sweeping around the vertical." },
+      "figure": {
+        "caption": "A gyroscope with spin, gravity torque, and the resulting precession circle labeled."
+      },
       "example": {
-        "title": "A bicycle-wheel gyroscope",
-        "problem": "A bicycle wheel of mass $1.2\\,\\text{kg}$ and moment of inertia $I=0.20\\,\\text{kg}\\cdot\\text{m}^2$ is spun at $60\\,\\text{rad/s}$ about its axle. The axle is supported at a pivot $r=0.15\\,\\text{m}$ from the wheel's centre. Find the precession angular speed.",
+        "title": "Precession of a toy gyroscope",
+        "problem": "A gyroscope has $L = 0.50\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ and gravity exerts $0.10\\,\\text{N}\\cdot\\text{m}$ of torque. What is its precession rate?",
         "steps": [
-          "Spin angular momentum: $L=I\\omega=(0.20)(60)=12\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ along the axle.",
-          "Gravitational torque about the pivot: $\\tau=Mgr=(1.2)(9.81)(0.15)=1.77\\,\\text{N}\\cdot\\text{m}$.",
-          "Precession speed: $\\Omega=\\tau/L=1.77/12=0.147\\,\\text{rad/s}$.",
-          "Convert: $0.147\\times(180/\\pi)=8.4^{\\circ}/\\text{s}$, so one full precession circle takes about $43\\,\\text{s}$."
+          "$\\Omega = \\tau/L$.",
+          "$\\Omega = 0.10/0.50 = 0.20\\,\\text{rad/s}$.",
+          "One full circle takes $2\\pi/0.20 \\approx 31\\,\\text{s}$."
         ],
-        "result": "$\\Omega\\approx0.15\\,\\text{rad/s}\\approx8.4^{\\circ}/\\text{s}$, a full precession circle in roughly $43\\,\\text{s}$."
+        "result": "The axis precesses at $0.20\\,\\text{rad/s}$."
       },
       "checks": [
-        { "question": "A gyroscope with spin angular momentum $5.0\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ experiences a torque of $0.50\\,\\text{N}\\cdot\\text{m}$. What is its precession angular speed in rad/s?", "answer": 0.1, "placeholder": "Enter a number" },
-        { "question": "If the rotor's spin rate doubles while the torque stays the same, does the precession speed increase or decrease?", "answer": ["decrease", "decreases"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "rotation",
-        "title": "Mini Experiment: torque and precession",
-        "description": "Raise the applied torque or lower the rotor's moment of inertia to see how the ratio τ/L controls precession.",
-        "config": { "mode": "disk" },
-        "sliders": [
-          { "key": "torque", "label": "Applied torque (τ)", "min": 0, "max": 5, "step": 0.1, "value": 1.0, "unit": "N·m" },
-          { "key": "inertia", "label": "Rotor inertia (I)", "min": 0.1, "max": 2.0, "step": 0.1, "value": 0.5, "unit": "kg·m²" }
-        ]
-      }
+        {
+          "question": "A gyroscope with L = 2.0 kg·m²/s feels torque 0.50 N·m. What is the precession rate in rad/s?",
+          "answer": 0.25,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What term names the slow circling of a gyroscope axis under gravity torque?",
+          "answer": [
+            "precession"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
     },
     {
       "title": "Orbital Angular Momentum",
       "paragraphs": [
-        "For a planet of mass $m$ orbiting the Sun, gravity always points toward the Sun, along the line from the planet to the Sun. A force parallel to the position vector produces no torque about the Sun, so the planet's <strong>orbital angular momentum</strong> is conserved. For a circular orbit of radius $r$ and speed $v$, the vectors are perpendicular and $L=mvr$. With $v=\\sqrt{GM/r}$, this becomes $L=m\\sqrt{GMr}$, so a more distant planet carries more angular momentum.",
-        "In an elliptical orbit the radius and speed both change, but $L=mrv\\sin\\phi$ stays constant, where $\\phi$ is the angle between $\\vec{r}$ and $\\vec{v}$. Near perihelion the planet is close to the Sun and must move faster; near aphelion it is far away and moves slowly. This is exactly <strong>Kepler's second law</strong>: the line joining the planet to the Sun sweeps out equal areas in equal times. The areal velocity is $dA/dt=L/(2m)$, a constant for any central force.",
-        "Orbital angular momentum explains much of the architecture of the solar system. A rotating protoplanetary disk conserves its angular momentum as it contracts, so it spins up, flattens, and forms planets in a common plane orbiting in the same direction. Tidal torques between Earth and the Moon transfer angular momentum from Earth's spin to the Moon's orbit, lengthening the day and pushing the Moon outward. Satellite orbits obey the same bookkeeping, and a tangential rocket burn changes both speed and angular momentum."
+        "Planets carry <strong>orbital angular momentum</strong> $L = mvr$ about the Sun, and with negligible external torque this quantity stays fixed along the entire ellipse. Near perihelion the radius shrinks, so the speed must grow to hold the product constant, which is exactly Kepler second law of equal areas in equal times. Earth races in January and loiters in July for no reason beyond this conservation.",
+        "Central forces can never torque a body about their own center because the lever arm vanishes along the line of action. Gravity, electrostatic attraction, and spring tethers therefore all conserve orbital angular momentum automatically. Whatever the path shape, the areal velocity $dA/dt = L/2m$ stays constant, sweeping equal areas as the orbit unfolds.",
+        "Mission planners bank on this constancy when designing transfers and gravity assists that fling probes across the solar system. Falling sunward trades radius for speed and climbing outward trades speed for radius, with the product locked throughout. Even galaxies rotate under the same rule, their spiral arms winding from conserved spin of collapsing gas clouds."
       ],
       "formula": {
-        "heading": "KEY RELATION · Orbital angular momentum and areal velocity",
-        "tex": "$$L=mvr\\sin\\phi,\\qquad \\frac{dA}{dt}=\\frac{L}{2m},\\qquad L=m\\sqrt{GMr}\\ \\ (\\text{circular orbit})$$",
-        "note": "$m$ is the orbiting mass, $r$ the distance to the central mass, $v$ the speed, $\\phi$ the angle between $\\vec{r}$ and $\\vec{v}$, $M$ the central mass, and $dA/dt$ the rate at which the radius vector sweeps area."
+        "heading": "KEY RELATION · orbital angular momentum",
+        "tex": "$$L = mvr \\quad\\text{and}\\quad \\frac{dA}{dt} = \\frac{L}{2m}$$",
+        "note": "For near-circular motion m is the orbiter mass, v its speed, r its radius, and dA/dt the constant swept area rate."
       },
-      "figure": { "caption": "A planet on an elliptical orbit: at perihelion r is small and v is large, at aphelion r is large and v is small, yet the two shaded sectors sweep equal areas in equal times because L = mrv sin φ is constant." },
+      "figure": {
+        "caption": "An elliptical orbit with equal swept areas near perihelion and aphelion marked."
+      },
       "example": {
-        "title": "Earth's orbital angular momentum",
-        "problem": "Earth orbits the Sun at a mean radius $r=1.496\\times10^{11}\\,\\text{m}$ with a period $T=3.156\\times10^{7}\\,\\text{s}$. Taking $m=5.97\\times10^{24}\\,\\text{kg}$, estimate the magnitude of its orbital angular momentum.",
+        "title": "Perihelion speed boost",
+        "problem": "A comet has $L/m = 4.0 \\times 10^{14}\\,\\text{m}^2/\\text{s}$. At $r = 1.0 \\times 10^{11}\\,\\text{m}$ how fast does it move?",
         "steps": [
-          "Orbital speed: $v=\\frac{2\\pi r}{T}=\\frac{2\\pi(1.496\\times10^{11})}{3.156\\times10^{7}}=2.98\\times10^{4}\\,\\text{m/s}$.",
-          "For a circular orbit the velocity is perpendicular to the radius, so $L=mvr$.",
-          "$L=(5.97\\times10^{24})(2.98\\times10^{4})(1.496\\times10^{11})=2.66\\times10^{40}\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
-          "Specific angular momentum: $h=L/m=4.45\\times10^{15}\\,\\text{m}^2/\\text{s}$."
+          "$v = (L/m)/r$.",
+          "$v = 4.0 \\times 10^{14}/1.0 \\times 10^{11} = 4.0 \\times 10^3\\,\\text{m/s}$.",
+          "Farther out the same L gives slower motion."
         ],
-        "result": "$L\\approx2.7\\times10^{40}\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$, about four million times Earth's spin angular momentum."
+        "result": "The comet moves at $4.0\\,\\text{km/s}$ at that radius."
       },
       "checks": [
-        { "question": "A $1000\\,\\text{kg}$ satellite orbits at $r=8.0\\times10^{6}\\,\\text{m}$ with speed $7.0\\times10^{3}\\,\\text{m/s}$. What is its angular momentum about the planet, in kg·m²/s?", "answer": 5.6e13, "placeholder": "Enter a number" },
-        { "question": "At which point of an elliptical orbit is a planet's orbital speed greatest?", "answer": ["perihelion", "at perihelion"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Angular Impulse and Rotational Collisions",
-      "paragraphs": [
-        "Just as a force acting over time delivers an impulse that changes linear momentum, a torque acting over time delivers an <strong>angular impulse</strong> that changes angular momentum: $\\int\\tau\\,dt=\\Delta L$. A constant torque $\\tau$ applied for a time $\\Delta t$ gives $\\Delta L=\\tau\\Delta t$. Brakes, clutches, and frictional contacts all work this way, and engineers size them by the angular impulse they must deliver rather than by the torque alone.",
-        "Rotational collisions are analysed by choosing an axis and adding up the angular momentum of every part. A spinning disk dropped onto a stationary one, a bullet embedding in a rotating door, and a gymnast landing on a mat are all collisions in which external torques about the chosen axis are negligible, so $L_i=L_f$. Kinetic energy is generally not conserved because friction and deformation dissipate it, and since $K=L^2/(2I)$, any increase in $I$ reduces the energy.",
-        "The method is the same every time. Pick an axis that eliminates unknown reaction forces, compute each object's angular momentum before contact using $I\\omega$ for spinning bodies and $mvb$ for a translating one, set the total equal to the final $L$, and solve for the common angular speed. Then compare $K_i$ and $K_f$ to see how much energy was lost. This single framework covers flywheels, clutches, merry-go-rounds, and even the spin imparted to a football."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Angular impulse, conservation, and energy loss",
-        "tex": "$$\\int_{t_1}^{t_2}\\tau\\,dt=\\Delta L,\\qquad L_i=L_f,\\qquad K=\\frac{L^2}{2I}$$",
-        "note": "$\\tau$ is torque and $\\Delta t$ its duration, $L_i$ and $L_f$ are total angular momenta about the chosen axis before and after contact, and $K$ is rotational kinetic energy."
-      },
-      "figure": { "caption": "A child jumping onto the rim of a merry-go-round: before and after the collision the total angular momentum stays 400 kg·m²/s, while the moment of inertia rises from 400 to 640 kg·m² and the angular speed falls from 1.0 to 0.625 rad/s." },
-      "example": {
-        "title": "A child lands on a merry-go-round",
-        "problem": "A merry-go-round modeled as a uniform disk of mass $200\\,\\text{kg}$ and radius $2.0\\,\\text{m}$ rotates at $1.0\\,\\text{rad/s}$. A $60\\,\\text{kg}$ child jumps on at the rim. Find the new angular speed and the rotational kinetic energy lost.",
-        "steps": [
-          "$I_{\\text{disk}}=\\frac{1}{2}(200)(2.0)^2=400\\,\\text{kg}\\cdot\\text{m}^2$.",
-          "Before the jump: $L_i=I_{\\text{disk}}\\omega_i=(400)(1.0)=400\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
-          "The child adds $I_{\\text{child}}=(60)(2.0)^2=240\\,\\text{kg}\\cdot\\text{m}^2$, so $I_f=640\\,\\text{kg}\\cdot\\text{m}^2$.",
-          "$\\omega_f=L_i/I_f=400/640=0.625\\,\\text{rad/s}$.",
-          "$K_i=\\frac{1}{2}(400)(1.0)^2=200\\,\\text{J}$ and $K_f=\\frac{1}{2}(640)(0.625)^2=125\\,\\text{J}$, so $75\\,\\text{J}$ is lost."
-        ],
-        "result": "$\\omega_f=0.625\\,\\text{rad/s}$, and rotational kinetic energy falls from $200\\,\\text{J}$ to $125\\,\\text{J}$."
-      },
-      "checks": [
-        { "question": "A disk with moment of inertia $2.0\\,\\text{kg}\\cdot\\text{m}^2$ spins at $6.0\\,\\text{rad/s}$. An identical disk at rest is dropped onto it and they rotate together. What is the final angular speed in rad/s?", "answer": 3.0, "placeholder": "Enter a number" },
-        { "question": "In a rotational collision with no external torque about the axis, which quantity is conserved: angular momentum or rotational kinetic energy?", "answer": ["angular momentum"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A satellite has L/m = 6.0e13 m²/s at radius 2.0e7 m. What is its speed in m/s?",
+          "answer": 3000000,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which Kepler law states that a planet sweeps equal areas in equal times?",
+          "answer": [
+            "second",
+            "kepler second",
+            "2nd",
+            "two"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "rotation",
-        "title": "Mini Experiment: sharing angular momentum",
-        "description": "Increase the moment of inertia after a spin-up and watch the angular speed settle at a lower value while L stays fixed.",
-        "config": { "mode": "disk" },
+        "title": "Mini Lab: orbit areas",
+        "description": "Change orbital radius and speed together while the swept-area rate stays constant.",
+        "config": {
+          "mode": "disk"
+        },
         "sliders": [
-          { "key": "inertia", "label": "Combined inertia (I)", "min": 0.1, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "kg·m²" },
-          { "key": "omega0", "label": "Initial angular speed (ω₀)", "min": 0, "max": 10, "step": 0.5, "value": 5, "unit": "rad/s" }
+          {
+            "key": "radius",
+            "label": "Orbit radius",
+            "min": 0.2,
+            "max": 3,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "omega0",
+            "label": "Orbit rate",
+            "min": 0,
+            "max": 12,
+            "step": 0.1,
+            "value": 3,
+            "unit": "rad/s"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tops, Wheels, and Stability",
+      "paragraphs": [
+        "A spinning top stays upright for the same reason a rolling wheel holds its line: angular momentum resists reorientation. The contact point torques the top, but instead of falling the axis precesses in a tightening spiral as friction drains spin. Faster rotation means larger $L$ and slower droop, which is why a hard pull of the string buys a longer, steadier dance.",
+        "Rolling without slipping adds a geometric link between spin and travel, $v = \\omega r$, that couples translation to rotation through static friction. A rolling coin leans into curves gyroscopically, and a bicycle gains self-stability from the combined spin of both wheels. Engineers tune trail and head angle to cooperate with these effects rather than fight them.",
+        "Instability strikes when spin decays past a threshold: the top wobbles, the coin rattles flat, and the satellite tumbles. Damping that once steadied the motion then feeds the wobble, a reversal called dissipative instability. Designers either sustain spin with motors or add dampers sized for the lowest operating speed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · rolling without slipping",
+        "tex": "$$v_{cm} = \\omega r$$",
+        "note": "The center moves one circumference per revolution, linking translational speed v_cm to spin omega through radius r with no sliding."
+      },
+      "figure": {
+        "caption": "A rolling wheel with center velocity, spin, and contact-point velocities labeled."
+      },
+      "example": {
+        "title": "Rolling bicycle wheel",
+        "problem": "A $0.34\\,\\text{m}$ wheel rolls without slipping at $8.0\\,\\text{m/s}$. What is its spin rate?",
+        "steps": [
+          "$\\omega = v/r$.",
+          "$\\omega = 8.0/0.34 = 23.5\\,\\text{rad/s}$.",
+          "That is about $3.7\\,\\text{rev/s}$."
+        ],
+        "result": "The wheel spins at $23.5\\,\\text{rad/s}$."
+      },
+      "checks": [
+        {
+          "question": "A 0.50 m wheel rolls without slipping at 2.0 m/s. What is omega in rad/s?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What condition links rolling speed to spin with zero sliding at the contact?",
+          "answer": [
+            "no slipping",
+            "rolling without slipping",
+            "static friction"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Angular Momentum in Nature and Technology",
+      "paragraphs": [
+        "Stars are born spinning because collapsing gas clouds conserve their slight initial rotation, amplifying it enormously as they shrink. A cloud light-years wide becomes a star rotating in days, and a stellar core becomes a neutron star flashing hundreds of times per second. Pulsars are thus cosmic skaters, their beams sweeping Earth with metronome precision from conserved spin.",
+        "Hurricanes and ocean gyres organize the same way on a planetary scale, concentrating ambient rotation into tight vortices. Engineers copy the trick with reaction wheels that orient satellites: spinning a wheel one way twists the craft the other, holding total angular momentum fixed. The Hubble telescope points with exquisite steadiness using exactly this internal exchange.",
+        "From figure skating to pulsars to spacecraft, one vector law unites phenomena spanning thirty orders of magnitude. Whenever external torques vanish, angular momentum is the ledger that cannot be cheated: shape may change, parts may collide, but the total endures. Recognizing its fingerprints trains you to predict rotation in any new system you meet."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · universal conservation",
+        "tex": "$$\\vec{L}_{total} = \\text{constant} \\quad\\text{when}\\quad \\sum\\vec{\\tau}_{ext} = 0$$",
+        "note": "The vector total over all parts keeps its magnitude and direction while external torques sum to zero."
+      },
+      "figure": {
+        "caption": "A collapsing cloud, a spinning star, and a pulsar with rotation arrows showing amplified spin."
+      },
+      "example": {
+        "title": "Spin-up of a collapsing core",
+        "problem": "A stellar core shrinks from radius $R$ to $R/10$ with no external torque. By what factor does its spin rate grow?",
+        "steps": [
+          "For a sphere $I$ scales as $R^2$, so it drops by $10^2 = 100$.",
+          "Conservation gives $\\omega_2 = \\omega_1 (I_1/I_2) = 100\\,\\omega_1$.",
+          "Collapse to one-tenth radius spins a hundred times faster."
+        ],
+        "result": "The spin rate grows by a factor of $100$."
+      },
+      "checks": [
+        {
+          "question": "A cloud shrinking to one-fifth its radius spins up by what factor?",
+          "answer": 25,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What stellar remnant flashes rapidly due to conserved spin after collapse?",
+          "answer": [
+            "pulsar",
+            "neutron star"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Lab: collapse spin-up",
+        "description": "Shrink a star core radius and watch its spin explode upward by the square law.",
+        "config": {
+          "mode": "disk"
+        },
+        "sliders": [
+          {
+            "key": "radius",
+            "label": "Core radius",
+            "min": 0.2,
+            "max": 3,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "inertia",
+            "label": "Core inertia",
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "value": 2,
+            "unit": "kg·m²"
+          }
         ]
       }
     }

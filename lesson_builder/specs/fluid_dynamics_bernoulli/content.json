@@ -1,0 +1,284 @@
+{
+  "slug": "fluid_dynamics_bernoulli",
+  "title": "Fluid Dynamics and Bernoulli",
+  "subtitle": "Master continuity, Bernoulli's equation, lift, and viscosity so you can predict pressure and speed in any flowing fluid.",
+  "heroLead": "The Flow of",
+  "overview": "From garden hoses to aircraft wings, this lesson builds flow fluency step by step. You will apply continuity, wield Bernoulli's equation, explain lift and Torricelli drainage, and account for viscosity, drag, and turbulence.",
+  "sim": {
+    "type": "fluid",
+    "title": "Venturi Lab: Speed Trades for Pressure",
+    "description": "Narrow the pipe and raise the flow speed, then watch pressure fall exactly as Bernoulli predicts.",
+    "config": { "mode": "bernoulli" },
+    "sliders": [
+      { "key": "speed", "label": "Inlet speed", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "m/s" },
+      { "key": "areaRatio", "label": "Throat area ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "×" },
+      { "key": "density", "label": "Fluid density", "min": 1, "max": 1500, "step": 10, "value": 1000, "unit": "kg/m³" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Streamlines and the Continuity Rule",
+      "paragraphs": [
+        "A moving fluid can be pictured through <strong>streamlines</strong>, smooth curves that trace where each parcel travels, with closer spacing marking faster flow. In steady laminar motion these lines never cross and act like invisible pipes guiding the fluid. When a pipe narrows, the same volume must squeeze through a smaller opening each second, so the fluid speeds up where the channel constricts.",
+        "The <strong>continuity equation</strong> $A_1 v_1 = A_2 v_2$ turns that picture into arithmetic: area times speed stays constant along an incompressible flow. Halving the area doubles the speed, which is why a thumb over a hose nozzle fires water across the yard. For a 0.020 m² pipe feeding a 0.010 m² throat at 2.0 m/s inlet speed, the throat runs at $2.0 \\times 0.020/0.010 = 4.0$ m/s.",
+        "Continuity is pure bookkeeping of mass: what flows in must flow out, since water barely compresses at everyday pressures. It holds for branching pipes too, where the inlet flow equals the sum of the outlet flows. Every later result in this lesson, including Bernoulli's pressure drops, starts by finding speeds with this one relation, so master it before moving on."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - continuity",
+        "tex": "$$A_1 v_1 = A_2 v_2$$",
+        "note": "A is cross-sectional area in square meters and v flow speed in m/s; valid for steady incompressible flow along one streamline or pipe."
+      },
+      "figure": { "caption": "A pipe narrowing from a wide section to a throat, with streamlines bunching and speed doubling where area halves." },
+      "example": {
+        "title": "Speed in a constriction",
+        "problem": "Water enters a pipe of area $0.020$ m² at $2.0$ m/s, then reaches a throat of area $0.010$ m². Find the throat speed.",
+        "steps": [
+          "Continuity: $v_2 = v_1(A_1/A_2)$.",
+          "Area ratio $A_1/A_2 = 0.020/0.010 = 2.0$.",
+          "$v_2 = 2.0 \\times 2.0 = 4.0\\,\\text{m/s}$."
+        ],
+        "result": "The throat speed is $4.0\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "A 0.020 m^2 pipe at 2.0 m/s narrows to 0.010 m^2. What is the throat speed in m/s?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "What curves trace the paths of fluid parcels, bunching where flow is fast?", "answer": ["streamlines", "streamline"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Bernoulli's Equation",
+      "paragraphs": [
+        "<strong>Bernoulli's equation</strong> $P + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{constant}$ is energy conservation per unit volume along a streamline. Each term is a pressure: static pressure $P$, dynamic pressure $\\tfrac{1}{2}\\rho v^2$ from motion, and hydrostatic $\\rho g h$ from height. Where speed rises, static pressure must fall to keep the total fixed, which is the single most tested idea in fluid dynamics.",
+        "Apply it between two points on one streamline, writing $P_1 + \\tfrac{1}{2}\\rho v_1^2 + \\rho g h_1 = P_2 + \\tfrac{1}{2}\\rho v_2^2 + \\rho g h_2$. In a level pipe the height terms cancel, so the pressure drop equals the gain in dynamic pressure. Water at $1000\\,\\text{kg}/\\text{m}^3$ speeding from 2.0 to 4.0 m/s gains $0.5 \\times 1000 \\times (16 - 4) = 6000\\,\\text{Pa}$ of dynamic pressure, and static pressure falls by exactly that.",
+        "Bernoulli assumes steady, incompressible, frictionless flow along a streamline, so switch it off inside boundary layers or across pumps and turbines that add or remove energy. Gauge versus absolute pressure trips students often: as long as both $P$ values use the same reference, the difference is correct. Sketch the streamline, label the two points, then write the full equation before cancelling terms."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bernoulli's equation",
+        "tex": "$$P_1 + \\tfrac{1}{2}\\rho v_1^2 + \\rho g h_1 = P_2 + \\tfrac{1}{2}\\rho v_2^2 + \\rho g h_2$$",
+        "note": "P is static pressure in Pa, rho density in kg/m3, v speed in m/s, and h height in m; constant along one streamline for steady incompressible frictionless flow."
+      },
+      "figure": { "caption": "A Venturi meter with manometer columns showing pressure falling in the fast throat and recovering downstream." },
+      "example": {
+        "title": "Pressure drop in a Venturi throat",
+        "problem": "Level water flow at density $1000$ kg/m³ speeds from $2.0$ m/s to $4.0$ m/s in a throat. Find the static pressure drop.",
+        "steps": [
+          "Level pipe: $P_1 - P_2 = \\tfrac{1}{2}\\rho(v_2^2 - v_1^2)$.",
+          "$v_2^2 - v_1^2 = 16 - 4 = 12\\,\\text{m}^2/\\text{s}^2$.",
+          "$\\Delta P = 0.5 \\times 1000 \\times 12 = 6000\\,\\text{Pa}$."
+        ],
+        "result": "Static pressure falls by $6000\\,\\text{Pa}$."
+      },
+      "checks": [
+        { "question": "Water at 1000 kg/m^3 speeds from 2.0 to 4.0 m/s in a level pipe. What is the pressure drop in Pa?", "answer": 6000, "placeholder": "Enter a number" },
+        { "question": "Whose equation conserves energy per unit volume along a streamline?", "answer": ["bernoulli", "bernoullis"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: squeezing the throat",
+        "description": "Shrink the throat area ratio and watch the pressure difference climb with the speed gain.",
+        "config": { "mode": "bernoulli" },
+        "sliders": [
+          { "key": "areaRatio", "label": "Throat area ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "×" },
+          { "key": "speed", "label": "Inlet speed", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "m/s" }
+        ]
+      }
+    },
+    {
+      "title": "Lift, Atomizers, and Curveballs",
+      "paragraphs": [
+        "An aircraft wing turns Bernoulli into <strong>lift</strong> by forcing air over the curved top surface to travel faster than air beneath the flatter bottom. Faster air means lower pressure above, and the pressure difference times wing area hauls the plane upward. A modest $2000\\,\\text{Pa}$ difference across $20\\,\\text{m}^2$ of wing gives $2000 \\times 20 = 40000\\,\\text{N}$ of lift, roughly the weight of a small airliner cabin load.",
+        "The same trade powers perfume atomizers, carburetors, and chimney cowls: a fast jet lowers pressure and sucks fluid up a side tube into the stream. Spinning balls curve because the side moving with the airflow sees faster relative flow and lower pressure, the <strong>Magnus effect</strong> behind every bending free kick. In each case faster flow on one side means suction toward that side.",
+        "Equal-transit-time stories about wing lift are myths; real lift needs circulation and downwash, which Newton's third law explains as the wing throwing air downward. Bernoulli still gives correct pressures once the true speeds are known from measurements or simulations. For problems, compute the pressure difference from the given speeds, multiply by area for force, and always check the direction toward the faster stream."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - lift from pressure difference",
+        "tex": "$$F = (P_{below} - P_{above})\\,A \\quad\\text{with}\\quad \\Delta P \\approx \\tfrac{1}{2}\\rho(v_{top}^2 - v_{bottom}^2)$$",
+        "note": "F is lift in newtons, A wing area in m2, and the speeds the airflow above and below; faster flow above gives lower pressure and upward force."
+      },
+      "figure": { "caption": "Airfoil with faster crowded streamlines above, pressure arrows pushing up from below, and the resulting lift force." },
+      "example": {
+        "title": "Lift on a small wing",
+        "problem": "A wing of area $20$ m² sees air at $90$ m/s above and $70$ m/s below (density $1.2$ kg/m³). Estimate the lift.",
+        "steps": [
+          "$\\Delta P = 0.5 \\times 1.2 \\times (90^2 - 70^2) = 0.6 \\times (8100 - 4900)$.",
+          "$\\Delta P = 0.6 \\times 3200 = 1920\\,\\text{Pa}$.",
+          "$F = 1920 \\times 20 = 38400\\,\\text{N}$."
+        ],
+        "result": "Lift is about $3.84 \\times 10^4\\,\\text{N}$."
+      },
+      "checks": [
+        { "question": "A 20 m^2 wing has a 2000 Pa pressure difference across it. What is the lift in N?", "answer": 40000, "placeholder": "Enter a number" },
+        { "question": "What upward force does faster airflow over a wing create?", "answer": ["lift"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Torricelli and Draining Tanks",
+      "paragraphs": [
+        "Punch a hole in a tank and Bernoulli predicts the exit speed through <strong>Torricelli's law</strong> $v = \\sqrt{2gh}$, where $h$ is the depth of the hole below the surface. The result matches free fall exactly: pressure at both the surface and the jet is atmospheric, so the water column's potential energy converts fully into jet kinetic energy. A hole $1.25\\,\\text{m}$ down fires water at $\\sqrt{2 \\times 9.8 \\times 1.25} = \\sqrt{24.5} = 4.95\\,\\text{m}/\\text{s}$, about $5.0\\,\\text{m}/\\text{s}$.",
+        "The derivation is one line of Bernoulli between the wide calm surface and the narrow fast jet. Surface speed is negligible because the tank is wide, both pressures are atmospheric, and only the height difference survives. Real jets run slightly slower because of viscosity and the ragged hole edge, captured by a discharge coefficient near $0.6$ for sharp orifices.",
+        "Drain time follows by tracking the falling surface: the level drops fast when full and crawls near empty, so total emptying takes twice the naive volume-over-rate estimate. Fire nozzles, dam sluices, and IV drips all throttle this conversion between height and speed. Whenever a free surface feeds a jet at atmospheric pressure, skip the full equation and reach straight for $\\sqrt{2gh}$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Torricelli's law",
+        "tex": "$$v = \\sqrt{2gh}$$",
+        "note": "v is exit speed in m/s, g = 9.81 m/s2, h the depth of the hole below the free surface in m; both surface and jet at atmospheric pressure."
+      },
+      "figure": { "caption": "A draining tank with depth h marked and the exit jet speed growing with the square root of depth." },
+      "example": {
+        "title": "Speed of a tank jet",
+        "problem": "A hole sits $1.25$ m below the surface of an open tank. Find the ideal exit speed of the water jet.",
+        "steps": [
+          "Torricelli: $v = \\sqrt{2gh}$ with $g = 9.8$ m/s².",
+          "$2gh = 2 \\times 9.8 \\times 1.25 = 24.5$.",
+          "$v = \\sqrt{24.5} = 4.95 \\approx 5.0\\,\\text{m/s}$."
+        ],
+        "result": "The jet exits at about $5.0\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "A hole is 1.25 m below the surface. What is the ideal exit speed in m/s? Use g = 9.8.", "answer": 4.95, "placeholder": "Enter a number" },
+        { "question": "Whose law gives tank exit speed as the square root of 2gh?", "answer": ["torricelli", "torricellis"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: deeper hole, faster jet",
+        "description": "Raise the hole depth in the tank and watch the jet speed follow the square-root rule.",
+        "config": { "mode": "bernoulli" },
+        "sliders": [
+          { "key": "depth", "label": "Hole depth", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "m" },
+          { "key": "density", "label": "Fluid density", "min": 1, "max": 1500, "step": 10, "value": 1000, "unit": "kg/m³" }
+        ]
+      }
+    },
+    {
+      "title": "Viscosity and Poiseuille Flow",
+      "paragraphs": [
+        "Real fluids drag on themselves through <strong>viscosity</strong> $\\eta$, the internal friction that makes honey pour slowly and water splash freely. In a pipe, viscosity forces a parabolic profile: fluid at the wall sticks motionless while the center races ahead, a stack of sliding layers called laminar flow. Pressure must push continuously to overcome this drag, so Bernoulli alone underestimates the needed pumping pressure.",
+        "For slow laminar flow in a round pipe, <strong>Poiseuille's law</strong> $Q = \\pi r^4\\Delta P/(8\\eta L)$ gives the volume rate. The $r^4$ dependence is brutal: doubling a vessel's radius multiplies flow sixteenfold at the same pressure, which is why narrowed arteries strain the heart so severely. A $1.0\\,\\text{mm}$-radius tube $1.0\\,\\text{m}$ long carrying water ($\\eta = 0.001\\,\\text{Pa}\\cdot\\text{s}$) at $800\\,\\text{Pa}$ delivers about $3.1 \\times 10^{-7}\\,\\text{m}^3/\\text{s}$.",
+        "Viscosity itself varies with temperature: warm oil thins and flows, while cold syrup stiffens. Blood, paint, and ketchup are non-Newtonian, changing effective viscosity with shear rate, but the lesson stands: narrow passages dominate resistance. Size pipes generously, warm sticky fluids before pumping, and never apply frictionless Bernoulli across long thin tubes without a loss term."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Poiseuille's law",
+        "tex": "$$Q = \\frac{\\pi r^4 \\Delta P}{8\\eta L}$$",
+        "note": "Q is volume flow in m3/s, r pipe radius in m, dP the driving pressure in Pa, eta viscosity in Pa s, and L pipe length in m; laminar flow only."
+      },
+      "figure": { "caption": "Parabolic velocity profile in a pipe with stuck wall layers and fast center, plus the fourth-power radius dependence." },
+      "example": {
+        "title": "Flow through a fine tube",
+        "problem": "Water ($\\eta = 0.001$ Pa·s) flows through a tube of radius $1.0$ mm and length $1.0$ m driven by $800$ Pa. Find the volume flow rate.",
+        "steps": [
+          "$Q = \\pi r^4\\Delta P/(8\\eta L)$ with $r = 1.0 \\times 10^{-3}$ m.",
+          "$r^4 = 1.0 \\times 10^{-12}$, so numerator $= \\pi \\times 10^{-12} \\times 800 = 2.51 \\times 10^{-9}$.",
+          "Denominator $= 8 \\times 0.001 \\times 1.0 = 0.008$; $Q = 3.1 \\times 10^{-7}\\,\\text{m}^3/\\text{s}$."
+        ],
+        "result": "$Q \\approx 3.1 \\times 10^{-7}\\,\\text{m}^3/\\text{s}$."
+      },
+      "checks": [
+        { "question": "A pipe radius doubles at fixed pressure. By what factor does Poiseuille flow multiply?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "What property measures a fluid's internal friction?", "answer": ["viscosity", "viscous"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Boundary Layers and Drag",
+      "paragraphs": [
+        "Next to any solid surface clings a <strong>boundary layer</strong>, a thin sheet where viscosity brakes the fluid from full speed down to zero at the wall. Outside it Bernoulli rules; inside it friction rules, and the layer thickens downstream as more fluid gets slowed. Golf-ball dimples exist to trip this layer into turbulence on purpose, which paradoxically shrinks the wake behind the ball.",
+        "The slowed fluid leaves a <strong>wake</strong> of low pressure behind blunt bodies, and the resulting pressure imbalance is <strong>form drag</strong>, the dominant resistance on cars and cyclists. Skin friction from the layer itself adds a second smaller drag on long smooth hulls. Streamlining tapers the tail so flow reattaches instead of tearing away into a churning wake, cutting drag severalfold at highway speed.",
+        "Separation is the villain: when the layer runs out of momentum against rising pressure, it detaches and the wake balloons. Wing flaps, vortex generators, and drafting all manage where separation happens. Expect drag to grow with speed squared in this regime, and remember that Bernoulli predictions fail inside wakes because detached flow dissipates energy in eddies."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - drag force",
+        "tex": "$$F_D = \\tfrac{1}{2}\\rho v^2 C_D A$$",
+        "note": "FD is drag in newtons, rho density, v speed, CD the dimensionless drag coefficient (about 0.3 for cars, 1.0 for blunt plates), and A frontal area."
+      },
+      "figure": { "caption": "Flow over a streamlined body versus a blunt body, with boundary layer, separation point, and wake sizes compared." },
+      "example": {
+        "title": "Drag on a flat plate",
+        "problem": "Air ($\\rho = 1.2$ kg/m³) at $20$ m/s hits a sign of area $0.50$ m² with $C_D = 1.0$. Find the drag force.",
+        "steps": [
+          "Dynamic pressure $q = 0.5 \\times 1.2 \\times 20^2 = 0.6 \\times 400 = 240\\,\\text{Pa}$.",
+          "$F_D = q\\,C_D\\,A = 240 \\times 1.0 \\times 0.50$.",
+          "$F_D = 120\\,\\text{N}$."
+        ],
+        "result": "Drag is $120\\,\\text{N}$ on the sign."
+      },
+      "checks": [
+        { "question": "Air at 1.2 kg/m^3 and 20 m/s hits a 0.50 m^2 sign with CD = 1.0. What is the drag in N?", "answer": 120, "placeholder": "Enter a number" },
+        { "question": "What thin slowed-fluid sheet clings to every solid surface?", "answer": ["boundary layer", "boundary"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: speed makes drag",
+        "description": "Push the flow speed up and watch drag climb with the square of velocity.",
+        "config": { "mode": "bernoulli" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "m/s" },
+          { "key": "density", "label": "Fluid density", "min": 1, "max": 1500, "step": 10, "value": 1000, "unit": "kg/m³" }
+        ]
+      }
+    },
+    {
+      "title": "Reynolds Number and Turbulence",
+      "paragraphs": [
+        "Whether flow stays silky or breaks into chaos is decided by the <strong>Reynolds number</strong> $Re = \\rho v D/\\eta$, the ratio of inertial to viscous forces. Below about 2000 in a pipe, viscosity wins and layers slide smoothly; above about 4000, inertia wins and eddies shred the order. Water at $2.0\\,\\text{m}/\\text{s}$ in a $0.050\\,\\text{m}$ pipe ($\\eta = 0.001\\,\\text{Pa}\\cdot\\text{s}$) gives $Re = 1000 \\times 2.0 \\times 0.050/0.001 = 100000$, deep into turbulence.",
+        "Turbulence mixes momentum so fiercely that the velocity profile flattens and wall losses soar, which is why pumping turbulent water costs far more than Bernoulli suggests. Engineers read the <strong>Moody chart</strong> to add friction factors for rough pipes, turning head loss into an extra $h_f$ term beside Bernoulli. Smooth slow flow sips energy; rough fast flow gulps it.",
+        "Dimensionless numbers like $Re$ let engineers test ship hulls with bathtub models and predict stadium-roof flutter from wind-tunnel miniatures. Match the Reynolds number and the flow patterns match, regardless of size or fluid. Whenever speeds, sizes, or fluids change scale, compute $Re$ first: it tells you which regime, which formulas, and which losses apply."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Reynolds number",
+        "tex": "$$Re = \\frac{\\rho v D}{\\eta}$$",
+        "note": "Re is dimensionless, rho density in kg/m3, v speed in m/s, D pipe diameter or characteristic length in m, and eta viscosity in Pa s; laminar below ~2000, turbulent above ~4000."
+      },
+      "figure": { "caption": "Laminar dye filament versus turbulent dye burst in a pipe, with the Reynolds scale marking the transition range." },
+      "example": {
+        "title": "Regime of a water pipe",
+        "problem": "Water ($\\rho = 1000$ kg/m³, $\\eta = 0.001$ Pa·s) flows at $2.0$ m/s in a pipe of diameter $0.050$ m. Find $Re$ and name the regime.",
+        "steps": [
+          "$Re = \\rho vD/\\eta = 1000 \\times 2.0 \\times 0.050/0.001$.",
+          "Numerator $= 100$, so $Re = 100/0.001 = 100000$.",
+          "$100000 \\gg 4000$: fully turbulent flow."
+        ],
+        "result": "$Re = 100000$, fully turbulent."
+      },
+      "checks": [
+        { "question": "Water at 1000 kg/m^3, 2.0 m/s, in a 0.050 m pipe with eta 0.001 has what Reynolds number?", "answer": 100000, "placeholder": "Enter a number" },
+        { "question": "What dimensionless number predicts laminar versus turbulent flow?", "answer": ["reynolds number", "reynolds", "re"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Bernoulli in Real Systems",
+      "paragraphs": [
+        "Real networks add pumps, turbines, and losses to Bernoulli's skeleton through the <strong>extended head equation</strong>: head in from pumps equals head out to turbines plus elevation, pressure, velocity, and loss heads. Plumbers size pumps by adding pipe friction to the Bernoulli lift, and hydro plants budget the same heads in reverse. A pump adding $10\\,\\text{m}$ of head to $0.0020\\,\\text{m}^3/\\text{s}$ of water delivers $1000 \\times 9.8 \\times 10 \\times 0.002 = 196\\,\\text{W}$ of hydraulic power, about $200\\,\\text{W}$.",
+        "Measurement taps this theory directly: a <strong>Pitot tube</strong> faces the flow to read stagnation pressure while side ports read static pressure, and their difference $\\tfrac{1}{2}\\rho v^2$ reveals airspeed on every aircraft. Venturi meters and orifice plates do the same job in pipes, converting a pressure dip into a flow rate. Carburetors once metered fuel this way, and hospital ventilators still do.",
+        "Attack system problems with a fixed ritual: draw the streamline through points of known data, write full Bernoulli with heights, add pump and loss heads, then solve for the unknown. Check the regime with $Re$ and never trust frictionless answers across valves or long runs. With continuity, Bernoulli, Torricelli, Poiseuille, and drag in hand, no pipe, wing, or tank question can surprise you."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - pump power and Pitot speed",
+        "tex": "$$P = \\rho g Q H \\qquad v = \\sqrt{\\frac{2(P_0 - P)}{\\rho}}$$",
+        "note": "P is pump power in watts with flow Q in m3/s and head H in m; the Pitot formula gives speed from stagnation pressure P0 minus static pressure P."
+      },
+      "figure": { "caption": "A Pitot-static tube on a wing reading stagnation versus static pressure, with the head-loss budget of a pumped pipe loop." },
+      "example": {
+        "title": "Power of a small pump",
+        "problem": "A pump adds $10$ m of head to a water flow of $0.0020$ m³/s. Find the hydraulic power delivered ($\\rho = 1000$ kg/m³, $g = 9.8$ m/s²).",
+        "steps": [
+          "$P = \\rho gQH = 1000 \\times 9.8 \\times 0.0020 \\times 10$.",
+          "$1000 \\times 0.0020 = 2.0$; $2.0 \\times 10 = 20$.",
+          "$P = 9.8 \\times 20 = 196 \\approx 200\\,\\text{W}$."
+        ],
+        "result": "The pump delivers about $200\\,\\text{W}$."
+      },
+      "checks": [
+        { "question": "A pump adds 10 m head to 0.0020 m^3/s of water. What is the hydraulic power in W? Use g = 9.8.", "answer": 196, "placeholder": "Enter a number" },
+        { "question": "What L-shaped tube measures flow speed from stagnation pressure?", "answer": ["pitot tube", "pitot"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: density sets the pressure",
+        "description": "Swap water for air density and watch the same speed gain produce a far smaller pressure shift.",
+        "config": { "mode": "bernoulli" },
+        "sliders": [
+          { "key": "density", "label": "Fluid density", "min": 1, "max": 1500, "step": 10, "value": 1000, "unit": "kg/m³" },
+          { "key": "areaRatio", "label": "Throat area ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "×" }
+        ]
+      }
+    }
+  ]
+}

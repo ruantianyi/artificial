@@ -1,0 +1,284 @@
+{
+  "slug": "riemann_sums_integration_boundaries",
+  "title": "Riemann Sums and Integration Boundaries",
+  "subtitle": "Master left, right, midpoint, and trapezoidal sums, error bounds, and boundary rules so you can compute any definite integral with confidence.",
+  "heroLead": "The Calculus of",
+  "overview": "From stacking rectangles under a curve to the limit that defines the definite integral, this lesson turns approximation into exactness. You will build Riemann sums, bound their errors, rearrange integration boundaries, and apply the Fundamental Theorem to areas, averages, and totals.",
+  "sim": {
+    "type": "graph",
+    "title": "Riemann Sum Explorer",
+    "description": "Change the curve coefficients and watch the rectangles converge to the exact integral.",
+    "config": { "mode": "integral" },
+    "sliders": [
+      { "key": "a", "label": "Quadratic coeff.", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Linear coeff.", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "" },
+      { "key": "c", "label": "Constant term", "min": 0, "max": 5, "step": 0.1, "value": 0, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Area Problem",
+      "paragraphs": [
+        "Finding the area under a curve is one of the oldest problems in mathematics, and a <strong>Riemann sum</strong> is the systematic way to attack it. The idea is to slice the region between the graph of $f(x)$ and the $x$-axis over an interval $[a, b]$ into $n$ thin vertical strips, approximate each strip as a rectangle, and add the rectangular areas. Even with few strips this already gives a useful estimate of the true area.",
+        "Each strip shares the same width, computed as $\\Delta x = (b - a)/n$, while its height comes from sampling the function at one point inside the strip. Multiplying height by width gives one rectangle's area, and summing all $n$ of them yields the approximation $\\sum f(x_i^*)\\Delta x$. Choosing where to sample the height inside each strip creates the different sum varieties met in the next chapter.",
+        "The legacy page for this lesson demonstrates the payoff with $f(x) = 3x^2$ from $x = 0$ to $x = 2$, whose exact area is $8$ square units. With only a few rectangles the estimate lands near but not on $8$, and every extra rectangle pulls it closer. This chapter's job is to make the slicing, sampling, and summing procedure completely mechanical before we refine it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - subinterval width",
+        "tex": "$$\\Delta x = \\frac{b - a}{n}$$",
+        "note": "Delta x is the common rectangle width, a and b the interval endpoints, and n the number of subintervals."
+      },
+      "figure": { "caption": "A curve sliced into rectangles of equal width delta-x under f(x) = 3x squared." },
+      "example": {
+        "title": "Strip width for six intervals",
+        "problem": "For $f(x) = 3x^2$ on $[0, 2]$ with $n = 6$ subintervals, find $\\Delta x$ and the first two sample points of a left sum.",
+        "steps": [
+          "Compute the width: $\\Delta x = (2 - 0)/6 = 1/3$.",
+          "A left sum starts at $a = 0$, so $x_0^* = 0$ and $x_1^* = 1/3$.",
+          "The first rectangle has area $f(0)\\Delta x = 0$, and the second has area $3(1/3)^2(1/3) = 1/9$."
+        ],
+        "result": "$\\Delta x = 1/3$; first areas $0$ and $1/9$."
+      },
+      "checks": [
+        { "question": "On [0, 2] with n = 4 subintervals, what is delta-x?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "What shape is each strip of a Riemann sum approximated as?", "answer": ["rectangle", "rectangles"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Left, Right, and Midpoint Sums",
+      "paragraphs": [
+        "A <strong>left Riemann sum</strong> samples each strip at its left edge, using $x_i^* = a + i\\Delta x$ for $i = 0$ to $n - 1$. When the function is increasing, every sample sits below the strip's true heights, so the left sum underestimates the area; when the function decreases, it overestimates instead. Because the bias is predictable, left sums are the quickest way to bracket an unknown integral from one side.",
+        "A <strong>right Riemann sum</strong> samples at each strip's right edge, with $x_i^* = a + i\\Delta x$ for $i = 1$ to $n$. For increasing functions the bias flips: every rectangle now stands too tall and the sum overestimates. Computing left and right together therefore traps the exact area between two numbers, and their average already hints at the trapezoidal improvement coming next.",
+        "A <strong>midpoint sum</strong> samples each strip's center and is usually far more accurate than either endpoint rule with the same $n$. Over each strip the overshoot on one half nearly cancels the undershoot on the other, so errors shrink roughly four times faster as $n$ grows. Whenever a problem allows a free choice of sample points, the midpoint is the default for smooth functions."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Riemann sum total",
+        "tex": "$$\\text{Area} \\approx \\sum_{i=1}^{n} f(x_i^*) \\Delta x$$",
+        "note": "Each term is one rectangle: f(x*) the sampled height and delta x the shared width; the star marks left, right, or midpoint sampling."
+      },
+      "figure": { "caption": "Left, right, and midpoint rectangles compared on an increasing parabola over [0, 4]." },
+      "example": {
+        "title": "Left and right sums of x squared",
+        "problem": "Approximate the area under $f(x) = x^2$ on $[0, 4]$ with $n = 4$ using left and right sums.",
+        "steps": [
+          "Width: $\\Delta x = (4 - 0)/4 = 1$; grid points $0, 1, 2, 3, 4$.",
+          "Left sum: $0^2 + 1^2 + 2^2 + 3^2 = 0 + 1 + 4 + 9 = 14$.",
+          "Right sum: $1^2 + 2^2 + 3^2 + 4^2 = 1 + 4 + 9 + 16 = 30$; the exact area $64/3 = 21.33$ lies between them."
+        ],
+        "result": "Left $= 14$, right $= 30$; exact $= 21.33$."
+      },
+      "checks": [
+        { "question": "For f(x) = x^2 on [0, 4] with n = 4, what is the left sum?", "answer": 14, "placeholder": "Enter a number" },
+        { "question": "For an increasing function, does the left sum underestimate or overestimate?", "answer": ["underestimate", "underestimates"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: left versus right",
+        "description": "Reshape the parabola and compare how left and right sums bracket the true area.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "Quadratic coeff.", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Linear coeff.", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Trapezoidal Rule",
+      "paragraphs": [
+        "The <strong>trapezoidal rule</strong> replaces each rectangle with a trapezoid whose top edge joins the function values at the strip's two ends. Each strip then contributes $(f(x_{i-1}) + f(x_i))\\Delta x/2$, the average of the left and right heights, and interior values get counted twice when the strips are combined. Geometrically the slanted tops hug the curve far better than flat rectangle tops.",
+        "The compact form $T_n = \\Delta x[(f_0 + f_n)/2 + f_1 + f_2 + \\cdots + f_{n-1}]$ makes hand computation fast: halve the two endpoint values, add everything, and multiply by $\\Delta x$ once. For the worked example below with $f(x) = x^2$ on $[0, 4]$ and $n = 4$, the rule gives $22$ against the exact $21.33$, an error under one percent from just four strips. Writing the endpoints first keeps the bookkeeping honest, and a quick check against the exact value confirms whether four strips already suffice.",
+        "Trapezoids excel when the curve bends consistently in one direction, because each slanted top cuts the corner error roughly in half twice over. For periodic or S-shaped curves the midpoint rule can win instead, since its centered sampling cancels symmetric curvature. Knowing both methods lets you pick the sharper tool: trapezoids for monotone bends, midpoints for wiggling graphs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - trapezoidal rule",
+        "tex": "$$T_n = \\Delta x\\left(\\frac{f_0 + f_n}{2} + f_1 + f_2 + \\cdots + f_{n-1}\\right)$$",
+        "note": "T_n is the trapezoidal estimate; endpoints f0 and fn are halved, interior heights counted fully, then all scaled by delta x."
+      },
+      "figure": { "caption": "Trapezoids with slanted tops hugging a parabola, against flat rectangles for contrast." },
+      "example": {
+        "title": "Trapezoidal estimate of x squared",
+        "problem": "Apply the trapezoidal rule with $n = 4$ to $f(x) = x^2$ on $[0, 4]$ and compare with the exact area.",
+        "steps": [
+          "$\\Delta x = 1$ with values $0, 1, 4, 9, 16$ at $x = 0$ through $4$.",
+          "$T_4 = 1 \\times [(0 + 16)/2 + 1 + 4 + 9] = 8 + 14 = 22$.",
+          "Exact $= 64/3 = 21.33$, so the error is $22 - 21.33 = 0.67$."
+        ],
+        "result": "$T_4 = 22$ with error $0.67$."
+      },
+      "checks": [
+        { "question": "Trapezoidal rule with n = 4 on x^2 over [0, 4] gives what estimate?", "answer": 22, "placeholder": "Enter a number" },
+        { "question": "In the trapezoidal sum, are the endpoint values halved or doubled?", "answer": ["halved", "half"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Error Bounds and Convergence",
+      "paragraphs": [
+        "Every approximation needs a guarantee, and <strong>error bounds</strong> supply one by capping how far a sum can stray from the exact integral. For the trapezoidal rule the bound is $|E_T| \\le K(b - a)^3/(12n^2)$, where $K$ is the largest value of $|f''(x)|$ on the interval. Because $n^2$ sits in the denominator, doubling the strips quarters the worst-case error.",
+        "For $f(x) = x^2$ on $[0, 4]$ the second derivative is the constant $2$, so $K = 2$ and the bound with $n = 4$ is $2(4)^3/(12 \\times 16) = 128/192 = 0.67$. The actual error found in the previous chapter was exactly $0.67$, showing the bound can be sharp. Midpoint sums converge even faster in practice, while left and right sums improve only linearly with $n$.",
+        "<strong>Convergence</strong> means the estimates march toward the exact value as $n$ grows without bound, and the rate tells you how many strips a target accuracy demands. Halving the error of a left sum needs twice the rectangles, but halving a trapezoidal error needs only about forty percent more. This scaling argument is why professionals rarely use raw endpoint sums for serious computation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - trapezoidal error bound",
+        "tex": "$$|E_T| \\le \\frac{K(b-a)^3}{12n^2}$$",
+        "note": "E_T is the trapezoidal error, K the maximum of |f''(x)| on [a, b], and n the strip count; error falls with n squared."
+      },
+      "figure": { "caption": "Error shrinking with strip count: endpoint, trapezoidal, and midpoint convergence curves." },
+      "example": {
+        "title": "Error bound for x squared",
+        "problem": "Bound the trapezoidal error for $f(x) = x^2$ on $[0, 4]$ with $n = 4$, and compare with the observed error.",
+        "steps": [
+          "$f''(x) = 2$ everywhere, so $K = 2$.",
+          "Bound: $2(4 - 0)^3/(12 \\times 4^2) = 128/192 = 0.67$.",
+          "The observed error was $22 - 21.33 = 0.67$, exactly at the bound."
+        ],
+        "result": "Bound $= 0.67$; observed $= 0.67$."
+      },
+      "checks": [
+        { "question": "For x^2 on [0,4] with n=4, K=2: what is the trapezoidal error bound 2(64)/(12x16)?", "answer": 0.67, "placeholder": "Enter a number" },
+        { "question": "Doubling n quarters the error of which rule: endpoint or trapezoidal?", "answer": ["trapezoidal", "trapezoid"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: watching error shrink",
+        "description": "Steepen the curve and see how the gap between estimate and exact area responds.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "Quadratic coeff.", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "c", "label": "Constant term", "min": 0, "max": 5, "step": 0.1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Definite Integral as a Limit",
+      "paragraphs": [
+        "The <strong>definite integral</strong> $\\int_a^b f(x)\\,dx$ is defined as the limit of Riemann sums as the strip count $n$ approaches infinity and $\\Delta x$ shrinks to zero. Each sum is a finite approximation, but their limit is a single exact number: the signed area between the curve and the $x$-axis. Regions above the axis count positively while regions below it count negatively.",
+        "This limit always exists when $f$ is continuous on $[a, b]$, which covers every polynomial, exponential, sine, and cosine met in practice. Discontinuous jumps can still be integrable if they are finite in number, though the proof needs more care. The key intuition remains: thinner strips follow the curve more faithfully, and in the limit no gap remains.",
+        "Leibniz notation $\\int_a^b f(x)\\,dx$ packages the whole construction: the elongated $S$ recalls summation, $a$ and $b$ mark where accumulation starts and stops, and $dx$ recalls the strip width $\\Delta x$. Reading the symbol as instructions, sum $f(x)$ times $dx$ from $a$ to $b$, turns every integral back into the Riemann picture whenever a problem gets confusing. Students who translate each new integral back into slices rarely confuse the integrand with the antiderivative, because the picture exposes exactly what is being added."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - definite integral limit",
+        "tex": "$$\\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*) \\Delta x = \\int_{a}^{b} f(x)\\,dx$$",
+        "note": "The infinite-strip limit of the Riemann sum defines the definite integral from a to b of f."
+      },
+      "figure": { "caption": "Strips multiplying toward infinity as the Riemann sum settles onto the exact integral." },
+      "example": {
+        "title": "Exact area under 3x squared",
+        "problem": "Confirm the exact area under $f(x) = 3x^2$ from $x = 0$ to $x = 2$ using an antiderivative.",
+        "steps": [
+          "An antiderivative is $F(x) = x^3$ since $d/dx[x^3] = 3x^2$.",
+          "Evaluate at the bounds: $F(2) - F(0) = 8 - 0 = 8$.",
+          "Every Riemann sum for this curve converges to $8$ as $n$ grows."
+        ],
+        "result": "$\\int_0^2 3x^2\\,dx = 8$."
+      },
+      "checks": [
+        { "question": "What is the exact area under 3x^2 from x = 0 to x = 2?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "Does area below the x-axis count positively or negatively in a definite integral?", "answer": ["negatively", "negative"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Properties of Integration Boundaries",
+      "paragraphs": [
+        "The <strong>boundaries</strong> $a$ and $b$ control where accumulation starts and stops, and they obey three clean rules. Reversing them flips the sign: $\\int_a^b f = -\\int_b^a f$, because marching right-to-left negates every $\\Delta x$. Setting both bounds equal accumulates nothing, so $\\int_a^a f = 0$ for every function. A zero-length trip accumulates nothing, just as an odometer reads zero when the car never leaves the driveway.",
+        "The <strong>additive interval property</strong> lets you split any integral at an intermediate point $c$: $\\int_a^b f = \\int_a^c f + \\int_c^b f$. This is exactly how a Riemann sum over $[a, b]$ separates into two piles of rectangles at $c$. Splitting is the standard move when a function changes formula mid-interval, such as absolute-value or piecewise definitions.",
+        "Constants and sums pass through the integral linearly: $\\int_a^b k f = k\\int_a^b f$ and the integral of a sum is the sum of the integrals. Combined with splitting, these rules reduce intimidating integrals to small familiar pieces, and comparison $m(b-a) \\le \\int_a^b f \\le M(b-a)$ sandwiches unknowns between rectangles. The worked example below verifies splitting on $3x^2$ by cutting $[0, 2]$ at $c = 1$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - boundary rules",
+        "tex": "$$\\int_{a}^{b} f = -\\int_{b}^{a} f \\quad\\text{and}\\quad \\int_{a}^{b} f = \\int_{a}^{c} f + \\int_{c}^{b} f$$",
+        "note": "Reversing bounds negates the integral; splitting at any c between or beyond the bounds adds the two parts."
+      },
+      "figure": { "caption": "Boundary rules diagram: reversed limits, zero-length interval, and a split at c = 1." },
+      "example": {
+        "title": "Splitting 3x squared at one",
+        "problem": "Verify additivity for $\\int_0^2 3x^2\\,dx$ by splitting at $c = 1$.",
+        "steps": [
+          "Left piece: $\\int_0^1 3x^2\\,dx = 1^3 - 0^3 = 1$.",
+          "Right piece: $\\int_1^2 3x^2\\,dx = 2^3 - 1^3 = 7$.",
+          "Sum: $1 + 7 = 8$, matching $\\int_0^2 3x^2\\,dx$."
+        ],
+        "result": "$1 + 7 = 8$ confirms additivity."
+      },
+      "checks": [
+        { "question": "If the integral from 0 to 2 of 3x^2 is 8, what is the integral from 2 to 0?", "answer": -8, "placeholder": "Enter a number" },
+        { "question": "What is the value of any integral whose upper and lower limits are equal?", "answer": ["0", "zero"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: moving the boundaries",
+        "description": "Shift the curve and split point to see additivity hold for every boundary choice.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "b", "label": "Linear coeff.", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "" },
+          { "key": "c", "label": "Constant term", "min": 0, "max": 5, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Splitting Intervals and Symmetry",
+      "paragraphs": [
+        "Splitting at zero unlocks <strong>symmetry shortcuts</strong> that can erase half of an integral instantly. An <strong>odd function</strong> satisfies $f(-x) = -f(x)$, so its graph rotates onto itself and the left half cancels the right half: $\\int_{-a}^{a} f = 0$. The cubic $x^3$ over $[-2, 2]$ is the textbook case, with $+32/4$ on the right annihilated by $-32/4$ on the left.",
+        "An <strong>even function</strong> satisfies $f(-x) = f(x)$, mirroring across the $y$-axis, so both halves match and $\\int_{-a}^{a} f = 2\\int_0^a f$. For $x^2$ over $[-1, 1]$ this gives $2(1/3) = 2/3$ from one short computation. Spotting evenness or oddness before integrating is the highest-value habit in this chapter. A semicircle over a symmetric interval doubles the same way, so one quarter-circle computation can deliver a full symmetric area with minimal arithmetic.",
+        "Piecewise functions demand splitting at every kink where the formula changes: integrate each smooth segment separately, then add. Absolute value $|x|$ over $[-1, 2]$, for instance, splits into $\\int_{-1}^{0}(-x)\\,dx + \\int_0^2 x\\,dx = 0.5 + 2 = 2.5$. Combined with symmetry checks on each piece, splitting converts messy graphs into routine arithmetic. Sketching the kink first prevents sign slips, because each segment then shows plainly whether it sits above or below the axis."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - symmetric integrals",
+        "tex": "$$\\int_{-a}^{a} f = 0 \\; (f\\ \\text{odd}), \\qquad \\int_{-a}^{a} f = 2\\int_{0}^{a} f \\; (f\\ \\text{even})$$",
+        "note": "Odd functions cancel over symmetric bounds; even functions double the right half."
+      },
+      "figure": { "caption": "Odd cubic cancelling over [-2, 2] beside an even parabola doubling over [-1, 1]." },
+      "example": {
+        "title": "Symmetric integrals of x cubed and x squared",
+        "problem": "Evaluate $\\int_{-2}^{2} x^3\\,dx$ and $\\int_{-1}^{1} x^2\\,dx$ using symmetry.",
+        "steps": [
+          "$x^3$ is odd since $(-x)^3 = -x^3$, so $\\int_{-2}^{2} x^3\\,dx = 0$ with no computation.",
+          "$x^2$ is even, so $\\int_{-1}^{1} x^2\\,dx = 2\\int_0^1 x^2\\,dx = 2(1/3)$.",
+          "Result: $0$ and $2/3 = 0.667$."
+        ],
+        "result": "$0$ and $0.667$."
+      },
+      "checks": [
+        { "question": "What is the integral of x^3 from -2 to 2?", "answer": 0, "placeholder": "Enter a number" },
+        { "question": "A function with f(-x) = -f(x) is called odd or even?", "answer": ["odd"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "From Sums to the Fundamental Theorem",
+      "paragraphs": [
+        "The <strong>Fundamental Theorem of Calculus</strong> closes the loop: if $F$ is any antiderivative of $f$, then $\\int_a^b f(x)\\,dx = F(b) - F(a)$. Instead of summing infinitely many rectangles, you evaluate one function at two points and subtract. The area under $3x^2$ from $0$ to $2$ becomes $2^3 - 0^3 = 8$ in a single line, exactly the limit the Riemann sums were approaching.",
+        "The theorem has two directions that mirror each other. Part one says accumulation undoes differentiation: $d/dx[\\int_a^x f(t)\\,dt] = f(x)$, so the area-so-far function grows at exactly the curve's height. Part two is the evaluation recipe above. Together they prove that the discrete world of sums and the continuous world of antiderivatives are one world.",
+        "Applications flow from this bridge: average value $(1/(b-a))\\int_a^b f$ summarizes a sensor signal, displacement $\\int v\\,dt$ totals a journey from a speedometer trace, and consumer surplus $\\int D - P$ totals market gains. Every such total is a Riemann sum in disguise, and the Fundamental Theorem is the shortcut that computes it. Mastering both viewpoints completes the journey from approximation to exactness."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fundamental Theorem",
+        "tex": "$$\\int_{a}^{b} f(x)\\,dx = F(b) - F(a) \\quad\\text{where}\\quad F' = f$$",
+        "note": "F is any antiderivative of f; the definite integral equals its net change from a to b."
+      },
+      "figure": { "caption": "Antiderivative F(x) = x cubed evaluated at the bounds to give the area 8." },
+      "example": {
+        "title": "Average value of 3x squared",
+        "problem": "Find the average value of $f(x) = 3x^2$ on $[0, 2]$.",
+        "steps": [
+          "Average value: $\\bar{f} = (1/(2 - 0))\\int_0^2 3x^2\\,dx$.",
+          "The integral is $8$, so $\\bar{f} = 8/2 = 4$.",
+          "Check: $3x^2 = 4$ at $x = 2/\\sqrt{3} = 1.155$, inside $[0, 2]$ as required."
+        ],
+        "result": "Average value $= 4$."
+      },
+      "checks": [
+        { "question": "The average value of 3x^2 on [0, 2] is 8 divided by what interval length?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "The integral of velocity over time gives displacement or acceleration?", "answer": ["displacement", "distance"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: antiderivative check",
+        "description": "Adjust the curve and confirm the rectangle total matches F(b) minus F(a).",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "Quadratic coeff.", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "x0", "label": "Sample point", "min": 0, "max": 5, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

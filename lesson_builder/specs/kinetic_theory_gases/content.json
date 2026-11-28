@@ -1,218 +1,282 @@
 {
   "slug": "kinetic_theory_gases",
   "title": "Kinetic Theory of Gases",
-  "subtitle": "Derive pressure and temperature from colliding molecules, master the Maxwell-Boltzmann distribution, and predict speeds, energies, and mean free paths in ideal and real gases.",
-  "heroLead": "The Motion Behind",
-  "overview": "Gases feel smooth and continuous, yet every pressure reading is the averaged hammering of trillions of molecules. This lesson builds the kinetic model from its assumptions, derives pressure from collisions, connects temperature to molecular energy, explores the Maxwell-Boltzmann speed distribution, and quantifies mean free path and real-gas corrections.",
+  "subtitle": "Derive pressure and temperature from molecular collisions, read speed distributions, and predict diffusion, effusion, and heat capacities.",
+  "heroLead": "The Physics of",
+  "overview": "From random molecular motion to pressure, temperature, and the Maxwell-Boltzmann distribution, this lesson derives gas laws from collisions. You will compute rms speeds, mean free paths, effusion rates, and heat capacities from molecular first principles.",
   "sim": {
     "type": "gas",
-    "title": "Gas Lab: Pressure from Molecular Motion",
-    "description": "Raise the temperature, shrink the volume, or add particles and watch how molecular collisions set the pressure.",
+    "title": "Gas in a Box: Heat, Squeeze, Add Molecules",
+    "description": "Change the temperature, volume, and particle count, then watch pressure emerge from molecular collisions.",
     "config": { "mode": "kinetic" },
     "sliders": [
-      { "key": "temperature", "label": "Temperature (T)", "min": 100, "max": 1200, "step": 10, "value": 300, "unit": "K" },
-      { "key": "volume", "label": "Volume (V)", "min": 1, "max": 25, "step": 1, "value": 10, "unit": "L" },
-      { "key": "particles", "label": "Particles (N)", "min": 20, "max": 300, "step": 10, "value": 120, "unit": "" }
+      { "key": "temperature", "label": "Temperature", "min": 100, "max": 800, "step": 10, "value": 300, "unit": "K" },
+      { "key": "volume", "label": "Volume", "min": 1, "max": 20, "step": 0.5, "value": 10, "unit": "L" },
+      { "key": "particles", "label": "Particles", "min": 20, "max": 300, "step": 5, "value": 120, "unit": "count" }
     ]
   },
   "chapters": [
     {
-      "title": "The Molecular Model of an Ideal Gas",
+      "title": "The Molecular Picture",
       "paragraphs": [
-        "Kinetic theory explains the familiar gas laws by picturing an <strong>ideal gas</strong> as an enormous number of molecules in ceaseless random motion. The model rests on five simplifying assumptions: the molecules are point masses with negligible volume, they exert no forces on each other except during brief collisions, all collisions are perfectly elastic, their motion is completely random, and there are so many of them that averages are razor sharp. Pressure and temperature then emerge as statistical consequences of countless microscopic impacts.",
-        "Chemists count molecules in <strong>moles</strong>: one mole contains $N_A = 6.022 \\times 10^{23}$ particles, a number chosen so that one mole of carbon-12 weighs exactly 12 grams. The mass of one mole is the <strong>molar mass</strong> $M$, so a sample of mass $m_{total}$ contains $n = m_{total}/M$ moles and $N = nN_A$ molecules. Dividing by the volume gives the number density $n_v = N/V$, the key microscopic input that will determine pressure.",
-        "Experiments on dilute gases converge on the <strong>ideal gas law</strong>, $pV = nRT$, with $R = 8.314\\,\\text{J/(mol K)}$. Written with molecules instead of moles it becomes $pV = Nk_BT$, where $k_B = R/N_A = 1.381 \\times 10^{-23}\\,\\text{J/K}$ is the Boltzmann constant. Kinetic theory earns its keep by deriving this law from mechanics alone: the next chapter shows that molecular collisions against the walls produce exactly this pressure, with temperature fixed by the average molecular kinetic energy."
+        "A gas looks perfectly still, yet its molecules race at hundreds of meters per second, colliding billions of times each second. The <strong>kinetic theory of gases</strong> explains every macroscopic gas property — pressure, temperature, and viscosity — as the averaged result of countless molecular impacts. This lesson builds that bridge from invisible motion to measurable quantities step by step.",
+        "The model rests on five simplifying assumptions: the gas holds an enormous number of identical molecules, each molecule is a point mass with negligible volume, the molecules move randomly in straight lines between hits, all collisions are perfectly elastic, and no attractive or repulsive forces act except during collisions. Real gases approximate these conditions well at low pressure and high temperature.",
+        "Why trust such a stripped-down picture? Because averaging over $10^{23}$ molecules washes out every individual irregularity, leaving precise statistical laws behind. The theory predicts the ideal gas law, the exact heat capacities of noble gases, and the observed spread of molecular speeds. Where it fails — near condensation — the failure itself reveals the size and stickiness of real molecules."
       ],
       "formula": {
-        "heading": "KEY RELATION · Ideal gas law",
-        "tex": "$$pV = nRT = Nk_BT,\\qquad R = N_A k_B$$",
-        "note": "$p$ is pressure, $V$ volume, $n$ moles, $R = 8.314\\,\\text{J/(mol K)}$ the gas constant, $N$ the molecule count, and $k_B = 1.381\\times10^{-23}\\,\\text{J/K}$ the Boltzmann constant; valid for dilute gases far from condensation."
+        "heading": "KEY RELATION · moles to molecules",
+        "tex": "$$N = n N_A \\quad\\text{with}\\quad N_A = 6.022\\times 10^{23}\\,\\text{mol}^{-1}$$",
+        "note": "N is the molecule count, n the amount in moles, and NA Avogadro's number; one mole at STP occupies 22.4 L."
       },
-      "figure": { "caption": "A box of gas with molecules drawn as arrows of different speeds, a magnified wall collision showing momentum change 2mvx, and labels for number density nv = N/V, temperature T = 300 K, and random elastic motion." },
+      "figure": { "caption": "A box of randomly moving point molecules with velocity arrows, showing elastic wall collisions and straight-line paths between hits." },
       "example": {
-        "title": "Counting molecules in a cylinder",
-        "problem": "A 10 L cylinder holds gas at 200 kPa and 300 K. How many moles and molecules does it contain? Use $R = 8.314\\,\\text{J/(mol K)}$ and $N_A = 6.022\\times10^{23}\\,\\text{mol}^{-1}$.",
+        "title": "Counting molecules in a breath",
+        "problem": "A deep breath takes in about $0.50$ mol of air. How many molecules is that, and what volume would it fill at STP?",
         "steps": [
-          "Convert to SI units: $V = 10\\,\\text{L} = 0.010\\,\\text{m}^3$ and $p = 200\\,\\text{kPa} = 2.00\\times10^{5}\\,\\text{Pa}$.",
-          "Moles: $n = pV/RT = (2.00\\times10^{5})(0.010)/(8.314\\times300) = 2000/2494 = 0.802\\,\\text{mol}$.",
-          "Molecules: $N = nN_A = (0.802)(6.022\\times10^{23}) = 4.83\\times10^{23}$."
+          "Molecule count is $N = nN_A = 0.50 \\times 6.022\\times 10^{23} = 3.01\\times 10^{23}$ molecules.",
+          "At STP one mole fills $22.4$ L, so $0.50$ mol fills $0.50 \\times 22.4 = 11.2$ L.",
+          "A breath therefore moves some $3\\times 10^{23}$ molecules in about eleven liters."
         ],
-        "result": "$n = 0.802\\,\\text{mol}$, about $4.83\\times10^{23}$ molecules."
+        "result": "$N = 3.01\\times 10^{23}$ molecules occupying $11.2\\,\\text{L}$ at STP."
       },
       "checks": [
-        { "question": "How many molecules are in 0.50 mol of gas? Express your answer in units of $10^{23}$ (for example, enter 3.01 for $3.01\\times10^{23}$).", "answer": 3.01, "placeholder": "Enter a number" },
-        { "question": "Collisions between ideal-gas molecules are assumed to be perfectly ...?", "answer": ["elastic"], "placeholder": "Enter a keyword" }
+        { "question": "At STP, how many liters does 2.00 mol of an ideal gas occupy?", "answer": 44.8, "placeholder": "Enter a number" },
+        { "question": "What kind of particle does the kinetic model assume each molecule to be?", "answer": ["point mass", "point particle", "point"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Pressure from Molecular Collisions",
+      "title": "Pressure from Collisions",
       "paragraphs": [
-        "Consider one molecule of mass $m$ bouncing back and forth along the $x$ axis of a cubic box of side $L$. Each impact with the right wall reverses $v_x$, so the molecule transfers momentum $\\Delta p_x = 2mv_x$ to the wall. Between hits on the same wall it must travel to the far wall and back, a round trip of $2L$ taking $\\Delta t = 2L/v_x$. The average force from this one molecule is therefore $F = \\Delta p_x/\\Delta t = mv_x^2/L$, directed into the wall.",
-        "A real gas holds $N$ molecules with a spread of velocities, so we sum $mv_{xi}^2/L$ over all of them and divide by the wall area $L^2$ to get pressure: $p = Nm\\overline{v_x^2}/V$, where $V = L^3$ and $n_v = N/V$ is the number density. Because the motion is random, no axis is special: $\\overline{v_x^2} = \\overline{v_y^2} = \\overline{v_z^2} = \\overline{v^2}/3$. Substituting this <strong>isotropy</strong> result gives the kinetic-theory pressure, $pV = \\frac{1}{3}Nm\\overline{v^2}$.",
-        "This derivation shows that pressure is nothing but averaged momentum transfer: it grows with the number of molecules per unit volume and with their mean square speed. Writing the mean translational kinetic energy as $\\bar{K} = \\frac{1}{2}m\\overline{v^2}$ gives the compact form $pV = \\frac{2}{3}N\\bar{K}$, which says that the product $pV$ directly measures the total translational energy stored in the gas. Comparing with $pV = Nk_BT$ will, in the next chapter, reveal what temperature really is."
+        "Pressure is simply the averaged pounding of molecules on the walls. When one molecule with $x$-velocity $v_x$ rebounds elastically from a wall, its momentum changes by $2mv_x$, and the wall feels the opposite kick. Adding the kicks from every molecule over every second gives a steady force, and force per unit area is exactly the pressure the gauge reads.",
+        "For a cube of side $L$, a molecule shuttles back and forth and strikes one wall every $2L/v_x$ seconds, so its average force is $mv_x^2/L$. Summing over all $N$ molecules and averaging over the three equal directions turns $v_x^2$ into one third of the mean-square speed, giving <strong>pressure from motion</strong>: $p = Nm\\langle v^2\\rangle/(3V)$. Fewer, slower, or lighter molecules push less.",
+        "Multiplying by volume gives $pV = (2/3)N\\langle KE\\rangle$, so the familiar gas law is really a statement about total molecular kinetic energy. Doubling the particle count at fixed energy doubles the pressure, while squeezing the same molecules into half the volume doubles the hit rate and again doubles the pressure. The ideal gas law is collision arithmetic."
       ],
       "formula": {
-        "heading": "KEY RELATION · Pressure from molecular motion",
-        "tex": "$$pV = \\frac{1}{3}Nm\\overline{v^2} = \\frac{2}{3}N\\bar{K}$$",
-        "note": "$N$ is the molecule count, $m$ the molecular mass, $\\overline{v^2}$ the mean square molecular speed, and $\\bar{K} = \\frac{1}{2}m\\overline{v^2}$ the mean translational kinetic energy per molecule."
+        "heading": "KEY RELATION · pressure from molecular motion",
+        "tex": "$$pV = \\frac{1}{3}Nm\\langle v^2\\rangle = \\frac{2}{3}N\\langle KE\\rangle$$",
+        "note": "p is pressure, V volume, N molecule count, m molecular mass, and <v^2> the mean-square speed; <KE> is the average molecular kinetic energy."
       },
-      "figure": { "caption": "A cubic box of side L = 1.0 m with one molecule bouncing between opposite walls: momentum kick 2mvx per hit, round-trip time 2L/vx, wall force F = mvx²/L, and the summed result pV = N m v²/3." },
+      "figure": { "caption": "One molecule shuttling across a cube of side L, with momentum arrows before and after a wall hit and the pressure sum over N molecules." },
       "example": {
-        "title": "How fast is helium at STP",
-        "problem": "One mole of helium ($M = 4.00\\,\\text{g/mol}$) fills $22.4\\,\\text{L}$ at $101.3\\,\\text{kPa}$. Use $pV = \\frac{1}{3}Nm\\overline{v^2}$ to find the rms molecular speed.",
+        "title": "Force of a single nitrogen molecule",
+        "problem": "A nitrogen molecule ($m = 4.65\\times 10^{-26}$ kg) moves with $v_x = 500$ m/s across a $0.10$ m box. Find its hit rate on one wall and its average force on that wall.",
         "steps": [
-          "Energy scale: $pV = (1.013\\times10^{5})(0.0224) = 2269\\,\\text{J}$.",
-          "Helium mass: $m = M/N_A = 0.00400/6.022\\times10^{23} = 6.65\\times10^{-27}\\,\\text{kg}$, so $Nm = 0.00400\\,\\text{kg}$.",
-          "Mean square speed: $\\overline{v^2} = 3pV/(Nm) = 3(2269)/0.00400 = 1.70\\times10^{6}\\,\\text{m}^2/\\text{s}^2$.",
-          "Take the root: $v_{rms} = \\sqrt{1.70\\times10^{6}} = 1.30\\times10^{3}\\,\\text{m/s}$."
+          "Round-trip distance is $2L = 0.20$ m, so the hit rate is $500/0.20 = 2500$ hits per second.",
+          "Each hit transfers $2mv_x = 2(4.65\\times 10^{-26})(500) = 4.65\\times 10^{-23}$ N·s of momentum.",
+          "Average force is rate times kick: $2500 \\times 4.65\\times 10^{-23} = 1.16\\times 10^{-19}$ N."
         ],
-        "result": "$v_{rms} \\approx 1.30\\times10^{3}\\,\\text{m/s}$, faster than sound in air."
+        "result": "$2500$ hits per second giving $F = 1.16\\times 10^{-19}\\,\\text{N}$."
       },
       "checks": [
-        { "question": "A gas sample has $Nm\\overline{v^2} = 900\\,\\text{J}$ inside a $0.30\\,\\text{m}^3$ vessel. What is its pressure in Pa?", "answer": 1000, "placeholder": "Enter a number" },
-        { "question": "Gas pressure on the walls comes from the transfer of ... by colliding molecules.", "answer": ["momentum"], "placeholder": "Enter a keyword" }
+        { "question": "The molecule above hits one wall how many times per second?", "answer": 2500, "placeholder": "Enter a number" },
+        { "question": "Pressure equals force divided by what geometric quantity?", "answer": ["area"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "gas",
-        "title": "Mini Experiment: collisions make pressure",
-        "description": "Add particles or raise the temperature and watch the collision rate and pressure climb together.",
+        "title": "Mini Experiment: squeezing the box",
+        "description": "Shrink the volume at fixed temperature and watch the collision rate and pressure climb.",
         "config": { "mode": "kinetic" },
         "sliders": [
-          { "key": "temperature", "label": "Temperature (T)", "min": 100, "max": 1200, "step": 10, "value": 300, "unit": "K" },
-          { "key": "particles", "label": "Particles (N)", "min": 20, "max": 300, "step": 10, "value": 120, "unit": "" }
+          { "key": "volume", "label": "Volume", "min": 1, "max": 20, "step": 0.5, "value": 10, "unit": "L" },
+          { "key": "particles", "label": "Particles", "min": 20, "max": 300, "step": 5, "value": 120, "unit": "count" }
         ]
       }
     },
     {
-      "title": "Temperature and Molecular Energy",
+      "title": "Temperature Means Motion",
       "paragraphs": [
-        "Setting the kinetic result $pV = \\frac{2}{3}N\\bar{K}$ beside the empirical law $pV = Nk_BT$ forces a striking conclusion: $\\bar{K} = \\frac{3}{2}k_BT$. Temperature is not a fluid or a substance at all; it is a direct measure of the average translational kinetic energy of the molecules. Every gas at the same temperature has the same mean molecular kinetic energy, whether its molecules are light hydrogen or heavy xenon, which is why light molecules move faster.",
-        "The factor of three counts the three independent directions of motion, and this generalizes into the <strong>equipartition theorem</strong>: each quadratic degree of freedom carries $\\frac{1}{2}k_BT$ of mean energy at temperature $T$. A monatomic gas has three translational freedoms, so its molar internal energy is $U = \\frac{3}{2}RT$. A diatomic molecule at room temperature adds two rotational freedoms for $U = \\frac{5}{2}RT$, while vibrations stay frozen until much higher temperatures unlock them.",
-        "Solving $\\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}k_BT$ gives the <strong>rms speed</strong>, $v_{rms} = \\sqrt{3k_BT/m} = \\sqrt{3RT/M}$, the workhorse formula for molecular speeds. At 300 K nitrogen molecules average over 500 m/s while hydrogen exceeds 1900 m/s, yet neither drifts anywhere because collisions randomize every direction. Because internal energy depends only on temperature, heating an ideal gas at constant volume raises $U$ directly, fixing the molar heat capacity at $C_V = fR/2$ for $f$ active freedoms."
+        "Temperature is not a fluid that flows into objects; it is a readout of average molecular kinetic energy. Matching the collision result $pV = (2/3)N\\langle KE\\rangle$ against the experimental gas law $pV = NkT$ forces the identification $\\langle KE\\rangle = 3kT/2$, where $k = 1.38\\times 10^{-23}$ J/K is the <strong>Boltzmann constant</strong>. Hotter gas means faster molecules, nothing more. The old caloric picture predicted heat as weightless fluid, but it cannot explain why endless friction keeps making heat without limit. Joule's paddle-wheel experiment settled the matter: stirring water with falling weights raised its temperature in exact proportion to the work done.",
+        "Because kinetic energy is $(1/2)m\\langle v^2\\rangle$, this link fixes the <strong>root-mean-square speed</strong> $v_{rms} = \\sqrt{3kT/m} = \\sqrt{3RT/M}$. Light molecules at the same temperature move much faster: hydrogen at room temperature averages near $1900$ m/s while nitrogen manages only about $517$ m/s. Absolute zero is then the limit where all translational motion would stop.",
+        "Note that the relevant temperature is always the <strong>Kelvin scale</strong>, measured from absolute zero, because only it is proportional to energy. Doubling the Celsius reading does not double molecular energy, but doubling the Kelvin temperature does. Every kinetic formula in this lesson takes $T$ in kelvin for exactly this reason."
       ],
       "formula": {
-        "heading": "KEY RELATION · Temperature, mean energy, and rms speed",
-        "tex": "$$\\bar{K} = \\frac{3}{2}k_BT,\\qquad v_{rms} = \\sqrt{\\frac{3k_BT}{m}} = \\sqrt{\\frac{3RT}{M}},\\qquad U = \\frac{f}{2}nRT$$",
-        "note": "$\\bar{K}$ is mean translational energy per molecule, $k_B$ the Boltzmann constant, $T$ absolute temperature, $m$ molecular mass, $M$ molar mass, $U$ the internal energy of $n$ moles, and $f$ the number of active quadratic degrees of freedom."
+        "heading": "KEY RELATION · temperature as kinetic energy",
+        "tex": "$$\\langle KE\\rangle = \\frac{3}{2}kT \\quad\\text{and}\\quad v_{rms} = \\sqrt{\\frac{3kT}{m}}$$",
+        "note": "Average translational kinetic energy per molecule at Kelvin temperature T; k is Boltzmann's constant, m the molecular mass, R the gas constant, M the molar mass."
       },
-      "figure": { "caption": "Three velocity-component bars for vx, vy, and vz each carrying (1/2)kT, a total (3/2)kT bar, a thermometer at 300 K, and rms speeds for H2, N2, and O2 showing light molecules move fastest." },
+      "figure": { "caption": "Average kinetic energy versus Kelvin temperature as a straight line, with rms-speed bars comparing hydrogen, nitrogen, and oxygen at 300 K." },
       "example": {
-        "title": "Nitrogen speed at room temperature",
-        "problem": "Nitrogen gas ($M = 28.0\\,\\text{g/mol}$) sits at $300\\,\\text{K}$. Find the rms speed of its molecules and the mean translational kinetic energy of one molecule.",
+        "title": "rms speed of nitrogen at room temperature",
+        "problem": "Compute $v_{rms}$ for nitrogen ($M = 0.0280$ kg/mol) at $T = 300$ K with $R = 8.314$ J/(mol·K).",
         "steps": [
-          "rms speed: $v_{rms} = \\sqrt{3RT/M} = \\sqrt{3(8.314)(300)/0.0280} = \\sqrt{7483/0.0280}$.",
-          "Evaluate: $v_{rms} = \\sqrt{2.67\\times10^{5}} = 517\\,\\text{m/s}$.",
-          "Mean energy: $\\bar{K} = \\frac{3}{2}k_BT = 1.5(1.381\\times10^{-23})(300) = 6.21\\times10^{-21}\\,\\text{J}$."
+          "Use $v_{rms} = \\sqrt{3RT/M} = \\sqrt{3(8.314)(300)/0.0280}$.",
+          "The numerator is $3(8.314)(300) = 7482.6$, divided by $0.0280$ gives $267236$.",
+          "$v_{rms} = \\sqrt{267236} = 517$ m/s, faster than a passenger jet."
         ],
-        "result": "$v_{rms} = 517\\,\\text{m/s}$ and $\\bar{K} = 6.21\\times10^{-21}\\,\\text{J}$ per molecule."
+        "result": "$v_{rms} = 517\\,\\text{m/s}$ for nitrogen at $300$ K."
       },
       "checks": [
-        { "question": "What is the mean translational kinetic energy of one molecule at $T = 400\\,\\text{K}$? Give your answer in units of $10^{-21}\\,\\text{J}$.", "answer": 8.29, "placeholder": "Enter a number" },
-        { "question": "Absolute temperature is proportional to the average molecular kinetic ...?", "answer": ["energy"], "placeholder": "Enter a keyword" }
+        { "question": "What is the rms speed in m/s of nitrogen at 300 K (nearest whole number)?", "answer": 517, "placeholder": "Enter a number" },
+        { "question": "On which temperature scale is molecular energy directly proportional to temperature?", "answer": ["kelvin", "absolute"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "The Maxwell-Boltzmann Distribution",
+      "title": "Maxwell-Boltzmann Speeds",
       "paragraphs": [
-        "Averages hide the full story: at any instant some molecules crawl while others race at several times the rms speed. Collisions constantly shuffle energy between molecules, and the steady outcome of this shuffling is the <strong>Maxwell-Boltzmann distribution</strong>, $f(v) = 4\\pi(m/2\\pi k_BT)^{3/2}v^2e^{-mv^2/2k_BT}$. The $v^2$ factor counts the growing number of velocity states at higher speed, while the exponential Boltzmann factor suppresses speeds whose energy far exceeds $k_BT$.",
-        "The curve rises from zero, peaks, then fades in a long tail, and three speeds mark its landmarks. The <strong>most probable speed</strong> at the peak is $v_{mp} = \\sqrt{2k_BT/m}$, the <strong>mean speed</strong> is $\\bar{v} = \\sqrt{8k_BT/\\pi m}$, and the rms speed $v_{rms} = \\sqrt{3k_BT/m}$ sits highest because squaring weights the fast tail. Their ratios are fixed numbers, $v_{mp}:\\bar{v}:v_{rms} = 1:1.128:1.225$, the same for every gas at every temperature.",
-        "Heating a gas shifts the whole peak toward higher speeds while broadening and flattening the curve, keeping the total area normalized to one. This shape explains phenomena far beyond thermometers: only the fast tail of molecules can evaporate from a liquid or escape a planet, and only the fastest collisions clear the activation barrier of a chemical reaction. The distribution also sharpens for heavy gases, whose speeds cluster tightly because every characteristic speed scales as $1/\\sqrt{m}$."
+        "Not every molecule moves at the rms speed: at any instant some crawl while a few sprint at triple the average. The <strong>Maxwell-Boltzmann distribution</strong> gives the probability of each speed, rising steeply from zero, peaking at the most probable speed, then trailing off in a long high-speed tail. It is the fingerprint of random thermal motion at equilibrium.",
+        "Warming the gas flattens and broadens the whole curve while sliding its peak toward higher speeds. Three landmarks summarize it: the most probable speed $v_p = \\sqrt{2kT/m}$, the mean speed $\\bar{v} = \\sqrt{8kT/\\pi m}$, and the rms speed $v_{rms} = \\sqrt{3kT/m}$, always ordered $v_p < \\bar{v} < v_{rms}$. The tail matters most, because only the fastest molecules can escape liquid surfaces or crest reaction barriers.",
+        "Heavier gases squeeze the same curve toward lower speeds at fixed temperature, which is why hydrogen leaks and evaporates faster than oxygen. The distribution also explains why a gas sample always contains a few molecules moving many times faster than average. Chemistry, evaporation, and atmospheric escape all live in that energetic tail."
       ],
       "formula": {
-        "heading": "KEY RELATION · Maxwell-Boltzmann speeds",
-        "tex": "$$f(v) = 4\\pi\\left(\\frac{m}{2\\pi k_BT}\\right)^{3/2}v^2e^{-mv^2/2k_BT},\\qquad v_{mp} = \\sqrt{\\frac{2k_BT}{m}},\\ \\bar{v} = \\sqrt{\\frac{8k_BT}{\\pi m}},\\ v_{rms} = \\sqrt{\\frac{3k_BT}{m}}$$",
-        "note": "$f(v)$ is the probability density for speed $v$, $m$ the molecular mass, $k_B$ the Boltzmann constant, and $T$ the absolute temperature; the three characteristic speeds keep the fixed ratio $1:1.128:1.225$."
+        "heading": "KEY RELATION · three characteristic speeds",
+        "tex": "$$v_p = \\sqrt{\\frac{2kT}{m}} < \\bar{v} = \\sqrt{\\frac{8kT}{\\pi m}} < v_{rms} = \\sqrt{\\frac{3kT}{m}}$$",
+        "note": "Most probable, mean, and rms speeds at Kelvin temperature T for molecular mass m; the ratios vp : vbar : vrms are 1 : 1.128 : 1.225."
       },
-      "figure": { "caption": "Maxwell-Boltzmann speed curves for oxygen at 300 K and 600 K with marked most probable, mean, and rms speeds (395, 446, 484 m/s at 300 K) and a shaded fast tail of molecules that can escape or react." },
+      "figure": { "caption": "Two Maxwell-Boltzmann curves for a cold and a warm gas, marking most probable, mean, and rms speeds on the warm curve." },
       "example": {
-        "title": "Three speeds of oxygen",
-        "problem": "Oxygen gas ($M = 32.0\\,\\text{g/mol}$) is at $300\\,\\text{K}$. Compute the most probable, mean, and rms molecular speeds.",
+        "title": "Most probable speed of oxygen",
+        "problem": "Find the most probable speed of oxygen ($m = 5.31\\times 10^{-26}$ kg) at $T = 300$ K with $k = 1.38\\times 10^{-23}$ J/K.",
         "steps": [
-          "Most probable: $v_{mp} = \\sqrt{2RT/M} = \\sqrt{2(8.314)(300)/0.0320} = \\sqrt{1.559\\times10^{5}} = 395\\,\\text{m/s}$.",
-          "Mean: $\\bar{v} = (2/\\sqrt{\\pi})v_{mp} = 1.128(395) = 446\\,\\text{m/s}$.",
-          "rms: $v_{rms} = \\sqrt{3/2}\\,v_{mp} = 1.225(395) = 484\\,\\text{m/s}$."
+          "Use $v_p = \\sqrt{2kT/m} = \\sqrt{2(1.38\\times 10^{-23})(300)/(5.31\\times 10^{-26})}$.",
+          "The numerator is $8.28\\times 10^{-21}$; dividing by $5.31\\times 10^{-26}$ gives $1.559\\times 10^5$.",
+          "$v_p = \\sqrt{1.559\\times 10^5} = 395$ m/s, below the 445 m/s mean and 483 m/s rms values."
         ],
-        "result": "$v_{mp} = 395\\,\\text{m/s}$, $\\bar{v} = 446\\,\\text{m/s}$, $v_{rms} = 484\\,\\text{m/s}$."
+        "result": "$v_p = 395\\,\\text{m/s}$ for oxygen at $300$ K."
       },
       "checks": [
-        { "question": "A gas has most probable speed $400\\,\\text{m/s}$. What is its rms speed in m/s?", "answer": 490, "placeholder": "Enter a number" },
-        { "question": "The peak of the Maxwell-Boltzmann curve marks the most probable ...?", "answer": ["speed"], "placeholder": "Enter a keyword" }
+        { "question": "What is the most probable speed in m/s of oxygen at 300 K (nearest whole number)?", "answer": 395, "placeholder": "Enter a number" },
+        { "question": "Which speed marks the peak of the Maxwell-Boltzmann distribution?", "answer": ["most probable", "most probable speed", "probable"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "gas",
-        "title": "Mini Experiment: heating shifts the speed distribution",
-        "description": "Raise the temperature and watch the most probable speed march higher as the distribution broadens.",
+        "title": "Mini Experiment: heating the distribution",
+        "description": "Raise the temperature and watch the speed distribution flatten, broaden, and shift right.",
         "config": { "mode": "kinetic" },
         "sliders": [
-          { "key": "temperature", "label": "Temperature (T)", "min": 100, "max": 1200, "step": 10, "value": 300, "unit": "K" },
-          { "key": "moles", "label": "Amount (n)", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "mol" }
+          { "key": "temperature", "label": "Temperature", "min": 100, "max": 800, "step": 10, "value": 300, "unit": "K" },
+          { "key": "particles", "label": "Particles", "min": 20, "max": 300, "step": 5, "value": 120, "unit": "count" }
         ]
       }
     },
     {
-      "title": "Mean Free Path and Collisions",
+      "title": "Equipartition of Energy",
       "paragraphs": [
-        "Molecules are not ghost particles: each presents a target of diameter $d$ to its neighbors, and a moving molecule sweeps out a collision cylinder of cross section $\\sigma = \\pi d^2$. In time $t$ it travels $\\bar{v}t$ and strikes every molecule whose center lies inside that cylinder, about $n_v\\sigma\\bar{v}t$ of them. Allowing for the motion of the targets adds a factor of $\\sqrt{2}$, giving the <strong>collision frequency</strong> $z = \\sqrt{2}\\,n_v\\sigma\\bar{v}$, the number of impacts each molecule suffers per second.",
-        "The average distance covered between two successive impacts is the <strong>mean free path</strong>, $\\lambda = \\bar{v}/z = 1/(\\sqrt{2}\\,n_v\\sigma)$. Using $n_v = p/k_BT$ rewrites it as $\\lambda = k_BT/(\\sqrt{2}\\,\\pi d^2p)$, which shows that the path grows with temperature and shrinks with pressure and molecular size. Air at standard conditions has a $\\lambda$ of only about $60\\,\\text{nm}$, hundreds of molecular diameters yet far below anything visible, with each molecule colliding billions of times per second.",
-        "Mean free path controls every transport process in gases: viscosity, thermal conduction, and diffusion each carry momentum, energy, or molecules across roughly one free path per collision step. Pumping a chamber down to high vacuum stretches $\\lambda$ past the vessel size, entering the molecular-flow regime where molecules strike walls far more often than each other. The ratio of $\\lambda$ to the apparatus scale is the <strong>Knudsen number</strong>, the dimensionless flag that tells engineers whether continuum fluid equations still apply."
+        "Translation is not the only place a molecule can store energy: it can also rotate and vibrate. The <strong>equipartition theorem</strong> states that each independent quadratic energy term — each <strong>degree of freedom</strong> — holds on average $(1/2)kT$ per molecule. A monatomic gas has three translational directions and therefore $3kT/2$ per molecule, exactly the result derived from pressure.",
+        "A dumbbell-shaped diatomic molecule adds two rotations at room temperature, raising its average to $5kT/2$ and its molar heat capacity to $C_V = 5R/2 = 20.8$ J/(mol·K), versus $3R/2 = 12.5$ J/(mol·K) for noble gases. Vibrations count twice, for kinetic plus potential energy, but stay frozen out until the temperature is high enough to excite them, which is why measured heat capacities climb in steps.",
+        "This counting predicts real data beautifully: helium and argon sit at $12.5$ J/(mol·K) while nitrogen and oxygen sit near $20.8$ J/(mol·K) at room temperature. Quantum mechanics explains the freezing: a mode stays dormant while $kT$ lies far below its excitation gap. Equipartition plus quantum cutoffs thus unites the measured heat capacities of many gases."
       ],
       "formula": {
-        "heading": "KEY RELATION · Mean free path and collision frequency",
-        "tex": "$$\\lambda = \\frac{1}{\\sqrt{2}\\,n_v\\pi d^2} = \\frac{k_BT}{\\sqrt{2}\\,\\pi d^2p},\\qquad z = \\frac{\\bar{v}}{\\lambda},\\qquad \\tau = \\frac{\\lambda}{\\bar{v}}$$",
-        "note": "$\\lambda$ is the mean free path, $n_v = N/V$ the number density, $d$ the molecular collision diameter, $z$ the collisions per second per molecule, $\\bar{v}$ the mean speed, and $\\tau$ the mean time between collisions."
+        "heading": "KEY RELATION · equipartition and heat capacity",
+        "tex": "$$U = \\frac{f}{2}nRT \\quad\\text{and}\\quad C_V = \\frac{f}{2}R$$",
+        "note": "U is the internal energy of n moles, f the active quadratic degrees of freedom, R the gas constant; f = 3 monatomic, 5 diatomic at room temperature."
       },
-      "figure": { "caption": "A molecule tracing a zigzag path of free flights between collision partners, with flight lengths λ1 to λ5, the collision diameter d and cross section σ = πd², and the result λ = 61 nm with z = 7.4×10⁹ collisions per second." },
+      "figure": { "caption": "Degrees of freedom of a diatomic molecule: three translation arrows plus two rotation arrows, with a heat-capacity ladder for mono-, di-, and polyatomic gases." },
       "example": {
-        "title": "Collisions in nitrogen at STP",
-        "problem": "Nitrogen molecules with collision diameter $d = 0.37\\,\\text{nm}$ fill a vessel at $273\\,\\text{K}$ and $1.013\\times10^{5}\\,\\text{Pa}$. Find the mean free path and the collision frequency per molecule. Use $M = 28.0\\,\\text{g/mol}$.",
+        "title": "Internal energy of helium",
+        "problem": "Find the internal energy of $2.00$ mol of monatomic helium at $300$ K ($R = 8.314$ J/(mol·K)).",
         "steps": [
-          "Number density: $n_v = p/k_BT = 1.013\\times10^{5}/(1.381\\times10^{-23}\\times273) = 2.69\\times10^{25}\\,\\text{m}^{-3}$.",
-          "Cross section: $\\sigma = \\pi d^2 = \\pi(3.7\\times10^{-10})^2 = 4.30\\times10^{-19}\\,\\text{m}^2$.",
-          "Mean free path: $\\lambda = 1/(\\sqrt{2}\\,n_v\\sigma) = 1/(1.414\\times2.69\\times10^{25}\\times4.30\\times10^{-19}) = 6.1\\times10^{-8}\\,\\text{m}$.",
-          "Mean speed: $\\bar{v} = \\sqrt{8RT/\\pi M} = \\sqrt{8(8.314)(273)/(\\pi\\times0.0280)} = 454\\,\\text{m/s}$, so $z = \\bar{v}/\\lambda = 454/6.1\\times10^{-8} = 7.4\\times10^{9}\\,\\text{s}^{-1}$."
+          "Monatomic gas has $f = 3$, so $U = (3/2)nRT$.",
+          "Substitute: $U = 1.5 \\times 2.00 \\times 8.314 \\times 300 = 7482.6$ J.",
+          "Rounded, the sample stores about $7.48$ kJ of purely translational energy."
         ],
-        "result": "$\\lambda = 6.1\\times10^{-8}\\,\\text{m} = 61\\,\\text{nm}$ and $z \\approx 7.4\\times10^{9}$ collisions per second."
+        "result": "$U = 7483\\,\\text{J}$ for $2.00$ mol of helium at $300$ K."
       },
       "checks": [
-        { "question": "A gas has mean free path $120\\,\\text{nm}$ at some pressure. The pressure is doubled at fixed temperature. What is the new mean free path in nm?", "answer": 60, "placeholder": "Enter a number" },
-        { "question": "The mean free path is the average distance a molecule travels between successive ...?", "answer": ["collisions", "collision"], "placeholder": "Enter a keyword" }
+        { "question": "What is the internal energy in J of 2.00 mol of helium at 300 K (nearest whole number)?", "answer": 7483, "placeholder": "Enter a number" },
+        { "question": "What is the name of the theorem giving each degree of freedom kT/2 of energy?", "answer": ["equipartition"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Real Gases, Effusion, and the Limits of Theory",
+      "title": "Mean Free Path",
       "paragraphs": [
-        "Real molecules occupy space and attract each other weakly, two effects the ideal model ignores. The van der Waals equation corrects both: $(p + an^2/V^2)(V - nb) = nRT$, where $b$ subtracts the excluded volume of the molecules themselves and $a$ adds the internal pressure lost to attractions. At low density both corrections vanish and the ideal law returns, but near condensation they bend the isotherms, flattening them at the <strong>critical point</strong> where liquid and gas become indistinguishable.",
-        "A striking prediction of kinetic theory is <strong>effusion</strong>, the escape of gas through a hole smaller than the mean free path. Because lighter molecules strike the hole more often at the same temperature, the effusion rate scales as $1/\\sqrt{M}$, a result called <strong>Graham's law</strong>: $R_1/R_2 = \\sqrt{M_2/M_1}$. Hydrogen effuses four times faster than oxygen, a difference once exploited to separate uranium isotopes by diffusing uranium hexafluoride through porous membranes thousands of times in series.",
-        "The theory also meets its limits gracefully. Heat capacities that equipartition predicts exactly at room temperature sag toward zero near absolute zero, where quantum mechanics freezes out rotations and vibrations. Brownian motion, the jitter of pollen grains bombarded by invisible molecules, gave the first direct visual proof that molecules are real. Whenever a gas is dilute, classical, and far from condensation, kinetic theory remains the fastest route from microscopic chaos to macroscopic law."
+        "Between wall hits, a molecule collides with other molecules far more often — about ten billion times per second in room air. The <strong>mean free path</strong> $\\lambda$ is the average distance travelled between such collisions, and it sets how fast gases diffuse, conduct heat, and flow through pipes. Shorter paths mean slower mixing and thicker, more viscous behavior.",
+        "A molecule of diameter $d$ sweeps out a collision cylinder and strikes anything whose center enters it, giving $\\lambda = kT/(\\sqrt{2}\\pi d^2 p)$. Lower pressure stretches the path: at sea level $\\lambda$ is roughly $60$ nm, but in the thin upper atmosphere it grows to centimeters, and inside a vacuum chamber to meters. Smaller, faster molecules at lower pressure travel furthest.",
+        "Dividing the mean speed by the path gives the <strong>collision frequency</strong> $z = \\bar{v}/\\lambda$, near $10^{10}$ per second per molecule at STP. Multiplying by all $N$ molecules shows that a single breath hosts some $10^{33}$ collisions every second. Transport properties like diffusion and thermal conduction all scale directly with this single length."
       ],
       "formula": {
-        "heading": "KEY RELATION · Van der Waals and Graham's law",
-        "tex": "$$(p + an^2/V^2)(V - nb) = nRT,\\qquad \\frac{R_1}{R_2} = \\sqrt{\\frac{M_2}{M_1}}$$",
-        "note": "$a$ corrects for intermolecular attraction, $b$ for excluded molecular volume, and $R_1$ and $R_2$ are the effusion rates of gases with molar masses $M_1$ and $M_2$ at the same temperature."
+        "heading": "KEY RELATION · mean free path",
+        "tex": "$$\\lambda = \\frac{kT}{\\sqrt{2}\\pi d^2 p} \\quad\\text{and}\\quad z = \\frac{\\bar{v}}{\\lambda}$$",
+        "note": "Lambda is the mean free path, d the molecular diameter, p the pressure, T the Kelvin temperature; z is collisions per second per molecule at mean speed vbar."
       },
-      "figure": { "caption": "Pressure-volume isotherms comparing an ideal hyperbola with a van der Waals loop and a critical isotherm through the critical point, plus a pinhole effusion inset showing hydrogen escaping four times faster than oxygen." },
+      "figure": { "caption": "A zigzag molecular trajectory between collision partners with one mean-free-path segment highlighted, plus a pressure-versus-path length scale." },
       "example": {
-        "title": "Hydrogen beats oxygen through a pinhole",
-        "problem": "A syringe of hydrogen ($M = 2.02\\,\\text{g/mol}$) empties through a pinhole in $30\\,\\text{s}$. How long does an identical syringe of oxygen ($M = 32.0\\,\\text{g/mol}$) take at the same temperature and pressure?",
+        "title": "Mean free path of nitrogen at STP",
+        "problem": "Nitrogen has $d = 3.7\\times 10^{-10}$ m. Estimate $\\lambda$ at $T = 273$ K and $p = 1.013\\times 10^5$ Pa ($k = 1.38\\times 10^{-23}$ J/K).",
         "steps": [
-          "Graham's law: $R_{H2}/R_{O2} = \\sqrt{M_{O2}/M_{H2}} = \\sqrt{32.0/2.02} = \\sqrt{15.84} = 3.98$.",
-          "Equal amounts take times in the inverse ratio: $t_{O2} = 3.98\\,t_{H2}$.",
-          "Evaluate: $t_{O2} = 3.98(30) = 119\\,\\text{s}$, about two minutes."
+          "Numerator: $kT = 1.38\\times 10^{-23} \\times 273 = 3.77\\times 10^{-21}$ J.",
+          "Denominator: $\\sqrt{2}\\pi d^2 p = 1.414 \\times 3.1416 \\times (3.7\\times 10^{-10})^2 \\times 1.013\\times 10^5 = 6.16\\times 10^{-14}$.",
+          "$\\lambda = 3.77\\times 10^{-21}/6.16\\times 10^{-14} = 6.1\\times 10^{-8}$ m, about $61$ nm."
         ],
-        "result": "About $1.2\\times10^{2}\\,\\text{s}$: oxygen takes nearly four times longer."
+        "result": "$\\lambda = 6.1\\times 10^{-8}\\,\\text{m}$, about $61$ nm at STP."
       },
       "checks": [
-        { "question": "Helium ($M = 4.0\\,\\text{g/mol}$) and nitrogen ($M = 28\\,\\text{g/mol}$) effuse through identical pinholes. How many times faster is helium? Round to two decimals.", "answer": 2.65, "placeholder": "Enter a number" },
-        { "question": "Gas escaping through a hole smaller than the mean free path undergoes ...?", "answer": ["effusion"], "placeholder": "Enter a keyword" }
+        { "question": "The nitrogen mean free path above is about how many nanometers?", "answer": 61, "placeholder": "Enter a number" },
+        { "question": "What is the average distance a molecule travels between collisions called?", "answer": ["mean free path", "free path"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "gas",
-        "title": "Mini Experiment: squeezing toward real-gas behavior",
-        "description": "Shrink the volume at fixed temperature and watch pressure climb steeply as crowded molecules approach real-gas conditions.",
+        "title": "Mini Experiment: crowding the gas",
+        "description": "Add particles at fixed temperature and volume to shrink the mean free path between collisions.",
         "config": { "mode": "kinetic" },
         "sliders": [
-          { "key": "volume", "label": "Volume (V)", "min": 1, "max": 25, "step": 1, "value": 10, "unit": "L" },
-          { "key": "temperature", "label": "Temperature (T)", "min": 100, "max": 1200, "step": 10, "value": 300, "unit": "K" }
+          { "key": "particles", "label": "Particles", "min": 20, "max": 300, "step": 5, "value": 120, "unit": "count" },
+          { "key": "temperature", "label": "Temperature", "min": 100, "max": 800, "step": 10, "value": 300, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Diffusion and Effusion",
+      "paragraphs": [
+        "Open a perfume bottle and its scent crosses the room by <strong>diffusion</strong>, the net drift of molecules from high to low concentration through countless random collisions. A single molecule wanders in a drunkard's walk, so the scent front advances only as the square root of time. Stirring or wind replaces diffusion with bulk flow and speeds mixing enormously.",
+        "<strong>Effusion</strong> is the escape of gas through a pinhole smaller than the mean free path, so molecules exit without colliding. Because every molecule with an outward velocity leaves, the escape rate is proportional to the mean speed, giving <strong>Graham's law</strong>: rate $\\propto 1/\\sqrt{M}$. Hydrogen ($M = 2$) effuses four times faster than oxygen ($M = 32$), and uranium enrichment exploits the tiny rate gap between $^{235}$UF$_6$ and $^{238}$UF$_6$.",
+        "Both effects confirm the speed formulas: measured effusion ratios match $\\sqrt{M_2/M_1}$ precisely, and diffusion coefficients grow as temperature rises and pressure falls, exactly as $\\lambda\\bar{v}$ predicts. From helium balloons that sag overnight to isotope separation plants, the mass hidden in the speed formula leaks out into plain view."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Graham's law of effusion",
+        "tex": "$$\\frac{\\text{rate}_1}{\\text{rate}_2} = \\sqrt{\\frac{M_2}{M_1}} = \\frac{t_2}{t_1}$$",
+        "note": "M1 and M2 are molar masses; lighter gases effuse faster, and equal amounts take times t1, t2 in the inverse ratio of the rates."
+      },
+      "figure": { "caption": "Effusion through a pinhole with fast light molecules escaping quickly and slow heavy ones lagging, plus a rate-versus-molar-mass curve." },
+      "example": {
+        "title": "Hydrogen versus oxygen effusion",
+        "problem": "How much faster does hydrogen ($M = 2.0$ g/mol) effuse than oxygen ($M = 32.0$ g/mol) at the same temperature? If $0.50$ mol of hydrogen escapes in $60$ s, how long for $0.50$ mol of oxygen?",
+        "steps": [
+          "Ratio is $\\sqrt{32.0/2.0} = \\sqrt{16} = 4.0$, so hydrogen is four times faster.",
+          "Oxygen takes four times longer: $t = 4.0 \\times 60 = 240$ s.",
+          "The same factor governs diffusion rates and leak times for the two gases."
+        ],
+        "result": "Hydrogen effuses $4.0$ times faster; oxygen needs $240\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "How many times faster does hydrogen effuse than oxygen at the same temperature?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "What law states that effusion rate is inversely proportional to the square root of molar mass?", "answer": ["grahams law", "graham", "graham's law"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "When Ideal Fails",
+      "paragraphs": [
+        "Real molecules occupy space and attract each other, breaking two kinetic assumptions at once. At high pressure the excluded volume matters, because molecules cannot overlap; at low temperature the attractions matter, because slow molecules stick instead of rebounding. The ideal gas law then overpredicts pressure by ignoring stickiness and underpredicts it by ignoring molecular size.",
+        "The <strong>van der Waals equation</strong> $(p + a(n/V)^2)(V - nb) = nRT$ repairs both flaws: $b$ subtracts the excluded volume per mole while $a$ adds the pressure lost to attractions pulling surface molecules inward. Carbon dioxide, with large sticky molecules, shows big corrections, while helium stays nearly ideal down to a few kelvin. Fitting $a$ and $b$ from data measures molecular size and attraction strength.",
+        "Cool far enough and attractions win outright: the gas condenses, and no gas law describes the liquid. The <strong>critical temperature</strong> marks the boundary above which no pressure can liquefy the gas. Kinetic theory thus ends by explaining its own limits — a model that predicts exactly where it must break down."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · van der Waals equation",
+        "tex": "$$\\left(p + a\\left(\\frac{n}{V}\\right)^2\\right)(V - nb) = nRT$$",
+        "note": "a corrects for intermolecular attraction, b for excluded molecular volume; setting a = b = 0 recovers the ideal gas law pV = nRT."
+      },
+      "figure": { "caption": "Van der Waals isotherms below and above the critical temperature, showing the condensation dip, with excluded-volume and attraction insets." },
+      "example": {
+        "title": "Real pressure of carbon dioxide",
+        "problem": "One mole of $CO_2$ ($a = 0.364$ Pa·m⁶/mol², $b = 4.27\\times 10^{-5}$ m³/mol) sits in $V = 1.00$ L at $300$ K. Compare ideal and van der Waals pressures ($R = 8.314$ J/(mol·K)).",
+        "steps": [
+          "Ideal: $p = RT/V = 8.314 \\times 300/0.00100 = 2.49\\times 10^6$ Pa, about $24.9$ bar.",
+          "Repulsion term: $RT/(V - b) = 2494.2/(0.00100 - 0.0000427) = 2.606\\times 10^6$ Pa.",
+          "Attraction term: $a/V^2 = 0.364/10^{-6} = 3.64\\times 10^5$ Pa, so $p = 2.606\\times 10^6 - 3.64\\times 10^5 = 2.24\\times 10^6$ Pa, about $22.4$ bar."
+        ],
+        "result": "Ideal $24.9$ bar versus van der Waals $22.4$ bar; attractions win."
+      },
+      "checks": [
+        { "question": "What is the van der Waals pressure in bar for the CO2 sample above (nearest tenth)?", "answer": 22.4, "placeholder": "Enter a number" },
+        { "question": "Which van der Waals constant corrects for intermolecular attraction?", "answer": ["a"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: cooling toward condensation",
+        "description": "Lower the temperature at fixed density and watch attractions start to defeat the ideal law.",
+        "config": { "mode": "kinetic" },
+        "sliders": [
+          { "key": "temperature", "label": "Temperature", "min": 100, "max": 800, "step": 10, "value": 300, "unit": "K" },
+          { "key": "volume", "label": "Volume", "min": 1, "max": 20, "step": 0.5, "value": 10, "unit": "L" }
         ]
       }
     }

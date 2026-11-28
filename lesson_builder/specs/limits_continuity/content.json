@@ -1,217 +1,484 @@
 {
   "slug": "limits_continuity",
   "title": "Limits & Continuity",
-  "subtitle": "Master limits from every side: evaluate them with laws and algebra, spot jumps and asymptotes, test continuity, and trap roots with the Intermediate Value Theorem.",
+  "subtitle": "Evaluate limits with laws and graphs, spot asymptotes and holes, and test functions for continuity with confidence.",
   "heroLead": "The Calculus of",
-  "overview": "Limits are the microscopes of calculus. This lesson builds them from numerical approach and epsilon-delta precision through limit laws, one-sided limits, infinite limits, and continuity, ending with the Intermediate Value Theorem and bisection. Interactive graphs and worked examples make every idea concrete.",
+  "overview": "From the idea of approaching a value to the Intermediate Value Theorem, this lesson builds limit fluency chapter by chapter. You will compute one-sided and infinite limits, classify discontinuities, and apply continuity to guarantee solutions of equations.",
   "sim": {
     "type": "graph",
-    "title": "Limit Lab: approaching a point on a rational curve",
-    "description": "Move the approach point and the curve parameters to watch left- and right-hand values close in on, or blow up away from, the limit.",
-    "config": { "mode": "rational" },
+    "title": "Limit Explorer: approach, holes, and asymptotes",
+    "description": "Change the curve coefficients and the approach point, then watch left and right values close in on the limit.",
+    "config": {
+      "mode": "rational"
+    },
     "sliders": [
-      { "key": "a", "label": "Numerator shift (a)", "min": -5, "max": 5, "step": 0.5, "value": 1, "unit": "" },
-      { "key": "b", "label": "Pole shift (b)", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "" },
-      { "key": "x0", "label": "Approach point (x0)", "min": -3, "max": 3, "step": 0.25, "value": 1, "unit": "" }
+      {
+        "key": "a",
+        "label": "Numerator coeff.",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "key": "b",
+        "label": "Denominator shift",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "key": "x0",
+        "label": "Approach point",
+        "min": -4,
+        "max": 4,
+        "step": 0.1,
+        "value": 1,
+        "unit": ""
+      }
     ]
   },
   "chapters": [
     {
-      "title": "The Idea of a Limit",
+      "title": "What a Limit Means",
       "paragraphs": [
-        "A <strong>limit</strong> describes the value a function approaches, not necessarily the value it takes. When we write $\\lim_{x\\to a}f(x)=L$, we mean that $f(x)$ can be made as close to $L$ as we like by taking $x$ close enough to $a$, from either side, without ever requiring $x=a$. The function may even be undefined at $a$ itself. This distinction between approaching and arriving is the entire subject of this lesson, and it is what makes limits the foundation of calculus.",
-        "Tables of values make the idea concrete. For $f(x)=\\frac{x^2-4}{x-2}$ with $x$ near $2$, the outputs $3.9$, $3.99$, and $3.999$ on the left and $4.1$, $4.01$, $4.001$ on the right all point to $4$, even though $f(2)$ itself is undefined because substitution gives $0/0$. Factoring shows why: for every $x \\ne 2$ the function equals $x+2$, so near $x=2$ it behaves exactly like that line. The limit reports where the function is heading, and the hole at $x=2$ does not change the destination.",
-        "The rigorous definition turns 'arbitrarily close' into a challenge with two tolerances. You name an error tolerance $\\epsilon>0$ around $L$, and I must answer with a distance $\\delta>0$ around $a$ such that every $x$ within $\\delta$ of $a$ (except possibly $a$ itself) lands $f(x)$ within $\\epsilon$ of $L$. If I can always answer, no matter how tiny your $\\epsilon$, then the limit is $L$. This epsilon-delta game is the precise meaning behind every limit computation in this lesson."
+        "A <strong>limit</strong> describes the value a function approaches as its input approaches some point, written $\\lim_{x \\to c} f(x) = L$. The key idea is approach, not arrival: the function never needs to touch the point $x = c$, and it may not even be defined there. What matters is the trend of nearby outputs, which you can read from a table of values creeping toward $c$ from both sides.",
+        "Tables and graphs are the two fastest ways to build limit intuition before any algebra. If $f(1.9)$, $f(1.99)$, and $f(1.999)$ read $3.9$, $3.99$, and $3.999$, the values are clearly homing in on $4$ even when $f(1)$ itself is missing. A graph shows the same story as a curve gliding toward a height, possibly with an open hole marking the unreachable point.",
+        "Limits succeed only when both sides agree on the same destination, a condition the next chapters turn into a formal test. When the left and right trends split, the two-sided limit does not exist, no matter how tidy each side looks alone. Learning to check both directions first saves most of the errors beginners make with piecewise formulas and graphs."
       ],
       "formula": {
-        "heading": "KEY RELATION · Limit and the epsilon-delta definition",
-        "tex": "$$\\lim_{x\\to a}f(x)=L \\iff \\forall\\,\\epsilon>0\\;\\exists\\,\\delta>0:\\;0<|x-a|<\\delta\\Rightarrow|f(x)-L|<\\epsilon$$",
-        "note": "$a$ is the approach point, $L$ the limit, $\\epsilon$ the output tolerance, $\\delta$ the input distance, and the strict inequality $0<|x-a|$ excludes $x=a$ itself."
+        "heading": "KEY RELATION - limit notation",
+        "tex": "$$\\lim_{x \\to c} f(x) = L$$",
+        "note": "c is the approached input, L the approached output; f need not be defined at c, only near it on both sides."
       },
-      "figure": { "caption": "A line with a hole at x = 2: values from both sides head toward L = 4, with dashed guides at a = 2 and L = 4 and an epsilon band around the limit." },
+      "figure": {
+        "caption": "A curve approaching height L = 4 as x nears 1 from both sides, with an open hole at the point itself."
+      },
       "example": {
-        "title": "Instantaneous velocity as a limit",
-        "problem": "A ball dropped from rest falls $s(t)=4.9t^2$ meters in $t$ seconds. Estimate its instantaneous velocity at $t=2\\,\\text{s}$ by computing average velocities $\\frac{s(2+h)-s(2)}{h}$ for $h=0.1$, $0.01$, and $0.001$ seconds.",
+        "title": "Reading a limit from a table",
+        "problem": "Values of $f$ near $x = 2$ are $f(1.9) = 5.7$, $f(1.99) = 5.97$, $f(2.01) = 6.03$, $f(2.1) = 6.3$, while $f(2)$ is undefined. Estimate $\\lim_{x \\to 2} f(x)$.",
         "steps": [
-          "$s(2)=4.9(4)=19.6\\,\\text{m}$. For $h=0.1$: $s(2.1)=4.9(4.41)=21.609\\,\\text{m}$, so $v_{avg}=\\frac{21.609-19.6}{0.1}=20.09\\,\\text{m/s}$.",
-          "For $h=0.01$: $s(2.01)=4.9(4.0401)=19.79649\\,\\text{m}$, so $v_{avg}=\\frac{0.19649}{0.01}=19.649\\,\\text{m/s}$.",
-          "For $h=0.001$: $s(2.001)=4.9(4.004001)=19.6196049\\,\\text{m}$, so $v_{avg}=\\frac{0.0196049}{0.001}=19.6049\\,\\text{m/s}$.",
-          "The averages $20.09$, $19.649$, $19.6049$ close in on $19.6$, so the limit, which is the instantaneous velocity, equals $19.6\\,\\text{m/s}$."
+          "List the left-side outputs in order: $5.7$, then $5.97$, climbing toward $6$.",
+          "List the right-side outputs: $6.3$, then $6.03$, falling toward $6$.",
+          "Both sides approach $6$, and the missing $f(2)$ does not matter."
         ],
-        "result": "$v(2)=19.6\\,\\text{m/s}$ downward."
+        "result": "$\\lim_{x \\to 2} f(x) = 6$."
       },
       "checks": [
-        { "question": "For the falling ball in the example, what average velocity in m/s was computed over the interval h = 0.01 s?", "answer": 19.649, "placeholder": "Enter a number" },
-        { "question": "In the epsilon-delta definition, which tolerance does the challenger choose first?", "answer": ["epsilon"], "placeholder": "Enter a keyword" }
+        {
+          "question": "If f(2.9)=7.8, f(2.99)=7.98, f(3.01)=8.02 and f(3.1)=8.2, estimate the limit of f at x=3.",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Does a limit require the function to be defined at the approached point: yes or no?",
+          "answer": [
+            "no"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Limit Laws and Direct Substitution",
+      "title": "Limit Laws and Substitution",
       "paragraphs": [
-        "Once a few basic limits are known, the <strong>limit laws</strong> extend them to almost any combination. If $\\lim_{x\\to a}f(x)$ and $\\lim_{x\\to a}g(x)$ both exist, then limits pass through sums, differences, products, quotients (with nonzero denominator limit), powers, and roots. A constant multiple factors out, and the limit of a constant is that constant. These rules hold for two-sided, one-sided, and infinite limits alike, so they are the working toolkit for every computation that follows.",
-        "For polynomials and many familiar functions, the laws collapse into <strong>direct substitution</strong>: just evaluate $f(a)$. Because $\\lim_{x\\to a}x=a$ and $\\lim_{x\\to a}c=c$, the sum and product laws build up $\\lim_{x\\to a}(4x^3-2x+7)=4a^3-2a+7$ term by term. The same shortcut works for exponentials, sines, cosines, and roots at points inside their domains. Substitution is therefore always the first thing to try; only the indeterminate form $0/0$ or a point outside the domain forces a different strategy.",
-        "When substitution gives $0/0$, algebra usually removes the obstruction. Factoring and cancelling a common term works for rational functions, as in $\\frac{x^2-9}{x-3}=x+3$ for $x \\ne 3$, giving a limit of $6$ at $x=3$. Conjugates rescue roots: multiplying $\\frac{\\sqrt{x}-2}{x-4}$ top and bottom by $\\sqrt{x}+2$ exposes the factor $x-4$ to cancel, leaving $1/4$ at $x=4$. The key insight is that cancellation is legal precisely because limits never evaluate at the point itself, where the cancelled factor is zero."
+        "The <strong>limit laws</strong> let you break a complicated limit into small pieces: limits of sums, differences, products, quotients, and powers equal the corresponding operations on the individual limits. Because each piece is usually trivial, a messy expression like $\\lim_{x \\to 3}(2x^2 - 5x + 1)$ collapses into arithmetic on the numbers $3$ and powers of $3$. These laws hold whenever every piece limit exists and no quotient denominator tends to zero.",
+        "For polynomials and rational functions at points where the denominator is nonzero, the laws justify plain <strong>direct substitution</strong>: just plug in the number. Evaluating $\\lim_{x \\to 2}(x^3 + 4x)/(x + 1)$ means computing $(8 + 8)/3 = 16/3$, because every operation is continuous there. Substitution is the first tool to try, and it answers the majority of routine limits in seconds.",
+        "Substitution fails exactly where it would divide by zero or hit a gap, which signals that factoring, canceling, or a deeper method is needed. The expression $(x^2 - 9)/(x - 3)$ at $x = 3$ gives $0/0$, an indeterminate form that hides the true limit of $6$ until the common factor cancels. Recognizing $0/0$ as a call for algebra, rather than an answer, is the central skill of this chapter."
       ],
       "formula": {
-        "heading": "KEY RELATION · Limit laws",
-        "tex": "$$\\lim(f\\pm g)=\\lim f\\pm\\lim g,\\quad \\lim(fg)=\\lim f\\cdot\\lim g,\\quad \\lim\\frac{f}{g}=\\frac{\\lim f}{\\lim g}\\;(\\lim g\\ne 0)$$",
-        "note": "All limits are as $x\\to a$; $f$ and $g$ are functions whose limits at $a$ exist, and the quotient law requires the denominator limit to be nonzero."
+        "heading": "KEY RELATION - sum and quotient laws",
+        "tex": "$$\\lim_{x \\to c}[f(x) + g(x)] = \\lim_{x \\to c}f(x) + \\lim_{x \\to c}g(x)$$",
+        "note": "f and g are functions with existing limits at c; the quotient law adds the condition that the limit of the denominator is nonzero."
       },
-      "figure": { "caption": "The line f(x) = 2x + 1 with a solid dot at (2, 5): direct substitution gives the limit because the function is defined there." },
+      "figure": {
+        "caption": "Direct substitution on a parabola at x = 2 beside a 0/0 form that needs factoring first."
+      },
       "example": {
-        "title": "Factoring away a 0/0 form",
-        "problem": "Evaluate $\\lim_{x\\to 3}\\frac{x^2-9}{x-3}$.",
+        "title": "Factoring a 0/0 limit",
+        "problem": "Evaluate $\\lim_{x \\to 3} (x^2 - 9)/(x - 3)$.",
         "steps": [
-          "Direct substitution gives $\\frac{9-9}{3-3}=\\frac{0}{0}$, an indeterminate form, so algebra is needed before the limit laws can finish the job.",
-          "Factor the numerator: $\\frac{(x-3)(x+3)}{x-3}=x+3$ for all $x \\ne 3$, cancelling the zero factor.",
-          "Now substitute into the simplified form: $\\lim_{x\\to 3}(x+3)=3+3=6$."
+          "Direct substitution gives $0/0$, so factor: $(x^2 - 9) = (x - 3)(x + 3)$.",
+          "Cancel the common factor for $x \\ne 3$, leaving $x + 3$.",
+          "Substitute into the simplified form: $3 + 3 = 6$."
         ],
-        "result": "$6$."
+        "result": "The limit equals $6$."
       },
       "checks": [
-        { "question": "Evaluate the limit as x approaches 2 of (3x^2 - x + 1).", "answer": 11, "placeholder": "Enter a number" },
-        { "question": "What indeterminate form appears when direct substitution gives zero over zero?", "answer": ["0/0"], "placeholder": "Enter the form" }
+        {
+          "question": "Evaluate the limit as x approaches 4 of (2x + 5).",
+          "answer": 13,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word name describes the form 0/0 that calls for further algebra?",
+          "answer": [
+            "indeterminate form",
+            "indeterminate"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: limits by substitution",
-        "description": "Change the coefficients and watch the curve and its value at the marked point move together.",
-        "config": { "mode": "quadratic" },
+        "title": "Mini Experiment: cancel then substitute",
+        "description": "Shift the hole position and watch the simplified line keep the same limit.",
+        "config": {
+          "mode": "rational"
+        },
         "sliders": [
-          { "key": "a", "label": "Quadratic coefficient (a)", "min": -2, "max": 2, "step": 0.5, "value": 1, "unit": "" },
-          { "key": "b", "label": "Linear coefficient (b)", "min": -5, "max": 5, "step": 0.5, "value": 0, "unit": "" }
+          {
+            "key": "a",
+            "label": "Slope",
+            "min": -3,
+            "max": 3,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "x0",
+            "label": "Hole at",
+            "min": -4,
+            "max": 4,
+            "step": 0.5,
+            "value": 2,
+            "unit": ""
+          }
         ]
       }
     },
     {
-      "title": "One-Sided Limits and Jump Discontinuities",
+      "title": "One-Sided Limits and Existence",
       "paragraphs": [
-        "Sometimes a function approaches different values from the two sides, so we split the limit in two. The <strong>left-hand limit</strong> $\\lim_{x\\to a^-}f(x)$ considers only $x<a$, while the <strong>right-hand limit</strong> $\\lim_{x\\to a^+}f(x)$ considers only $x>a$. Each side is evaluated exactly like an ordinary limit, but with the approach restricted to one direction. One-sided limits are the right tool for piecewise definitions, endpoints of domains, and any point where the formula changes.",
-        "The two-sided limit exists exactly when both one-sided limits exist and agree. If $\\lim_{x\\to a^-}f(x)=L$ and $\\lim_{x\\to a^+}f(x)=L$ with the same $L$, then $\\lim_{x\\to a}f(x)=L$; if the sides differ, the two-sided limit does not exist. A classic witness is $f(x)=|x|/x$, which equals $-1$ for $x<0$ and $+1$ for $x>0$, so its left- and right-hand limits at $0$ are $-1$ and $+1$. Because the sides disagree, $\\lim_{x\\to 0}|x|/x$ does not exist, and no single number can describe the behavior there.",
-        "A mismatch between the sides produces a <strong>jump discontinuity</strong>, where the graph leaps from one height to another at $x=a$. Step functions such as postage rates or tax brackets are full of jumps: just below a threshold you pay one price, just above it another. The size of the jump is the difference of the one-sided limits, here $1-(-1)=2$ for $|x|/x$ at the origin. Jumps cannot be repaired by redefining a single point, which distinguishes them from the removable holes of Chapter 1."
+        "A <strong>left-hand limit</strong> $\\lim_{x \\to c^-} f(x)$ watches outputs only for inputs below $c$, while the <strong>right-hand limit</strong> $\\lim_{x \\to c^+} f(x)$ watches only inputs above $c$. Piecewise formulas, absolute values, and jumps make these one-sided views differ, so computing both is the only safe route. Each side behaves like an ordinary limit restricted to half of the number line near the point.",
+        "The two-sided limit exists exactly when both one-sided limits exist and agree: $\\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x) = L$. This <strong>existence test</strong> converts every limit question into two smaller approaches plus one comparison. If the left trend is $5$ and the right trend is $5$, the limit is $5$; if they are $5$ and $7$, the two-sided limit does not exist.",
+        "Jump discontinuities are the classic application, with graphs that step suddenly from one height to another at the boundary. A step function paying one rate below a threshold and another above it has clean one-sided limits but no overall limit at the jump. Absolute value at zero is subtler: both sides approach $0$, so the limit exists even though the formula changes shape there."
       ],
       "formula": {
-        "heading": "KEY RELATION · Two-sided limit from one-sided limits",
-        "tex": "$$\\lim_{x\\to a}f(x)=L \\iff \\lim_{x\\to a^-}f(x)=\\lim_{x\\to a^+}f(x)=L$$",
-        "note": "$a^-$ means approach from the left ($x<a$), $a^+$ from the right ($x>a$), and the two-sided limit exists only when both sides exist and are equal."
+        "heading": "KEY RELATION - two-sided existence test",
+        "tex": "$$\\lim_{x \\to c} f(x) = L \\iff \\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x) = L$$",
+        "note": "The double arrow means equivalence: the two-sided limit equals L exactly when both one-sided limits equal L."
       },
-      "figure": { "caption": "A piecewise graph jumping from height 3 to height 1 at x = 2: the open and closed dots mark left-hand limit 3 and right-hand limit 1." },
+      "figure": {
+        "caption": "A jump discontinuity where the left limit is 2 and the right limit is 5, so no two-sided limit exists."
+      },
       "example": {
-        "title": "Testing a piecewise join",
-        "problem": "Let $f(x)=x+1$ for $x<2$ and $f(x)=x^2-3$ for $x \\ge 2$. Find both one-sided limits at $x=2$ and decide whether $\\lim_{x\\to 2}f(x)$ exists.",
+        "title": "Testing a piecewise limit",
+        "problem": "Let $f(x) = x + 1$ for $x < 2$ and $f(x) = x + 3$ for $x > 2$. Does $\\lim_{x \\to 2} f(x)$ exist?",
         "steps": [
-          "Left side uses the first rule: $\\lim_{x\\to 2^-}f(x)=2+1=3$.",
-          "Right side uses the second rule: $\\lim_{x\\to 2^+}f(x)=4-3=1$.",
-          "Since $3 \\ne 1$, the one-sided limits disagree, so the two-sided limit does not exist and $f$ has a jump of size $2$ at $x=2$."
+          "Left limit: values $x + 1$ with $x$ near $2$ from below approach $3$.",
+          "Right limit: values $x + 3$ with $x$ near $2$ from above approach $5$.",
+          "Since $3 \\ne 5$, the two-sided limit does not exist."
         ],
-        "result": "Left limit $3$, right limit $1$; two-sided limit does not exist."
+        "result": "No two-sided limit; the jump splits $3$ against $5$."
       },
       "checks": [
-        { "question": "For g(x) = |x - 5| / (x - 5), what is the right-hand limit as x approaches 5?", "answer": 1, "placeholder": "Enter a number" },
-        { "question": "What kind of discontinuity has unequal left and right limits?", "answer": ["jump", "jump discontinuity"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Left limit is 4 and right limit is 4. What is the two-sided limit?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What kind of discontinuity has different finite left and right limits?",
+          "answer": [
+            "jump",
+            "jump discontinuity"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
       "title": "Infinite Limits and Vertical Asymptotes",
       "paragraphs": [
-        "Some limits fail to exist because the function grows without bound rather than settling down. When $f(x)$ increases past every fixed number as $x \\to a$, we write $\\lim_{x\\to a}f(x)=+\\infty$, and when it decreases past every fixed number, $\\lim_{x\\to a}f(x)=-\\infty$. The infinity symbol here describes runaway behavior, not a number the function reaches. Saying the limit 'equals infinity' is shorthand for the precise statement that the values exceed any bound you name.",
-        "Infinite limits almost always signal a <strong>vertical asymptote</strong>, a line $x=a$ the graph crowds against. For rational functions, asymptotes occur at zeros of the denominator that survive cancellation: $f(x)=1/(x-2)$ blows up at $x=2$ because the denominator vanishes while the numerator stays $1$. Checking values like $f(2.01)=100$ and $f(1.99)=-100$ confirms the explosion on both sides. Zeros shared with the numerator instead produce removable holes, so always cancel common factors before hunting for asymptotes.",
-        "The sign of an infinite limit can differ from side to side and must be checked separately. For $f(x)=1/(x-2)$, the right-hand limit is $+\\infty$ because the denominator is small and positive, while the left-hand limit is $-\\infty$ because it is small and negative. A sign chart of the denominator around $a$ settles the question quickly: pick test points on each side and record the sign. Only when both sides agree, as with $1/(x-2)^2$ giving $+\\infty$ from both sides, may we write a two-sided infinite limit."
+        "An <strong>infinite limit</strong> says outputs grow without bound near a point, written $\\lim_{x \\to c} f(x) = \\infty$ or $-\\infty$. This is a description of blow-up behavior, not a claim that infinity is a number the function reaches. Near $x = 0$, the values of $1/x^2$ at $0.1$, $0.01$, and $0.001$ are $100$, $10000$, and $1000000$, an unmistakable march toward positive infinity from both sides.",
+        "A <strong>vertical asymptote</strong> is the line $x = c$ that the graph hugs as values explode, and it appears wherever a rational function has a zero denominator but nonzero numerator after simplifying. The sign on each side decides between $+\\infty$ and $-\\infty$: for $1/x$, the right side climbs to $+\\infty$ while the left side dives to $-\\infty$. Testing one point on each side pins down both signs reliably.",
+        "Holes and asymptotes both come from canceled or surviving denominator factors, so factoring first is essential. In $(x - 1)/((x - 1)(x + 2))$ the shared factor leaves only a hole at $x = 1$, while the surviving factor $x + 2$ still forces an asymptote at $x = -2$. Simplifying before classifying prevents the common error of declaring an asymptote at every suspicious point."
       ],
       "formula": {
-        "heading": "KEY RELATION · Infinite limits and vertical asymptotes",
-        "tex": "$$\\lim_{x\\to 0^+}\\frac{1}{x}=+\\infty,\\qquad \\lim_{x\\to 0^-}\\frac{1}{x}=-\\infty,\\qquad \\lim_{x\\to 0}\\frac{1}{x^2}=+\\infty$$",
-        "note": "$x=a$ is a vertical asymptote when at least one one-sided limit at $a$ is $+\\infty$ or $-\\infty$; the sign follows the sign of the vanishing denominator on each side."
+        "heading": "KEY RELATION - vertical asymptote test",
+        "tex": "$$\\lim_{x \\to c^+} f(x) = \\pm\\infty \\Rightarrow x = c \\text{ is a vertical asymptote}$$",
+        "note": "c is the blow-up point; either one-sided infinite limit suffices to confirm the vertical line x = c as an asymptote."
       },
-      "figure": { "caption": "The hyperbola f(x) = 1/(x - 1) crowding its dashed vertical asymptote at x = 1, rising to positive infinity on the right and falling to negative infinity on the left." },
+      "figure": {
+        "caption": "The hyperbola 1/x with branches climbing to positive infinity on the right and diving on the left of x = 0."
+      },
       "example": {
-        "title": "Locating an asymptote and its signs",
-        "problem": "Find the vertical asymptote of $f(x)=\\frac{2x+3}{x-4}$ and determine the one-sided infinite limits there.",
+        "title": "Signs around an asymptote",
+        "problem": "Describe $\\lim_{x \\to 0^+} 1/x$ and $\\lim_{x \\to 0^-} 1/x$, and name the asymptote.",
         "steps": [
-          "The denominator vanishes at $x=4$ while the numerator equals $11$, so the line $x=4$ is a vertical asymptote.",
-          "From the right, try $x=4.01$: $f=\\frac{11.02}{0.01}=1102$, large and positive, so $\\lim_{x\\to 4^+}f(x)=+\\infty$.",
-          "From the left, try $x=3.99$: $f=\\frac{10.98}{-0.01}=-1098$, large and negative, so $\\lim_{x\\to 4^-}f(x)=-\\infty$."
+          "From the right, $x = 0.1, 0.01, 0.001$ give $10, 100, 1000$, growing toward $+\\infty$.",
+          "From the left, $x = -0.1, -0.01$ give $-10, -100$, diving toward $-\\infty$.",
+          "The two-sided limit does not exist, and $x = 0$ is a vertical asymptote."
         ],
-        "result": "Asymptote $x=4$; $+\\infty$ from the right, $-\\infty$ from the left."
+        "result": "Right limit $+\\infty$, left limit $-\\infty$, asymptote $x = 0$."
       },
       "checks": [
-        { "question": "For f(x) = 1/(x + 3), at what x-value is the vertical asymptote?", "answer": -3, "placeholder": "Enter a number" },
-        { "question": "On which side of x = 2 does 1/(x - 2) tend to positive infinity?", "answer": ["right", "right-hand", "right hand"], "placeholder": "Enter left or right" }
+        {
+          "question": "As x approaches 0, 1/x^2 at x=0.1, 0.01, 0.001 gives 100, 10000, 1000000. What power of 10 is the next value at x=0.0001?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What line is the graph of 1/x said to hug near x = 0?",
+          "answer": [
+            "asymptote",
+            "vertical asymptote"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: sliding the asymptote",
-        "description": "Move the pole position and the approach point to see the function explode to positive or negative infinity.",
-        "config": { "mode": "rational" },
+        "title": "Mini Experiment: signs near a pole",
+        "description": "Move the pole and flip the numerator sign to see each side blow up or down.",
+        "config": {
+          "mode": "rational"
+        },
         "sliders": [
-          { "key": "b", "label": "Pole shift (b)", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "" },
-          { "key": "x0", "label": "Approach point (x0)", "min": -3, "max": 3, "step": 0.25, "value": 1, "unit": "" }
+          {
+            "key": "b",
+            "label": "Pole position",
+            "min": -3,
+            "max": 3,
+            "step": 0.1,
+            "value": 0,
+            "unit": ""
+          },
+          {
+            "key": "a",
+            "label": "Numerator sign",
+            "min": -2,
+            "max": 2,
+            "step": 0.5,
+            "value": 1,
+            "unit": ""
+          }
         ]
       }
     },
     {
-      "title": "Continuity at a Point and on an Interval",
+      "title": "Limits at Infinity and Horizontal Asymptotes",
       "paragraphs": [
-        "A function is <strong>continuous</strong> at $a$ when its graph passes through $(a,f(a))$ with no break, hole, or jump. Precisely, three conditions must hold: $f(a)$ is defined, $\\lim_{x\\to a}f(x)$ exists, and the two are equal, $\\lim_{x\\to a}f(x)=f(a)$. Each condition can fail independently: $1/x$ at $0$ fails the first, $|x|/x$ at $0$ fails the second, and a function with a misplaced dot fails the third. Continuity is therefore the conjunction of definedness, convergence, and agreement.",
-        "Combinations of continuous functions stay continuous wherever they are defined. Sums, differences, products, quotients with nonzero denominator, roots of positive quantities, and compositions of continuous functions all preserve continuity. This is why every polynomial is continuous at every real number and why $\\sqrt{x^2+1}$, $e^{\\cos x}$, and $\\ln(x^2+2)$ are continuous on the whole line. In practice the theorem means you may evaluate limits of such expressions by direct substitution at any point in their domains.",
-        "Discontinuities come in three flavors, and naming them correctly matters. A <strong>removable discontinuity</strong> is an isolated hole that one redefined point would fill, as in $(x^2-1)/(x-1)$ at $x=1$. A <strong>jump discontinuity</strong> has unequal one-sided limits and a gap no single point can bridge, while an <strong>infinite discontinuity</strong> has a vertical asymptote with unbounded behavior on at least one side. Oscillating cases like $\\sin(1/x)$ at $0$ fit none of these and are called essential discontinuities."
+        "A <strong>limit at infinity</strong> asks where a function settles as $x$ grows huge, written $\\lim_{x \\to \\infty} f(x) = L$. Instead of zooming toward a point, you march the input out to $100$, $1000$, and beyond, watching whether outputs level off. The function $1/x$ evaluated at $10$, $100$, and $1000$ gives $0.1$, $0.01$, and $0.001$, clearly decaying toward zero from above.",
+        "For rational functions, only the highest-degree terms matter, so divide every term by the top power of $x$ and watch the rest vanish. When numerator and denominator share degree $n$, the limit is the ratio of leading coefficients; when the denominator leads, the limit is $0$; when the numerator leads, the values blow up. This <strong>dominant-term rule</strong> turns $(3x^2 + 5)/(2x^2 - 1)$ into $3/2$ in one glance.",
+        "A <strong>horizontal asymptote</strong> $y = L$ is the line the far branches approach, and a graph may cross it in the middle before settling down. The curve $y = (2x^2 - 8)/(x^2 + 1)$ starts below its asymptote $y = 2$ and rises through intermediate values toward it. End behavior is about the destination at the far edges, never about crossings along the way."
       ],
       "formula": {
-        "heading": "KEY RELATION · Continuity at a point",
-        "tex": "$$f\\text{ continuous at }a \\iff f(a)\\text{ defined, }\\lim_{x\\to a}f(x)\\text{ exists, and }\\lim_{x\\to a}f(x)=f(a)$$",
-        "note": "All three conditions must hold at $a$: the function value exists, the two-sided limit exists, and they are equal."
+        "heading": "KEY RELATION - dominant term rule",
+        "tex": "$$\\lim_{x \\to \\infty} \\frac{a_n x^n + \\cdots}{b_m x^m + \\cdots} = \\begin{cases} a_n/b_m & n = m \\\\ 0 & n < m \\end{cases}$$",
+        "note": "an and bm are leading coefficients with degrees n and m; when n is greater than m the magnitude grows without bound."
       },
-      "figure": { "caption": "Three discontinuity types side by side: a removable hole, a jump with unequal sides, and an infinite break at a vertical asymptote." },
+      "figure": {
+        "caption": "A rational curve settling toward the horizontal asymptote y = 1.5 as x runs far right and far left."
+      },
       "example": {
-        "title": "Repairing a removable discontinuity",
-        "problem": "Classify the discontinuity of $f(x)=\\frac{x^2-1}{x-1}$ at $x=1$, and state the single value that would make $f$ continuous there.",
+        "title": "End behavior by leading terms",
+        "problem": "Evaluate $\\lim_{x \\to \\infty} (3x^2 + 5x)/(2x^2 - 7)$.",
         "steps": [
-          "$f(1)$ is undefined since substitution gives $0/0$, so the first continuity condition fails at $x=1$.",
-          "For $x \\ne 1$, $f(x)=\\frac{(x-1)(x+1)}{x-1}=x+1$, so $\\lim_{x\\to 1}f(x)=2$ exists.",
-          "A hole with a finite limit is a removable discontinuity, and defining $f(1)=2$ fills it."
+          "Both degrees equal $2$, so divide top and bottom by $x^2$: $(3 + 5/x)/(2 - 7/x^2)$.",
+          "As $x \\to \\infty$, the terms $5/x$ and $7/x^2$ both tend to $0$.",
+          "The limit is the leading ratio $3/2 = 1.5$."
         ],
-        "result": "Removable discontinuity; set $f(1)=2$."
+        "result": "The limit equals $1.5$, so $y = 1.5$ is a horizontal asymptote."
       },
       "checks": [
-        { "question": "The function (x^2 - 25)/(x - 5) has a removable discontinuity at x = 5. What value of f(5) would repair it?", "answer": 10, "placeholder": "Enter a number" },
-        { "question": "Which discontinuity type has a vertical asymptote?", "answer": ["infinite", "infinite discontinuity"], "placeholder": "Enter a keyword" }
+        {
+          "question": "What is the limit as x approaches infinity of (4x^3 + 1)/(2x^3 - 5)?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What asymptote does a finite limit at infinity describe?",
+          "answer": [
+            "horizontal",
+            "horizontal asymptote"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Intermediate Value Theorem and Its Uses",
+      "title": "Continuity at a Point",
       "paragraphs": [
-        "Continuous functions cannot teleport from one height to another; they must pass through everything in between. The <strong>Intermediate Value Theorem</strong> states that if $f$ is continuous on $[a,b]$ and $N$ lies between $f(a)$ and $f(b)$, then some $c$ in $(a,b)$ satisfies $f(c)=N$. The theorem guarantees existence, not uniqueness: the graph may cross the level $N$ once or many times. Its only hypothesis is continuity, and every application begins by checking exactly that.",
-        "The most famous consequence is that sign changes force roots. If $f$ is continuous on $[a,b]$ with $f(a)<0<f(b)$, then the theorem with $N=0$ promises a zero $c$ in $(a,b)$. For example, $f(x)=x^3-x-2$ has $f(1)=-2$ and $f(2)=4$, so a root lies between $1$ and $2$ even though no formula was used. This existence proof underlies every numerical root finder: before computing a root, the Intermediate Value Theorem certifies that one is there to find.",
-        "Repeated halving turns the guarantee into an algorithm called <strong>bisection</strong>. Evaluate $f$ at the midpoint $m$ of $[a,b]$ and keep the half whose endpoints still straddle zero; each step halves the uncertainty interval. Starting from $[1,2]$ for $x^3-x-2$, the midpoint $1.5$ gives $f(1.5)=-0.125<0$, so the root lies in $[1.5,2]$, and the next midpoint $1.75$ narrows it to $[1.5,1.75]$. Ten bisections shrink any starting interval by a factor of $2^{10}=1024$, pinning the root with certainty."
+        "A function is <strong>continuous at</strong> $x = c$ when three things hold: $f(c)$ is defined, the limit $\\lim_{x \\to c} f(x)$ exists, and the two are equal. Intuitively the graph passes through the point with no jump, hole, or explosion, so you can trace it without lifting the pen. Polynomials, exponentials, sines, and cosines satisfy this everywhere, which is why substitution works for them.",
+        "Each failure mode of the three-part test names a <strong>discontinuity</strong> type. A missing or mismatched value with matching side limits is removable, like a single hole that one filled dot would repair. Mismatched side limits make a jump, while blow-up on a side makes an infinite discontinuity that no single dot can fix.",
+        "Continuity is exactly what licenses the familiar evaluation shortcuts, so checking it first keeps later calculus honest. The Intermediate Value Theorem, the Extreme Value Theorem, and differentiation all demand continuity as their entry ticket. Whenever a theorem misfires on a strange function, a broken continuity hypothesis is the prime suspect."
       ],
       "formula": {
-        "heading": "KEY RELATION · Intermediate Value Theorem",
-        "tex": "$$f\\text{ continuous on }[a,b],\\;N\\text{ between }f(a),f(b)\\Rightarrow\\exists\\,c\\in(a,b):\\;f(c)=N$$",
-        "note": "Continuity on the closed interval is essential; the conclusion is existence of at least one $c$, and with $N=0$ a sign change guarantees a root."
+        "heading": "KEY RELATION - continuity test",
+        "tex": "$$f \\text{ continuous at } c \\iff \\lim_{x \\to c} f(x) = f(c)$$",
+        "note": "The equality packs all three requirements: f(c) defined, the limit existing, and both agreeing at the point c."
       },
-      "figure": { "caption": "A curve rising from f(a) below zero to f(b) above zero crosses the level N = 0 at a root c, with nested bisection brackets closing in on c." },
+      "figure": {
+        "caption": "Three panels contrasting a hole, a jump, and a blow-up against a smooth continuous curve."
+      },
       "example": {
-        "title": "Certifying and trapping a root",
-        "problem": "Show that $g(x)=x^3-2x-5$ has a root in $[2,3]$ and perform two bisection steps to narrow it.",
+        "title": "Classifying a hole",
+        "problem": "Let $g(x) = (x^2 - 4)/(x - 2)$ for $x \\ne 2$ with $g(2) = 5$. Is $g$ continuous at $x = 2$?",
         "steps": [
-          "$g$ is a polynomial, hence continuous; $g(2)=8-4-5=-1<0$ and $g(3)=27-6-5=16>0$, so the Intermediate Value Theorem guarantees a root in $(2,3)$.",
-          "Midpoint $2.5$: $g(2.5)=15.625-5-5=5.625>0$, so the root lies in $[2,2.5]$.",
-          "Midpoint $2.25$: $g(2.25)=11.390625-4.5-5=1.890625>0$, so the root lies in $[2,2.25]$."
+          "Simplify for $x \\ne 2$: $(x - 2)(x + 2)/(x - 2) = x + 2$, so the limit as $x \\to 2$ is $4$.",
+          "The defined value is $g(2) = 5$, which differs from the limit $4$.",
+          "One part of the test fails, so $g$ is discontinuous at $2$ with a removable hole."
         ],
-        "result": "Root exists by the Intermediate Value Theorem; after two bisections it lies in $[2,2.25]$."
+        "result": "Discontinuous at $x = 2$; changing $g(2)$ to $4$ would remove it."
       },
       "checks": [
-        { "question": "For h(x) = x^3 - 7 with h(1) = -6 and h(2) = 1, one bisection step from [1,2] leaves what bracketing width?", "answer": 0.5, "placeholder": "Enter a number" },
-        { "question": "What numerical method repeatedly halves a root-bracketing interval?", "answer": ["bisection", "bisection method"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A function has limit 7 at x=1 and f(1)=7. A second has limit 7 but f(1)=9. How many of the two are continuous at x=1?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What discontinuity can be fixed by redefining a single function value?",
+          "answer": [
+            "removable",
+            "removable discontinuity"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: trapping a root",
-        "description": "Adjust the cubic coefficients and watch the guaranteed root move while the sign change at the endpoints persists.",
-        "config": { "mode": "cubic" },
+        "title": "Mini Experiment: fill the hole",
+        "description": "Move the defined dot onto the approaching height and watch continuity switch on.",
+        "config": {
+          "mode": "quadratic"
+        },
         "sliders": [
-          { "key": "a", "label": "Quadratic coefficient (a)", "min": -3, "max": 3, "step": 0.5, "value": -1, "unit": "" },
-          { "key": "c", "label": "Constant term (c)", "min": -5, "max": 5, "step": 0.5, "value": 0, "unit": "" }
+          {
+            "key": "a",
+            "label": "Curve bend",
+            "min": -2,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "c",
+            "label": "Dot height",
+            "min": -4,
+            "max": 4,
+            "step": 0.5,
+            "value": 5,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Continuity on Intervals and the IVT",
+      "paragraphs": [
+        "Continuity at every point of an interval means the graph is one unbroken stroke across that whole stretch, with no exceptions hiding inside. On a closed interval $[a, b]$ this unbroken character buys two powerful guarantees: the function attains a maximum and a minimum, and it hits every intermediate height. Engineers lean on this when a sensor reading must pass through every value between two measurements.",
+        "The <strong>Intermediate Value Theorem</strong> states that if $f$ is continuous on $[a, b]$ and $N$ lies between $f(a)$ and $f(b)$, then some $c$ in $(a, b)$ satisfies $f(c) = N$. The theorem promises existence without naming the location, which is why root-finding algorithms pair it with bisection to trap the point. Its only price is genuine continuity on the full closed interval.",
+        "Discontinuous functions expose exactly why the hypothesis matters: a jump can skip straight over $N$ so no $c$ exists. The sign-change shortcut follows immediately: if continuous $f$ satisfies $f(a) < 0 < f(b)$, some root lies between $a$ and $b$. Checking $f(1) = -1$ and $f(2) = 4$ for $f(x) = x^3 - x - 1$ therefore guarantees a root in $(1, 2)$ before any solving begins. Bisection then narrows the bracket efficiently: checking the midpoint 1.5 gives a positive value, so the root must hide in the left half between 1 and 1.5."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - intermediate value theorem",
+        "tex": "$$f \\text{ continuous on } [a,b],\\ N \\text{ between } f(a), f(b) \\Rightarrow f(c) = N$$",
+        "note": "N is any value between the endpoint outputs, and c is some guaranteed interior point; continuity on the whole closed interval is required."
+      },
+      "figure": {
+        "caption": "A continuous curve from (a, f(a)) to (b, f(b)) crossing the horizontal line N at an interior point c."
+      },
+      "example": {
+        "title": "Locating a root with the IVT",
+        "problem": "Show $f(x) = x^3 - x - 1$ has a root between $x = 1$ and $x = 2$.",
+        "steps": [
+          "Polynomials are continuous everywhere, so $f$ is continuous on $[1, 2]$.",
+          "Evaluate endpoints: $f(1) = 1 - 1 - 1 = -1$ and $f(2) = 8 - 2 - 1 = 5$.",
+          "Since $0$ lies between $-1$ and $5$, the IVT gives some $c$ in $(1, 2)$ with $f(c) = 0$."
+        ],
+        "result": "A root exists in $(1, 2)$; bisection later pins it near $x = 1.325$."
+      },
+      "checks": [
+        {
+          "question": "f is continuous on [0,2] with f(0)=-3 and f(2)=5. How many values of c with f(c)=0 does the IVT guarantee at minimum?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What theorem guarantees an interior point hitting every intermediate height?",
+          "answer": [
+            "intermediate value theorem",
+            "ivt"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Classic Limits and Putting It Together",
+      "paragraphs": [
+        "Two landmark limits repay memorization because they unlock entire families of later calculus: $\\lim_{x \\to 0}(\\sin x)/x = 1$ and $\\lim_{x \\to 0}(1 - \\cos x)/x = 0$. The sine result says tiny angles measured in radians nearly equal their sines, with the ratio squeezing to $1$ from below. Every derivative of a trigonometric function flows downstream from these two facts.",
+        "The <strong>squeeze theorem</strong> proves such limits by trapping a function between two others that share one destination: if $g(x) \\le f(x) \\le h(x)$ near $c$ and both guards tend to $L$, then $f$ must tend to $L$ as well. Geometrically the middle curve has nowhere to escape as its neighbors pinch together. The sine limit itself is proved by squeezing $(\\sin x)/x$ between $\\cos x$ and $1$.",
+        "A full limit investigation now runs as a checklist: try substitution, factor a $0/0$ form, compare one-sided limits at breaks, test infinite behavior at poles, and compare degrees at infinity. Each chapter of this lesson added one tool, and continuity plus the IVT showed why the answers matter. With this kit you can dissect piecewise models, asymptotes, and existence questions on sight."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - squeeze theorem",
+        "tex": "$$g(x) \\le f(x) \\le h(x),\\ \\lim g = \\lim h = L \\Rightarrow \\lim f = L$$",
+        "note": "All limits are taken as x approaches c with f trapped between g and h near c; the shared guard limit L forces f to the same value."
+      },
+      "figure": {
+        "caption": "The squeeze picture with sin x over x trapped between cos x and 1 near zero, plus a flowchart of limit strategies."
+      },
+      "example": {
+        "title": "Squeezing an oscillation",
+        "problem": "Evaluate $\\lim_{x \\to 0} x^2 \\sin(1/x)$.",
+        "steps": [
+          "Bound the oscillation: $-1 \\le \\sin(1/x) \\le 1$ for all $x \\ne 0$.",
+          "Multiply by $x^2 \\ge 0$: $-x^2 \\le x^2\\sin(1/x) \\le x^2$.",
+          "Both guards tend to $0$, so the squeeze theorem gives limit $0$."
+        ],
+        "result": "The limit equals $0$."
+      },
+      "checks": [
+        {
+          "question": "If -x^2 <= f(x) <= x^2 near 0, what is the limit of f at 0 by squeeze?",
+          "answer": 0,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What theorem traps a function between two guards sharing one limit?",
+          "answer": [
+            "squeeze theorem",
+            "squeeze",
+            "sandwich"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: squeeze to zero",
+        "description": "Shrink the envelope amplitude and watch the trapped oscillation flatten toward zero.",
+        "config": {
+          "mode": "sin"
+        },
+        "sliders": [
+          {
+            "key": "a",
+            "label": "Envelope size",
+            "min": 0.1,
+            "max": 3,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "b",
+            "label": "Frequency",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": ""
+          }
         ]
       }
     }

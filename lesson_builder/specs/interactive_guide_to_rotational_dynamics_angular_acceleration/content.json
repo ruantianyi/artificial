@@ -1,0 +1,483 @@
+{
+  "slug": "interactive_guide_to_rotational_dynamics_angular_acceleration",
+  "title": "Rotational Dynamics and Angular Acceleration",
+  "subtitle": "Master torque, inertia, spin-up, energy, and angular momentum so you can predict and design any rotating machine.",
+  "heroLead": "The Spin of",
+  "overview": "From figure skaters to flywheels, this lesson builds rotation fluency step by step. You will compute torques, compare inertias, spin up disks, bank rotational energy, and conserve angular momentum like a working dynamics engineer.",
+  "sim": {
+    "type": "rotation",
+    "title": "Torque and Spin Laboratory",
+    "description": "Apply torque to disks of different inertia and watch angular acceleration respond.",
+    "config": {
+      "mode": "disk"
+    },
+    "sliders": [
+      {
+        "key": "torque",
+        "label": "Torque",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.5,
+        "value": 2,
+        "unit": "N m"
+      },
+      {
+        "key": "inertia",
+        "label": "Inertia",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "value": 0.5,
+        "unit": "kg m2"
+      },
+      {
+        "key": "radius",
+        "label": "Radius",
+        "min": 0.1,
+        "max": 1,
+        "step": 0.05,
+        "value": 0.5,
+        "unit": "m"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Angular Kinematics: Describing Spin",
+      "paragraphs": [
+        "<strong>Angular kinematics</strong> describes rotation with the same logic as straight-line motion, replacing position with angle $\\theta$, velocity with $\\omega = d\\theta/dt$, and acceleration with $\\alpha = d\\omega/dt$. One full revolution equals $2\\pi$ radians, so a wheel spinning at $10$ revolutions per second carries $\\omega \\approx 62.8\\,\\text{rad/s}$. Radians are dimensionless by design, which lets arc length collapse to the elegant $s = r\\theta$ without conversion factors.",
+        "Constant angular acceleration obeys mirror images of the linear equations: $\\omega = \\omega_0 + \\alpha t$ and $\\theta = \\omega_0 t + \\tfrac{1}{2}\\alpha t^2$. A flywheel spooling from rest at $4\\,\\text{rad/s}^2$ reaches $20\\,\\text{rad/s}$ after five seconds, sweeping $50$ radians along the way. Every point on a rigid body shares one $\\omega$, while tangential speed $v_t = r\\omega$ and centripetal acceleration $a_c = r\\omega^2$ grow with distance from the axle.",
+        "Direction matters as much as magnitude: counterclockwise spin points out of the page by the right-hand rule, and clockwise points in. Mixing revolutions, degrees, and radians is the classic trap, so convert everything to radians before substituting into any formula. Mastering this vocabulary turns gears, turbines, and orbits into readable dials rather than blurs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 rotational kinematics",
+        "tex": "$$\\omega = \\omega_0 + \\alpha t \\quad\\text{and}\\quad v_t = r\\omega$$",
+        "note": "omega is angular velocity in rad/s, alpha angular acceleration in rad/s^2, t time in s, vt tangential speed, and r radius in meters."
+      },
+      "figure": {
+        "caption": "A spinning disk with angle, angular-velocity, and tangential-velocity arrows plus a constant-acceleration spin-up graph."
+      },
+      "example": {
+        "title": "Spinning up a flywheel",
+        "problem": "A flywheel starts from rest with $\\alpha = 4.0\\,\\text{rad/s}^2$. Find $\\omega$ and the angle swept after $5.0\\,\\text{s}$.",
+        "steps": [
+          "Angular speed: $\\omega = 0 + (4.0)(5.0) = 20\\,\\text{rad/s}$.",
+          "Angle: $\\theta = \\tfrac{1}{2}(4.0)(5.0)^2 = 50\\,\\text{rad}$.",
+          "In revolutions that is $50/2\\pi = 7.96$ turns."
+        ],
+        "result": "$\\omega = 20\\,\\text{rad/s}$ and $\\theta = 50\\,\\text{rad}$."
+      },
+      "checks": [
+        {
+          "question": "A wheel spins at 3 revolutions per second. What is its angular velocity in rad/s to one decimal?",
+          "answer": 18.8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What quantity equals r times omega for a point on a spinning rigid body?",
+          "answer": [
+            "tangential velocity",
+            "tangential speed"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Torque: The Twist That Spins Things",
+      "paragraphs": [
+        "<strong>Torque</strong> $\\tau = rF\\sin\\phi$ is the rotational counterpart of force, measuring how hard a push twists an object about a pivot. Only the lever arm $r$ and the perpendicular component of force count: pushing straight into a hinge wastes all effort, while pushing at right angles a meter out multiplies modest strength into real turning power. Doors place handles far from hinges precisely to maximize this product.",
+        "The angle $\\phi$ between the position vector and the force decides everything, reaching full effect at $90^\\circ$ and vanishing at $0^\\circ$ or $180^\\circ$. A $40\\,\\text{N}$ push $0.25\\,\\text{m}$ from a bolt at right angles delivers $10\\,\\text{N}\\cdot\\text{m}$ of torque, while the same push at $30^\\circ$ delivers only half. Wrenches, pedals, and steering wheels are all torque amplifiers shaped by this sine factor.",
+        "Torque is a vector pointing along the rotation axis, with sign conventions tracking clockwise against counterclockwise. Net torque, not net force, determines angular acceleration, so two equal opposing forces offset from center form a <strong>couple</strong> that spins without translating. Seeing every twist as $r$ cross $F$ makes static balance and engine ratings equally transparent."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 torque magnitude",
+        "tex": "$$\\tau = rF\\sin\\phi$$",
+        "note": "tau is torque in N m, r the lever arm in meters, F the applied force in newtons, and phi the angle between them."
+      },
+      "figure": {
+        "caption": "A wrench on a bolt showing lever arm, force angle, and the torque-direction arrow along the axis."
+      },
+      "example": {
+        "title": "Loosening a bolt",
+        "problem": "A $0.30\\,\\text{m}$ wrench receives a $60\\,\\text{N}$ force at $90^\\circ$. Find the torque.",
+        "steps": [
+          "Apply $\\tau = rF\\sin\\phi = (0.30)(60)(1)$.",
+          "Multiplying gives $\\tau = 18\\,\\text{N}\\cdot\\text{m}$.",
+          "At $30^\\circ$ it would be only $9.0\\,\\text{N}\\cdot\\text{m}$."
+        ],
+        "result": "$\\tau = 18\\,\\text{N}\\cdot\\text{m}$."
+      },
+      "checks": [
+        {
+          "question": "A 0.50 m wrench gets a perpendicular push of 80 N. What is the torque in N m?",
+          "answer": 40,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word term names a pair of equal opposite offset forces producing pure rotation?",
+          "answer": [
+            "force couple",
+            "couple"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: leverage wins",
+        "description": "Lengthen the wrench or tilt the force to feel torque change.",
+        "config": {
+          "mode": "disk"
+        },
+        "sliders": [
+          {
+            "key": "torque",
+            "label": "Torque",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.5,
+            "value": 4,
+            "unit": "N m"
+          },
+          {
+            "key": "radius",
+            "label": "Lever arm",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "m"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Moment of Inertia: Mass Distribution Matters",
+      "paragraphs": [
+        "<strong>Moment of inertia</strong> $I = \\sum mr^2$ measures how mass placement resists angular acceleration, playing the role mass plays for linear motion. Mass near the axle barely counts because $r^2$ is tiny, while rim mass dominates the sum. A hoop and a disk of equal mass and radius therefore spin up differently: the hoop, with all mass at $R$, carries $I = MR^2$, double the solid disk value of $\\tfrac{1}{2}MR^2$.",
+        "Standard shapes have tabulated formulas: rods about the center give $\\tfrac{1}{12}ML^2$, spheres give $\\tfrac{2}{5}MR^2$, and point masses simply contribute $mr^2$ each. The <strong>parallel-axis theorem</strong> $I = I_{cm} + Md^2$ shifts any center-of-mass value to a new pivot a distance $d$ away. Gymnasts tuck to shrink $I$ and spin faster, then extend to slow down for landing.",
+        "Flywheels deliberately pile mass at the rim to bank maximum energy per kilogram, while drill shafts hollow out to shed inertia and accelerate quickly. Because $r$ is squared, moving mass twice as far out quadruples its rotational stubbornness. Reading any spinning device starts with asking where its mass sits, since that distribution fixes $I$ and everything downstream."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 moment of inertia",
+        "tex": "$$I = \\sum mr^2 \\quad\\text{and}\\quad I = I_{cm} + Md^2$$",
+        "note": "I is moment of inertia in kg m^2, m each mass element, r its axle distance, and d the shift in the parallel-axis theorem."
+      },
+      "figure": {
+        "caption": "Hoop-versus-disk mass distributions with I formulas and a parallel-axis shift diagram."
+      },
+      "example": {
+        "title": "Hoop versus disk",
+        "problem": "A $2.0\\,\\text{kg}$ hoop and disk each have $R = 0.30\\,\\text{m}$. Compare their moments of inertia.",
+        "steps": [
+          "Hoop: $I = MR^2 = (2.0)(0.09) = 0.18\\,\\text{kg}\\cdot\\text{m}^2$.",
+          "Disk: $I = \\tfrac{1}{2}MR^2 = 0.090\\,\\text{kg}\\cdot\\text{m}^2$.",
+          "The hoop resists angular acceleration twice as strongly."
+        ],
+        "result": "$I_{hoop} = 0.18$ and $I_{disk} = 0.090\\,\\text{kg}\\cdot\\text{m}^2$."
+      },
+      "checks": [
+        {
+          "question": "A 3.0 kg hoop of radius 0.40 m has what moment of inertia in kg m^2?",
+          "answer": 0.48,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What theorem shifts I from the center of mass to a parallel pivot?",
+          "answer": [
+            "parallel axis theorem",
+            "parallel-axis theorem"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Newton's Second Law for Rotation",
+      "paragraphs": [
+        "<strong>Newton's second law for rotation</strong>, $\\tau_{net} = I\\alpha$, turns torque into angular acceleration exactly as $F = ma$ turns force into linear acceleration. A given torque spins a low-inertia rotor furiously and a massive flywheel lazily, which is why starters gear down to multiply torque. Static equilibrium demands both $F_{net} = 0$ and $\\tau_{net} = 0$, balancing pushes and twists independently.",
+        "Atwood-style problems with massive pulleys show the law in action: the hanging masses accelerate slower because part of the torque feeds the pulley spin. Solving requires three equations, one linear per mass plus $\\tau = I\\alpha$ for the pulley, tied by $a = r\\alpha$. Heavy pulleys visibly brake the fall, a prediction students verify with a single photogate.",
+        "The skater effect is the same law with changing $I$: pulling arms in halves the moment of inertia and doubles the spin rate when no external torque acts, but initiating that spin needed torque first. Distinguishing torque-driven spin-up from torque-free redistribution prevents the most common rotation errors. Whenever angular speed changes, hunt for the net torque responsible."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 rotational second law",
+        "tex": "$$\\tau_{net} = I\\alpha$$",
+        "note": "tau_net is net torque in N m, I moment of inertia in kg m^2, and alpha angular acceleration in rad/s^2."
+      },
+      "figure": {
+        "caption": "An Atwood machine with a massive pulley showing tensions, torque, and the coupled linear-angular equations."
+      },
+      "example": {
+        "title": "Spinning up a disk",
+        "problem": "A $\\tau_{net} = 6.0\\,\\text{N}\\cdot\\text{m}$ acts on a disk with $I = 1.5\\,\\text{kg}\\cdot\\text{m}^2$. Find $\\alpha$.",
+        "steps": [
+          "Apply $\\alpha = \\tau_{net}/I = 6.0/1.5$.",
+          "Dividing gives $\\alpha = 4.0\\,\\text{rad/s}^2$.",
+          "After $3.0\\,\\text{s}$ from rest, $\\omega = 12\\,\\text{rad/s}$."
+        ],
+        "result": "$\\alpha = 4.0\\,\\text{rad/s}^2$."
+      },
+      "checks": [
+        {
+          "question": "Net torque 12 N m acts on I = 3.0 kg m^2. What is alpha in rad/s^2?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "For full static equilibrium both net force and net what must vanish?",
+          "answer": [
+            "torque"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: torque versus inertia race",
+        "description": "Raise torque or inertia to watch angular acceleration respond.",
+        "config": {
+          "mode": "disk"
+        },
+        "sliders": [
+          {
+            "key": "torque",
+            "label": "Torque",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.5,
+            "value": 4,
+            "unit": "N m"
+          },
+          {
+            "key": "inertia",
+            "label": "Inertia",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "kg m2"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rotational Kinetic Energy and Work",
+      "paragraphs": [
+        "Every spinning part stores <strong>rotational kinetic energy</strong> $K = \\tfrac{1}{2}I\\omega^2$, the angular twin of $\\tfrac{1}{2}mv^2$. A $1.5\\,\\text{kg}\\cdot\\text{m}^2$ flywheel at $20\\,\\text{rad/s}$ banks $300\\,\\text{J}$, enough to smooth engine pulses or power a toy sprint. Because $\\omega$ is squared, doubling spin quadruples stored energy, which makes overspeed failures violently expensive. Flywheels on buses exploit this scaling directly: halving the spin speed drains three quarters of the stored energy, so operators keep rotors spinning fast between stops.",
+        "<strong>Rotational work</strong> $W = \\tau\\theta$ flows through the angle turned, paralleling $W = Fx$ for straight pushes. Motors are rated by power $P = \\tau\\omega$, so a drill delivering $10\\,\\text{N}\\cdot\\text{m}$ at $30\\,\\text{rad/s}$ outputs $300\\,\\text{W}$. Gears trade torque for speed while conserving this power, letting small fast motors drive large slow loads. Holding that drill torque through half a revolution, about 3.14 radians, performs roughly 31 joules of work, enough to lift a three-kilogram toolbox one meter.",
+        "Flywheel buses, potter's wheels, and pumped-storage systems all bank energy as spin and withdraw it later with modest losses. Rolling objects split energy between translation and rotation, which is why the work-energy route solves ramp races faster than force analysis. Tracking where rotational work enters and kinetic energy pools turns machines into auditable energy accounts."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 rotational energy",
+        "tex": "$$K = \\tfrac{1}{2}I\\omega^2 \\quad\\text{and}\\quad P = \\tau\\omega$$",
+        "note": "K is rotational kinetic energy in joules, I moment of inertia, omega angular speed, P power in watts, and tau torque."
+      },
+      "figure": {
+        "caption": "A flywheel energy bank with K bars at two speeds plus a power-versus-torque curve."
+      },
+      "example": {
+        "title": "Flywheel storage",
+        "problem": "A flywheel has $I = 2.0\\,\\text{kg}\\cdot\\text{m}^2$ and spins at $30\\,\\text{rad/s}$. Find its stored energy.",
+        "steps": [
+          "Apply $K = \\tfrac{1}{2}(2.0)(30)^2$.",
+          "Squaring gives $900$, times $1.0$ equals $900\\,\\text{J}$.",
+          "Doubling speed would quadruple this to $3600\\,\\text{J}$."
+        ],
+        "result": "$K = 900\\,\\text{J}$."
+      },
+      "checks": [
+        {
+          "question": "A rotor has I = 0.80 kg m^2 and omega = 10 rad/s. What is its rotational KE in joules?",
+          "answer": 40,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What quantity equals torque times angular velocity and is measured in watts?",
+          "answer": [
+            "power"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Angular Momentum and Its Conservation",
+      "paragraphs": [
+        "<strong>Angular momentum</strong> $L = I\\omega$ quantifies rotational motion the way $p = mv$ quantifies linear motion, with units of $\\text{kg}\\cdot\\text{m}^2/\\text{s}$. A gyroscope's large $L$ resists tipping because changing its direction demands torque over time. Point particles carry $L = rmv\\sin\\phi$ about any reference point, so orbiting planets and swirling pucks obey the same ledger. A classroom gyroscope with a tiny moment of inertia still spins at hundreds of radians per second, building a stabilizing momentum comparable to a slowly turning bicycle wheel.",
+        "With no external torque, angular momentum is <strong>conserved</strong>: $I_i\\omega_i = I_f\\omega_f$. The tucking skater, collapsing stellar core, and turning diver all trade $I$ against $\\omega$ while $L$ stays fixed. Because kinetic energy scales as $L^2/2I$, shrinking $I$ while conserving $L$ actually demands work, which muscles and gravity supply. An Olympic skater pulling her arms in may halve her moment of inertia and double her spin rate, with the extra kinetic energy coming from the work her muscles do while pulling inward.",
+        "Torques change $L$ through $\\tau_{net} = dL/dt$, the angular impulse-momentum theorem behind helicopter tail rotors and reaction wheels. Satellites rotate themselves without thrusters by spinning internal wheels the opposite way, keeping total $L$ at zero. Conservation plus torque accounting predicts every spin-up, wobble, and stabilization maneuver in aerospace design. Designers size these wheels by matching stored momentum to the torque-time impulse required: a one-newton-meter torque held for ten seconds demands ten units of angular momentum."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 angular momentum",
+        "tex": "$$L = I\\omega \\quad\\text{and}\\quad \\tau_{net} = \\tfrac{dL}{dt}$$",
+        "note": "L is angular momentum, I moment of inertia, omega angular speed, and tau_net the torque that changes L over time."
+      },
+      "figure": {
+        "caption": "A tucking skater with wide and tucked poses showing I shrinking and omega doubling at constant L."
+      },
+      "example": {
+        "title": "The skater speeds up",
+        "problem": "A skater spins at $3.0\\,\\text{rad/s}$ with $I_i = 4.0\\,\\text{kg}\\cdot\\text{m}^2$, then tucks to $I_f = 1.6\\,\\text{kg}\\cdot\\text{m}^2$. Find the new spin.",
+        "steps": [
+          "Conserve L: $\\omega_f = I_i\\omega_i/I_f = (4.0)(3.0)/1.6$.",
+          "The numerator is $12$, so $\\omega_f = 7.5\\,\\text{rad/s}$.",
+          "Kinetic energy rises, supplied by the skater's muscles."
+        ],
+        "result": "$\\omega_f = 7.5\\,\\text{rad/s}$."
+      },
+      "checks": [
+        {
+          "question": "A rotor has I = 2.5 kg m^2 spinning at 8 rad/s. What is L in kg m^2/s?",
+          "answer": 20,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "In the absence of external torque, what quantity about spin is conserved?",
+          "answer": [
+            "angular momentum"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: skater spin conservation",
+        "description": "Shrink the inertia to watch spin rate climb at constant L.",
+        "config": {
+          "mode": "skater"
+        },
+        "sliders": [
+          {
+            "key": "inertia",
+            "label": "Inertia",
+            "min": 0.2,
+            "max": 4,
+            "step": 0.2,
+            "value": 2,
+            "unit": "kg m2"
+          },
+          {
+            "key": "torque",
+            "label": "Torque",
+            "min": 0,
+            "max": 4,
+            "step": 0.2,
+            "value": 0,
+            "unit": "N m"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rolling Without Slipping",
+      "paragraphs": [
+        "<strong>Rolling without slipping</strong> couples translation and rotation through $v_{cm} = R\\omega$, the no-slip condition that makes the contact point instantaneously at rest. A bicycle wheel rolling at $4\\,\\text{m/s}$ with $R = 0.35\\,\\text{m}$ spins near $11.4\\,\\text{rad/s}$, while its top point flashes past at $8\\,\\text{m/s}$. This constraint converts hill height directly into a fixed split of translational and rotational energy.",
+        "The race down a ramp reveals inertia: a solid disk beats a hoop because less energy parks in spin. Total kinetic energy $K = \\tfrac{1}{2}mv_{cm}^2 + \\tfrac{1}{2}I_{cm}\\omega^2$ with $v_{cm} = R\\omega$ predicts the disk reaches $\\sqrt{4gh/3}$ while the hoop manages only $\\sqrt{gh}$. Mass and radius cancel entirely, so shape alone decides the winner on any ramp.",
+        "Static friction enables rolling but does no work, since the contact point never slides; it simply enforces the spin rate. Rolling with slipping breaks $v = R\\omega$ and burns energy as heat until grip catches up. Bowling releases, car launches, and Yo-Yo tricks all hinge on this boundary between grip and skid."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 rolling constraint",
+        "tex": "$$v_{cm} = R\\omega \\quad\\text{and}\\quad K = \\tfrac{1}{2}mv_{cm}^2 + \\tfrac{1}{2}I_{cm}\\omega^2$$",
+        "note": "vcm is center-of-mass speed, R rolling radius, omega spin rate, and the energies sum translation plus rotation."
+      },
+      "figure": {
+        "caption": "A rolling wheel with velocity arrows at hub, top, and contact point plus a disk-versus-hoop ramp race."
+      },
+      "example": {
+        "title": "Rolling wheel speed",
+        "problem": "A $0.35\\,\\text{m}$ wheel rolls without slipping at $v_{cm} = 4.0\\,\\text{m/s}$. Find $\\omega$ and the top-point speed.",
+        "steps": [
+          "No-slip: $\\omega = v_{cm}/R = 4.0/0.35 = 11.4\\,\\text{rad/s}$.",
+          "The top adds translation and tangential speeds: $4.0 + 4.0 = 8.0\\,\\text{m/s}$.",
+          "The contact point has zero velocity instantaneously."
+        ],
+        "result": "$\\omega = 11.4\\,\\text{rad/s}$ and $v_{top} = 8.0\\,\\text{m/s}$."
+      },
+      "checks": [
+        {
+          "question": "A 0.50 m wheel rolls without slipping at 3.0 m/s. What is omega in rad/s?",
+          "answer": 6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "For rolling without slipping, the contact point has what instantaneous velocity?",
+          "answer": [
+            "zero"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Rotation Problem-Solving Strategy",
+      "paragraphs": [
+        "Expert rotation solvers open by fixing the axis and listing every torque about it, because a missed lever arm corrupts the entire dynamics. Sketch the body, mark pivots, draw each force at its point of application, and compute $\\tau = rF\\sin\\phi$ with careful signs. Then write $\\tau_{net} = I\\alpha$ alongside $F_{net} = ma$ whenever translation couples in.",
+        "Energy shortcuts bypass messy angular accelerations: $W_{rot} = \\tau\\theta$ and $K = \\tfrac{1}{2}I\\omega^2$ connect ramps, drops, and spin-ups in a few lines. Conservation of $L$ handles every torque-free redistribution, from skaters to neutron stars, while $v = R\\omega$ collapses rolling problems. Choosing dynamics for time-dependent pushes and energy or momentum for state-to-state questions halves the algebra.",
+        "Finally, audit with units of radians, extreme cases, and shape intuition: hoops lag disks downhill, long wrenches win, and $\\alpha$ must vanish when $\\tau_{net}$ does. Dimensional checks catch degree-radian mix-ups before they propagate into power ratings. This axis-first, torque-ledger, regime-check routine is the professional habit the final mixed problems drill."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 rotation toolbox",
+        "tex": "$$\\tau_{net} = I\\alpha \\quad\\;\\; W = \\tau\\theta \\quad\\;\\; L = I\\omega$$",
+        "note": "The three workhorses: dynamics via torque and alpha, work through angle theta, and angular momentum L for torque-free changes."
+      },
+      "figure": {
+        "caption": "A rotation decision flowchart: axis, torque ledger, dynamics versus energy versus momentum routes."
+      },
+      "example": {
+        "title": "Mixed rotation audit",
+        "problem": "A $10\\,\\text{N}$ force at $90^\\circ$ on a $0.40\\,\\text{m}$ lever spins $I = 2.0\\,\\text{kg}\\cdot\\text{m}^2$. Find $\\alpha$ and the work over $3.0$ turns.",
+        "steps": [
+          "Torque: $\\tau = (10)(0.40) = 4.0\\,\\text{N}\\cdot\\text{m}$.",
+          "$\\alpha = 4.0/2.0 = 2.0\\,\\text{rad/s}^2$.",
+          "Angle $\\theta = 3(2\\pi) = 18.8\\,\\text{rad}$, so $W = 75.4\\,\\text{J}$."
+        ],
+        "result": "$\\alpha = 2.0\\,\\text{rad/s}^2$ and $W = 75.4\\,\\text{J}$."
+      },
+      "checks": [
+        {
+          "question": "Torque 4.0 N m on I = 2.0 kg m^2 gives what alpha in rad/s^2?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What condition links v and omega for rolling without slipping?",
+          "answer": [
+            "no slip",
+            "no-slip",
+            "rolling constraint"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: full rotation bench",
+        "description": "Combine torque, inertia, and radius to design a target spin.",
+        "config": {
+          "mode": "rolling"
+        },
+        "sliders": [
+          {
+            "key": "torque",
+            "label": "Torque",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.5,
+            "value": 4,
+            "unit": "N m"
+          },
+          {
+            "key": "radius",
+            "label": "Radius",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "m"
+          }
+        ]
+      }
+    }
+  ]
+}

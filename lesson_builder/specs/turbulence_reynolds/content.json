@@ -1,222 +1,282 @@
 {
   "slug": "turbulence_reynolds",
   "title": "Turbulence & Reynolds Number",
-  "subtitle": "Master the Reynolds number, predict when smooth laminar flow breaks into turbulence, and see how boundary layers, the drag crisis, and the energy cascade shape flight, pipelines, and weather.",
-  "heroLead": "Inside the World of",
-  "overview": "From dye streaks in glass pipes to the minus-five-thirds law, this lesson explains the Reynolds number, the laminar-turbulent transition, boundary layers, the drag crisis, and the turbulent energy cascade, with simulators, worked examples, and engineering applications throughout.",
+  "subtitle": "Predict laminar-to-turbulent transitions, boundary-layer separation, and the drag crisis with the Reynolds number.",
+  "heroLead": "The Physics of",
+  "overview": "From smoke rising off a candle to airflow over a wing, this lesson turns the Reynolds number into a prediction tool. You will classify regimes, trace boundary layers, explain the drag crisis, and follow the turbulent energy cascade down to heat.",
   "sim": {
     "type": "fluid",
-    "title": "Transition Lab: Laminar Versus Turbulent Pipe Flow",
-    "description": "Change the flow speed, fluid density, and pipe diameter to cross the critical Reynolds number and watch the flow switch regimes.",
+    "title": "Reynolds Lab: Crossing Into Turbulence",
+    "description": "Raise the flow speed and change the density to push the Reynolds number across the transition threshold.",
     "config": { "mode": "pipe" },
     "sliders": [
-      { "key": "speed", "label": "Flow speed (v)", "min": 0.05, "max": 5, "step": 0.05, "value": 0.5, "unit": "m/s" },
-      { "key": "density", "label": "Fluid density (rho)", "min": 1, "max": 1500, "step": 10, "value": 1000, "unit": "kg/m3" },
-      { "key": "depth", "label": "Pipe diameter (D)", "min": 0.01, "max": 0.2, "step": 0.01, "value": 0.05, "unit": "m" }
+      { "key": "speed", "label": "Flow speed", "min": 0.1, "max": 10, "step": 0.1, "value": 2, "unit": "m/s" },
+      { "key": "density", "label": "Fluid density", "min": 1, "max": 2000, "step": 10, "value": 1000, "unit": "kg/m³" },
+      { "key": "areaRatio", "label": "Scale ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" }
     ]
   },
   "chapters": [
     {
-      "title": "Inertia Versus Viscosity: The Reynolds Number",
+      "title": "The Reynolds Number",
       "paragraphs": [
-        "In 1883 Osborne Reynolds injected a thin streak of dye into water flowing through a glass pipe and watched two completely different behaviors. At low speed the dye drew a straight sharp line down the center, each fluid layer sliding smoothly past its neighbors. Above a critical speed the streak suddenly broke into swirling eddies that mixed dye across the whole pipe. Reynolds had discovered that flow pattern is not set by speed alone, but by a competition between inertia and viscosity.",
-        "The <strong>Reynolds number</strong> quantifies that competition as the ratio of inertial to viscous forces, $Re = \\rho v L / \\mu$, where $\\rho$ is density, $v$ a characteristic speed, $L$ a characteristic length, and $\\mu$ the dynamic viscosity. Using the kinematic viscosity $\\nu = \\mu/\\rho$, the same ratio reads $Re = vL/\\nu$, which is often more convenient because handbooks tabulate $\\nu$ directly. Low $Re$ means viscosity dominates and disturbances are damped out, while high $Re$ means inertia dominates and tiny disturbances can grow into turbulence.",
-        "Because every unit cancels, the Reynolds number is <strong>dimensionless</strong>, and that fact powers the idea of <strong>dynamic similarity</strong>: two flows with the same geometry and the same $Re$ behave identically even if their sizes, speeds, and fluids differ. Engineers exploit this in wind tunnels, testing a small wing model at high speed to predict the full-size wing at flight speed. Choosing the right length scale matters, so pipe flow uses the diameter ($Re_D$) while a flat plate uses distance from the leading edge ($Re_x$)."
+        "The <strong>Reynolds number</strong>, $Re = \\rho v L/\\mu$, compares inertial forces that stir a flow against viscous forces that smooth it. A large value means momentum overwhelms friction and eddies thrive, while a small value means viscosity irons everything into layers. Because it is dimensionless, the same number describes a bacterium swimming, a pipe flowing, and a jetliner cruising.",
+        "Every quantity in the ratio tells a physical story: faster flow and larger size raise $Re$ by giving inertia more leverage, while higher viscosity lowers it by strengthening damping. Density enters because heavier fluid carries more momentum at the same speed. Engineers therefore quote $Re$ rather than speed alone, since a slow giant and a fast midge can share the same regime.",
+        "The canonical thresholds are $Re \\approx 2000$ in pipes and $Re \\approx 5 \\times 10^5$ along flat plates, below which disturbances decay and above which they amplify. These are order-of-magnitude guides, not brick walls, because surface roughness and inlet noise shift them. Still, computing $Re$ first is the universal opening move of every flow analysis in this lesson."
       ],
       "formula": {
         "heading": "KEY RELATION · Reynolds number",
-        "tex": "$$Re = \\frac{\\rho v L}{\\mu} = \\frac{vL}{\\nu},\\qquad \\nu = \\frac{\\mu}{\\rho}$$",
-        "note": "$\\rho$ is fluid density, $v$ the characteristic flow speed, $L$ the characteristic length (pipe diameter or distance from the leading edge), $\\mu$ the dynamic viscosity, and $\\nu$ the kinematic viscosity; every unit cancels so $Re$ is dimensionless."
+        "tex": "$$Re = \\frac{\\rho v L}{\\mu}$$",
+        "note": "Re is dimensionless; rho density, v speed, L a characteristic length such as diameter, and mu dynamic viscosity."
       },
-      "figure": { "caption": "Reynolds dye experiment: a straight dye streak marks laminar flow at low Re, while a scattered plume marks turbulent flow at high Re." },
+      "figure": { "caption": "A scale comparing creeping, laminar, transitional, and turbulent regimes with example Reynolds numbers from bacteria to airliners." },
       "example": {
-        "title": "Is this pipe flow turbulent?",
-        "problem": "Water at $20^\\circ\\text{C}$ with kinematic viscosity $\\nu = 1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$ flows at $0.50\\,\\text{m/s}$ through a pipe of diameter $2.0\\,\\text{cm}$. Compute the Reynolds number and state whether the flow is laminar or turbulent.",
+        "title": "Pipe Reynolds number",
+        "problem": "Water ($\\rho = 1000\\,\\text{kg/m}^3$, $\\mu = 0.001\\,\\text{Pa}\\cdot\\text{s}$) flows at $v = 0.50\\,\\text{m/s}$ in a pipe of diameter $D = 40\\,\\text{mm}$. Compute $Re$.",
         "steps": [
-          "Convert the diameter: $D = 2.0\\,\\text{cm} = 0.020\\,\\text{m}$; for pipe flow the length scale is $L = D$.",
-          "Substitute into $Re_D = vD/\\nu = (0.50)(0.020)/(1.0\\times10^{-6})$.",
-          "$Re_D = 0.010/10^{-6} = 10\\,000$, far above the pipe transition value of about $2\\,300$.",
-          "The flow is turbulent, with eddies mixing momentum across the whole pipe."
+          "Insert: $Re = (1000)(0.50)(0.040)/0.001$.",
+          "Numerator: $(1000)(0.50)(0.040) = 20$.",
+          "$Re = 20/0.001 = 20000$, well into turbulence."
         ],
-        "result": "$Re_D = 1.0\\times10^{4}$; the flow is turbulent."
+        "result": "$Re = 20000$: turbulent pipe flow."
       },
       "checks": [
-        { "question": "Air with $\\nu = 1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$ flows at $30\\,\\text{m/s}$ past a wing of $1.0\\,\\text{m}$ chord. What is the Reynolds number?", "answer": 2000000, "placeholder": "Enter a number" },
-        { "question": "The Reynolds number compares inertial forces to which other kind of forces?", "answer": ["viscous", "viscosity"], "placeholder": "Enter a keyword" }
+        { "question": "Air (rho=1.2, mu=1.8e-5) at 30 m/s past a 1.0 m chord has what Re? (scientific: 2e6)", "answer": 2000000, "placeholder": "Enter a number" },
+        { "question": "What dimensionless number compares inertial to viscous forces?", "answer": ["reynolds number", "reynolds"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Laminar Flow and the Critical Transition",
+      "title": "Laminar-to-Turbulent Transition",
       "paragraphs": [
-        "In <strong>laminar</strong> pipe flow the fluid moves in smooth coaxial layers, fastest at the center and stationary at the wall, where the <strong>no-slip condition</strong> forces the velocity to zero. For steady flow in a long straight pipe this profile is exactly parabolic, $u(r) = u_{max}(1 - r^2/R^2)$, a result called Hagen-Poiseuille flow. Neighboring layers exchange momentum only by viscosity, so pressure drop grows linearly with speed and the Darcy friction factor is simply $f = 64/Re_D$.",
-        "Raise the speed past $Re_D \\approx 2\\,300$ and the laminar profile becomes unstable: small disturbances grow instead of decaying, and patches of chaotic motion called <strong>turbulent puffs and slugs</strong> appear intermittently. Between about $2\\,300$ and $4\\,000$ the flow is transitional, flickering between calm and turbulent stretches, while above $4\\,000$ it is fully turbulent under ordinary conditions. With extreme care experimenters have kept pipes laminar beyond $Re_D = 10^5$, proving that transition is triggered by disturbances, not decreed by $Re$ alone.",
-        "Transition matters because turbulence transforms every engineering quantity: the friction factor jumps severalfold, mixing and heat transfer intensify, and the velocity profile flattens as eddies carry fast fluid toward the wall. Designers of pipelines want to predict the jump to size pumps correctly, while designers of heat exchangers sometimes trigger turbulence deliberately to boost heat transfer. The modern picture, confirmed by direct numerical simulation, is that transition begins with wavy <strong>Tollmien-Schlichting</strong> instabilities that roll up, break down, and spawn turbulent spots."
+        "Osborne Reynolds watched dye threads in a glass pipe and saw them glide straight at low speed, wobble at middling speed, and explode into whorls past a critical rate. This <strong>transition</strong> is not gradual: small disturbances that viscosity once erased suddenly feed on the shear and grow. The dye experiment remains the clearest portrait of how order surrenders to chaos in fluids.",
+        "In pipes the changeover centers near $Re \\approx 2000$, with a <strong>transitional</strong> band up to about 4000 where puffs of turbulence drift through laminar stretches. Below 2000, even poked and prodded flows relaminarize downstream; above 4000, turbulence is sustained and fills the pipe. Careful laboratories can delay transition past 10000 with polished inlets, but everyday plumbing trips far earlier.",
+        "Transition matters because pressure cost jumps: the same flow rate demands far more pumping once turbulence arrives. It also boosts mixing and heat transfer, which is why engineers sometimes trigger turbulence deliberately. Knowing where your pipe sits relative to 2000 decides which friction law, which meter calibration, and which noise estimate applies."
       ],
       "formula": {
-        "heading": "KEY RELATION · Laminar pipe profile and friction",
-        "tex": "$$u(r) = u_{max}\\left(1 - \\frac{r^2}{R^2}\\right),\\qquad f = \\frac{64}{Re_D}\\ \\text{(laminar pipe)}$$",
-        "note": "$u(r)$ is the laminar velocity at radius $r$ in a pipe of radius $R$ with centerline speed $u_{max}$, and $f$ is the Darcy friction factor, valid for steady laminar pipe flow below $Re_D \\approx 2\\,300$."
+        "heading": "KEY RELATION · transition threshold",
+        "tex": "$$Re_{crit} \\approx 2000\\quad\\text{(pipe flow)}$$",
+        "note": "Re-crit marks the pipe threshold; sustained turbulence generally needs Re above about 4000, with puffs and slugs between."
       },
-      "figure": { "caption": "Laminar parabolic and turbulent flattened velocity profiles in a pipe, with the Re scale marking transition near 2300 and full turbulence above 4000." },
+      "figure": { "caption": "Reynolds dye experiment at three speeds: straight thread, wavy thread with puffs, and fully dispersed turbulent whorls." },
       "example": {
-        "title": "Fastest still-laminar pipe flow",
-        "problem": "Water with $\\nu = 1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$ flows through a smooth pipe of diameter $1.0\\,\\text{cm}$. Estimate the highest average speed that still keeps the flow laminar.",
+        "title": "Will this pipe transition?",
+        "problem": "Oil ($\\rho = 880\\,\\text{kg/m}^3$, $\\mu = 0.050\\,\\text{Pa}\\cdot\\text{s}$) flows at $v = 0.20\\,\\text{m/s}$ in a $D = 50\\,\\text{mm}$ pipe. Compute $Re$ and classify the regime.",
         "steps": [
-          "Take the engineering transition value $Re_{D,crit} \\approx 2\\,300$.",
-          "Solve $Re_D = vD/\\nu$ for speed: $v_{crit} = Re_{D,crit}\\,\\nu/D$.",
-          "$v_{crit} = (2\\,300)(1.0\\times10^{-6})/0.010 = 2.3\\times10^{-3}/0.010$.",
-          "$v_{crit} = 0.23\\,\\text{m/s}$; faster flow turns turbulent under normal disturbances."
+          "$Re = (880)(0.20)(0.050)/0.050$.",
+          "Numerator: $(880)(0.20)(0.050) = 8.8$.",
+          "$Re = 8.8/0.050 = 176$, laminar with wide margin."
         ],
-        "result": "$v_{crit} \\approx 0.23\\,\\text{m/s}$."
+        "result": "$Re = 176$: laminar, no transition."
       },
       "checks": [
-        { "question": "Water ($\\nu = 1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$) flows in a $5.0\\,\\text{cm}$ pipe. What average speed in m/s gives $Re_D = 2\\,300$?", "answer": 0.046, "placeholder": "Enter a number" },
-        { "question": "In transitional pipe flow, the intermittent patches of chaotic motion are called turbulent ___.", "answer": ["puffs", "slugs", "puffs and slugs"], "placeholder": "One word" }
+        { "question": "A pipe flow has Re = 8000. Is it laminar (0) or turbulent (1)?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "What band between laminar and turbulent flow is called?", "answer": ["transitional", "transition"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: tripping the transition",
-        "description": "Raise the flow speed through the critical Reynolds number and watch smooth laminar layers break into turbulent mixing.",
-        "config": { "mode": "viscous" },
+        "title": "Mini Experiment: trip the transition",
+        "description": "Push the flow speed past the critical value and watch the dye thread burst into whorls.",
+        "config": { "mode": "pipe" },
         "sliders": [
-          { "key": "speed", "label": "Flow speed", "min": 0.05, "max": 3, "step": 0.05, "value": 0.5, "unit": "m/s" },
-          { "key": "density", "label": "Fluid density", "min": 500, "max": 1500, "step": 50, "value": 1000, "unit": "kg/m3" }
+          { "key": "speed", "label": "Flow speed", "min": 0.1, "max": 10, "step": 0.1, "value": 3, "unit": "m/s" },
+          { "key": "density", "label": "Fluid density", "min": 1, "max": 2000, "step": 10, "value": 1000, "unit": "kg/m³" }
         ]
       }
     },
     {
-      "title": "Boundary Layers: Where Viscosity Still Matters",
+      "title": "Boundary Layers",
       "paragraphs": [
-        "In 1904 Ludwig Prandtl resolved a paradox: at high $Re$ viscosity seems negligible, yet it alone explains drag. His insight was the <strong>boundary layer</strong>, a thin sheet of slowed fluid hugging every solid surface where the no-slip condition forces the speed from zero at the wall back up to the free-stream value $U$. Outside this layer the flow behaves almost as if frictionless, while inside it velocity gradients are steep and viscous stresses are large.",
-        "For a laminar layer on a flat plate, Blasius showed the thickness grows like the square root of distance: $\\delta(x) \\approx 5.0\\,x/\\sqrt{Re_x}$, with $Re_x = Ux/\\nu$ the local Reynolds number. The $\\sqrt{x}$ growth means the layer thickens fast near the leading edge and then ever more slowly, typically reaching only millimeters after a meter of plate in air. When $Re_x$ passes about $5\\times10^5$, the layer itself turns turbulent, thickening faster and gripping the wall with much larger skin friction.",
-        "Engineers rarely need the full profile, so they track integral measures such as the <strong>displacement thickness</strong>, which quantifies how far the layer pushes streamlines outward, and the wall shear stress that sets skin-friction drag. The layer also controls <strong>separation</strong>: when the outer flow slows and pressure rises downstream, the weakened near-wall fluid can reverse direction and peel away, leaving a turbulent wake. Delaying separation, by shaping bodies or tripping the layer turbulent, is the central trick of low-drag design."
+        "A <strong>boundary layer</strong> is the thin film near a solid surface where viscosity slows the flow from full speed to zero. Outside it the fluid behaves nearly inviscid, but inside, shear rules and the Reynolds number is effectively local. Prandtl's great insight was that you only need viscous theory in this slender region, which made airplane drag calculable for the first time.",
+        "Laminar boundary layers start thin and glassy at a wing's leading edge, then thicken downstream as friction accumulates. Past a local Reynolds number near $5 \\times 10^5$ they turn turbulent, growing faster but gripping the surface more stubbornly. Golf-ball dimples exploit this: a turbulent layer carries extra momentum that delays separation and shrinks the wake.",
+        "<strong>Separation</strong> strikes when an adverse pressure gradient stops the slowed near-wall fluid and pushes it backward, peeling the layer off the surface. Behind the detachment point sprawls a broad low-pressure wake that drags the body backward. Streamlined shapes postpone separation by keeping pressure gradients gentle, which is why teardrops outperform spheres at cruise."
       ],
       "formula": {
-        "heading": "KEY RELATION · Blasius boundary-layer thickness",
-        "tex": "$$\\delta(x) \\approx \\frac{5.0\\,x}{\\sqrt{Re_x}},\\qquad Re_x = \\frac{Ux}{\\nu}$$",
-        "note": "$\\delta(x)$ is the laminar boundary-layer thickness at distance $x$ from the leading edge, $U$ the free-stream speed, and $\\nu$ the kinematic viscosity; the Blasius result applies to smooth flat plates below $Re_x \\approx 5\\times10^5$."
+        "heading": "KEY RELATION · laminar layer thickness",
+        "tex": "$$\\delta \\approx \\frac{5x}{\\sqrt{Re_x}}$$",
+        "note": "Delta is the 99-percent boundary-layer thickness at distance x from the leading edge, with Re-x the local Reynolds number."
       },
-      "figure": { "caption": "Laminar boundary layer growing as delta(x) over a flat plate, with velocity profiles, transition near Re_x = 5x10^5, and a thicker turbulent layer beyond." },
+      "figure": { "caption": "A flat plate with a growing boundary layer that turns turbulent, plus a separated wake behind a blunt body for contrast." },
       "example": {
-        "title": "How thin is the layer?",
-        "problem": "Air with $\\nu = 1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$ streams at $U = 10\\,\\text{m/s}$ over a smooth flat plate. Estimate the laminar boundary-layer thickness $1.0\\,\\text{m}$ from the leading edge and check that the layer is still laminar.",
+        "title": "Layer thickness on a plate",
+        "problem": "Air flows at $v = 20\\,\\text{m/s}$ over a plate. At $x = 0.50\\,\\text{m}$ the local Reynolds number is $Re_x = 6.5 \\times 10^5$. Estimate the laminar-formula thickness $\\delta$.",
         "steps": [
-          "Local Reynolds number: $Re_x = Ux/\\nu = (10)(1.0)/(1.5\\times10^{-5}) = 6.7\\times10^5$.",
-          "This slightly exceeds $5\\times10^5$, so transition is imminent, but the Blasius estimate still gives the right scale.",
-          "$\\delta \\approx 5.0(1.0)/\\sqrt{6.7\\times10^5} = 5.0/816$.",
-          "$\\delta \\approx 6.1\\times10^{-3}\\,\\text{m}$, about $6\\,\\text{mm}$ after a full meter of plate."
+          "$\\sqrt{Re_x} = \\sqrt{6.5 \\times 10^5} = 806$.",
+          "$\\delta = 5(0.50)/806 = 2.50/806$.",
+          "$\\delta = 0.00310\\,\\text{m}$, about $3.1\\,\\text{mm}$."
         ],
-        "result": "$\\delta \\approx 6.1\\,\\text{mm}$ at $x = 1.0\\,\\text{m}$."
+        "result": "$\\delta \\approx 3.1\\,\\text{mm}$ (laminar estimate)."
       },
       "checks": [
-        { "question": "At some station $Re_x = 4.0\\times10^5$ and $x = 0.50\\,\\text{m}$. Estimate $\\delta$ in mm with the Blasius formula.", "answer": 3.95, "placeholder": "Enter a number" },
-        { "question": "The thin slowed-fluid region where the no-slip condition acts is called the ___ layer.", "answer": ["boundary"], "placeholder": "Enter a keyword" }
+        { "question": "A laminar layer at Re_x = 400 has what sqrt factor? If x = 0.2 m, delta = 5(0.2)/20. What is delta in m?", "answer": 0.05, "placeholder": "Enter a number" },
+        { "question": "What thin viscous region near a wall is named for its border character?", "answer": ["boundary layer"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Drag, Separation, and the Drag Crisis",
+      "title": "The Drag Crisis",
       "paragraphs": [
-        "Every body in a flow feels <strong>drag</strong>, reported through the dimensionless drag coefficient $C_D = 2F_D/(\\rho v^2 A)$, where $A$ is the frontal area. At creeping $Re \\ll 1$ viscosity rules and Stokes found $C_D = 24/Re$ for a sphere, so drag grows linearly with speed. Across the wide middle range $10^3 < Re < 2\\times10^5$ the coefficient of a smooth sphere sits near $0.5$, and drag grows with speed squared as pressure forces on the separated wake dominate.",
-        "The wake exists because the boundary layer <strong>separates</strong>: climbing the rising pressure on the rear half of the body, the slow near-wall fluid stalls and veers away, leaving a broad low-pressure wake that sucks the body backward. A laminar boundary layer separates early, after only about $80^\\circ$ around a sphere, producing a fat wake and large drag. A turbulent layer mixes fast outer fluid down to the wall, resists the pressure rise longer, and separates past $110^\\circ$, leaving a narrower wake and lower pressure drag.",
-        "Near $Re \\approx 3\\times10^5$ the boundary layer on a sphere turns turbulent just before separating, and the drag coefficient plunges from about $0.5$ to near $0.1$ in the famous <strong>drag crisis</strong>. The total drag force can actually fall as speed rises through the crisis because the $C_D$ collapse beats the $v^2$ growth. Golf balls exploit this with dimples that trip turbulence early, shifting the crisis to lower speed so a well-hit drive flies in the low-drag regime."
+        "The <strong>drag crisis</strong> is the shocking drop in a sphere's drag coefficient when its boundary layer turns turbulent, typically near $Re \\approx 3 \\times 10^5$. A turbulent layer clings farther around the back of the ball, narrowing the wake and slashing pressure drag. Measured drag can fall by more than half across a narrow speed band, defying the intuition that faster always means draggier.",
+        "Sports discovered this empirically long before theory caught up: dimpled golf balls fly nearly twice as far as smooth ones because the dimples trip the layer early. Volleyball seams, baseball stitches, and swimsuit fabrics play the same game at their own Reynolds numbers. Each sport's equipment is tuned so the crisis lands exactly in the match-speed window.",
+        "Engineers read the crisis off the <strong>drag-coefficient curve</strong>, where $C_D$ plunges from about 0.5 to near 0.2 before creeping upward again. Vehicle and ball design then targets operation just past the plunge, where wakes are slim. Misjudging the transition leaves the body stranded on the high-drag plateau, paying double the resistance for the same speed."
       ],
       "formula": {
-        "heading": "KEY RELATION · Drag force and drag coefficient",
-        "tex": "$$F_D = \\frac{1}{2}\\,\\rho v^2 A\\,C_D,\\qquad C_D = \\frac{2F_D}{\\rho v^2 A}$$",
-        "note": "$F_D$ is the drag force, $\\rho$ the fluid density, $v$ the free-stream speed, $A$ the frontal area, and $C_D$ the drag coefficient, which depends on $Re$, body shape, and surface roughness."
+        "heading": "KEY RELATION · drag force",
+        "tex": "$$F_D = \\tfrac{1}{2}\\,\\rho v^2 A\\,C_D(Re)$$",
+        "note": "F-D is drag force, rho density, v speed, A frontal area, and C-D the Reynolds-dependent drag coefficient that plunges at the crisis."
       },
-      "figure": { "caption": "Drag coefficient of a sphere versus Reynolds number on log axes, showing Stokes decline, the subcritical plateau, the drag crisis near 3x10^5, and recovery." },
+      "figure": { "caption": "Drag coefficient versus Reynolds number for a sphere showing the flat plateau, the sudden crisis drop, and smooth versus dimpled wakes." },
       "example": {
-        "title": "Drag on a sphere below the crisis",
-        "problem": "A smooth sphere of diameter $10\\,\\text{cm}$ moves at $20\\,\\text{m/s}$ through air of density $1.2\\,\\text{kg/m}^3$ and kinematic viscosity $1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$. Estimate the drag force using the subcritical drag coefficient.",
+        "title": "Golf ball drag before and after",
+        "problem": "A golf ball ($A = 0.00143\\,\\text{m}^2$) flies at $v = 70\\,\\text{m/s}$ in air ($\\rho = 1.2\\,\\text{kg/m}^3$). Smooth $C_D = 0.50$; dimpled post-crisis $C_D = 0.25$. Find both drags.",
         "steps": [
-          "$Re = vD/\\nu = (20)(0.10)/(1.5\\times10^{-5}) = 1.3\\times10^5$, below the crisis, so $C_D \\approx 0.47$.",
-          "Frontal area: $A = \\pi D^2/4 = \\pi(0.10)^2/4 = 7.85\\times10^{-3}\\,\\text{m}^2$.",
-          "Dynamic pressure: $q = \\frac{1}{2}\\rho v^2 = 0.5(1.2)(400) = 240\\,\\text{Pa}$.",
-          "$F_D = qAC_D = (240)(7.85\\times10^{-3})(0.47) = 0.89\\,\\text{N}$."
+          "Dynamic pressure: $0.5(1.2)(70^2) = 2940\\,\\text{Pa}$.",
+          "Smooth: $F = (2940)(0.00143)(0.50) = 2.10\\,\\text{N}$.",
+          "Dimpled: $F = (2940)(0.00143)(0.25) = 1.05\\,\\text{N}$, halved."
         ],
-        "result": "$F_D \\approx 0.89\\,\\text{N}$."
+        "result": "$2.10\\,\\text{N}$ smooth versus $1.05\\,\\text{N}$ dimpled."
       },
       "checks": [
-        { "question": "Air ($\\rho = 1.2\\,\\text{kg/m}^3$) flows at $10\\,\\text{m/s}$ past a sign of area $0.050\\,\\text{m}^2$ with $C_D = 0.40$. What is the drag force in N?", "answer": 1.2, "placeholder": "Enter a number" },
-        { "question": "In the drag crisis the boundary layer turns turbulent and ___ is delayed.", "answer": ["separation"], "placeholder": "Enter a keyword" }
+        { "question": "Dynamic pressure is 2940 Pa, area 0.00143 m², CD = 0.5. What is the drag in N? (2 decimals)", "answer": 2.1, "placeholder": "Enter a number" },
+        { "question": "What crisis names the sudden drag-coefficient drop at boundary-layer transition?", "answer": ["drag crisis", "crisis"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: riding out the drag crisis",
-        "description": "Sweep the speed through the crisis Reynolds number and feel drag fall even as dynamic pressure keeps climbing.",
-        "config": { "mode": "bernoulli" },
+        "title": "Mini Experiment: trip the crisis",
+        "description": "Raise speed past the critical Reynolds number and watch the wake narrow as drag plunges.",
+        "config": { "mode": "pipe" },
         "sliders": [
-          { "key": "speed", "label": "Flow speed", "min": 1, "max": 60, "step": 1, "value": 20, "unit": "m/s" },
-          { "key": "density", "label": "Fluid density", "min": 0.5, "max": 2, "step": 0.1, "value": 1.2, "unit": "kg/m3" }
+          { "key": "speed", "label": "Flow speed", "min": 0.1, "max": 10, "step": 0.1, "value": 5, "unit": "m/s" },
+          { "key": "areaRatio", "label": "Ball scale", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" }
         ]
       }
     },
     {
       "title": "The Turbulent Energy Cascade",
       "paragraphs": [
-        "Fully developed turbulence is a tangle of eddies spanning a huge range of sizes, from the geometry scale $L$ down to fractions of a millimeter. Lewis Richardson pictured an <strong>energy cascade</strong>: big eddies are unstable and break into smaller ones, which break into still smaller ones, handing kinetic energy down the scales almost without loss. The process ends only at tiny scales where velocity gradients are so sharp that viscosity finally converts the remaining energy into heat.",
-        "In 1941 Kolmogorov turned this picture into quantitative law. If energy flows down the scales at a steady rate $\\epsilon$ (energy per unit mass per second), then eddies far from both the large-scale forcing and viscous damping, the <strong>inertial range</strong>, can depend only on $\\epsilon$ and their own size. Dimensional analysis then fixes the energy spectrum to $E(k) = C\\,\\epsilon^{2/3}k^{-5/3}$, the celebrated minus-five-thirds law, where $k = 2\\pi/\\ell$ is the wavenumber of eddies of size $\\ell$.",
-        "The cascade terminates at the <strong>Kolmogorov microscale</strong> $\\eta = (\\nu^3/\\epsilon)^{1/4}$, the size where the local Reynolds number is unity and viscosity wins. In a stirred tank $\\eta$ is typically tens of microns; in the atmosphere it is near a millimeter. Real turbulence adds <strong>intermittency</strong>, rare violent bursts that make small-scale statistics deviate slightly from Kolmogorov's predictions. Explaining these fine details from the Navier-Stokes equations remains an open Millennium Prize problem."
+        "Big whorls have little whorls that feed on their velocity, as Richardson's verse puts it, and so on down to viscosity. Large <strong>eddies</strong> draw energy from the mean flow, stretch and split into smaller ones, and hand energy down the size ladder. This <strong>energy cascade</strong> is one-directional on average: energy enters at big scales and exits as heat at tiny ones.",
+        "Kolmogorov reasoned that the smallest eddies forget the geometry that made them and depend only on the dissipation rate $\\epsilon$ and viscosity $\\nu$. His microscale $\\eta = (\\nu^3/\\epsilon)^{1/4}$ sets the finest grain of turbulence, often fractions of a millimeter in air. Between the energy-containing giants and this dissipative floor stretches the <strong>inertial range</strong>, where spectra follow the famous minus-five-thirds slope.",
+        "The cascade explains why stirring cream into coffee mixes it in seconds while molecular diffusion alone would need days. Turbulence manufactures stupendous surface area between stretched filaments, so diffusion finishes the job almost instantly at the smallest scales. Whenever you see rapid mixing, suspect a cascade working invisibly beneath the swirls."
       ],
       "formula": {
-        "heading": "KEY RELATION · Kolmogorov spectrum and microscale",
-        "tex": "$$E(k) = C\\,\\epsilon^{2/3} k^{-5/3},\\qquad \\eta = \\left(\\frac{\\nu^3}{\\epsilon}\\right)^{1/4}$$",
-        "note": "$E(k)$ is the turbulent kinetic energy per unit wavenumber at wavenumber $k = 2\\pi/\\ell$, $C \\approx 1.5$ the Kolmogorov constant, $\\epsilon$ the dissipation rate per unit mass, $\\nu$ the kinematic viscosity, and $\\eta$ the Kolmogorov length where viscosity ends the cascade."
+        "heading": "KEY RELATION · Kolmogorov microscale",
+        "tex": "$$\\eta = \\left(\\frac{\\nu^3}{\\epsilon}\\right)^{1/4}$$",
+        "note": "Eta is the smallest eddy size, nu the kinematic viscosity, and epsilon the energy dissipation rate per unit mass."
       },
-      "figure": { "caption": "Turbulent kinetic-energy spectrum E(k) on log-log axes with the minus-five-thirds inertial range between energy injection and viscous dissipation scales." },
+      "figure": { "caption": "The energy cascade from a large injected eddy splitting into smaller ones down to dissipative microscales with a spectrum slope." },
       "example": {
-        "title": "Smallest eddy in a stirred tank",
-        "problem": "In a stirred water tank ($\\nu = 1.0\\times10^{-6}\\,\\text{m}^2/\\text{s}$) the measured dissipation rate is $\\epsilon = 0.010\\,\\text{m}^2/\\text{s}^3$. Estimate the Kolmogorov length scale.",
+        "title": "Estimating the microscale",
+        "problem": "In a stirred tank $\\nu = 1.0 \\times 10^{-6}\\,\\text{m}^2/\\text{s}$ and $\\epsilon = 0.010\\,\\text{m}^2/\\text{s}^3$. Estimate $\\eta$.",
         "steps": [
-          "Use $\\eta = (\\nu^3/\\epsilon)^{1/4}$ with $\\nu^3 = (10^{-6})^3 = 10^{-18}\\,\\text{m}^6/\\text{s}^3$.",
-          "$\\nu^3/\\epsilon = 10^{-18}/0.010 = 10^{-16}\\,\\text{m}^4$.",
-          "Take the fourth root: $\\eta = (10^{-16})^{1/4} = 10^{-4}\\,\\text{m}$.",
-          "Eddies smaller than about $0.1\\,\\text{mm}$ are erased by viscosity."
+          "$\\nu^3 = (1.0 \\times 10^{-6})^3 = 1.0 \\times 10^{-18}$.",
+          "Divide: $1.0 \\times 10^{-18}/0.010 = 1.0 \\times 10^{-16}$.",
+          "Fourth root: $(1.0 \\times 10^{-16})^{1/4} = 1.0 \\times 10^{-4}\\,\\text{m}$, or $0.10\\,\\text{mm}$."
         ],
-        "result": "$\\eta = 1.0\\times10^{-4}\\,\\text{m} = 0.10\\,\\text{mm}$."
+        "result": "$\\eta = 0.10\\,\\text{mm}$."
       },
       "checks": [
-        { "question": "If the dissipation rate $\\epsilon$ rises by a factor of $16$ at fixed $\\nu$, by what factor does the Kolmogorov scale $\\eta$ change?", "answer": 0.5, "placeholder": "Enter a number" },
-        { "question": "Energy flows from large eddies toward ___ eddies in the Richardson cascade.", "answer": ["small", "smaller"], "placeholder": "Enter a keyword" }
+        { "question": "Dissipation rises 16-fold at fixed viscosity. By what factor does eta change? (2 decimals)", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "What word names a swirling coherent patch of turbulence?", "answer": ["eddy", "eddies", "vortex"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Turbulence in Pipes, Nature, and Models",
+      "title": "Pipe Friction and the Moody Chart",
       "paragraphs": [
-        "Turbulence sets the pumping bill for every pipeline through the <strong>Darcy-Weisbach</strong> head loss $h_L = f(L/D)(v^2/2g)$, where the friction factor $f$ comes from the Moody chart. For smooth turbulent pipes Blasius found $f = 0.316\\,Re_D^{-1/4}$ up to $Re_D \\approx 10^5$, while rough pipes level off at a constant $f$ fixed by the relative roughness. Because power scales as $v^3$, doubling the flow rate through a fixed pipe demands roughly eight times the pumping power.",
-        "Nature is turbulent almost everywhere: the atmospheric boundary layer churns the lowest kilometer of air, ocean turbulence mixes heat and nutrients downward, and even blood flow turns turbulent through a narrowed or artificial heart valve. A useful rule is that any flow with $Re$ in the thousands or more should be assumed turbulent until proven otherwise. The same cascade physics governs all of them, so measurements in a laboratory water channel can illuminate mixing in stars and industrial reactors alike.",
-        "Predicting turbulence means solving the Navier-Stokes equations, and three strategies share the work. <strong>Direct numerical simulation</strong> (DNS) resolves every eddy down to $\\eta$, but its grid points grow as $Re^{9/4}$, so a wing at flight $Re$ is hopelessly out of reach. <strong>Reynolds-averaged</strong> (RANS) models solve for the mean flow plus modeled <strong>Reynolds stresses</strong>, cheap enough for daily design but blind to unsteady detail. <strong>Large-eddy simulation</strong> (LES) sits between, resolving big eddies and modeling only the small ones."
+        "Turbulent pipe friction is read from the <strong>Moody chart</strong>, which plots the Darcy friction factor $f$ against $Re$ for curves of wall roughness. Smooth pipes follow the plunging Blasius line $f \\approx 0.316\\,Re^{-1/4}$ until roughness elements poke through the thinning viscous sublayer. Fully rough pipes then level off at a constant $f$ set by relative roughness alone.",
+        "The head loss follows Darcy-Weisbach, $h_f = f(L/D)(v^2/2g)$, converting pump work into heat along the pipe. Because $f$ itself drifts with $Re$, doubling the flow more than doubles the loss in smooth turbulence, roughly a 1.75 power. Reading $f$ correctly is therefore worth real money: a misread chart can oversize a pumping station by megawatts.",
+        "Roughness is quantified by $\\varepsilon/D$, the bump height over diameter, and commercial steel sits near $0.0002$ while aged cast iron reaches $0.01$. Smoother is not always economical, since polishing kilometers of pipe costs more than the pumping energy it saves. The chart lets designers strike that balance quantitatively rather than by habit."
       ],
       "formula": {
-        "heading": "KEY RELATION · Pipe head loss and Blasius friction",
-        "tex": "$$h_L = f\\,\\frac{L}{D}\\,\\frac{v^2}{2g},\\qquad f = 0.316\\,Re_D^{-1/4}\\ \\text{(Blasius)}$$",
-        "note": "$h_L$ is the head loss in meters of fluid, $f$ the Darcy friction factor, $L/D$ the pipe length-to-diameter ratio, $v$ the mean speed, $g$ gravity, and the Blasius correlation applies to smooth turbulent pipes with $4\\,000 < Re_D < 10^5$."
+        "heading": "KEY RELATION · Darcy-Weisbach loss",
+        "tex": "$$h_f = f\\,\\frac{L}{D}\\,\\frac{v^2}{2g}$$",
+        "note": "h-f is head loss in meters, f the Moody friction factor, L length, D diameter, v mean speed, and g gravity."
       },
-      "figure": { "caption": "Moody-style friction factor chart: laminar f = 64/Re line, Blasius smooth-turbulent curve, and rough-pipe plateaus versus Reynolds number." },
+      "figure": { "caption": "The Moody chart with laminar line, Blasius smooth curve, and rough-pipe plateaus, marking a worked operating point." },
       "example": {
-        "title": "Pumping power for a water pipe",
-        "problem": "Water flows at $2.0\\,\\text{m/s}$ through a smooth horizontal pipe with $L = 100\\,\\text{m}$ and $D = 0.10\\,\\text{m}$. Take $f = 0.020$ and $\\rho = 1\\,000\\,\\text{kg/m}^3$. Find the head loss and the pumping power needed to overcome it.",
+        "title": "Head loss in a water main",
+        "problem": "A main has $L = 500\\,\\text{m}$, $D = 0.30\\,\\text{m}$, $v = 2.0\\,\\text{m/s}$, and Moody $f = 0.020$. Find $h_f$ with $g = 9.81\\,\\text{m/s}^2$.",
         "steps": [
-          "Velocity head: $v^2/2g = (2.0)^2/(2\\times9.81) = 0.204\\,\\text{m}$.",
-          "Head loss: $h_L = f(L/D)(v^2/2g) = (0.020)(100/0.10)(0.204) = 4.08\\,\\text{m}$.",
-          "Volume rate: $Q = Av = \\pi(0.050)^2(2.0) = 0.0157\\,\\text{m}^3/\\text{s}$.",
-          "Power: $P = \\rho g Q h_L = (1\\,000)(9.81)(0.0157)(4.08) = 629\\,\\text{W}$."
+          "Velocity head: $v^2/(2g) = 4.0/19.62 = 0.204\\,\\text{m}$.",
+          "Length ratio: $L/D = 500/0.30 = 1667$.",
+          "$h_f = (0.020)(1667)(0.204) = 6.80\\,\\text{m}$."
         ],
-        "result": "$h_L \\approx 4.1\\,\\text{m}$ of water, requiring about $0.63\\,\\text{kW}$ of pumping power."
+        "result": "$h_f = 6.80\\,\\text{m}$ of head lost to friction."
       },
       "checks": [
-        { "question": "A pipe has $f = 0.020$, $L/D = 500$, and $v = 1.0\\,\\text{m/s}$. What is the head loss in m? (Use $g = 9.81\\,\\text{m/s}^2$.)", "answer": 0.51, "placeholder": "Enter a number" },
-        { "question": "The modeled stress terms in Reynolds-averaged turbulence models are called ___ stresses.", "answer": ["reynolds"], "placeholder": "Enter a keyword" }
+        { "question": "A pipe has f = 0.020, L/D = 1667, velocity head 0.204 m. What is h_f in m? (2 decimals)", "answer": 6.8, "placeholder": "Enter a number" },
+        { "question": "What chart plots friction factor against Reynolds number and roughness?", "answer": ["moody chart", "moody"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: friction and pumping cost",
-        "description": "Narrow the pipe and raise the speed to watch friction factor and pumping power climb together.",
+        "title": "Mini Experiment: roughness penalty",
+        "description": "Raise the flow speed and scale ratio to see friction factor and head loss climb.",
         "config": { "mode": "pipe" },
         "sliders": [
-          { "key": "speed", "label": "Flow speed", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "m/s" },
-          { "key": "areaRatio", "label": "Pipe open fraction", "min": 0.2, "max": 1, "step": 0.05, "value": 0.5, "unit": "ratio" }
+          { "key": "speed", "label": "Flow speed", "min": 0.1, "max": 10, "step": 0.1, "value": 4, "unit": "m/s" },
+          { "key": "areaRatio", "label": "Scale ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.6, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Turbulence in Sky and Industry",
+      "paragraphs": [
+        "The atmosphere is a turbulent ocean of air, with thermals, jet streams, and storm cells spanning scales from millimeters to continents. Pilots read this turbulence as gusts and clear-air bumps, while wind-farm designers map it to place turbines in steadier flow. Weather models cannot resolve every eddy, so they parameterize the cascade's net effect on heat and momentum transport.",
+        "Industry meets turbulence in combustors, mixers, and cooling jackets where rapid blending is the whole point. Jet engines burn fuel in fiercely turbulent flames that mix air and vapor a thousand times faster than diffusion could. Chemical reactors likewise stir reagents into uniformity, trading pumping power for reaction speed and product consistency.",
+        "Even civil structures must answer turbulence: bridges gallop, towers sway, and power lines dance when vortex shedding locks onto a natural frequency. The Tacoma Narrows collapse taught engineers that unsteady wakes are dynamic loads, not just extra drag. Modern codes therefore demand wind-tunnel testing at matched Reynolds numbers before steel ever rises."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · turbulent mixing time",
+        "tex": "$$t_{mix} \\sim \\frac{L^2}{\\nu_t}$$",
+        "note": "t-mix is the blending time over size L with eddy viscosity nu-t, which can exceed molecular viscosity by orders of magnitude."
+      },
+      "figure": { "caption": "Atmospheric eddies over mountains, a combustor flame front, and a bridge deck shedding vortices in the wind." },
+      "example": {
+        "title": "Mixing in a stirred tank",
+        "problem": "A tank of size $L = 1.0\\,\\text{m}$ has eddy viscosity $\\nu_t = 0.010\\,\\text{m}^2/\\text{s}$. Estimate the turbulent mixing time $t_{mix}$.",
+        "steps": [
+          "$t_{mix} = L^2/\\nu_t = (1.0)^2/0.010$.",
+          "$t_{mix} = 100\\,\\text{s}$.",
+          "Molecular diffusion with $\\nu = 10^{-6}$ would need $10^6\\,\\text{s}$, ten thousand times longer."
+        ],
+        "result": "$t_{mix} \\approx 100\\,\\text{s}$ with turbulence."
+      },
+      "checks": [
+        { "question": "A vessel of size 2.0 m has eddy viscosity 0.02 m²/s. What is the mixing time in s?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "What oscillating wake pattern behind a bridge deck causes vibration?", "answer": ["vortex shedding", "shedding", "vortices"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Taming Turbulence",
+      "paragraphs": [
+        "Engineers tame turbulence with riblets, suction, polymers, and shaping that keep boundary layers attached and wakes slim. Shark-skin riblets comb near-wall streaks into order, trimming aircraft skin-friction drag by several percent. Polymer additives stretch in the flow and suppress bursts, letting fire hoses and oil lines pump farther at the same pressure.",
+        "Prediction tools span from Reynolds-averaged models that solve for mean profiles to large-eddy simulations that resolve the big whorls directly. Designers pick the cheapest model that captures the deciding physics: RANS for cruise drag, LES for noise and separation, and wind tunnels whenever separation points refuse to converge. Each rung up the fidelity ladder costs roughly ten times the computing power.",
+        "Your working method is now set: compute $Re$ first, classify the regime, pick the matching law, and verify with the chart or the wake. Remember the landmarks: 2000 for pipes, $5 \\times 10^5$ for plates, $3 \\times 10^5$ for the sphere crisis. Turbulence looks lawless, but its statistics obey rules as firm as any laminar formula."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · skin-friction saving",
+        "tex": "$$\\Delta D = C_f\\,A\\,q\\times r$$",
+        "note": "Delta-D is drag saved, C-f the skin-friction coefficient, A wetted area, q dynamic pressure, and r the fractional reduction from control."
+      },
+      "figure": { "caption": "Drag-control methods side by side: riblet grooves, suction slots, polymer-stretched streaks, and a streamlined fairing." },
+      "example": {
+        "title": "Riblet drag saving",
+        "problem": "A wing panel has $C_f = 0.003$, wetted area $A = 50\\,\\text{m}^2$, dynamic pressure $q = 8000\\,\\text{Pa}$, and riblets cut friction by $r = 6\\%$. Find the drag saved.",
+        "steps": [
+          "Base friction drag: $(0.003)(50)(8000) = 1200\\,\\text{N}$.",
+          "Fraction saved: $r = 0.06$.",
+          "$\\Delta D = (1200)(0.06) = 72\\,\\text{N}$."
+        ],
+        "result": "$\\Delta D = 72\\,\\text{N}$ saved by riblets."
+      },
+      "checks": [
+        { "question": "Base drag 1200 N with 6 percent riblet saving gives what saving in N?", "answer": 72, "placeholder": "Enter a number" },
+        { "question": "What shark-inspired grooves calm near-wall streaks?", "answer": ["riblets"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: control the chaos",
+        "description": "Lower the speed and adjust scale to relaminarize the flow and shrink the drag.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed", "min": 0.1, "max": 10, "step": 0.1, "value": 1, "unit": "m/s" },
+          { "key": "density", "label": "Fluid density", "min": 1, "max": 2000, "step": 10, "value": 800, "unit": "kg/m³" }
         ]
       }
     }

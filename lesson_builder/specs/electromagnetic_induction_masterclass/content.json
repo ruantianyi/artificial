@@ -1,0 +1,488 @@
+{
+  "slug": "electromagnetic_induction_masterclass",
+  "title": "Electromagnetic Induction Masterclass",
+  "subtitle": "Master magnetic flux, Faraday's law, Lenz's law, and inductance so you can predict induced EMF in any coil, loop, or generator.",
+  "heroLead": "The Power of",
+  "overview": "From flux through a loop to humming transformers, this lesson builds induction fluency step by step. You will compute flux, apply Faraday's and Lenz's laws, analyze motional EMF and inductance, and tame eddy currents in real electromagnetic devices.",
+  "sim": {
+    "type": "circuit",
+    "title": "Induction Lab: Flux to EMF",
+    "description": "Change the driving voltage, resistance, and frequency, then watch the induced response of the coil circuit.",
+    "config": {
+      "mode": "induction"
+    },
+    "sliders": [
+      {
+        "key": "voltage",
+        "label": "Driving voltage",
+        "min": 1,
+        "max": 48,
+        "step": 1,
+        "value": 12,
+        "unit": "V"
+      },
+      {
+        "key": "resistance",
+        "label": "Coil resistance",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "value": 10,
+        "unit": "Ω"
+      },
+      {
+        "key": "frequency",
+        "label": "Field frequency",
+        "min": 1,
+        "max": 200,
+        "step": 1,
+        "value": 50,
+        "unit": "Hz"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Magnetic Flux Through a Surface",
+      "paragraphs": [
+        "The <strong>magnetic flux</strong> $\\Phi_B$ measures how much magnetic field passes through a surface, and it is the single quantity whose change drives every induction effect in this lesson. For a flat loop in a uniform field, $\\Phi_B = BA\\cos\\theta$, where $B$ is the field strength, $A$ the loop area, and $\\theta$ the angle between the field and the surface normal. Its SI unit is the <strong>weber</strong> ($1\\,\\text{Wb} = 1\\,\\text{T}\\cdot\\text{m}^2$).",
+        "Orientation matters as much as strength: flux is largest when the field strikes the loop face-on ($\\theta = 0$) and zero when the field slides edge-on across it ($\\theta = 90^\\circ$). A $0.04\\,\\text{m}^2$ loop facing a $0.50\\,\\text{T}$ field captures $0.020\\,\\text{Wb}$, but rotating it edge-on captures nothing even though the field never changed. This angle dependence is why spinning coils generate alternating current.",
+        "Flux can change in exactly three ways: the field strength changes, the loop area changes, or the angle between them changes. Each route appears in real devices, from a growing electromagnet to a sliding contact to a rotating generator coil. Whenever you face an induction problem, first ask which of $B$, $A$, or $\\theta$ is moving, because that choice sets up the Faraday calculation in the next chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - magnetic flux",
+        "tex": "$$\\Phi_B = BA\\cos\\theta$$",
+        "note": "Phi_B is flux in webers, B field strength in tesla, A loop area in square meters, theta the angle between the field and the surface normal; for N turns multiply by N."
+      },
+      "figure": {
+        "caption": "A loop in a uniform field with the normal vector, angle theta, and the flux captured at face-on versus edge-on orientations."
+      },
+      "example": {
+        "title": "Flux through a square loop",
+        "problem": "A square loop of side $0.20$ m faces a uniform $0.50$ T field head-on ($\\theta = 0$). Find the flux through the loop.",
+        "steps": [
+          "Loop area $A = (0.20)^2 = 0.040\\,\\text{m}^2$.",
+          "Head-on means $\\cos\\theta = \\cos 0 = 1$.",
+          "$\\Phi_B = BA = (0.50)(0.040) = 0.020\\,\\text{Wb}$."
+        ],
+        "result": "$\\Phi_B = 0.020\\,\\text{Wb}$ through the loop."
+      },
+      "checks": [
+        {
+          "question": "A 0.040 m^2 loop faces a 0.50 T field head-on. What is the flux in Wb?",
+          "answer": 0.02,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the SI unit of magnetic flux?",
+          "answer": [
+            "weber",
+            "webers",
+            "wb"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Faraday's Law of Induction",
+      "paragraphs": [
+        "<strong>Faraday's law</strong> states that a changing magnetic flux induces an electromotive force, with $\\mathcal{E} = -N\\,d\\Phi_B/dt$ for a coil of $N$ turns. Only the rate of change matters: a huge but static flux induces nothing, while a small flux collapsing in microseconds drives a large spike. If the flux through a 200-turn coil falls by $0.010\\,\\text{Wb}$ in $0.050\\,\\text{s}$, the induced EMF is $200 \\times 0.010/0.050 = 40\\,\\text{V}$.",
+        "The minus sign is not decoration; it encodes <strong>Lenz's law</strong>, the promise that the induced current fights the change that created it, which the next chapter unpacks fully. For magnitude problems you may use $|\\mathcal{E}| = N|\\Delta\\Phi_B/\\Delta t|$, but keep the sign in any direction question. Faraday's law also explains transformer action, where an alternating primary current keeps flux forever changing.",
+        "Units check every calculation: webers per second equal volts, so $\\text{Wb}/\\text{s} = \\text{V}$ is your built-in error detector. Common traps include forgetting to multiply by the turn count $N$ and mixing up flux with flux change. When data arrive as a $\\Phi_B$-versus-$t$ graph, the EMF at any instant is simply $N$ times the local slope, steepest where the curve climbs or dives fastest."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Faraday's law",
+        "tex": "$$\\mathcal{E} = -N\\frac{d\\Phi_B}{dt}$$",
+        "note": "E is induced EMF in volts, N the turn count, and dPhi_B/dt the flux change rate in Wb/s; the minus sign gives the Lenz opposition direction."
+      },
+      "figure": {
+        "caption": "A coil around a changing flux with the EMF spike proportional to the slope of the flux-versus-time graph."
+      },
+      "example": {
+        "title": "EMF from a collapsing flux",
+        "problem": "The flux through a 200-turn coil drops uniformly from $0.012$ Wb to $0.002$ Wb in $0.050$ s. Find the magnitude of the average induced EMF.",
+        "steps": [
+          "Flux change $|\\Delta\\Phi_B| = 0.012 - 0.002 = 0.010\\,\\text{Wb}$.",
+          "Rate $|d\\Phi_B/dt| = 0.010/0.050 = 0.20\\,\\text{Wb/s}$.",
+          "$|\\mathcal{E}| = N \\times \\text{rate} = 200 \\times 0.20 = 40\\,\\text{V}$."
+        ],
+        "result": "The average induced EMF is $40\\,\\text{V}$."
+      },
+      "checks": [
+        {
+          "question": "A 200-turn coil sees flux fall 0.010 Wb in 0.050 s. What is the average EMF magnitude in V?",
+          "answer": 40,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Whose law states that changing flux induces an EMF?",
+          "answer": [
+            "faraday",
+            "faradays"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: faster change, bigger spike",
+        "description": "Raise the driving frequency and watch the induced EMF grow with the rate of flux change.",
+        "config": {
+          "mode": "induction"
+        },
+        "sliders": [
+          {
+            "key": "frequency",
+            "label": "Field frequency",
+            "min": 1,
+            "max": 200,
+            "step": 1,
+            "value": 50,
+            "unit": "Hz"
+          },
+          {
+            "key": "voltage",
+            "label": "Driving voltage",
+            "min": 1,
+            "max": 48,
+            "step": 1,
+            "value": 12,
+            "unit": "V"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lenz's Law and Energy Conservation",
+      "paragraphs": [
+        "<strong>Lenz's law</strong> fixes the direction of every induced current: it always flows so its own magnetic field opposes the original change in flux. If flux out of the page grows, the induced current circulates to make field into the page; if flux shrinks, it reverses to prop the dying field up. This opposition is the physical content of the minus sign in Faraday's law, and it turns every magnitude into a full prediction with direction.",
+        "Lenz's law is secretly energy conservation wearing a magnet costume. Imagine the opposite rule, where induced currents reinforced the change: a tiny nudge would snowball into enormous currents with no energy input, a free-energy machine. Because nature forbids that, pushing a magnet into a coil always meets resistance, and the mechanical work you do reappears exactly as electrical energy in the circuit.",
+        "Apply it with a three-step ritual: identify whether flux is growing or shrinking, point the induced field against that change, then curl your right-hand fingers to get the current sense. Test yourself on a loop whose out-of-page flux rises at $3\\,\\text{Wb}/\\text{s}$ with one turn: the magnitude is $3\\,\\text{V}$ and the current makes field into the page. Drill this ritual until it is automatic, because direction questions dominate induction exams."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Lenz opposition rule",
+        "tex": "$$\\mathcal{E} = -\\frac{d\\Phi_B}{dt} \\quad\\text{(induced field opposes } \\Delta\\Phi_B\\text{)}$$",
+        "note": "The minus sign is Lenz's law: the induced current's field always fights the change in flux, which guarantees mechanical work is required and energy is conserved."
+      },
+      "figure": {
+        "caption": "A loop with growing flux out of the page and the induced current flowing to create opposing field into the page."
+      },
+      "example": {
+        "title": "Direction of an induced current",
+        "problem": "Flux out of the page through a single loop grows at $3.0$ Wb/s. Find the EMF magnitude and state the induced field direction.",
+        "steps": [
+          "Magnitude $|\\mathcal{E}| = |d\\Phi_B/dt| = 3.0\\,\\text{V}$ for one turn.",
+          "Flux out of the page is growing, so Lenz demands an induced field into the page.",
+          "Right-hand rule then gives a clockwise current as seen from above."
+        ],
+        "result": "$3.0\\,\\text{V}$ with induced field pointing into the page."
+      },
+      "checks": [
+        {
+          "question": "Flux through a 1-turn loop rises at 3.0 Wb/s. What is the EMF magnitude in V?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Whose law says the induced current opposes the flux change?",
+          "answer": [
+            "lenz",
+            "lenzs"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Motional EMF in Moving Conductors",
+      "paragraphs": [
+        "A conductor moving through a magnetic field develops a <strong>motional EMF</strong> because the field pushes its free charges sideways with the magnetic force $q\\vec{v} \\times \\vec{B}$. For a straight rod of length $L$ sliding perpendicular to a uniform field, charges pile up until the electric pull balances the magnetic push, giving $\\mathcal{E} = BLv$. With $B = 0.80\\,\\text{T}$, $L = 0.25\\,\\text{m}$, and $v = 2.0\\,\\text{m}/\\text{s}$, the rod supplies $0.80 \\times 0.25 \\times 2.0 = 0.40\\,\\text{V}$.",
+        "Close the sliding rod into a circuit and the EMF drives a real current, which immediately feels its own magnetic drag $F = BIL$ opposing the motion. Pulling the rod at steady speed therefore demands mechanical power $Fv$ that exactly equals the electrical power $\\mathcal{E}I$ delivered to the resistor. This balance is Lenz's law seen from the mechanical side: you pay for every joule the circuit receives, which is why crank flashlights resist your hand.",
+        "Motional EMF is the working principle of every generator: rotate a coil and each side continually sweeps through the field, so $BLv$ becomes the alternating $NAB\\omega\\sin\\omega t$ of the final chapter. It also explains railguns in reverse, MHD sensors, and the voltage across an aircraft wing flying through Earth's field. Whenever charges move with a conductor rather than the field changing, reach for $BLv$ before full Faraday."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - motional EMF",
+        "tex": "$$\\mathcal{E} = BLv$$",
+        "note": "Valid for a straight conductor of length L moving at speed v perpendicular to uniform field B; for other angles use the perpendicular component of velocity."
+      },
+      "figure": {
+        "caption": "A sliding rod on rails in a field, with charge separation, current direction, and the opposing magnetic drag force."
+      },
+      "example": {
+        "title": "EMF of a sliding rod",
+        "problem": "A $0.25$ m rod slides at $2.0$ m/s perpendicular to a uniform $0.80$ T field. Find the motional EMF between its ends.",
+        "steps": [
+          "Check geometry: motion, rod, and field are mutually perpendicular, so $\\mathcal{E} = BLv$ applies directly.",
+          "Substitute: $\\mathcal{E} = (0.80)(0.25)(2.0)$.",
+          "Multiply: $0.80 \\times 0.25 = 0.20$, and $0.20 \\times 2.0 = 0.40\\,\\text{V}$."
+        ],
+        "result": "The motional EMF is $0.40\\,\\text{V}$."
+      },
+      "checks": [
+        {
+          "question": "A 0.25 m rod moves at 2.0 m/s perpendicular to a 0.80 T field. What is the EMF in V?",
+          "answer": 0.4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word name is given to EMF from a conductor moving through a field?",
+          "answer": [
+            "motional emf",
+            "motional"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: speed makes voltage",
+        "description": "Change the driving voltage and coil resistance to see current scale like charge speed in a moving rod.",
+        "config": {
+          "mode": "induction"
+        },
+        "sliders": [
+          {
+            "key": "voltage",
+            "label": "Driving voltage",
+            "min": 1,
+            "max": 48,
+            "step": 1,
+            "value": 12,
+            "unit": "V"
+          },
+          {
+            "key": "resistance",
+            "label": "Circuit resistance",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "unit": "Ω"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Induced Electric Fields",
+      "paragraphs": [
+        "Faraday's law has a deeper reading: a changing magnetic field creates a real <strong>induced electric field</strong>, even with no wire present. Unlike the electrostatic field of charges, these field lines close on themselves in loops, circling the region of changing flux like ripples around a stone. A loop of radius $r$ in a field changing at $dB/dt$ feels a circulating field of strength $E = (r/2)\\,dB/dt$ at its rim.",
+        "Because its lines never start or end, the induced field is <strong>non-conservative</strong>: carrying a charge once around a loop extracts net work $W = q\\mathcal{E}$. For $r = 0.10\\,\\text{m}$ and $dB/dt = 0.20\\,\\text{T}/\\text{s}$, the rim field is $(0.10/2)(0.20) = 0.010\\,\\text{V}/\\text{m}$, and one lap around the $0.628\\,\\text{m}$ circle gains $0.0063\\,\\text{V}$ of EMF per turn. Electrostatic ideas of potential do not apply along such loops.",
+        "These circular fields accelerate particles in the <strong>betatron</strong>, heat plasma in tokamaks, and drive the core losses of every transformer. Engineers cannot shield them with insulation because they exist in empty space itself. Whenever a problem mentions a changing $B$ inside a symmetric region, sketch circular $E$ loops first and integrate $\\oint \\vec{E}\\cdot d\\vec{l} = -d\\Phi_B/dt$ around them."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - circulating induced field",
+        "tex": "$$\\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt} \\quad\\text{so}\\quad E = \\frac{r}{2}\\frac{dB}{dt}$$",
+        "note": "The loop integral of E equals minus the flux change rate; the r/2 result holds at radius r inside a cylindrically symmetric changing field."
+      },
+      "figure": {
+        "caption": "Concentric circular electric field loops around a region of rising magnetic field, with field strength growing outward."
+      },
+      "example": {
+        "title": "Induced field at a loop rim",
+        "problem": "A cylindrical region carries a uniform field rising at $0.20$ T/s. Find the induced electric field at radius $0.10$ m from the axis.",
+        "steps": [
+          "Use cylindrical symmetry: $E = (r/2)\\,dB/dt$.",
+          "Substitute $r = 0.10$ m and $dB/dt = 0.20$ T/s.",
+          "$E = (0.10/2)(0.20) = 0.010\\,\\text{V/m}$ circling the axis."
+        ],
+        "result": "$E = 0.010\\,\\text{V/m}$ directed around the axis."
+      },
+      "checks": [
+        {
+          "question": "With r = 0.10 m and dB/dt = 0.20 T/s, what is E = (r/2)(dB/dt) in V/m?",
+          "answer": 0.01,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What shape do induced electric field lines take around changing flux?",
+          "answer": [
+            "circular",
+            "loops",
+            "closed loops"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Self-Inductance and RL Circuits",
+      "paragraphs": [
+        "A coil's own changing current changes its own flux, so every coil fights changes in its current with a <strong>back EMF</strong> $\\mathcal{E} = -L\\,dI/dt$. The constant $L$, the <strong>self-inductance</strong> in henries, grows with the square of the turn count and with the core's permeability. This self-opposition smooths current: switch on an RL circuit and the current climbs gradually toward $V/R$ instead of jumping, with time constant $\\tau = L/R$.",
+        "The time constant sets the pace of all switching behavior. A $2.0\\,\\text{H}$ coil in series with $50\\,\\Omega$ gives $\\tau = 2.0/50 = 0.040\\,\\text{s}$, so the current reaches about two-thirds of maximum in $40\\,\\text{ms}$ and settles after a few hundred milliseconds. Opening the switch is dramatic instead: the collapsing current drives a high-voltage spike that can arc across contacts, which is why relay circuits add protective flyback diodes.",
+        "Inductors also bank energy in their fields, $U = \\tfrac{1}{2}LI^2$, the magnetic twin of capacitor energy. That $2.0\\,\\text{H}$ coil at $3.0\\,\\text{A}$ stores $0.5 \\times 2.0 \\times 9 = 9.0\\,\\text{J}$, released as the spark when current is interrupted. Fluorescent-ballast strikes, car ignition coils, and switching converters all harvest this stored kick deliberately. Power supplies exploit the same kick in reverse, snubbing it with diodes so switching transistors survive millions of cycles."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - inductor back EMF and energy",
+        "tex": "$$\\mathcal{E} = -L\\frac{dI}{dt} \\qquad U = \\tfrac{1}{2}LI^2 \\qquad \\tau = \\frac{L}{R}$$",
+        "note": "L is inductance in henries, U stored energy in joules, and tau the RL time constant in seconds with series resistance R."
+      },
+      "figure": {
+        "caption": "An RL circuit with the exponential current rise toward V/R marked in time-constant steps of L/R."
+      },
+      "example": {
+        "title": "RL switching time",
+        "problem": "A $2.0$ H inductor in series with $50$ ohm resistance connects to a battery. Find the time constant and the stored energy once current steadies at $3.0$ A.",
+        "steps": [
+          "Time constant $\\tau = L/R = 2.0/50 = 0.040\\,\\text{s}$.",
+          "Stored energy $U = \\tfrac{1}{2}LI^2 = 0.5 \\times 2.0 \\times (3.0)^2$.",
+          "$U = 1.0 \\times 9.0 = 9.0\\,\\text{J}$."
+        ],
+        "result": "$\\tau = 0.040\\,\\text{s}$ and $U = 9.0\\,\\text{J}$."
+      },
+      "checks": [
+        {
+          "question": "A 2.0 H coil in series with 50 ohm has what time constant L/R in seconds?",
+          "answer": 0.04,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What circuit element stores energy in a magnetic field?",
+          "answer": [
+            "inductor",
+            "coil"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: resistance sets the pace",
+        "description": "Vary the coil resistance and driving frequency to see how quickly the inductive circuit responds.",
+        "config": {
+          "mode": "induction"
+        },
+        "sliders": [
+          {
+            "key": "resistance",
+            "label": "Coil resistance",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "unit": "Ω"
+          },
+          {
+            "key": "frequency",
+            "label": "Field frequency",
+            "min": 1,
+            "max": 200,
+            "step": 1,
+            "value": 50,
+            "unit": "Hz"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Eddy Currents: Drag and Delight",
+      "paragraphs": [
+        "Large conductors in changing fields host swirling loops of current called <strong>eddy currents</strong>, miniature whirlpools that obey Faraday's law in every scrap of metal. Because each loop is a short circuit through bulk resistance, the dissipated power $P = \\mathcal{E}^2/R$ can be enormous: a $2.0\\,\\text{V}$ loop through $4.0\\,\\Omega$ of metal dumps $4.0/4.0 = 1.0\\,\\text{W}$ as heat. Drop a magnet down a copper pipe and eddy drag brakes its fall dramatically.",
+        "Engineers fight eddies with <strong>lamination</strong>: transformer cores are stacked from thin insulated sheets so each current loop stays tiny and high-resistance. Losses fall roughly with the square of the sheet thickness, turning a red-hot solid core into a cool efficient one. Whenever you see striped metal stacks inside a transformer or motor, you are looking at eddy suppression made visible.",
+        "The same currents become tools when aimed deliberately. Induction cooktops drive kilohertz fields into pan bases, eddy heating sears metal in forges without flame, and magnetic brakes stop roller coasters and trains without touching parts that wear. Pros and villains share one equation, so always ask whether the loop geometry of a device feeds a useful load or merely warms the iron."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - eddy power loss",
+        "tex": "$$P = \\frac{\\mathcal{E}^2}{R} \\quad\\text{with}\\quad \\mathcal{E} = -\\frac{d\\Phi_B}{dt}$$",
+        "note": "P is power in watts dissipated as heat, E the loop EMF in volts from the local flux change rate, and R the resistance of the eddy-current path."
+      },
+      "figure": {
+        "caption": "Eddy-current whirlpools in a solid plate versus shrunken loops in a laminated stack beside a brake magnet."
+      },
+      "example": {
+        "title": "Heating in an eddy loop",
+        "problem": "An eddy loop in a transformer plate sees an EMF of $2.0$ V around a path of resistance $4.0$ ohm. Find the power wasted as heat.",
+        "steps": [
+          "Eddy power follows $P = \\mathcal{E}^2/R$.",
+          "Substitute: $P = (2.0)^2/4.0 = 4.0/4.0$.",
+          "So $P = 1.0\\,\\text{W}$ in this single loop alone."
+        ],
+        "result": "$1.0\\,\\text{W}$ of heat per loop."
+      },
+      "checks": [
+        {
+          "question": "An eddy loop has EMF 2.0 V and path resistance 4.0 ohm. What power in W is dissipated?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What construction technique of thin insulated sheets suppresses eddy currents?",
+          "answer": [
+            "lamination",
+            "laminated",
+            "laminations"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Generators, Transformers, and Strategy",
+      "paragraphs": [
+        "Rotation turns steady flux into steady power: a coil of $N$ turns and area $A$ spinning at angular speed $\\omega$ in field $B$ produces $\\mathcal{E} = NAB\\omega\\sin\\omega t$, pure sinusoidal AC. With $N = 100$, $A = 0.020\\,\\text{m}^2$, $B = 0.50\\,\\text{T}$, and $\\omega = 60\\,\\text{rad}/\\text{s}$, the peak EMF is $100 \\times 0.020 \\times 0.50 \\times 60 = 60\\,\\text{V}$. Every wall outlet traces back to this spinning geometry, scaled up with stronger fields and faster turbines.",
+        "The <strong>transformer</strong> then reshapes that AC with two coils sharing one iron core, obeying $V_2/V_1 = N_2/N_1$ for an ideal core. A 100-turn primary fed $12\\,\\text{V}$ AC drives a 500-turn secondary to $12 \\times 500/100 = 60\\,\\text{V}$, a step-up stage like a phone-charger circuit in reverse. Power is conserved apart from small losses, so stepping voltage up steps current down, which is exactly why grids ship energy at hundreds of kilovolts.",
+        "Solve any induction problem with a fixed ritual: name what changes ($B$, $A$, or angle), write Faraday with the turn count, fix direction with Lenz, then check units and energy flow. Sketch the flux arrows before touching algebra, because most errors are sign and geometry mistakes, not arithmetic. With flux, Faraday, Lenz, motional EMF, and inductance in your pocket, no coil, generator, or transformer question can surprise you."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - generator and transformer",
+        "tex": "$$\\mathcal{E} = NAB\\omega\\sin\\omega t \\qquad \\frac{V_2}{V_1} = \\frac{N_2}{N_1}$$",
+        "note": "Peak generator EMF is NABw with coil area A and angular speed w; the transformer ratio links secondary and primary voltages to their turn counts."
+      },
+      "figure": {
+        "caption": "A rotating generator coil producing a sine wave beside a step-up transformer with labeled turn counts."
+      },
+      "example": {
+        "title": "Step-up transformer voltage",
+        "problem": "An ideal transformer has $100$ primary turns and $500$ secondary turns. The primary is fed $12$ V AC. Find the secondary voltage.",
+        "steps": [
+          "Ideal transformer rule: $V_2 = V_1(N_2/N_1)$.",
+          "Turn ratio $N_2/N_1 = 500/100 = 5$.",
+          "$V_2 = 12 \\times 5 = 60\\,\\text{V}$."
+        ],
+        "result": "The secondary delivers $60\\,\\text{V}$ AC."
+      },
+      "checks": [
+        {
+          "question": "A 100-turn primary at 12 V feeds a 500-turn secondary. What is the secondary voltage in V?",
+          "answer": 60,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What device with two coils on one core changes AC voltage levels?",
+          "answer": [
+            "transformer"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: building grid voltage",
+        "description": "Push the driving voltage and frequency up to mimic a generator feeding a step-up stage.",
+        "config": {
+          "mode": "induction"
+        },
+        "sliders": [
+          {
+            "key": "voltage",
+            "label": "Generator voltage",
+            "min": 1,
+            "max": 48,
+            "step": 1,
+            "value": 24,
+            "unit": "V"
+          },
+          {
+            "key": "frequency",
+            "label": "Rotation frequency",
+            "min": 1,
+            "max": 200,
+            "step": 1,
+            "value": 60,
+            "unit": "Hz"
+          }
+        ]
+      }
+    }
+  ]
+}

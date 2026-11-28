@@ -1,220 +1,486 @@
 {
   "slug": "special_relativity_postulates",
   "title": "Special Relativity Postulates",
-  "subtitle": "Starting from two simple postulates, derive time dilation, length contraction, and the relativity of simultaneity through Einstein's famous thought experiments.",
-  "heroLead": "The Two Ideas Behind",
-  "overview": "In 1905 Einstein rebuilt physics from two postulates: the laws of physics are identical in all inertial frames, and the speed of light is the same for every observer. This lesson traces how those claims force time dilation, length contraction, and the relativity of simultaneity, using light clocks, moving trains, and the Lorentz factor.",
+  "subtitle": "Start from the invariance of light speed, derive time dilation and length contraction, and rethink simultaneity itself.",
+  "heroLead": "The Logic of",
+  "overview": "From Galileo ships to Einstein trains, this lesson builds relativity from two postulates. You will compute the Lorentz factor, dilate time, contract lengths, transform coordinates, weigh energy as mass, and resolve the classic paradoxes with spacetime diagrams.",
   "sim": {
     "type": "relativity",
-    "title": "Postulate Lab: Trips Near Light Speed",
-    "description": "Push beta toward the speed of light and stretch the trip distance to see the Earth-frame and traveler-frame accounts diverge.",
-    "config": { "mode": "spacetime" },
+    "title": "Relativity Lab: Travel at High Beta",
+    "description": "Raise the speed, stretch the trip distance, and watch Earth time, ship time, and contracted length respond.",
+    "config": {
+      "mode": "clock"
+    },
     "sliders": [
-      { "key": "beta", "label": "Speed as fraction of c (β)", "min": 0, "max": 0.99, "step": 0.01, "value": 0.6, "unit": "× c" },
-      { "key": "distance", "label": "Trip distance", "min": 1, "max": 20, "step": 1, "value": 10, "unit": "ly" },
-      { "key": "time", "label": "Trip time", "min": 1, "max": 20, "step": 1, "value": 10, "unit": "yr" }
+      {
+        "key": "beta",
+        "label": "Speed",
+        "min": 0,
+        "max": 0.99,
+        "step": 0.01,
+        "value": 0.8,
+        "unit": "c"
+      },
+      {
+        "key": "distance",
+        "label": "Trip distance",
+        "min": 1,
+        "max": 20,
+        "step": 0.5,
+        "value": 10,
+        "unit": "ly"
+      },
+      {
+        "key": "time",
+        "label": "Observation time",
+        "min": 1,
+        "max": 20,
+        "step": 0.5,
+        "value": 10,
+        "unit": "yr"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Two Postulates That Rebuilt Physics",
+      "title": "The Principle of Relativity",
       "paragraphs": [
-        "In 1905 Albert Einstein noticed that Maxwell's equations predicted a fixed speed for light, $c=1/\\sqrt{\\mu_0\\varepsilon_0}$, with no mention of who measures it. The Michelson-Morley experiment had meanwhile failed to detect any motion of Earth through the supposed light-carrying ether. Rather than patch the old theory, Einstein proposed that the conflict revealed something profound about space and time themselves.",
-        "The first postulate is the <strong>principle of relativity</strong>: the laws of physics are identical in every <strong>inertial frame</strong>, a frame in which an isolated body moves in a straight line at constant speed. No mechanical, electrical, or optical experiment performed entirely inside a smoothly moving train can reveal how fast the train moves. Only motion relative to another frame is meaningful, so the idea of absolute rest has no place in physics.",
-        "The second postulate states that every inertial observer measures the same vacuum speed of light, $c=299\\,792\\,458\\,\\text{m/s}$ exactly, regardless of the motion of the source or the observer. A lamp on a speeding rocket and a lamp on the launch pad both emit light that everyone clocks at precisely $c$. This claim directly contradicts the old Galilean rule for adding velocities, and reconciling the two demands the new kinematics developed in this lesson."
+        "Galileo imagined dropping stones inside a smoothly sailing ship: they fall straight down whether the vessel rests or glides. No experiment performed entirely inside a sealed cabin can reveal uniform motion, a claim Einstein elevated to the <strong>principle of relativity</strong>. The laws of physics read identically in every inertial frame, with no favoured rest state anywhere.",
+        "This democracy of viewpoints already contains the seed of revolution. If Maxwell equations hold in all frames yet predict one fixed wave speed, then either Galileo velocity addition breaks or light is special. Einstein 1905 choice kept Maxwell intact and rewrote mechanics instead, a bargain whose consequences fill this lesson.",
+        "The operational rule is simple: translate every observer claim into events with positions and times, then compare records. Disagreements about simultaneity, duration, and length are not errors but correct readings from different states of motion. Relativity replaces absolute stage directions with a transformation law between viewpoints."
       ],
       "formula": {
-        "heading": "KEY RELATION · The invariant speed of light",
-        "tex": "$$c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = 299\\,792\\,458\\,\\text{m/s}\\ \\text{(exact)}$$",
-        "note": "$\\mu_0$ is the vacuum permeability, $\\varepsilon_0$ the vacuum permittivity, and $c$ the resulting speed of light in vacuum, identical for every inertial observer."
+        "heading": "KEY RELATION · Galilean intuition",
+        "tex": "$$x' = x - vt, \\qquad t' = t$$",
+        "note": "Galilean transform between frames in relative motion v; positions shift but time stays universal, the assumption Einstein abandoned."
       },
-      "figure": { "caption": "Two observers, one on the ground and one aboard a rocket moving at half the speed of light, each measure the same expanding light pulse at exactly c = 3.00 x 10^8 m/s." },
+      "figure": {
+        "caption": "Galileo ship with a dropped stone falling straight in the cabin frame and parabolically for the shore observer."
+      },
       "example": {
-        "title": "How long does moonlight take?",
-        "problem": "The Moon is $3.84\\times10^{8}\\,\\text{m}$ from Earth. A retroreflector left by astronauts bounces back a laser pulse. How long does the round trip take, and does Earth's orbital motion change the answer?",
+        "title": "Stone on a moving ship",
+        "problem": "A mast-top stone drops from $20$ m on a ship gliding at $5$ m/s. Where does it land in each frame, and how long does it fall?",
         "steps": [
-          "One-way distance is $d=3.84\\times10^{8}\\,\\text{m}$, so the round trip covers $2d=7.68\\times10^{8}\\,\\text{m}$.",
-          "Light travels at $c=3.00\\times10^{8}\\,\\text{m/s}$ for every inertial observer, so $t=2d/c=7.68\\times10^{8}/3.00\\times10^{8}=2.56\\,\\text{s}$.",
-          "Earth's $30\\,\\text{km/s}$ orbital motion does not add to or subtract from $c$, by the second postulate.",
-          "Lunar ranging stations measure about $2.56\\,\\text{s}$, confirming the constancy of $c$."
+          "Fall time is $t = \\sqrt{2h/g} = \\sqrt{40/9.8} = 2.02$ s.",
+          "In the cabin the stone lands at the mast base: $x' = 0$.",
+          "Ashore it drifts $vt = 5(2.02) = 10.1$ m forward.",
+          "Both frames agree on the duration: Galilean time is shared."
         ],
-        "result": "$t\\approx2.56\\,\\text{s}$ for the round trip, independent of Earth's motion."
+        "result": "Cabin: mast base; shore: $10.1$ m ahead; $t = 2.02$ s."
       },
       "checks": [
-        { "question": "Sunlight travels $1.50\\times10^{11}\\,\\text{m}$ to reach Earth at $3.00\\times10^{8}\\,\\text{m/s}$. How many seconds does the trip take?", "answer": 500, "placeholder": "Enter a number" },
-        { "question": "What do physicists call a reference frame in which an isolated body moves in a straight line at constant speed?", "answer": ["inertial frame", "inertial"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A stone drops from 20 m. Fall time √(40/9.8) in s, to two decimals?",
+          "answer": 2.02,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Frames with no acceleration are called what: inertial or orbital?",
+          "answer": [
+            "inertial"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Light Clock and Time Dilation",
+      "title": "The Constancy of Light Speed",
       "paragraphs": [
-        "Picture a <strong>light clock</strong>: two parallel mirrors a distance $L$ apart, with a light pulse bouncing between them while the whole clock drifts past you at speed $v$. In the clock's rest frame the pulse travels straight up and down, so one round-trip tick lasts $\\Delta\\tau=2L/c$, called the <strong>proper time</strong> between the two ticks. Because both ticks happen at the same place in this frame, a single clock present at both events records it directly.",
-        "From your frame the moving mirrors advance sideways while the pulse is in flight, so the light follows a longer zigzag path between the same two ticks. The second postulate insists the pulse still travels at $c$, so covering the longer path must take a longer time. A right triangle with sides $v\\Delta t/2$, $L$, and $c\\Delta t/2$ gives $\\Delta t=\\gamma\\,\\Delta\\tau$, where $\\gamma=1/\\sqrt{1-v^2/c^2}$ is the <strong>Lorentz factor</strong>.",
-        "This <strong>time dilation</strong> is not a flaw in clocks but a property of time itself: every moving process, from decaying muons to beating hearts, runs slow by the same factor $\\gamma$ as seen from the laboratory. The effect is symmetric, because each of two observers in relative motion sees the other's clock run slow. Particle accelerators confirm it daily, as unstable particles with large $\\gamma$ survive far longer in the laboratory than their proper lifetimes allow."
+        "The <strong>second postulate</strong> declares that light in vacuum travels at $c = 299{,}792{,}458$ m/s for every inertial observer, regardless of source or receiver motion. A lamp on a speeding train and one on the platform emit waves that everyone clocks at exactly $c$. Michelson and Morley 1887 failure to catch any ether wind was the famous null hint.",
+        "This constancy breaks velocity addition: chasing a beam at half light speed never halves its lead, since your clocks and rulers quietly rescale to keep $c$ fixed. Space and time conspire so the ratio of light-travelled distance to elapsed time stays universal. The conspiracy has a name, the Lorentz transform, and it rewrites every kinematic formula.",
+        "Precision tests now confirm the postulate to parts in $10^{17}$ with resonators and atomic clocks. Particle accelerators live it daily: electrons at 99.9999$\\%$ of $c$ still see oncoming photons approach at exactly $c$. Whatever moves, light speed stands apart, the one velocity all observers share. GPS satellites must correct for these shifts daily, or position fixes would drift by kilometres."
       ],
       "formula": {
-        "heading": "KEY RELATION · Time dilation",
-        "tex": "$$\\Delta t = \\gamma\\,\\Delta\\tau = \\frac{\\Delta\\tau}{\\sqrt{1-v^2/c^2}}$$",
-        "note": "$\\Delta\\tau$ is the proper time between two ticks of one clock, $\\Delta t$ the longer time measured in a frame where the clock moves at speed $v$, and $\\gamma$ the Lorentz factor."
+        "heading": "KEY RELATION · invariant light speed",
+        "tex": "$$c = 299{,}792{,}458\\,\\text{m/s} \\;\\;\\text{in every inertial frame}$$",
+        "note": "Vacuum light speed measured identical by all uniform-motion observers; the fixed constant that forces time dilation and length contraction."
       },
-      "figure": { "caption": "A light clock at rest ticks every 10.0 ns as light bounces straight between mirrors 1.50 m apart, while the same clock moving at 0.60c forces the light along a longer zigzag so each tick lasts 12.5 ns." },
+      "figure": {
+        "caption": "Two observers, one on a train and one on a platform, both measuring the same light pulse speed c."
+      },
       "example": {
-        "title": "Muons reach the ground",
-        "problem": "Cosmic-ray muons are created $10.0\\,\\text{km}$ above the ground with speed $0.998c$ and a proper mean lifetime of $2.20\\,\\text{\\mu s}$. Show that time dilation lets a typical muon reach sea level.",
+        "title": "Chasing a light beam",
+        "problem": "You race a light pulse at $v = 0.5c$. What speed do you measure for the pulse, classically versus relativistically?",
         "steps": [
-          "$\\beta=0.998$, so $\\gamma=1/\\sqrt{1-0.998^2}=1/\\sqrt{0.003996}=1/0.0632=15.8$.",
-          "Laboratory lifetime: $\\Delta t=\\gamma\\,\\Delta\\tau=(15.8)(2.20\\,\\text{\\mu s})=34.8\\,\\text{\\mu s}$.",
-          "Distance covered: $d\\approx c\\,\\Delta t=(3.00\\times10^{8})(34.8\\times10^{-6})=1.04\\times10^{4}\\,\\text{m}=10.4\\,\\text{km}$.",
-          "Since $10.4\\,\\text{km}$ exceeds the $10.0\\,\\text{km}$ descent, a typical muon survives to the ground."
+          "Classical subtraction gives $c - 0.5c = 0.5c$.",
+          "Relativity velocity addition keeps the pulse at exactly $c$.",
+          "The difference is absorbed by your dilated clocks and contracted rulers.",
+          "No observer ever measures another value."
         ],
-        "result": "$\\Delta t\\approx34.8\\,\\text{\\mu s}$ and $d\\approx10.4\\,\\text{km}$, so the muon reaches sea level."
+        "result": "Classical: $0.5c$; relativistic: $c$."
       },
       "checks": [
-        { "question": "A light clock with a proper tick of $2.00\\,\\text{s}$ moves past you at $0.600c$, where $\\gamma=1.25$. What tick interval do you measure, in seconds?", "answer": 2.5, "placeholder": "Enter a number" },
-        { "question": "What is the name for the time interval recorded by a single clock present at both events?", "answer": ["proper time", "proper"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Light speed in vacuum is 299792458 of which units: m/s or km/s?",
+          "answer": [
+            "m/s",
+            "metres per second",
+            "meters per second"
+          ],
+          "placeholder": "Enter a keyword"
+        },
+        {
+          "question": "Which 1887 experiment found no ether wind: Michelson and who?",
+          "answer": [
+            "morley"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "relativity",
-        "title": "Mini Experiment: speed versus tick rate",
-        "description": "Raise beta toward 1 and watch the moving clock's ticks stretch while the proper time stays fixed.",
-        "config": { "mode": "clock" },
+        "title": "Mini Experiment: chase the beam",
+        "description": "Raise your speed toward c and confirm the light pulse still recedes at exactly c.",
+        "config": {
+          "mode": "clock"
+        },
         "sliders": [
-          { "key": "beta", "label": "Speed as fraction of c (β)", "min": 0, "max": 0.99, "step": 0.01, "value": 0.6, "unit": "× c" },
-          { "key": "time", "label": "Proper time between ticks", "min": 1, "max": 20, "step": 1, "value": 10, "unit": "yr" }
+          {
+            "key": "beta",
+            "label": "Your speed",
+            "min": 0,
+            "max": 0.99,
+            "step": 0.01,
+            "value": 0.5,
+            "unit": "c"
+          },
+          {
+            "key": "distance",
+            "label": "Trip distance",
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "value": 10,
+            "unit": "ly"
+          }
         ]
       }
     },
     {
-      "title": "The Relativity of Simultaneity",
+      "title": "Relativity of Simultaneity",
       "paragraphs": [
-        "Einstein defined simultaneity operationally: two distant events are simultaneous if light signals emitted by them meet at the midpoint between the two locations. Consider lightning striking both ends of a moving train just as the train's midpoint passes you on the embankment, with the flashes simultaneous in your ground frame. Since you stand at the midpoint and both pulses travel at $c$, they reach you at the same instant.",
-        "A passenger sitting at the train's midpoint moves toward the front flash and away from the rear flash while the light is in flight. Both pulses still travel at $c$ relative to the passenger, by the second postulate, so the front pulse has less distance to cover and arrives first. The passenger therefore judges the front strike to have happened earlier: events simultaneous on the embankment are not simultaneous aboard the train.",
-        "This <strong>relativity of simultaneity</strong> means there is no universal now: each inertial frame slices spacetime into its own set of simultaneous moments. The disagreement only affects events separated sideways in space with no causal link, called <strong>spacelike</strong> pairs, while cause always precedes effect in every frame. Once simultaneity becomes relative, the strange predictions of time dilation and length contraction follow as unavoidable consequences."
+        "Einstein train argument shows that <strong>simultaneity</strong> depends on motion. Lightning strikes both ends of a moving train; the platform observer midway receives both flashes together and calls them simultaneous. The passenger rushing toward the front flash meets it earlier and judges the front strike first, with equal justification.",
+        "Neither verdict is an illusion: each follows correctly from the shared postulate plus the frame own clock synchronization. Events simultaneous in one frame differ in time by $\\Delta t' = -\\gamma v\\Delta x/c^2$ in another. What one ledger writes on a single line, the other spreads across two. For a 100-metre train at 0.6c the gap reaches 250 nanoseconds, tiny but measurable with atomic clocks.",
+        "Causality survives because only spacelike-separated events reorder, never cause and effect. If a signal could connect them, all frames agree on the order. Relativity pluralizes the present moment while keeping history single-file, a compromise the mathematics enforces exactly. Engineers and physicists rely on this ordering daily, trusting that causes always precede effects in every ledger."
       ],
       "formula": {
-        "heading": "KEY RELATION · Lorentz time shift",
-        "tex": "$$\\Delta t' = \\gamma\\left(\\Delta t - \\frac{v\\,\\Delta x}{c^2}\\right)$$",
-        "note": "$\\Delta t$ and $\\Delta x$ are the time and space separations in one frame, $\\Delta t'$ the time separation in a frame moving at speed $v$, and the $v\\,\\Delta x/c^2$ term destroys simultaneity."
+        "heading": "KEY RELATION · simultaneity shift",
+        "tex": "$$\\Delta t' = -\\gamma\\,v\\,\\Delta x / c^2$$",
+        "note": "Time gap between two frame-simultaneous events a distance Delta x apart, seen from a frame moving at v; gamma is the Lorentz factor."
       },
-      "figure": { "caption": "Lightning strikes both ends of a train moving at 0.80c: the embankment observer at the midpoint receives both flashes together, while the passenger rushing toward the front flash receives it first." },
+      "figure": {
+        "caption": "The train-and-platform lightning experiment, with flash paths reaching each observer and opposite simultaneity verdicts."
+      },
       "example": {
-        "title": "How nonsimultaneous is the train?",
-        "problem": "Two lightning bolts strike the ends of a $200\\,\\text{m}$ train simultaneously in the ground frame while the train moves at $0.800c$. By how much do the strikes differ in time in the train frame?",
+        "title": "Platform strikes 100 m apart",
+        "problem": "Two strikes are simultaneous on the platform, $\\Delta x = 100$ m apart. A train passes at $v = 0.6c$ ($\\gamma = 1.25$). What gap does the train see?",
         "steps": [
-          "$\\beta=0.800$, so $\\gamma=1/\\sqrt{1-0.64}=1/0.60=1.667$.",
-          "Ground separations are $\\Delta t=0$ and $\\Delta x=200\\,\\text{m}$, giving $\\Delta t'=-\\gamma v\\,\\Delta x/c^2$.",
-          "$|\\Delta t'|=(1.667)(0.800)(200)/(3.00\\times10^{8})=(1.667)(160)/(3.00\\times10^{8})=8.89\\times10^{-7}\\,\\text{s}$.",
-          "The negative sign means the front strike happens first in the train frame, earlier by $0.889\\,\\text{\\mu s}$."
+          "Use $|\\Delta t'| = \\gamma v \\Delta x/c^2$.",
+          "Write $v = 0.6c$: gap $= 1.25(0.6c)(100)/c^2 = 75/c$ seconds.",
+          "$75/299{,}792{,}458 = 2.5 \\times 10^{-7}$ s.",
+          "The rear strike leads by $250$ ns in train time."
         ],
-        "result": "$|\\Delta t'|\\approx0.889\\,\\text{\\mu s}$, with the front end struck first in the train frame."
+        "result": "Train gap $2.5 \\times 10^{-7}$ s ($250$ ns)."
       },
       "checks": [
-        { "question": "Two events occur simultaneously in the ground frame $300\\,\\text{m}$ apart. In a frame moving at $0.600c$ ($\\gamma=1.25$), what is the magnitude of their time separation, in nanoseconds? Use $c=3.00\\times10^{8}\\,\\text{m/s}$.", "answer": 750, "placeholder": "Enter a number" },
-        { "question": "Two events at different places that are simultaneous in one frame are what in a relatively moving frame?", "answer": ["not simultaneous", "nonsimultaneous", "not-simultaneous"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Two strikes 100 m apart pass at v = 0.6c. Train gap in ns?",
+          "answer": 250,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Events simultaneous in one frame but not another show relativity of what?",
+          "answer": [
+            "simultaneity"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
+    },
+    {
+      "title": "Time Dilation and the Lorentz Factor",
+      "paragraphs": [
+        "A light clock bouncing a pulse between mirrors ticks slower when it moves, because the light takes a longer diagonal path at the same speed $c$. The stretch factor is the <strong>Lorentz factor</strong> $\\gamma = 1/\\sqrt{1-\\beta^2}$, equal to $1.25$ at $0.6c$ and $1.667$ at $0.8c$. Moving clocks run slow by exactly $\\gamma$, a statement about time itself rather than machinery.",
+        "Cosmic muons prove it hourly: born 10 km up with lifetimes of $2.2$ microseconds, they should decay after $660$ m, yet rain down in millions. At $\\beta \\approx 0.998$ their clocks stretch sixteen-fold, stretching range past the ground. Your body is pierced by survivors of time dilation with every breath.",
+        "The twin paradox dissolves once acceleration marks the traveller: the sibling who turns around changes frames, so symmetry breaks and the traveller returns younger. A $10$ light-year voyage at $0.8c$ costs $12.5$ Earth years but only $7.5$ ship years. Proper time, the wristwatch reading, is always shortest along the straightest worldline."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lorentz factor",
+        "tex": "$$\\gamma = \\frac{1}{\\sqrt{1-\\beta^2}}, \\qquad \\Delta t = \\gamma\\,\\Delta\\tau$$",
+        "note": "Gamma from fractional light speed beta; lab-frame interval Delta t exceeds traveller proper time Delta tau by gamma."
+      },
+      "figure": {
+        "caption": "A moving light clock with the diagonal pulse path, showing the gamma stretch of tick intervals."
+      },
+      "example": {
+        "title": "Ten light-years at 0.8c",
+        "problem": "A ship crosses $10$ ly at $\\beta = 0.8$. Find $\\gamma$, the Earth-frame time, and the ship proper time.",
+        "steps": [
+          "$\\gamma = 1/\\sqrt{1-0.64} = 1/0.6 = 1.667$.",
+          "Earth time $\\Delta t = 10/0.8 = 12.5$ yr.",
+          "Ship time $\\Delta\\tau = 12.5/1.667 = 7.5$ yr.",
+          "The crew ages five years less than Earth."
+        ],
+        "result": "$\\gamma = 1.667$; Earth $12.5$ yr, ship $7.5$ yr."
+      },
+      "checks": [
+        {
+          "question": "At β = 0.6, what is γ = 1/√(1-β²)?",
+          "answer": 1.25,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Moving clocks run slow by factor γ. This is called time what?",
+          "answer": [
+            "dilation"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "relativity",
+        "title": "Mini Experiment: speed stretches time",
+        "description": "Push beta toward 1 and watch the Lorentz factor and Earth time soar.",
+        "config": {
+          "mode": "clock"
+        },
+        "sliders": [
+          {
+            "key": "beta",
+            "label": "Speed",
+            "min": 0,
+            "max": 0.99,
+            "step": 0.01,
+            "value": 0.8,
+            "unit": "c"
+          },
+          {
+            "key": "time",
+            "label": "Ship time",
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "value": 7.5,
+            "unit": "yr"
+          }
+        ]
+      }
     },
     {
       "title": "Length Contraction",
       "paragraphs": [
-        "To measure the length of a moving rod you must record the positions of both ends at the same instant in your frame, which makes length measurement depend on simultaneity. The rod's <strong>proper length</strong> $L_0$ is the length measured in the frame where the rod is at rest, using a ruler laid alongside it. In any frame where the rod moves with speed $v$ along its own length, the result is shorter: $L=L_0/\\gamma$, the effect called <strong>length contraction</strong>.",
-        "Only the dimension parallel to the motion contracts; widths and heights perpendicular to $v$ are unchanged, because a transverse contraction would let observers detect absolute motion. The symmetry runs both ways: passengers aboard a speeding train measure ground-based meter sticks as contracted, just as ground observers measure the train as shortened. Apparent paradoxes, such as a ladder fitting inside a shorter barn, dissolve once each frame's version of simultaneity is applied consistently.",
-        "Cosmic muons provide a vivid double check: in Earth's frame the muon lives longer through time dilation, while in the muon's frame the atmosphere is contracted from $10\\,\\text{km}$ to about $630\\,\\text{m}$. Both descriptions predict the same outcome, namely that the muon reaches the ground. Heavy nuclei in colliders show the same physics in reverse, appearing flattened into thin pancakes along their direction of motion."
+        "Just as moving clocks slow, moving rulers shrink: a rod of rest length $L_0$ measures $L = L_0/\\gamma$ along its motion. A $100$ m starship at $0.8c$ spans only $60$ m for Earth observers, while its crew finds nothing amiss aboard. Only the dimension parallel to motion contracts; widths and heights stand unchanged.",
+        "The contraction is as real as time dilation, confirmed by the boosted fields of relativistic nuclei and the design of every collider. It also resolves a famous puzzle: Earth sees the travelling ship shortened, while the crew sees the Earth route shortened by the same $\\gamma$. Each frame measures the other ruler in motion, so symmetry holds.",
+        "Ladder paradoxes collapse the same way: a $10$ m ladder at $0.8c$ fits momentarily inside a $7$ m garage in the garage frame, yet in the ladder frame the garage shrinks to $4.2$ m and never holds it. Disagreement about which door shuts first restores consistency. Contraction without simultaneity would contradict itself; together they agree."
       ],
       "formula": {
-        "heading": "KEY RELATION · Length contraction",
-        "tex": "$$L = \\frac{L_0}{\\gamma} = L_0\\sqrt{1-v^2/c^2}$$",
-        "note": "$L_0$ is the proper length measured in the object's rest frame, $L$ the shorter length measured in a frame where it moves at speed $v$ along that dimension, and $\\gamma$ the Lorentz factor."
+        "heading": "KEY RELATION · length contraction",
+        "tex": "$$L = L_0/\\gamma = L_0\\sqrt{1-\\beta^2}$$",
+        "note": "Moving length L versus rest length L0 along the motion direction; transverse dimensions are unaffected."
       },
-      "figure": { "caption": "A spaceship with proper length 100 m, measured as only 60 m when it streaks past at 0.80c where gamma = 1.667, while its height of 12 m perpendicular to the motion is unchanged." },
+      "figure": {
+        "caption": "A starship measured at full length at rest and shortened along motion at 0.8c, with unaffected height."
+      },
       "example": {
-        "title": "How long is the speeding ship?",
-        "problem": "A spaceship has proper length $100\\,\\text{m}$. It flies past a station at $0.800c$. What length does the station crew measure, and what length do the astronauts measure for the station's $100\\,\\text{m}$ docking arm?",
+        "title": "Starship at 0.8c",
+        "problem": "A ship with rest length $100$ m cruises at $\\beta = 0.8$ ($\\gamma = 1.667$). What length does Earth measure?",
         "steps": [
-          "$\\beta=0.800$, so $\\gamma=1/\\sqrt{1-0.64}=1.667$.",
-          "Station frame: $L=L_0/\\gamma=100/1.667=60.0\\,\\text{m}$.",
-          "The situation is symmetric: the station moves at $0.800c$ relative to the ship, so the astronauts measure the docking arm as $100/1.667=60.0\\,\\text{m}$ too."
+          "Use $L = L_0/\\gamma$.",
+          "$L = 100/1.667 = 60$ m.",
+          "The crew still measures $100$ m aboard.",
+          "Height and width are unchanged in both frames."
         ],
-        "result": "$60.0\\,\\text{m}$ in both cases: each frame measures the other's lengths as contracted."
+        "result": "Earth measures $L = 60$ m."
       },
       "checks": [
-        { "question": "A $50.0\\,\\text{m}$ pole rushes past at $0.600c$ ($\\gamma=1.25$). What length do you measure, in meters?", "answer": 40, "placeholder": "Enter a number" },
-        { "question": "Does a dimension perpendicular to the direction of motion contract? Answer yes or no.", "answer": ["no"], "placeholder": "Enter yes or no" }
+        {
+          "question": "A 100 m ship at β = 0.8 (γ = 1.667) measures what length in m on Earth?",
+          "answer": 60,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Contraction acts along motion. What happens to transverse width: same or smaller?",
+          "answer": [
+            "same"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Lorentz Transformations",
+      "paragraphs": [
+        "The full coordinate swap between frames is the <strong>Lorentz transformation</strong>: $x' = \\gamma(x - vt)$ and $t' = \\gamma(t - vx/c^2)$, with $y$ and $z$ untouched. At everyday speeds $\\gamma \\approx 1$ and the $vx/c^2$ term vanishes, melting back into Galileo rules. The new term is tiny but load-bearing: it carries simultaneity, dilation, and contraction in one package. At highway speeds gamma differs from one by less than one part in a trillion, hiding every effect.",
+        "Two invariants anchor the formalism. The <strong>spacetime interval</strong> $s^2 = c^2t^2 - x^2$ computes identically in every frame, and of course $c$ itself never changes. Checking an alleged transform against these invariants is the fastest way to catch sign errors. Whatever mixes space and time, these quantities stand firm. Students should verify any proposed transform against the interval before trusting its predictions.",
+        "Velocities combine by $u' = (u-v)/(1-uv/c^2)$, never by plain addition. Firing a $0.5c$ probe from a $0.5c$ rocket yields $0.8c$, not $1.0c$, and no stacking of sublight boosts ever reaches $c$. The formula caps the universe speed limit while reproducing Galileo sums when all speeds crawl. Even firing a light beam from that rocket still yields exactly c, as the postulate demands."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lorentz transform",
+        "tex": "$$x' = \\gamma(x-vt), \\qquad t' = \\gamma(t-vx/c^2)$$",
+        "note": "Coordinates in a frame moving at v along x; gamma rescales both, and the vx/c squared term encodes simultaneity shifts."
+      },
+      "figure": {
+        "caption": "Lorentz transformation diagram with tilted axes for the moving frame and the invariant interval hyperbola."
+      },
+      "example": {
+        "title": "Probe from a rocket",
+        "problem": "A rocket moves at $0.5c$ and fires a probe forward at $0.5c$ relative to itself. What speed does Earth see?",
+        "steps": [
+          "Use $u' = (u+v)/(1+uv/c^2)$ with $u = v = 0.5c$.",
+          "Numerator is $1.0c$; denominator is $1 + 0.25 = 1.25$.",
+          "$u' = 1.0/1.25\\,c = 0.8c$.",
+          "Galileo addition would wrongly give $1.0c$."
+        ],
+        "result": "Earth sees $u' = 0.8c$."
+      },
+      "checks": [
+        {
+          "question": "Combining 0.5c + 0.5c relativistically gives what multiple of c?",
+          "answer": 0.8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which quantity c²t²−x² is the same in all frames: interval or momentum?",
+          "answer": [
+            "interval"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "relativity",
-        "title": "Mini Experiment: speed versus length",
-        "description": "Increase beta and watch a fixed proper length shrink toward zero while transverse dimensions stay unchanged.",
-        "config": { "mode": "length" },
+        "title": "Mini Experiment: transform the coordinates",
+        "description": "Change the boost speed and watch events slide along tilted axes.",
+        "config": {
+          "mode": "spacetime"
+        },
         "sliders": [
-          { "key": "beta", "label": "Speed as fraction of c (β)", "min": 0, "max": 0.99, "step": 0.01, "value": 0.8, "unit": "× c" },
-          { "key": "distance", "label": "Proper length (L0)", "min": 1, "max": 20, "step": 1, "value": 10, "unit": "ly" }
+          {
+            "key": "beta",
+            "label": "Boost speed",
+            "min": 0,
+            "max": 0.99,
+            "step": 0.01,
+            "value": 0.6,
+            "unit": "c"
+          },
+          {
+            "key": "distance",
+            "label": "Event distance",
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "value": 10,
+            "unit": "ly"
+          }
         ]
       }
     },
     {
-      "title": "The Lorentz Factor",
+      "title": "Mass Energy Equivalence",
       "paragraphs": [
-        "Every relativistic correction in this lesson is controlled by one function, the <strong>Lorentz factor</strong> $\\gamma=1/\\sqrt{1-\\beta^2}$ with $\\beta=v/c$. At everyday speeds it is indistinguishable from one: a jet airliner at $250\\,\\text{m/s}$ has $\\gamma-1\\approx3.5\\times10^{-13}$. The factor grows slowly at first, passing $1.25$ at $0.6c$ and $1.667$ at $0.8c$, then climbs steeply toward infinity as $v$ approaches $c$.",
-        "The divergence of $\\gamma$ near $c$ explains why no massive object can reach light speed: accelerating it further demands ever more energy for ever less gain in velocity. Useful benchmarks include $\\gamma\\approx7.09$ at $0.99c$ and $\\gamma\\approx22.4$ at $0.999c$, values routinely exceeded by protons in the Large Hadron Collider. At the opposite extreme the low-speed expansion $\\gamma\\approx1+v^2/2c^2$ shows Newtonian physics emerging smoothly as $v/c$ tends to zero.",
-        "Because $\\gamma$ converts proper quantities into frame-dependent ones, memorizing a few anchor values pays off across every relativity problem. Global positioning satellites orbit at only $3.9\\,\\text{km/s}$, yet their clocks lose about $7\\,\\text{\\mu s}$ per day from special relativity alone, an error that would misplace positions by kilometers within hours. Whenever $\\beta$ exceeds about $0.1$, where $\\gamma$ differs from one by half a percent, relativistic bookkeeping becomes mandatory."
+        "Relativistic momentum $p = \\gamma mv$ resists acceleration ever more as $v$ nears $c$, and the work poured in appears as mass itself. The total energy $E = \\gamma mc^2$ splits into rest energy $mc^2$ plus kinetic energy $(\\gamma-1)mc^2$. Even sitting still, a kilogram holds $9.0 \\times 10^{16}$ joules, the yield of a large thermonuclear weapon. A single gram therefore rivals 21 kilotonnes of TNT, a Second World War scale explosion.",
+        "Particle physics banks on this: colliding protons at the LHC convert motion into fresh particles weighing thousands of proton masses. Conversely the Sun sheds $4$ million tonnes of mass every second as radiated energy. Mass is simply frozen energy, and energy weighs, as weighing heated or wound objects in principle confirms.",
+        "At low speeds the kinetic term expands to $mv^2/2$, recovering Newton as the gentle limit of Einstein. Chemistry nibbles electron-volts where nuclei trade mega-electron-volts, a million-fold gap that explains why reactors out-yield furnaces so utterly. One formula spans batteries, bombs, Big Bang relics, and PET scans."
       ],
       "formula": {
-        "heading": "KEY RELATION · The Lorentz factor",
-        "tex": "$$\\gamma = \\frac{1}{\\sqrt{1-\\beta^2}},\\qquad \\beta = \\frac{v}{c}$$",
-        "note": "$\\beta$ is the speed as a fraction of light speed and $\\gamma$ the factor by which moving clocks slow and moving lengths shrink; $\\gamma\\to1$ as $\\beta\\to0$ and $\\gamma\\to\\infty$ as $\\beta\\to1$."
+        "heading": "KEY RELATION · mass-energy",
+        "tex": "$$E = \\gamma mc^2, \\qquad E_0 = mc^2$$",
+        "note": "Total energy with Lorentz factor gamma and rest energy; kinetic energy is their difference, reducing to mv squared over 2 at low speed."
       },
-      "figure": { "caption": "The Lorentz factor plotted against beta: gamma stays near 1 below 0.5c, then climbs through 1.25 at 0.60c, 1.667 at 0.80c, and 7.09 at 0.99c toward a vertical asymptote at beta = 1." },
+      "figure": {
+        "caption": "Energy versus speed curve bending upward to infinity at c, with rest energy mc² as the intercept."
+      },
       "example": {
-        "title": "Gamma at ninety-nine percent of c",
-        "problem": "An electron in a microscope beam travels at $0.990c$. Compute $\\gamma$ and the dilated interval corresponding to a proper time of $1.00\\,\\text{ns}$.",
+        "title": "Energy in one gram",
+        "problem": "How much energy sits in $1.0$ g of mass at rest?",
         "steps": [
-          "$\\beta=0.990$, so $\\beta^2=0.9801$ and $1-\\beta^2=0.0199$.",
-          "$\\gamma=1/\\sqrt{0.0199}=1/0.1411=7.09$.",
-          "Dilated time: $\\Delta t=\\gamma\\,\\Delta\\tau=(7.09)(1.00\\,\\text{ns})=7.09\\,\\text{ns}$."
+          "Use $E_0 = mc^2$ with $m = 0.001$ kg.",
+          "$c^2 = (3.00 \\times 10^8)^2 = 9.0 \\times 10^{16}$ J/kg.",
+          "$E_0 = 0.001 \\times 9.0 \\times 10^{16} = 9.0 \\times 10^{13}$ J.",
+          "That matches about $21$ kilotonnes of TNT."
         ],
-        "result": "$\\gamma\\approx7.09$ and $\\Delta t\\approx7.09\\,\\text{ns}$."
+        "result": "$E_0 = 9.0 \\times 10^{13}\\,\\text{J}$."
       },
       "checks": [
-        { "question": "Compute the Lorentz factor $\\gamma=1/\\sqrt{1-\\beta^2}$ for $\\beta=0.600$.", "answer": 1.25, "placeholder": "Enter a number" },
-        { "question": "What value does the Lorentz factor approach as the speed approaches the speed of light?", "answer": ["infinity", "infinite"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Rest energy of 1 kg in J, as a multiple of 10^16 (give 9.0)?",
+          "answer": 9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Kinetic energy at low speed reduces to mv² over what number?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        }
       ]
     },
     {
-      "title": "Testing the Postulates",
+      "title": "Thought Experiments and Spacetime",
       "paragraphs": [
-        "A century of increasingly sharp tests has failed to break either postulate. The Michelson-Morley null result has been repeated with cryogenic optical resonators that find the speed of light isotropic to better than one part in $10^{17}$, while Kennedy-Thorndike experiments show it independent of Earth's orbital velocity. Any future theory must therefore reproduce the postulates wherever they have been tested, just as relativity itself reproduces Newton at low speed.",
-        "Time dilation has been measured directly at every scale, from muons in storage rings with $\\gamma=29.3$ to atomic clocks flown around the world in the Hafele-Keating experiment. The Global Positioning System applies both special and general relativistic corrections totaling about $+38\\,\\text{\\mu s}$ per day; without them, ranging errors would accumulate at roughly $11\\,\\text{km}$ per day. Particle factories additionally verify the relativistic velocity-addition rule every time beams collide below $c$ despite enormous energies.",
-        "The velocity-addition formula is the consistency check that ties the lesson together: it reduces to the Galilean sum $u-v$ at low speeds, yet never lets combined velocities reach $c$. Plugging in $u=c$ returns $c$ exactly, confirming that light speed is invariant as the second postulate demands. With the postulates tested and trusted, the next step is to geometrize them into Minkowski spacetime, where the invariant interval replaces separate absolutes of space and time."
+        "The great paradoxes are consistency checks in disguise. The pole-vaulter, the twins, and the relativistic train each seem to force a contradiction until simultaneity is drawn correctly. Sketching events on a <strong>Minkowski diagram</strong>, with light at forty-five degrees, turns each puzzle into geometry: different frames slice the same four-dimensional loaf at different angles.",
+        "The invariant slicing is the <strong>spacetime interval</strong>, classifying separations as timelike, lightlike, or spacelike. Timelike pairs keep their order everywhere and can influence each other; spacelike pairs can reorder but never interact. Causality is the statement that influence follows timelike and lightlike paths only, a rule no frame disputes.",
+        "Einstein asked what the world must look like if light speed is law, and answered with operational clocks, trains, and elevators. The postulates seemed modest; the universe they imply is not. Every GPS satellite corrects for both special and general relativistic clock shifts, so your position fix is a daily dividend of thought experiments."
       ],
       "formula": {
-        "heading": "KEY RELATION · Relativistic velocity addition",
-        "tex": "$$u' = \\frac{u - v}{1 - uv/c^2}$$",
-        "note": "$u$ is the velocity of an object in one frame, $v$ the velocity of a second frame relative to the first, and $u'$ the object's velocity in the second frame; the formula keeps every result below $c$."
+        "heading": "KEY RELATION · spacetime interval",
+        "tex": "$$\\Delta s^2 = c^2\\Delta t^2 - \\Delta x^2$$",
+        "note": "Invariant separation between events; positive means timelike and order-fixed, zero lightlike, negative spacelike and reorderable."
       },
-      "figure": { "caption": "Cosmic muons with gamma = 15.8 at 0.998c live 34.8 microseconds in Earth's frame and cross 10.4 km of atmosphere, while in the muon frame the trip is only 633 m long and lasts the proper 2.20 microseconds." },
+      "figure": {
+        "caption": "A Minkowski diagram with light cone, worldlines of twins, and tilted simultaneity slices for the moving frame."
+      },
       "example": {
-        "title": "Firing a probe from a fast ship",
-        "problem": "A starship passes Earth at $0.900c$ and launches a probe forward at $0.500c$ relative to the ship. What is the probe's speed relative to Earth?",
+        "title": "Classifying separations",
+        "problem": "Event B sits $3$ light-seconds away and $5$ s after event A. Classify the separation and compute $\\Delta s^2/c^2$.",
         "steps": [
-          "Take $u=0.900c$ for the ship and add $w=0.500c$ in the same direction: $u_{\\text{probe}}=(u+w)/(1+uw/c^2)$.",
-          "Numerator: $0.900+0.500=1.400$, in units of $c$.",
-          "Denominator: $1+(0.900)(0.500)=1.450$.",
-          "$u_{\\text{probe}}=1.400/1.450=0.966c$, below $c$ as required."
+          "Form $\\Delta s^2 = c^2(25) - (3c)^2 = 25c^2 - 9c^2 = 16c^2$.",
+          "Positive sign means timelike separation.",
+          "All frames agree A precedes B.",
+          "A signal at $0.6c$ could connect them."
         ],
-        "result": "$u_{\\text{probe}}\\approx0.966c$ relative to Earth."
+        "result": "Timelike, $\\Delta s^2/c^2 = 16\\,\\text{s}^2$."
       },
       "checks": [
-        { "question": "A ship moving at $0.900c$ shines a headlight forward. What speed does Earth measure for that light, in units of $c$?", "answer": 1, "placeholder": "Enter a number" },
-        { "question": "Which 1887 experiment found no sign of the light-carrying ether?", "answer": ["michelson-morley", "michelson morley"], "placeholder": "Enter a keyword" }
+        {
+          "question": "With Δt = 5 s and Δx = 3 light-seconds, Δs²/c² in s² equals what?",
+          "answer": 16,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which diagram plots worldlines with light at 45 degrees: Minkowski or Feynman?",
+          "answer": [
+            "minkowski"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "relativity",
-        "title": "Mini Experiment: trips near light speed",
-        "description": "Change the cruise speed and trip distance to compare Earth-frame travel times with the contracted distance the crew experiences.",
-        "config": { "mode": "spacetime" },
+        "title": "Mini Experiment: slice spacetime",
+        "description": "Boost the frame and watch simultaneity slices tilt while the light cone stands fixed.",
+        "config": {
+          "mode": "spacetime"
+        },
         "sliders": [
-          { "key": "beta", "label": "Cruise speed (β)", "min": 0, "max": 0.99, "step": 0.01, "value": 0.9, "unit": "× c" },
-          { "key": "distance", "label": "Trip distance (Earth frame)", "min": 1, "max": 20, "step": 1, "value": 10, "unit": "ly" }
+          {
+            "key": "beta",
+            "label": "Boost speed",
+            "min": 0,
+            "max": 0.99,
+            "step": 0.01,
+            "value": 0.6,
+            "unit": "c"
+          },
+          {
+            "key": "mass",
+            "label": "Ship mass",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "unit": "t"
+          }
         ]
       }
     }

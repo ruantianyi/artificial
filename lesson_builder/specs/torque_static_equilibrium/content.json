@@ -1,219 +1,488 @@
 {
   "slug": "torque_static_equilibrium",
   "title": "Torque & Static Equilibrium",
-  "subtitle": "Learn to balance levers, ladders, beams, and braced frames by applying torque and force equilibrium with confidence.",
-  "heroLead": "The Physics of Balance",
-  "overview": "Torque turns forces into rotation, and equilibrium keeps structures still. This lesson builds the lever-arm idea, explains couples, then applies the two equilibrium conditions to ladders, simply supported beams, reaction forces, and braced frames. Worked examples and interactive simulators let you test every balance yourself.",
+  "subtitle": "Master lever arms, couples, and the twin equilibrium conditions to solve ladders, beams, and braced structures.",
+  "heroLead": "The Stillness of",
+  "overview": "From door handles to highway bridges, this lesson builds torque fluency step by step: lever arms, couples, equilibrium conditions, levers, ladder problems, beam reactions, support friction, coupled frames, and the stability tricks that keep real structures standing still.",
   "sim": {
     "type": "rotation",
-    "title": "Torque Lab: Angular Response",
-    "description": "Set the applied torque, wheel radius, and moment of inertia, then watch how the angular and rim accelerations respond.",
-    "config": { "mode": "disk" },
+    "title": "Torque Bench: Balancing a Beam",
+    "description": "Adjust the applied torque and disc inertia, then watch angular acceleration respond exactly as torque balance predicts.",
+    "config": {
+      "mode": "disk"
+    },
     "sliders": [
-      { "key": "torque", "label": "Applied torque (τ)", "min": 0, "max": 20, "step": 0.5, "value": 4, "unit": "N·m" },
-      { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.1, "max": 5, "step": 0.1, "value": 0.8, "unit": "kg·m²" },
-      { "key": "radius", "label": "Wheel radius (r)", "min": 0.1, "max": 1.2, "step": 0.05, "value": 0.4, "unit": "m" }
+      {
+        "key": "torque",
+        "label": "Applied torque",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "value": 6,
+        "unit": "N·m"
+      },
+      {
+        "key": "inertia",
+        "label": "Beam inertia",
+        "min": 0.1,
+        "max": 5,
+        "step": 0.1,
+        "value": 1,
+        "unit": "kg·m²"
+      },
+      {
+        "key": "radius",
+        "label": "Lever radius",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.05,
+        "value": 0.5,
+        "unit": "m"
+      }
     ]
   },
   "chapters": [
     {
       "title": "Torque and the Lever Arm",
       "paragraphs": [
-        "A force applied off-centre does more than push a body along its line of action; it also tends to twist the body about a pivot. The measure of that twisting effect is the <strong>torque</strong> τ, defined as the product of the force and the perpendicular distance from the pivot to the force's line of action. Torque has the unit newton-metre (N·m). Unlike a force, a torque cannot be represented by a single arrow through the body: it needs an axis and a sense of rotation.",
-        "The perpendicular distance in that definition is the <strong>lever arm</strong> (or moment arm), written $d_\\perp$. For a force at position vector $\\vec{r}$ making angle $\\theta$ with $\\vec{r}$, the lever arm is $r\\sin\\theta$, so $\\tau = rF\\sin\\theta$. A force directed straight at or away from the pivot has zero lever arm and therefore produces no torque, however large it is. This is why pushing a door near its hinges barely turns it, while pushing at the handle works easily.",
-        "Torque is signed by convention: counter-clockwise is usually positive and clockwise negative, so opposing twists can be added algebraically. The magnitude alone tells you nothing about direction, and a full answer should state both. The same force can also produce different torques at different pivots, because the lever arm changes. Choosing the pivot cleverly is therefore the central strategy of every equilibrium problem that follows."
+        "Pushing on a door near its hinges barely moves it, while the same push at the handle swings it easily, and the difference is <strong>torque</strong>, the rotational equivalent of force. Torque equals the applied force times the <strong>lever arm</strong>, the perpendicular distance from the pivot to the line of action, so $\\tau = rF\\sin\\theta$. Only the component of force perpendicular to the position vector counts, which is why pushing straight into the hinge produces no rotation at all.",
+        "The angle dependence matters enormously in practice: maximum torque comes at ninety degrees, and it fades to zero as the force aligns with the lever. A wrench gripped at its end with a perpendicular pull delivers the full $rF$, while an angled pull wastes much of the effort. Sign conventions keep the bookkeeping straight, with counterclockwise torques usually counted positive and clockwise ones negative in planar problems.",
+        "Torque is measured in newton-meters, and although the unit matches the joule it describes something physically different: a twist rather than an energy transfer. A torque can be large while doing no work at all, as when you strain against a stuck bolt that refuses to turn. Understanding torque as force times perpendicular distance is the foundation for every lever, ladder, and bridge analysis that follows in this lesson."
       ],
       "formula": {
-        "heading": "KEY RELATION · Torque and lever arm",
-        "tex": "$$\\tau = rF\\sin\\theta = F\\,d_\\perp$$",
-        "note": "Here τ is torque in N·m, r is the distance from the pivot to the point of application, F is the force magnitude, θ is the angle between r and F, and d⊥ = r sinθ is the lever arm."
+        "heading": "KEY RELATION · torque magnitude",
+        "tex": "$$\\tau = rF\\sin\\theta$$",
+        "note": "Here r is the distance from pivot to force application, F the force magnitude, and theta the angle between the position vector and the force."
       },
-      "figure": { "caption": "A 120 N force applied at 50° to a 0.30 m wrench; the dashed line shows the lever arm d⊥ = 0.23 m, giving τ = 27.6 N·m." },
+      "figure": {
+        "caption": "A wrench turning a bolt with the position vector, force direction, angle, and lever arm labeled."
+      },
       "example": {
-        "title": "Torque on a wrench",
-        "problem": "A mechanic pulls on a wrench with a force of $120\\,\\text{N}$ at an angle of $50^\\circ$ to the $0.30\\,\\text{m}$ handle. Find the torque about the bolt.",
+        "title": "Tightening a bolt",
+        "problem": "A $40\\,\\text{N}$ force pulls perpendicularly at the end of a $0.30\\,\\text{m}$ wrench. What torque is applied to the bolt?",
         "steps": [
-          "Identify the lever arm: $d_\\perp = r\\sin\\theta = 0.30\\sin 50^\\circ = 0.230\\,\\text{m}$.",
-          "Multiply by the force: $\\tau = Fd_\\perp = 120 \\times 0.230 = 27.6\\,\\text{N·m}$.",
-          "The force turns the wrench counter-clockwise, so the signed torque is $+27.6\\,\\text{N·m}$."
+          "The pull is perpendicular, so $\\sin\\theta = 1$.",
+          "$\\tau = rF = 0.30 \\times 40 = 12\\,\\text{N}\\cdot\\text{m}$.",
+          "The direction is clockwise into the bolt."
         ],
-        "result": "$\\tau = 27.6\\,\\text{N·m}$ counter-clockwise."
+        "result": "The applied torque is $12\\,\\text{N}\\cdot\\text{m}$."
       },
       "checks": [
-        { "question": "A force of $50\\,\\text{N}$ is applied perpendicular to a $0.20\\,\\text{m}$ spanner. What torque does it produce about the bolt, in N·m?", "answer": 10, "placeholder": "Enter a number" },
-        { "question": "What name is given to the perpendicular distance from the pivot to the line of action of a force?", "answer": ["lever arm", "moment arm"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 50 N force pulls perpendicularly 0.40 m from a pivot. What is the torque in newton-meters?",
+          "answer": 20,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the name of the perpendicular distance from pivot to the force line of action?",
+          "answer": [
+            "lever arm",
+            "moment arm"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Couples: Rotation Without Translation",
+      "title": "Couples and Pure Rotation",
       "paragraphs": [
-        "Two forces of equal magnitude, opposite direction, and parallel lines of action form a <strong>couple</strong>. Their vector sum is zero, so a couple produces no linear acceleration of the centre of mass. Yet the two forces do not share a line of action, so their torques add rather than cancel. The result is a pure rotation about the centre of mass: a couple turns a body without pushing it anywhere.",
-        "The torque of a couple is $\\tau = Fd$, where F is the magnitude of either force and d is the perpendicular separation between the two lines of action. Remarkably, this value does not depend on where the pivot is placed: about every point, the two torques have the same sign and the same total. A steering wheel, a screwdriver, and a tap handle all rely on couples, which is why you grip them at opposite sides.",
-        "Because the net force is zero, a couple cannot be balanced by a single force; it can only be balanced by another couple acting in the opposite sense. This is why a free body under a couple is never in static equilibrium unless a second, opposing couple is present. In engineering, couples appear as pure moments on beams and shafts and are drawn as curved arrows rather than straight force arrows."
+        "Two equal, opposite, parallel forces separated by some distance form a <strong>couple</strong>, a combination that produces pure rotation with zero net force. Turning a steering wheel with both hands or twisting a jar lid applies a couple: the forces cancel translationally while their torques add. The torque of a couple equals either force times the separation, $\\tau = Fd$, regardless of where the pivot is chosen.",
+        "The pivot-independence of a couple is a remarkable and useful property that follows from the cancellation of the position-dependent terms. Slide the reference point anywhere and the extra contributions from the two forces exactly cancel, leaving the same $Fd$. This means a couple twists a free-floating body about its own center of mass, which is why astronauts can reorient tools in space with paired finger pushes.",
+        "Free vector arrows represent couples in diagrams because they act the same everywhere on a rigid body. Combined with single forces, couples complete the toolkit for describing any planar load: any system of forces reduces to one resultant force plus one resultant couple. Recognizing couples hidden inside real mechanisms, from bicycle pedals to door closers, makes equilibrium analysis far quicker."
       ],
       "formula": {
-        "heading": "KEY RELATION · Torque of a couple",
-        "tex": "$$\\tau_{\\text{couple}} = F\\,d$$",
-        "note": "F is the magnitude of either force in the pair, d is the perpendicular distance between their parallel lines of action, and the sense follows the direction of rotation."
+        "heading": "KEY RELATION · torque of a couple",
+        "tex": "$$\\tau = Fd$$",
+        "note": "F is the magnitude of each of the two equal opposite forces and d is the perpendicular separation between their lines of action."
       },
-      "figure": { "caption": "Two opposing 30 N tangential forces on a 0.36 m steering wheel form a couple; their torque is 10.8 N·m and the net force is zero." },
+      "figure": {
+        "caption": "A steering wheel with two equal opposite hand forces forming a couple about the column."
+      },
       "example": {
-        "title": "Torque from a steering-wheel couple",
-        "problem": "A driver applies two equal $30\\,\\text{N}$ forces tangentially to a steering wheel of diameter $0.36\\,\\text{m}$, one on each side and in opposite senses. Find the couple's torque.",
+        "title": "Steering-wheel couple",
+        "problem": "Two hands apply $15\\,\\text{N}$ forces in opposite directions at opposite rims of a wheel $0.40\\,\\text{m}$ in diameter. What is the couple torque?",
         "steps": [
-          "The perpendicular separation of the two lines of action is the wheel diameter: $d = 0.36\\,\\text{m}$.",
-          "Apply the couple relation: $\\tau = Fd = 30 \\times 0.36 = 10.8\\,\\text{N·m}$.",
-          "Both forces turn the wheel the same way, so their torques add to this total rather than cancel."
+          "Each force has magnitude $F = 15\\,\\text{N}$ with separation $d = 0.40\\,\\text{m}$.",
+          "Net force is zero, so only torque remains.",
+          "$\\tau = Fd = 15 \\times 0.40 = 6.0\\,\\text{N}\\cdot\\text{m}$."
         ],
-        "result": "$\\tau = 10.8\\,\\text{N·m}$."
+        "result": "The steering couple is $6.0\\,\\text{N}\\cdot\\text{m}$."
       },
       "checks": [
-        { "question": "A couple consists of two $25\\,\\text{N}$ forces whose lines of action are $0.60\\,\\text{m}$ apart. What is the magnitude of the couple's torque, in N·m?", "answer": 15, "placeholder": "Enter a number" },
-        { "question": "What is the net force of a couple?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A couple uses two 25 N forces separated by 0.20 m. What is its torque in newton-meters?",
+          "answer": 5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What term names two equal opposite parallel forces that produce pure rotation?",
+          "answer": [
+            "couple"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "rotation",
-        "title": "Mini Experiment: couple torque on a wheel",
-        "description": "Hold the couple torque fixed and change the wheel radius to compare angular acceleration with the rim acceleration.",
-        "config": { "mode": "disk" },
+        "title": "Mini Lab: couple steering",
+        "description": "Grow the couple torque and feel a free disc spin up with zero net force.",
+        "config": {
+          "mode": "disk"
+        },
         "sliders": [
-          { "key": "torque", "label": "Couple torque (τ)", "min": 1, "max": 12, "step": 0.5, "value": 6, "unit": "N·m" },
-          { "key": "radius", "label": "Steering-wheel radius", "min": 0.1, "max": 0.4, "step": 0.02, "value": 0.2, "unit": "m" }
+          {
+            "key": "torque",
+            "label": "Couple torque",
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "value": 4,
+            "unit": "N·m"
+          },
+          {
+            "key": "inertia",
+            "label": "Wheel inertia",
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "value": 0.8,
+            "unit": "kg·m²"
+          }
         ]
       }
     },
     {
-      "title": "The Two Conditions for Static Equilibrium",
+      "title": "Conditions for Static Equilibrium",
       "paragraphs": [
-        "A rigid body is in <strong>static equilibrium</strong> when it is at rest and stays at rest. Two independent conditions must hold simultaneously: the vector sum of all external forces must vanish, so the body does not accelerate linearly, and the sum of all external torques about any chosen axis must vanish, so the body does not begin to rotate. Either condition failing is enough to break equilibrium.",
-        "The force condition is $\\sum \\vec{F} = 0$, which in a plane gives two scalar equations, $\\sum F_x = 0$ and $\\sum F_y = 0$. The torque condition is $\\sum \\tau = 0$ about any pivot. That freedom to choose the pivot is a powerful tool: placing it at an unknown force eliminates that force from the torque equation, because its lever arm becomes zero. A well-chosen pivot turns a three-unknown problem into a one-unknown equation.",
-        "Unknowns are not limited to forces. A pin joint can supply reaction components in two directions, a roller supplies one normal reaction, and a rough floor supplies both a normal force and friction. Static equilibrium therefore requires at least as many independent equations as unknowns; otherwise the structure is a mechanism and will move. Counting unknowns before writing equations is the fastest way to see whether a problem is solvable."
+        "A body in <strong>static equilibrium</strong> neither translates nor rotates, which demands two independent conditions at once: the vector sum of forces must vanish and the sum of torques about any axis must vanish. The first condition pins the center of mass in place while the second freezes the orientation. Both must be checked, because a body can satisfy one while badly violating the other, like a couple-loaded wheel that stays centered yet spins.",
+        "Choosing the torque axis cleverly is the great problem-solving shortcut of statics: place it where unknown forces act so their torques vanish from the equation. A beam on two supports yields each reaction immediately by taking torques about the other support. This freedom exists because zero net force makes the torque sum identical about every axis, so the choice of pivot never changes a correct answer.",
+        "Planar problems give three scalar equations: force balance in $x$ and $y$ plus one torque equation. Unknowns beyond three make a structure statically indeterminate, requiring deformation analysis beyond rigid-body statics. Recognizing determinacy saves wasted algebra, and most textbook beams, ladders, and signs sit exactly at three unknowns with clean unique solutions."
       ],
       "formula": {
-        "heading": "KEY RELATION · Equilibrium of a rigid body",
-        "tex": "$$\\sum \\vec{F} = 0 \\qquad \\text{and} \\qquad \\sum \\tau = 0 \\ \\text{(about any axis)}$$",
-        "note": "The first condition prevents translation and the second prevents rotation; both must hold, and in a planar problem the torque equation may be taken about any point."
+        "heading": "KEY RELATION · static equilibrium",
+        "tex": "$$\\sum \\vec{F} = 0 \\quad\\text{and}\\quad \\sum \\tau = 0$$",
+        "note": "The first sum covers all external force vectors and the second covers all torques about any single axis for a body at rest."
       },
-      "figure": { "caption": "A 2.0 m beam pivoted 0.50 m from its left end, carrying 200 N and 100 N loads; the 150 N force at d = 0.33 m balances the remaining 50 N·m torque." },
+      "figure": {
+        "caption": "A beam on two supports with forces and reaction arrows showing both equilibrium conditions."
+      },
       "example": {
-        "title": "Balancing a loaded beam",
-        "problem": "A uniform $2.0\\,\\text{m}$ beam weighing $100\\,\\text{N}$ is pivoted $0.50\\,\\text{m}$ from its left end. A $200\\,\\text{N}$ load hangs from the left end, and a $150\\,\\text{N}$ force is applied vertically downward on the right side. How far from the pivot must that force act?",
+        "title": "Seesaw equilibrium check",
+        "problem": "A $200\\,\\text{N}$ child sits $1.5\\,\\text{m}$ left of the pivot and a $150\\,\\text{N}$ child sits $2.0\\,\\text{m}$ right. Is the seesaw in torque balance?",
         "steps": [
-          "Take torques about the pivot. The $200\\,\\text{N}$ load has lever arm $0.50\\,\\text{m}$ and gives $200 \\times 0.50 = 100\\,\\text{N·m}$ anticlockwise.",
-          "The beam's weight acts at its centre, $0.50\\,\\text{m}$ to the right of the pivot, giving $100 \\times 0.50 = 50\\,\\text{N·m}$ clockwise.",
-          "The net torque so far is $100 - 50 = 50\\,\\text{N·m}$ anticlockwise, so the $150\\,\\text{N}$ force must supply $50\\,\\text{N·m}$ clockwise.",
-          "Solve $150d = 50$, giving $d = 0.333\\,\\text{m}$ to the right of the pivot."
+          "Left torque: $200 \\times 1.5 = 300\\,\\text{N}\\cdot\\text{m}$ counterclockwise.",
+          "Right torque: $150 \\times 2.0 = 300\\,\\text{N}\\cdot\\text{m}$ clockwise.",
+          "Magnitudes match, so net torque is zero."
         ],
-        "result": "$d = 0.33\\,\\text{m}$ to the right of the pivot, at $0.83\\,\\text{m}$ from the left end."
+        "result": "Yes, the torques balance at $300\\,\\text{N}\\cdot\\text{m}$ each."
       },
       "checks": [
-        { "question": "A uniform $2.0\\,\\text{m}$ beam is pivoted at its centre. A $25\\,\\text{N}$ weight hangs $0.80\\,\\text{m}$ to the left of the pivot. At what distance to the right of the pivot must a $50\\,\\text{N}$ weight hang to balance it, in metres?", "answer": 0.4, "placeholder": "Enter a number" },
-        { "question": "In static equilibrium, the sum of torques about any point equals what?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 100 N weight at 3.0 m left balances what weight in newtons placed 2.0 m right of the pivot?",
+          "answer": 150,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "How many independent scalar equilibrium equations govern a planar statics problem?",
+          "answer": [
+            "three",
+            "3"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Ladders Against a Wall",
+      "title": "Levers in the World",
       "paragraphs": [
-        "A ladder leaning on a smooth wall is the classic test of torque reasoning. Because the wall is smooth, it can only push perpendicular to its surface, so the wall's reaction $N_w$ is horizontal. The floor supplies a vertical normal force $N_f$ and a horizontal friction force $f$. The ladder's weight and any person's weight act vertically downward.",
-        "Force balance gives $N_f = W + W_p$ and $f = N_w$, so the wall push determines the friction needed. To find $N_w$, take torques about the foot of the ladder: both $N_f$ and $f$ pass through that point and drop out, leaving only the wall reaction and the weights. For a uniform ladder of length L at angle θ, the wall reaction satisfies $N_w L\\sin\\theta = \\left(W L/2 + W_p x\\right)\\cos\\theta$, where x is the person's distance up the ladder.",
-        "Slipping occurs when the required friction exceeds the floor's limit, $f_{\\max} = \\mu_s N_f$. A steeper ladder shortens the horizontal lever arms of the weights and therefore needs less friction; a person climbing higher lengthens one of them and needs more. That is why ladders are used near the safe 75° angle rather than nearly flat, and why a second person should foot the ladder when the floor is smooth or wet."
+        "Every <strong>lever</strong> trades force for distance through torque balance, amplifying a small effort into a large load or vice versa. Class one levers put the fulcrum between effort and load like a crowbar, class two put the load in the middle like a wheelbarrow, and class three put the effort in the middle like tweezers. The mechanical advantage equals the ratio of lever arms, $F_{load}/F_{effort} = d_{effort}/d_{load}$, so doubling the handle length halves the needed force.",
+        "Human skeletons are mostly class-three levers that sacrifice force for speed and range of motion. The biceps pulls just centimeters from the elbow yet moves the hand through a wide arc, which is why lifting a grocery bag demands hundreds of newtons of muscle tension. Evolution favored dexterity over efficiency here, and the resulting forces explain why joints carry such large internal loads.",
+        "Tools deliberately exploit the opposite trade by stretching the effort arm as far as practical. Bolt cutters, nail pullers, and bottle openers each wrap a modest hand force into an enormous working force through long handles and short load arms. Spotting the fulcrum, effort, and load in any new tool instantly reveals its advantage and its proper grip."
       ],
       "formula": {
-        "heading": "KEY RELATION · Wall reaction on a ladder",
-        "tex": "$$N_w = \\left(\\frac{W}{2} + W_p\\frac{x}{L}\\right)\\cot\\theta$$",
-        "note": "N_w is the horizontal wall reaction, W is the ladder's weight, W_p is the person's weight at distance x up a ladder of length L, and θ is the angle the ladder makes with the floor."
+        "heading": "KEY RELATION · lever mechanical advantage",
+        "tex": "$$F_{effort}\\, d_{effort} = F_{load}\\, d_{load}$$",
+        "note": "Torques about the fulcrum balance, with each force times its own perpendicular distance from the fulcrum."
       },
-      "figure": { "caption": "A 4.0 m ladder at 60° with a 687 N person 3.0 m up; torque balance gives a 331 N horizontal wall reaction and a required friction coefficient of 0.41." },
+      "figure": {
+        "caption": "The three lever classes with fulcrum, effort, and load positions compared side by side."
+      },
       "example": {
-        "title": "A ladder on a rough floor",
-        "problem": "A uniform ladder $4.0\\,\\text{m}$ long has mass $12\\,\\text{kg}$ and leans at $60^\\circ$ to the floor against a smooth wall. A $70\\,\\text{kg}$ person stands $3.0\\,\\text{m}$ up the ladder. Take $g = 9.81\\,\\text{m/s}^2$ and find the wall reaction and the minimum coefficient of static friction needed at the floor.",
+        "title": "Wheelbarrow lift",
+        "problem": "A $300\\,\\text{N}$ load sits $0.40\\,\\text{m}$ from the wheel axle while the handles extend $1.6\\,\\text{m}$ from the axle. What upward effort lifts the load?",
         "steps": [
-          "Weights: ladder $W = 12 \\times 9.81 = 117.7\\,\\text{N}$ and person $W_p = 70 \\times 9.81 = 686.7\\,\\text{N}$.",
-          "Torques about the foot: $N_w(4.0\\sin 60^\\circ) = 117.7(2.0\\cos 60^\\circ) + 686.7(3.0\\cos 60^\\circ)$.",
-          "Numerically, $N_w(3.464) = 117.7 + 1030.1 = 1147.8$, so $N_w = 331.4\\,\\text{N}$.",
-          "The floor normal is $N_f = 117.7 + 686.7 = 804.4\\,\\text{N}$, so $\\mu_s \\ge 331.4/804.4 = 0.412$."
+          "Torque balance about the axle: $F(1.6) = 300(0.40)$.",
+          "Load torque is $120\\,\\text{N}\\cdot\\text{m}$.",
+          "Effort $F = 120/1.6 = 75\\,\\text{N}$."
         ],
-        "result": "$N_w \\approx 3.3 \\times 10^2\\,\\text{N}$ and $\\mu_s \\ge 0.41$."
+        "result": "An effort of $75\\,\\text{N}$ lifts the $300\\,\\text{N}$ load."
       },
       "checks": [
-        { "question": "For the ladder in the worked example, what is the minimum coefficient of static friction at the floor? Give your answer to two decimal places.", "answer": 0.41, "placeholder": "Enter a number" },
-        { "question": "In what direction does a smooth vertical wall push on a leaning ladder?", "answer": ["horizontal", "perpendicular to the wall", "normal to the wall"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A crowbar gives effort arm 1.2 m and load arm 0.3 m. A 60 N effort lifts what load in newtons?",
+          "answer": 240,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which lever class places the load between the fulcrum and the effort, like a wheelbarrow?",
+          "answer": [
+            "second",
+            "class two",
+            "two",
+            "class 2"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
-        "type": "forces",
-        "title": "Mini Experiment: when does the ladder slip?",
-        "description": "Lower the ladder angle and reduce floor friction until the required grip exceeds what the floor can supply.",
-        "config": { "mode": "friction" },
+        "type": "rotation",
+        "title": "Mini Lab: lever advantage",
+        "description": "Lengthen the effort arm and watch the same load lift with less effort.",
+        "config": {
+          "mode": "disk"
+        },
         "sliders": [
-          { "key": "angle", "label": "Ladder angle (θ)", "min": 20, "max": 80, "step": 1, "value": 60, "unit": "°" },
-          { "key": "mu", "label": "Floor friction (μ)", "min": 0, "max": 0.9, "step": 0.05, "value": 0.45, "unit": "" }
+          {
+            "key": "torque",
+            "label": "Effort torque",
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "value": 5,
+            "unit": "N·m"
+          },
+          {
+            "key": "radius",
+            "label": "Handle length",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          }
         ]
       }
     },
     {
-      "title": "Reaction Forces at Supports",
+      "title": "The Ladder Problem",
       "paragraphs": [
-        "Supports are where a structure meets the world, and the forces they exert are <strong>reaction forces</strong>. A fixed pin can push in any direction, so it contributes two unknown components; a roller or rocker can only push perpendicular to its surface, so it contributes one. A clamped or built-in support adds a reaction moment as well. Identifying the type of support is the first step in any beam problem.",
-        "For a simply supported horizontal beam with a pin at A and a roller at B, the standard solution is to take moments about A. This eliminates both reaction components at the pin and leaves one equation for the roller reaction, $R_B L = \\sum W_i x_i$, where each load $W_i$ acts at distance $x_i$ from A. Then vertical force balance gives $R_A = \\sum W_i - R_B$.",
-        "Real supports are never perfectly ideal. A pin that is slightly loose, a beam that deflects, or a support that settles can redistribute reactions, which is why statically indeterminate structures need compatibility conditions beyond the equilibrium equations. For a rigid, statically determinate beam, however, the three planar equilibrium equations are exactly enough, and checking that $R_A + R_B$ equals the total load is a reliable arithmetic test."
+        "A ladder leaning against a smooth wall is the signature problem of statics because it forces every equilibrium idea to work together. Friction at the ground supplies the only horizontal force, the wall pushes purely horizontally, and the ground also carries the combined weight. Taking torques about the foot eliminates two unknowns at once and exposes the wall force directly, a tactic worth memorizing for all beam-and-support problems.",
+        "The solution reveals a striking pattern: the required friction coefficient grows as the ladder stands more upright and as the climber ascends. A person climbing toward the top increases the clockwise torque that friction must counteract, so the most dangerous moment is the last rung. Safety standards therefore demand an angle near seventy-five degrees plus secured footing, keeping the friction demand well below what rubber soles provide.",
+        "Real ladders add complications like a person carrying paint, an extending upper section, or a wall with some friction of its own. Each variant reuses the same three equilibrium equations with one term adjusted, so mastering the classic case unlocks the whole family. Engineers apply identical reasoning to cranes, fire escapes, and any structure braced against a vertical surface."
       ],
       "formula": {
-        "heading": "KEY RELATION · Reactions on a simply supported beam",
-        "tex": "$$R_B = \\frac{1}{L}\\sum_i W_i x_i, \\qquad R_A = \\sum_i W_i - R_B$$",
-        "note": "L is the span between supports, the W_i are vertical loads at distances x_i measured from support A, and R_A and R_B are the vertical reactions at the pin and the roller."
+        "heading": "KEY RELATION · ladder friction demand",
+        "tex": "$$f = \\frac{W_{tot}\\, x_{cm}}{2h}\\,\\;\\text{with}\\;\\; N = W_{tot}$$",
+        "note": "For a ladder of wall-contact height h, f is ground friction, N the normal force, and x_cm the horizontal distance of the total weight from the foot."
       },
-      "figure": { "caption": "A 6.0 m simply supported beam with a 200 N load 4.0 m from the pin; moment balance gives R_A = 66.7 N and R_B = 133.3 N." },
+      "figure": {
+        "caption": "A ladder against a smooth wall with weight, normal, friction, and wall forces plus torque arms."
+      },
       "example": {
-        "title": "Reactions on a simply supported beam",
-        "problem": "A uniform beam is $6.0\\,\\text{m}$ long and supported by a pin at A (left end) and a roller at B (right end). A $200\\,\\text{N}$ load hangs $4.0\\,\\text{m}$ from A. Ignoring the beam's own weight, find both reactions.",
+        "title": "Ladder against a smooth wall",
+        "problem": "A uniform $100\\,\\text{N}$ ladder of length $5.0\\,\\text{m}$ leans with its top $4.0\\,\\text{m}$ high. What horizontal wall force balances it?",
         "steps": [
-          "Take moments about A: $R_B(6.0) = 200(4.0)$.",
-          "Solve for the roller: $R_B = 800/6.0 = 133.3\\,\\text{N}$.",
-          "Vertical balance: $R_A + R_B = 200$, so $R_A = 66.7\\,\\text{N}$."
+          "Foot-to-wall distance is $3.0\\,\\text{m}$, so the center is $1.5\\,\\text{m}$ out.",
+          "Torque about foot: $F_{wall}(4.0) = 100(1.5)$.",
+          "$F_{wall} = 150/4.0 = 37.5\\,\\text{N}$."
         ],
-        "result": "$R_A = 66.7\\,\\text{N}$ and $R_B = 133.3\\,\\text{N}$, summing to the $200\\,\\text{N}$ load."
+        "result": "The wall pushes with $37.5\\,\\text{N}$, matched by ground friction."
       },
       "checks": [
-        { "question": "A $6.0\\,\\text{m}$ beam carries a $300\\,\\text{N}$ load $2.0\\,\\text{m}$ from the pin at A, with a roller at B at the far end. What is the roller reaction $R_B$, in newtons?", "answer": 100, "placeholder": "Enter a number" },
-        { "question": "A roller support can only exert a reaction in which direction?", "answer": ["perpendicular", "normal", "perpendicular to the surface"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A uniform 120 N ladder has center 2.0 m horizontally from its foot and top 4.0 m up. What wall force in newtons balances it?",
+          "answer": 60,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "At a ladder foot, which force component acts horizontally to balance the wall push?",
+          "answer": [
+            "friction"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Beams, Bridges, and Supports",
+      "paragraphs": [
+        "Beams carry transverse loads to their supports through internal shear forces and bending moments that vary along the span. A simply supported beam with a central load splits the weight evenly between its two reactions, while an off-center load shifts support forces in proportion to the opposite span lengths. These reaction calculations are pure equilibrium, yet they dictate the entire internal stress picture that follows.",
+        "Overhanging ends and pin joints introduce negative moments and zero-moment hinges that reshape the bending diagram dramatically. A diving board fixed at one end develops its largest moment at the wall, which is why cantilevers anchor so heavily. Bridge designers place hinges at points of zero moment to simplify construction, letting each span behave almost independently under traffic.",
+        "Distributed loads such as self-weight or snow act as uniform pressure along the beam and integrate into a single equivalent force at the midpoint. A uniform beam of weight $W$ on supports at its ends therefore loads each support with $W/2$, the same answer symmetry gives instantly. Replacing distributions by their resultants is the standard first step in every structural calculation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · beam reactions",
+        "tex": "$$R_1 = W\\frac{b}{L} \\quad\\text{and}\\quad R_2 = W\\frac{a}{L}$$",
+        "note": "For load W sitting distance a from support 1 and b from support 2 on a span L = a + b, reactions split by opposite segments."
+      },
+      "figure": {
+        "caption": "A simply supported beam with an off-center load and reaction forces proportional to opposite spans."
+      },
+      "example": {
+        "title": "Off-center load on a beam",
+        "problem": "A $6.0\\,\\text{m}$ beam carries a $900\\,\\text{N}$ engine $2.0\\,\\text{m}$ from the left support. Find both reactions.",
+        "steps": [
+          "Span $L = 6.0\\,\\text{m}$ with $a = 2.0\\,\\text{m}$ and $b = 4.0\\,\\text{m}$.",
+          "$R_1 = 900(4.0)/6.0 = 600\\,\\text{N}$.",
+          "$R_2 = 900(2.0)/6.0 = 300\\,\\text{N}$; they sum to $900\\,\\text{N}$."
+        ],
+        "result": "Left reaction $600\\,\\text{N}$, right reaction $300\\,\\text{N}$."
+      },
+      "checks": [
+        {
+          "question": "An 8.0 m beam carries 1000 N at 2.0 m from the left. What is the left reaction in newtons?",
+          "answer": 750,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What internal quantity varies along a beam together with the shear force under transverse loads?",
+          "answer": [
+            "bending moment",
+            "moment",
+            "bending"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Lab: beam reactions",
+        "description": "Shift load and inertia to see support reactions trade off while staying balanced.",
+        "config": {
+          "mode": "disk"
+        },
+        "sliders": [
+          {
+            "key": "inertia",
+            "label": "Load inertia",
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "value": 2,
+            "unit": "kg·m²"
+          },
+          {
+            "key": "omega0",
+            "label": "Initial spin",
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "value": 0,
+            "unit": "rad/s"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reaction Forces and Friction at Supports",
+      "paragraphs": [
+        "Every support type speaks its own force language: rollers push normal to the surface, pins supply two perpendicular components, and fixed walls add a resisting couple as well. Drawing the correct reactions before writing equations is half the battle, because a missing friction component or an invented moment dooms the solution. Counting unknowns against the three planar equations immediately reveals whether the structure is determinate.",
+        "Static friction at supports obeys its own inequality, $f \\le \\mu_s N$, which means equilibrium solutions must be checked against slipping after the forces are found. A ladder or a wedged beam can satisfy force balance mathematically yet demand more friction than the surfaces supply. Engineers answer with a factor of safety, sizing the design so the required coefficient stays well below measured values.",
+        "Direction guesses never need to be right on the first try: assume a sense, solve, and let a negative sign flip the arrow honestly. The mathematics corrects the sketch automatically, which is why free-body diagrams are working drafts rather than final art. Consistent sign conventions across force and torque equations are the only real requirement for this self-correction to work."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · static friction limit",
+        "tex": "$$f \\le \\mu_s N$$",
+        "note": "Static friction f adjusts up to mu_s times the normal force N, and equilibrium fails if the required f exceeds this cap."
+      },
+      "figure": {
+        "caption": "Roller, pin, and fixed supports with their reaction components drawn for the same loaded beam."
+      },
+      "example": {
+        "title": "Checking a ladder for slip",
+        "problem": "A ladder needs $37.5\\,\\text{N}$ of friction with $100\\,\\text{N}$ of normal force on rubber with $\\mu_s = 0.60$. Does it slip?",
+        "steps": [
+          "Maximum friction is $\\mu_s N = 0.60 \\times 100 = 60\\,\\text{N}$.",
+          "Required friction is $37.5\\,\\text{N}$.",
+          "Since $37.5 < 60$, the ladder holds with margin."
+        ],
+        "result": "No slip; the demand is safely below the $60\\,\\text{N}$ limit."
+      },
+      "checks": [
+        {
+          "question": "A support carries normal force 200 N with mu_s = 0.40. What is the maximum static friction in newtons?",
+          "answer": 80,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which support type provides a horizontal component, a vertical component, and a resisting couple?",
+          "answer": [
+            "fixed",
+            "fixed support",
+            "cantilever",
+            "clamped"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
       "title": "Coupled Structures and Stability",
       "paragraphs": [
-        "Real structures are assemblies: beams joined to columns, struts pinned to brackets, signs hung from cables. A member loaded only at two pin joints, with no intermediate load, is a <strong>two-force member</strong>; its internal force must act along the line joining the pins. Recognising such members collapses a complicated frame into simple force arrows and is often faster than writing full equilibrium equations for every part.",
-        "If a body carries exactly three non-parallel forces and is in equilibrium, their lines of action must meet at a single point. That <strong>three-force concurrency</strong> condition lets you sketch the geometry before doing algebra. With the angles known, Lami's theorem relates the three magnitudes: each force divided by the sine of the angle between the other two is constant. Alternatively, you can resolve into components and close the force triangle.",
-        "Equilibrium also has limits. A tall body tips when the vertical through its centre of mass leaves its base, so a wide base and a low centre of mass improve stability. A structure can be strong enough and still fail by sliding or overturning, so engineers check both force and moment conditions at the point of impending motion. Static equilibrium is therefore a snapshot: the solution exists only while every inequality, especially friction, remains satisfied."
+        "Real structures couple multiple members through pins and joints, and each member must satisfy equilibrium individually as well as part of the whole. A frame holding a sign, a truss spanning a roof, or a crane lifting a load all resolve into free-body diagrams linked by equal-and-opposite joint forces. Solving proceeds member by member from the extremities inward, peeling unknowns layer by layer toward the supports.",
+        "Trusses sharpen this method into an art form: two-force members carry pure tension or compression, and joints with only two non-collinear members reveal their forces by inspection. The method of joints marches across the truss node by node, while the method of sections cuts through a few members to expose interior forces directly. Zero-force members, recognizable by their lonely unloaded joints, simplify the algebra enormously.",
+        "Stability of coupled structures demands triangulation, because rectangles fold while triangles hold their shape under load. Scaffolds, cranes, and transmission towers all hide triangles inside every panel for exactly this reason. A mechanism with an unconstrained hinge collapses regardless of member strength, so counting constraints matters as much as sizing steel."
       ],
       "formula": {
-        "heading": "KEY RELATION · Lami's theorem",
-        "tex": "$$\\frac{F_1}{\\sin\\alpha_1} = \\frac{F_2}{\\sin\\alpha_2} = \\frac{F_3}{\\sin\\alpha_3}$$",
-        "note": "Lami's theorem applies to three concurrent forces in equilibrium; α_i is the angle opposite force F_i, that is, the angle between the other two forces."
+        "heading": "KEY RELATION · joint equilibrium",
+        "tex": "$$\\sum F_x = 0, \\; \\sum F_y = 0 \\; \\text{at every joint}$$",
+        "note": "Each pin joint of a frame or truss balances the member forces meeting there, letting solutions propagate member by member."
       },
-      "figure": { "caption": "A 100 N sign hung from ropes at 60° and 40°; Lami's theorem gives tensions 77.8 N and 50.8 N, and the force triangle closes." },
+      "figure": {
+        "caption": "A simple triangular truss with load, tension and compression members, and support reactions."
+      },
       "example": {
-        "title": "A sign hung from two angled ropes",
-        "problem": "A $100\\,\\text{N}$ sign hangs from two ropes. One rope makes $60^\\circ$ with the horizontal and the other $40^\\circ$ on the opposite side. Find the tension in each rope.",
+        "title": "Two-member wall bracket",
+        "problem": "A bracket holds a $120\\,\\text{N}$ sign with a horizontal strut and a cable at $30^\\circ$ above horizontal. What is the cable tension?",
         "steps": [
-          "The angles opposite the first and second tensions are $90^\\circ + 60^\\circ = 150^\\circ$ and $90^\\circ + 40^\\circ = 130^\\circ$; the angle between the ropes is $180^\\circ - 60^\\circ - 40^\\circ = 80^\\circ$.",
-          "Apply Lami's theorem: $T_1/\\sin 130^\\circ = T_2/\\sin 150^\\circ = 100/\\sin 80^\\circ$.",
-          "$T_1 = 100\\sin 130^\\circ/\\sin 80^\\circ = 77.8\\,\\text{N}$ and $T_2 = 100\\sin 150^\\circ/\\sin 80^\\circ = 50.8\\,\\text{N}$.",
-          "Check vertically: $77.8\\sin 60^\\circ + 50.8\\sin 40^\\circ = 67.4 + 32.7 = 100.1\\,\\text{N}$."
+          "Vertical balance: $T\\sin30^\\circ = 120\\,\\text{N}$.",
+          "$\\sin30^\\circ = 0.50$, so $T = 120/0.50 = 240\\,\\text{N}$.",
+          "The strut carries $T\\cos30^\\circ = 208\\,\\text{N}$ of compression."
         ],
-        "result": "$T_1 = 77.8\\,\\text{N}$ and $T_2 = 50.8\\,\\text{N}$."
+        "result": "Cable tension is $240\\,\\text{N}$."
       },
       "checks": [
-        { "question": "In the worked example, what is the tension in the rope that makes $40^\\circ$ with the horizontal, in newtons?", "answer": 50.8, "placeholder": "Enter a number" },
-        { "question": "A member pinned at both ends and loaded only at those pins is called what kind of member?", "answer": ["two-force", "two force", "two-force member"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A cable at 30 degrees above horizontal supports 60 N vertically. What is its tension in newtons?",
+          "answer": 120,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which rigid shape must panels contain so that a frame resists folding under load?",
+          "answer": [
+            "triangle",
+            "triangles",
+            "triangulation"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
-        "type": "forces",
-        "title": "Mini Experiment: load sharing in a braced strut",
-        "description": "Raise the strut load and change its angle to see how the reaction components of a two-force member grow.",
-        "config": { "mode": "elastic" },
+        "type": "rotation",
+        "title": "Mini Lab: bracing a frame",
+        "description": "Stiffen the joint radius and damping torque to settle a wobbling frame faster.",
+        "config": {
+          "mode": "disk"
+        },
         "sliders": [
-          { "key": "applied", "label": "Strut load (F)", "min": 0, "max": 800, "step": 10, "value": 300, "unit": "N" },
-          { "key": "angle", "label": "Strut angle (θ)", "min": 10, "max": 80, "step": 1, "value": 45, "unit": "°" }
+          {
+            "key": "radius",
+            "label": "Brace radius",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.05,
+            "value": 0.6,
+            "unit": "m"
+          },
+          {
+            "key": "omega0",
+            "label": "Wobble rate",
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "value": 2,
+            "unit": "rad/s"
+          }
         ]
       }
     }

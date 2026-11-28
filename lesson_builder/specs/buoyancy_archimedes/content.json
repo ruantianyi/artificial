@@ -1,219 +1,282 @@
 {
   "slug": "buoyancy_archimedes",
-  "title": "Buoyancy & Archimedes' Principle",
-  "subtitle": "Master the buoyant force from pressure versus depth to floating stability, and predict what floats, what sinks, and what hydrometers and hulls reveal.",
-  "heroLead": "The Physics of",
-  "overview": "Why do steel ships float while pebbles sink? This lesson derives the buoyant force from hydrostatic pressure, states Archimedes' principle, gives the density rule for floating and sinking, explains floating stability through the metacenter, shows how hydrometers read density, and applies it all to ships, submarines, and balloons.",
+  "title": "Buoyancy and Archimedes' Principle",
+  "subtitle": "Weigh displaced water to find buoyant force, predict floating and sinking, and size hydrometers, ships, and balloons.",
+  "heroLead": "The Lift of",
+  "overview": "From bath-time boats to ocean liners, this lesson turns floating into calculation. You will apply Archimedes' principle to displaced volumes, test floating against density ratios, correct weighings for apparent weight, judge stability by metacentric height, and lift balloons with hot air and helium.",
   "sim": {
     "type": "fluid",
-    "title": "Buoyancy Lab: Density, Depth, and Displaced Volume",
-    "description": "Change the fluid density, the submersion depth, and the displaced-volume fraction to see how the buoyant force responds.",
+    "title": "Buoyancy Tank: Float or Sink",
+    "description": "Change the fluid density and submerged depth, then watch the buoyant force and floating fraction respond.",
     "config": { "mode": "buoyancy" },
     "sliders": [
-      { "key": "density", "label": "Fluid density (ρ)", "min": 500, "max": 2000, "step": 25, "value": 1000, "unit": "kg/m³" },
-      { "key": "depth", "label": "Submersion depth (h)", "min": 0, "max": 10, "step": 0.1, "value": 2, "unit": "m" },
-      { "key": "areaRatio", "label": "Displaced-volume fraction", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "fraction" }
+      { "key": "density", "label": "Fluid density", "min": 500, "max": 2000, "step": 10, "value": 1000, "unit": "kg/m3" },
+      { "key": "depth", "label": "Submerged depth", "min": 0, "max": 5, "step": 0.1, "value": 1, "unit": "m" },
+      { "key": "areaRatio", "label": "Hull area scale", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
     ]
   },
   "chapters": [
     {
-      "title": "Where Buoyancy Comes From: Pressure Versus Depth",
+      "title": "Archimedes' Principle",
       "paragraphs": [
-        "Every fluid presses on every surface it touches, and that pressure grows with depth according to $p = p_0 + \\rho g h$, where $p_0$ is the surface pressure, $\\rho$ the fluid density, and $h$ the depth. The water pushing on the bottom face of a submerged block is therefore stronger than the water pushing down on its top face. Horizontal pushes on opposite sides cancel in pairs, so the imbalance is purely vertical.",
-        "Consider a cube of side $L$ with its top face at depth $h$. The downward force on the top is $p_{top} A = (p_0 + \\rho g h)L^2$ while the upward force on the bottom is $(p_0 + \\rho g (h + L))L^2$. Subtracting gives a net upward force $F_b = \\rho g L^3$, which is exactly the weight of the fluid the cube displaces. This net upward push is the <strong>buoyant force</strong>, and it exists for every immersed body, whatever its shape.",
-        "The buoyant force acts through the centroid of the displaced fluid, a point called the <strong>center of buoyancy</strong>. For a fully submerged symmetric body this point sits at the geometric center of the displaced volume, not at the center of mass of the object. Remarkably, the force depends only on the fluid density and the displaced volume, never on what the object is made of or how deep it sits."
+        "A <strong>buoyant force</strong> is the upward push a fluid exerts on anything immersed in it, equal to the weight of the fluid pushed aside. Legend says Archimedes discovered this stepping into his bath, then ran through Syracuse shouting Eureka when the overflow trick revealed how to test the king's crown. The rule is quantitative: $F_b = \\rho g V$, with fluid density $\\rho$, gravity $g$, and submerged volume $V$.",
+        "The force arises because pressure grows with depth, so the upward push on a body's underside exceeds the downward push on its top. For a fully submerged $0.050\\,\\text{m}^3$ block in water, the difference totals $490.5\\,\\text{N}$, nearly fifty kilograms of lift from plain water. Shape does not matter, only displaced volume, which is why crumpled and flat foil of equal mass displace differently when one traps air.",
+        "Archimedes' principle holds for gases too, though air near $1.2\\,\\text{kg/m}^3$ lifts only about one-thousandth of what water does. Precision balances apply tiny buoyancy corrections, and weather balloons exploit the same law at grand scale. Every later chapter is this one equation applied to floating, weighing, stabilizing, and flying."
       ],
       "formula": {
-        "heading": "KEY RELATION · Archimedes buoyant force",
-        "tex": "$$F_b = \\rho_f V_{disp} g$$",
-        "note": "$F_b$ is the buoyant force in newtons, $\\rho_f$ the fluid density, $V_{disp}$ the submerged (displaced) volume, and $g = 9.81\\,\\text{m/s}^2$ the gravitational acceleration."
+        "heading": "KEY RELATION - Archimedes principle",
+        "tex": "$$F_b = \\rho g V$$",
+        "note": "Fb is the buoyant force in newtons, rho the fluid density in kg/m3, g = 9.81 m/s2, and V the submerged volume in m3."
       },
-      "figure": { "caption": "A 0.50 m cube with its top 1.0 m deep: pressure is 9.81 kPa above and 14.7 kPa below, so the bottom pushes up harder and the net force is the 1.23 kN weight of the displaced water." },
+      "figure": { "caption": "Pressure arrows growing with depth on a submerged block with the net upward buoyant force labeled 490.5 N." },
       "example": {
-        "title": "Buoyancy on a submerged cube",
-        "problem": "A solid aluminum cube of side $0.10\\,\\text{m}$ is held fully submerged in fresh water ($\\rho = 1000\\,\\text{kg/m}^3$). What buoyant force acts on it?",
+        "title": "Lift on a submerged block",
+        "problem": "A $0.050\\,\\text{m}^3$ block sits fully under fresh water ($\\rho = 1000\\,\\text{kg/m}^3$). Find $F_b$ with $g = 9.81\\,\\text{m/s}^2$.",
         "steps": [
-          "Displaced volume equals the cube volume: $V = (0.10)^3 = 1.00\\times10^{-3}\\,\\text{m}^3$.",
-          "Weight of the displaced water: $W = \\rho V g = (1000)(1.00\\times10^{-3})(9.81)$.",
-          "$F_b = 9.81\\,\\text{N}$ upward, acting through the center of the cube."
+          "Use $F_b = \\rho g V = 1000 \\times 9.81 \\times 0.050$.",
+          "Multiply $1000 \\times 9.81 = 9810$, then $9810 \\times 0.050 = 490.5$.",
+          "Attach units: $490.5\\,\\text{N}$ upward."
         ],
-        "result": "$F_b = 9.81\\,\\text{N}$ upward."
+        "result": "$F_b = 490.5\\,\\text{N}$."
       },
       "checks": [
-        { "question": "A salvage pontoon displaces $0.20\\,\\text{m}^3$ of fresh water. What buoyant force acts on it, in N? Use $g = 9.81\\,\\text{m/s}^2$.", "answer": 1962, "placeholder": "Enter a number" },
-        { "question": "In which direction does the buoyant force always point?", "answer": ["upward", "up", "upwards"], "placeholder": "Enter a keyword" }
+        { "question": "A 0.050 m3 block fully under water feels what buoyant force in N?", "answer": 490.5, "placeholder": "Enter a number" },
+        { "question": "Which city did Archimedes run through shouting Eureka?", "answer": ["syracuse"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Archimedes' Principle and Apparent Weight",
+      "title": "Displaced Volume",
       "paragraphs": [
-        "Archimedes of Syracuse realized that the upward push on an immersed body equals the weight of the fluid it pushes aside. The modern statement is crisp: the <strong>buoyant force</strong> equals the weight of the displaced fluid, $F_b = W_{displaced} = \\rho_f V_{sub} g$, where $V_{sub}$ is the submerged part of the body. Legend says he shouted Eureka when the displaced bathwater showed him how to test the king's crown.",
-        "A scale holding a submerged object reads less than it does in air, and the missing weight is exactly the buoyant force. This reading is the <strong>apparent weight</strong>, $W_{app} = W - F_b$, which is why heavy rocks feel light underwater. As long as the body stays fully submerged and rigid, pushing it deeper changes nothing, because neither the displaced volume nor the fluid density changes.",
-        "The apparent-weight loss is a practical laboratory tool: dividing the loss by $\\rho_f g$ gives the volume of an irregular object without measuring a single dimension. Ancient assayers used the same idea in reverse, comparing the density of a crown to pure gold to expose a dishonest goldsmith. The method works in any fluid, so the same weighing trick measures the density of unknown liquids when a standard sinker of known volume is used."
+        "<strong>Displaced volume</strong> is the volume of fluid a body pushes out of the way, equal to its submerged volume and no more. A floating hull displaces exactly the underwater portion of its shape, so a barge $2\\,\\text{m}$ by $1\\,\\text{m}$ floating $0.30\\,\\text{m}$ deep displaces $0.60\\,\\text{m}^3$. Naval architects integrate hull lines to tabulate this volume at every draft mark.",
+        "For a simple box the displaced volume is area times draft, $V = A d$, which turns a ruler reading into a weight measurement. Ancient harbors taxed cargo by the waterline for this reason, and modern load lines painted on ship hulls mark legal displacement limits. A floating body always displaces a weight of fluid equal to its own weight, the flotation condition of the next chapter.",
+        "Fully submerged bodies displace their entire volume regardless of depth, so a sunk crate displaces the same water at ten metres as at one. Compressible divers and submarines are the exception: squeezing reduces their volume and their buoyant support together. The worked example converts a hull draft into displaced water mass."
       ],
       "formula": {
-        "heading": "KEY RELATION · Apparent weight",
-        "tex": "$$W_{app} = mg - \\rho_f V_{sub} g$$",
-        "note": "$W_{app}$ is the scale reading, $mg$ the true weight in air, $\\rho_f$ the fluid density, $V_{sub}$ the submerged volume, and $g$ the gravitational acceleration."
+        "heading": "KEY RELATION - displaced volume of a box hull",
+        "tex": "$$V = A d$$",
+        "note": "V is the displaced volume in m3, A the waterplane area in m2, and d the draft, the submerged depth in metres."
       },
-      "figure": { "caption": "A 50.0 N sample reads 32.0 N on a spring scale when submerged: the 18.0 N loss equals the weight of the 1.83 L of water it displaces." },
+      "figure": { "caption": "A barge hull with waterplane area, draft marks, and the 0.60 cubic metre displaced block shaded." },
       "example": {
-        "title": "Testing a metal sample",
-        "problem": "A metal sample weighs $50.0\\,\\text{N}$ in air and $32.0\\,\\text{N}$ when fully submerged in fresh water. Find its volume and its density.",
+        "title": "Displacement of a barge",
+        "problem": "A flat barge with waterplane area $2.0\\,\\text{m}^2$ floats at draft $d = 0.30\\,\\text{m}$ in water ($\\rho = 1000\\,\\text{kg/m}^3$). Find the displaced water mass.",
         "steps": [
-          "Buoyant force is the weight loss: $F_b = 50.0 - 32.0 = 18.0\\,\\text{N}$.",
-          "Volume from $F_b = \\rho V g$: $V = 18.0 / ((1000)(9.81)) = 1.83\\times10^{-3}\\,\\text{m}^3$.",
-          "Mass: $m = 50.0 / 9.81 = 5.10\\,\\text{kg}$, so $\\rho = m/V = 5.10 / (1.83\\times10^{-3}) = 2.78\\times10^{3}\\,\\text{kg/m}^3$.",
-          "This matches aluminum (about $2700\\,\\text{kg/m}^3$), not gold ($19\\,300\\,\\text{kg/m}^3$)."
+          "Volume $V = A d = 2.0 \\times 0.30 = 0.60\\,\\text{m}^3$.",
+          "Mass $m = \\rho V = 1000 \\times 0.60 = 600\\,\\text{kg}$.",
+          "The barge plus cargo therefore weigh $600 \\times 9.81 = 5886\\,\\text{N}$."
         ],
-        "result": "$V = 1.83\\times10^{-3}\\,\\text{m}^3$ and $\\rho \\approx 2.78\\times10^{3}\\,\\text{kg/m}^3$."
+        "result": "$m = 600\\,\\text{kg}$ displaced."
       },
       "checks": [
-        { "question": "A $20.0\\,\\text{N}$ block displaces $1.00\\times10^{-3}\\,\\text{m}^3$ of fresh water while submerged. What is its apparent weight in N?", "answer": 10.19, "placeholder": "Enter a number" },
-        { "question": "A fully submerged rigid body is lowered deeper. Does the buoyant force increase, decrease, or stay the same?", "answer": ["same", "stays the same", "stay the same", "unchanged"], "placeholder": "Enter a keyword" }
+        { "question": "A 2.0 m2 barge at 0.30 m draft displaces how many kg of water?", "answer": 600, "placeholder": "Enter a number" },
+        { "question": "What painted marks set legal displacement limits on merchant ships?", "answer": ["load lines", "load line", "plimsoll"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: weighing the displaced fluid",
-        "description": "Raise the fluid density and the submersion depth to watch the buoyant force and the apparent weight change.",
+        "title": "Mini Experiment: reading the draft",
+        "description": "Deepen the draft and widen the hull to watch displaced volume and supported weight grow.",
         "config": { "mode": "buoyancy" },
         "sliders": [
-          { "key": "density", "label": "Fluid density (ρ)", "min": 500, "max": 2000, "step": 25, "value": 1000, "unit": "kg/m³" },
-          { "key": "depth", "label": "Submersion depth (h)", "min": 0, "max": 10, "step": 0.1, "value": 2, "unit": "m" }
+          { "key": "depth", "label": "Hull draft", "min": 0, "max": 5, "step": 0.1, "value": 0.3, "unit": "m" },
+          { "key": "areaRatio", "label": "Hull area scale", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
         ]
       }
     },
     {
-      "title": "Float, Sink, or Hover: The Density Rule",
+      "title": "The Floating Condition",
       "paragraphs": [
-        "Whether a body rises or sinks is decided by a tug-of-war between its weight $mg$ and the largest buoyant force the fluid can supply, $\\rho_f V g$. Dividing both sides by $Vg$ reduces the contest to densities alone: the body sinks if $\\rho_{obj} > \\rho_f$, rises if $\\rho_{obj} < \\rho_f$, and hovers in <strong>neutral buoyancy</strong> if the two densities match. Shape and size drop out of the verdict entirely.",
-        "A floating body settles with only part of its volume underwater, just enough that the buoyant force balances its weight. Setting $\\rho_f V_{sub} g = \\rho_{obj} V g$ gives the submerged fraction $f = V_{sub}/V = \\rho_{obj}/\\rho_f$, called the <strong>floating condition</strong>. Ice with density $917\\,\\text{kg/m}^3$ in seawater of $1025\\,\\text{kg/m}^3$ floats about 89 percent submerged, leaving only a tenth of an iceberg visible.",
-        "Neutral buoyancy is the sweet spot between floating and sinking: the body stays wherever it is placed, neither rising nor falling. Submarines trim their ballast tanks to reach it, scuba divers fine-tune their buoyancy compensators for it, and many fish hold it effortlessly with gas-filled swim bladders. Because water is nearly incompressible, a neutrally buoyant body stays neutral at any depth, while in air the same trick demands constant adjustment."
+        "A body floats when its weight exactly matches the buoyant force, which for uniform density reduces to a ratio of densities. The submerged fraction is $f = \\rho_{obj}/\\rho_{fluid}$, so ice at $917\\,\\text{kg/m}^3$ in seawater at $1025\\,\\text{kg/m}^3$ rides about $89.5\\%$ underwater. Only the tip shows because the densities are so close, the origin of the idiom about hidden bulk.",
+        "If the object is denser than the fluid, no equilibrium exists before full submersion, and it sinks with $F_b$ still pushing upward. If it is less dense, it rises until the emerged portion trims displacement down to its weight. Steel ships float because their average density, hull plus air-filled holds, stays far below water despite steel near $7800\\,\\text{kg/m}^3$.",
+        "Loading a vessel raises its mean density and deepens its draft until the extra displacement balances the cargo. Overloading past the load line leaves no reserve buoyancy for waves, a leading cause of foundering. The worked example computes the iceberg fraction that stays famously hidden."
       ],
       "formula": {
-        "heading": "KEY RELATION · Floating condition",
-        "tex": "$$f = \\frac{V_{sub}}{V} = \\frac{\\rho_{obj}}{\\rho_f}\\quad\\text{(floating equilibrium)}$$",
-        "note": "$f$ is the submerged volume fraction, $\\rho_{obj}$ the average density of the body, and $\\rho_f$ the fluid density; floating requires $\\rho_{obj} < \\rho_f$."
+        "heading": "KEY RELATION - floating fraction",
+        "tex": "$$f = \\frac{\\rho_{obj}}{\\rho_{fluid}}$$",
+        "note": "f is the submerged volume fraction from 0 to 1, rho-obj the mean body density, and rho-fluid the fluid density."
       },
-      "figure": { "caption": "Three identical volumes in fresh water: a steel block sinks, a wood block floats 60 percent submerged, and a neutrally buoyant capsule hovers mid-depth." },
+      "figure": { "caption": "An iceberg with 89.5 percent submerged, a steel ship floating by average density, and a sinking stone." },
       "example": {
-        "title": "Tip of the iceberg",
-        "problem": "What fraction of a freshwater iceberg ($\\rho = 917\\,\\text{kg/m}^3$) stays above the surface when it floats in seawater ($\\rho = 1025\\,\\text{kg/m}^3$)?",
+        "title": "Hidden bulk of an iceberg",
+        "problem": "Sea ice has $\\rho_{obj} = 917\\,\\text{kg/m}^3$ and seawater $\\rho_{fluid} = 1025\\,\\text{kg/m}^3$. Find the submerged fraction.",
         "steps": [
-          "Submerged fraction: $f = 917 / 1025 = 0.895$.",
-          "Exposed fraction: $1 - f = 1 - 0.895 = 0.105$.",
-          "Only about one-tenth of the iceberg shows, so a $10\\,\\text{m}$ sail implies roughly $85\\,\\text{m}$ of draft below."
+          "Use $f = 917/1025$.",
+          "Divide: $917/1025 = 0.8946$.",
+          "Round: $0.895$, so $89.5\\%$ hides underwater."
         ],
-        "result": "About $10.5\\%$ of the iceberg is visible above the waterline."
+        "result": "$f = 0.895$ submerged."
       },
       "checks": [
-        { "question": "A wooden raft of average density $600\\,\\text{kg/m}^3$ floats in fresh water. What fraction of its volume is submerged?", "answer": 0.6, "placeholder": "Enter a number" },
-        { "question": "An object whose average density exactly equals the fluid density has what kind of buoyancy?", "answer": ["neutral", "neutral buoyancy"], "placeholder": "Enter a keyword" }
+        { "question": "Ice at 917 kg/m3 in seawater at 1025 kg/m3 floats with what submerged fraction? Give three decimals.", "answer": 0.895, "placeholder": "Enter a number" },
+        { "question": "What bulk property of a ship, hull plus air-filled holds, stays below water density?", "answer": ["average density", "mean density", "density"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Staying Upright: Stability and the Metacenter",
+      "title": "Sinking, Rising, and Hovering",
       "paragraphs": [
-        "A floating body can satisfy the density rule yet still capsize, because floating is about forces while staying upright is about torques. When a hull heels by a small angle, the submerged volume shifts shape and the <strong>center of buoyancy</strong> $B$ moves toward the dipped side, while the <strong>center of gravity</strong> $G$ stays fixed inside the body. The offset between the upward buoyant force through $B$ and the downward weight through $G$ creates a moment that either rights the vessel or rolls it further.",
-        "Naval architects track stability with the <strong>metacenter</strong> $M$, the point where the tilted buoyant-force line crosses the vessel's centerline. If $M$ sits above $G$, the moment pushes the hull back upright and the vessel is stable; if $M$ falls below $G$, the moment amplifies the heel and the vessel capsizes. The signed distance $GM$, positive when $M$ is above $G$, is the <strong>metacentric height</strong>, and the righting moment at heel angle $\\theta$ is $M_{right} = W\\, GM\\sin\\theta$.",
-        "Designers buy stability two ways: lowering $G$ with ballast deep in the keel, and raising $M$ with a wide waterplane, since $M$ climbs with the waterplane moment of inertia. That is why sailboats carry lead keels and catamarans are hard to flip, while top-heavy ferries with cargo lashed on deck are dangerously tender. Passengers feel the same physics as roll period: a large $GM$ gives a stiff, jerky roll and a small $GM$ a slow, wallowing one."
+        "The net force on an immersed body is buoyancy minus weight, $F_{net} = F_b - W$, and its sign picks the motion. Negative net force sinks the body, positive net force lifts it, and zero net force holds it hovering in <strong>neutral buoyancy</strong>. Divers tune this balance with breath and ballast, while submarines flood tanks to dive and blow them to surface.",
+        "Sinking bodies still feel partial support: a stone falls through water more slowly than through air because $F_b$ offsets part of its weight. Terminal velocity drops accordingly once drag joins the balance. Rising bubbles accelerate upward until drag catches up, then ascend at a steady pace set by size and viscosity.",
+        "A submarine of $500\\,\\text{m}^3$ hovering in seawater displaces $512500\\,\\text{kg}$ of water, so its trimmed mass must equal that figure exactly. Engineers distribute ballast fore and aft to hover level, then use planes for fine depth control. Fish do the same job with swim bladders, squeezing gas to adjust displaced volume without changing mass."
       ],
       "formula": {
-        "heading": "KEY RELATION · Righting moment and stability",
-        "tex": "$$M_{right} = W\\, GM\\, \\sin\\theta,\\qquad \\text{stable iff } GM > 0$$",
-        "note": "$M_{right}$ is the righting moment, $W$ the vessel weight, $GM$ the metacentric height (positive when the metacenter $M$ is above the center of gravity $G$), and $\\theta$ the heel angle."
+        "heading": "KEY RELATION - net immersed force",
+        "tex": "$$F_{net} = F_b - W = ma$$",
+        "note": "F-net is the net vertical force in newtons, W the body weight, m its mass, and a the resulting vertical acceleration."
       },
-      "figure": { "caption": "A heeled hull: the center of buoyancy B shifts toward the dipped side while G stays put, so the buoyant force through the metacenter M creates a righting moment W GM sin θ." },
+      "figure": { "caption": "A sinking stone, a hovering submarine, and a rising bubble with force arrows showing net direction." },
       "example": {
-        "title": "Righting moment of a small boat",
-        "problem": "A small boat weighs $8000\\,\\text{N}$ and has metacentric height $GM = 0.80\\,\\text{m}$. What righting moment acts when it heels $10^{\\circ}$?",
+        "title": "Trimming a submarine",
+        "problem": "A $500\\,\\text{m}^3$ submarine hovers in seawater ($\\rho = 1025\\,\\text{kg/m}^3$). What trimmed mass gives neutral buoyancy?",
         "steps": [
-          "Convert the heel angle: $\\sin 10^{\\circ} = 0.1736$.",
-          "Substitute: $M_{right} = (8000)(0.80)(0.1736)$.",
-          "$M_{right} = 1111\\,\\text{N}\\cdot\\text{m}$, pushing the hull back toward upright."
+          "Neutral means $W = F_b$, so $m = \\rho V = 1025 \\times 500$.",
+          "Multiply: $1025 \\times 500 = 512500$.",
+          "Attach units: $512500\\,\\text{kg}$ total mass."
         ],
-        "result": "$M_{right} \\approx 1.11\\times10^{3}\\,\\text{N}\\cdot\\text{m}$ righting."
+        "result": "$m = 512500\\,\\text{kg}$."
       },
       "checks": [
-        { "question": "A barge weighs $5000\\,\\text{N}$ with $GM = 0.50\\,\\text{m}$. What is the righting moment in N·m at a heel of $30^{\\circ}$?", "answer": 1250, "placeholder": "Enter a number" },
-        { "question": "For stable equilibrium, the metacenter must lie above which point: the center of gravity or the center of buoyancy?", "answer": ["center of gravity", "centre of gravity", "gravity", "g"], "placeholder": "Enter a keyword" }
+        { "question": "A 500 m3 submarine in 1025 kg/m3 seawater hovers at what trimmed mass in kg?", "answer": 512500, "placeholder": "Enter a number" },
+        { "question": "What gas-filled organ lets fish tune buoyancy without changing mass?", "answer": ["swim bladder", "bladder", "air bladder"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: loading and the righting moment",
-        "description": "Change the fluid density and the displaced-volume fraction to see how loading and water type affect floating stability.",
+        "title": "Mini Experiment: tuning the hover",
+        "description": "Adjust fluid density and hull depth to find the neutral point where sinking flips to rising.",
         "config": { "mode": "buoyancy" },
         "sliders": [
-          { "key": "density", "label": "Fluid density (ρ)", "min": 500, "max": 2000, "step": 25, "value": 1025, "unit": "kg/m³" },
-          { "key": "areaRatio", "label": "Displaced-volume fraction", "min": 0.1, "max": 1, "step": 0.05, "value": 0.6, "unit": "fraction" }
+          { "key": "density", "label": "Fluid density", "min": 500, "max": 2000, "step": 10, "value": 1025, "unit": "kg/m3" },
+          { "key": "depth", "label": "Hull depth", "min": 0, "max": 5, "step": 0.1, "value": 2, "unit": "m" }
         ]
       }
     },
     {
-      "title": "Measuring Density: The Hydrometer",
+      "title": "Apparent Weight",
       "paragraphs": [
-        "A <strong>hydrometer</strong> is a weighted glass float that turns Archimedes' principle into a direct density readout. Dropped into a liquid, it sinks until the buoyant force on its submerged bulb and stem exactly balances its fixed weight, so it rides high in dense liquids and low in thin ones. A paper scale sealed inside the narrow stem is read at the liquid surface, giving specific gravity without a single calculation.",
-        "The physics is the floating condition with a constant mass $m$: equilibrium demands $m = \\rho_f V_{sub}$, so the submerged volume is inversely proportional to the fluid density. If the stem has uniform cross-section $A$ above a bulb of volume $V_0$, the submerged stem length is $h = m/(\\rho_f A) - V_0/A$, which grows as the liquid gets lighter. A thinner stem makes the same volume change produce a longer travel, which is why precision hydrometers have strikingly skinny necks.",
-        "Mechanics dip hydrometers into battery acid and antifreeze, brewers track fermenting sugar with them, and oceanographers measure seawater salinity the same way. Every reading needs a temperature correction, because both the liquid density and the glass volume drift with temperature, so quality instruments are calibrated at a printed reference temperature such as $20^{\\circ}\\text{C}$. Surface tension tugging on the stem adds a small meniscus error that careful readers subtract."
+        "<strong>Apparent weight</strong> is what a scale reads underwater: true weight minus buoyant force, $W_{app} = W - F_b$. A $10\\,\\text{kg}$ rock with volume $0.0040\\,\\text{m}^3$ feels $39.2\\,\\text{N}$ of lift, so the scale shows only $6.0\\,\\text{kg}$ of equivalent mass. Lifting boats with cranes and weighing anchors both exploit this underwater discount. Divers feel the same discount when they lift a shell or a stone off the seabed with surprising ease.",
+        "The same subtraction turns a scale into a densitometer: measuring weight in air and in water gives volume, then density follows from $\\rho = m/V$. Suppose a crown weighs $7.85\\,\\text{N}$ in air but $7.36\\,\\text{N}$ in water; the $0.49\\,\\text{N}$ loss equals the displaced water weight, revealing the volume. Archimedes reportedly used exactly this trick on the royal crown.",
+        "Swimmers feel the effect as near-weightlessness, because human density sits close to water and only a small net force remains. Physical therapists exploit it for low-impact exercise, while engineers must remember that submerged structures still weigh their full amount for foundations. Apparent weight simplifies handling but never changes the true mass."
       ],
       "formula": {
-        "heading": "KEY RELATION · Hydrometer density",
-        "tex": "$$\\rho_f = \\frac{m}{V_{sub}} = \\frac{m}{V_0 + Ah}$$",
-        "note": "$\\rho_f$ is the unknown liquid density, $m$ the hydrometer mass, $V_0$ the bulb volume, $A$ the stem cross-section, and $h$ the submerged stem length."
+        "heading": "KEY RELATION - apparent weight",
+        "tex": "$$W_{app} = W - F_b$$",
+        "note": "W-app is the scale reading in newtons underwater, W the true weight in air, and Fb the Archimedes buoyant force."
       },
-      "figure": { "caption": "A hydrometer floating in brine: with 10.0 cm of its 0.200 cm2 stem plus the 20.0 cm3 bulb submerged, the 25.0 g float reads a density of 1136 kg/m3." },
+      "figure": { "caption": "A rock on a spring scale in air reading 10 kg and underwater reading 6 kg with the 39.2 N lift arrow." },
       "example": {
-        "title": "Reading brine with a hydrometer",
-        "problem": "A hydrometer of mass $25.0\\,\\text{g}$ has a bulb of volume $20.0\\,\\text{cm}^3$ and a stem of cross-section $0.200\\,\\text{cm}^2$. It floats in brine with $10.0\\,\\text{cm}$ of stem submerged. What is the brine density?",
+        "title": "Weighing a rock underwater",
+        "problem": "A $10\\,\\text{kg}$ rock has volume $0.0040\\,\\text{m}^3$. Find its apparent mass in water ($\\rho = 1000\\,\\text{kg/m}^3$).",
         "steps": [
-          "Submerged stem volume: $(0.200)(10.0) = 2.00\\,\\text{cm}^3$.",
-          "Total displaced volume: $V_{sub} = 20.0 + 2.00 = 22.0\\,\\text{cm}^3$.",
-          "Density: $\\rho = 25.0 / 22.0 = 1.136\\,\\text{g/cm}^3$.",
-          "In SI units this is $1136\\,\\text{kg/m}^3$, denser than seawater, as brine should be."
+          "Lift $F_b = 1000 \\times 9.81 \\times 0.0040 = 39.24\\,\\text{N}$.",
+          "True weight $W = 10 \\times 9.81 = 98.1\\,\\text{N}$; apparent $98.1 - 39.24 = 58.86\\,\\text{N}$.",
+          "Divide by $g$: $58.86/9.81 = 6.0\\,\\text{kg}$."
         ],
-        "result": "$\\rho \\approx 1.14\\,\\text{g/cm}^3 = 1136\\,\\text{kg/m}^3$."
+        "result": "$m_{app} = 6.0\\,\\text{kg}$."
       },
       "checks": [
-        { "question": "A $30.0\\,\\text{g}$ hydrometer floats displacing $25.0\\,\\text{cm}^3$ of liquid. What is the liquid density in kg/m³?", "answer": 1200, "placeholder": "Enter a number" },
-        { "question": "When a hydrometer is moved to a denser liquid, does it float higher or lower?", "answer": ["higher", "high"], "placeholder": "Enter a keyword" }
+        { "question": "A 10 kg rock of volume 0.0040 m3 reads what apparent mass in kg underwater?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "What crown-testing trick compares weight in air against weight in water?", "answer": ["archimedes", "displacement", "eureka"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Ships, Submarines, and Balloons",
+      "title": "Stability and the Metacenter",
       "paragraphs": [
-        "A steel ship floats for the same reason a steel mixing bowl does: buoyancy cares about average density, not material density. The hull encloses so much air that the average density of ship plus cargo stays below that of water, and the waterline marks where the displaced weight equals the total weight. <strong>Plimsoll marks</strong> painted on the hull show legal loading limits, sitting higher in fresh river water than in dense seawater.",
-        "Submarines tune their average density on demand with ballast tanks that flood or blow dry. To dive, vents open and seawater replaces air until the boat is slightly heavy; to surface, compressed air blasts the water out until buoyancy wins. Hovering at depth means trimming to neutral buoyancy, a delicate balance the crew holds with small trim tanks and slow forward motion over the diving planes.",
-        "The same law lifts balloons, because air is a fluid too: the <strong>aerostatic lift</strong> on an envelope of volume $V$ is $(\\rho_{air} - \\rho_{gas})Vg$, the weight of displaced air minus the weight of the lifting gas inside. Hot-air balloons lower $\\rho_{gas}$ by heating, while helium and hydrogen ships carry a permanently light gas. Weather balloons exploit the drop of $\\rho_{air}$ with altitude, rising until the thinning air can barely support them."
+        "Floating upright is not automatic: a vessel must also right itself after rolling, which depends on where buoyancy acts relative to gravity. The center of buoyancy sits at the centroid of displaced water and shifts toward the low side when the hull heels. If that shift pushes the line of action outside the center of gravity, a righting arm appears; if inside, the heel grows and the vessel capsizes.",
+        "Naval architects summarize this with the <strong>metacenter</strong>, the pivot about which buoyancy effectively acts for small rolls, and the <strong>metacentric height</strong> $GM$ above gravity. Positive $GM$ means stable equilibrium with righting moment $M = W \\cdot GM \\cdot \\sin\\theta$. A $20000\\,\\text{N}$ boat with $GM = 0.80\\,\\text{m}$ heeled $5^\\circ$ rights itself with about $1395\\,\\text{N m}$. Lengthening the waterline beam or lowering heavy stores both raise this height and stiffen the roll response noticeably.",
+        "Top-heavy loads shrink $GM$ dangerously, which is why ballast rides low and containers stack heavy boxes at the bottom. Multihulls gain stability through wide beam instead of deep ballast, spreading buoyancy sideways. Damage stability adds a further margin, keeping $GM$ positive even with a flooded compartment. Crews verify this after every major loading change by timing the roll period before leaving sheltered water."
       ],
       "formula": {
-        "heading": "KEY RELATION · Aerostatic lift",
-        "tex": "$$L = (\\rho_{air} - \\rho_{gas})\\, V g$$",
-        "note": "$L$ is the net aerostatic lift, $\\rho_{air}$ the surrounding air density, $\\rho_{gas}$ the lifting-gas density, $V$ the envelope volume, and $g$ gravity; payload plus structure must weigh less than $L$."
+        "heading": "KEY RELATION - righting moment",
+        "tex": "$$M = W \\cdot GM \\cdot \\sin\\theta$$",
+        "note": "M is the righting moment in N m, W the vessel weight, GM the metacentric height in metres, and theta the heel angle."
       },
-      "figure": { "caption": "One principle, three machines: a ship floats on displaced weight up to its Plimsoll mark, a submarine trims ballast to hover, and a 2000 m3 helium envelope lifts 20.5 kN." },
+      "figure": { "caption": "A heeled hull with gravity and buoyancy arrows, metacenter point, and the GM righting arm dimensioned." },
       "example": {
-        "title": "Lift of a helium airship",
-        "problem": "A helium airship has envelope volume $2000\\,\\text{m}^3$. With $\\rho_{air} = 1.225\\,\\text{kg/m}^3$ and $\\rho_{He} = 0.179\\,\\text{kg/m}^3$, what gross lift does it develop, and what mass can that support?",
+        "title": "Righting a heeled boat",
+        "problem": "A $20000\\,\\text{N}$ boat with $GM = 0.80\\,\\text{m}$ heels $5^\\circ$ ($\\sin 5^\\circ = 0.0872$). Find the righting moment.",
         "steps": [
-          "Density difference: $1.225 - 0.179 = 1.046\\,\\text{kg/m}^3$.",
-          "Displaced-air mass minus gas mass: $(1.046)(2000) = 2092\\,\\text{kg}$.",
-          "Lift force: $L = (2092)(9.81) = 2.05\\times10^{4}\\,\\text{N}$.",
-          "Subtracting structure leaves the payload; the gross lift supports $2092\\,\\text{kg}$ total."
+          "Use $M = W \\cdot GM \\cdot \\sin\\theta = 20000 \\times 0.80 \\times 0.0872$.",
+          "Multiply $20000 \\times 0.80 = 16000$.",
+          "Multiply $16000 \\times 0.0872 = 1395\\,\\text{N m}$."
         ],
-        "result": "$L \\approx 20.5\\,\\text{kN}$, supporting about $2090\\,\\text{kg}$ gross."
+        "result": "$M = 1395\\,\\text{N m}$."
       },
       "checks": [
-        { "question": "A cargo ship takes on load until it displaces an extra $100\\,\\text{m}^3$ of fresh water. How much added weight is that, in kN?", "answer": 981, "placeholder": "Enter a number" },
-        { "question": "To rise, a submarine blows water out of its ballast tanks. Does its average density increase or decrease?", "answer": ["decrease", "decreases", "decreasing"], "placeholder": "Enter a keyword" }
+        { "question": "A 20000 N boat with GM 0.80 m heeled 5 degrees rights with how many N m? Round to whole.", "answer": 1395, "placeholder": "Enter a number" },
+        { "question": "What pivot point must sit above gravity for stable floating?", "answer": ["metacenter"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: lift in air and water",
-        "description": "Vary the surrounding fluid density and the displaced-volume fraction to compare hull buoyancy with balloon lift.",
+        "title": "Mini Experiment: beating the capsize",
+        "description": "Lower the ballast and widen the hull scale to grow the righting arm against heeling.",
         "config": { "mode": "buoyancy" },
         "sliders": [
-          { "key": "depth", "label": "Submersion depth (h)", "min": 0, "max": 10, "step": 0.1, "value": 3, "unit": "m" },
-          { "key": "areaRatio", "label": "Displaced-volume fraction", "min": 0.1, "max": 1, "step": 0.05, "value": 0.8, "unit": "fraction" }
+          { "key": "density", "label": "Ballast density", "min": 500, "max": 2000, "step": 10, "value": 1500, "unit": "kg/m3" },
+          { "key": "areaRatio", "label": "Beam scale", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Hydrometers and Density Measurement",
+      "paragraphs": [
+        "A <strong>hydrometer</strong> is a weighted glass float with a graduated stem that sinks until it displaces its own weight of liquid. Denser liquids support it higher, so the scale reads specific gravity directly at the surface line. Brewers track fermenting beer, mechanics test antifreeze, and dairies check milk richness with calibrated variants of this one float.",
+        "Because scale marks are evenly spaced only when the stem has uniform cross-section, the reading follows $\\Delta h = \\Delta V/A_{stem}$ for small density changes. A $40\\,\\text{g}$ hydrometer displaces $40\\,\\text{cm}^3$ in water but $50\\,\\text{cm}^3$ in an $800\\,\\text{kg/m}^3$ spirit, a $10\\,\\text{cm}^3$ difference. With a $0.50\\,\\text{cm}^2$ stem that gap stretches into $20\\,\\text{cm}$ of readable scale, the instrument's magnification trick.",
+        "Temperature corrections matter because both liquid and glass expand: hydrometer scales are calibrated at a stated temperature, often $20^\\circ\\text{C}$. Lactometers, alcoholmeters, and API gravity spindles for petroleum differ only in range and units. The worked example sizes the extra sink in a lighter spirit. A reading taken a few degrees off calibration gets a small table correction, without which a brewer could misjudge the batch strength."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - hydrometer float",
+        "tex": "$$\\rho = \\frac{m}{V}$$",
+        "note": "rho is the liquid density, m the hydrometer mass in kg, and V the submerged volume in m3 at the scale reading."
+      },
+      "figure": { "caption": "A hydrometer floating high in dense liquid and low in light spirit with 20 cm of stem scale between marks." },
+      "example": {
+        "title": "Extra sink in spirit",
+        "problem": "A $40\\,\\text{g}$ hydrometer with stem area $0.50\\,\\text{cm}^2$ moves from water ($1000\\,\\text{kg/m}^3$) to spirit ($800\\,\\text{kg/m}^3$). How much deeper does it float?",
+        "steps": [
+          "Volumes: $V_{water} = 40/1.00 = 40\\,\\text{cm}^3$; $V_{spirit} = 40/0.80 = 50\\,\\text{cm}^3$.",
+          "Difference $\\Delta V = 50 - 40 = 10\\,\\text{cm}^3$.",
+          "Extra sink $\\Delta h = 10/0.50 = 20\\,\\text{cm}$."
+        ],
+        "result": "It sinks $20\\,\\text{cm}$ deeper."
+      },
+      "checks": [
+        { "question": "A hydrometer displacing 10 cm3 extra on a 0.50 cm2 stem sinks how many extra cm?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "What floating instrument reads liquid density from its stem scale?", "answer": ["hydrometer"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Balloons, Airships, and Hot Air",
+      "paragraphs": [
+        "Air is a fluid, so Archimedes' principle lifts balloons with $L = (\\rho_{air} - \\rho_{gas}) g V$. Helium at $0.18\\,\\text{kg/m}^3$ inside $5.0\\,\\text{m}^3$ displaces $6.0\\,\\text{kg}$ of air while weighing under a kilogram, netting about $50\\,\\text{N}$ of lift. Hot-air balloons achieve the same trick by heating: air at $120^\\circ\\text{C}$ is roughly three-quarters as dense as ambient, so vast envelopes carry baskets aloft.",
+        "Every gram of structure and payload subtracts from that gross lift, which is why envelopes grow enormous for modest loads. Weather balloons stretch as they rise because thinning air lets the gas expand, and sounding flights plan burst altitudes from this growth. Airships add engines and fins but obey the same static lift budget first.",
+        "Altitude ceilings arrive where thinning air trims displaced weight down to the craft's total mass. Pilots then vent gas or drop ballast to move between equilibrium levels, exactly the submarine game played in the sky. The worked example nets the lift of a small helium balloon."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - aerostatic lift",
+        "tex": "$$L = (\\rho_{air} - \\rho_{gas}) g V$$",
+        "note": "L is the net lift in newtons, rho-air and rho-gas the outside and inside densities, and V the envelope volume in m3."
+      },
+      "figure": { "caption": "A helium balloon and a hot-air balloon with displaced-air weight arrows and the 50 N net lift labeled." },
+      "example": {
+        "title": "Lift of a helium balloon",
+        "problem": "A $5.0\\,\\text{m}^3$ balloon holds helium ($\\rho = 0.18\\,\\text{kg/m}^3$) in air ($\\rho = 1.20\\,\\text{kg/m}^3$). Find the net lift.",
+        "steps": [
+          "Density gap $= 1.20 - 0.18 = 1.02\\,\\text{kg/m}^3$.",
+          "Mass gap $= 1.02 \\times 5.0 = 5.10\\,\\text{kg}$.",
+          "Lift $= 5.10 \\times 9.81 = 50.0\\,\\text{N}$."
+        ],
+        "result": "$L = 50.0\\,\\text{N}$."
+      },
+      "checks": [
+        { "question": "A 5.0 m3 helium balloon in 1.20 kg/m3 air nets about how many N of lift? Round to whole.", "answer": 50, "placeholder": "Enter a number" },
+        { "question": "What heated envelope craft flies on density difference without helium?", "answer": ["hot-air balloon", "hot air balloon", "balloon"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: launching the balloon",
+        "description": "Lighten the lifting gas and grow the envelope to climb past the altitude ceiling.",
+        "config": { "mode": "buoyancy" },
+        "sliders": [
+          { "key": "density", "label": "Outside air density", "min": 500, "max": 2000, "step": 10, "value": 1200, "unit": "kg/m3" },
+          { "key": "areaRatio", "label": "Envelope scale", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
         ]
       }
     }

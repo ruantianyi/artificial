@@ -1,221 +1,483 @@
 {
   "slug": "fluid_statics_pressure",
-  "title": "Fluid Statics & Pressure",
-  "subtitle": "Master pressure from a single definition: predict how deep water crushes, how hydraulics multiply force, and how barometers weigh the sky.",
-  "heroLead": "The Physics of",
-  "overview": "Pressure is force per area, and in still fluids it grows with depth, transmits through hydraulics, and pushes on every wall. This lesson derives the hydrostatic equation, explains Pascal's principle, manometers, and dam forces, and shows how gauge and absolute readings relate, with simulators and worked examples throughout.",
+  "title": "Fluid Statics and Pressure",
+  "subtitle": "Compute hydrostatic pressure, read manometers, multiply force with hydraulics, and size the load on dams and walls.",
+  "heroLead": "The Weight of",
+  "overview": "From swimming pools to hydraulic lifts, this lesson builds fluid statics from one definition. You will apply pressure with depth, separate absolute from gauge readings, transmit force by Pascal's principle, interpret U-tubes and barometers, and total the hydrostatic load on submerged surfaces.",
   "sim": {
     "type": "fluid",
-    "title": "Pressure Tank: Hydrostatic Pressure at Depth",
-    "description": "Change the depth and fluid density to watch hydrostatic pressure grow, and adjust the surface area to see the total force change.",
-    "config": { "mode": "buoyancy" },
+    "title": "Pressure Tank: Depth and Density",
+    "description": "Raise the fluid density and probe deeper, then watch the hydrostatic pressure and wall force grow.",
+    "config": {
+      "mode": "pipe"
+    },
     "sliders": [
-      { "key": "depth", "label": "Depth (h)", "min": 0, "max": 10, "step": 0.5, "value": 2, "unit": "m" },
-      { "key": "density", "label": "Fluid density (ρ)", "min": 500, "max": 2000, "step": 50, "value": 1000, "unit": "kg/m³" },
-      { "key": "areaRatio", "label": "Surface area ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" }
+      {
+        "key": "density",
+        "label": "Fluid density",
+        "min": 500,
+        "max": 2000,
+        "step": 10,
+        "value": 1000,
+        "unit": "kg/m3"
+      },
+      {
+        "key": "depth",
+        "label": "Probe depth",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "value": 3,
+        "unit": "m"
+      },
+      {
+        "key": "areaRatio",
+        "label": "Wall area scale",
+        "min": 0.2,
+        "max": 2,
+        "step": 0.1,
+        "value": 1,
+        "unit": ""
+      }
     ]
   },
   "chapters": [
     {
-      "title": "What Pressure Is: Force Over Area",
+      "title": "What Pressure Means",
       "paragraphs": [
-        "Pressure is defined as the magnitude of the normal force per unit area, $p=F/A$, and its SI unit is the <strong>pascal</strong>, where $1\\,\\text{Pa}=1\\,\\text{N/m}^2$. The same force produces very different effects depending on the area: a $50\\,\\text{N}$ push through a sharp pin easily punctures skin, while the same push spread across a palm is barely felt. Tire pressures near $220\\,\\text{kPa}$, bicycle pumps, and even lying on a bed of nails all illustrate how area controls what a force can do.",
-        "In a fluid at rest, pressure pushes perpendicular to every surface it touches, and it pushes equally in all directions at any single point. This isotropy means pressure is a <strong>scalar</strong>, not a vector: it has magnitude but no direction of its own, while the resulting force $d\\vec{F}=-p\\,dA\\,\\hat{n}$ points along the surface normal. Whether you measure under a swimmer's feet, against a tank wall, or inside a sealed pipe, the pressure at one location is a single number.",
-        "To predict fluid pressure you also need <strong>density</strong>, $\\rho=m/V$, the mass packed into each cubic meter, measured in $\\text{kg/m}^3$. Water has $\\rho\\approx1000\\,\\text{kg/m}^3$, air near sea level only about $1.2\\,\\text{kg/m}^3$, and mercury a striking $13\\,600\\,\\text{kg/m}^3$. Microscopically, pressure comes from countless molecular collisions against a surface, and denser fluids pack more momentum into every impact. Because of this, two points at the same horizontal level in one connected, static fluid always share the same pressure."
+        "A <strong>pressure</strong> is a force spread over an area, $p = F/A$, measured in pascals where $1\\,\\text{Pa} = 1\\,\\text{N/m}^2$. The same push hurts more through a sharp nail than through a flat palm because the area is smaller. Fluids exert this push in every direction at once, which is why a submerged balloon shrinks uniformly instead of denting on one side.",
+        "Blaise Pascal's barrel demonstration made the point dramatically: water poured into a tall thin tube burst a sealed barrel because even a short water column adds real pressure over a large area. Pressure depends on force per area rather than on total fluid volume, so narrow tubes and wide lakes at equal depth push equally hard. This surprise underlies the <strong>hydrostatic paradox</strong> explored in later chapters.",
+        "Engineers quote everyday pressures in kilopascals and megapascals because the pascal is tiny: atmospheric pressure is about $101\\,\\text{kPa}$, a car tire holds roughly $220\\,\\text{kPa}$, and a scuba tank stores air near $20\\,\\text{MPa}$. Dividing a known force by its contact area, as the worked example shows, converts any push into the pressure language every later formula speaks."
       ],
       "formula": {
-        "heading": "KEY RELATION · Pressure and density",
-        "tex": "$$p=\\frac{F}{A},\\qquad \\rho=\\frac{m}{V},\\qquad 1\\,\\text{Pa}=1\\,\\text{N/m}^2$$",
-        "note": "$p$ is pressure in pascals, $F$ the normal force in newtons, $A$ the area in square meters, $\\rho$ the density, $m$ the mass, and $V$ the volume."
+        "heading": "KEY RELATION - pressure definition",
+        "tex": "$$p = \\frac{F}{A}$$",
+        "note": "p is the pressure in pascals, F the normal force in newtons, and A the area in square metres over which it spreads."
       },
-      "figure": { "caption": "Pressure equals force over area: a 50 N push through a 1 cm² heel makes 500 kPa, while the same push across a 500 cm² snowshoe makes only 1 kPa." },
+      "figure": {
+        "caption": "A 50 N force on small and large pistons showing higher pressure on the smaller area."
+      },
       "example": {
-        "title": "Pressure under a stiletto heel",
-        "problem": "A $60\\,\\text{kg}$ woman stands on one stiletto heel of area $1.0\\,\\text{cm}^2$. What pressure does the heel exert on the floor, and how does it compare with a typical car tire pressure of $220\\,\\text{kPa}$?",
+        "title": "Pressure under a block",
+        "problem": "A $50\\,\\text{N}$ block rests on a $0.010\\,\\text{m}^2$ face. Find the pressure it exerts.",
         "steps": [
-          "Weight on the heel: $F=mg=(60)(9.81)=589\\,\\text{N}$.",
-          "Area in SI units: $A=1.0\\,\\text{cm}^2=1.0\\times10^{-4}\\,\\text{m}^2$.",
-          "Pressure: $p=F/A=589/(1.0\\times10^{-4})=5.89\\times10^{6}\\,\\text{Pa}\\approx5.9\\,\\text{MPa}$.",
-          "Ratio to tire pressure: $5.9\\,\\text{MPa}/0.22\\,\\text{MPa}\\approx27$, so the heel pressure is about twenty-seven times larger."
+          "Use $p = F/A = 50/0.010$.",
+          "Divide: $50/0.010 = 5000$.",
+          "Attach units: $5000\\,\\text{Pa} = 5.0\\,\\text{kPa}$."
         ],
-        "result": "$p\\approx5.9\\,\\text{MPa}$, roughly $27$ times a car tire pressure."
+        "result": "$p = 5.0\\,\\text{kPa}$."
       },
       "checks": [
-        { "question": "A $500\\,\\text{N}$ crate rests on a $2.0\\,\\text{m}^2$ pallet. What pressure in pascals does it exert?", "answer": 250, "placeholder": "Enter a number" },
-        { "question": "Pressure has magnitude but no direction of its own. Is pressure a scalar or a vector?", "answer": ["scalar"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 50 N block on a 0.010 m2 face exerts what pressure in Pa?",
+          "answer": 5000,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What SI unit equals one newton per square metre?",
+          "answer": [
+            "pascal",
+            "pascals",
+            "pa"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Hydrostatic Pressure Grows with Depth",
+      "title": "Pressure Grows with Depth",
       "paragraphs": [
-        "Pressure in a static fluid grows with depth because each layer must support the weight of everything above it. Consider a column of fluid with cross-sectional area $A$ reaching from the surface down to depth $h$: the fluid in the column has mass $m=\\rho Ah$ and weight $mg=\\rho Ahg$. Dividing that extra weight by the area gives the extra pressure $\\rho gh$, so the pressure at depth is $p=p_0+\\rho gh$, where $p_0$ is the pressure at the surface. This <strong>hydrostatic equation</strong> is the single most used result in fluid statics.",
-        "Remarkably, only the vertical depth matters: the shape of the container and the total volume of fluid are irrelevant. A narrow tube and a wide barrel filled to the same height produce identical bottom pressures, a fact sometimes called the <strong>hydrostatic paradox</strong>. What differs is the total force on the base, since force multiplies pressure by area. Divers feel this law directly: every additional $10\\,\\text{m}$ of seawater adds roughly one atmosphere of pressure squeezing the chest and ears.",
-        "The numbers are easy to estimate because $\\rho g$ for water is almost exactly $9.81\\,\\text{kPa}$ per meter of depth. A $3\\,\\text{m}$ swimming pool therefore adds about $29\\,\\text{kPa}$ of gauge pressure at the bottom, while the $11\\,\\text{km}$ deep Mariana Trench reaches pressures above $100\\,\\text{MPa}$, more than a thousand atmospheres. Mercury, $13.6$ times denser than water, generates the same pressure in a column $13.6$ times shorter, which is why barometers and manometers traditionally use it."
+        "<strong>Hydrostatic pressure</strong> comes from the weight of the fluid overhead, so it grows linearly with depth through $p = p_0 + \\rho g h$. The surface pressure $p_0$ pushes on the top, while $\\rho g h$ adds the column beneath: denser fluids, stronger gravity, and greater depth all raise the reading. Divers feel roughly one extra atmosphere every ten metres of seawater for exactly this reason.",
+        "The shape of the vessel does not matter, only the vertical depth, a result called the <strong>hydrostatic paradox</strong>. Three differently shaped flasks filled to the same height push equally hard on equal base areas despite holding very different volumes. What counts is the weight of the imaginary column directly above the point, not the water off to the sides.",
+        "Fresh water near $1000\\,\\text{kg/m}^3$ and seawater near $1025\\,\\text{kg/m}^3$ give slightly different gradients, and mercury at $13600\\,\\text{kg/m}^3$ gives a gradient more than thirteen times steeper. Swimming-pool drains, aquarium seams, and submarine hulls are all rated from this single linear law. The worked example turns a five-metre dive into kilopascals."
       ],
       "formula": {
-        "heading": "KEY RELATION · Hydrostatic equation",
-        "tex": "$$p=p_0+\\rho gh$$",
-        "note": "$p$ is the absolute pressure at depth $h$, $p_0$ the surface pressure, $\\rho$ the fluid density, and $g=9.81\\,\\text{m/s}^2$; it applies to static, incompressible fluids."
+        "heading": "KEY RELATION - hydrostatic pressure",
+        "tex": "$$p = p_0 + \\rho g h$$",
+        "note": "p is the pressure at depth h, p0 the surface pressure, rho the fluid density in kg/m3, and g = 9.81 m/s2."
       },
-      "figure": { "caption": "Hydrostatic pressure grows linearly with depth: gauges at 0, 5, and 10 m in water read 0, 49, and 98 kPa above the surface pressure p0." },
+      "figure": {
+        "caption": "Three vessels of different shape filled to equal height with identical base pressures and a depth gauge."
+      },
       "example": {
-        "title": "Pressure on a diver at 10 meters",
-        "problem": "A diver swims $10\\,\\text{m}$ below the surface of seawater with $\\rho=1025\\,\\text{kg/m}^3$. The surface pressure is $p_0=101.3\\,\\text{kPa}$. Find the gauge pressure and the absolute pressure at the diver.",
+        "title": "Gauge pressure at five metres",
+        "problem": "Find the gauge pressure $5.0\\,\\text{m}$ under fresh water with $\\rho = 1000\\,\\text{kg/m}^3$ and $g = 9.81\\,\\text{m/s}^2$.",
         "steps": [
-          "Gauge pressure from the water column: $p_g=\\rho gh=(1025)(9.81)(10)=100\\,552\\,\\text{Pa}\\approx100.6\\,\\text{kPa}$.",
-          "Absolute pressure adds the atmosphere: $p=p_0+p_g=101.3+100.6=201.9\\,\\text{kPa}$.",
-          "In atmospheres: $201.9/101.3\\approx1.99$, so the diver feels essentially two atmospheres."
+          "Gauge means $p_0 = 0$: $p = \\rho g h = 1000 \\times 9.81 \\times 5.0$.",
+          "Multiply $1000 \\times 9.81 = 9810$, then $9810 \\times 5.0 = 49050\\,\\text{Pa}$.",
+          "Convert: $49050\\,\\text{Pa} = 49.05\\,\\text{kPa}$."
         ],
-        "result": "$p_{\\text{gauge}}\\approx101\\,\\text{kPa}$ and $p_{\\text{abs}}\\approx202\\,\\text{kPa}$, about $2.0\\,\\text{atm}$."
+        "result": "$p = 49.05\\,\\text{kPa}$ gauge."
       },
       "checks": [
-        { "question": "Fresh water ($\\rho=1000\\,\\text{kg/m}^3$) fills a tank to $5.0\\,\\text{m}$. What is the gauge pressure at the bottom in kPa? (Use $g=9.81\\,\\text{m/s}^2$.)", "answer": 49.05, "placeholder": "Enter a number" },
-        { "question": "Two containers with different shapes hold water to the same height. Is the bottom pressure the same or different?", "answer": ["same"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Gauge pressure 5.0 m under fresh water with g = 9.81 is what in kPa? Give two decimals.",
+          "answer": 49.05,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What paradox states base pressure depends on height, not vessel shape?",
+          "answer": [
+            "hydrostatic paradox",
+            "hydrostatic"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: pressure versus depth",
-        "description": "Vary the depth and the fluid density to watch hydrostatic pressure grow in direct proportion to each.",
-        "config": { "mode": "buoyancy" },
+        "title": "Mini Experiment: diving deeper",
+        "description": "Lower the probe through denser and thinner fluids and compare the pressure gradients.",
+        "config": {
+          "mode": "pipe"
+        },
         "sliders": [
-          { "key": "depth", "label": "Depth (h)", "min": 0, "max": 10, "step": 0.5, "value": 5, "unit": "m" },
-          { "key": "density", "label": "Fluid density", "min": 500, "max": 2000, "step": 50, "value": 1000, "unit": "kg/m³" }
+          {
+            "key": "density",
+            "label": "Fluid density",
+            "min": 500,
+            "max": 2000,
+            "step": 10,
+            "value": 1000,
+            "unit": "kg/m3"
+          },
+          {
+            "key": "depth",
+            "label": "Probe depth",
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "value": 5,
+            "unit": "m"
+          }
         ]
       }
-    },
-    {
-      "title": "Pascal's Principle and Hydraulic Machines",
-      "paragraphs": [
-        "When you squeeze an enclosed fluid, the extra pressure appears everywhere at once. <strong>Pascal's principle</strong> states that a pressure change applied to an enclosed, static fluid is transmitted undiminished to every part of the fluid and to the container walls. Push on a syringe plunger and the pressure rises equally at the needle tip; squeeze a sealed water balloon and every patch of rubber bulges. The principle holds because fluids cannot support shear stress at rest, so any imbalance would flow until pressure equalizes.",
-        "The hydraulic lift turns this principle into force multiplication. Two pistons of areas $A_1$ and $A_2$ share one fluid, so a force $F_1$ on the small piston creates pressure $\\Delta p=F_1/A_1$ that pushes the large piston with $F_2=\\Delta p\\,A_2=F_1(A_2/A_1)$. With an area ratio of $50$, a child pushing with $200\\,\\text{N}$ can lift a $10\\,000\\,\\text{N}$ car. Energy is still conserved: the small piston travels $50$ times farther, so $F_1d_1=F_2d_2$ and no free work appears.",
-        "Car brakes apply the same idea in reverse: your foot pressurizes a master cylinder, and the shared brake fluid delivers that pressure to all four wheel calipers simultaneously. Dentist chairs, excavators, and aircraft landing gear all use <strong>hydraulics</strong> for smooth, powerful motion. Two practical limits matter: trapped air bubbles compress and make the response spongy, which is why brakes must be bled, and any leak drops the shared pressure everywhere, so seals and hoses are safety-critical parts."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Pascal's principle and force multiplication",
-        "tex": "$$\\Delta p=\\frac{F_1}{A_1}=\\frac{F_2}{A_2},\\qquad F_2=F_1\\frac{A_2}{A_1}$$",
-        "note": "An applied pressure change $\\Delta p$ acts equally on both pistons of areas $A_1$ and $A_2$, multiplying the force by the area ratio; it applies to enclosed, nearly incompressible fluids."
-      },
-      "figure": { "caption": "A hydraulic lift multiplies force by the area ratio: 150 N on the 4 cm² pump piston supports 9000 N on the 240 cm² lift piston." },
-      "example": {
-        "title": "Lifting a car with a garage jack",
-        "problem": "A garage jack has a pump piston of area $4.0\\,\\text{cm}^2$ and a lift piston of area $240\\,\\text{cm}^2$. A mechanic pushes the pump with $150\\,\\text{N}$. What load can be lifted, and how far does the load rise when the pump moves $30\\,\\text{cm}$?",
-        "steps": [
-          "Area ratio: $A_2/A_1=240/4.0=60$.",
-          "Lift force: $F_2=(150)(60)=9000\\,\\text{N}$, enough to raise a $918\\,\\text{kg}$ mass.",
-          "Displaced volumes match, $A_1d_1=A_2d_2$, so $d_2=d_1/60=30/60=0.50\\,\\text{cm}$.",
-          "Energy check: $(150)(0.30)=45\\,\\text{J}$ in and $(9000)(0.0050)=45\\,\\text{J}$ out."
-        ],
-        "result": "$F_2=9.0\\,\\text{kN}$ of lift, rising $0.50\\,\\text{cm}$ for each $30\\,\\text{cm}$ pump stroke."
-      },
-      "checks": [
-        { "question": "A hydraulic press has pistons of area $2.0\\,\\text{cm}^2$ and $100\\,\\text{cm}^2$. A $40\\,\\text{N}$ push on the small piston produces what force in newtons on the large piston?", "answer": 2000, "placeholder": "Enter a number" },
-        { "question": "In a hydraulic lift, when the large piston rises a short distance, does the small piston travel a longer or shorter distance?", "answer": ["longer"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Manometers and Barometers",
-      "paragraphs": [
-        "A <strong>manometer</strong> turns an unknown pressure into a visible height difference. In the classic U-tube, one side connects to the pressure source and the other is open to the atmosphere; the fluid column shifts until the hydrostatic pressure difference $\\rho gh$ exactly balances the applied difference. Reading the height $h$ between the two menisci therefore reads the pressure: $\\Delta p=\\rho gh$. Because the scale is a ruler plus a density, manometers need no batteries or calibration electronics.",
-        "An open-tube manometer reads <strong>gauge pressure</strong>, the excess above atmospheric, while a sealed evacuated tube reads absolute pressure directly. If the source side fluid sits lower by $h$, the source exceeds atmosphere by $\\rho gh$; if it sits higher, the source is below atmosphere by the same rule. Tilting one arm into an inclined manometer stretches a small vertical rise into a long, easily read slope distance, multiplying sensitivity for tiny pressures such as clean-room differentials of a few pascals.",
-        "The mercury barometer is a manometer with one legendary measurement: the weight of the whole atmosphere. Evangelista Torricelli inverted a mercury-filled tube into a dish in $1643$ and watched the column fall to about $760\\,\\text{mm}$, balanced by air pressure on the dish. That height defines standard atmosphere, $p_{\\text{atm}}=101.325\\,\\text{kPa}=760\\,\\text{mmHg}=1.01325\\,\\text{bar}$. Modern aneroid barometers replace mercury with a flexing metal capsule, but weather reports still quote pressure in hectopascals descended from this column."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Manometer equation and standard atmosphere",
-        "tex": "$$\\Delta p=\\rho gh,\\qquad p_{\\text{atm}}=101.325\\,\\text{kPa}=760\\,\\text{mmHg}$$",
-        "note": "$\\Delta p$ is the pressure difference across a manometer fluid column of height $h$ and density $\\rho$; $p_{\\text{atm}}$ is standard sea-level atmospheric pressure."
-      },
-      "figure": { "caption": "An open U-tube mercury manometer with the atmosphere side 25.0 cm higher reads a source gauge pressure of 33.4 kPa." },
-      "example": {
-        "title": "Reading a mercury U-tube manometer",
-        "problem": "An open U-tube manometer filled with mercury ($\\rho=13\\,600\\,\\text{kg/m}^3$) shows the atmosphere-side column $25.0\\,\\text{cm}$ higher than the source side. Find the gauge pressure of the source.",
-        "steps": [
-          "The source side is lower, so the source exceeds atmosphere by $\\Delta p=\\rho gh$.",
-          "Convert the height: $h=25.0\\,\\text{cm}=0.250\\,\\text{m}$.",
-          "Substitute: $\\Delta p=(13\\,600)(9.81)(0.250)=33\\,354\\,\\text{Pa}$.",
-          "Rounded: $p_{\\text{gauge}}\\approx33.4\\,\\text{kPa}$, about one-third of an atmosphere."
-        ],
-        "result": "$p_{\\text{gauge}}\\approx33.4\\,\\text{kPa}$."
-      },
-      "checks": [
-        { "question": "A water manometer ($\\rho=1000\\,\\text{kg/m}^3$) shows a height difference of $2.00\\,\\text{m}$. What gauge pressure in kPa does it read? (Use $g=9.81\\,\\text{m/s}^2$.)", "answer": 19.62, "placeholder": "Enter a number" },
-        { "question": "An open-tube manometer reads gauge pressure. Does a sealed evacuated manometer read gauge or absolute pressure?", "answer": ["absolute"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "fluid",
-        "title": "Mini Experiment: manometer fluid swap",
-        "description": "Change the manometer fluid density and column height to see how the same pressure needs a shorter column in denser fluid.",
-        "config": { "mode": "pipe" },
-        "sliders": [
-          { "key": "density", "label": "Fluid density", "min": 500, "max": 14000, "step": 100, "value": 13600, "unit": "kg/m³" },
-          { "key": "depth", "label": "Column height", "min": 0, "max": 2, "step": 0.05, "value": 0.25, "unit": "m" }
-        ]
-      }
-    },
-    {
-      "title": "Forces on Submerged Walls and Dams",
-      "paragraphs": [
-        "Dams, aquarium walls, and submarine hatches all face pressure that grows with depth, so the total force needs an average, not a single value. For any flat surface, the magnitude is $F=p_cA=\\rho gh_cA$, where $h_c$ is the depth of the surface's <strong>centroid</strong>, its geometric center. This works because pressure varies linearly with depth, and the average of a linear variation sits exactly at the midpoint. A porthole twice as deep feels twice the crushing force for the same area.",
-        "For a vertical rectangular wall of width $w$ holding back water of depth $h$, the centroid sits at $h/2$, giving $F=\\rho g(h/2)(wh)=\\frac{1}{2}\\rho gwh^2$. Notice the $h^2$: doubling the water depth quadruples the total force, which is why flood walls fail catastrophically once overtopped. A $10\\,\\text{m}$ wide dam face under $5\\,\\text{m}$ of water already carries about $1.23\\,\\text{MN}$, the weight of roughly $125$ tonnes pressing sideways.",
-        "The resultant force also acts lower than you might guess. Because the deeper half of the wall carries more load, the effective push acts at the <strong>center of pressure</strong>, which for a vertical rectangle lies at $h/3$ above the base, or $2h/3$ below the surface. Engineers use this point to compute overturning moments on dams and retaining walls. That is why dam cross-sections grow thicker toward the base: concrete is placed where both the force and its lever arm demand it most."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Hydrostatic force and center of pressure",
-        "tex": "$$F=p_cA=\\rho gh_cA,\\qquad F_{\\text{wall}}=\\tfrac{1}{2}\\rho gwh^2$$",
-        "note": "$F$ is the total hydrostatic force, $p_c$ the pressure at the centroid depth $h_c$, $A$ the wetted area, $w$ the wall width, and $h$ the water depth."
-      },
-      "figure": { "caption": "Pressure on a vertical wall grows linearly with depth, so the total force equals the centroid pressure times the area and acts at h/3 above the base." },
-      "example": {
-        "title": "Force on an aquarium window",
-        "problem": "A home aquarium has a glass front $1.20\\,\\text{m}$ wide with water $0.50\\,\\text{m}$ deep. Find the total hydrostatic force on the glass and the height of the center of pressure above the tank floor.",
-        "steps": [
-          "Centroid depth: $h_c=h/2=0.25\\,\\text{m}$; wetted area: $A=(1.20)(0.50)=0.60\\,\\text{m}^2$.",
-          "Force: $F=\\rho gh_cA=(1000)(9.81)(0.25)(0.60)=1471.5\\,\\text{N}\\approx1.47\\,\\text{kN}$.",
-          "Center of pressure: $h/3=0.50/3=0.167\\,\\text{m}$ above the floor.",
-          "Sanity check: about $150\\,\\text{kg}$ of equivalent weight on a panel you can lift with one hand when empty."
-        ],
-        "result": "$F\\approx1.47\\,\\text{kN}$ acting $0.167\\,\\text{m}$ above the floor."
-      },
-      "checks": [
-        { "question": "A vertical wall $2.0\\,\\text{m}$ wide holds back water $1.0\\,\\text{m}$ deep. What is the total hydrostatic force in newtons? (Use $g=9.81\\,\\text{m/s}^2$.)", "answer": 9810, "placeholder": "Enter a number" },
-        { "question": "The center of pressure on a vertical wall lies below the centroid. Is it one-third or one-half of the depth above the base?", "answer": ["one-third", "third"], "placeholder": "Enter a keyword" }
-      ]
     },
     {
       "title": "Absolute Versus Gauge Pressure",
       "paragraphs": [
-        "Every pressure reading is either <strong>absolute</strong>, measured from a perfect vacuum, or <strong>gauge</strong>, measured relative to the surrounding atmosphere: $p_{\\text{abs}}=p_{\\text{gauge}}+p_{\\text{atm}}$. A tire gauge reading $220\\,\\text{kPa}$ means $220\\,\\text{kPa}$ above the air around it, so the absolute pressure inside is about $321\\,\\text{kPa}$. Vacuum chambers flip the sign: a gauge showing $-80\\,\\text{kPa}$ holds gas at roughly $21\\,\\text{kPa}$ absolute, about one-fifth of atmospheric density.",
-        "Gauges read zero in open air because they sense a difference, not an absolute push: ambient air presses on both the measured fluid and the gauge mechanism equally. That is why a Bourdon tube stays relaxed until connected, and why weather maps can quote $100\\,\\text{kPa}$ while every gauge in town reads zero. Gauge pressure can never fall below $-p_{\\text{atm}}$, since absolute pressure cannot be negative; a perfect vacuum is the floor at $-101.3\\,\\text{kPa}$ gauge.",
-        "The atmosphere itself is a fluid ocean with its own hydrostatic gradient: air pressure falls roughly $12\\,\\text{Pa}$ per meter near sea level because less air remains above you. At the $8\\,849\\,\\text{m}$ summit of Mount Everest the pressure is near $33\\,\\text{kPa}$, so each breath delivers only a third of the oxygen molecules. Aircraft cabins are therefore pressurized to about $75\\,\\text{kPa}$, and altimeters are simply barometers with an altitude scale. From ocean trenches to mountain peaks, one equation, $p=p_0+\\rho gh$, rules them all."
+        "<strong>Gauge pressure</strong> measures pressure above the surrounding atmosphere, while <strong>absolute pressure</strong> counts from a perfect vacuum: $p_{abs} = p_{gauge} + p_{atm}$ with $p_{atm} \\approx 101\\,\\text{kPa}$ at sea level. A tire gauge reading $220\\,\\text{kPa}$ therefore holds $321\\,\\text{kPa}$ absolute, and the extra atmosphere is what actually inflates the tire. Most engineering gauges report gauge pressure because structures feel the difference across their walls.",
+        "Vacuum readings flip the sign convention: a vacuum gauge reporting $-40\\,\\text{kPa}$ means the vessel sits $40\\,\\text{kPa}$ below atmosphere, or about $61\\,\\text{kPa}$ absolute. Perfect vacuum at $0\\,\\text{Pa}$ absolute is the floor no pump can cross, though laboratories approach it within billionths of a pascal. Weather maps sidestep all this by quoting absolute station pressures directly.",
+        "Mixing the two scales is a classic failure mode, from burst tanks to misfiring engines, so always convert before substituting into gas laws or flow equations. Absolute pressure alone sets gas density through $p = \\rho RT$, while gauge pressure alone sets the net force on walls. The worked example converts a tire reading to set the habit."
       ],
       "formula": {
-        "heading": "KEY RELATION · Absolute and gauge pressure",
-        "tex": "$$p_{\\text{abs}}=p_{\\text{gauge}}+p_{\\text{atm}}$$",
-        "note": "$p_{\\text{abs}}$ is absolute pressure counted from vacuum, $p_{\\text{gauge}}$ the reading of an ordinary gauge, and $p_{\\text{atm}}\\approx101.3\\,\\text{kPa}$ the local atmospheric pressure."
+        "heading": "KEY RELATION - absolute pressure",
+        "tex": "$$p_{abs} = p_{gauge} + p_{atm}$$",
+        "note": "p-abs is measured from vacuum, p-gauge from local atmosphere, and p-atm is about 101 kPa at sea level."
       },
-      "figure": { "caption": "Absolute pressure counts from vacuum while gauge pressure counts from atmosphere: a tire at 220 kPa gauge holds about 321 kPa absolute." },
+      "figure": {
+        "caption": "Two pressure scales side by side: vacuum zero, gauge zero at atmosphere, and a tire at 220 kPa gauge."
+      },
       "example": {
-        "title": "How empty is a vacuum chamber",
-        "problem": "A vacuum chamber gauge reads $-95.0\\,\\text{kPa}$ on a day when the barometer reads $100.5\\,\\text{kPa}$. What is the absolute pressure inside, and what fraction of the air molecules remain?",
+        "title": "Tire pressure in absolute terms",
+        "problem": "A tire gauge reads $220\\,\\text{kPa}$ with $p_{atm} = 101\\,\\text{kPa}$. Find the absolute pressure.",
         "steps": [
-          "Absolute pressure: $p_{\\text{abs}}=p_{\\text{gauge}}+p_{\\text{atm}}=-95.0+100.5=5.5\\,\\text{kPa}$.",
-          "At fixed temperature the molecule count scales with absolute pressure.",
-          "Fraction remaining: $5.5/100.5=0.0547\\approx5.5\\%$.",
-          "So about $94.5\\%$ of the air has been pumped out."
+          "Use $p_{abs} = p_{gauge} + p_{atm} = 220 + 101$.",
+          "Add: $220 + 101 = 321$.",
+          "Attach units: $321\\,\\text{kPa}$ absolute."
         ],
-        "result": "$p_{\\text{abs}}=5.5\\,\\text{kPa}$, with about $5.5\\%$ of the air remaining."
+        "result": "$p_{abs} = 321\\,\\text{kPa}$."
       },
       "checks": [
-        { "question": "A pressure cooker gauge reads $70.0\\,\\text{kPa}$ while the atmosphere is $101.3\\,\\text{kPa}$. What is the absolute pressure in kPa?", "answer": 171.3, "placeholder": "Enter a number" },
-        { "question": "A gauge left open to the air reads zero. Does it measure absolute or gauge pressure?", "answer": ["gauge"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A tire at 220 kPa gauge with atmosphere 101 kPa holds what absolute pressure in kPa?",
+          "answer": 321,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What pressure scale counts from a perfect vacuum?",
+          "answer": [
+            "absolute",
+            "absolute pressure"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Pascal's Principle and Hydraulics",
+      "paragraphs": [
+        "<strong>Pascal's principle</strong> states that pressure applied to an enclosed fluid spreads undiminished to every part of the fluid and its container walls. Squeezing one piston of a filled U-tube raises the pressure everywhere at once, lifting the second piston with a multiplied force. Brakes, jacks, and excavators all route power this way through compact hoses instead of bulky gears.",
+        "Force multiplication follows from equal pressure on unequal areas: $F_2 = F_1(A_2/A_1)$, so a small effort on a small piston supports a huge load on a large one. A $200\\,\\text{N}$ push on a $0.01\\,\\text{m}^2$ piston holds $10000\\,\\text{N}$ on a $0.50\\,\\text{m}^2$ platform, a fiftyfold gain. The trade is distance: the small piston travels fifty times farther, conserving energy exactly.",
+        "Real systems lose a little to seal friction and fluid compressibility, so designers oversize pumps and use stiff oils that barely shrink under load. Pressure gauges anywhere in the circuit read the same static value, which makes diagnosing leaks straightforward. The worked example sizes a lift platform from this area ratio."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - hydraulic force",
+        "tex": "$$F_2 = F_1\\frac{A_2}{A_1}$$",
+        "note": "F1 and F2 are the forces on the small and large pistons, and A1 and A2 their areas; pressure is equal on both sides."
+      },
+      "figure": {
+        "caption": "A hydraulic lift with small effort piston and large load piston showing the fiftyfold force gain."
+      },
+      "example": {
+        "title": "Lifting a car",
+        "problem": "A $200\\,\\text{N}$ effort pushes a $0.010\\,\\text{m}^2$ piston linked to a $0.50\\,\\text{m}^2$ platform. Find the lifted load.",
+        "steps": [
+          "Ratio $A_2/A_1 = 0.50/0.010 = 50$.",
+          "Multiply $F_2 = 200 \\times 50 = 10000\\,\\text{N}$.",
+          "That supports about one tonne against gravity."
+        ],
+        "result": "$F_2 = 10000\\,\\text{N}$."
+      },
+      "checks": [
+        {
+          "question": "A 200 N effort with area ratio 50 lifts what load in N?",
+          "answer": 10000,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Whose principle states enclosed-fluid pressure spreads undiminished?",
+          "answer": [
+            "pascal",
+            "pascals"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "fluid",
-        "title": "Mini Experiment: gauge versus absolute",
-        "description": "Dive deeper or change the fluid density to compare the growing gauge pressure against the absolute total.",
-        "config": { "mode": "buoyancy" },
+        "title": "Mini Experiment: multiplying force",
+        "description": "Widen the load piston and raise fluid density, then watch the lifted force climb.",
+        "config": {
+          "mode": "pipe"
+        },
         "sliders": [
-          { "key": "depth", "label": "Depth (h)", "min": 0, "max": 12, "step": 0.5, "value": 10, "unit": "m" },
-          { "key": "density", "label": "Fluid density", "min": 500, "max": 2000, "step": 50, "value": 1025, "unit": "kg/m³" }
+          {
+            "key": "areaRatio",
+            "label": "Piston area scale",
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "density",
+            "label": "Hydraulic oil density",
+            "min": 500,
+            "max": 2000,
+            "step": 10,
+            "value": 900,
+            "unit": "kg/m3"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Manometers and Barometers",
+      "paragraphs": [
+        "A <strong>manometer</strong> reads pressure from the height difference in a liquid column through $p = \\rho g h$. In a U-tube open to the air, the side facing higher pressure pushes liquid toward the lower-pressure side until the column weight balances the difference. Each millimetre of water column equals about $9.81\\,\\text{Pa}$, so water U-tubes resolve gentle drafts while mercury versions handle atmospheres.",
+        "The mercury <strong>barometer</strong> invented by Torricelli is a manometer with vacuum above the column, so the atmosphere itself holds up about $760\\,\\text{mm}$ of mercury. That single number defines standard pressure: $101.3\\,\\text{kPa}$ equals $760\\,\\text{mmHg}$ equals $10.3\\,\\text{m}$ of water. Weather stations track small deviations from it to forecast storms and fair skies.",
+        "Inclined and digital gauges extend the idea: tilting the tube stretches small pressures into long readable lengths, while capacitive sensors replace liquid entirely. Blood-pressure cuffs, pitot tubes, and vacuum chambers all report through this height-to-pressure conversion. The worked example confirms the famous $760\\,\\text{mm}$ column. Nurses read the same physics on a sphygmomanometer, where one-twenty over eighty marks map directly onto arterial pressure peaks and troughs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - column pressure",
+        "tex": "$$p = \\rho g h$$",
+        "note": "p is the pressure difference in pascals, rho the manometer-fluid density, g = 9.81 m/s2, and h the column height in metres."
+      },
+      "figure": {
+        "caption": "A U-tube manometer with unequal levels, a mercury barometer holding 760 mm, and an inclined tube magnifier."
+      },
+      "example": {
+        "title": "Mercury column height",
+        "problem": "Standard pressure is $p = 101300\\,\\text{Pa}$. With mercury $\\rho = 13600\\,\\text{kg/m}^3$ and $g = 9.81\\,\\text{m/s}^2$, find $h$.",
+        "steps": [
+          "Rearrange: $h = p/(\\rho g) = 101300/(13600 \\times 9.81)$.",
+          "Denominator $13600 \\times 9.81 = 133416$; divide $101300/133416 = 0.759\\,\\text{m}$.",
+          "Convert: $0.759\\,\\text{m} = 759\\,\\text{mm}$, about $760\\,\\text{mm}$."
+        ],
+        "result": "$h = 760\\,\\text{mmHg}$."
+      },
+      "checks": [
+        {
+          "question": "Standard atmosphere supports about how many mm of mercury?",
+          "answer": 760,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What inventor built the first mercury barometer?",
+          "answer": [
+            "torricelli"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Forces on Submerged Surfaces",
+      "paragraphs": [
+        "Pressure grows with depth, so the total <strong>hydrostatic force</strong> on a wall is the centroid pressure times the area: $F = p_c A$ with $p_c = \\rho g h_c$ at the centroid depth $h_c$. A $10\\,\\text{m}$ wide, $4\\,\\text{m}$ tall vertical plate with centroid $2\\,\\text{m}$ down carries about $785\\,\\text{kN}$, roughly eighty tonnes. Aquarium designers and dam engineers size glass and concrete against exactly this product.",
+        "The force acts not at the centroid but lower, at the <strong>center of pressure</strong>, because deeper strips push harder and tilt the resultant downward. For a vertical rectangle the center sits one-third of the height up from the base, which is where overturning moments are computed. Gates and retaining walls are hinged and braced with this offset line of action in mind.",
+        "Curved surfaces add a twist: the horizontal component equals the force on the projected vertical area, while the vertical component equals the weight of fluid above the surface. This decomposition sizes pipe bends, tank heads, and arch dams without any calculus. The worked example totals the load on a pool wall."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - hydrostatic force",
+        "tex": "$$F = p_c A \\quad\\text{with}\\quad p_c = \\rho g h_c$$",
+        "note": "F is the total force in newtons, pc the pressure at the centroid depth hc, and A the wetted area in square metres."
+      },
+      "figure": {
+        "caption": "Triangular pressure distribution on a vertical wall with centroid force and lower center of pressure marked."
+      },
+      "example": {
+        "title": "Load on a pool wall",
+        "problem": "A vertical pool wall is $10\\,\\text{m}$ wide and $4.0\\,\\text{m}$ tall with water $\\rho = 1000\\,\\text{kg/m}^3$. Find the total force.",
+        "steps": [
+          "Centroid depth $h_c = 4.0/2 = 2.0\\,\\text{m}$; area $A = 10 \\times 4.0 = 40\\,\\text{m}^2$.",
+          "Centroid pressure $p_c = 1000 \\times 9.81 \\times 2.0 = 19620\\,\\text{Pa}$.",
+          "Force $F = 19620 \\times 40 = 784800\\,\\text{N} = 784.8\\,\\text{kN}$."
+        ],
+        "result": "$F = 784.8\\,\\text{kN}$."
+      },
+      "checks": [
+        {
+          "question": "A 10 m by 4.0 m wall with centroid 2.0 m down carries how many kN? Give one decimal.",
+          "answer": 784.8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What point below the centroid marks the true line of action of hydrostatic force?",
+          "answer": [
+            "center of pressure",
+            "centre of pressure"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: loading the wall",
+        "description": "Deepen the water and widen the wall scale to feel the centroid force and its low line of action.",
+        "config": {
+          "mode": "pipe"
+        },
+        "sliders": [
+          {
+            "key": "depth",
+            "label": "Water depth",
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "value": 4,
+            "unit": "m"
+          },
+          {
+            "key": "areaRatio",
+            "label": "Wall area scale",
+            "min": 0.2,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Layered and Connected Fluids",
+      "paragraphs": [
+        "When immiscible fluids stack, each layer adds its own $\\rho g h$ contribution, so pressure at the bottom sums every layer above the point. Oil floating on water presses with both columns, and the interface between them is exactly where the two pressure profiles meet. Oceanographers stack dozens of such layers to model thermoclines, where warm light water rides over cold dense abyss.",
+        "In a connected U-tube, the same horizontal level inside one continuous fluid shares one pressure, which fixes the height ratio of different fluids as $\\rho_1 h_1 = \\rho_2 h_2$. Oil $0.30\\,\\text{m}$ tall at $800\\,\\text{kg/m}^3$ balances a water column of only $0.24\\,\\text{m}$, because lighter fluid needs more height for equal weight. This balance is the operating principle of every differential manometer.",
+        "Locks, siphons, and artesian wells all exploit connected-fluid levels seeking a common surface. Opening a lock gate between different levels drives flow until both sides match, while a siphon sustains flow over a hump once primed. Reading interface heights therefore reveals unknown densities directly, a staple of laboratory density measurement."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - U-tube balance",
+        "tex": "$$\\rho_1 h_1 = \\rho_2 h_2$$",
+        "note": "rho1 and rho2 are the two fluid densities and h1 and h2 their column heights above the interface at equal pressure."
+      },
+      "figure": {
+        "caption": "Oil floating on water in a U-tube with unequal column heights satisfying equal interface pressure."
+      },
+      "example": {
+        "title": "Oil-water U-tube",
+        "problem": "Oil ($\\rho_1 = 800\\,\\text{kg/m}^3$) stands $0.30\\,\\text{m}$ above the interface. Find the balancing water ($\\rho_2 = 1000\\,\\text{kg/m}^3$) height $h_2$.",
+        "steps": [
+          "Use $h_2 = \\rho_1 h_1/\\rho_2 = 800 \\times 0.30/1000$.",
+          "Multiply $800 \\times 0.30 = 240$.",
+          "Divide: $240/1000 = 0.24\\,\\text{m}$."
+        ],
+        "result": "$h_2 = 0.24\\,\\text{m}$."
+      },
+      "checks": [
+        {
+          "question": "Oil 800 kg/m3 standing 0.30 m balances what water height in m? Give two decimals.",
+          "answer": 0.24,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What device sustains flow over a hump once primed by connected-fluid levels?",
+          "answer": [
+            "siphon"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Dams, Diving, and Design",
+      "paragraphs": [
+        "A gravity dam faces a triangular pressure load that grows from zero at the surface to $\\rho g H$ at its base, totaling $F = \\tfrac{1}{2}\\rho g w H^2$ for width $w$ and depth $H$. Doubling the reservoir depth quadruples the load, which is why dam walls thicken so aggressively downward. Hoover Dam's base, holding back about $180\\,\\text{m}$ of water, withstands roughly $1.77\\,\\text{MPa}$ at its toe.",
+        "Divers live inside the same arithmetic with their bodies as the wall: every ten metres of seawater adds another atmosphere, squeezing air spaces and dissolving nitrogen into blood. Ascent tables and dive computers schedule decompression stops so dissolved gas leaves safely instead of bubbling in joints. Gauge-aware dive computers display depth directly because each metre maps to about $10\\,\\text{kPa}$ of extra pressure.",
+        "Design answers range from thicker glass at aquarium bases to pressure-rated hatches on submersibles like those visiting the $4000\\,\\text{m}$ Titanic wreck. Safety factors multiply the computed hydrostatic load before any steel is ordered, and relief valves cap enclosed systems against thermal expansion. One linear law, applied with absolute-versus-gauge discipline, sizes them all."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - dam load",
+        "tex": "$$F = \\frac{1}{2}\\rho g w H^2$$",
+        "note": "F is the total force on a vertical dam face, rho the water density, w the dam width, and H the full reservoir depth."
+      },
+      "figure": {
+        "caption": "A thick-based dam with triangular pressure load, a diver depth gauge, and the 1.77 MPa toe pressure marked."
+      },
+      "example": {
+        "title": "Pressure at a dam toe",
+        "problem": "Find the gauge pressure at the toe of a dam holding $H = 180\\,\\text{m}$ of water with $\\rho = 1000\\,\\text{kg/m}^3$.",
+        "steps": [
+          "Use $p = \\rho g H = 1000 \\times 9.81 \\times 180$.",
+          "Multiply $1000 \\times 9.81 = 9810$, then $9810 \\times 180 = 1765800\\,\\text{Pa}$.",
+          "Convert: $1765800\\,\\text{Pa} = 1.77\\,\\text{MPa}$."
+        ],
+        "result": "$p = 1.77\\,\\text{MPa}$ gauge."
+      },
+      "checks": [
+        {
+          "question": "Water 180 m deep at a dam toe gives what gauge pressure in MPa? Give two decimals.",
+          "answer": 1.77,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What scheduled stops let dissolved nitrogen leave a diver's blood safely?",
+          "answer": [
+            "decompression stops",
+            "decompression"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: sizing the dam",
+        "description": "Raise the reservoir depth and density to feel the toe pressure and total load soar.",
+        "config": {
+          "mode": "pipe"
+        },
+        "sliders": [
+          {
+            "key": "depth",
+            "label": "Reservoir depth",
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "value": 8,
+            "unit": "m"
+          },
+          {
+            "key": "density",
+            "label": "Water density",
+            "min": 500,
+            "max": 2000,
+            "step": 10,
+            "value": 1000,
+            "unit": "kg/m3"
+          }
         ]
       }
     }

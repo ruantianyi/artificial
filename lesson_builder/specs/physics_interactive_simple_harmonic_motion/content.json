@@ -1,0 +1,481 @@
+{
+  "slug": "physics_interactive_simple_harmonic_motion",
+  "title": "Simple Harmonic Motion and Resonance",
+  "subtitle": "Master springs, pendulums, energy exchange, damping, and resonance so you can predict and control any vibrating system.",
+  "heroLead": "The Rhythm of",
+  "overview": "From playground swings to quartz clocks, this lesson builds oscillation fluency step by step. You will model springs and pendulums, track energy, tame damping, and harness resonance like a working vibration engineer.",
+  "sim": {
+    "type": "oscillator",
+    "title": "Spring-Mass Oscillator Lab",
+    "description": "Stretch the amplitude and tune the frequency and damping to explore oscillation.",
+    "config": {
+      "mode": "spring"
+    },
+    "sliders": [
+      {
+        "key": "amplitude",
+        "label": "Amplitude",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "value": 1,
+        "unit": "m"
+      },
+      {
+        "key": "frequency",
+        "label": "Frequency",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.05,
+        "value": 0.5,
+        "unit": "Hz"
+      },
+      {
+        "key": "damping",
+        "label": "Damping",
+        "min": 0,
+        "max": 0.5,
+        "step": 0.01,
+        "value": 0.05,
+        "unit": ""
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Restoring Forces and Hooke's Law",
+      "paragraphs": [
+        "A <strong>restoring force</strong> always points back toward an equilibrium position and grows with displacement, which is the defining ingredient of oscillation. A mass on a spring obeys <strong>Hooke's law</strong>, $F = -kx$, where $k$ is the spring constant and the minus sign guarantees the force opposes the stretch. Pull the mass aside and release it, and this force accelerates it home, overshooting through inertia so the cycle repeats indefinitely without friction.",
+        "Stiffness sets the tempo of the motion: a stiff spring with large $k$ snaps back violently while a soft spring responds lazily to the same stretch. The same linear rule appears in bent rulers, compressed air, twisted wires, and even interatomic bonds for small vibrations. Engineers exploit this linearity because it makes the motion predictable, sinusoidal, and independent of how far the system was initially displaced from rest.",
+        "Combining Hooke's law with Newton's second law gives the equation of motion $m\\ddot{x} = -kx$, whose solutions are pure sine waves. The angular frequency emerges as $\\omega = \\sqrt{k/m}$, so heavy masses lumber and stiff springs hustle. This single differential equation governs playground swings at small angles, tuning forks, and quartz crystals, which is why one analysis unlocks an enormous family of vibrating systems."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 Hooke's law",
+        "tex": "$$F = -kx$$",
+        "note": "F is the restoring force in newtons, k the spring constant in N/m, and x the displacement from equilibrium; the minus sign directs the force back toward x = 0."
+      },
+      "figure": {
+        "caption": "A mass on a horizontal spring showing displacement, restoring-force arrows, and the linear force-versus-stretch graph."
+      },
+      "example": {
+        "title": "Spring force at full stretch",
+        "problem": "A $0.40\\,\\text{kg}$ mass stretches a spring $0.12\\,\\text{m}$ past equilibrium. The spring constant is $k = 60\\,\\text{N/m}$. Find the restoring force.",
+        "steps": [
+          "The displacement from equilibrium is $x = 0.12\\,\\text{m}$.",
+          "Hooke's law gives $F = -kx = -(60)(0.12) = -7.2\\,\\text{N}$.",
+          "The magnitude is $7.2\\,\\text{N}$ directed back toward equilibrium."
+        ],
+        "result": "$F = 7.2\\,\\text{N}$ toward equilibrium."
+      },
+      "checks": [
+        {
+          "question": "A spring with k = 200 N/m is stretched 0.05 m. What is the magnitude of the restoring force in newtons?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word name describes a force that always points back toward equilibrium?",
+          "answer": [
+            "restoring force"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Describing Simple Harmonic Motion",
+      "paragraphs": [
+        "<strong>Simple harmonic motion</strong> is sinusoidal motion $x(t) = A\\cos(\\omega t + \\phi)$ built from three numbers: <strong>amplitude</strong> $A$, <strong>angular frequency</strong> $\\omega$, and <strong>phase</strong> $\\phi$. The amplitude is the maximum excursion from equilibrium, the frequency counts cycles per second, and the phase records where in the cycle the motion began. Together they fix the position at every instant, past and future.",
+        "The ordinary frequency $f$ and the period $T$ are linked by $f = 1/T$ and $\\omega = 2\\pi f$, so measuring the time for ten swings and dividing gives the frequency directly. Velocity leads displacement by a quarter cycle, reaching its maximum $v_{max} = A\\omega$ exactly as the mass crosses equilibrium. Acceleration opposes displacement with peak $a_{max} = A\\omega^2$ at the turning points, where the mass momentarily stops before heading home.",
+        "Phase differences decide whether two oscillators march together or cancel each other out in superposition. A phase of $\\pi$ radians means one mass moves left while the other moves right, halving or doubling combined effects in coupled devices. Reading $A$, $T$, and $\\phi$ off a position graph is therefore the core laboratory skill: peak height gives amplitude, peak spacing gives period, and the intercept reveals the starting phase."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 sinusoidal motion",
+        "tex": "$$x(t) = A\\cos(\\omega t + \\phi)$$",
+        "note": "x(t) is displacement at time t, A the amplitude, omega = 2 pi f the angular frequency, and phi the phase constant in radians."
+      },
+      "figure": {
+        "caption": "A sinusoidal position-versus-time trace marking amplitude, period, and phase shift with velocity and acceleration arrows."
+      },
+      "example": {
+        "title": "Reading an oscillation",
+        "problem": "A glider on an air track moves as $x(t) = 0.08\\cos(4\\pi t)$ with $x$ in meters. Find the amplitude, frequency, and maximum speed.",
+        "steps": [
+          "Amplitude is the prefactor: $A = 0.08\\,\\text{m}$.",
+          "Angular frequency $\\omega = 4\\pi\\,\\text{rad/s}$, so $f = \\omega/2\\pi = 2.0\\,\\text{Hz}$.",
+          "Maximum speed is $v_{max} = A\\omega = (0.08)(4\\pi) = 1.01\\,\\text{m/s}$."
+        ],
+        "result": "$A = 0.08\\,\\text{m}$, $f = 2.0\\,\\text{Hz}$, $v_{max} = 1.01\\,\\text{m/s}$."
+      },
+      "checks": [
+        {
+          "question": "An oscillator has amplitude 0.25 m and angular frequency 6 rad/s. What is its maximum speed in m/s?",
+          "answer": 1.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What term names the maximum displacement from equilibrium in an oscillation?",
+          "answer": [
+            "amplitude"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: amplitude versus frequency",
+        "description": "Change the drive amplitude and frequency to see how the response grows.",
+        "config": {
+          "mode": "spring"
+        },
+        "sliders": [
+          {
+            "key": "amplitude",
+            "label": "Amplitude",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "frequency",
+            "label": "Frequency",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "Hz"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Energy in Harmonic Oscillators",
+      "paragraphs": [
+        "Energy sloshes continuously between kinetic and <strong>elastic potential energy</strong> $U = \\tfrac{1}{2}kx^2$ while the total stays constant without damping. At the turning points the mass pauses so all energy is stored in the spring; at equilibrium the spring is relaxed and all energy is motion. This tireless exchange is frictionless bookkeeping: every joule lost by one reservoir appears in the other at each instant.",
+        "The total mechanical energy depends only on amplitude, $E = \\tfrac{1}{2}kA^2$, which explains why louder sounds and brighter vibrations always cost disproportionately more energy. Doubling the amplitude quadruples the stored energy, so a swing pushed twice as high demands four times the work. Damping bleeds this reservoir as heat, shrinking the amplitude exponentially while the frequency barely changes for light damping.",
+        "Energy graphs reveal turning points without solving any equation: draw the horizontal total-energy line across the parabolic potential well and the crossings mark where motion stops. Velocities at any position follow from the leftover gap $K = E - U(x)$, a shortcut that sidesteps calculus entirely. Roller-coaster hills, molecular bonds, and trapped ions all surrender their speeds to this one subtraction trick."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 oscillator energy",
+        "tex": "$$E = \\tfrac{1}{2}kA^2 = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}kx^2$$",
+        "note": "E is total mechanical energy, k the spring constant, A the amplitude, m the mass, v the speed, and x the displacement."
+      },
+      "figure": {
+        "caption": "Energy bar charts and the parabolic potential well with the total-energy line marking the turning points."
+      },
+      "example": {
+        "title": "Energy of a vibrating mass",
+        "problem": "A $0.50\\,\\text{kg}$ mass on a $k = 80\\,\\text{N/m}$ spring oscillates with amplitude $0.10\\,\\text{m}$. Find the total energy and the speed at equilibrium.",
+        "steps": [
+          "Total energy: $E = \\tfrac{1}{2}kA^2 = 0.5(80)(0.10)^2 = 0.40\\,\\text{J}$.",
+          "At equilibrium all energy is kinetic: $\\tfrac{1}{2}mv^2 = 0.40\\,\\text{J}$.",
+          "Solving gives $v = \\sqrt{2(0.40)/0.50} = 1.26\\,\\text{m/s}$."
+        ],
+        "result": "$E = 0.40\\,\\text{J}$ and $v_{max} = 1.26\\,\\text{m/s}$."
+      },
+      "checks": [
+        {
+          "question": "A spring with k = 50 N/m oscillates with amplitude 0.20 m. What is the total mechanical energy in joules?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "At which position is all the oscillator energy kinetic: equilibrium or turning point?",
+          "answer": [
+            "equilibrium"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Pendulums: Gravity as a Spring",
+      "paragraphs": [
+        "A <strong>simple pendulum</strong> borrows gravity to make its own restoring torque, $\\tau = -mgL\\sin\\theta$, which straightens into Hooke-like form for small angles. With $\\sin\\theta \\approx \\theta$ below about $15^\\circ$, the bob obeys the same mathematics as a mass on a spring. Clockmakers cherish this limit because the swing period stops depending on how wide the clock was wound.",
+        "The small-angle period $T = 2\\pi\\sqrt{L/g}$ depends only on length and gravity, never on the bob mass or amplitude. A one-meter pendulum ticks roughly two seconds per round trip, and shortening the string to a quarter length halves the period. Prospectors once timed pendulums to map $g$ itself, turning a playground swing into a gravimeter sensitive to buried ore.",
+        "Real pendulums drift from the ideal as arcs widen: the true period grows by a few percent at $30^\\circ$ and circular motion eventually replaces oscillation for full loops. Air drag and pivot friction add slow exponential decay, which escapements in clocks top up each tick. Physical pendulums generalize the rule with $T = 2\\pi\\sqrt{I/mgd}$, letting gymnasts and metronomes tune their swing through mass distribution rather than string length."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 pendulum period",
+        "tex": "$$T = 2\\pi\\sqrt{\\tfrac{L}{g}}$$",
+        "note": "T is the small-angle period, L the string length in meters, and g = 9.81 m/s^2; valid for amplitudes below about 15 degrees."
+      },
+      "figure": {
+        "caption": "A swinging pendulum with arc, angle labels, restoring-torque arrow, and a period-versus-length curve."
+      },
+      "example": {
+        "title": "Timing a pendulum clock",
+        "problem": "A clock pendulum has length $L = 0.994\\,\\text{m}$. Estimate its full period with $g = 9.81\\,\\text{m/s}^2$.",
+        "steps": [
+          "Insert values: $T = 2\\pi\\sqrt{0.994/9.81}$.",
+          "The ratio is $0.1013$, whose square root is $0.318$.",
+          "Multiplying by $2\\pi$ gives $T = 2.00\\,\\text{s}$."
+        ],
+        "result": "$T = 2.00\\,\\text{s}$, the classic seconds pendulum."
+      },
+      "checks": [
+        {
+          "question": "A simple pendulum has length 0.25 m. Using g = 9.81 m/s^2, what is its period in seconds to two decimals?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "For small angles, pendulum period depends on length and what field strength g, whose word names it?",
+          "answer": [
+            "gravity"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: pendulum length tuning",
+        "description": "Lengthen or damp the pendulum and watch the period change.",
+        "config": {
+          "mode": "pendulum"
+        },
+        "sliders": [
+          {
+            "key": "length",
+            "label": "Length",
+            "min": 0.2,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "damping",
+            "label": "Damping",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Damped Oscillations",
+      "paragraphs": [
+        "<strong>Damping</strong> drains oscillation energy through friction, air resistance, or electromagnetic braking, wrapping the sine wave in a decaying exponential envelope. Light damping preserves nearly the original frequency while the amplitude falls as $A(t) = A_0 e^{-bt/2m}$, so a tuning fork rings for seconds with a slowly fading voice. Engineers read the decay rate straight from the envelope: narrow resonances ring long and wide ones die fast.",
+        "Three damping regimes tell completely different stories for the same spring and mass. <strong>Underdamped</strong> systems overshoot repeatedly with shrinking swings, <strong>critically damped</strong> systems return to rest in the shortest possible time without overshooting, and <strong>overdamped</strong> systems creep home sluggishly. Car suspensions target near-critical damping so wheels track bumps without bouncing passengers like yo-yos.",
+        "The <strong>quality factor</strong> $Q = \\omega_0 m/b$ counts roughly how many radians of oscillation survive before energy fades significantly. Quartz watches boast $Q$ near one hundred thousand, losing almost nothing per tick, while a door closer has $Q$ below one and never oscillates at all. Choosing $Q$ is therefore choosing personality: instruments demand high $Q$ for purity, and safety hardware demands low $Q$ for obedience."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 damped envelope",
+        "tex": "$$A(t) = A_0 e^{-bt/2m}$$",
+        "note": "A(t) is the decaying amplitude, A0 the starting amplitude, b the damping coefficient, m the mass, and t the elapsed time."
+      },
+      "figure": {
+        "caption": "Three decay envelopes comparing underdamped ringing, critical return, and overdamped creep on shared axes."
+      },
+      "example": {
+        "title": "Fading tuning fork",
+        "problem": "A fork starts with amplitude $A_0 = 2.0\\,\\text{mm}$ and $b/2m = 0.10\\,\\text{s}^{-1}$. Find the amplitude after $5.0\\,\\text{s}$.",
+        "steps": [
+          "Apply the envelope: $A = 2.0\\,e^{-0.10 \\times 5.0}$.",
+          "The exponent is $-0.50$, and $e^{-0.50} = 0.607$.",
+          "Multiplying gives $A = 1.21\\,\\text{mm}$."
+        ],
+        "result": "$A = 1.21\\,\\text{mm}$ after five seconds."
+      },
+      "checks": [
+        {
+          "question": "Amplitude envelope A0 e^(-0.2 t) starts at 5.0 mm. What is the amplitude at t = 5 s in mm to two decimals?",
+          "answer": 1.84,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What regime returns to equilibrium fastest without overshooting?",
+          "answer": [
+            "critical",
+            "critically damped",
+            "critical damping"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Forced Oscillations and Resonance",
+      "paragraphs": [
+        "A <strong>driven oscillator</strong> subjected to a periodic push $F_0\\cos(\\omega_d t)$ eventually vibrates at the driving frequency rather than its own. After transients die out, the steady amplitude depends sharply on how close the driver sits to the natural frequency $\\omega_0$. Push a swing at its own rhythm and tiny shoves accumulate into soaring arcs; push randomly and the efforts cancel into jitter.",
+        "<strong>Resonance</strong> is the dramatic amplitude peak when $\\omega_d \\approx \\omega_0$, limited only by damping through $A_{max} \\approx F_0/(b\\omega_0)$. Opera singers shatter glasses, bridges fell to marching feet, and MRI machines flip atomic spins using this selective amplification. Damping widens and lowers the peak, which is why shock absorbers and building dampers deliberately spoil resonance before it can destroy.",
+        "Phase tells the deeper story: below resonance the mass follows the push, at resonance it lags by a quarter cycle to absorb maximum power, and far above it moves opposite the push. Radio tuners exploit this selectivity by placing a sharp resonance exactly at the desired station frequency. Designing with resonance therefore means choosing deliberately: sharpen it to detect faint signals or flatten it to survive earthquakes and potholes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 resonance amplitude",
+        "tex": "$$A_{max} = \\frac{F_0}{b\\omega_0}$$",
+        "note": "Amax is the steady amplitude at resonance, F0 the driving-force amplitude, b the damping coefficient, and omega0 the natural frequency."
+      },
+      "figure": {
+        "caption": "Resonance response curves for light, medium, and heavy damping with the peak at the natural frequency."
+      },
+      "example": {
+        "title": "Resonant swing",
+        "problem": "A child on a swing feels pushes of $F_0 = 12\\,\\text{N}$ near resonance with $b = 8.0\\,\\text{kg/s}$ and $\\omega_0 = 3.0\\,\\text{rad/s}$. Estimate the steady amplitude.",
+        "steps": [
+          "Apply $A_{max} = F_0/(b\\omega_0)$.",
+          "The denominator is $(8.0)(3.0) = 24$.",
+          "Dividing gives $A_{max} = 12/24 = 0.50\\,\\text{m}$."
+        ],
+        "result": "$A_{max} = 0.50\\,\\text{m}$ at resonance."
+      },
+      "checks": [
+        {
+          "question": "At resonance F0 = 20 N, b = 5 kg/s, omega0 = 4 rad/s. What is the steady amplitude in meters?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What single word names the large response when driving frequency matches natural frequency?",
+          "answer": [
+            "resonance"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: hunting resonance",
+        "description": "Sweep the drive frequency across resonance and watch amplitude peak.",
+        "config": {
+          "mode": "energy"
+        },
+        "sliders": [
+          {
+            "key": "frequency",
+            "label": "Drive freq.",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "Hz"
+          },
+          {
+            "key": "damping",
+            "label": "Damping",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Coupled Oscillators and Normal Modes",
+      "paragraphs": [
+        "<strong>Coupled oscillators</strong> trade energy back and forth through a shared spring, wall, or air column, creating beats that slowly migrate motion from one mass to the other. Two identical pendulums joined by a weak spring alternate between swinging together and swinging oppositely, with the energy sloshing completely across every dozen cycles. This conversation between equals underlies sympathetic vibration in pianos and energy hopping in molecules.",
+        "Every coupled system owns <strong>normal modes</strong>: special patterns in which all parts move sinusoidally at one shared frequency. The symmetric mode has the masses moving in step at lower frequency, while the antisymmetric mode has them opposing at higher frequency because the coupling spring stretches twice as hard. Any complicated jiggle is just a sum of these modes, so finding them reduces chaos to a short playlist of pure tones.",
+        "Modern physics runs on normal modes: infrared spectra read molecular bond modes, phonons carry heat as lattice modes, and laser cavities select single optical modes. Detuning the masses or stiffening the coupling shifts the mode frequencies apart, a trick used to isolate vibrations in buildings and instruments. Once you can decompose coupled motion into modes, you can predict, silence, or amplify any vibration on demand."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 coupled mode splitting",
+        "tex": "$$\\omega_{\\pm}^2 = \\omega_0^2 \\pm \\tfrac{k_c}{m}$$",
+        "note": "omega_pm are the two normal-mode frequencies, omega0 the single-oscillator frequency, kc the coupling spring constant, and m each mass."
+      },
+      "figure": {
+        "caption": "Two coupled masses with symmetric and antisymmetric mode shapes drawn as displacement arrows and mode frequencies."
+      },
+      "example": {
+        "title": "Splitting two pendulums",
+        "problem": "Two $1.0\\,\\text{kg}$ masses each with $\\omega_0 = 4.0\\,\\text{rad/s}$ are joined by $k_c = 6.0\\,\\text{N/m}$. Find the higher mode frequency.",
+        "steps": [
+          "Higher mode: $\\omega_+^2 = 16 + 6/1.0 = 22$.",
+          "Taking the root gives $\\omega_+ = \\sqrt{22} = 4.69\\,\\text{rad/s}$.",
+          "The splitting above $\\omega_0$ is $0.69\\,\\text{rad/s}$."
+        ],
+        "result": "$\\omega_+ = 4.69\\,\\text{rad/s}$."
+      },
+      "checks": [
+        {
+          "question": "Two modes sit at 5 Hz and 7 Hz. What is the beat frequency in Hz at which energy swaps?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word term names the special patterns where all parts oscillate at one shared frequency?",
+          "answer": [
+            "normal modes",
+            "normal mode"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Oscillation Problem-Solving Strategy",
+      "paragraphs": [
+        "Master solvers start every vibration problem by naming the equilibrium and the coordinate that measures departure from it. Drawing free-body diagrams at a displaced position exposes the restoring agent, whether spring, gravity component, or buoyancy. Writing $F_{net} = ma$ along that coordinate and linearizing for small displacements reveals $k_{eff}$ and $m_{eff}$, from which $\\omega = \\sqrt{k_{eff}/m_{eff}}$ drops out immediately.",
+        "Energy and dimensional checks catch errors before they propagate into resonance or pendulum calculations. Total energy $E = \\tfrac{1}{2}kA^2$ must match the stated amplitude, units must resolve to hertz for frequencies, and limiting cases such as $k \\to 0$ must give $\\omega \\to 0$. Sketching the expected sine wave with labeled amplitude and period turns abstract algebra into a picture the eye can audit.",
+        "Finally, classify the regime: free or driven, damped or ideal, linear or large-angle. Free ideal motion uses the SHO sinusoid, damped motion wraps it in an exponential, driven motion answers at the driver frequency, and large angles demand numerical or elliptic corrections. Naming the regime selects the right formula on the first try, which is the professional habit this chapter drills with mixed review problems."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \\u00b7 universal oscillator",
+        "tex": "$$\\omega = \\sqrt{\\tfrac{k_{eff}}{m_{eff}}}$$",
+        "note": "omega is the small-oscillation frequency, keff the effective stiffness from linearizing the restoring force, and meff the effective moving mass."
+      },
+      "figure": {
+        "caption": "A five-step problem-solving flowchart from equilibrium sketch to regime check with a worked sine-wave sketch."
+      },
+      "example": {
+        "title": "Floating buoy frequency",
+        "problem": "A $20\\,\\text{kg}$ cylindrical buoy of cross-section $0.10\\,\\text{m}^2$ bobs in seawater ($\\rho = 1025\\,\\text{kg/m}^3$). Find its bobbing frequency.",
+        "steps": [
+          "Buoyancy gives $k_{eff} = \\rho g A = (1025)(9.81)(0.10) = 1006\\,\\text{N/m}$.",
+          "$\\omega = \\sqrt{1006/20} = \\sqrt{50.3} = 7.09\\,\\text{rad/s}$.",
+          "$f = \\omega/2\\pi = 1.13\\,\\text{Hz}$."
+        ],
+        "result": "$f = 1.13\\,\\text{Hz}$."
+      },
+      "checks": [
+        {
+          "question": "A system has keff = 180 N/m and meff = 5 kg. What is omega in rad/s?",
+          "answer": 6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What quantity must you linearize to find keff: force, energy, or charge?",
+          "answer": [
+            "force"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: design your oscillator",
+        "description": "Tune stiffness and damping to hit a target frequency cleanly.",
+        "config": {
+          "mode": "spring"
+        },
+        "sliders": [
+          {
+            "key": "amplitude",
+            "label": "Amplitude",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "damping",
+            "label": "Damping",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,222 +1,487 @@
 {
   "slug": "roche_limit_rings",
   "title": "Roche Limit & Planetary Rings",
-  "subtitle": "Master tidal disruption, the Roche limit, and ring physics, from shattered comets to shepherd moons and the resonant gaps of Saturn.",
-  "heroLead": "Tides That Shatter",
-  "overview": "Why do some moons survive while others shred into rings? This lesson derives the Roche limit from tidal forces, follows debris from disruption to flat rings, and explains shepherd moons, gaps, and resonances, using Saturn's rings as the great natural laboratory.",
+  "subtitle": "Learn how tides can tear a moon apart, derive the Roche limit, and explore how rings form, spread, and survive under shepherd moons and resonances.",
+  "heroLead": "At the Edge of",
+  "overview": "When a moon drifts too close to its planet, tides can shatter it into a ring. This lesson derives the Roche limit for rigid and fluid bodies, models ring particle dynamics, and shows how shepherd moons and resonances sculpt narrow rings, from Saturn’s bands to distant exoplanet systems.",
   "sim": {
     "type": "orbit",
-    "title": "Roche Lab: Orbits Near the Disruption Zone",
-    "description": "Raise the planet's mass or lower the orbit's altitude to push a moon toward tidal disruption, and vary eccentricity to see how close passes stress it.",
-    "config": { "mode": "orbit" },
+    "title": "Roche Zone Explorer: shred or survive",
+    "description": "Raise a moon’s orbit or change the planet’s mass and watch tides decide between a moon and a ring.",
+    "config": {
+      "mode": "orbit"
+    },
     "sliders": [
-      { "key": "centralMass", "label": "Planet mass", "min": 1, "max": 300, "step": 1, "value": 95.2, "unit": "Earth masses" },
-      { "key": "altitude", "label": "Orbital altitude", "min": 60000, "max": 300000, "step": 2000, "value": 140000, "unit": "km" },
-      { "key": "eccentricity", "label": "Eccentricity (e)", "min": 0, "max": 0.8, "step": 0.05, "value": 0.2 }
+      {
+        "key": "altitude",
+        "label": "Moon distance",
+        "min": 70000,
+        "max": 300000,
+        "step": 1000,
+        "value": 140000,
+        "unit": "km"
+      },
+      {
+        "key": "eccentricity",
+        "label": "Orbit eccentricity",
+        "min": 0,
+        "max": 0.5,
+        "step": 0.01,
+        "value": 0.05,
+        "unit": ""
+      },
+      {
+        "key": "centralMass",
+        "label": "Planet mass",
+        "min": 1,
+        "max": 300,
+        "step": 1,
+        "value": 95,
+        "unit": "Earth masses"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Tides as Differential Gravity",
+      "title": "Tides: Gravity With a Gradient",
       "paragraphs": [
-        "Gravity weakens with distance, so the near side of a moon feels a stronger pull toward its planet than the far side does. The difference between these pulls, rather than the overall pull, is what stretches the moon along the line joining the two bodies. This stretching effect is the <strong>tidal force</strong>, and it grows with the moon's radius while falling off as the inverse cube of the orbital distance. Because the whole moon orbits freely, only this differential part can deform it.",
-        "A fluid moon responds by bulging on both the near and far sides, forming two symmetric <strong>tidal bulges</strong> aligned with the planet. The near bulge arises because that material is pulled harder than the center, while the far bulge arises because the center is pulled harder than that material, leaving it effectively behind. For a synchronously rotating moon these bulges stay fixed in the body frame, but any lag from friction drags them slightly off the line of centers. That misalignment is the origin of tidal torques, which spin moons down into synchronous rotation and slowly push them outward.",
-        "The strength of the tidal stretching follows from the derivative of Newton's inverse-square law. At orbital distance $d$ from a planet of mass $M$, the tidal acceleration across a moon of radius $r$ is approximately $\\Delta a \\approx 2GMr/d^3$, directed outward on both the near and far faces. The $1/d^3$ dependence means tides strengthen eightfold when the distance is halved, which is why close-in moons suffer far more than distant ones. Comparing this disruptive stretching with the moon's own self-gravity, which holds it together, leads directly to the concept of the Roche limit."
+        "The same gravity that holds a moon in orbit also tries to pull it apart, because the near side of the moon feels a slightly stronger attraction than the far side. This difference, called the <strong>tidal force</strong>, stretches the moon along the line joining it to the planet and squeezes it around the middle. Earth's ocean tides are the familiar result: water piles up on both the near and far sides of our planet as it responds to the differential pull of the Moon, giving most coasts two high tides per day.",
+        "Tidal forces strengthen dramatically as a moon spirals inward, because the tidal acceleration grows as the inverse cube of distance, $a_{tidal} \\approx 2GMr/d^3$, while ordinary gravity falls only as the inverse square. Halving the orbital distance therefore makes tides eight times stronger even though gravity merely quadruples. The moon responds by raising a <strong>tidal bulge</strong> that points toward the planet, and if the moon rotates relative to that bulge, internal friction drags on the rock and converts orbital energy into heat.",
+        "Push a moon close enough and tides stop being a gentle stretching and start competing with the very forces that hold the body together: its own self-gravity and the mechanical strength of its rock or ice. When tidal stress wins that contest, the moon fractures and its fragments become a planetary ring. Saturn's dazzling bands are the great example, orbiting exactly where tides forbid a moon to exist, and the rest of this lesson turns that qualitative picture into a quantitative boundary called the <strong>Roche limit</strong>."
       ],
       "formula": {
-        "heading": "KEY RELATION · Tidal acceleration across a moon",
-        "tex": "$$\\Delta a \\approx \\frac{2GMr}{d^3}$$",
-        "note": "$M$ is the planet mass, $r$ the moon radius, $d$ the center-to-center orbital distance, and $\\Delta a$ the difference in gravitational acceleration between each face and the moon's center; valid when $r$ is much smaller than $d$."
+        "heading": "KEY RELATION · tidal acceleration",
+        "tex": "$$a_{tidal} \\approx \\frac{2GMr}{d^3}$$",
+        "note": "G is the gravitational constant, M the planet mass, r the moon radius, and d the center-to-center distance; the inverse-cube law makes tides strengthen far faster than gravity as a moon spirals inward."
       },
-      "figure": { "caption": "A moon of radius r at distance d from its planet: gravity is strongest on the near face and weakest on the far face, so the differential pull stretches the moon into two tidal bulges with tidal acceleration 2GMr/d^3." },
+      "figure": {
+        "caption": "How differential gravity stretches a moon along the planet-moon line while squeezing its middle."
+      },
       "example": {
-        "title": "The Moon's tide across Earth",
-        "problem": "The Moon ($M = 7.34\\times10^{22}\\,\\text{kg}$) orbits $d = 3.844\\times10^{8}\\,\\text{m}$ from Earth's center. Estimate the tidal acceleration across Earth ($r = 6.371\\times10^{6}\\,\\text{m}$).",
+        "title": "Tides across an icy moon",
+        "problem": "A spherical icy moon of radius $r = 1000\\,\\text{km}$ orbits Saturn ($M = 5.68\\times 10^{26}\\,\\text{kg}$) at $d = 100{,}000\\,\\text{km}$. Estimate the tidal acceleration across the moon.",
         "steps": [
-          "Cube the distance: $d^3 = (3.844\\times10^{8})^3 = 5.68\\times10^{25}\\,\\text{m}^3$, with $G = 6.674\\times10^{-11}\\,\\text{m}^3/\\text{kg}/\\text{s}^2$.",
-          "Numerator: $2GMr = 2(6.674\\times10^{-11})(7.34\\times10^{22})(6.371\\times10^{6}) = 6.24\\times10^{19}$ in SI units.",
-          "Divide: $\\Delta a = 6.24\\times10^{19}/5.68\\times10^{25} = 1.10\\times10^{-6}\\,\\text{m/s}^2$.",
-          "This is barely one part in nine million of $g = 9.81\\,\\text{m/s}^2$, yet it drives ocean tides of order one meter."
+          "Convert to SI units: $r = 1.0\\times 10^6\\,\\text{m}$ and $d = 1.0\\times 10^8\\,\\text{m}$, with $G = 6.674\\times 10^{-11}\\,\\text{m}^3\\text{kg}^{-1}\\text{s}^{-2}$.",
+          "Insert into the tidal formula: $a_{tidal} = 2(6.674\\times 10^{-11})(5.68\\times 10^{26})(1.0\\times 10^6)/(1.0\\times 10^8)^3$.",
+          "The numerator is $7.58\\times 10^{22}$ and the denominator is $1.0\\times 10^{24}$, giving $a_{tidal} \\approx 0.076\\,\\text{m/s}^2$."
         ],
-        "result": "$\\Delta a \\approx 1.1\\times10^{-6}\\,\\text{m/s}^2$ from one face of Earth to the other."
+        "result": "$a_{tidal} \\approx 0.076\\,\\text{m/s}^2$, barely one percent of Earth surface gravity."
       },
       "checks": [
-        { "question": "At orbital distance $d$ a moon feels a tidal acceleration of $2.0\\times10^{-6}\\,\\text{m/s}^2$. If it spirals in to $d/2$, what is the new tidal acceleration, in m/s²?", "answer": 0.000016, "placeholder": "Enter a number" },
-        { "question": "A synchronously rotating moon bulges on the near side only, the far side only, or both sides?", "answer": ["both", "both sides"], "placeholder": "Enter a keyword" }
+        {
+          "question": "By what factor do tidal forces grow when a moon’s orbital distance is halved?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What word describes the change of gravity between the near and far sides of a moon?",
+          "answer": [
+            "gradient",
+            "differential"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Roche Limit",
+      "title": "Deriving the Roche Limit",
       "paragraphs": [
-        "The <strong>Roche limit</strong> is the orbital distance inside which a planet's tides overwhelm a moon's self-gravity and tear it apart. Imagine a small moon held together only by its own gravity, with no material strength: on its planet-facing surface, tidal stretching pulls outward while self-gravity pulls inward. Where the two balance, loose material at the surface becomes weightless, and any closer approach lets tides win everywhere. That balance point, derived by Edouard Roche in 1848, marks the innermost distance a strengthless moon can survive.",
-        "For a fluid moon that deforms freely into the equilibrium tidal shape, the limit sits at $d \\approx 2.456\\,R_M(\\rho_M/\\rho_m)^{1/3}$, where $R_M$ and $\\rho_M$ are the planet's radius and mean density and $\\rho_m$ is the moon's density. A perfectly rigid moon resists deformation and survives closer in, down to $d \\approx 1.26\\,R_M(\\rho_M/\\rho_m)^{1/3}$. Real moons fall between these bounds: large moons behave nearly as fluids over geological time, while small rubble piles gain some extra margin from friction and cohesion. Denser moons always survive closer than fluffy ones around the same planet.",
-        "The cube-root dependence on the density ratio makes the Roche limit remarkably forgiving of measurement errors. Doubling the moon's assumed density moves the limit inward by only about twenty percent, since $2^{1/3} \\approx 1.26$. Typical fluid Roche limits lie between two and three planetary radii for moons of comparable density to their planet. Saturn's main rings sit almost exactly at this boundary: their outer edge lies near the fluid Roche limit for water ice, which is strong evidence that the rings are debris that tides prevent from reassembling into a moon."
+        "Picture a small moon held together only by its own gravity, and focus on a loose boulder resting on the point nearest the planet. The planet's tidal pull tries to lift the boulder away while the moon's own gravity, $Gm/r^2$, holds it down. Equating the tidal acceleration $2GMr/d^3$ with the moon's surface gravity gives $d = r(2M/m)^{1/3}$, and replacing each mass with density times volume turns this balance into a comparison of densities scaled by the planet's radius.",
+        "A real fluid moon also deforms under tides, which strengthens the tidal grip, so the full hydrodynamic calculation raises the coefficient from about $1.7$ to $2.44$. The standard result, first derived by Edouard Roche in 1848, is $d_{Roche} \\approx 2.44\\,R_p(\\rho_p/\\rho_m)^{1/3}$: a denser planet or a fluffier moon pushes the danger zone outward. When planet and moon share the same density, the fluid limit sits at $2.44$ planetary radii from the planet's center.",
+        "Apply this to Saturn, a low-density giant of only $687\\,\\text{kg/m}^3$, and the limit for an icy moon lands near $130{,}000\\,\\text{km}$, right at the outer edge of the bright rings. Earth's Moon, by contrast, orbits at about sixty Earth radii, far beyond our planet's Roche limit of roughly $18{,}000\\,\\text{km}$, so it is perfectly safe. The formula is therefore both a demolition boundary and an explanation of where rings are allowed to live."
       ],
       "formula": {
-        "heading": "KEY RELATION · Fluid and rigid Roche limits",
-        "tex": "$$d_{\\text{fluid}} \\approx 2.456\\,R_M\\left(\\frac{\\rho_M}{\\rho_m}\\right)^{1/3},\\qquad d_{\\text{rigid}} \\approx 1.26\\,R_M\\left(\\frac{\\rho_M}{\\rho_m}\\right)^{1/3}$$",
-        "note": "$R_M$ is the planet's radius, $\\rho_M$ its mean density, and $\\rho_m$ the moon's mean density; the fluid limit applies to deformable bodies and the rigid limit to bodies with perfect material strength."
+        "heading": "KEY RELATION · fluid Roche limit",
+        "tex": "$$d_{Roche} \\approx 2.44\\,R_p\\left(\\frac{\\rho_p}{\\rho_m}\\right)^{1/3}$$",
+        "note": "R_p is the planet radius and rho_p, rho_m are planet and moon densities; valid for a strengthless fluid moon held together by gravity alone."
       },
-      "figure": { "caption": "Roche limits around Saturn in planetary radii: the rigid limit near 1.3 radii and the fluid ice limit near 2.2 radii, with the main rings filling the zone where tides forbid reassembly into a moon." },
+      "figure": {
+        "caption": "The fluid Roche limit at 2.44 planetary radii for equal densities, with Saturn and its rings to scale."
+      },
       "example": {
-        "title": "Saturn's Roche limit for ice",
-        "problem": "Saturn has radius $R_S = 60\\,268\\,\\text{km}$ and mean density $\\rho_M = 687\\,\\text{kg/m}^3$. Find the fluid Roche limit for a moon made of water ice ($\\rho_m = 900\\,\\text{kg/m}^3$).",
+        "title": "Roche limit for an icy moon of Saturn",
+        "problem": "Saturn has $R_p = 60{,}268\\,\\text{km}$ and $\\rho_p = 687\\,\\text{kg/m}^3$. Find the fluid Roche limit for an icy moon with $\\rho_m = 1000\\,\\text{kg/m}^3$.",
         "steps": [
-          "Density ratio: $\\rho_M/\\rho_m = 687/900 = 0.763$.",
-          "Cube root: $0.763^{1/3} = 0.914$.",
-          "Fluid limit: $d = 2.456(60\\,268)(0.914) = 135\\,300\\,\\text{km}$ from Saturn's center.",
-          "In planetary radii: $135\\,300/60\\,268 = 2.24\\,R_S$, matching the outer edge of the main rings near $136\\,800\\,\\text{km}$."
+          "Form the density ratio $\\rho_p/\\rho_m = 687/1000 = 0.687$ and take its cube root: $0.687^{1/3} \\approx 0.882$.",
+          "Multiply by the coefficient and radius: $2.44 \\times 60{,}268\\,\\text{km} = 147{,}054\\,\\text{km}$.",
+          "Scale by the density factor: $147{,}054 \\times 0.882 \\approx 129{,}700\\,\\text{km}$."
         ],
-        "result": "$d \\approx 1.35\\times10^{5}\\,\\text{km} \\approx 2.24\\,R_S$ from Saturn's center."
+        "result": "$d_{Roche} \\approx 1.30\\times 10^5\\,\\text{km}$, at the outer edge of Saturn’s bright rings."
       },
       "checks": [
-        { "question": "A planet has radius $70\\,000\\,\\text{km}$. What is the rigid Roche limit for a moon of equal mean density, in km?", "answer": 88200, "placeholder": "Enter a number" },
-        { "question": "Which Roche limit lies farther from the planet: the fluid limit or the rigid limit?", "answer": ["fluid", "fluid limit"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A fluid moon has exactly the same density as its planet. What is its Roche limit in planetary radii?",
+          "answer": 2.44,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which scientist’s 1848 calculation gives the Roche limit its name?",
+          "answer": [
+            "roche",
+            "edouard roche"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "orbit",
-        "title": "Mini Experiment: mass and the disruption zone",
-        "description": "Raise the planet's mass or drop the orbit's altitude to push a moon across its Roche limit.",
-        "config": { "mode": "orbit" },
+        "title": "Mini Experiment: move the danger zone",
+        "description": "Change the orbit and planet mass to see which moons cross inside the Roche limit.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "centralMass", "label": "Planet mass", "min": 1, "max": 300, "step": 1, "value": 95.2, "unit": "Earth masses" },
-          { "key": "altitude", "label": "Orbital altitude", "min": 60000, "max": 300000, "step": 2000, "value": 140000, "unit": "km" }
+          {
+            "key": "altitude",
+            "label": "Moon distance",
+            "min": 70000,
+            "max": 300000,
+            "step": 1000,
+            "value": 140000,
+            "unit": "km"
+          },
+          {
+            "key": "centralMass",
+            "label": "Planet mass",
+            "min": 1,
+            "max": 300,
+            "step": 1,
+            "value": 95,
+            "unit": "Earth masses"
+          }
         ]
       }
     },
     {
-      "title": "Tidal Disruption and the Birth of Rings",
+      "title": "Rigid Bodies Resist",
       "paragraphs": [
-        "When a moon drifts inside the Roche limit, tides stretch it beyond what self-gravity can repair. The classic demonstration came in 1992 when comet Shoemaker-Levy 9 passed within about 1.6 Jupiter radii of Jupiter's center and broke into a chain of more than twenty fragments. Friction and rotation can delay the breakup, but once the body crosses well inside the fluid limit, every additional orbit widens the cracks. The fragments separate gently at first, differing in orbital energy by only the small tidal spread across the original body.",
-        "Because each fragment keeps nearly the original orbital velocity, the debris spreads along the orbit into an elongated <strong>rubble stream</strong>. Fragments slightly closer to the planet orbit faster and pull ahead, while those slightly farther lag behind, so after many orbits the stream wraps fully around the planet. Collisions between fragments then dampen their relative motions, flattening the stream into a thin equatorial ring. This sequence from intact moon to arc to complete ring is exactly how theorists believe Saturn's rings began, whether from a shattered moon or a comet torn apart during a close encounter.",
-        "Not every ring comes from a destroyed moon, but every ring needs a source and a reason to persist. Impact ejecta knocked off small inner moons, outgassing from Enceladus, and captured cometary material all feed various planetary rings today. Inside the Roche limit, tides guarantee that such debris stays as debris: colliding particles cannot grow past roughly meter sizes before tides pull the aggregates apart. Outside the limit the same collisions build moons instead, so the boundary between rings and moons is sharp, active, and physically inevitable."
+        "Real rock is not a strengthless fluid: chemical bonds give it <strong>material strength</strong> that resists being pulled apart, and for small bodies this strength dwarfs self-gravity entirely. Repeating Roche's calculation for a perfectly rigid sphere lowers the disruption coefficient from $2.44$ to about $1.26$, so a solid, strengthless moon could survive nearly twice as close. Actual moons fall between these extremes depending on their size, fractures, and whether they are solid monoliths or loosely bound rubble piles.",
+        "Mars's moon Phobos is the famous test case. It orbits at just $9{,}376\\,\\text{km}$ from Mars's center and is spiraling inward as tides drain its orbital energy, so in roughly forty million years it will cross the rigid Roche limit near $5{,}400\\,\\text{km}$ and shred into a short-lived Martian ring. Its smaller sibling Deimos orbits much farther out and faces no such fate, which is why only Phobos is doomed.",
+        "A subtle consequence is that tiny solid objects, from boulders to space stations, survive deep inside the fluid limit because tidal stress across their small bodies is minuscule compared with molecular bonds. The Roche formulas only sentence objects large enough to be held together mainly by gravity. Strength therefore acts as a license for small moons to live where a large fluid moon would be torn apart."
       ],
       "formula": {
-        "heading": "KEY RELATION · Tidal disruption condition",
-        "tex": "$$\\frac{2GMr}{d^3} > \\frac{Gm}{r^2}\\quad\\Rightarrow\\quad\\text{disruption}$$",
-        "note": "The left side is the tidal stretching per unit mass at the moon's surface and the right side is its self-gravity; setting them equal gives the Roche scaling $d \\propto R_M(\\rho_M/\\rho_m)^{1/3}$."
+        "heading": "KEY RELATION · rigid Roche limit",
+        "tex": "$$d_{rigid} \\approx 1.26\\,R_p\\left(\\frac{\\rho_p}{\\rho_m}\\right)^{1/3}$$",
+        "note": "Same symbols as the fluid limit but with coefficient 1.26; applies to a strengthless rigid sphere, a lower bound no real moon undercuts by much."
       },
-      "figure": { "caption": "A moon crossing inside the Roche limit stretches, fractures into a fragment chain, and spreads along its orbit until collisions flatten the debris into a thin equatorial ring." },
+      "figure": {
+        "caption": "Fluid versus rigid Roche limits side by side, with Phobos spiraling toward the Martian danger zone."
+      },
       "example": {
-        "title": "A rubble asteroid meets Earth",
-        "problem": "A strengthless rubble-pile asteroid of density $\\rho_m = 2000\\,\\text{kg/m}^3$ approaches Earth ($R = 6371\\,\\text{km}$, $\\rho_M = 5515\\,\\text{kg/m}^3$) with a perigee of $15\\,000\\,\\text{km}$ from Earth's center. Does it survive?",
+        "title": "When Phobos breaks up",
+        "problem": "Mars has $R_p = 3{,}390\\,\\text{km}$ and $\\rho_p = 3{,}933\\,\\text{kg/m}^3$. Estimate the rigid Roche limit for Phobos with $\\rho_m = 1{,}900\\,\\text{kg/m}^3$ and compare with its orbit at $9{,}376\\,\\text{km}$.",
         "steps": [
-          "Density ratio: $\\rho_M/\\rho_m = 5515/2000 = 2.758$.",
-          "Cube root: $2.758^{1/3} = 1.403$, so the fluid limit is $d = 2.456(6371)(1.403) = 21\\,950\\,\\text{km}$.",
-          "Perigee $15\\,000\\,\\text{km}$ is well inside $21\\,950\\,\\text{km}$, at 0.68 of the Roche limit.",
-          "Tides exceed self-gravity by $(21\\,950/15\\,000)^3 \\approx 3.1$, so the asteroid breaks apart and its fragments spread along the orbit."
+          "Form the ratio $3933/1900 = 2.07$ and take the cube root: $2.07^{1/3} \\approx 1.274$.",
+          "Multiply: $1.26 \\times 3{,}390\\,\\text{km} = 4{,}271\\,\\text{km}$, then $4{,}271 \\times 1.274 \\approx 5{,}442\\,\\text{km}$.",
+          "Phobos at $9{,}376\\,\\text{km}$ is still outside $\\approx 5{,}400\\,\\text{km}$, but tidal decay will carry it across in tens of millions of years."
         ],
-        "result": "It disrupts: tidal stress exceeds self-gravity about threefold at closest approach."
+        "result": "$d_{rigid} \\approx 5{,}400\\,\\text{km}$ from Mars’s center, so Phobos is not yet inside the limit."
       },
       "checks": [
-        { "question": "A comet's fluid Roche limit around a planet is $120\\,000\\,\\text{km}$. It dives to $60\\,000\\,\\text{km}$. By what factor do tides exceed its self-gravity there?", "answer": 8, "placeholder": "Enter a number" },
-        { "question": "Comet Shoemaker-Levy 9 broke into fragments after a close pass by which planet?", "answer": ["jupiter"], "placeholder": "Enter a keyword" }
+        {
+          "question": "What is the numerical coefficient in the rigid-sphere Roche limit?",
+          "answer": 1.26,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What property lets small solid moons survive inside the fluid Roche limit?",
+          "answer": [
+            "strength",
+            "material strength",
+            "tensile strength"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Ring Dynamics: Shear, Collisions, and Spreading",
+      "title": "From Moon to Ring",
       "paragraphs": [
-        "A ring is not a solid band but a vast swarm of particles, each following its own Kepler orbit around the planet. Inner particles move faster than outer ones, so any radial marker painted across a ring would be sheared into a spiral within a few orbits. This <strong>Kepler shear</strong> means neighboring particles constantly overtake and collide with each other at relative speeds of millimeters to centimeters per second. Those gentle collisions are the engine of everything rings do: they dampen inclinations, circularize orbits, and keep the ring astonishingly thin.",
-        "Collisions dissipate energy but conserve total angular momentum, and that combination forces rings to spread. When two particles collide, one typically gains angular momentum and moves outward while the other loses it and moves inward. The ring therefore broadens over time, with its inner edge creeping planetward and its outer edge expanding outward. Saturn's C ring, only about ten meters thick yet 17,500 km wide, shows the endpoint of this flattening: a structure with the proportions of a sheet of paper stretched across a continent.",
-        "The same collisional physics sets the ring's vertical thickness through a balance between stirring and damping. Gravitational nudges from moons and the particles' own self-gravity pump up random motions, while inelastic collisions drain them away as heat. Orbital speed itself follows $v = \\sqrt{GM/r}$, so the shear rate is fixed by gravity alone and collisions merely decide how the particles respond to it. Narrow gaps survive only where a moon actively removes intruders, because an unguarded gap would viscously refill as spreading particles diffuse across it."
+        "When a moon crosses the Roche limit it does not vanish in a flash; it cracks, sheds boulders, and gradually comes apart into a swarm of fragments that all share nearly the original orbit. Each piece keeps almost the same orbital energy and angular momentum the parent moon had, so the debris starts life as a clump of rubble traveling together along the old path. Continued tidal kneading plus collisions grind the largest blocks down while the swarm spreads.",
+        "The spreading along the orbit is driven by <strong>Kepler shear</strong>: inner fragments orbit faster than outer ones, exactly as Kepler's third law demands, so the clump is drawn out into an arc, then a ribbon, and finally a complete ring encircling the planet. A moon that took a day per orbit becomes a ring in which neighboring particles lap each other continuously, and within a few thousand orbits the debris is smeared smoothly around the full circle.",
+        "Meanwhile collisions between particles damp out random up-and-down and in-and-out motions, flattening the swarm into an astonishingly thin sheet. Saturn's main rings are some $280{,}000\\,\\text{km}$ across yet only about ten meters thick in places, proportionally thinner than a sheet of paper the size of a football field. Disruption plus shear plus collisional flattening is the complete recipe that turns a doomed moon into a ring."
       ],
       "formula": {
-        "heading": "KEY RELATION · Circular orbital speed and period",
-        "tex": "$$v = \\sqrt{\\frac{GM}{r}},\\qquad T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$$",
-        "note": "$v$ is the circular orbital speed and $T$ the period at radius $r$ around a planet of mass $M$; inner particles orbit faster, which produces Kepler shear across the ring."
+        "heading": "KEY RELATION · Kepler orbital period",
+        "tex": "$$T = 2\\pi\\sqrt{\\frac{a^3}{GM}}$$",
+        "note": "T is the orbital period at semimajor axis a around mass M; inner ring particles have smaller a and therefore shorter periods, which drives Kepler shear."
       },
-      "figure": { "caption": "Kepler shear across Saturn's rings: inner particles race ahead of outer ones following v = sqrt(GM/r), with orbital periods of 5.8 hours at the inner C ring edge and 14.3 hours at the outer A ring edge." },
+      "figure": {
+        "caption": "Kepler shear stretching a debris clump into a full ring, with inner particles lapping the outer ones."
+      },
       "example": {
-        "title": "Lapping time across Saturn's rings",
-        "problem": "Saturn has $GM = 3.793\\times10^{16}\\,\\text{m}^3/\\text{s}^2$. Compare the orbital periods at the inner C ring edge ($r = 74\\,658\\,\\text{km}$) and the outer A ring edge ($r = 136\\,775\\,\\text{km}$).",
+        "title": "One lap inside the rings",
+        "problem": "Find the orbital period of a ring particle at $a = 100{,}000\\,\\text{km}$ from Saturn ($GM = 3.79\\times 10^{16}\\,\\text{m}^3/\\text{s}^2$).",
         "steps": [
-          "Convert to meters: $r_1 = 7.4658\\times10^{7}\\,\\text{m}$ and $r_2 = 1.36775\\times10^{8}\\,\\text{m}$.",
-          "Inner edge: $T_1 = 2\\pi\\sqrt{(7.4658\\times10^{7})^3/3.793\\times10^{16}} = 2\\pi(3312) = 20\\,810\\,\\text{s} = 5.78\\,\\text{h}$.",
-          "Outer edge: $T_2 = 2\\pi\\sqrt{(1.36775\\times10^{8})^3/3.793\\times10^{16}} = 2\\pi(8212) = 51\\,600\\,\\text{s} = 14.33\\,\\text{h}$.",
-          "Ratio $T_2/T_1 = 2.48$: the inner edge laps the outer edge nearly 2.5 times per outer orbit, so any clump shears apart within hours."
+          "Convert: $a = 1.0\\times 10^8\\,\\text{m}$, so $a^3 = 1.0\\times 10^{24}\\,\\text{m}^3$.",
+          "Divide by $GM$: $1.0\\times 10^{24}/3.79\\times 10^{16} = 2.64\\times 10^7\\,\\text{s}^2$, and take the square root to get $5{,}138\\,\\text{s}$.",
+          "Multiply by $2\\pi$: $T = 32{,}283\\,\\text{s} \\approx 8.97\\,\\text{h}$."
         ],
-        "result": "$T_{\\text{inner}} \\approx 5.8\\,\\text{h}$ and $T_{\\text{outer}} \\approx 14.3\\,\\text{h}$."
+        "result": "$T \\approx 9.0\\,\\text{h}$: inner ring particles lap the planet twice per Earth day."
       },
       "checks": [
-        { "question": "Around a planet with $GM = 4.0\\times10^{16}\\,\\text{m}^3/\\text{s}^2$, what is the circular orbital speed at $r = 1.0\\times10^{8}\\,\\text{m}$, in m/s?", "answer": 20000, "placeholder": "Enter a number" },
-        { "question": "In a planetary ring, do inner particles orbit faster or slower than outer particles?", "answer": ["faster"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A ring particle’s orbital radius doubles. By what factor does its period grow? Give two decimals.",
+          "answer": 2.83,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the name for inner debris lapping outer debris because of different orbital speeds?",
+          "answer": [
+            "shear",
+            "kepler shear",
+            "keplerian shear"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "orbit",
-        "title": "Mini Experiment: stretching orbits with eccentricity",
-        "description": "Raise the eccentricity to see how elliptical paths change close-approach distance and orbital timing.",
-        "config": { "mode": "orbit" },
+        "title": "Mini Experiment: shear a debris clump",
+        "description": "Raise the orbit eccentricity and speed to watch a moon clump stretch into a ring.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "eccentricity", "label": "Eccentricity (e)", "min": 0, "max": 0.8, "step": 0.05, "value": 0.2 },
-          { "key": "speedFactor", "label": "Speed factor", "min": 0.5, "max": 1.5, "step": 0.05, "value": 1 }
+          {
+            "key": "eccentricity",
+            "label": "Orbit eccentricity",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          },
+          {
+            "key": "speedFactor",
+            "label": "Orbital speed",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "x"
+          }
         ]
       }
     },
     {
-      "title": "Shepherd Moons and Ring Confinement",
+      "title": "Collisions, Viscosity, and Spreading",
       "paragraphs": [
-        "Some narrow rings should spread away in mere thousands of years, yet they persist for millions, because small <strong>shepherd moons</strong> orbiting just inside and outside the ring continually herd stray particles back. A particle that drifts inward is overtaken by the outer shepherd and gravitationally pulled outward, while one drifting outward is overtaken by the inner shepherd and pulled inward. Each encounter exchanges a little angular momentum between the moon and the particle. The net effect is a restoring push toward the ring's centerline that balances viscous spreading.",
-        "Saturn's narrow F ring, only about 50 km wide, is flanked by the shepherds Prometheus and Pandora, whose gravitational tugs sculpt its kinks, braids, and clumps. Uranus hosts eleven narrow rings with sharp edges, each pair of edges demanding its own unseen shepherds, several now confirmed by Voyager images. The same mechanism works in reverse inside broad rings: the moon Pan orbits within Saturn's Encke Gap and sweeps it clear, collecting stray particles while gravitational resonances push the gap edges back. Shepherding and gap-clearing are two faces of one exchange process.",
-        "The reach of a small moon is set by its <strong>Hill sphere</strong>, the bubble within which its gravity dominates over the planet's tides, with radius $r_H = a(m/3M)^{1/3}$. Particles wandering within a few Hill radii of the moon receive strong kicks and are removed from the gap region. But the cleared zone extends far beyond the Hill sphere itself, because resonances with the moon's periodic tugs organize particles into sharp edges many Hill radii away. Pan's Hill radius is under 20 km, yet the Encke Gap it maintains is 325 km wide, showing how a tiny moon leverages resonance to control a vast neighborhood."
+        "Ring particles are never left alone: they collide gently at speeds of millimeters to centimeters per second, and each bounce exchanges a little momentum between neighbors. This collective jostling acts like a fluid <strong>viscosity</strong>, transporting angular momentum outward through the ring. Because an outer orbit demands more angular momentum per unit mass, material receiving it drifts outward while material losing it sinks inward, so every broad ring slowly spreads at both edges.",
+        "Spreading creates a famous age puzzle at Saturn. An unconfined ring spreads and darkens on timescales near a hundred million years, yet Saturn's rings are massive and made of strikingly clean ice, which led Cassini scientists to argue the rings may be young. Others counter that the rings could be ancient but continuously refreshed, and weighing the evidence for young versus old rings remains one of planetary science's liveliest debates.",
+        "Collisions also sculpt the ring's texture. Self-gravity gathers particles into transient tilted streaks called <strong>self-gravity wakes</strong>, while embedded moonlets carve propeller-shaped gaps only a few kilometers wide. Stellar occultations, in which a star's light flickers as the rings pass in front, let scientists measure this fine structure at scales of tens of meters from across the solar system."
       ],
       "formula": {
-        "heading": "KEY RELATION · Hill radius of a moon",
+        "heading": "KEY RELATION · circular-orbit angular momentum",
+        "tex": "$$h = \\sqrt{GMa}$$",
+        "note": "h is the specific angular momentum of a circular orbit of radius a; a particle must gain angular momentum, supplied by collisions, to move outward."
+      },
+      "figure": {
+        "caption": "Collisional viscosity ferrying angular momentum outward so a ring spreads at both edges."
+      },
+      "example": {
+        "title": "Cost of moving outward",
+        "problem": "By what factor does the specific angular momentum of a circular orbit grow between $a_1 = 100{,}000\\,\\text{km}$ and $a_2 = 130{,}000\\,\\text{km}$?",
+        "steps": [
+          "Write both values: $h_1 = \\sqrt{GM \\times 1.0\\times 10^8}$ and $h_2 = \\sqrt{GM \\times 1.3\\times 10^8}$.",
+          "The factor $GM$ cancels in the ratio: $h_2/h_1 = \\sqrt{1.3/1.0} = \\sqrt{1.3}$.",
+          "Evaluate: $\\sqrt{1.3} \\approx 1.140$, so the outer orbit needs about fourteen percent more angular momentum."
+        ],
+        "result": "$h_2/h_1 \\approx 1.14$: collisions must supply the extra angular momentum for outward drift."
+      },
+      "checks": [
+        {
+          "question": "By what factor does circular-orbit angular momentum grow from 100,000 km to 130,000 km? Give two decimals.",
+          "answer": 1.14,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What transport property of a collisional ring drives its slow spreading?",
+          "answer": [
+            "viscosity"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Shepherd Moons and Sharp Edges",
+      "paragraphs": [
+        "Some rings are far narrower and sharper than spreading alone would allow, and they survive because small moons patrol their edges. Saturn's F ring, a ribbon barely a hundred kilometers wide, is flanked by the moons Prometheus and Pandora, whose gravity tugs stray particles back toward the ring's centerline. These guardians are called <strong>shepherd moons</strong>: each one trades angular momentum with the ring edge nearest to it, reversing the viscous spreading that would otherwise dissolve the ring.",
+        "Moons embedded inside broad rings act as sculptors rather than guards. Pan sweeps the Encke gap clear as it orbits within Saturn's A ring, and Daphnis raises vertical waves several kilometers high along the edges of the Keeler gap it maintains. Each moon dominates only within its <strong>Hill sphere</strong>, the bubble where its own gravity beats the planet's tides, so gap widths directly reveal the masses of moons too small to see clearly.",
+        "Sharp ring edges therefore encode information: measure a gap's width and you can weigh its moon. Because the Hill radius grows as the cube root of the moon's mass, even a modest moon commands a respectable bubble, and Pan's nineteen-kilometer Hill sphere keeps the entire 325-kilometer Encke gap open. Shepherding turns rings from passive debris into dynamically maintained structures balanced between spreading and confinement."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hill radius",
         "tex": "$$r_H = a\\left(\\frac{m}{3M}\\right)^{1/3}$$",
-        "note": "$a$ is the moon's orbital radius, $m$ its mass, and $M$ the planet's mass; inside $r_H$ the moon's gravity dominates over planetary tides."
+        "note": "r_H is the radius of gravitational dominance for a moon of mass m orbiting at distance a around planet mass M; gaps roughly span a few Hill radii."
       },
-      "figure": { "caption": "Shepherd moons Prometheus and Pandora confine Saturn's narrow F ring by trading angular momentum with stray particles, with Pan's 19 km Hill sphere shown inside the 325 km Encke Gap it keeps clear." },
+      "figure": {
+        "caption": "Prometheus and Pandora shepherding the narrow F ring, plus Pan holding the Encke gap open."
+      },
       "example": {
-        "title": "Pan's reach in the Encke Gap",
-        "problem": "Pan has mass $m = 4.95\\times10^{15}\\,\\text{kg}$ and orbits at $a = 133\\,584\\,\\text{km}$ from Saturn's center ($M = 5.683\\times10^{26}\\,\\text{kg}$). Find its Hill radius and compare it with the 325 km wide Encke Gap.",
+        "title": "Weighing Pan by its gap",
+        "problem": "Pan ($m = 4.95\\times 10^{15}\\,\\text{kg}$) orbits Saturn ($M = 5.68\\times 10^{26}\\,\\text{kg}$) at $a = 133{,}584\\,\\text{km}$. Estimate its Hill radius.",
         "steps": [
-          "Mass ratio: $m/3M = 4.95\\times10^{15}/1.705\\times10^{27} = 2.90\\times10^{-12}$.",
-          "Cube root: $(2.90\\times10^{-12})^{1/3} = 1.43\\times10^{-4}$.",
-          "Hill radius: $r_H = (133\\,584)(1.43\\times10^{-4}) = 19.1\\,\\text{km}$.",
-          "The 325 km gap spans about 17 Hill radii, so Pan holds it open with resonant help, not brute-force gravity alone."
+          "Form the mass ratio: $m/3M = 4.95\\times 10^{15}/(3 \\times 5.68\\times 10^{26}) = 2.90\\times 10^{-12}$.",
+          "Take the cube root: $(2.90\\times 10^{-12})^{1/3} \\approx 1.43\\times 10^{-4}$.",
+          "Multiply by the orbital distance: $133{,}584 \\times 1.43\\times 10^{-4} \\approx 19.1\\,\\text{km}$."
         ],
-        "result": "$r_H \\approx 19\\,\\text{km}$, far smaller than the 325 km gap it maintains."
+        "result": "$r_H \\approx 19\\,\\text{km}$: a moon barely 35 km across holds open a 325 km gap."
       },
       "checks": [
-        { "question": "A moon at fixed orbital radius has its mass increased by a factor of 8. Its Hill radius of $10\\,\\text{km}$ grows to what value, in km?", "answer": 20, "placeholder": "Enter a number" },
-        { "question": "Shepherd moons confine narrow rings by exchanging which conserved quantity with stray particles?", "answer": ["angular momentum"], "placeholder": "Enter a keyword" }
-      ]
+        {
+          "question": "Pan’s Hill radius rounds to how many kilometers?",
+          "answer": 19,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What are moons that confine a narrow ring called?",
+          "answer": [
+            "shepherds",
+            "shepherd moons",
+            "shepherd moon"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: shepherd a ring edge",
+        "description": "Tune the moon distance and orbit shape to see when a narrow ring stays confined.",
+        "config": {
+          "mode": "orbit"
+        },
+        "sliders": [
+          {
+            "key": "altitude",
+            "label": "Moon distance",
+            "min": 70000,
+            "max": 300000,
+            "step": 1000,
+            "value": 140000,
+            "unit": "km"
+          },
+          {
+            "key": "eccentricity",
+            "label": "Orbit eccentricity",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          }
+        ]
+      }
     },
     {
-      "title": "Resonances and the Architecture of Rings",
+      "title": "Resonances Carve and Sculpt",
       "paragraphs": [
-        "When a ring particle's orbital period forms a simple integer ratio with a moon's period, the moon's tugs pile up at the same orbital phase again and again. This <strong>orbital resonance</strong> pumps up the particle's eccentricity until collisions or ejection remove it, carving a gap at that exact radius. The Cassini Division, the dark 4,800 km lane between Saturn's B and A rings, sits at the 2:1 resonance with Mimas: particles there orbit exactly twice for each Mimas orbit. Resonance mapping turns ring gaps into precise dynamical fingerprints of unseen or distant moons.",
-        "Resonance locations follow directly from Kepler's third law, since period grows as $a^{3/2}$ with orbital radius. A particle in an $n$:$m$ inner resonance with a moon at radius $a_m$ sits at $a = a_m(m/n)^{2/3}$, interior to the moon because it orbits faster. For the 2:1 Mimas resonance this predicts a gap at $0.630\\,a_m$, matching the inner edge of the Cassini Division to within a few percent. Weaker resonances with moons such as Janus, Enceladus, and Prometheus draw dozens of fine ringlets and edges across the C ring and the outer A ring.",
-        "Not all resonances destroy: some sculpt beautiful structure without clearing gaps. At a <strong>Lindblad resonance</strong>, periodic forcing launches a spiral density wave that winds outward or inward through the ring, visible in Cassini images as evenly spaced brightness ripples. The amplitude and wavelength of these waves encode the ring's surface density, letting scientists weigh the rings by reading their waves. Together, resonances, shepherds, tides, and collisions write the full story of rings: gravity composes the architecture, and collisions print it in ice."
+        "Beyond individual moons, much of ring architecture is written by <strong>orbital resonances</strong>, locations where a particle's orbital period forms a simple ratio with a moon's period. At a 2:1 resonance a ring particle laps the lineup with the moon at the same point every second orbit, so gravitational kicks accumulate instead of averaging out. Repeated kicks pump up the particle's eccentricity until it wanders into neighboring material and is cleared away, leaving a gap.",
+        "The Cassini Division, the dark lane between Saturn's B and A rings, is the textbook case: particles there orbit exactly twice for each orbit of the moon Mimas, and the resonant pumping keeps the lane nearly empty. Resonances also launch beautiful <strong>density waves</strong>, spiral ripples that wind outward from the resonance point like grooves on a record. Their wavelengths directly measure the ring's surface density, turning waves into weighing scales.",
+        "Sharp outer edges are resonances too. The outer edge of the B ring sits exactly at the Mimas 2:1 resonance, and the outer edge of the A ring is held by the small moon Janus in a 7:6 resonance. Reading a ring system therefore means reading its resonances: every gap, edge, and wave points to the moon that made it and reveals how much material the ring contains."
       ],
       "formula": {
-        "heading": "KEY RELATION · Inner resonance radius",
-        "tex": "$$a_{\\text{res}} = a_m\\left(\\frac{m}{n}\\right)^{2/3}$$",
-        "note": "$a_m$ is the moon's orbital radius; a particle in an $n$:$m$ inner resonance completes $n$ orbits for every $m$ of the moon, derived from Kepler's $T^2 \\propto a^3$."
+        "heading": "KEY RELATION · interior resonance radius",
+        "tex": "$$a_{res} = a_{moon}\\left(\\frac{p}{p+q}\\right)^{2/3}$$",
+        "note": "For a (p+q):p interior resonance with a moon at a_moon; the 2:1 case (p=1, q=1) gives a_res about 0.63 times the moon distance."
       },
-      "figure": { "caption": "The 2:1 resonance with Mimas clears the Cassini Division at 117,000 km, shown on a radial brightness profile of the C, B, Cassini, and A ring structure with a spiral density wave." },
+      "figure": {
+        "caption": "The Mimas 2:1 resonance clearing the Cassini Division and launching a spiral density wave."
+      },
       "example": {
         "title": "Locating the Cassini Division",
-        "problem": "Mimas orbits at $a_m = 185\\,539\\,\\text{km}$ from Saturn's center. Predict the radius of its 2:1 inner resonance, where particles orbit twice per Mimas orbit.",
+        "problem": "Mimas orbits Saturn at $a_{moon} = 185{,}539\\,\\text{km}$. Where does its 2:1 interior resonance ($p=1$, $q=1$) fall?",
         "steps": [
-          "A 2:1 inner resonance means the particle's period is half the moon's period.",
-          "Kepler scaling: $a = a_m(1/2)^{2/3}$ with $(1/2)^{2/3} = 0.630$.",
-          "Multiply: $a = (185\\,539)(0.630) = 116\\,900\\,\\text{km}$.",
-          "The observed Cassini Division spans about $117\\,000$ to $122\\,000\\,\\text{km}$, so the prediction lands on its inner edge and confirms Mimas as the sculptor."
+          "Insert $p = q = 1$: the factor is $(1/2)^{2/3} = 0.5^{0.6667} \\approx 0.630$.",
+          "Multiply: $a_{res} = 185{,}539 \\times 0.630 \\approx 116{,}890\\,\\text{km}$.",
+          "This lands inside the observed Cassini Division (about $117{,}500$ to $122{,}200\\,\\text{km}$), confirming Mimas as its sculptor."
         ],
-        "result": "$a \\approx 1.17\\times10^{5}\\,\\text{km}$, the inner edge of the Cassini Division."
+        "result": "$a_{res} \\approx 117{,}000\\,\\text{km}$: resonance math predicts the Cassini Division."
       },
       "checks": [
-        { "question": "A moon orbits at $200\\,000\\,\\text{km}$. Where is its 2:1 inner resonance, in km? Use $(1/2)^{2/3} = 0.630$.", "answer": 126000, "placeholder": "Enter a number" },
-        { "question": "The Cassini Division is held open by a 2:1 resonance with which moon of Saturn?", "answer": ["mimas"], "placeholder": "Enter a keyword" }
+        {
+          "question": "An interior 2:1 resonance sits at what fraction of the moon’s distance? Give two decimals.",
+          "answer": 0.63,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What spiral pattern does a resonance launch into a ring?",
+          "answer": [
+            "density wave",
+            "spiral density wave",
+            "spiral wave"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Rings Everywhere",
+      "paragraphs": [
+        "Saturn owns the spectacular rings, but all four giant planets host them. Jupiter's rings are faint sheets of dust knocked off its small inner moons by micrometeorite impacts, constantly replenished and constantly lost. Uranus carries thirteen narrow, dark, steeply tilted rings, strikingly different ribbons that are probably rich in carbon compounds, while Neptune's arcs are incomplete ring segments herded by the moon Galatea's resonances into clumps that refuse to spread evenly.",
+        "Beyond the Sun, the giant planet candidate J1407b, nicknamed Super-Saturn, caused a months-long eclipse in 2007 best explained by a ring system some two hundred times wider than Saturn's. Astronomers hunt such <strong>exorings</strong> in transit light curves, where rings add shoulders and extra dips around a planet's shadow, and in stellar occultations, where a distant star blinks as ring edges cross it. No confirmed exoring yet rivals Saturn, but the search techniques are proven.",
+        "How Saturn got its rings remains contested. Cassini's final orbits weighed the rings and found only about half the mass of Mimas, favoring a young ring born from a shredded moon or comet within the last few hundred million years, yet the mechanism that delivered it is still debated. Meanwhile the rings are raining into Saturn along magnetic field lines and may vanish within a few hundred million years, so we may be living in the brief golden age of rings."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · transit depth",
+        "tex": "$$\\delta = \\left(\\frac{R_p}{R_*}\\right)^2$$",
+        "note": "delta is the fractional light blocked when a planet of radius R_p transits a star of radius R_*; rings enlarge the effective blocking area beyond this value."
+      },
+      "figure": {
+        "caption": "A ringed exoplanet transit light curve with ring shoulders flanking the main planetary dip."
+      },
+      "example": {
+        "title": "Dip of a Saturn twin",
+        "problem": "A Saturn-sized planet ($R_p = 60{,}268\\,\\text{km}$) transits a Sun-like star ($R_* = 696{,}000\\,\\text{km}$). What fractional transit depth does the planet’s disk alone produce?",
+        "steps": [
+          "Form the radius ratio: $60{,}268/696{,}000 \\approx 0.0866$.",
+          "Square it: $0.0866^2 \\approx 0.00750$.",
+          "Convert to percent: $0.00750 \\times 100 = 0.75\\%$. Rings would deepen and widen this dip."
+        ],
+        "result": "$\\delta \\approx 0.75\\%$: a Saturn twin blocks less than one percent of a Sun-like star’s light."
+      },
+      "checks": [
+        {
+          "question": "A Saturn-sized planet transits a Sun-like star. What is the disk-only transit depth in percent? Give two decimals.",
+          "answer": 0.75,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What technique watches a star blink behind a planet to reveal thin rings?",
+          "answer": [
+            "occultation",
+            "stellar occultation"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "orbit",
-        "title": "Mini Experiment: parking at a resonance",
-        "description": "Tune the altitude and speed factor to place a particle at a simple period ratio with an outer moon.",
-        "config": { "mode": "orbit" },
+        "title": "Mini Experiment: rings around any planet",
+        "description": "Change planet mass and orbital speed to compare ring zones across the giant planets.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "altitude", "label": "Orbital altitude", "min": 60000, "max": 300000, "step": 2000, "value": 117000, "unit": "km" },
-          { "key": "speedFactor", "label": "Speed factor", "min": 0.5, "max": 1.5, "step": 0.05, "value": 1 }
+          {
+            "key": "centralMass",
+            "label": "Planet mass",
+            "min": 1,
+            "max": 300,
+            "step": 1,
+            "value": 95,
+            "unit": "Earth masses"
+          },
+          {
+            "key": "speedFactor",
+            "label": "Orbital speed",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "x"
+          }
         ]
       }
     }

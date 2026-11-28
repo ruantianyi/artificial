@@ -1,385 +1,476 @@
 {
   "slug": "relative_motion_frames",
-  "title": "Relative Motion & Frames",
-  "subtitle": "Master velocity addition, inertial frames, river crossings, wind triangles, and projectiles seen from moving vehicles, then test every idea with interactive simulations and worked problems.",
+  "title": "Relative Motion and Frames",
+  "subtitle": "Master inertial frames, Galilean velocity addition, river crossings, wind navigation, and projectiles seen from moving frames.",
   "heroLead": "The Physics of",
-  "overview": "Learn how velocities combine when observers move relative to one another. This lesson develops Galilean velocity addition, inertial frames, river-crossing strategies, wind triangles for aircraft, and projectile motion seen from moving vehicles, with worked examples, vector diagrams, and simulations you can manipulate.",
+  "overview": "From airport walkways to river crossings and crosswind landings, this lesson trains you to transform velocities between frames. You will add velocities as vectors, aim boats across currents, correct aircraft headings for wind, and analyze projectiles from moving viewpoints.",
   "sim": {
-    "type": "projectile",
-    "title": "Launch Lab: Projectiles Between Frames",
-    "description": "Change launch speed, angle, and gravity to see how the trajectory shifts when the launch frame moves relative to the ground.",
+    "type": "vector",
+    "title": "Relative Velocity Playground",
+    "description": "Change your velocity and the current velocity, then watch the ground-frame resultant update live.",
     "config": {
-      "mode": "relative"
+      "mode": "vectors"
     },
     "sliders": [
       {
-        "key": "v0",
-        "label": "Launch speed (v₀)",
-        "min": 10,
-        "max": 50,
-        "step": 1,
-        "value": 25,
+        "key": "ax",
+        "label": "Your velocity x",
+        "min": -10,
+        "max": 10,
+        "step": 0.5,
+        "value": 4,
         "unit": "m/s"
       },
       {
-        "key": "angle",
-        "label": "Launch angle (θ)",
-        "min": 10,
-        "max": 80,
-        "step": 1,
-        "value": 45,
-        "unit": "°"
+        "key": "ay",
+        "label": "Your velocity y",
+        "min": -10,
+        "max": 10,
+        "step": 0.5,
+        "value": 3,
+        "unit": "m/s"
       },
       {
-        "key": "g",
-        "label": "Gravity (g)",
-        "min": 1.6,
-        "max": 24.8,
-        "step": 0.1,
-        "value": 9.81,
-        "unit": "m/s²"
+        "key": "bx",
+        "label": "Current velocity x",
+        "min": -6,
+        "max": 6,
+        "step": 0.5,
+        "value": 2,
+        "unit": "m/s"
       }
     ]
   },
   "chapters": [
     {
+      "title": "Frames of Reference",
+      "paragraphs": [
+        "A <strong>frame of reference</strong> is a coordinate system, real or imagined, from which you measure positions and velocities. A passenger dozing on a smooth train feels at rest in the train frame while the platform observer insists the passenger races past at $80\\,\\text{km/h}$. Neither observer is wrong, because velocity is always measured relative to a chosen frame, and physics must translate cleanly between them.",
+        "An <strong>inertial frame</strong> is one in which an object with no net force moves at constant velocity, exactly as Newton’s first law demands. Ground stations, steadily cruising ships, and coasting spacecraft are good inertial frames, while braking cars and spinning roundabouts are not. Within any inertial frame the laws of mechanics take their standard form, which is why the ground frame is the default choice for most textbook problems.",
+        "The central skill of this lesson is the <strong>velocity transformation</strong>: the velocity of an object in your frame equals its velocity in a second frame plus the velocity of that frame relative to yours. Airport walkways make this concrete, since your ground speed is your walking speed plus the belt speed. Every later chapter applies this one idea to rivers, winds, and projectiles."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Galilean velocity transformation",
+        "tex": "$$\\vec{v}_{AC} = \\vec{v}_{AB} + \\vec{v}_{BC}$$",
+        "note": "v_AC is the velocity of object A in frame C, built from A in frame B plus B relative to C; valid at everyday speeds far below light speed."
+      },
+      "figure": {
+        "caption": "Two inertial frames in relative motion, showing how one object gets different velocity arrows in each frame."
+      },
+      "example": {
+        "title": "Walkway speed",
+        "problem": "You walk at $1.5\\,\\text{m/s}$ forward on an airport walkway whose belt moves at $0.8\\,\\text{m/s}$ relative to the floor. What is your speed in the floor frame?",
+        "steps": [
+          "Label frames: you are A, belt is B, floor is C.",
+          "Add collinear velocities: $v_{AC} = v_{AB} + v_{BC} = 1.5 + 0.8$.",
+          "Sum gives $2.3\\,\\text{m/s}$ forward in the floor frame."
+        ],
+        "result": "$v = 2.3\\,\\text{m/s}$ forward relative to the floor."
+      },
+      "checks": [
+        {
+          "question": "You cycle at 6 m/s east on a ferry moving 4 m/s east. What is your eastward speed past the water?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What adjective names a frame where force-free objects keep constant velocity?",
+          "answer": [
+            "inertial"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
       "title": "Galilean Velocity Addition",
       "paragraphs": [
-        "Every velocity is measured with respect to something. When you walk along a moving train, your speed relative to the ground is not your walking speed alone; it also includes the train's motion. <strong>Galilean velocity addition</strong> combines these contributions by treating them as vectors. Choose a frame, add the object's velocity relative to that frame to the frame's velocity relative to the ground, and you obtain the ground-frame velocity; at everyday speeds the rule is exact.",
-        "The subscripts do the bookkeeping. Write $\\vec v_{P/G}$ for the velocity of the passenger relative to the ground, $\\vec v_{P/T}$ for the passenger relative to the train, and $\\vec v_{T/G}$ for the train relative to the ground. The relation is then $\\vec v_{P/G} = \\vec v_{P/T} + \\vec v_{T/G}$. Because velocities are vectors, direction matters: walking toward the front adds speeds, walking toward the rear subtracts them, and walking across the aisle produces a diagonal resultant.",
-        "The same relation works in two dimensions and can be rearranged to find any unknown. If you know two velocities you can solve for the third by vector subtraction, which is just addition of the opposite vector. This ability to move a measurement from one frame to another is the practical heart of relative motion, and it underlies river-crossing, wind-triangle, and projectile problems throughout this lesson. It fails only when speeds approach $c$."
+        "When frames move along the same line, velocities add or subtract as signed numbers in the <strong>Galilean transformation</strong>. A boat steaming at $5\\,\\text{m/s}$ upstream against a $2\\,\\text{m/s}$ current makes only $3\\,\\text{m/s}$ over the riverbed, while the same boat downstream reaches $7\\,\\text{m/s}$. Choosing a consistent positive direction and honoring signs keeps every one-dimensional problem error-free and fast.",
+        "In two dimensions the rule becomes <strong>vector addition</strong>: place the arrows tip to tail and read the resultant from start to finish. A swimmer heading due north at $2\\,\\text{m/s}$ in a river flowing east at $1.5\\,\\text{m/s}$ actually travels northeast, covering both banks simultaneously. Components add independently, so the north component fixes the crossing time while the east component fixes the downstream drift.",
+        "The order of labels matters more than students expect, so always write the subscripts as object-observer pairs. The velocity of the swimmer relative to the shore, $\\vec{v}_{SG}$, equals the swimmer relative to the water plus the water relative to the shore. Reversing any pair flips its sign, since $\\vec{v}_{AB} = -\\vec{v}_{BA}$, and that single sign is where most relative-motion mistakes begin."
       ],
       "formula": {
-        "heading": "KEY RELATION · Galilean velocity addition",
-        "tex": "$$\\vec v_{P/G} = \\vec v_{P/F} + \\vec v_{F/G}$$",
-        "note": "Here $\\vec v_{P/F}$ is the velocity of object $P$ relative to frame $F$, $\\vec v_{F/G}$ is the velocity of that frame relative to the ground, and the sum gives $P$'s ground-frame velocity; the rule holds whenever the relative speed is far below $c$."
+        "heading": "KEY RELATION · relative velocity components",
+        "tex": "$$v_{SG,x} = v_{SW,x} + v_{WG,x} \\quad v_{SG,y} = v_{SW,y} + v_{WG,y}$$",
+        "note": "Each ground-frame component is the sum of the swimmer-through-water and water-past-ground components on that axis."
       },
       "figure": {
-        "caption": "A train moves east at 25.0 m/s while a passenger walks toward the rear at 1.60 m/s relative to the train; the vector sum gives a ground-frame velocity of 23.4 m/s east."
+        "caption": "Tip-to-tail vector addition of a swimmer heading and a river current producing the diagonal ground track."
       },
       "example": {
-        "title": "Walking toward the rear of a moving train",
-        "problem": "A train moves east at $25.0\\,\\text{m/s}$ relative to the ground. A passenger walks toward the rear of the train at $1.60\\,\\text{m/s}$ relative to the train. Find the passenger's velocity relative to the ground.",
+        "title": "Swimmer resultant",
+        "problem": "A swimmer aims due north at $2.0\\,\\text{m/s}$ relative to water flowing due east at $1.5\\,\\text{m/s}$. Find the speed over the riverbed.",
         "steps": [
-          "Identify the frames: ground $G$, train $T$, and passenger $P$. Take east as the positive direction.",
-          "Write the given velocities as signed vectors: $\\vec v_{T/G}=+25.0\\,\\text{m/s}$ and $\\vec v_{P/T}=-1.60\\,\\text{m/s}$.",
-          "Apply Galilean addition: $\\vec v_{P/G}=\\vec v_{P/T}+\\vec v_{T/G}=(-1.60)+(+25.0)\\,\\text{m/s}$.",
-          "Evaluate: $\\vec v_{P/G}=+23.4\\,\\text{m/s}$, and the positive sign means eastward."
+          "Components: $v_y = 2.0$, $v_x = 1.5$ m/s.",
+          "Speed is the magnitude: $v = \\sqrt{2.0^2 + 1.5^2} = \\sqrt{6.25}$.",
+          "Hence $v = 2.5\\,\\text{m/s}$ angled east of north."
         ],
-        "result": "$\\vec v_{P/G} = 23.4\\,\\text{m/s}$ east."
+        "result": "$v = 2.5\\,\\text{m/s}$ at $\\arctan(1.5/2.0) \\approx 36.9^\\circ$ east of north."
       },
       "checks": [
         {
-          "question": "A skateboarder moves at $6.0\\,\\text{m/s}$ east while a walker moves at $2.0\\,\\text{m/s}$ east. What is the skateboarder's speed relative to the walker, in m/s?",
-          "answer": 4,
+          "question": "A plane flies north at 60 m/s through air drifting east at 80 m/s. What is its ground speed in m/s?",
+          "answer": 100,
           "placeholder": "Enter a number"
         },
         {
-          "question": "If two cars move with exactly the same velocity relative to the ground, what is their velocity relative to each other?",
+          "question": "What vector operation combines a heading arrow with a wind arrow?",
           "answer": [
-            "zero",
-            "0"
-          ],
-          "placeholder": "Enter a keyword"
-        }
-      ]
-    },
-    {
-      "title": "Inertial Frames and the Galilean Transformation",
-      "paragraphs": [
-        "An <strong>inertial frame</strong> is a reference frame in which Newton's first law holds: an object with no net force keeps a constant velocity. A lab bench at rest on the ground is inertial to excellent approximation, and so is any frame moving relative to it at constant velocity without rotation. A frame that accelerates or turns is <strong>non-inertial</strong>, and motion seen from it requires extra fictitious forces. Relative-motion calculations almost always begin by naming an inertial frame.",
-        "Positions transform simply between inertial frames. If frame $S'$ moves at constant velocity $u$ along the $x$-axis of frame $S$, and the origins coincide at $t=0$, then $x' = x - ut$ while $t'=t$. Differentiating once gives $v' = v - u$, the one-dimensional form of Galilean addition. Differentiating again gives $a'=a$: both observers measure the same acceleration, because the relative velocity is constant.",
-        "This shared acceleration is why mechanics looks the same in every inertial frame. A ball tossed straight up inside a smoothly moving train returns to the hand whether the train is at rest or cruising, and no experiment confined to the carriage can detect uniform motion. Galileo described this as being unable to tell whether a ship is moving when below deck. The equivalence breaks for light and for speeds near $c$, where special relativity replaces the Galilean rules."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Galilean coordinate transformation",
-        "tex": "$$x' = x - ut, \\qquad t' = t, \\qquad a' = a$$",
-        "note": "$u$ is the constant velocity of frame $S'$ along the $x$-axis of $S$, with origins coincident at $t=0$; $x$ and $x'$ are position coordinates, and the equal accelerations are the signature of inertial frames."
-      },
-      "figure": {
-        "caption": "Two inertial frames S and S′ whose origins are separated by ut, with a point P whose coordinates differ by exactly that distance."
-      },
-      "example": {
-        "title": "Rolling ball on a moving train",
-        "problem": "A ball rolls east at $3.0\\,\\text{m/s}$ relative to a train that moves east at $15.0\\,\\text{m/s}$ relative to the platform. At $t=0$ the ball passes the platform origin. Where is the ball relative to the platform at $t=5.0\\,\\text{s}$?",
-        "steps": [
-          "Take the platform frame $S$ and train frame $S'$, coincident at $t=0$, with $u=+15.0\\,\\text{m/s}$.",
-          "In $S'$ the ball moves at $3.0\\,\\text{m/s}$, so its train-frame position is $x' = (3.0)(5.0)=15\\,\\text{m}$.",
-          "Transform the position: $x = x' + ut = 15 + (15.0)(5.0)\\,\\text{m}$.",
-          "Evaluate: $x = 15 + 75 = 90\\,\\text{m}$ east of the platform origin."
-        ],
-        "result": "$x = 90\\,\\text{m}$ east of the origin."
-      },
-      "checks": [
-        {
-          "question": "A train moves at $12\\,\\text{m/s}$ relative to the ground. In $3.0\\,\\text{s}$, how far does a passenger standing still relative to the train move relative to the ground, in metres?",
-          "answer": 36,
-          "placeholder": "Enter a number"
-        },
-        {
-          "question": "Which type of reference frame makes Newton's first law valid without adding fictitious forces?",
-          "answer": [
-            "inertial",
-            "inertial frame",
-            "an inertial frame"
-          ],
-          "placeholder": "Enter a keyword"
-        }
-      ],
-      "miniSim": {
-        "type": "projectile",
-        "title": "Mini Experiment: same parabola, different frame",
-        "description": "Vary launch angle and speed and note that flight time and vertical drop are fixed by these values, while a constant frame velocity only shifts the parabola sideways.",
-        "config": {
-          "mode": "trajectory"
-        },
-        "sliders": [
-          {
-            "key": "angle",
-            "label": "Launch angle",
-            "min": 10,
-            "max": 80,
-            "step": 1,
-            "value": 45,
-            "unit": "°"
-          },
-          {
-            "key": "v0",
-            "label": "Launch speed",
-            "min": 10,
-            "max": 50,
-            "step": 1,
-            "value": 25,
-            "unit": "m/s"
-          }
-        ]
-      }
-    },
-    {
-      "title": "River-Crossing Problems",
-      "paragraphs": [
-        "A <strong>river-crossing problem</strong> combines two velocities: the boat's velocity relative to the water and the water's velocity relative to the bank. The boat's ground velocity is their vector sum. Choose axes with $x$ pointing downstream and $y$ pointing straight across. If the boat's heading makes an angle $\\theta$ measured from the downstream direction, its velocity relative to the water is $(v_b\\cos\\theta,\\,v_b\\sin\\theta)$, and adding the current $(v_w,0)$ gives the ground velocity.",
-        "Only the cross-stream component carries the boat between the banks, so the crossing time is $t = w/(v_b\\sin\\theta)$, where $w$ is the river width. The downstream displacement, or <strong>drift</strong>, is $d=(v_b\\cos\\theta+v_w)t$. Heading straight across maximizes the cross-stream component and therefore minimizes the crossing time, but it does not minimize drift, because the current still pushes the boat sideways during the crossing.",
-        "To land exactly opposite the starting point, the boat must aim upstream far enough that its upstream component cancels the current: $v_b\\cos\\theta=-v_w$. This straight-across strategy takes longer than the minimum-time crossing but delivers zero drift. Every variant is solved the same way: draw the velocity triangle, resolve into downstream and cross-stream components, then apply $t=w/v_y$ and $d=v_x t$."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Crossing time and drift",
-        "tex": "$$t=\\frac{w}{v_b\\sin\\theta}, \\qquad d=\\left(v_b\\cos\\theta+v_w\\right)t$$",
-        "note": "$w$ is the river width, $v_b$ the boat's speed relative to the water, $v_w$ the current speed, and $\\theta$ the heading measured from the downstream direction; the cross-stream component sets the time and the downstream component plus current sets the drift."
-      },
-      "figure": {
-        "caption": "A boat with speed 5.0 m/s aims 126.9° from downstream to cancel a 3.0 m/s current, crossing a 100 m river in 25 s with zero drift."
-      },
-      "example": {
-        "title": "Crossing straight across a flowing river",
-        "problem": "A river is $100\\,\\text{m}$ wide and flows at $3.0\\,\\text{m/s}$. A boat can move at $5.0\\,\\text{m/s}$ relative to the water. At what heading must it travel to land directly opposite its starting point, and how long does the crossing take?",
-        "steps": [
-          "Take downstream as positive $x$. Zero drift requires a vanishing ground-frame $x$-velocity: $v_b\\cos\\theta + v_w = 0$.",
-          "With $v_b=5.0\\,\\text{m/s}$ and $v_w=3.0\\,\\text{m/s}$, $\\cos\\theta=-0.60$, so $\\theta=126.9^\\circ$ from downstream, equivalently $36.9^\\circ$ upstream of the perpendicular.",
-          "The cross-stream component is $v_b\\sin\\theta=(5.0)(0.80)=4.0\\,\\text{m/s}$.",
-          "Crossing time is $t=w/v_y=100/4.0=25\\,\\text{s}$, and the downstream drift is zero by construction."
-        ],
-        "result": "$t = 25\\,\\text{s}$ with zero drift."
-      },
-      "checks": [
-        {
-          "question": "A boat moves at $4.0\\,\\text{m/s}$ relative to the water and heads straight across a $60\\,\\text{m}$ wide river with a $3.0\\,\\text{m/s}$ current. How many seconds does the crossing take?",
-          "answer": 15,
-          "placeholder": "Enter a number"
-        },
-        {
-          "question": "What name is given to the downstream shift of a boat during a river crossing?",
-          "answer": [
-            "drift",
-            "downstream drift"
-          ],
-          "placeholder": "Enter a keyword"
-        }
-      ]
-    },
-    {
-      "title": "Wind and Aircraft",
-      "paragraphs": [
-        "An aircraft moves through air that is itself moving over the ground. <strong>Airspeed</strong> is the speed relative to the air mass, while <strong>ground speed</strong> is the speed relative to the ground; the wind velocity connects them. A wind named by the direction it comes from blows toward the opposite direction, so a wind \"from the west\" moves air eastward. Confusing these two conventions is the most common error in wind-triangle problems.",
-        "The velocity triangle obeys Galilean addition: $\\vec v_{a/g}=\\vec v_{a/air}+\\vec v_{air/g}$. With a perpendicular crosswind the components are independent, so ground speed is $\\sqrt{v_{a/air}^2+v_{wind}^2}$ and the drift angle $\\phi$ satisfies $\\tan\\phi=v_{wind}/v_{a/air}$. A headwind subtracts from ground speed and lengthens the flight; a tailwind adds to it; a crosswind turns the ground track away from the heading.",
-        "Pilots invert the triangle to hold a chosen track. To fly due north while the wind blows east, the aircraft must aim somewhat west of north so that the wind carries it back onto the desired line. The same geometry explains why a bird, a cyclist, or a swimmer must angle into a cross-flow. In each case the ground velocity is the vector sum of the self-propelled velocity and the medium's velocity, and only that sum determines where the object actually goes."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Airspeed, wind, and ground velocity",
-        "tex": "$$\\vec v_{a/g}=\\vec v_{a/air}+\\vec v_{air/g}, \\qquad v_{a/g}=\\sqrt{v_{a/air}^2+v_{wind}^2}$$",
-        "note": "$\\vec v_{a/air}$ is the airspeed along the heading, $\\vec v_{air/g}$ is the wind velocity, and their vector sum is the ground velocity; the square-root form applies only when heading and wind are perpendicular."
-      },
-      "figure": {
-        "caption": "A 160 km/h northward airspeed and a 120 km/h eastward wind add to a 200 km/h ground velocity directed 36.9° east of north."
-      },
-      "example": {
-        "title": "Crosswind drift of an aircraft",
-        "problem": "An aircraft flies with an airspeed of $160\\,\\text{km/h}$ heading due north. A wind of $120\\,\\text{km/h}$ blows due east. Find the aircraft's ground speed and the direction of its ground track.",
-        "steps": [
-          "Set north as $+y$ and east as $+x$: $\\vec v_{a/air}=(0,160)$ and $\\vec v_{air/g}=(120,0)$, both in km/h.",
-          "Add components: $\\vec v_{a/g}=(120,160)\\,\\text{km/h}$.",
-          "Ground speed: $v=\\sqrt{120^2+160^2}=\\sqrt{14400+25600}=\\sqrt{40000}=200\\,\\text{km/h}$.",
-          "Track angle east of north: $\\tan\\phi=120/160=0.750$, so $\\phi=36.9^\\circ$."
-        ],
-        "result": "$v_{a/g}=200\\,\\text{km/h}$ at $36.9^\\circ$ east of north."
-      },
-      "checks": [
-        {
-          "question": "An aircraft with airspeed $300\\,\\text{km/h}$ flies due north into a $50\\,\\text{km/h}$ headwind blowing from the north. What is its ground speed in km/h?",
-          "answer": 250,
-          "placeholder": "Enter a number"
-        },
-        {
-          "question": "If the wind is reported as coming from the west, in which direction does the air mass move?",
-          "answer": [
-            "east",
-            "eastward",
-            "to the east"
+            "addition",
+            "vector addition"
           ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "vector",
-        "title": "Mini Experiment: build the wind triangle",
-        "description": "Set the eastward wind component and the northward airspeed, then watch the resultant ground velocity and drift angle grow.",
+        "title": "Mini Experiment: heading plus current",
+        "description": "Adjust your heading components against a fixed current and read the resultant track.",
         "config": {
           "mode": "vectors"
         },
         "sliders": [
           {
             "key": "ax",
-            "label": "Wind (east component)",
-            "min": -80,
-            "max": 80,
-            "step": 5,
-            "value": 40,
-            "unit": "km/h"
+            "label": "Heading vx",
+            "min": 0,
+            "max": 6,
+            "step": 0.25,
+            "value": 2,
+            "unit": "m/s"
           },
           {
             "key": "ay",
-            "label": "Airspeed (north)",
-            "min": 80,
-            "max": 260,
-            "step": 5,
-            "value": 160,
-            "unit": "km/h"
+            "label": "Heading vy",
+            "min": 0,
+            "max": 6,
+            "step": 0.25,
+            "value": 3,
+            "unit": "m/s"
           }
         ]
       }
     },
     {
-      "title": "Projectiles in Moving Frames",
+      "title": "River Crossing: Fastest Time",
       "paragraphs": [
-        "A projectile launched from a moving vehicle obeys the same physics as one launched from the ground, but the observer's frame changes the description. Horizontal and vertical motions separate: gravity controls the vertical component, while the horizontal component stays constant in any inertial frame when drag is neglected. A frame moving horizontally at constant velocity $u$ shifts every horizontal velocity by $-u$, so it changes the horizontal range without changing the flight time or the vertical motion.",
-        "With launch components $v_{0x}$ and $v_{0y}$ and $g$ directed downward, the ground-frame coordinates are $x=v_{0x}t$ and $y=v_{0y}t-\\tfrac12 gt^2$. In a frame moving at $u$ along $+x$, the same event has $x'=(v_{0x}-u)t$ and unchanged $y$. The parabola's shape in space differs, but its duration is fixed by $v_{0y}$ and the launch height. Two observers disagree about where the projectile lands and how fast it moves horizontally; they agree about when it lands.",
-        "This is <strong>Galilean relativity</strong> applied to projectiles, and it has everyday consequences. A ball dropped from the window of a car moving at constant speed keeps the car's horizontal velocity, so in the car's frame it falls straight down while in the ground frame it traces a parabola. If the car accelerates or brakes, the frames cease to be equivalent and a fictitious force appears. Air resistance also breaks the symmetry, because it depends on the projectile's velocity relative to the air, not relative to the chosen frame."
+        "The <strong>shortest-time crossing</strong> is achieved by pointing the boat’s nose straight across the river, perpendicular to the banks. Only the cross-river component of the boat’s velocity fights the width, so any upstream angling steals from that component and lengthens the trip. The current cannot change your crossing time at all; it merely slides the landing point downstream while the clock runs.",
+        "The crossing time follows the simple relation $t = W/v_{\\text{boat}}$, where $W$ is the river width and $v_{\\text{boat}}$ is the boat speed through still water. A $120\\,\\text{m}$ wide river and a $3\\,\\text{m/s}$ boat give a $40\\,\\text{s}$ crossing no matter how fiercely the current pushes. This independence of perpendicular components is the same idea that lets projectile horizontal motion ignore gravity.",
+        "The landing point then drifts downstream by $D = v_{\\text{current}}\\, t$, which grows with both current speed and crossing time. Fast boats land nearly opposite their launch; slow boats arrive far downstream despite identical headings. Rescue planners use exactly this estimate to station catch boats below a ferry line before anyone enters the water."
       ],
       "formula": {
-        "heading": "KEY RELATION · Projectile seen from a moving frame",
-        "tex": "$$y(t)=v_{0y}t-\\tfrac{1}{2}gt^2, \\qquad x'(t)=(v_{0x}-u)t$$",
-        "note": "$v_{0x}$ and $v_{0y}$ are launch components in the ground frame, $g$ is the gravitational acceleration, and $u$ is the constant horizontal velocity of the moving frame; the vertical coordinate is unaffected by $u$."
+        "heading": "KEY RELATION · shortest-time crossing",
+        "tex": "$$t_{min} = \\frac{W}{v_{boat}} \\quad\\text{and}\\quad D = v_{current}\\, t_{min}$$",
+        "note": "W is the river width, v_boat the still-water speed aimed straight across, and D the downstream drift of the landing point."
       },
       "figure": {
-        "caption": "The same horizontally thrown ball plotted in the ground frame (8.4 m range) and the cart frame (4.8 m range); the flight time is 0.60 s in both."
+        "caption": "Straight-across heading with downstream drift, marking width, heading arrow, current arrow, and landing point."
       },
       "example": {
-        "title": "A ball thrown from a moving cart",
-        "problem": "A ball is thrown horizontally at $8.0\\,\\text{m/s}$ forward relative to a cart that moves east at $6.0\\,\\text{m/s}$. The release height is $1.8\\,\\text{m}$ and $g=10\\,\\text{m/s}^2$. Find the flight time and the horizontal range in both the ground frame and the cart frame.",
+        "title": "Ferry crossing time",
+        "problem": "A ferry with still-water speed $3.0\\,\\text{m/s}$ crosses a $180\\,\\text{m}$ wide river straight across while the current runs at $2.0\\,\\text{m/s}$. Find the time and drift.",
         "steps": [
-          "Vertical motion is unaffected by the horizontal frame: $h=\\tfrac12 gt^2$ gives $t=\\sqrt{2(1.8)/10}=\\sqrt{0.36}=0.60\\,\\text{s}$.",
-          "Ground-frame horizontal velocity: $v_x=8.0+6.0=14\\,\\text{m/s}$.",
-          "Ground-frame range: $x=(14)(0.60)=8.4\\,\\text{m}$.",
-          "Cart-frame range: $x'=(8.0)(0.60)=4.8\\,\\text{m}$, smaller by $ut=(6.0)(0.60)=3.6\\,\\text{m}$."
+          "Time: $t = W/v = 180/3.0 = 60\\,\\text{s}$.",
+          "Drift: $D = 2.0 \\times 60 = 120\\,\\text{m}$ downstream.",
+          "Ground speed would be $\\sqrt{9+4} \\approx 3.61\\,\\text{m/s}$."
         ],
-        "result": "Ground range $8.4\\,\\text{m}$, cart-frame range $4.8\\,\\text{m}$, flight time $0.60\\,\\text{s}$ in both frames."
+        "result": "$t = 60\\,\\text{s}$ with $D = 120\\,\\text{m}$ downstream."
       },
       "checks": [
         {
-          "question": "A ball is thrown horizontally at $4.0\\,\\text{m/s}$ relative to a cart moving at $10\\,\\text{m/s}$. What is the ball's horizontal speed relative to the ground, in m/s?",
-          "answer": 14,
+          "question": "A 100 m wide river, boat speed 4 m/s aimed straight across. What is the crossing time in s?",
+          "answer": 25,
           "placeholder": "Enter a number"
         },
         {
-          "question": "Which velocity component is unchanged when a projectile is viewed from a frame moving horizontally at constant velocity?",
+          "question": "Does a stronger current change the shortest crossing time?",
           "answer": [
-            "vertical",
-            "vertical component",
-            "vertical velocity",
-            "the vertical component"
+            "no"
           ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Choosing a Frame and Relative Acceleration",
+      "title": "River Crossing: Landing Where You Aim",
       "paragraphs": [
-        "Much of relative-motion problem solving is choosing the frame that makes the geometry simplest. In the river problem, the water frame turns a drifting two-dimensional path into a simple straight crossing. In the wind problem, the air frame turns the aircraft's path into a straight line. A good choice removes one velocity from the equations, but the price is that you must transform the answer back into the frame in which the question is asked.",
-        "If the frame accelerates, velocities still add, but accelerations no longer match. For a frame with acceleration $\\vec A$, the observed accelerations satisfy $\\vec a_{P/G}=\\vec a_{P/F}+\\vec A$. Multiplying by the object's mass gives an apparent <strong>fictitious force</strong> $-m\\vec A$ in the accelerating frame. This is the force that pushes you forward when a bus brakes and the force that makes a pendulum hang at an angle in an accelerating train.",
-        "A reliable routine handles any relative-motion question. First draw every velocity as an arrow labelled with the two frames it connects, then choose axes usually along the current or wind and perpendicular to it. Third apply the vector sum or difference, then check limiting cases: zero current, zero wind, and a frame at rest should all reduce to familiar results. If the frame accelerates, add the fictitious force before applying Newton's laws."
+        "Landing exactly opposite your launch demands a <strong>crab angle</strong> aimed partly upstream so the current’s push cancels out. Your heading must satisfy $v_{\\text{boat}}\\sin\\theta = v_{\\text{current}}$, where $\\theta$ is measured upstream from straight across. Only the leftover cross-river component, $v_{\\text{boat}}\\cos\\theta$, carries you toward the far bank, so this aimed landing always takes longer than the straight dash.",
+        "Such a landing is possible only when the boat outruns the current, because the sine of an angle cannot exceed one. If the current tops your still-water speed, no heading can hold station and every crossing drifts downstream. Kayakers learn this boundary by feel: on a gentle reach they ferry-glide across, but on a flooding river they accept the drift and plan recovery below.",
+        "The same triangle governs <strong>station keeping</strong>, where a boat holds position by aiming upstream at full power against the flow. Survey vessels and anglers hovering over a wreck use continuous small corrections around the crab angle. GPS tracks make the invisible triangle visible, showing the heading arrow and the current arrow summing to zero ground velocity."
       ],
       "formula": {
-        "heading": "KEY RELATION · Relative acceleration and fictitious force",
-        "tex": "$$\\vec a_{P/G}=\\vec a_{P/F}+\\vec A, \\qquad \\vec F_{\\text{fict}}=-m\\vec A$$",
-        "note": "$\\vec A$ is the frame's acceleration relative to the ground and $m$ is the object's mass; the fictitious force appears only in the accelerating frame and vanishes in every inertial frame."
+        "heading": "KEY RELATION · zero-drift crab angle",
+        "tex": "$$\\sin\\theta = \\frac{v_{current}}{v_{boat}} \\qquad (v_{boat} > v_{current})$$",
+        "note": "Theta is the upstream aim angle from straight across; the inequality states when a direct landing is possible."
       },
       "figure": {
-        "caption": "A train accelerating east at 1.2 m/s² viewed from the ground and from the train; inside the train a released block appears to slide 1.35 m rearward in 1.5 s."
+        "caption": "Upstream crab-angle triangle whose heading and current arrows sum to a straight-across ground track."
       },
       "example": {
-        "title": "A block released in an accelerating train",
-        "problem": "A train accelerates east at $1.2\\,\\text{m/s}^2$. A block is released from rest relative to the train on a frictionless horizontal floor. How far does the block appear to slide in the train frame during the first $1.5\\,\\text{s}$?",
+        "title": "Aiming upstream",
+        "problem": "A boat with still-water speed $5.0\\,\\text{m/s}$ must land straight across a river whose current is $3.0\\,\\text{m/s}$. Find the upstream aim angle.",
         "steps": [
-          "In the ground frame the floor exerts no horizontal force on the block, so its acceleration is zero and it keeps the velocity it had at release.",
-          "The train's acceleration is $A=+1.2\\,\\text{m/s}^2$ east, so the block's apparent acceleration in the train frame is $a'=a-A=-1.2\\,\\text{m/s}^2$, directed west.",
-          "Starting from rest relative to the train: $s'=\\tfrac12(1.2)(1.5)^2$.",
-          "Evaluate: $s'=0.60(2.25)=1.35\\,\\text{m}$ toward the rear of the train."
+          "Use $\\sin\\theta = 3.0/5.0 = 0.60$.",
+          "$\\theta = \\arcsin(0.60) \\approx 36.9^\\circ$.",
+          "Cross-river component is $5.0\\cos\\theta = 4.0\\,\\text{m/s}$."
         ],
-        "result": "$s' = 1.35\\,\\text{m}$ toward the rear in $1.5\\,\\text{s}$."
+        "result": "Aim $36.9^\\circ$ upstream; crossing speed is $4.0\\,\\text{m/s}$."
       },
       "checks": [
         {
-          "question": "A reference frame accelerates east at $2.0\\,\\text{m/s}^2$. An object at rest relative to the ground has what apparent acceleration magnitude in the frame, in m/s²?",
+          "question": "Boat speed 10 m/s, current 6 m/s. What is arcsin(0.6) aim angle in degrees?",
+          "answer": 36.9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word term names aiming partly upstream to cancel drift?",
+          "answer": [
+            "crab angle"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "vector",
+        "title": "Mini Experiment: kill the drift",
+        "description": "Tune the upstream aim component until the downstream drift reads zero.",
+        "config": {
+          "mode": "vectors"
+        },
+        "sliders": [
+          {
+            "key": "ax",
+            "label": "Upstream aim",
+            "min": 0,
+            "max": 6,
+            "step": 0.25,
+            "value": 3,
+            "unit": "m/s"
+          },
+          {
+            "key": "bx",
+            "label": "Current speed",
+            "min": 0,
+            "max": 5,
+            "step": 0.25,
+            "value": 3,
+            "unit": "m/s"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wind and Aircraft Navigation",
+      "paragraphs": [
+        "Aircraft live inside moving air, so pilots distinguish three arrows: the <strong>heading</strong> through the air, the <strong>wind</strong> of the air over the ground, and the resulting <strong>ground track</strong>. The airspeed arrow plus the wind arrow always equals the ground-velocity arrow, exactly like the boat and current. Flight computers solve this triangle continuously, but every student pilot first masters it on paper with protractor and ruler.",
+        "A crosswind pushes the nose off the intended course unless the pilot applies a <strong>wind correction angle</strong> into the wind. Flying due north at $70\\,\\text{m/s}$ airspeed through a $14\\,\\text{m/s}$ wind from the west demands a heading several degrees west of north, with ground speed slightly above airspeed here because the wind has a tailwind component along the adjusted heading. Runway selection, fuel planning, and arrival times all inherit this triangle.",
+        "Headwinds and tailwinds are the special cases where all three arrows line up, simply subtracting from or adding to airspeed. A $20\\,\\text{m/s}$ headwind turns a $90\\,\\text{m/s}$ cruiser into a $70\\,\\text{m/s}$ ground machine, stretching flight time by nearly thirty percent. Dispatchers therefore route around winter jet streams, trading a longer path through still air for a shorter time against a roaring headwind."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · air navigation triangle",
+        "tex": "$$\\vec{v}_{ground} = \\vec{v}_{air} + \\vec{v}_{wind}$$",
+        "note": "v_air is the heading times airspeed, v_wind the air motion over ground, and v_ground the resulting track over the earth."
+      },
+      "figure": {
+        "caption": "Aircraft heading, wind, and ground-track arrows forming the closed navigation triangle with the correction angle marked."
+      },
+      "example": {
+        "title": "Crosswind correction",
+        "problem": "A pilot wants a due-north track at $60\\,\\text{m/s}$ airspeed with a $12\\,\\text{m/s}$ wind blowing from the west (toward the east). Find the correction angle and ground speed.",
+        "steps": [
+          "Aim west of north: $\\sin\\phi = 12/60 = 0.20$, so $\\phi \\approx 11.5^\\circ$.",
+          "North component: $60\\cos\\phi \\approx 58.8\\,\\text{m/s}$.",
+          "East wind adds nothing northward, so ground speed is $58.8\\,\\text{m/s}$ north."
+        ],
+        "result": "Head $11.5^\\circ$ west of north; ground speed $58.8\\,\\text{m/s}$."
+      },
+      "checks": [
+        {
+          "question": "Airspeed 50 m/s due east, 30 m/s tailwind east. Ground speed in m/s?",
+          "answer": 80,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What word names the arrow of the plane through the surrounding air?",
+          "answer": [
+            "heading"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Projectiles Seen From Moving Frames",
+      "paragraphs": [
+        "A projectile’s trajectory depends on who watches: the ground sees the familiar parabola while a co-moving observer may see simpler motion. A ball dropped from a steadily cruising aircraft falls straight down in the pilot’s frame because both share the same horizontal velocity. The ground observer instead watches a forward-arcing parabola, and both descriptions predict the identical landing spot on the earth.",
+        "The trick is to subtract the observer’s velocity from every velocity in the problem, which is just the transformation with a sign flip. Two aircraft flying formation at the same velocity see a dropped crate fall vertically between them, while radar on the ground plots the full parabolic arc. Choosing the frame that kills the largest shared velocity usually collapses a two-dimensional problem into a one-dimensional drop.",
+        "Sports give the same lesson at low speed: a ball tossed straight up in a smoothly rolling train carriage lands back in the thrower’s hand. Horizontal motion is shared with the carriage, so only the vertical toss remains in the carriage frame. Judges on the platform see the parabola, the player feels a simple up-down throw, and the flight time $2v_y/g$ agrees in both accounts."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · shared-velocity cancellation",
+        "tex": "$$\\vec{v}' = \\vec{v} - \\vec{V}_{frame}$$",
+        "note": "Primed velocities are measured in a frame moving at V_frame through the ground frame; shared motion subtracts out."
+      },
+      "figure": {
+        "caption": "Ball dropped from a cruising plane: straight drop in the pilot frame beside the ground parabola."
+      },
+      "example": {
+        "title": "Dropped crate",
+        "problem": "A crate is released from a plane cruising at $55\\,\\text{m/s}$ from $490\\,\\text{m}$ altitude. Where does it land relative to the release point on the ground?",
+        "steps": [
+          "Fall time: $t = \\sqrt{2h/g} = \\sqrt{980/9.8} = 10\\,\\text{s}$.",
+          "Horizontal range: $R = 55 \\times 10 = 550\\,\\text{m}$ ahead.",
+          "In the pilot frame it falls straight down while the ground rushes back."
+        ],
+        "result": "Lands $550\\,\\text{m}$ ahead of the ground point below release."
+      },
+      "checks": [
+        {
+          "question": "A ball is tossed up at 9.8 m/s in a steady train. Hang time in s? (g=9.8)",
           "answer": 2,
           "placeholder": "Enter a number"
         },
         {
-          "question": "What kind of reference frame produces fictitious forces such as the one felt when a bus brakes?",
+          "question": "In the pilot frame the dropped crate falls straight down: what shared motion cancelled?",
           "answer": [
-            "non-inertial",
-            "non inertial",
-            "accelerating",
-            "non-inertial frame"
+            "horizontal"
           ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "projectile",
-        "title": "Mini Experiment: boost the frame, shift the parabola",
-        "description": "Change launch speed and angle and watch how a constant frame velocity slides the whole trajectory sideways while leaving the flight time unchanged.",
+        "title": "Mini Experiment: drop from a moving plane",
+        "description": "Vary release speed and height to see the ground parabola grow.",
         "config": {
-          "mode": "relative"
+          "mode": "trajectory"
         },
         "sliders": [
           {
             "key": "v0",
-            "label": "Launch speed",
+            "label": "Release speed",
             "min": 10,
-            "max": 50,
-            "step": 1,
-            "value": 25,
+            "max": 100,
+            "step": 5,
+            "value": 55,
             "unit": "m/s"
           },
           {
-            "key": "angle",
-            "label": "Launch angle",
-            "min": 10,
-            "max": 80,
-            "step": 1,
-            "value": 45,
-            "unit": "°"
+            "key": "height",
+            "label": "Release height",
+            "min": 100,
+            "max": 1000,
+            "step": 50,
+            "value": 490,
+            "unit": "m"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Meeting and Overtaking on a Line",
+      "paragraphs": [
+        "Along a straight road or track, only the <strong>relative speed</strong> controls when two travelers meet. Two cars approaching at $25\\,\\text{m/s}$ and $15\\,\\text{m/s}$ close their gap at $40\\,\\text{m/s}$, so a $800\\,\\text{m}$ separation vanishes in $20\\,\\text{s}$. Sitting mentally in either car reduces the problem to one moving object and one stationary target, which is far easier than juggling two position functions.",
+        "Overtaking uses the difference rather than the sum: a patrol car at $35\\,\\text{m/s}$ gains on a speeder at $28\\,\\text{m/s}$ at just $7\\,\\text{m/s}$. A $210\\,\\text{m}$ lead therefore takes $30\\,\\text{s}$ to erase, during which both cars travel far down the highway. This gap-closing rate also governs docking spacecraft, merging traffic, and pursuit curves in their simplest form.",
+        "Reference-frame thinking prevents the classic sign error of adding when you should subtract. If both travelers move east, transform into the leader’s frame and the follower approaches at $v_{\\text{follow}} - v_{\\text{lead}}$. A negative result means the gap widens instead, telling you immediately that no meeting occurs. Always check the sign before dividing distance by rate."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · meeting and closing times",
+        "tex": "$$t_{meet} = \\frac{L}{v_1 + v_2} \\qquad t_{catch} = \\frac{L}{v_{fast} - v_{slow}}$$",
+        "note": "L is the initial separation; approach speeds add head-on but subtract in a chase, requiring v_fast above v_slow."
+      },
+      "figure": {
+        "caption": "Position-time lines for two travelers with the meeting point marked where the lines cross."
+      },
+      "example": {
+        "title": "Head-on meeting",
+        "problem": "Two cyclists start $600\\,\\text{m}$ apart and ride toward each other at $8\\,\\text{m/s}$ and $7\\,\\text{m/s}$. When and where do they meet?",
+        "steps": [
+          "Closing speed: $8 + 7 = 15\\,\\text{m/s}$.",
+          "Time: $t = 600/15 = 40\\,\\text{s}$.",
+          "First cyclist covers $8 \\times 40 = 320\\,\\text{m}$ from her start."
+        ],
+        "result": "They meet after $40\\,\\text{s}$, $320\\,\\text{m}$ from the first start."
+      },
+      "checks": [
+        {
+          "question": "Cars 900 m apart approach at 20 and 25 m/s. Meeting time in s?",
+          "answer": 20,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "A faster car chasing a slower one closes at the speeds what?",
+          "answer": [
+            "difference"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Beyond Inertial Frames",
+      "paragraphs": [
+        "Real vehicles accelerate, and in an <strong>accelerating frame</strong> Newton’s first law appears to break. A ball on a train floor rolls backward when the train pulls forward, though nobody pushed it in the ground frame. Passengers explain this with a fictitious inertial force, $-m\\vec{a}_{\\text{frame}}$, which is a bookkeeping device for the frame’s acceleration rather than a genuine interaction.",
+        "Rotating frames add the <strong>Coriolis effect</strong>, which deflects moving air and water to the right in the northern hemisphere. Hurricanes spiral, long-range winds curve, and artillery tables include the correction, all because the ground itself turns beneath the moving object. The underlying physics stays Newtonian in an inertial frame; the pseudo-forces appear only when we insist on describing motion from the turning platform.",
+        "Einstein elevated frame thinking into <strong>relativity</strong>: the Galilean rule works because everyday speeds are tiny beside $c$, the speed of light. Near $c$ the transformation becomes Lorentzian and simultaneity itself turns relative, yet the lesson’s core habit survives. Always ask first which frame you measure in, translate arrows carefully, and let the transformation do the heavy lifting."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · fictitious force in accelerating frames",
+        "tex": "$$\\vec{F}_{fict} = -m\\,\\vec{a}_{frame}$$",
+        "note": "An object of mass m in a frame accelerating at a_frame behaves as if pushed by F_fict opposite the frame acceleration."
+      },
+      "figure": {
+        "caption": "Ball rolling backward on an accelerating train floor with the fictitious force arrow opposing the acceleration."
+      },
+      "example": {
+        "title": "Pulling away",
+        "problem": "A $0.20\\,\\text{kg}$ ball rests on a smooth train floor as the train accelerates at $1.5\\,\\text{m/s}^2$. What fictitious force does the train-frame observer invoke?",
+        "steps": [
+          "Magnitude: $F = ma = 0.20 \\times 1.5 = 0.30\\,\\text{N}$.",
+          "Direction: opposite the train acceleration, toward the rear.",
+          "In the ground frame the ball simply stays while the train moves."
+        ],
+        "result": "$0.30\\,\\text{N}$ toward the rear of the train."
+      },
+      "checks": [
+        {
+          "question": "A 2 kg bag in a car accelerating at 3 m/s2 feels what fictitious force in N?",
+          "answer": 6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What effect deflects northern-hemisphere winds rightward?",
+          "answer": [
+            "coriolis"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "forces",
+        "title": "Mini Experiment: fictitious push",
+        "description": "Raise the frame acceleration and feel the fictitious force on a fixed mass grow.",
+        "config": {
+          "mode": "incline"
+        },
+        "sliders": [
+          {
+            "key": "mass",
+            "label": "Object mass",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": "kg"
+          },
+          {
+            "key": "applied",
+            "label": "Frame accel.",
+            "min": 0,
+            "max": 6,
+            "step": 0.5,
+            "value": 3,
+            "unit": "m/s2"
           }
         ]
       }

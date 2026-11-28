@@ -1,284 +1,492 @@
 {
-  "slug": "energy_in_oscillators",
-  "title": "Energy in Oscillators",
-  "subtitle": "Follow kinetic and potential energy through a full oscillation cycle, then see how amplitude, damping and resonance set the energy budget of a real oscillator.",
-  "heroLead": "Energy in Motion",
-  "overview": "An oscillator is an energy exchange machine: kinetic and potential energy trade places twice per cycle while the total slowly leaks away to damping. This lesson quantifies that budget, shows why energy scales with amplitude squared, reads the motion in phase space, and explains how a driven oscillator stores energy at resonance.",
-  "sim": {
-    "type": "oscillator",
-    "title": "Oscillator Energy Lab: Exchange, Decay and Drive",
-    "description": "Set the amplitude, frequency and damping, then watch kinetic and potential energy trade places while the total energy decays or holds steady.",
-    "config": { "mode": "energy" },
-    "sliders": [
-      { "key": "amplitude", "label": "Amplitude (A)", "min": 0.1, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "m" },
-      { "key": "frequency", "label": "Frequency (f)", "min": 0.2, "max": 2.0, "step": 0.1, "value": 0.5, "unit": "Hz" },
-      { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 0.4, "step": 0.01, "value": 0.05, "unit": "" }
-    ]
-  },
   "chapters": [
     {
-      "title": "Kinetic and Potential Energy in a Spring",
+      "title": "Simple Harmonic Motion",
       "paragraphs": [
-        "A mass on an ideal spring is an <strong>oscillator</strong> that stores energy in two interchangeable forms. At the turning points the mass stops momentarily and the spring holds all the energy as <strong>elastic potential energy</strong>. As the mass sweeps through equilibrium the spring is unstretched, and the same energy is carried entirely as <strong>kinetic energy</strong>.",
-        "Write the displacement as $x = A\\cos(\\omega t)$ and the velocity as $v = -A\\omega\\sin(\\omega t)$. Then the potential energy $U=\\tfrac12 kx^2$ follows the cosine squared and the kinetic energy $K=\\tfrac12 mv^2$ follows the sine squared. Their sum never changes in the absence of friction: $K+U=\\tfrac12 kA^2$. Energy therefore sloshes back and forth twice per oscillation, and averaged over a full cycle the kinetic and potential shares are each exactly half the total.",
-        "The exchange is uneven in time. Near a turning point the mass moves slowly, so kinetic energy is small and changes gradually, while near equilibrium the speed peaks and kinetic energy is largest. At the special displacement $x=A/\\sqrt{2}$ the two forms are equal, each holding half the total. This rhythmic exchange is why a pendulum can keep time and a spring can launch a projectile."
+        "An oscillator repeats its motion because a <strong>restoring force</strong> always pulls it back toward equilibrium. A mass on a spring feels $F = -kx$: stretch it right and the spring drags it left, overshoot left and it drags back right. This sign flip sustains the swing indefinitely when friction is absent, defining <strong>simple harmonic motion</strong>.",
+        "The position follows $x = A\\cos(\\omega t + \\phi)$, where amplitude $A$ sets size, $\\omega = \\sqrt{k/m}$ sets speed of oscillation, and phase $\\phi$ sets starting point. A stiff spring or light mass raises $\\omega$ and shortens the period $T = 2\\pi/\\omega$. Every quantity in later energy chapters derives from this single cosine. A 1.0 kg mass on a 100 N/m spring, for instance, oscillates at 10 radians per second with a period near 0.63 s.",
+        "Velocity and acceleration come from differentiating: $v$ peaks as $x$ crosses zero, and $a$ peaks at the turning points. Energy thinking starts here because kinetic energy is largest exactly where the spring is relaxed. Graphing $x$, $v$, and $a$ together reveals the quarter-cycle stagger that drives all exchange. Sketching all three curves for one full cycle is the fastest way to memorize those offsets before energy bookkeeping begins."
       ],
       "formula": {
-        "heading": "KEY RELATION · total energy of a linear oscillator",
-        "tex": "$$E = K + U = \\tfrac12 kA^2 = \\tfrac12 m\\omega^2 A^2$$",
-        "note": "Here $k$ is the spring constant, $A$ the amplitude, $m$ the mass and $\\omega=\\sqrt{k/m}$ the angular frequency; $E$ is constant only for an undamped linear oscillator."
+        "heading": "KEY RELATION - SHM position",
+        "tex": "$$x = A\\cos(\\omega t + \\phi) \\quad \\omega = \\sqrt{k/m}$$",
+        "note": "x is displacement, A amplitude, omega angular frequency, t time, phi phase, k spring constant, m mass; period is T = 2pi/omega."
       },
       "figure": {
-        "caption": "Kinetic energy (indigo) and elastic potential energy (amber) trade places twice each period while their sum (emerald) stays constant at $E=\\tfrac12 kA^2$."
+        "caption": "A mass-spring diagram with displacement cosine, velocity, and acceleration arrows at key phases."
       },
       "example": {
-        "title": "Energy split at half amplitude",
-        "problem": "A $0.50\\,\\text{kg}$ mass oscillates on a spring of constant $200\\,\\text{N/m}$ with amplitude $0.10\\,\\text{m}$. Find the total energy of the oscillation and the speed of the mass when it is $0.050\\,\\text{m}$ from equilibrium.",
+        "title": "Period of a spring",
+        "problem": "A $2.0$ kg mass rides a $k = 50$ N/m spring. Find its period.",
         "steps": [
-          "The angular frequency is $\\omega=\\sqrt{k/m}=\\sqrt{200/0.50}=20\\,\\text{rad/s}$.",
-          "The total energy is $E=\\tfrac12 kA^2=\\tfrac12(200)(0.10)^2=1.0\\,\\text{J}$.",
-          "At $x=0.050\\,\\text{m}$ the potential energy is $U=\\tfrac12(200)(0.050)^2=0.25\\,\\text{J}$.",
-          "Conservation gives $K=E-U=0.75\\,\\text{J}$, so $v=\\sqrt{2K/m}=\\sqrt{3.0}=1.73\\,\\text{m/s}$."
+          "$\\omega = \\sqrt{50/2.0} = \\sqrt{25} = 5.0$ rad/s.",
+          "$T = 2\\pi/\\omega = 6.283/5.0 = 1.257$ s.",
+          "Rounded, the mass completes a cycle about every $1.26$ s."
         ],
-        "result": "$E=1.0\\,\\text{J}$ and $v=1.73\\,\\text{m/s}$ at $x=0.050\\,\\text{m}$."
+        "result": "$T = 1.26\\,\\text{s}$."
       },
       "checks": [
         {
-          "question": "Using the same $0.50\\,\\text{kg}$ mass and $200\\,\\text{N/m}$ spring, what is the maximum speed when the amplitude is $0.10\\,\\text{m}$, in m/s?",
-          "answer": 2.0,
+          "question": "A 1.0 kg mass rides a 4.0 N/m spring. What is omega in rad/s?",
+          "answer": 2,
           "placeholder": "Enter a number"
         },
         {
-          "question": "At the turning points of a spring-mass oscillator, which form of energy is at its maximum?",
-          "answer": ["potential energy", "potential", "elastic potential energy"],
+          "question": "What force direction always pulls an oscillator toward equilibrium?",
+          "answer": [
+            "restoring",
+            "restoring force"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Total Energy and the Square of Amplitude",
+      "title": "Kinetic-Potential Exchange",
       "paragraphs": [
-        "Because $E=\\tfrac12 kA^2$, the total energy of a linear oscillator grows with the <strong>square of the amplitude</strong>. Doubling the amplitude quadruples the energy, and tripling it multiplies the energy by nine. Reaching twice the swing therefore costs four times as much work, even though the period of a linear spring-mass system does not change at all.",
-        "The square appears because the spring force itself grows with extension. Stretching from zero to $A$ requires the triangular area under the force-extension line, $W=\\tfrac12 kA^2$, a triangle with base $A$ and height $kA$. Doubling the amplitude doubles both the base and the height of that triangle, so its area, and therefore the work, grows fourfold.",
-        "The same scaling holds for a small-angle pendulum if the effective constant $k=mg/L$ is used, giving $E\\approx\\tfrac12 mgL\\theta_0^2$ for angular amplitude $\\theta_0$. At fixed amplitude, energy also rises with stiffness or with the square of frequency, since $k=m\\omega^2=4\\pi^2mf^2$. Real springs stiffen or soften at large extensions, so the clean $A^2$ law is a linear-regime result."
+        "Energy in a spring oscillator never sits still: it pours between <strong>kinetic energy</strong> $K = \\tfrac{1}{2}mv^2$ and <strong>elastic potential energy</strong> $U = \\tfrac{1}{2}kx^2$ twice per cycle. At the turning points the mass halts and all energy is spring stretch; at center crossing the spring relaxes and all energy is motion. Frictionless total energy stays fixed at $E = \\tfrac{1}{2}kA^2$.",
+        "This exchange mirrors a pendulum trading height for speed, and a roller coaster trading elevation for velocity. Maximum speed follows directly: set $\\tfrac{1}{2}mv^2 = \\tfrac{1}{2}kA^2$ to get $v_{max} = A\\sqrt{k/m}$. A $k = 200$ spring at $A = 0.10$ m stores $E = 1.0$ J and fires the mass through center at $v_{max} = 1.41$ m/s for $m = 1.0$ kg. Doubling the amplitude therefore quadruples the stored joules while only doubling the peak speed through the center.",
+        "Watching energy bars rather than positions simplifies analysis: when one bar empties, the other fills, and their sum never changes. Damping will later drain this sum, and driving will refill it, but the exchange mechanism stays identical. Master the swap and every oscillator becomes bookkeeping."
       ],
       "formula": {
-        "heading": "KEY RELATION · energy from amplitude and frequency",
-        "tex": "$$E = \\tfrac12 kA^2 = 2\\pi^2 m f^2 A^2$$",
-        "note": "Here $A$ is the amplitude, $k$ the spring constant, $m$ the mass and $f$ the frequency; the relation assumes a linear restoring force."
+        "heading": "KEY RELATION - oscillator energies",
+        "tex": "$$K = \\tfrac{1}{2}mv^2 \\quad U = \\tfrac{1}{2}kx^2 \\quad E = \\tfrac{1}{2}kA^2$$",
+        "note": "K is kinetic, U elastic potential, E total energy in joules; m mass, v speed, k spring constant, x stretch, A amplitude."
       },
       "figure": {
-        "caption": "Total energy against amplitude for a $250\\,\\text{N/m}$ spring: the curve is a parabola, so raising $A$ from $0.080$ to $0.120\\,\\text{m}$ lifts the energy from $0.80$ to $1.80\\,\\text{J}$, a factor of $2.25$."
+        "caption": "Energy bars at three phases showing K and U trading while total E stays fixed."
       },
       "example": {
-        "title": "Raising the amplitude of a spring",
-        "problem": "A spring of constant $250\\,\\text{N/m}$ oscillates with amplitude $0.080\\,\\text{m}$. The amplitude is then increased to $0.120\\,\\text{m}$. Find the energy in each case and the extra work supplied.",
+        "title": "Top speed",
+        "problem": "A $1.0$ kg mass on $k = 200$ N/m oscillates at $A = 0.10$ m. Find $E$ and $v_{max}$.",
         "steps": [
-          "Use $E=\\tfrac12 kA^2$ with $k=250\\,\\text{N/m}$.",
-          "Initial energy: $E_1=\\tfrac12(250)(0.080)^2=0.80\\,\\text{J}$.",
-          "Final energy: $E_2=\\tfrac12(250)(0.120)^2=1.80\\,\\text{J}$.",
-          "The extra work is $E_2-E_1=1.00\\,\\text{J}$, and $E_2/E_1=2.25$, matching $(0.120/0.080)^2=2.25$."
+          "$E = 0.5(200)(0.01) = 1.0$ J.",
+          "$v_{max} = A\\sqrt{k/m} = 0.10\\sqrt{200} = 1.41$ m/s.",
+          "All $1.0$ J is kinetic at center crossing."
         ],
-        "result": "$E_1=0.80\\,\\text{J}$, $E_2=1.80\\,\\text{J}$, so $1.00\\,\\text{J}$ of additional work is required."
+        "result": "$E = 1.0\\,\\text{J}$, $v_{max} = 1.41\\,\\text{m/s}$."
       },
       "checks": [
         {
-          "question": "A $250\\,\\text{N/m}$ spring oscillates with amplitude $0.10\\,\\text{m}$. What is its total energy, in joules?",
-          "answer": 1.25,
+          "question": "A spring has k = 100 N/m and amplitude 0.20 m. What is total energy in joules?",
+          "answer": 2,
           "placeholder": "Enter a number"
         },
         {
-          "question": "If the amplitude of a linear oscillator is doubled, by what factor does its total energy change?",
-          "answer": ["four", "4", "four times"],
+          "question": "At the turning points, which energy holds the entire budget: kinetic or potential?",
+          "answer": [
+            "potential",
+            "elastic",
+            "potential energy"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "oscillator",
-        "title": "Mini Experiment: energy against amplitude",
-        "description": "Keep the frequency fixed, change the amplitude, and compare the total energy with the square of the amplitude.",
-        "config": { "mode": "energy" },
+        "title": "Mini Experiment: watch the swap",
+        "description": "Stretch the amplitude and track peak kinetic against peak potential.",
+        "config": {
+          "mode": "spring"
+        },
         "sliders": [
-          { "key": "amplitude", "label": "Amplitude (A)", "min": 0.2, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "m" },
-          { "key": "frequency", "label": "Frequency (f)", "min": 0.2, "max": 1.5, "step": 0.1, "value": 0.5, "unit": "Hz" }
+          {
+            "key": "amplitude",
+            "label": "Amplitude",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "frequency",
+            "label": "Frequency",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "Hz"
+          }
         ]
       }
     },
     {
-      "title": "The Phase-Space Picture",
+      "title": "Energy Versus Amplitude",
       "paragraphs": [
-        "A compact way to see the whole motion is a <strong>phase-space plot</strong>, with displacement $x$ on the horizontal axis and velocity $v$ on the vertical axis. Each instant of the oscillation is one point in this plane, and as time runs the point traces a closed curve. A full circuit of that curve takes exactly one period.",
-        "For a linear oscillator the curve is an <strong>ellipse</strong>, $x^2/A^2+v^2/(\\omega A)^2=1$, with semi-axes $A$ and $\\omega A$. Its area is $\\pi\\omega A^2$, which equals $2\\pi E/(m\\omega)$: contours of larger energy are larger ellipses. The area is an <strong>adiabatic invariant</strong>, so a very slow change of spring constant or mass keeps it fixed while $E$ and $\\omega$ adjust together.",
-        "Phase space turns energy statements into geometry. At the ellipse's right and left extremes the velocity is zero and the energy is purely potential; at its top and bottom the displacement is zero and the energy is purely kinetic. Damping makes the point spiral inward, while steady driving can push it outward until losses balance the input. The picture is a standard tool for judging stability."
+        "Total oscillator energy grows as the <strong>square of amplitude</strong>: $E = \\tfrac{1}{2}kA^2$ means doubling $A$ quadruples stored energy. Tripling the swing multiplies energy ninefold, which is why small amplitude creep in bridges or turbines signals danger long before failure. Force and power demands escalate with the same square law.",
+        "This scaling cuts both ways for control: halving vibration amplitude quarters the destructive energy. Tuned mass dampers in skyscrapers exploit the reverse, absorbing sway energy into a counter-swinging block. Loudspeakers likewise quadruple radiated power when cone excursion doubles, a costly fact for amplifier design teams.",
+        "The square law also calibrates measurement: reading amplitude from an energy meter needs a square root, not a ratio. Seismometers and microphones therefore linearize carefully around their operating point. Whenever energy and size are directly compared, squaring is the step most beginners always forget completely."
       ],
       "formula": {
-        "heading": "KEY RELATION · phase-space ellipse and its area",
-        "tex": "$$\\frac{x^2}{A^2}+\\frac{v^2}{\\omega^2A^2}=1,\\qquad \\text{area}=\\pi\\omega A^2=\\frac{2\\pi E}{m\\omega}$$",
-        "note": "Here $x$ and $v$ are the instantaneous displacement and velocity, $A$ the amplitude and $\\omega$ the angular frequency; the area is measured in $\\text{m}^2/\\text{s}$."
+        "heading": "KEY RELATION - amplitude square law",
+        "tex": "$$E \\propto A^2 \\quad\\; \\frac{E_2}{E_1} = \\left(\\frac{A_2}{A_1}\\right)^2$$",
+        "note": "E is total oscillator energy and A amplitude; scaling amplitude by s scales energy by s-squared for fixed stiffness."
       },
       "figure": {
-        "caption": "The $x$-$v$ phase-space trajectory is an ellipse with semi-axes $A$ and $\\omega A$; its area equals $2\\pi E/(m\\omega)$ and grows with the stored energy."
+        "caption": "A bar chart of energy at amplitudes A, 2A, and 3A showing 1x, 4x, and 9x heights."
       },
       "example": {
-        "title": "Area of a phase-space ellipse",
-        "problem": "An oscillator of mass $0.50\\,\\text{kg}$ has angular frequency $10\\,\\text{rad/s}$ and amplitude $0.20\\,\\text{m}$. Find the velocity amplitude, the total energy and the area enclosed by its $x$-$v$ trajectory.",
+        "title": "Quadruple check",
+        "problem": "A spring oscillator stores $3.0$ J at amplitude $A$. What does it store at $2A$?",
         "steps": [
-          "The semi-axes are $A=0.20\\,\\text{m}$ horizontally and $v_{\\max}=\\omega A=(10)(0.20)=2.0\\,\\text{m/s}$ vertically.",
-          "The energy is $E=\\tfrac12 m\\omega^2A^2=\\tfrac12(0.50)(10)^2(0.20)^2=1.0\\,\\text{J}$.",
-          "The ellipse area is $\\pi A v_{\\max}=\\pi(0.20)(2.0)=1.26\\,\\text{m}^2/\\text{s}$.",
-          "The energy formula agrees: $2\\pi E/(m\\omega)=2\\pi(1.0)/(0.50\\times10)=1.26\\,\\text{m}^2/\\text{s}$."
+          "Energy scales as amplitude squared.",
+          "Factor is $2^2 = 4$.",
+          "$E = 4(3.0) = 12$ J."
         ],
-        "result": "$v_{\\max}=2.0\\,\\text{m/s}$, $E=1.0\\,\\text{J}$ and area $=1.26\\,\\text{m}^2/\\text{s}$."
+        "result": "$E = 12\\,\\text{J}$."
       },
       "checks": [
         {
-          "question": "For an oscillator with $A=0.10\\,\\text{m}$ and $\\omega=20\\,\\text{rad/s}$, what is the maximum speed, in m/s?",
-          "answer": 2.0,
+          "question": "An oscillator stores 5.0 J at amplitude A. What does it store at amplitude 3A in joules?",
+          "answer": 45,
           "placeholder": "Enter a number"
         },
         {
-          "question": "What shape is the phase-space trajectory of an undamped harmonic oscillator?",
-          "answer": ["ellipse", "an ellipse"],
+          "question": "Energy scales with amplitude to which power: first, second, or third?",
+          "answer": [
+            "second",
+            "two",
+            "squared"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Damping Removes Mechanical Energy",
+      "title": "Pendulum Energy",
       "paragraphs": [
-        "Real oscillators lose energy to air resistance, internal friction and sound. A simple model adds a <strong>damping force</strong> proportional to velocity, $F_d=-bv$, which opposes motion and removes energy continuously. The oscillation survives for many cycles only when the damping is light compared with the restoring force.",
-        "For light damping the energy falls exponentially, $E(t)=E_0e^{-bt/m}$, while the amplitude falls as $e^{-bt/(2m)}$. The energy <strong>time constant</strong> is $\\tau=m/b$: after each $\\tau$ the stored energy drops by the factor $e$. The <strong>quality factor</strong> $Q=\\omega_0 m/b$ compares stored energy with energy lost per radian and equals $2\\pi$ times the stored energy divided by the loss per cycle.",
-        "Damping also lowers the natural frequency slightly, $\\omega=\\sqrt{\\omega_0^2-(b/2m)^2}$, although the shift is negligible when damping is weak. The dimensionless ratio $\\zeta=b/(2\\sqrt{km})$ compares the damping to the restoring force and is the quantity swept in the simulator. Every joule removed from the oscillation ends up as thermal energy in the surroundings, so the mechanical energy budget closes. Heavy damping can prevent oscillation altogether, producing creep back to equilibrium without a single crossing."
+        "A swinging pendulum trades gravitational height for speed: $U = mgh$ at the release point becomes $K = \\tfrac{1}{2}mv^2$ at the bottom. Releasing $m = 0.50$ kg from $h = 0.20$ m stores $E = (0.50)(9.81)(0.20) = 0.981$ J, which launches the bob through the bottom at $v = \\sqrt{2gh} = 1.98$ m/s. Mass cancels from the speed but not from the energy. Raising the release height by a factor of four doubles the bottom speed while quadrupling the stored energy.",
+        "For small angles the height is $h \\approx L\\theta^2/2$, so energy grows as angle squared, echoing the spring law. Clock escapements add exactly the lost sliver each swing to hold amplitude fixed. This balance of gravitational books against frictional losses keeps pendulum timekeeping perfectly honest. Grandfather clocks use a long pendulum near one meter so each half swing lasts about a second, matching the escapement naturally.",
+        "Large swings break the small-angle pattern as the period stretches, but energy accounting stays exact at any amplitude. Roller coasters, swing rides, and trebuchets all run on this same gravitational ledger. Reading height as stored motion unifies pendulums with every dropped, thrown, or swinging object."
       ],
       "formula": {
-        "heading": "KEY RELATION · exponential energy decay",
-        "tex": "$$E(t)=E_0e^{-bt/m},\\qquad \\tau=\\frac{m}{b},\\qquad Q=\\frac{\\omega_0 m}{b}$$",
-        "note": "Here $b$ is the damping coefficient, $m$ the mass, $E_0$ the initial energy, $\\tau$ the energy time constant, $\\omega_0$ the undamped angular frequency and $\\zeta=b/(2\\sqrt{km})$ the dimensionless damping ratio used by the simulator."
+        "heading": "KEY RELATION - pendulum energy",
+        "tex": "$$E = mgh = \\tfrac{1}{2}mv^2$$",
+        "note": "E is total mechanical energy, m mass, g gravity, h release height, v bottom speed; it assumes no friction and small losses."
       },
       "figure": {
-        "caption": "Damped energy decay $E=E_0e^{-bt/m}$ with time constant $\\tau=2.5\\,\\text{s}$: the stored energy falls to $37\\%$ after one $\\tau$ and to $13.5\\%$ after $5.0\\,\\text{s}$."
+        "caption": "A pendulum at release height and bottom with energy bars and the speed arrow at the lowest point."
       },
       "example": {
-        "title": "How much energy survives five seconds?",
-        "problem": "An oscillator with mass $0.25\\,\\text{kg}$ and spring constant $4.0\\,\\text{N/m}$ has damping coefficient $b=0.10\\,\\text{kg/s}$. Find its natural angular frequency, energy time constant, the fraction of energy left after $5.0\\,\\text{s}$, and its quality factor.",
+        "title": "Playground swing",
+        "problem": "A $0.50$ kg bob is released from $h = 0.20$ m. Find stored energy and bottom speed.",
         "steps": [
-          "Natural frequency: $\\omega_0=\\sqrt{k/m}=\\sqrt{4.0/0.25}=4.0\\,\\text{rad/s}$.",
-          "Energy time constant: $\\tau=m/b=0.25/0.10=2.5\\,\\text{s}$.",
-          "At $t=5.0\\,\\text{s}$, $E/E_0=e^{-bt/m}=e^{-(0.10)(5.0)/0.25}=e^{-2}=0.135$.",
-          "Quality factor: $Q=\\omega_0m/b=(4.0)(0.25)/0.10=10$."
+          "$E = (0.50)(9.81)(0.20) = 0.981$ J.",
+          "$v = \\sqrt{2(9.81)(0.20)} = 1.98$ m/s.",
+          "About $0.98$ J cycles between height and speed."
         ],
-        "result": "About $13.5\\%$ of the energy remains after $5.0\\,\\text{s}$, and $Q=10$."
+        "result": "$E = 0.98\\,\\text{J}$, $v = 1.98\\,\\text{m/s}$."
       },
       "checks": [
         {
-          "question": "An oscillator has mass $1.0\\,\\text{kg}$ and damping coefficient $b=0.20\\,\\text{kg/s}$. What is its energy time constant, in seconds?",
-          "answer": 5.0,
+          "question": "A 2.0 kg bob released from 0.50 m stores what energy in joules? (g = 9.81)",
+          "answer": 9.81,
           "placeholder": "Enter a number"
         },
         {
-          "question": "Does stronger damping make the mechanical energy decay faster or slower?",
-          "answer": ["faster"],
+          "question": "Which height variable converts directly to pendulum potential energy?",
+          "answer": [
+            "height",
+            "h",
+            "elevation"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "oscillator",
-        "title": "Mini Experiment: damping and decay",
-        "description": "Increase the damping and watch the total-energy curve fall away sooner while the oscillation fades.",
-        "config": { "mode": "energy" },
+        "title": "Mini Experiment: release higher",
+        "description": "Raise the release height and confirm bottom speed follows the square root.",
+        "config": {
+          "mode": "pendulum"
+        },
         "sliders": [
-          { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 0.4, "step": 0.01, "value": 0.05, "unit": "" },
-          { "key": "amplitude", "label": "Amplitude (A)", "min": 0.2, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "m" }
+          {
+            "key": "length",
+            "label": "String length",
+            "min": 0.25,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          },
+          {
+            "key": "amplitude",
+            "label": "Release swing",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "m"
+          }
         ]
       }
     },
     {
-      "title": "Driving an Oscillator: Power and Phase",
+      "title": "Phase-Space Picture",
       "paragraphs": [
-        "A <strong>driven oscillator</strong> receives energy from a periodic force, $F(t)=F_0\\cos(\\omega t)$. The instantaneous power delivered is $P=Fv$, and its average over a cycle is positive only when the force has a component along the velocity. After a transient, the oscillator reaches a <strong>steady state</strong> in which input power exactly balances damping losses.",
-        "The average input power is $P=\\tfrac12 F_0v_0\\cos\\varphi$, where $\\varphi$ is the phase angle between force and velocity. At <strong>resonance</strong> the velocity is in phase with the drive, $\\varphi=0$, and the power is largest. The amplitude then reaches $A=F_0/(b\\omega_0)$ and the average power simplifies to $P=F_0^2/(2b)$, independent of mass.",
-        "Away from resonance the force and velocity fall out of step. At very low driving frequency the displacement follows the force, so velocity leads by nearly $90^\\circ$ and the cycle-average power is small. At very high frequency the displacement lags by nearly $180^\\circ$ and again the net input is small. The oscillator therefore acts as a frequency filter, storing energy most effectively near its natural frequency."
+        "A <strong>phase portrait</strong> plots velocity against position, turning each oscillation into a closed loop. For an undamped spring the loop is an ellipse with semi-axes $A$ and $\\omega A$: the horizontal reach reads amplitude while the vertical reach reads peak speed. Bigger energy means a bigger loop, so damping spirals visibly inward.",
+        "Every point on the loop is a full state: position plus velocity predict the entire future without history. Motion flows clockwise, fastest across the middle and pausing at the turning edges. Different starting phases are just different entry points on the same ellipse, which unifies all launches elegantly.",
+        "Engineers read stability straight from the portrait: inward spirals mean settling, outward spirals mean growing instability, and closed loops mean steady cycling. Control design is simply loop shaping, nudging trajectories toward the desired curve. One single picture thus replaces pages of time traces. Trust it fully."
       ],
       "formula": {
-        "heading": "KEY RELATION · average power from a driving force",
-        "tex": "$$P_{\\text{avg}}=\\tfrac12 F_0v_0\\cos\\varphi,\\qquad P_{\\text{res}}=\\frac{F_0^2}{2b}$$",
-        "note": "Here $F_0$ is the driving-force amplitude, $v_0$ the velocity amplitude and $\\varphi$ the phase angle between force and velocity; the resonance result applies at $\\omega=\\omega_0$ in steady state."
+        "heading": "KEY RELATION - phase ellipse",
+        "tex": "$$\\frac{x^2}{A^2} + \\frac{v^2}{(\\omega A)^2} = 1$$",
+        "note": "x is position, v velocity, A amplitude, omega angular frequency; the ellipse axes encode total energy at fixed stiffness and mass."
       },
       "figure": {
-        "caption": "Steady-state response near resonance: the displacement amplitude peaks at $\\omega_0=5.0\\,\\text{rad/s}$, where force and velocity are in phase; the peak height is $A=1.0\\,\\text{m}$ and the average input power reaches $7.5\\,\\text{W}$."
+        "caption": "A phase portrait ellipse with position and velocity axes, clockwise flow, and a damped inward spiral."
       },
       "example": {
-        "title": "Power delivered at resonance",
-        "problem": "A driving force of amplitude $3.0\\,\\text{N}$ acts on an oscillator with damping coefficient $b=0.60\\,\\text{kg/s}$ and natural angular frequency $\\omega_0=5.0\\,\\text{rad/s}$. At resonance, find the velocity amplitude, the steady-state amplitude, and the average input power.",
+        "title": "Ellipse axes",
+        "problem": "An oscillator has $A = 0.20$ m and $\\omega = 5.0$ rad/s. Find the velocity semi-axis.",
         "steps": [
-          "At resonance $A=F_0/(b\\omega_0)=3.0/[(0.60)(5.0)]=1.0\\,\\text{m}$.",
-          "The velocity amplitude is $v_0=\\omega_0A=(5.0)(1.0)=5.0\\,\\text{m/s}$.",
-          "Force and velocity are in phase, so $P=\\tfrac12F_0v_0=\\tfrac12(3.0)(5.0)=7.5\\,\\text{W}$.",
-          "The shortcut gives $P=F_0^2/(2b)=9.0/1.2=7.5\\,\\text{W}$, confirming the result."
+          "Vertical reach is $\\omega A = (5.0)(0.20)$.",
+          "$v_{max} = 1.0$ m/s.",
+          "Any state on this ellipse carries $E = 0.5 k A$-squared."
         ],
-        "result": "$A=1.0\\,\\text{m}$, $v_0=5.0\\,\\text{m/s}$ and $P=7.5\\,\\text{W}$."
+        "result": "$v_{max} = 1.0\\,\\text{m/s}$."
       },
       "checks": [
         {
-          "question": "At resonance a driving force of amplitude $2.0\\,\\text{N}$ acts on an oscillator with $b=0.25\\,\\text{kg/s}$. What average power is delivered, in watts?",
-          "answer": 8.0,
+          "question": "An oscillator has amplitude 0.50 m and omega 4.0 rad/s. What is peak speed in m/s?",
+          "answer": 2,
           "placeholder": "Enter a number"
         },
         {
-          "question": "At resonance, what is the phase difference between the driving force and the velocity?",
-          "answer": ["zero", "0", "in phase", "0 degrees"],
+          "question": "What plot pairs velocity against position as a closed loop?",
+          "answer": [
+            "phase portrait",
+            "phase space",
+            "phase plot"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Resonance Width, Quality Factor and the Energy Budget",
+      "title": "Damping Losses",
       "paragraphs": [
-        "The sharpness of a resonance is measured by the <strong>quality factor</strong>. For a driven oscillator, $Q=\\omega_0/\\Delta\\omega$, where $\\Delta\\omega$ is the half-power bandwidth of the resonance curve. A large $Q$ gives a tall, narrow peak and a slow decay; a small $Q$ gives a broad, low peak that responds to a wider range of frequencies.",
-        "At steady state the energy budget is simple: input power equals dissipated power, $P=b\\langle v^2\\rangle$. For a harmonic response $\\langle v^2\\rangle=\\tfrac12\\omega^2A^2$, so $P=\\tfrac12b\\omega^2A^2$. Combining this with the stored energy $E=\\tfrac12kA^2$ gives $Q=\\omega_0E/P$, the number of radians of oscillation over which the stored energy would last at the current loss rate.",
-        "After the drive is switched off, energy decays as $e^{-\\omega_0t/Q}$, so the amplitude decays with time constant $2Q/\\omega_0$ and the oscillator rings for roughly $Q/\\pi$ cycles. The same $Q$ fixes the buildup time when the drive is switched on. High-quality oscillators such as quartz crystals store energy for millions of cycles, which is why they keep time so accurately."
+        "Real oscillators leak energy through friction and air drag, so each swing falls slightly short of the last. With light <strong>viscous damping</strong> the amplitude envelope decays exponentially, $A(t) = A_0 e^{-\\gamma t}$, while the frequency barely shifts. Because energy scales as amplitude squared, it drains twice as fast: $E(t) = E_0 e^{-2\\gamma t}$. Piano strings sustain near the light end while shock absorbers hug the heavy end, each tuned by choosing damping deliberately.",
+        "The <strong>quality factor</strong> $Q = \\omega/(2\\gamma)$ counts roughly how many radians of oscillation survive before energy fades: a tuning fork rings near $Q \\approx 10000$ while a car suspension sits near $Q \\approx 1$. Critical damping ($Q = 1/2$) returns fastest without overshoot, which is why door closers target it. Radio tuners chase the opposite extreme, pushing quality factors into the hundreds so only one station survives.",
+        "If amplitude halves, energy quarters: a swing decaying from $A$ to $A/2$ keeps only $1/4$ of its joules. Damping heat is where those joules go, warming shocks and strings quite imperceptibly. Engineers quote the logarithmic decrement between successive peaks to extract damping strength from a single recorded trace."
       ],
       "formula": {
-        "heading": "KEY RELATION · quality factor and energy budget",
-        "tex": "$$Q=\\frac{\\omega_0}{\\Delta\\omega}=\\frac{\\omega_0E}{P_{\\text{avg}}}$$",
-        "note": "Here $\\Delta\\omega$ is the half-power bandwidth, $E$ the stored energy and $P_{\\text{avg}}$ the average power lost in steady state."
+        "heading": "KEY RELATION - damped envelope",
+        "tex": "$$A(t) = A_0 e^{-\\gamma t} \\quad E(t) = E_0 e^{-2\\gamma t}$$",
+        "note": "A is amplitude, E energy, gamma the damping rate, t time; energy decays twice as fast as amplitude because E scales with A-squared."
       },
       "figure": {
-        "caption": "Energy flow in a driven oscillator at steady state: the drive supplies $12.6\\,\\text{W}$, the oscillator stores $2.0\\,\\text{J}$ with $Q=100$, and the same power leaves as heat, about $0.126\\,\\text{J}$ per cycle."
+        "caption": "A decaying oscillation with the exponential envelope and halving markers on amplitude and energy."
       },
       "example": {
-        "title": "Energy lost per cycle in a high-Q oscillator",
-        "problem": "A driven oscillator resonates at $100\\,\\text{Hz}$ with $Q=100$ and stores $2.0\\,\\text{J}$ of energy in steady state. Estimate its bandwidth, the energy lost per cycle, and the energy decay time after the drive is removed.",
+        "title": "Half amplitude",
+        "problem": "An oscillator decays until amplitude is halved. What fraction of energy remains?",
         "steps": [
-          "Bandwidth: $\\Delta f=f_0/Q=100/100=1.0\\,\\text{Hz}$.",
-          "For high $Q$, the fractional energy loss per cycle is about $2\\pi/Q=2\\pi/100=0.0628$.",
-          "Energy lost per cycle: $\\Delta E\\approx(0.0628)(2.0)=0.126\\,\\text{J}$.",
-          "Energy decay time: $\\tau_E=Q/\\omega_0=Q/(2\\pi f_0)=100/628=0.159\\,\\text{s}$."
+          "Energy scales as amplitude squared.",
+          "Factor is $(1/2)^2 = 1/4 = 0.25$.",
+          "Three quarters of the joules became heat."
         ],
-        "result": "$\\Delta f=1.0\\,\\text{Hz}$, about $0.126\\,\\text{J}$ lost per cycle, and $\\tau_E=0.159\\,\\text{s}$."
+        "result": "Fraction $0.25$ remains."
       },
       "checks": [
         {
-          "question": "A driven oscillator stores $3.0\\,\\text{J}$ and has $Q=150$. Using $\\Delta E\\approx2\\pi E/Q$, what energy is lost per cycle, in joules?",
-          "answer": 0.126,
+          "question": "A swing decays from amplitude A to A over 4 (one quarter). What fraction of energy remains?",
+          "answer": 0.0625,
           "placeholder": "Enter a number"
         },
         {
-          "question": "A high-Q oscillator loses what fraction of its stored energy per cycle?",
-          "answer": ["a small fraction", "small fraction", "small"],
+          "question": "What dimensionless number counts oscillation cycles before energy fades?",
+          "answer": [
+            "quality factor",
+            "q",
+            "q factor"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "oscillator",
-        "title": "Mini Experiment: sweeping through resonance",
-        "description": "Sweep the driving frequency at low damping and watch the stored energy peak when the drive matches the natural frequency.",
-        "config": { "mode": "energy" },
+        "title": "Mini Experiment: drain the swing",
+        "description": "Raise damping and watch the envelope collapse while frequency holds.",
+        "config": {
+          "mode": "spring"
+        },
         "sliders": [
-          { "key": "frequency", "label": "Frequency (f)", "min": 0.2, "max": 2.0, "step": 0.05, "value": 0.5, "unit": "Hz" },
-          { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 0.2, "step": 0.01, "value": 0.02, "unit": "" }
+          {
+            "key": "damping",
+            "label": "Damping",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          },
+          {
+            "key": "amplitude",
+            "label": "Amplitude",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "m"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Driven Oscillators and Resonance",
+      "paragraphs": [
+        "Pushing at the right moment each cycle injects energy faster than damping drains it, building amplitude steadily. A parent pumping a swing times each shove with the motion, adding a fixed quantum of work per pass. Steady state arrives when input per cycle exactly matches loss per cycle, freezing the amplitude.",
+        "<strong>Resonance</strong> strikes when the driving frequency matches the natural frequency: tiny pushes accumulate into enormous response, limited only by damping. Bridges, wine glasses, and radio tuners all exploit or fear this peak. Detuning by a few percent collapses the response, which makes resonance both powerful and fragile.",
+        "Phase tells the story: below resonance the mass follows the push, at resonance velocity aligns with force for maximum power, and above resonance the mass opposes it. Power input $P = Fv$ peaks sharply at the match. Designing near or far from resonance is the central choice of vibration engineering."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - steady power balance",
+        "tex": "$$P_{in} = P_{loss} \\quad \\text{at resonance } \\omega_d = \\omega_0$$",
+        "note": "P_in is driven power input per cycle, P_loss damping loss, omega_d drive frequency, omega_0 natural frequency; equality sets steady amplitude."
+      },
+      "figure": {
+        "caption": "A resonance curve of amplitude versus drive frequency with the sharp peak at the natural frequency."
+      },
+      "example": {
+        "title": "Pumping the swing",
+        "problem": "A driver adds $4.0$ J per cycle against $4.0$ J of damping loss. After $10$ cycles, how much total energy entered?",
+        "steps": [
+          "Per-cycle balance holds amplitude steady.",
+          "Total input is $10(4.0) = 40$ J.",
+          "All $40$ J flowed through to heat, keeping the swing alive."
+        ],
+        "result": "$40\\,\\text{J}$ entered in total."
+      },
+      "checks": [
+        {
+          "question": "A driver adds 3.0 J per cycle for 20 cycles at steady state. How much total energy entered in joules?",
+          "answer": 60,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What frequency match makes tiny pushes build enormous response?",
+          "answer": [
+            "resonance",
+            "resonant",
+            "resonant frequency"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Oscillators at Work",
+      "paragraphs": [
+        "Timekeeping runs on steady oscillators: a quartz crystal vibrating at $32768$ Hz divides down to exact one-second ticks, since its period is $1/32768 \\approx 30.5$ microseconds. Pendulum clocks, balance wheels, and atomic fountains all guard one stable resonance against a noisy world. Stability, not size, is the design goal.",
+        "Seismometers invert the idea, holding a mass still while the ground shakes beneath it. The relative motion traces earthquake energy directly, with damping tuned to flatten the response across frequencies. Microphones, accelerometers, and guitar pickups are the very same physics in miniature. Elegant and practical.",
+        "From child swings to power grids, every sustained oscillation balances input against loss at a chosen amplitude. The tools of this lesson track that budget anywhere: exchange between forms, square-law scaling, spiral portraits, exponential decay, and resonant refill. Energy thinking turns buzzing complexity into tidy accounts."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - clock period",
+        "tex": "$$T = \\frac{1}{f}$$",
+        "note": "T is the period in seconds and f the frequency in hertz; quartz at 32768 Hz ticks every 30.5 microseconds."
+      },
+      "figure": {
+        "caption": "A quartz tuning fork, a seismometer mass, and a swing, each labeled with frequency and energy flow."
+      },
+      "example": {
+        "title": "Quartz tick",
+        "problem": "A quartz crystal oscillates at $f = 32768$ Hz. Find its period in microseconds.",
+        "steps": [
+          "$T = 1/32768$ s $= 3.0518 \\times 10^{-5}$ s.",
+          "Multiply by $10^6$ to get $30.5$ microseconds.",
+          "Binary dividers turn this buzz into one-second steps."
+        ],
+        "result": "$T = 30.5\\,\\mu\\text{s}$."
+      },
+      "checks": [
+        {
+          "question": "A tuning fork sounds at 440 Hz. What is its period in milliseconds? (1/440 = 0.00227 s)",
+          "answer": 2.27,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What instrument holds a mass still while the ground shakes beneath it?",
+          "answer": [
+            "seismometer",
+            "seismograph"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: hold the note",
+        "description": "Tune drive frequency onto resonance and watch amplitude peak.",
+        "config": {
+          "mode": "energy"
+        },
+        "sliders": [
+          {
+            "key": "frequency",
+            "label": "Drive frequency",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "Hz"
+          },
+          {
+            "key": "damping",
+            "label": "Damping",
+            "min": 0,
+            "max": 0.5,
+            "step": 0.01,
+            "value": 0.05,
+            "unit": ""
+          }
         ]
       }
     }
-  ]
+  ],
+  "slug": "energy_in_oscillators",
+  "title": "Energy in Oscillators",
+  "subtitle": "Follow kinetic and potential energy through each swing and learn how amplitude, damping, and driving set the energy budget.",
+  "heroLead": "The Energy of",
+  "overview": "From spring-mass swaps to resonance, this lesson builds oscillator fluency step by step. You will track energy exchange, scale energy with amplitude, read phase space, quantify damping, and balance driven energy input.",
+  "sim": {
+    "type": "oscillator",
+    "title": "Energy Bench: Swings and Springs",
+    "description": "Change amplitude, frequency, and damping, then watch kinetic and potential energy trade places.",
+    "config": {
+      "mode": "energy"
+    },
+    "sliders": [
+      {
+        "key": "amplitude",
+        "label": "Amplitude",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "value": 1,
+        "unit": "m"
+      },
+      {
+        "key": "frequency",
+        "label": "Frequency",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "value": 0.5,
+        "unit": "Hz"
+      },
+      {
+        "key": "damping",
+        "label": "Damping",
+        "min": 0,
+        "max": 0.5,
+        "step": 0.01,
+        "value": 0.05,
+        "unit": ""
+      }
+    ]
+  }
 }

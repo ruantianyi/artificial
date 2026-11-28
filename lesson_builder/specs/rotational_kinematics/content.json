@@ -1,223 +1,492 @@
 {
-  "slug": "rotational_kinematics",
-  "title": "Rotational Kinematics",
-  "subtitle": "Learn how physicists describe spinning and rolling with a few linked variables, and master the four equations that turn angular motion into one-step calculations.",
-  "heroLead": "The Physics of",
-  "overview": "Rotational kinematics describes spinning bodies with angular displacement, angular velocity and angular acceleration. This lesson connects those quantities to the linear motion of the rim, builds the four constant-acceleration equations, and shows how the no-slip condition ties a rolling wheel's spin to its forward speed.",
-  "sim": {
-    "type": "rotation",
-    "title": "Rotation Lab: Spin Up and Roll Out",
-    "description": "Set the torque, the moment of inertia and the wheel radius, then watch angular acceleration and the resulting rolling speed.",
-    "config": { "mode": "rolling" },
-    "sliders": [
-      { "key": "torque", "label": "Applied torque (τ)", "min": 0, "max": 10, "step": 0.5, "value": 2, "unit": "N·m" },
-      { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.1, "max": 2.0, "step": 0.1, "value": 0.5, "unit": "kg·m²" },
-      { "key": "radius", "label": "Wheel radius (R)", "min": 0.2, "max": 1.2, "step": 0.05, "value": 0.5, "unit": "m" }
-    ]
-  },
   "chapters": [
     {
-      "title": "Angular Displacement and the Radian",
+      "title": "Angles in Radians",
       "paragraphs": [
-        "Rotation is measured by angle, not by distance along a straight line. When a point moves along a circular path, its <strong>angular displacement</strong> $\\Delta\\theta$ is the angle swept out by the radius drawn from the centre. The natural unit is the <strong>radian</strong>, defined so that an arc of length equal to the radius subtends exactly one radian. Because the full circumference is $2\\pi r$, one complete revolution equals $2\\pi$ radians, or about $6.283$.",
-        "Radians connect angle to arc length through the simple relation $s=r\\theta$, valid only when $\\theta$ is measured in radians. A wheel of radius $0.25\\,\\text{m}$ turned through $3.0\\,\\text{rad}$ therefore lays out $0.75\\,\\text{m}$ of rim, and that same angle in degrees is about $172^\\circ$. This is why physicists prefer radians: the conversion factor $r$ disappears from the equations, and angular and linear quantities combine without stray constants of $180/\\pi$.",
-        "Angular displacement carries a sign, fixed by a convention such as counterclockwise-positive. For a fixed axis the signed scalar records direction, so $+2\\pi$ and $-2\\pi$ describe the same final orientation but different paths. When the axis can tilt, angular displacements no longer add like ordinary vectors: rotating a book $90^\\circ$ about one axis and then another gives a different orientation from reversing the order. That non-commutativity is why general rotations need the mathematics of three-dimensional vectors and quaternions."
+        "An angle in <strong>radians</strong> is the arc length divided by the radius, $\\theta = s/r$, making it a pure ratio with no dimensions. A full turn sweeps $2\\pi$ radians, a half turn sweeps $\\pi$, and a right angle sweeps $\\pi/2$. Because radians derive from length over length, they slide into calculus formulas that degrees would break with stray conversion factors.",
+        "Converting is routine: multiply degrees by $\\pi/180$ to get radians, or multiply radians by $180/\\pi$ for degrees. A $60$-degree rotation is $\\pi/3$ radians, and $3.0$ radians is about $172$ degrees. Angular speed inherits the unit: radians per second is the natural rate for every spinning formula in this lesson. A quick sketch of the arc beside the radius keeps the ratio vivid.",
+        "Thinking in radians pays off immediately: a wheel of radius $0.5$ m turning $4.0$ radians rolls out $s = r\\theta = 2.0$ m of arc. Small angles approximate their own sine and tangent, which simplifies pendulum and vibration analysis later. From here on, every angular quantity in this lesson uses radians unless stated otherwise."
       ],
       "formula": {
-        "heading": "KEY RELATION · Arc length and the radian",
-        "tex": "$$s=r\\theta,\\qquad 2\\pi\\ \\text{rad}=360^\\circ,\\qquad 1\\ \\text{rad}\\approx57.3^\\circ$$",
-        "note": "$s$ is the arc length along the circle, $r$ the radius, and $\\theta$ the angular displacement measured in radians (not degrees)."
+        "heading": "KEY RELATION - arc length",
+        "tex": "$$s = r\\theta$$",
+        "note": "s is arc length in meters, r radius in meters, and theta angle in radians; it converts rotation to distance traveled along the rim."
       },
-      "figure": { "caption": "A wheel of radius 0.25 m turned through an angular displacement of 1.2 rad: the rim point sweeps an arc of s = rθ = 0.30 m, and the small angle marker shows the radian definition." },
+      "figure": {
+        "caption": "A wheel with radius and swept arc labels showing s = r theta for one radian."
+      },
       "example": {
-        "title": "Arc length on a pulley",
-        "problem": "A pulley of radius $0.25\\,\\text{m}$ turns through an angular displacement of $3.0\\,\\text{rad}$. Find the length of belt that passes over it, the angle in degrees, and the number of revolutions.",
+        "title": "Rim distance",
+        "problem": "A wheel of radius $0.50$ m rotates through $4.0$ radians. How far does a rim point travel?",
         "steps": [
-          "Convert the angle to degrees: $\\theta=3.0\\times\\frac{180^\\circ}{\\pi}=171.9^\\circ$.",
-          "Apply the arc-length relation: $s=r\\theta=(0.25)(3.0)=0.75\\,\\text{m}$.",
-          "Convert to revolutions: $3.0/(2\\pi)=0.477\\,\\text{rev}$, a little under half a turn."
+          "Arc length is $s = r\\theta = (0.50)(4.0)$.",
+          "$s = 2.0$ m.",
+          "The same product converts any spin into rim distance."
         ],
-        "result": "$s=0.75\\,\\text{m}$ of belt, for an angular displacement of about $172^\\circ$ or $0.48\\,\\text{rev}$."
+        "result": "$s = 2.0\\,\\text{m}$."
       },
       "checks": [
-        { "question": "A wheel of radius $0.50\\,\\text{m}$ turns through $2.0\\,\\text{rad}$. How long is the arc traced by a point on its rim, in metres?", "answer": 1.0, "placeholder": "Enter a number" },
-        { "question": "What is the SI unit of angular displacement?", "answer": ["radian", "radians", "rad"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A pulley of radius 0.25 m turns through 8.0 radians. How far does the belt move in meters?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What angle unit is defined as arc length over radius?",
+          "answer": [
+            "radians",
+            "radian",
+            "rad"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
       "title": "Angular Velocity",
       "paragraphs": [
-        "<strong>Angular velocity</strong> is the rate at which angular displacement changes. The average value over an interval is $\\omega_{\\text{avg}}=\\Delta\\theta/\\Delta t$, and the instantaneous value is the limit $\\omega=d\\theta/dt$ as the interval shrinks. Its SI unit is the radian per second, written $\\text{rad/s}$, and its sign follows the same convention as angular displacement, so a negative $\\omega$ means the body turns clockwise about the chosen axis.",
-        "For uniform rotation, angular speed is tied directly to the <strong>period</strong> $T$, the time for one full turn, and the <strong>frequency</strong> $f=1/T$: $\\omega=2\\pi/T=2\\pi f$. A wheel completing one revolution every $0.40\\,\\text{s}$ therefore turns at $2\\pi/0.40\\approx15.7\\,\\text{rad/s}$. Frequency in hertz counts turns per second, while angular velocity in rad/s counts radians per second, and the factor $2\\pi$ converts between them.",
-        "Angular velocity fixes the linear speed of every point on a rigid body through $v=r\\omega$, where $r$ is that point's perpendicular distance from the axis. All points share the same $\\omega$, but the rim of a wheel moves faster than a point near its hub. A bicycle tyre of radius $0.35\\,\\text{m}$ spinning at $15.7\\,\\text{rad/s}$ therefore gives every point on its rim a speed of about $5.5\\,\\text{m/s}$ relative to the axle, which equals the bicycle's speed when the wheel rolls without slipping."
+        "<strong>Angular velocity</strong> $\\omega = d\\theta/dt$ measures how fast an angle opens, in radians per second. A record spinning at $33$ revolutions per minute turns at $33(2\\pi)/60 \\approx 3.5$ rad/s. Spotting the radian unit in a problem statement is the cue to use these spin formulas directly, with no degree conversion needed. Direction follows the right-hand rule: curl the fingers with the spin and the thumb points along the $\\omega$ vector.",
+        "Every point on a rigid body shares one $\\omega$, but rim speed grows with radius through $v = r\\omega$. A merry-go-round edge at $3$ m outruns a seat at $1$ m by three times, though both complete each turn together. This single rule links dashboard tachometers to actual road speed through wheel radius. Vinyl grooves near the label sweep past the needle far slower than outer grooves at the same spin rate.",
+        "Frequency $f$ counts turns per second and period $T$ times one turn, joined by $\\omega = 2\\pi f = 2\\pi/T$. A car wheel at $10$ rev/s carries $\\omega = 62.8$ rad/s. Gears trade $\\omega$ for torque in inverse ratio, which the next chapters exploit repeatedly. A bicycle wheel spinning at twenty radians per second turns about three times each second, a cadence any tachometer reads directly."
       ],
       "formula": {
-        "heading": "KEY RELATION · Angular velocity, period and rim speed",
-        "tex": "$$\\omega=\\frac{\\Delta\\theta}{\\Delta t}=\\frac{2\\pi}{T}=2\\pi f,\\qquad v=r\\omega$$",
-        "note": "$\\Delta\\theta$ is the angle swept in time $\\Delta t$, $T$ the period of one revolution, $f$ the frequency in hertz, and $v$ the linear speed of a point at perpendicular distance $r$ from the axis."
+        "heading": "KEY RELATION - angular velocity",
+        "tex": "$$\\omega = \\frac{d\\theta}{dt} = 2\\pi f$$",
+        "note": "omega is angular velocity in rad/s, theta angle in radians, t time, f frequency in turns per second; frequency and period obey f = 1/T."
       },
-      "figure": { "caption": "Left: a bicycle wheel of radius 0.35 m spinning at 15.7 rad/s, so the rim moves at v = rω = 5.5 m/s. Right: the angle-time graph is a straight line whose slope is the angular velocity." },
+      "figure": {
+        "caption": "A spinning disk with the omega vector, rim speed arrows, and a tachometer readout."
+      },
       "example": {
-        "title": "Bicycle wheel spin rate",
-        "problem": "A bicycle wheel of radius $0.35\\,\\text{m}$ completes $25$ revolutions in $10\\,\\text{s}$. Find its angular velocity, its period, and the speed of a point on the tyre.",
+        "title": "Tachometer math",
+        "problem": "A wheel spins at $10$ rev/s. Find its angular velocity in rad/s.",
         "steps": [
-          "Total angle: $\\Delta\\theta=25\\times2\\pi=157.1\\,\\text{rad}$.",
-          "Angular velocity: $\\omega=\\Delta\\theta/\\Delta t=157.1/10=15.7\\,\\text{rad/s}$.",
-          "Period: $T=10/25=0.40\\,\\text{s}$, and indeed $2\\pi/0.40=15.7\\,\\text{rad/s}$.",
-          "Tyre speed: $v=r\\omega=(0.35)(15.7)=5.5\\,\\text{m/s}$."
+          "Each turn is $2\\pi$ radians, so $\\omega = 2\\pi(10)$.",
+          "$\\omega = 62.8$ rad/s.",
+          "Multiply by radius to get road speed."
         ],
-        "result": "$\\omega\\approx15.7\\,\\text{rad/s}$, $T=0.40\\,\\text{s}$, and $v\\approx5.5\\,\\text{m/s}$."
+        "result": "$\\omega = 62.8\\,\\text{rad/s}$."
       },
       "checks": [
-        { "question": "A wheel completes $4.0$ revolutions in $2.0\\,\\text{s}$. What is its angular velocity in rad/s?", "answer": 12.6, "placeholder": "Enter a number" },
-        { "question": "For a fixed angular speed, does a point farther from the axis move faster or slower than a point nearer the axis?", "answer": ["faster", "greater", "higher"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A drill spins at 5 rev/s. What is its angular velocity in rad/s? (pi = 3.14)",
+          "answer": 31.4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What vector direction rule uses curled fingers and an extended thumb?",
+          "answer": [
+            "right-hand rule",
+            "right hand rule",
+            "right hand"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "rotation",
         "title": "Mini Experiment: spin rate versus rim speed",
-        "description": "Change the wheel radius and the angular speed, and compare how fast a point on the rim travels.",
-        "config": { "mode": "disk" },
+        "description": "Grow the wheel radius and watch rim speed climb at fixed spin rate.",
+        "config": {
+          "mode": "disk"
+        },
         "sliders": [
-          { "key": "omega0", "label": "Angular speed (ω)", "min": 0, "max": 20, "step": 0.5, "value": 4, "unit": "rad/s" },
-          { "key": "radius", "label": "Wheel radius (r)", "min": 0.2, "max": 1.0, "step": 0.05, "value": 0.35, "unit": "m" }
+          {
+            "key": "radius",
+            "label": "Wheel radius",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "m"
+          },
+          {
+            "key": "omega0",
+            "label": "Spin rate",
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "value": 10,
+            "unit": "rad/s"
+          }
         ]
       }
     },
     {
       "title": "Angular Acceleration",
       "paragraphs": [
-        "<strong>Angular acceleration</strong> describes how quickly angular velocity changes. Its average value is $\\alpha_{\\text{avg}}=\\Delta\\omega/\\Delta t$ and its instantaneous value is $\\alpha=d\\omega/dt$, measured in radians per second squared, $\\text{rad/s}^2$. A body spinning steadily has zero angular acceleration even though its angular velocity is large, just as a car cruising at constant speed has zero linear acceleration. Only a change in the spin rate registers.",
-        "The sign of $\\alpha$ relative to $\\omega$ decides whether the body speeds up or slows down. When both have the same sign the spin rate grows; when they have opposite signs the rotation decelerates, as it does when a brake pad grips a spinning flywheel. A common mistake is to read $\\alpha<0$ as necessarily slowing down. A wheel turning clockwise, carrying negative $\\omega$, actually speeds up when $\\alpha$ is also negative.",
-        "Angular acceleration is produced by torque and resisted by moment of inertia, through Newton's second law for rotation, $\\tau=I\\alpha$. The tangential acceleration of a point at radius $r$ is $a_t=r\\alpha$, so a centrifuge's outer wall endures far more acceleration than its centre. Real instruments exploit this: laboratory centrifuges reach $\\alpha$ of tens of thousands of $\\text{rad/s}^2$ so that samples at $0.10\\,\\text{m}$ feel hundreds of times the acceleration of gravity."
+        "<strong>Angular acceleration</strong> $\\alpha = d\\omega/dt$ measures how quickly spin rate changes, in radians per second squared. A drill climbing from rest to $30$ rad/s in $3$ s averages $\\alpha = 10$ rad/s-squared. Like $\\omega$, it is a vector along the axle, positive when the spin speeds up in the chosen sense. That vector points along the axle by convention, flipping end for end when the spin reverses direction.",
+        "Torque causes angular acceleration through the rotational second law $\\tau = I\\alpha$, where moment of inertia $I$ plays the role of mass. A torque of $4$ N-m on $I = 0.5$ kg-m-squared gives $\\alpha = 8$ rad/s-squared. Large inertia resists spin-up exactly as large mass resists push, which is why flywheels smooth engines. Removing the torque lets the spin coast at a constant rate, exactly as a pushed mass glides on without friction.",
+        "Rim points feel two accelerations: tangential $a_t = r\\alpha$ along the motion and centripetal $a_c = r\\omega^2$ toward the center. Braking hard in a turn combines both, which is why tires skid when drivers demand too much of each at once. Separating these components clarifies every spinning-machine analysis. A washing machine on spin cycle demonstrates the split, pressing clothes outward while the drum angle advances steadily."
       ],
       "formula": {
-        "heading": "KEY RELATION · Angular and tangential acceleration",
-        "tex": "$$\\alpha=\\frac{\\Delta\\omega}{\\Delta t}=\\frac{d\\omega}{dt},\\qquad \\tau=I\\alpha,\\qquad a_t=r\\alpha$$",
-        "note": "$\\Delta\\omega$ is the change in angular velocity in time $\\Delta t$, $\\tau$ the net torque, $I$ the moment of inertia about the axis, and $a_t$ the tangential acceleration at radius $r$."
+        "heading": "KEY RELATION - rotational second law",
+        "tex": "$$\\tau = I\\alpha$$",
+        "note": "tau is torque in N-m, I moment of inertia in kg-m-squared, and alpha angular acceleration in rad/s-squared; it is the rotational form of F = ma."
       },
-      "figure": { "caption": "A centrifuge spinning up: the angular velocity grows linearly in time with slope α = 39 rad/s², while a point at r = 0.10 m feels a tangential acceleration a_t = rα = 3.9 m/s²." },
+      "figure": {
+        "caption": "A disk with torque arrow, inertia label, and tangential plus centripetal acceleration arrows."
+      },
       "example": {
-        "title": "Spinning up a centrifuge",
-        "problem": "A centrifuge rotor accelerates uniformly from rest to $3000\\,\\text{rev/min}$ in $8.0\\,\\text{s}$. Find its angular acceleration, the tangential acceleration at $r=0.10\\,\\text{m}$, and the number of turns made.",
+        "title": "Spin-up rate",
+        "problem": "A torque of $4.0$ N-m acts on inertia $I = 0.50$ kg-m-squared. Find $\\alpha$.",
         "steps": [
-          "Convert the final rate: $\\omega=3000\\times\\frac{2\\pi}{60}=314.2\\,\\text{rad/s}$.",
-          "Angular acceleration: $\\alpha=\\frac{314.2-0}{8.0}=39.3\\,\\text{rad/s}^2$.",
-          "Tangential acceleration at the sample radius: $a_t=r\\alpha=(0.10)(39.3)=3.9\\,\\text{m/s}^2$.",
-          "Angle turned: $\\Delta\\theta=\\tfrac12\\alpha t^2=\\tfrac12(39.3)(8.0)^2=1257\\,\\text{rad}$, which is $200$ revolutions."
+          "$\\alpha = \\tau/I = 4.0/0.50$.",
+          "$\\alpha = 8.0$ rad/s-squared.",
+          "Double the inertia and the spin-up rate halves."
         ],
-        "result": "$\\alpha\\approx39\\,\\text{rad/s}^2$, $a_t\\approx3.9\\,\\text{m/s}^2$, and the rotor turns $200$ times during spin-up."
+        "result": "$\\alpha = 8.0\\,\\text{rad/s}^2$."
       },
       "checks": [
-        { "question": "A wheel's angular speed rises uniformly from $2.0$ to $10\\,\\text{rad/s}$ in $4.0\\,\\text{s}$. What is its angular acceleration in rad/s²?", "answer": 2.0, "placeholder": "Enter a number" },
-        { "question": "If angular acceleration points opposite to angular velocity, does the spin rate increase or decrease?", "answer": ["decrease", "decreases", "slow down", "slows down"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A torque of 6.0 N-m acts on inertia 2.0 kg-m-squared. What is alpha in rad/s-squared?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What rotational quantity plays the role of mass in tau = I alpha?",
+          "answer": [
+            "inertia",
+            "moment of inertia",
+            "moment"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Constant-Angular-Acceleration Equations",
+      "title": "Constant Angular Acceleration",
       "paragraphs": [
-        "When angular acceleration is constant, the equations of rotational kinematics mirror the familiar straight-line equations exactly. Replacing $x$ with $\\theta$, $v$ with $\\omega$ and $a$ with $\\alpha$ turns $v=u+at$ into $\\omega=\\omega_0+\\alpha t$, and $s=ut+\\tfrac12at^2$ into $\\Delta\\theta=\\omega_0t+\\tfrac12\\alpha t^2$. Each symbol means the same kind of thing as before, which is why one set of algebra serves both translation and rotation.",
-        "The remaining two relations close the set: $\\omega^2=\\omega_0^2+2\\alpha\\Delta\\theta$ and $\\Delta\\theta=\\tfrac12(\\omega_0+\\omega)t$. Reach for the squared equation when time is neither given nor asked for, and for the average form when both the initial and final spin rates are known. Together the four equations contain five quantities, so specifying any three determines the other two.",
-        "These equations apply only while $\\alpha$ is constant; a changing torque means an integration, not a substitution. They also assume a fixed rotation axis, so they say nothing about a body whose axle tilts while it spins. Within those limits they are powerful: they describe a hard-drive platter coasting to rest, a turbine reaching full speed, and a potter's wheel slowing under a steady hand, all with the same three formulas."
+        "With steady $\\alpha$, rotation mirrors straight-line kinematics exactly: $\\omega = \\omega_0 + \\alpha t$, $\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2$, and $\\omega^2 = \\omega_0^2 + 2\\alpha\\theta$. Each formula trades one unknown, just like $v$, $x$, and $a$ do. A flywheel gaining $2$ rad/s-squared for $5$ s from rest reaches $10$ rad/s after sweeping $25$ radians. A potter wheel started gently and left to accelerate evenly follows the same table, reaching working speed after a predictable number of turns.",
+        "Choosing the timeless equation skips $t$ when only angles and speeds matter: a turbine coasting from $40$ rad/s to rest over $100$ radians has $\\alpha = -8$ rad/s-squared. Signs carry the physics: positive $\\alpha$ with positive $\\omega$ means speeding up, while opposing signs mean slowing down. Diagramming the spin sense first prevents most sign errors.",
+        "These equations assume a rigid body and constant torque, so check both before applying them. Gears and belts couple angles by fixed ratios, letting one solution cascade through a drivetrain. Mastering this parallel table halves the memory load of mechanics: learn one set, use it twice."
       ],
       "formula": {
-        "heading": "KEY RELATION · Rotational kinematics at constant α",
-        "tex": "$$\\omega=\\omega_0+\\alpha t,\\qquad \\Delta\\theta=\\omega_0t+\\tfrac12\\alpha t^2,\\qquad \\omega^2=\\omega_0^2+2\\alpha\\Delta\\theta,\\qquad \\Delta\\theta=\\tfrac12(\\omega_0+\\omega)t$$",
-        "note": "$\\omega_0$ is the initial angular velocity, $\\omega$ the final angular velocity, $\\alpha$ the constant angular acceleration, $t$ the elapsed time, and $\\Delta\\theta$ the angular displacement."
+        "heading": "KEY RELATION - rotational kinematics",
+        "tex": "$$\\omega = \\omega_0 + \\alpha t \\quad\\; \\theta = \\omega_0 t + \\tfrac{1}{2}\\alpha t^2$$",
+        "note": "omega and omega_0 are final and initial angular velocities, alpha constant angular acceleration, t time, theta angular displacement; the timeless form is also available."
       },
-      "figure": { "caption": "An angular-velocity-time graph for a flywheel braking from 12 rad/s to rest in 4.0 s: the slope is α = −3.0 rad/s² and the shaded area under the line equals Δθ = 24 rad (about 3.8 revolutions)." },
+      "figure": {
+        "caption": "A spin-up graph of omega versus time with slope alpha and swept angle as area."
+      },
       "example": {
-        "title": "A flywheel coasting to rest",
-        "problem": "A flywheel spinning at $12\\,\\text{rad/s}$ is braked with a constant angular acceleration of $-3.0\\,\\text{rad/s}^2$. How long does it take to stop, and how many revolutions does it make?",
+        "title": "Flywheel spin-up",
+        "problem": "A flywheel starts from rest with $\\alpha = 2.0$ rad/s-squared for $5.0$ s. Find final $\\omega$ and swept angle.",
         "steps": [
-          "Time to stop from $\\omega=\\omega_0+\\alpha t$: $0=12-3.0t$, so $t=4.0\\,\\text{s}$.",
-          "Angle turned: $\\Delta\\theta=\\omega_0t+\\tfrac12\\alpha t^2=(12)(4.0)+\\tfrac12(-3.0)(4.0)^2=48-24=24\\,\\text{rad}$.",
-          "Check with the squared equation: $0=144+2(-3.0)\\Delta\\theta$ gives $\\Delta\\theta=24\\,\\text{rad}$, consistent.",
-          "Convert to revolutions: $24/(2\\pi)=3.8\\,\\text{rev}$."
+          "$\\omega = 0 + (2.0)(5.0) = 10$ rad/s.",
+          "$\\theta = 0 + 0.5(2.0)(25) = 25$ radians.",
+          "That is about $4.0$ full turns."
         ],
-        "result": "The flywheel stops in $4.0\\,\\text{s}$ after turning $24\\,\\text{rad}$, about $3.8$ revolutions."
+        "result": "$\\omega = 10\\,\\text{rad/s}$, $\\theta = 25\\,\\text{rad}$."
       },
       "checks": [
-        { "question": "A disk starts from rest with constant angular acceleration $4.0\\,\\text{rad/s}^2$. What angle, in radians, does it turn in $3.0\\,\\text{s}$?", "answer": 18, "placeholder": "Enter a number" },
-        { "question": "Which variable does the equation $\\omega^2=\\omega_0^2+2\\alpha\\Delta\\theta$ leave out?", "answer": ["time", "t", "elapsed time"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A wheel starts from rest with alpha 3.0 rad/s-squared for 4.0 s. What is final omega in rad/s?",
+          "answer": 12,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which timeless equation links omega, alpha, and theta without time?",
+          "answer": [
+            "omega-squared relation",
+            "v-squared analogue",
+            "timeless equation"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "rotation",
-        "title": "Mini Experiment: torque, inertia and angular acceleration",
-        "description": "Vary the applied torque and the moment of inertia, and watch how the ratio τ/I sets the angular acceleration.",
-        "config": { "mode": "disk" },
+        "title": "Mini Experiment: spin-up timing",
+        "description": "Raise torque or inertia and time how spin rate responds.",
+        "config": {
+          "mode": "disk"
+        },
         "sliders": [
-          { "key": "torque", "label": "Applied torque (τ)", "min": 0, "max": 5, "step": 0.1, "value": 1.0, "unit": "N·m" },
-          { "key": "inertia", "label": "Moment of inertia (I)", "min": 0.1, "max": 2.0, "step": 0.1, "value": 0.5, "unit": "kg·m²" }
+          {
+            "key": "torque",
+            "label": "Torque",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.5,
+            "value": 2,
+            "unit": "N-m"
+          },
+          {
+            "key": "inertia",
+            "label": "Inertia",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 0.5,
+            "unit": "kg-m2"
+          }
         ]
       }
+    },
+    {
+      "title": "Linking Linear and Angular Motion",
+      "paragraphs": [
+        "Every spinning part carries a linear shadow: rim speed $v = r\\omega$, tangential acceleration $a_t = r\\alpha$, and centripetal acceleration $a_c = r\\omega^2 = v^2/r$. A point twice as far out moves twice as fast and needs four times the inward pull. These three bridges convert any angular answer into forces, distances, and times engineers can build.",
+        "Centripetal demand grows brutally with speed: doubling $\\omega$ at fixed radius quadruples $a_c$. A $2$ m arm at $3$ rad/s gives $v = 6$ m/s but demands $a_c = 18$ m/s-squared of inward acceleration. centrifuges exploit this square law to separate samples, while grinders must contain it to avoid bursting. Designers size centrifuge walls from this number, because underestimating the square law risks catastrophic structural failure.",
+        "The $v^2/r$ form shines when speed is known and radius fixed, as in cornering cars and orbiting satellites. Banking and downforce supply the needed inward force without skidding. Whenever a problem mixes spinning with pushing, pick the form whose variables are given and translate once. Satellite dishes tracking geostationary relays apply the same translation, holding aim while the ground station rotates beneath them."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - circular motion bridges",
+        "tex": "$$v = r\\omega \\quad a_t = r\\alpha \\quad a_c = r\\omega^2$$",
+        "note": "v is rim speed, r radius, omega angular velocity, alpha angular acceleration, a_t tangential and a_c centripetal acceleration; all use radians."
+      },
+      "figure": {
+        "caption": "A centrifuge arm with v, a-t, and a-c arrows at two radii showing the square-law growth."
+      },
+      "example": {
+        "title": "Centrifuge forces",
+        "problem": "A sample rides at $r = 2.0$ m with $\\omega = 3.0$ rad/s. Find $v$ and $a_c$.",
+        "steps": [
+          "$v = r\\omega = (2.0)(3.0) = 6.0$ m/s.",
+          "$a_c = r\\omega^2 = (2.0)(9.0) = 18$ m/s-squared.",
+          "The inward pull is nearly twice gravity."
+        ],
+        "result": "$v = 6.0\\,\\text{m/s}$, $a_c = 18\\,\\text{m/s}^2$."
+      },
+      "checks": [
+        {
+          "question": "A point at radius 0.50 m spins at omega 4.0 rad/s. What is its centripetal acceleration in m/s-squared?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What inward-pointing acceleration keeps rim points on their circular path?",
+          "answer": [
+            "centripetal",
+            "centripetal acceleration"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
     },
     {
       "title": "Rolling Without Slipping",
       "paragraphs": [
-        "<strong>Rolling without slipping</strong> is the no-slip condition that binds a wheel's rotation to its forward motion. The point of the rim in contact with the ground is instantaneously at rest, so the centre must move forward at exactly $v_{\\text{cm}}=\\omega R$. If the wheel spun faster than this, the contact patch would skid; if slower, it would drag, and either way kinetic friction would act until the condition was restored.",
-        "The condition also links angles and distances. As the wheel turns through $\\Delta\\theta$, its centre advances by $\\Delta s=R\\,\\Delta\\theta$, the same arc length the rim unfolds onto the road. Over one full revolution the bicycle travels one circumference, $2\\pi R$. This is why the gear ratio on a bicycle works: one crank turn drives the rear wheel through the chain, and the wheel's rotation then converts directly into distance.",
-        "Rolling motion can be split into two parts for analysis: a translation of the centre of mass at $v_{\\text{cm}}$ plus a rotation about the centre at $\\omega$. At the top of a rolling wheel the two velocities point the same way and add to $2v_{\\text{cm}}$, while at the bottom they oppose and cancel to zero. This instantaneous cancellation is the signature of pure rolling, and it is why a rolling wheel does not scrape the road as it moves."
+        "A wheel rolling without slipping ties translation to rotation through $v_{cm} = R\\omega$ and $s = R\\theta$. The contact patch is instantaneously at rest, so the center advances exactly one circumference per turn. A $0.35$ m bicycle wheel spinning at $20$ rad/s cruises at $7.0$ m/s with no skid at the ground.",
+        "The no-slip condition also splits velocities around the hub: the top of the wheel races at $2v_{cm}$ while the contact point rests. Cycloid tracks of rim chalk confirm this doubling. Drive wheels exploit static friction at that resting patch to push the vehicle forward without wasting energy in sliding.",
+        "Slipping breaks the bond: locked brakes drag a sliding patch, and spinning tires smoke against pavement. Anti-lock systems pulse braking to preserve rolling contact and steering. Judging rolling versus sliding by checking $v_{cm}$ against $R\\omega$ diagnoses every wheel problem in seconds. Use it constantly and confidently. Locked wheels leave long skid marks precisely because sliding friction replaces the efficient static grip of rolling."
       ],
       "formula": {
-        "heading": "KEY RELATION · The no-slip condition",
-        "tex": "$$v_{\\text{cm}}=\\omega R,\\qquad \\Delta s=R\\,\\Delta\\theta,\\qquad a_{\\text{cm}}=\\alpha R$$",
-        "note": "$v_{\\text{cm}}$ is the centre-of-mass speed, $\\omega$ the angular velocity, $R$ the wheel radius, $\\Delta s$ the distance rolled, $\\Delta\\theta$ the angle turned, and $a_{\\text{cm}}$ the centre-of-mass acceleration."
+        "heading": "KEY RELATION - rolling without slipping",
+        "tex": "$$v_{cm} = R\\omega \\quad s = R\\theta$$",
+        "note": "v_cm is center-of-mass speed, R wheel radius, omega spin rate, s distance rolled, theta turned angle; it holds only with static contact."
       },
-      "figure": { "caption": "A wheel of radius 0.33 m rolling without slipping at 6.0 m/s: the contact point is instantaneously at rest, the axle moves at v_cm, and the top of the rim moves at 2v_cm = 12 m/s; the distance rolled equals R times the angle turned." },
+      "figure": {
+        "caption": "A rolling wheel with contact patch at rest, center at v, and top at 2v plus a cycloid trace."
+      },
       "example": {
-        "title": "A rolling bicycle wheel",
-        "problem": "A bicycle wheel of radius $0.33\\,\\text{m}$ rolls without slipping at $6.0\\,\\text{m/s}$. Find its angular velocity, the distance travelled in $5.0\\,\\text{s}$, and the angle turned in that time.",
+        "title": "Bicycle cruise",
+        "problem": "A wheel of radius $0.35$ m rolls without slipping at $\\omega = 20$ rad/s. Find $v_{cm}$.",
         "steps": [
-          "No-slip condition: $\\omega=v_{\\text{cm}}/R=6.0/0.33=18.2\\,\\text{rad/s}$.",
-          "Distance in $5.0\\,\\text{s}$: $\\Delta s=v_{\\text{cm}}t=(6.0)(5.0)=30\\,\\text{m}$.",
-          "Angle turned: $\\Delta\\theta=\\Delta s/R=30/0.33=90.9\\,\\text{rad}$.",
-          "Convert: $90.9/(2\\pi)=14.5\\,\\text{revolutions}$."
+          "No-slip gives $v_{cm} = R\\omega = (0.35)(20)$.",
+          "$v_{cm} = 7.0$ m/s.",
+          "The top of the tire moves at $14$ m/s relative to the ground."
         ],
-        "result": "$\\omega\\approx18\\,\\text{rad/s}$; the wheel covers $30\\,\\text{m}$ while turning about $91\\,\\text{rad}$, or $14.5$ revolutions."
+        "result": "$v_{cm} = 7.0\\,\\text{m/s}$."
       },
       "checks": [
-        { "question": "A wheel of radius $0.40\\,\\text{m}$ rolls without slipping at $4.0\\,\\text{m/s}$. What is its angular velocity in rad/s?", "answer": 10, "placeholder": "Enter a number" },
-        { "question": "For a wheel rolling without slipping, what is the instantaneous speed of the point of the rim touching the ground?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Rolling on a Slope and the No-Slip Constraint",
-      "paragraphs": [
-        "On a slope, the no-slip condition becomes a constraint on acceleration: $a_{\\text{cm}}=\\alpha R$. Static friction at the contact point supplies the torque that spins the wheel up, and because that point is at rest there is no rubbing, so no energy is lost to sliding. The friction force is static, not kinetic, which is why a ball can roll down an incline and lose almost no mechanical energy to the surface.",
-        "Combining $a_{\\text{cm}}=\\alpha R$ with $\\tau=I\\alpha$ and Newton's second law along the slope gives $a_{\\text{cm}}=g\\sin\\theta/(1+I/(MR^2))$. The denominator is always greater than one, so rolling is slower than frictionless sliding. A solid cylinder, with $I=\\tfrac12MR^2$, reaches $a=\\tfrac23g\\sin\\theta$, while a hoop with $I=MR^2$ manages only $\\tfrac12g\\sin\\theta$; a hollow body stores more of its energy in rotation and therefore translates less quickly.",
-        "The no-slip assumption fails if the required friction exceeds the static limit $\\mu_sN$. A wheel on ice, or a car accelerating too hard, will spin or skid instead, and the simple constraint $a=\\alpha R$ no longer holds. Engineers design tyres and tracks to keep motion in the rolling regime, because rolling friction is far smaller than kinetic friction. Anti-lock brakes exist precisely to prevent the wheel from breaking the no-slip condition during hard stops."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Acceleration of a body rolling down an incline",
-        "tex": "$$a_{\\text{cm}}=\\frac{g\\sin\\theta}{1+\\dfrac{I}{MR^2}},\\qquad a_{\\text{cm}}=\\alpha R$$",
-        "note": "$g$ is the gravitational acceleration, $\\theta$ the incline angle, $I$ the moment of inertia about the centre, $M$ the mass, $R$ the radius, $a_{\\text{cm}}$ the centre-of-mass acceleration, and $\\alpha$ the angular acceleration."
-      },
-      "figure": { "caption": "A solid cylinder of mass 2.0 kg and radius 0.20 m rolling without slipping down a 30° incline: static friction f supplies the spin-up torque, and a_cm = g sin θ / (1 + I/MR²) = 3.3 m/s²." },
-      "example": {
-        "title": "A cylinder rolling down a ramp",
-        "problem": "A uniform solid cylinder of mass $2.0\\,\\text{kg}$ and radius $0.20\\,\\text{m}$ rolls without slipping from rest down a $30^\\circ$ incline. Find its centre-of-mass acceleration, its angular acceleration, and its speed after $2.0\\,\\text{s}$.",
-        "steps": [
-          "Moment of inertia: $I=\\tfrac12MR^2=\\tfrac12(2.0)(0.20)^2=0.040\\,\\text{kg}\\cdot\\text{m}^2$, so $I/(MR^2)=0.5$.",
-          "Acceleration: $a_{\\text{cm}}=\\frac{(9.81)(0.5)}{1+0.5}=3.27\\,\\text{m/s}^2$.",
-          "Angular acceleration from no slip: $\\alpha=a_{\\text{cm}}/R=3.27/0.20=16.4\\,\\text{rad/s}^2$.",
-          "Speed after $2.0\\,\\text{s}$: $v_{\\text{cm}}=a_{\\text{cm}}t=(3.27)(2.0)=6.5\\,\\text{m/s}$, so $\\omega=v_{\\text{cm}}/R=32.7\\,\\text{rad/s}$."
-        ],
-        "result": "$a_{\\text{cm}}\\approx3.3\\,\\text{m/s}^2$, $\\alpha\\approx16\\,\\text{rad/s}^2$, and $v_{\\text{cm}}\\approx6.5\\,\\text{m/s}$ after $2.0\\,\\text{s}$."
-      },
-      "checks": [
-        { "question": "A hoop, for which $I=MR^2$, rolls without slipping from rest down a $30^\\circ$ incline. What is its acceleration in m/s²?", "answer": 2.45, "placeholder": "Enter a number" },
-        { "question": "Released together on a rough incline, which reaches the bottom first: a solid cylinder or a hoop of the same mass and radius?", "answer": ["solid cylinder", "the solid cylinder", "cylinder"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A wheel of radius 0.40 m rolls without slipping at omega 25 rad/s. What is v_cm in m/s?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What friction type at the contact patch makes rolling without slipping possible?",
+          "answer": [
+            "static",
+            "static friction"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "rotation",
-        "title": "Mini Experiment: radius sets the rolling speed",
-        "description": "Spin the wheel at a chosen angular speed and vary its radius to see how far it rolls per second.",
-        "config": { "mode": "rolling" },
+        "title": "Mini Experiment: roll or skid",
+        "description": "Mismatch spin and travel speed to see slipping break the rolling bond.",
+        "config": {
+          "mode": "rolling"
+        },
         "sliders": [
-          { "key": "radius", "label": "Wheel radius (R)", "min": 0.2, "max": 1.0, "step": 0.05, "value": 0.4, "unit": "m" },
-          { "key": "omega0", "label": "Angular speed (ω)", "min": 0, "max": 20, "step": 0.5, "value": 5, "unit": "rad/s" }
+          {
+            "key": "radius",
+            "label": "Wheel radius",
+            "min": 0.1,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.35,
+            "unit": "m"
+          },
+          {
+            "key": "omega0",
+            "label": "Spin rate",
+            "min": 0,
+            "max": 30,
+            "step": 0.5,
+            "value": 20,
+            "unit": "rad/s"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Moment of Inertia and Spin Energy",
+      "paragraphs": [
+        "Mass placement sets <strong>moment of inertia</strong> $I = \\sum mr^2$: rim-weighted hoops ($I = MR^2$) resist spin-up twice as hard as uniform disks ($I = \\tfrac{1}{2}MR^2$). Figure skaters exploit this by pulling arms inward, dropping $I$ and soaring in spin rate as angular momentum is conserved. Shape, not just mass, governs rotational response. Bicycle wheels concentrate mass near the tire, so they resist steering flicks more stubbornly than frame tubing of equal weight.",
+        "Spinning stores <strong>rotational kinetic energy</strong> $K = \\tfrac{1}{2}I\\omega^2$, the exact mirror of $\\tfrac{1}{2}mv^2$. A flywheel with $I = 0.5$ at $\\omega = 10$ holds $25$ J ready to smooth engine pulses. Rolling bodies split energy between translation and spin, which decides race winners on an incline. Regenerative brakes harvest part of this store, converting spin back into charge instead of wasting it as heat.",
+        "Down a ramp, the hoop always loses to the disk because more of its energy locks into spin: acceleration is $g\\sin\\theta/(1 + I/mR^2)$. This single formula ranks sliding blocks, disks, hoops, and spheres without solving forces. Energy thinking thus shortcuts whole classes of rotation problems. Bowling balls and billiard balls sort themselves by the same formula, separating sliders from rollers on any slope."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - rotational kinetic energy",
+        "tex": "$$K = \\tfrac{1}{2}I\\omega^2$$",
+        "note": "K is rotational kinetic energy in joules, I moment of inertia in kg-m-squared, omega angular velocity in rad/s; it parallels linear kinetic energy."
+      },
+      "figure": {
+        "caption": "A hoop versus disk race down a ramp with energy bars splitting translation and spin."
+      },
+      "example": {
+        "title": "Flywheel storage",
+        "problem": "A flywheel has $I = 0.50$ kg-m-squared and spins at $\\omega = 10$ rad/s. Find its stored energy.",
+        "steps": [
+          "$K = 0.5 I\\omega^2 = 0.5(0.50)(100)$.",
+          "$K = 25$ J.",
+          "A rim-weighted hoop of equal mass would store twice as much at this speed."
+        ],
+        "result": "$K = 25\\,\\text{J}$."
+      },
+      "checks": [
+        {
+          "question": "A disk has I = 2.0 kg-m-squared and spins at omega 6.0 rad/s. What is its kinetic energy in joules?",
+          "answer": 36,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which shape factor makes a hoop harder to spin up than a solid disk?",
+          "answer": [
+            "rim weighting",
+            "rim-weighted",
+            "hoop distribution"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Gears, Belts, and Timing",
+      "paragraphs": [
+        "<strong>Gears</strong> couple spin rates in inverse tooth ratio: a $12$-tooth driver turning a $36$-tooth gear triples torque while cutting speed to one third. Meshing teeth enforce $r_1\\omega_1 = r_2\\omega_2$, so rim speeds match at the contact. Clockmakers stack such stages to turn a fast escapement into slow-moving hands with a single spring drive. Compound gear trains multiply ratios stage by stage into enormous reductions.",
+        "Belts and chains do the same work without meshing: crossed belts reverse direction, timing belts lock camshaft phase, and chain drives survive gritty loads. Slip is the enemy, so toothed belts replace friction belts wherever timing matters. Tensioners hold the slack side taut through temperature swings and wear.",
+        "From bicycle derailleurs to clock escapements, ratio thinking rules rotating machinery. Counting teeth replaces solving dynamics: the ratio of radii fixes speeds, and power conservation fixes torques. This chapter closes our lesson by turning every spin into a timed, geared, fully rolling system. Use ratio thinking everywhere."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - gear ratio",
+        "tex": "$$\\frac{\\omega_2}{\\omega_1} = \\frac{r_1}{r_2} = \\frac{N_1}{N_2}$$",
+        "note": "omega are spin rates, r pitch radii, N tooth counts of gears 1 and 2; meshing equalizes rim speed so ratios invert."
+      },
+      "figure": {
+        "caption": "Two meshing gears with tooth counts, rotation arrows, and the 3-to-1 ratio labeled."
+      },
+      "example": {
+        "title": "Bicycle gearing",
+        "problem": "A $12$-tooth chainring drives a $36$-tooth sprocket at $\\omega_1 = 9.0$ rad/s. Find sprocket speed.",
+        "steps": [
+          "Ratio is $N_1/N_2 = 12/36 = 1/3$.",
+          "$\\omega_2 = 9.0/3 = 3.0$ rad/s.",
+          "Torque at the wheel triples while speed drops."
+        ],
+        "result": "$\\omega_2 = 3.0\\,\\text{rad/s}$."
+      },
+      "checks": [
+        {
+          "question": "A 20-tooth gear drives a 60-tooth gear spinning the driver at 30 rad/s. What is driven speed in rad/s?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What machine element trades spin rate for torque by tooth ratio?",
+          "answer": [
+            "gear",
+            "gears",
+            "gear train"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: gear the drivetrain",
+        "description": "Swap tooth counts and watch speed trade against torque.",
+        "config": {
+          "mode": "skater"
+        },
+        "sliders": [
+          {
+            "key": "torque",
+            "label": "Input torque",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.5,
+            "value": 4,
+            "unit": "N-m"
+          },
+          {
+            "key": "inertia",
+            "label": "Load inertia",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "kg-m2"
+          }
         ]
       }
     }
-  ]
+  ],
+  "slug": "rotational_kinematics",
+  "title": "Rotational Kinematics",
+  "subtitle": "Master angular displacement, velocity, and acceleration, then link spinning motion to rolling without slipping.",
+  "heroLead": "The Geometry of",
+  "overview": "From radians to rolling wheels, this lesson builds rotation fluency step by step. You will convert between angular and linear motion, solve constant-acceleration spins, and analyze rolling, gears, and gyroscopic timing.",
+  "sim": {
+    "type": "rotation",
+    "title": "Spin Lab: Disks and Wheels",
+    "description": "Change torque, inertia, and radius, then watch the spin-up and rolling motion respond.",
+    "config": {
+      "mode": "disk"
+    },
+    "sliders": [
+      {
+        "key": "torque",
+        "label": "Torque",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.5,
+        "value": 2,
+        "unit": "N-m"
+      },
+      {
+        "key": "inertia",
+        "label": "Inertia",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "value": 0.5,
+        "unit": "kg-m2"
+      },
+      {
+        "key": "radius",
+        "label": "Wheel radius",
+        "min": 0.1,
+        "max": 1,
+        "step": 0.05,
+        "value": 0.5,
+        "unit": "m"
+      }
+    ]
+  }
 }

@@ -1,222 +1,282 @@
 {
   "slug": "biot_savart_ampere",
-  "title": "Biot-Savart & Ampère's Law",
-  "subtitle": "Derive the magnetic field of any current distribution, exploit symmetry with Ampère's law, and compute the fields of wires, loops, solenoids, and dipoles.",
-  "heroLead": "The Fields of Currents",
-  "overview": "Moving charges create magnetic fields, and two laws capture the whole story: Biot-Savart builds a field element by element, while Ampère's law turns symmetry into algebra. This lesson applies both to straight wires, loops, solenoids, and dipoles, checks the limiting cases, and connects each formula to a measurable field.",
+  "title": "Biot-Savart and Ampere's Law",
+  "subtitle": "Add up tiny current pieces into full magnetic fields so you can design wires, loops, and solenoids from symmetry.",
+  "heroLead": "The Physics of",
+  "overview": "From current elements to solenoids, this lesson builds field-calculation fluency step by step. You will apply the Biot-Savart law, exploit Ampere's law with symmetric loops, and compute the fields of straight wires, loops, solenoids, and dipoles.",
   "sim": {
     "type": "field",
-    "title": "Magnetic Field Lab: A Probe in a Uniform Field",
-    "description": "Change the probe charge, the applied field strength, and the probe speed, then watch the circular path tighten or widen and read the cyclotron radius and period.",
+    "title": "Wire Field Lab: Current Makes Circles",
+    "description": "Change the wire current, probe distance, and charge drift speed, then watch the circular field respond.",
     "config": { "mode": "magnetic" },
     "sliders": [
-      { "key": "q1", "label": "Probe charge (q)", "min": 1, "max": 8, "step": 0.5, "value": 4, "unit": "e" },
-      { "key": "q2", "label": "Field strength (B)", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "T" },
-      { "key": "speed", "label": "Probe speed (v)", "min": 100000, "max": 800000, "step": 100000, "value": 200000, "unit": "m/s" }
+      { "key": "q1", "label": "Wire current", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "A" },
+      { "key": "distance", "label": "Probe distance", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "cm" },
+      { "key": "speed", "label": "Drift speed scale", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "mm/s" }
     ]
   },
   "chapters": [
     {
+      "title": "Currents Make Magnetic Fields",
+      "paragraphs": [
+        "Oersted's 1820 compass twitch revealed that electric currents generate <strong>magnetic fields</strong> wrapping in circles around the wire. Every moving charge contributes, and their pushes add as vectors at each point in space. Turn off the current and the circles vanish instantly, proving the field belongs to the motion.",
+        "The field rings follow a right-hand grip: thumb along the current, fingers curling along $\\mathbf{B}$. Directly above an eastward current the field points north, while below it points south, and the pattern holds at every compass bearing. Iron filings photographed around a wire display these perfect concentric loops.",
+        "Field strength fades with distance and grows with current, a trend the rest of this lesson makes quantitative. Earth's field, at tens of microteslas, is dwarfed near a modest wire carrying a few amperes. Sensing that local field with a phone magnetometer turns any desk into a working field laboratory."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - field direction rule",
+        "tex": "$$\\text{thumb} \\to I, \\quad \\text{fingers} \\to \\mathbf{B}$$",
+        "note": "Point the right thumb along the current I and the curled fingers give the circular magnetic field direction at each point."
+      },
+      "figure": { "caption": "A straight wire with concentric circular field rings and a compass needle deflected beside it." },
+      "example": {
+        "title": "Field direction above a wire",
+        "problem": "A straight wire carries $5.0$ A east. What is the magnetic field direction $2.0$ cm directly above the wire?",
+        "steps": [
+          "Point the right thumb east along the current.",
+          "Curl the fingers toward the point above the wire.",
+          "The fingers emerge pointing north at that location."
+        ],
+        "result": "The field points north (parallel to the ground)."
+      },
+      "checks": [
+        { "question": "A wire carries current east. Directly below it the field points south. Which way does it point directly above: north is 1, south is 0?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Whose 1820 experiment showed currents deflect compasses?", "answer": ["oersted", "oersted's"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
       "title": "The Biot-Savart Law",
       "paragraphs": [
-        "A current-carrying wire creates a magnetic field in the space around it. The <strong>Biot-Savart law</strong> builds that field from infinitesimal current elements: each short segment $I\\,d\\vec{\\ell}$ contributes a tiny field $d\\vec{B}$ at a point a distance $r$ away. The contribution is proportional to the current, to the segment length, and to $\\sin\\theta$, where $\\theta$ is the angle between the segment and the position vector, and it falls off as $1/r^2$.",
-        "Two features make the law practical. First, direction comes from the cross product $d\\vec{\\ell}\\times\\hat{r}$, so $d\\vec{B}$ is perpendicular to both the current element and the line joining it to the field point; the right-hand rule turns this into a simple gesture. Second, fields from different elements add as vectors, so any wire shape can be handled by integration. Along a straight wire the factor $\\sin\\theta$ varies from point to point, which is why the full result differs from a naive inverse-square guess.",
-        "The constant $\\mu_0/4\\pi$ equals exactly $10^{-7}\\,\\text{T·m/A}$ in SI units, which makes hand estimates easy. The law is the magnetic analogue of Coulomb's law, with current elements replacing point charges, yet the geometry is less forgiving: the field is perpendicular to the current, not along the line to the source. Ampère's law, introduced next, extracts the same physics whenever symmetry lets us avoid the integral."
+        "The <strong>Biot-Savart law</strong> builds any current's field by summing tiny contributions $d\\mathbf{l}$ of wire: $dB = (\\mu_0/4\\pi)\\,I\\,dl\\sin\\phi/r^2$. Each piece acts like a point source weighted by its length, its current, and the sine of the angle to the observer. Integration over the whole wire assembles the total field vector.",
+        "The constant $\\mu_0 = 4\\pi \\times 10^{-7}\\,\\text{T}\\cdot\\text{m/A}$ is the <strong>permeability of free space</strong>, setting the overall scale of magnetism. Its defined value links the ampere to mechanical force, just as $\\epsilon_0$ scales electric fields. Together they fix the speed of light through $c^2 = 1/(\\mu_0\\epsilon_0)$. Numerically it equals about twelve point six times ten to the minus seven, so most laboratory fields land in the microtesla to millitesla range.",
+        "Biot-Savart handles every shape, from finite segments to curved arcs, at the price of real integrals. Cross products inside the sum demand careful geometry: only the perpendicular part of each piece counts. Symmetry shortcuts in the coming chapters bypass most of this labor for the classic geometries."
       ],
       "formula": {
-        "heading": "KEY RELATION · The Biot-Savart law",
-        "tex": "$$d\\vec{B}=\\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,d\\vec{\\ell}\\times\\hat{r}}{r^2},\\qquad dB=\\frac{\\mu_0 I\\,d\\ell\\sin\\theta}{4\\pi r^2},\\qquad \\frac{\\mu_0}{4\\pi}=10^{-7}\\ \\text{T·m/A}$$",
-        "note": "$I$ is the current in amperes, $d\\vec{\\ell}$ is a segment pointing along the current, $\\hat{r}$ points from the element to the field point, $\\theta$ is the angle between them, and $\\mu_0=4\\pi\\times10^{-7}\\,\\text{T·m/A}$ is the permeability of free space."
+        "heading": "KEY RELATION - Biot-Savart law",
+        "tex": "$$dB = \\frac{\\mu_0}{4\\pi}\\frac{I\\,dl\\,\\sin\\phi}{r^2}$$",
+        "note": "dB is the field contribution of wire piece dl carrying current I; r is its distance to the observer and phi the angle between dl and r."
       },
-      "figure": { "caption": "A 2.0 cm current element carrying 5.0 A in a straight wire; at a point 4.0 cm away the Biot-Savart contribution is 6.25 µT, directed out of the page because dl × r̂ points toward the reader." },
+      "figure": { "caption": "A current element with its geometry of dl, r, and angle phi contributing dB at an observer point." },
       "example": {
-        "title": "Field of a short current element",
-        "problem": "A straight wire segment $2.0\\,\\text{cm}$ long carries $5.0\\,\\text{A}$. Find the magnetic field at a point $4.0\\,\\text{cm}$ from the segment on its perpendicular bisector.",
+        "title": "Center of a half loop",
+        "problem": "A $3.0$ A current rounds a semicircular arc of radius $4.0$ cm. Find the field at the arc center.",
         "steps": [
-          "On the perpendicular bisector the angle between $d\\vec{\\ell}$ and $\\hat{r}$ is $90^\\circ$, so $\\sin\\theta=1$.",
-          "Write the magnitude with the exact constant: $dB=(10^{-7})(5.0)(0.020)/(0.040)^2$.",
-          "Evaluate the pieces: $(0.040)^2=1.6\\times10^{-3}\\,\\text{m}^2$ and $(10^{-7})(5.0)(0.020)=1.0\\times10^{-8}\\,\\text{T·m}^2$.",
-          "Divide: $dB=1.0\\times10^{-8}/1.6\\times10^{-3}=6.25\\times10^{-6}\\,\\text{T}$."
+          "A full loop center gives $B = \\mu_0 I/2R$; a half loop gives half of that.",
+          "Compute: $B = (\\mu_0 I)/(4R) = (4\\pi \\times 10^{-7} \\times 3.0)/(4 \\times 0.040)$.",
+          "Evaluate: $B = 2.36 \\times 10^{-5}\\,\\text{T} = 23.6\\,\\mu\\text{T}$."
         ],
-        "result": "$dB=6.25\\,\\mu\\text{T}$, perpendicular to both the segment and the position vector, out of the page by the right-hand rule."
+        "result": "$B = 23.6\\,\\mu\\text{T}$ through the arc center."
       },
       "checks": [
-        { "question": "A $1.5\\,\\text{cm}$ wire segment carries $4.0\\,\\text{A}$. What is the field magnitude $3.0\\,\\text{cm}$ away on its perpendicular bisector? Give microtesla.", "answer": 6.7, "placeholder": "Enter a number" },
-        { "question": "Which vector operation in the Biot-Savart law determines the direction of $d\\vec{B}$?", "answer": ["cross product", "vector product", "the cross product"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Ampère's Law and the Power of Symmetry",
-      "paragraphs": [
-        "Ampère's law relates the magnetic field along a closed path to the current passing through any surface bounded by that path. In symbols, $\\oint\\vec{B}\\cdot d\\vec{\\ell}=\\mu_0 I_{\\text{enc}}$. The line integral adds only the component of $\\vec{B}$ along each little step, so stretches where the field is perpendicular to the path contribute nothing. For steady currents the law is exact, but it is useful mainly when the geometry makes the integral easy.",
-        "The trick is <strong>symmetry</strong>. If a current distribution looks unchanged after rotating about an axis and after reflecting, the field can depend only on distance from that axis and must point tangentially. Choose an <strong>Amperian loop</strong> that follows a field line, so $B$ is constant in magnitude and parallel to $d\\vec{\\ell}$ everywhere on it. For a circle around a wire the integral becomes $B(2\\pi r)$, and the field drops out algebraically.",
-        "Signs follow the right-hand rule: curl the fingers of your right hand along the loop, and the thumb points along positive enclosed current. A current crossing the chosen surface the other way counts negative. Ampère's law in its original steady-current form fails for circuits that are not closed, a gap Maxwell repaired by adding the displacement current. That addition is essential for capacitors and electromagnetic waves, but steady wires need only the simpler form."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Ampère's law",
-        "tex": "$$\\oint \\vec{B}\\cdot d\\vec{\\ell}=\\mu_0 I_{\\text{enc}},\\qquad B(2\\pi r)=\\mu_0 I\\ \\text{ (circular loop about a wire)}$$",
-        "note": "$d\\vec{\\ell}$ is a step along the chosen closed loop, $I_{\\text{enc}}$ is the net current through any surface spanning the loop (with signs from the right-hand rule), and $\\mu_0=4\\pi\\times10^{-7}\\,\\text{T·m/A}$."
-      },
-      "figure": { "caption": "A 6.0 A current into the page surrounded by a dashed circular Amperian loop of radius 0.50 m; the field is tangent everywhere, magnitude 2.4 µT, and dl is parallel to B so the line integral equals 2πrB." },
-      "example": {
-        "title": "Applying Ampère's law to a long wire",
-        "problem": "A long straight wire carries $6.0\\,\\text{A}$. Use Ampère's law to find the magnetic field $0.50\\,\\text{m}$ from the wire.",
-        "steps": [
-          "Choose a circle of radius $r=0.50\\,\\text{m}$ centred on the wire; by symmetry the field is tangent and has the same magnitude at every point of it.",
-          "Evaluate the circulation: $\\oint\\vec{B}\\cdot d\\vec{\\ell}=B(2\\pi r)=B(2\\pi)(0.50)=B\\pi$.",
-          "Set it equal to $\\mu_0 I=(4\\pi\\times10^{-7})(6.0)=2.4\\pi\\times10^{-6}\\,\\text{T·m}$.",
-          "Solve: $B\\pi=2.4\\pi\\times10^{-6}$, so $B=2.4\\times10^{-6}\\,\\text{T}$."
-        ],
-        "result": "$B=2.4\\,\\mu\\text{T}$, tangent to the circle, circulating by the right-hand rule."
-      },
-      "checks": [
-        { "question": "A long straight wire carries $10\\,\\text{A}$. What is the field magnitude $0.20\\,\\text{m}$ from it? Give microtesla.", "answer": 10.0, "placeholder": "Enter a number" },
-        { "question": "For a circular Amperian loop centred on a long straight wire, what must be true of $\\vec{B}$ everywhere on the loop so that the integral equals $B(2\\pi r)$?", "answer": ["constant magnitude", "constant", "uniform magnitude", "same magnitude everywhere"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "vector",
-        "title": "Mini Experiment: The B·dl Integrand",
-        "description": "Adjust the components of a line element dl while the field stays fixed, and watch the dot product grow only when dl turns toward B.",
-        "config": { "mode": "vectors" },
-        "sliders": [
-          { "key": "ax", "label": "dl x-component", "min": -4, "max": 4, "step": 0.5, "value": 3, "unit": "mm" },
-          { "key": "ay", "label": "dl y-component", "min": -4, "max": 4, "step": 0.5, "value": 2, "unit": "mm" }
-        ]
-      }
-    },
-    {
-      "title": "The Long Straight Wire",
-      "paragraphs": [
-        "For an infinitely long straight wire, symmetry makes Ampère's law almost instantaneous. A circular loop centred on the wire has $B$ tangent and constant in magnitude, so $\\oint\\vec{B}\\cdot d\\vec{\\ell}=2\\pi rB=\\mu_0 I$, giving $B=\\mu_0 I/(2\\pi r)$. The field forms concentric circles about the wire, and its strength falls as $1/r$ rather than $1/r^2$, because a longer stretch of wire contributes at greater distances.",
-        "The right-hand grip rule gives the direction: point your thumb along the conventional current and your curled fingers show the circulation. Reversing the current reverses every arrow. At $r=1.0\\,\\text{cm}$ a 10 A wire produces $200\\,\\mu\\text{T}$, about four times Earth's field, while at $10\\,\\text{cm}$ the same wire gives only $20\\,\\mu\\text{T}$. The gentle $1/r$ fall-off means a power line's field lingers farther than inverse-square intuition suggests.",
-        "Two parallel wires exert magnetic forces on each other. Wire 1 makes a field $B_1=\\mu_0 I_1/(2\\pi d)$ at wire 2, which feels $F=I_2LB_1\\sin90^\\circ$, so the force per unit length is $F/L=\\mu_0 I_1I_2/(2\\pi d)$. Currents in the same direction attract; opposite currents repel. This force once defined the ampere through two parallel wires one metre apart, each carrying the current that produced $2\\times10^{-7}\\,\\text{N}$ per metre."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Straight wire and parallel-wire force",
-        "tex": "$$B=\\frac{\\mu_0 I}{2\\pi r},\\qquad \\frac{F}{L}=\\frac{\\mu_0 I_1 I_2}{2\\pi d}$$",
-        "note": "$B$ circles the wire at distance $r$; for two parallel wires separated by $d$, $F/L$ is the force per unit length, attractive when the currents share a direction and repulsive when they oppose."
-      },
-      "figure": { "caption": "A 10 A vertical wire with concentric field circles at 1.0, 2.0, and 3.0 cm, where the field is 200, 100, and 67 µT; the inset log-log plot shows B falling in proportion to 1/r." },
-      "example": {
-        "title": "Force between two parallel wires",
-        "problem": "Two long parallel wires are $4.0\\,\\text{cm}$ apart and carry $3.0\\,\\text{A}$ and $5.0\\,\\text{A}$ in the same direction. Find the force per unit length on each wire.",
-        "steps": [
-          "The 3.0 A wire produces at the other wire $B_1=\\mu_0 I_1/(2\\pi d)=(2\\times10^{-7})(3.0)/(0.040)=1.5\\times10^{-5}\\,\\text{T}$.",
-          "The force on a length $L$ of the second wire is $F=I_2LB_1\\sin90^\\circ$.",
-          "Divide by the length: $F/L=(5.0)(1.5\\times10^{-5})=7.5\\times10^{-5}\\,\\text{N/m}$.",
-          "Same-direction currents attract, so each wire is pulled toward the other."
-        ],
-        "result": "$F/L=7.5\\times10^{-5}\\,\\text{N/m}$, attractive."
-      },
-      "checks": [
-        { "question": "Two long parallel wires $0.10\\,\\text{m}$ apart carry $2.0\\,\\text{A}$ and $4.0\\,\\text{A}$ in the same direction. What is the force per unit length between them? Give micronewtons per metre.", "answer": 16.0, "placeholder": "Enter a number" },
-        { "question": "Two long parallel wires carry currents in the same direction. Do they attract or repel?", "answer": ["attract", "attractive", "they attract"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Loops and Solenoids",
-      "paragraphs": [
-        "A circular loop bends the field into a form that is strong and nearly uniform near its centre. Applying the Biot-Savart law to every element gives $B=\\mu_0 I/(2R)$ at the centre, directed along the axis by the right-hand rule. Moving off the axis, the field weakens according to $B=\\mu_0 I R^2/[2(R^2+x^2)^{3/2}]$, so a small coil behaves like a compact field source.",
-        "Stack many identical loops along a common axis and you get a <strong>solenoid</strong>. Deep inside an ideal long solenoid the contributions from distant turns merge into a uniform field parallel to the axis, with magnitude $B=\\mu_0 nI$, where $n=N/L$ is the turn density. Outside, the field is weak and spread out. Because $nI$ can be made large with many turns and a modest current, solenoids generate controlled magnetic fields efficiently.",
-        "Idealisation hides two details. A real solenoid has end effects: the on-axis field at the opening is about half the interior value, and the field lines flare outward there. The formula $B=\\mu_0 nI$ also assumes closely spaced turns and a coil much longer than its diameter; short, fat coils need the full Biot-Savart integral. A toroid avoids the ends entirely, confining its field to the core with $B=\\mu_0 NI/(2\\pi r)$."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Loop centre and ideal solenoid",
-        "tex": "$$B_{\\text{loop}}=\\frac{\\mu_0 I}{2R},\\qquad B_{\\text{solenoid}}=\\mu_0 nI=\\mu_0\\frac{N}{L}I$$",
-        "note": "$R$ is the loop radius, $N$ is the number of solenoid turns, $L$ is its length, $n=N/L$ is the turn density, and the solenoid result holds deep inside a long coil carrying current $I$."
-      },
-      "figure": { "caption": "Left: a single 5.0 cm loop carrying 4.0 A produces 50 µT at its centre. Right: an ideal solenoid with 3000 turns per metre and 2.0 A carries a uniform 7.5 mT field parallel to its axis." },
-      "example": {
-        "title": "Field inside a solenoid",
-        "problem": "An ideal solenoid $0.30\\,\\text{m}$ long has $900$ turns and carries $2.0\\,\\text{A}$. Find the magnetic field deep inside it.",
-        "steps": [
-          "Compute the turn density: $n=N/L=900/0.30=3000\\,\\text{turns/m}$.",
-          "Write the field law: $B=\\mu_0 nI=(4\\pi\\times10^{-7})(3000)(2.0)$.",
-          "Evaluate the product $\\mu_0 n=3.77\\times10^{-3}\\,\\text{T/A}$.",
-          "Multiply by the current: $B=7.54\\times10^{-3}\\,\\text{T}$."
-        ],
-        "result": "$B=7.5\\,\\text{mT}$, uniform and parallel to the solenoid axis."
-      },
-      "checks": [
-        { "question": "A circular loop of radius $0.050\\,\\text{m}$ carries $4.0\\,\\text{A}$. What is the field at its centre? Give microtesla.", "answer": 50.3, "placeholder": "Enter a number" },
-        { "question": "Deep inside an ideal long solenoid, how does the field magnitude change as you move along the axis?", "answer": ["it does not", "does not change", "constant", "uniform", "it is constant"], "placeholder": "Enter a keyword" }
-      ],
-      "miniSim": {
-        "type": "circuit",
-        "title": "Mini Experiment: Current into a Solenoid",
-        "description": "Adjust the supply voltage and series resistance, read the current, then use B = μ0nI to predict the field inside a coil with 3000 turns per metre.",
-        "config": { "mode": "dc" },
-        "sliders": [
-          { "key": "voltage", "label": "Supply voltage (V)", "min": 3, "max": 24, "step": 1, "value": 12, "unit": "V" },
-          { "key": "resistance", "label": "Series resistance (R)", "min": 2, "max": 20, "step": 1, "value": 10, "unit": "Ω" }
-        ]
-      }
-    },
-    {
-      "title": "Magnetic Dipoles",
-      "paragraphs": [
-        "A current loop is the simplest magnetic source with a definite orientation. Define its <strong>magnetic dipole moment</strong> $\\vec{m}=NI\\vec{A}$, where $A$ is the loop area and the direction follows the right-hand rule: curl your fingers along the current, and your thumb points along $\\vec{m}$. For a single turn $N=1$. Two loops carrying the same current have moments proportional to their areas, which is why multi-turn coils serve as compact magnets.",
-        "In a uniform field a dipole feels a torque $\\vec{\\tau}=\\vec{m}\\times\\vec{B}$, with magnitude $mB\\sin\\theta$, where $\\theta$ is the angle between $\\vec{m}$ and $\\vec{B}$. The torque is greatest when the moment is perpendicular to the field and zero when they align. The associated potential energy is $U=-\\vec{m}\\cdot\\vec{B}=-mB\\cos\\theta$, lowest at alignment, so a compass needle settles along the local field instead of wandering.",
-        "Far from the loop the field becomes that of a point dipole: $B=\\mu_0 m/(4\\pi r^3)$ in the equatorial plane and twice that on the axis, with a general dependence on polar angle. The $1/r^3$ fall-off is steeper than the wire's $1/r$, so dipole fields are local. Bar magnets, Earth, and atomic moments all follow this pattern; the absence of magnetic monopoles is encoded in the closed loops drawn by dipole field lines."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Dipole moment, torque, and energy",
-        "tex": "$$\\vec{m}=NI\\vec{A},\\qquad \\vec{\\tau}=\\vec{m}\\times\\vec{B},\\qquad U=-\\vec{m}\\cdot\\vec{B}$$",
-        "note": "$N$ is the number of turns, $I$ the current, $\\vec{A}$ the loop area vector (normal by the right-hand rule), $\\vec{B}$ the external field, and $\\theta$ the angle between $\\vec{m}$ and $\\vec{B}$."
-      },
-      "figure": { "caption": "A 50-turn coil with area 1.26×10⁻³ m² carrying 3.0 A has moment 0.19 A·m² at 30° to a 0.40 T field; the torque is 0.038 N·m and twists the moment toward alignment with B." },
-      "example": {
-        "title": "Moment and torque of a coil",
-        "problem": "A coil of $50$ turns and radius $2.0\\,\\text{cm}$ carries $3.0\\,\\text{A}$. It sits in a uniform $0.40\\,\\text{T}$ field with its axis at $30^\\circ$ to the field. Find its magnetic moment and the torque on it.",
-        "steps": [
-          "Find the area: $A=\\pi R^2=\\pi(0.020)^2=1.26\\times10^{-3}\\,\\text{m}^2$.",
-          "Compute the moment: $m=NIA=(50)(3.0)(1.26\\times10^{-3})=0.188\\,\\text{A·m}^2$.",
-          "Write the torque magnitude: $\\tau=mB\\sin\\theta=(0.188)(0.40)\\sin30^\\circ$.",
-          "Evaluate: $\\tau=(0.188)(0.40)(0.500)=3.77\\times10^{-2}\\,\\text{N·m}$."
-        ],
-        "result": "$m=0.19\\,\\text{A·m}^2$ and $\\tau=3.8\\times10^{-2}\\,\\text{N·m}$, acting to rotate $\\vec{m}$ toward $\\vec{B}$."
-      },
-      "checks": [
-        { "question": "A single circular loop of radius $0.10\\,\\text{m}$ carries $2.0\\,\\text{A}$. What is the magnitude of its magnetic moment? Give A·m².", "answer": 0.063, "placeholder": "Enter a number" },
-        { "question": "What is the torque on a magnetic dipole whose moment is exactly parallel to the magnetic field?", "answer": ["zero", "0", "none"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Putting It Together: Superposition and Limits",
-      "paragraphs": [
-        "Real devices combine the sources met so far. A wire, a loop, and a solenoid each contribute a field, and the total at any point is their vector sum. Because the laws are linear in current, doubling every current doubles every field. Superposition is the working principle behind Helmholtz coils, where two loops are spaced one radius apart so that their curvatures cancel near the midpoint, leaving an unusually uniform field.",
-        "Ideal formulas carry validity limits worth stating explicitly. An infinite wire is an approximation valid when $r$ is much smaller than the wire's length; near the end of a finite wire the field is roughly half the infinite value. An ideal solenoid is valid well inside a coil much longer than its diameter, and its end field is half the central field. Ampère's law with only conduction current assumes steady conditions; rapidly changing fields need the displacement-current term.",
-        "Order-of-magnitude checks keep answers honest. A 1 A wire produces $20\\,\\mu\\text{T}$ at 1 cm, comparable to Earth's $50\\,\\mu\\text{T}$, which is why ordinary currents barely disturb a compass. Laboratory solenoids reach several tesla with superconducting coils. Hall probes and the curvature of an electron beam measure $B$ through its effects, and the observed field lines confirm the closed, source-free character that both laws predict."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Superposition and limiting cases",
-        "tex": "$$\\vec{B}_{\\text{total}}=\\sum_i \\vec{B}_i,\\qquad B_{\\text{wire,end}}\\approx\\frac{\\mu_0 I}{4\\pi r},\\qquad B_{\\text{solenoid,end}}\\approx\\frac{\\mu_0 nI}{2}$$",
-        "note": "The first expression is vector superposition over every source; the second gives the field at the end of a semi-infinite straight wire, half the long-wire value; the third gives the on-axis field at the opening of a long solenoid, half its interior value."
-      },
-      "figure": { "caption": "Log-log comparison of field strength for a 10 A wire (B ∝ 1/r) and a 0.19 A·m² dipole (B ∝ 1/r³): the dipole dominates close in but falls far faster, while the annotation records that a finite solenoid's end field is half its central field." },
-      "example": {
-        "title": "Centre and end field of a solenoid",
-        "problem": "A solenoid $0.25\\,\\text{m}$ long has $500$ turns and carries $4.0\\,\\text{A}$. Estimate the field at its centre and at one end.",
-        "steps": [
-          "Find the turn density: $n=500/0.25=2000\\,\\text{turns/m}$.",
-          "Centre field: $B=\\mu_0 nI=(4\\pi\\times10^{-7})(2000)(4.0)=1.005\\times10^{-2}\\,\\text{T}$.",
-          "The end of a long solenoid has about half the central field: $B_{\\text{end}}\\approx5.03\\times10^{-3}\\,\\text{T}$.",
-          "In round numbers the centre holds $10\\,\\text{mT}$ and the opening about $5\\,\\text{mT}$."
-        ],
-        "result": "$B_{\\text{centre}}\\approx1.0\\times10^{-2}\\,\\text{T}$ and $B_{\\text{end}}\\approx5.0\\times10^{-3}\\,\\text{T}$."
-      },
-      "checks": [
-        { "question": "At what distance from a $5.0\\,\\text{A}$ long straight wire is the field equal to Earth's $50\\,\\mu\\text{T}$? Give centimetres.", "answer": 2.0, "placeholder": "Enter a number" },
-        { "question": "At the open end of a long solenoid, the on-axis field is approximately what fraction of the field deep inside?", "answer": ["one half", "half", "1/2", "0.5", "50%"], "placeholder": "Enter a keyword" }
+        { "question": "A full loop of radius 4.0 cm with 3.0 A gives 47.1 microtesla at center. What in microtesla does a half loop give?", "answer": 23.55, "placeholder": "Enter a number" },
+        { "question": "What Greek letter denotes the permeability of free space?", "answer": ["mu", "mu0", "mu naught"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "field",
-        "title": "Mini Experiment: Probing a Uniform Field",
-        "description": "Send a charged probe through a uniform field region and watch the circular path tighten as the field grows or the probe slows.",
+        "title": "Mini Experiment: adding pieces",
+        "description": "Raise the wire current and probe distance, then watch each current piece contribute less.",
         "config": { "mode": "magnetic" },
         "sliders": [
-          { "key": "q2", "label": "Field strength (B)", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "T" },
-          { "key": "speed", "label": "Probe speed (v)", "min": 100000, "max": 800000, "step": 100000, "value": 200000, "unit": "m/s" }
+          { "key": "q1", "label": "Wire current", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "A" },
+          { "key": "distance", "label": "Probe distance", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "cm" }
+        ]
+      }
+    },
+    {
+      "title": "Field of a Straight Wire",
+      "paragraphs": [
+        "Integrating Biot-Savart along an infinite straight wire yields the beloved result $B = \\mu_0 I/(2\\pi r)$. The field circles the wire and weakens as one over distance, not one over distance squared. Doubling the current doubles the field everywhere, while doubling the distance halves it. That gentler falloff is why a distant power line still deflects a compass, whereas an electric point charge would have faded faster.",
+        "A quick number sets the scale: $1.0$ A at $1.0$ cm gives $B = 20\\,\\mu\\text{T}$, already comparable to Earth's field. Power-line fields at ground level reach a few microteslas, measurable but far below safety limits. Clamp meters invert this rule, inferring the current from the field at the jaw. Hold a phone magnetometer near a charging cable and the reading jumps by tens of microteslas as the load switches on.",
+        "Finite wires give less, with end angles trimming the infinite result by a geometric factor. Very close to any wire segment, though, the infinite formula still approximates well. Sketching the circles before computing keeps the direction honest while the formula handles the size. Students who sketch first rarely flip north and south, a common slip when the wire runs diagonally across the page."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - straight wire field",
+        "tex": "$$B = \\frac{\\mu_0 I}{2\\pi r}$$",
+        "note": "B is the field magnitude in teslas at perpendicular distance r in meters from a long straight wire carrying current I."
+      },
+      "figure": { "caption": "A long straight wire with 1/r field rings and a graph of field strength falling with distance." },
+      "example": {
+        "title": "Field beside a wire",
+        "problem": "Find the field $2.0$ cm from a long wire carrying $5.0$ A.",
+        "steps": [
+          "Use $B = \\mu_0 I/(2\\pi r)$ with $r = 0.020\\,\\text{m}$.",
+          "Substitute: $B = (4\\pi \\times 10^{-7} \\times 5.0)/(2\\pi \\times 0.020)$.",
+          "Evaluate: $B = 5.0 \\times 10^{-5}\\,\\text{T} = 50\\,\\mu\\text{T}$."
+        ],
+        "result": "$B = 50\\,\\mu\\text{T}$ circling the wire."
+      },
+      "checks": [
+        { "question": "A long wire carries 10 A. What is the field in microtesla at 2.0 cm? Use B = 2e-7 I / r.", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "For a straight wire, field strength falls as one over distance to which power?", "answer": ["one", "1", "first"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Ampere's Law",
+      "paragraphs": [
+        "<strong>Ampere's law</strong> states that the loop integral of $\\mathbf{B}$ around any closed path equals $\\mu_0$ times the current piercing it: $\\oint \\mathbf{B}\\cdot d\\mathbf{l} = \\mu_0 I_{enc}$. It is the magnetic cousin of Gauss's law, trading flux through a surface for circulation around a loop. The enclosed current counts with signs: right-thumb along positive piercings sets the positive loop sense.",
+        "The law shines wherever symmetry lets $B$ factor out of the integral, turning calculus into algebra. Coaxial cables, toroids, and current sheets all surrender in a few lines once the right Amperian loop is drawn. Choosing that loop is the whole art: mirror the symmetry of the current, circular for wires and rectangular for sheets.",
+        "Currents outside the loop contribute nothing net, since their field lines enter and exit the path in balance. This cancellation lets engineers shield sensitive regions by surrounding them with compensating windings. Like all of Maxwell's statics, the law holds exactly for steady currents and needs a displacement term once fields change rapidly."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Ampere's law",
+        "tex": "$$\\oint \\mathbf{B}\\cdot d\\mathbf{l} = \\mu_0 I_{enc}$$",
+        "note": "The line integral of B around any closed loop equals mu0 times the net steady current passing through the looped surface."
+      },
+      "figure": { "caption": "An Amperian loop circling a wire with enclosed current counted, plus an outer wire contributing nothing net." },
+      "example": {
+        "title": "Coaxial cable shield",
+        "problem": "A coaxial cable carries $8.0$ A out on its core and $8.0$ A back on its shield. Find the field outside the cable.",
+        "steps": [
+          "Draw an Amperian loop outside the cable enclosing both conductors.",
+          "Enclosed current: $I_{enc} = +8.0 - 8.0 = 0$.",
+          "Ampere's law gives $B(2\\pi r) = 0$, so $B = 0$ everywhere outside."
+        ],
+        "result": "$B = 0$ outside the ideal cable."
+      },
+      "checks": [
+        { "question": "An Amperian loop encloses +6 A and -2 A piercings. What net current in A enters Ampere's law?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "Does a current outside the Amperian loop change the loop integral: yes or no?", "answer": ["no"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "field",
+        "title": "Mini Experiment: counting enclosed current",
+        "description": "Vary the wire current and loop size, then verify only enclosed current sets the circulation.",
+        "config": { "mode": "magnetic" },
+        "sliders": [
+          { "key": "q1", "label": "Wire current", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "A" },
+          { "key": "distance", "label": "Loop radius", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "cm" }
+        ]
+      }
+    },
+    {
+      "title": "Current Loops",
+      "paragraphs": [
+        "Bend a wire into a circle and its field concentrates through the middle, reaching $B = \\mu_0 I/(2R)$ at the center. Every piece of the loop sits at the same distance $R$ with the same favorable angle, so Biot-Savart collapses to one short product. Adding $N$ turns multiplies the field by $N$, the principle behind every electromagnet coil.",
+        "Along the loop axis the field softens with distance as $B(x) = \\mu_0 NIR^2/(2(R^2 + x^2)^{3/2})$. At the center $x = 0$ this returns the headline result, while far away it fades as $1/x^3$, the fingerprint of a dipole. Helmholtz pairs place two loops one radius apart to flatten this curve into a uniform central volume.",
+        "Loop fields dominate precision physics, from atom-trap coils to MRI gradient sets. The right-hand rule adapts: curl fingers with the current and the thumb marks the north face. Flipping the current flips the face, which is how magnetic stirrers reverse on demand. Winding a second identical layer doubles the ampere-turns, so benchtop coils reach millitesla fields without exotic supplies."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - loop center field",
+        "tex": "$$B = \\frac{\\mu_0 NI}{2R}$$",
+        "note": "B is the field at the center of N circular turns of radius R in meters carrying current I in amperes."
+      },
+      "figure": { "caption": "A circular current loop with concentrated field through its center and the on-axis falloff curve." },
+      "example": {
+        "title": "Lab coil center field",
+        "problem": "A 100-turn coil of radius $5.0$ cm carries $2.0$ A. Find the field at its center.",
+        "steps": [
+          "Use $B = \\mu_0 NI/(2R)$ with $R = 0.050\\,\\text{m}$.",
+          "Substitute: $B = (4\\pi \\times 10^{-7} \\times 100 \\times 2.0)/(2 \\times 0.050)$.",
+          "Evaluate: $B = 2.51 \\times 10^{-3}\\,\\text{T} = 2.5\\,\\text{mT}$."
+        ],
+        "result": "$B = 2.5\\,\\text{mT}$ at the coil center."
+      },
+      "checks": [
+        { "question": "A single loop of radius 0.10 m carries 4.0 A. What is its center field in microtesla? Use mu0 = 4 pi e-7.", "answer": 25.1, "placeholder": "Enter a number" },
+        { "question": "Curling fingers with the loop current, which digit marks the north face?", "answer": ["thumb"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Solenoids",
+      "paragraphs": [
+        "Stack loops into a helix and the fields merge into the nearly uniform interior of a <strong>solenoid</strong>: $B = \\mu_0 nI$, where $n$ counts turns per meter. The exterior field cancels toward zero as return flux spreads thinly outside. Long thin solenoids approach this ideal closely, which is why they anchor inductors and relays.",
+        "Ampere's law derives it in three lines with a rectangular loop straddling the wall: only the interior leg contributes, giving $BL = \\mu_0 nLI$. Doubling the winding density doubles the field without touching the current, a favorite lever in magnet design. A 1000-turn-per-meter winding at $2$ A already reaches $2.5\\,\\text{mT}$. That scaling explains why relay coils use thousands of fine turns rather than a few fat ones carrying huge current.",
+        "Sliding an iron core inside multiplies the field by hundreds through domain alignment, creating lifting magnets and door strikes. Toroids bend the solenoid into a donut so all flux stays trapped inside the ring. From starter motors to fusion experiments, the solenoid is the workhorse field factory."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - solenoid field",
+        "tex": "$$B = \\mu_0 n I$$",
+        "note": "B is the uniform interior field, n the turns per meter, and I the current; the ideal result ignores small end effects."
+      },
+      "figure": { "caption": "A solenoid with dense uniform interior field lines and weak exterior return flux, plus the Amperian rectangle." },
+      "example": {
+        "title": "Winding a 10 mT solenoid",
+        "problem": "A solenoid has $n = 2000\\,\\text{turns/m}$ and carries $4.0$ A. Find its interior field.",
+        "steps": [
+          "Use $B = \\mu_0 nI$.",
+          "Substitute: $B = (4\\pi \\times 10^{-7})(2000)(4.0)$.",
+          "Evaluate: $B = 1.01 \\times 10^{-2}\\,\\text{T} = 10.1\\,\\text{mT}$."
+        ],
+        "result": "$B = 10.1\\,\\text{mT}$ inside."
+      },
+      "checks": [
+        { "question": "A solenoid with 500 turns/m carries 2.0 A. What is its interior field in mT? Use mu0 = 4 pi e-7.", "answer": 1.26, "placeholder": "Enter a number" },
+        { "question": "Inside an ideal solenoid the field is nearly uniform; outside it is nearly what?", "answer": ["zero", "0", "negligible"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "field",
+        "title": "Mini Experiment: packing turns",
+        "description": "Raise the winding density and current, then watch the interior field climb proportionally.",
+        "config": { "mode": "magnetic" },
+        "sliders": [
+          { "key": "q1", "label": "Winding current", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "A" },
+          { "key": "speed", "label": "Turns density scale", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "x100/m" }
+        ]
+      }
+    },
+    {
+      "title": "Dipoles and Magnetic Materials",
+      "paragraphs": [
+        "Far from any loop the field settles into the <strong>dipole pattern</strong>, identical in shape to a bar magnet's: $B \\propto \\mu_0\\mu/(4\\pi r^3)$ along the axis, where $\\mu = NIA$ is the <strong>magnetic moment</strong>. Electrons carry intrinsic moments from spin, and each atom is a forest of microscopic current loops. Magnetism of matter is simply these moments adding up or canceling out.",
+        "In <strong>ferromagnets</strong> like iron, neighboring moments lock into aligned domains that an external field grows and rotates. A nail near a magnet borrows this alignment temporarily, while a hard-drive bit keeps its domain frozen for years. Heating past the Curie point shakes the alignment apart and kills the magnetism entirely.",
+        "<strong>Paramagnets</strong> align weakly and only while the field is on; <strong>diamagnets</strong> like copper weakly oppose it always. Superconductors are perfect diamagnets, expelling flux to float magnets in famous demonstrations. Choosing a core material trades this response against cost, saturation, and loss. Liquid oxygen clinging between magnet poles shows paramagnetism visibly, while a frog levitating over superconducting coils shows diamagnetism at its most dramatic."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - magnetic moment",
+        "tex": "$$\\mu = NIA$$",
+        "note": "Mu is the magnetic dipole moment in ampere-square meters, N the turns, I the current, and A the loop area."
+      },
+      "figure": { "caption": "A dipole field pattern shared by a current loop and a bar magnet, with aligned domains in iron." },
+      "example": {
+        "title": "Moment of a coil",
+        "problem": "A 200-turn coil of area $3.0 \\times 10^{-3}\\,\\text{m}^2$ carries $0.50$ A. Find its magnetic moment.",
+        "steps": [
+          "Use $\\mu = NIA$.",
+          "Substitute: $\\mu = (200)(0.50)(3.0 \\times 10^{-3})$.",
+          "Evaluate: $\\mu = 0.30\\,\\text{A}\\cdot\\text{m}^2$."
+        ],
+        "result": "$\\mu = 0.30\\,\\text{A}\\cdot\\text{m}^2$."
+      },
+      "checks": [
+        { "question": "A 50-turn coil of area 0.010 m^2 carries 2.0 A. What is its magnetic moment in A m^2?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Which material class keeps alignment permanently: ferromagnet, paramagnet, or diamagnet?", "answer": ["ferromagnet", "ferromagnetic"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Electromagnets and Measurement",
+      "paragraphs": [
+        "The <strong>electromagnet</strong> turns solenoid physics into lifting power: an iron-core coil concentrates tesla-scale fields that switch with the current. Scrapyard cranes hoist cars, maglev brakes grip rails, and door locks hold fast, all released by opening a switch. Air-gap design rules the force, since even a millimeter of air dominates the magnetic circuit.",
+        "Precise fields demand precise current: NMR spectrometers stabilize solenoid supplies to parts per million so proton frequencies stay put. <strong>Hall probes</strong> read fields through the transverse voltage in a sensing chip, while fluxgates null core saturation twice per cycle for compass-grade accuracy. Each instrument inverts the laws of this lesson to measure what currents create.",
+        "The deepest payoff is unity: Biot-Savart sums the pieces and Ampere's law constrains the whole, yet both describe one field of moving charge. Maxwell later added the displacement term that lets fields wave free as light. From doorbell to radio tower, every magnetic device in modern life descends from the wire, the loop, and the patient integral."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - toroid field",
+        "tex": "$$B = \\frac{\\mu_0 NI}{2\\pi r}$$",
+        "note": "B is the field inside a toroid of N total turns carrying current I, evaluated on the circular path of radius r through the core."
+      },
+      "figure": { "caption": "An iron-core electromagnet lifting a load beside a Hall probe measuring a solenoid field." },
+      "example": {
+        "title": "Toroid core field",
+        "problem": "A toroid has $N = 500$ turns carrying $3.0$ A on a core path of radius $0.10$ m. Find the field in the core.",
+        "steps": [
+          "Use $B = \\mu_0 NI/(2\\pi r)$.",
+          "Substitute: $B = (4\\pi \\times 10^{-7} \\times 500 \\times 3.0)/(2\\pi \\times 0.10)$.",
+          "Evaluate: $B = 3.0 \\times 10^{-3}\\,\\text{T} = 3.0\\,\\text{mT}$."
+        ],
+        "result": "$B = 3.0\\,\\text{mT}$ in the core."
+      },
+      "checks": [
+        { "question": "A toroid has 400 turns and 2.0 A on a path radius 0.20 m. What is B in mT? Use mu0 = 4 pi e-7.", "answer": 0.8, "placeholder": "Enter a number" },
+        { "question": "What sensor reads magnetic fields via a transverse voltage in a chip?", "answer": ["hall probe", "hall sensor", "hall effect sensor"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "field",
+        "title": "Mini Experiment: trapping flux",
+        "description": "Tighten the core path and raise the current, then watch the toroid field climb.",
+        "config": { "mode": "magnetic" },
+        "sliders": [
+          { "key": "q1", "label": "Coil current", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "A" },
+          { "key": "distance", "label": "Core radius", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "cm" }
         ]
       }
     }

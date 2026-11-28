@@ -1,231 +1,489 @@
 {
   "slug": "conservation_of_momentum",
   "title": "Conservation of Momentum",
-  "subtitle": "Master impulse and momentum conservation, then use them to analyze recoil, explosions, collisions, and the motion of a rocket's center of mass.",
+  "subtitle": "Master impulse, closed systems, recoil, and center of mass so you can solve any collision or explosion problem.",
   "heroLead": "The Physics of",
-  "overview": "Momentum survives every collision, explosion, and recoil. This lesson builds the impulse–momentum theorem, shows when a system is closed, tracks the center of mass, and previews the rocket equation. Interactive carts, recoil demos, and rocket experiments let you check conservation numerically before you trust the algebra.",
+  "overview": "From car crashes to rocket launches, this lesson builds momentum fluency step by step. You will link impulse to momentum change, guard closed systems, predict recoil, track the center of mass, and preview the rocket equation.",
   "sim": {
     "type": "collision",
-    "title": "Momentum Lab: One-Dimensional Collisions",
-    "description": "Set the two masses and the incoming speed, then compare total momentum before and after the impact.",
-    "config": { "mode": "collision" },
+    "title": "Collision Lab: Masses, Speeds, and Recoil",
+    "description": "Fire the carts and adjust masses and speed, then watch momentum split while the total stays fixed.",
+    "config": {
+      "mode": "collision"
+    },
     "sliders": [
-      { "key": "m1", "label": "Mass of cart 1 (m₁)", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "kg" },
-      { "key": "m2", "label": "Mass of cart 2 (m₂)", "min": 0.5, "max": 10, "step": 0.5, "value": 3, "unit": "kg" },
-      { "key": "v1", "label": "Initial speed of cart 1 (v₁)", "min": 0, "max": 10, "step": 0.5, "value": 4, "unit": "m/s" }
+      {
+        "key": "m1",
+        "label": "Mass 1",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.1,
+        "value": 2,
+        "unit": "kg"
+      },
+      {
+        "key": "m2",
+        "label": "Mass 2",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.1,
+        "value": 3,
+        "unit": "kg"
+      },
+      {
+        "key": "v1",
+        "label": "Initial speed",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "value": 6,
+        "unit": "m/s"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Momentum and the Impulse–Momentum Theorem",
+      "title": "Momentum: Mass in Motion",
       "paragraphs": [
-        "Every moving object carries <strong>linear momentum</strong>, defined as the product of its mass and velocity: $p = mv$. Momentum is a vector, so it points along the object's velocity and has units of kg·m/s. A 1200 kg car rolling at $15\\,\\text{m/s}$ has $18\\,000\\,\\text{kg}\\cdot\\text{m/s}$ of momentum, while a 3 g bullet at $400\\,\\text{m/s}$ carries only $1.2\\,\\text{kg}\\cdot\\text{m/s}$ — mass alone does not decide how hard something is to stop.",
-        "<strong>Impulse</strong> is the effect of a force acting over time: $J = F\\Delta t$ when the force is constant. On a force–time graph, impulse equals the area under the curve, which matters when the force changes during a kick or a bounce. A goalkeeper who lets her hands travel backward extends $\\Delta t$ and reduces the average force needed to stop the same change in momentum. This trade-off is the practical content of the impulse–momentum theorem.",
-        "Newton's second law, written as $F = \\Delta p/\\Delta t$, makes the theorem obvious: the <strong>impulse–momentum theorem</strong> states that the net impulse on an object equals its change in momentum, $J_{\\text{net}} = \\Delta p = m v_f - m v_i$. Because both sides are vectors, the relation holds component by component. A ball that reverses direction has a larger momentum change than one that simply stops, so catching it requires a larger impulse for the same contact time."
+        "<strong>Momentum</strong> $\\vec{p} = m\\vec{v}$ measures how much motion an object carries: double the mass or double the velocity and the momentum doubles. A $1500$ kg car at $20$ m/s holds $30{,}000$ kg-m/s, while a $0.15$ kg tennis ball needs $200$ m/s to match even a tenth of that. Direction matters because momentum is a vector pointing along the velocity.",
+        "Momentum compares the stopping challenge across scales. The car and a slow truck can share identical momentum yet behave differently in crashes, since kinetic energy scales with $v^2$ while momentum scales with $v$. Safety engineers track both: momentum for external impulse needs, energy for crush and deformation. This chapter builds intuition for which quantity governs each question.",
+        "Everyday language about force and motion sharpens once momentum enters. A heavy object is hard to stop not because forces refuse to act but because a large momentum needs a large impulse $\\Delta p$ to cancel. The rest of this lesson converts that observation into the impulse-momentum theorem and the great conservation law."
       ],
       "formula": {
-        "heading": "KEY RELATION · impulse–momentum theorem",
-        "tex": "$$J_{\\text{net}} = \\int F\\,dt = \\Delta p = m v_f - m v_i$$",
-        "note": "Here $J_{\\text{net}}$ is the net impulse in N·s, $F$ the net force in N, and $\\Delta p$ the change in momentum; for a constant force use $J = F\\Delta t$."
+        "heading": "KEY RELATION - linear momentum",
+        "tex": "$$\\vec{p} = m\\vec{v}$$",
+        "note": "p is momentum in kg-m/s, m mass in kg, and v velocity; direction of p matches direction of v."
       },
       "figure": {
-        "caption": "A constant 300 N force acting for 0.8 s gives an impulse of 240 N·s, equal to the shaded area under the force–time graph; the ball's momentum drops from 240 kg·m/s to zero."
+        "caption": "A car and a tennis ball with momentum bars showing how mass and velocity trade off to give equal p."
       },
       "example": {
-        "title": "Impulse on a braking skateboarder",
-        "problem": "A 60 kg skateboarder moving at $4.0\\,\\text{m/s}$ is brought to rest by a steady friction force in $0.80\\,\\text{s}$. Find the impulse on the skateboarder and the average force.",
+        "title": "Momentum of a moving car",
+        "problem": "A $1500$ kg car travels at $v = 20$ m/s. Compute its momentum and the tennis-ball speed ($m = 0.15$ kg) carrying one-tenth of it.",
         "steps": [
-          "Initial momentum: $p_i = mv_i = 60 \\times 4.0 = 240\\ \\text{kg}\\cdot\\text{m/s}$.",
-          "Final momentum is zero, so the impulse is $J = \\Delta p = 0 - 240 = -240\\ \\text{N}\\cdot\\text{s}$.",
-          "Average force: $F = J/\\Delta t = -240/0.80 = -300\\ \\text{N}$."
+          "$p = mv = (1500)(20) = 30{,}000$ kg-m/s.",
+          "One-tenth is $3000$ kg-m/s for the ball.",
+          "$v = p/m = 3000/0.15 = 20{,}000$ m/s, far beyond any serve."
         ],
-        "result": "$J = -240\\,\\text{N}\\cdot\\text{s}$ and $F_{\\text{avg}} = -300\\,\\text{N}$, opposite the motion."
+        "result": "$p = 30{,}000\\,\\text{kg-m/s}$; the ball would need $20{,}000\\,\\text{m/s}$."
       },
       "checks": [
-        { "question": "A 0.20 kg ball strikes a wall at $5.0\\,\\text{m/s}$ and rebounds at $3.0\\,\\text{m/s}$ along the same line. What is the magnitude of its impulse, in N·s?", "answer": 1.6, "placeholder": "Enter a number" },
-        { "question": "What name is given to the quantity $F\\Delta t$ when the force acts over a time interval?", "answer": ["impulse"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 1500 kg car moves at 20 m/s. What is its momentum in kg-m/s?",
+          "answer": 30000,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Is momentum a scalar or a vector quantity?",
+          "answer": [
+            "vector"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Closed Systems and Conservation of Momentum",
+      "title": "Impulse and the Momentum Theorem",
       "paragraphs": [
-        "A <strong>system</strong> is whatever collection of objects you choose to analyze; everything else is the environment. Forces between parts of the system are <strong>internal forces</strong>, while pushes or pulls from outside are external. A system is <strong>closed</strong>, or isolated, when the net external force on it is zero along the direction of interest. Only under that condition can the system's total momentum be treated as constant.",
-        "The reason is Newton's third law. When two carts push on each other, the forces are equal and opposite and act for the same interval, so their impulses cancel in pairs. Internal forces can redistribute momentum among parts, but they cannot change the vector sum. Adding the impulses for every particle therefore leaves the total momentum unchanged, which is the content of <strong>conservation of momentum</strong>.",
-        "For two bodies moving along one line, conservation reads $m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$. Velocities are signed quantities: choose a positive direction and give every velocity the matching sign before substituting. The equation says the sum before equals the sum after, not that each individual momentum stays fixed. A 2 kg cart at $3\\,\\text{m/s}$ and a 4 kg cart at rest share $6\\,\\text{kg}\\cdot\\text{m/s}$, which becomes $1\\,\\text{m/s}$ after they stick."
+        "A force acting over time delivers <strong>impulse</strong> $\\vec{J} = \\vec{F}\\Delta t$, the area under a force-time graph. The <strong>impulse-momentum theorem</strong> says this impulse equals the momentum change: $J = \\Delta p$. A $500$ N push for $0.20$ s gives $100$ N-s of impulse, enough to change a $2$ kg mass velocity by $50$ m/s. The same area logic explains follow-through: lengthening contact lets a tennis player or a hammer deliver far more momentum change without raising peak force.",
+        "The same $\\Delta p$ can come from a large force briefly or a small force over a long time, which is the entire science of cushioning. Airbags stretch the stopping time of a driver head from milliseconds to tenths of a second, slashing peak force for the identical momentum change. Packaging foam, helmets, and crumple zones all buy time to cut force.",
+        "Reading force-time graphs as impulse areas handles real impacts where force spikes and fades. The area under a crash pulse equals $m\\Delta v$ directly, so investigators reconstruct impact speeds from sensor traces. Whenever a problem gives forces and times, reach for impulse; when it gives masses and velocities, read the momentum change."
       ],
       "formula": {
-        "heading": "KEY RELATION · conservation in one dimension",
-        "tex": "$$m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$$",
-        "note": "Valid for a closed system with no net external force along the line of motion; every velocity carries a sign, with rightward usually positive."
+        "heading": "KEY RELATION - impulse-momentum theorem",
+        "tex": "$$\\vec{J} = \\vec{F}\\Delta t = \\Delta\\vec{p}$$",
+        "note": "J is impulse in N-s, F average net force, Delta t the time interval, and Delta p the momentum change."
       },
       "figure": {
-        "caption": "Two carts before and after a perfectly inelastic collision: 2 kg at 3 m/s plus 4 kg at rest gives 6 kg·m/s both before and after they couple and move at 1 m/s."
+        "caption": "A force-time graph with shaded impulse area equal to the momentum change of a struck ball."
       },
       "example": {
-        "title": "Two carts coupling together",
-        "problem": "A 2.0 kg cart moving right at $3.0\\,\\text{m/s}$ collides with a stationary 4.0 kg cart, and they stick together. Find their common velocity.",
+        "title": "Velocity change from a kick",
+        "problem": "A $2.0$ kg block at rest feels a steady $F = 50$ N push for $\\Delta t = 2.0$ s. Find the impulse and final speed.",
         "steps": [
-          "Initial total momentum: $p_i = (2.0)(3.0) + (4.0)(0) = 6.0\\ \\text{kg}\\cdot\\text{m/s}$.",
-          "After sticking, the combined mass is $M = 2.0 + 4.0 = 6.0\\ \\text{kg}$.",
-          "Conservation gives $6.0 = 6.0V$, so $V = 1.0\\,\\text{m/s}$."
+          "$J = F\\Delta t = (50)(2.0) = 100$ N-s.",
+          "$\\Delta v = J/m = 100/2.0 = 50$ m/s.",
+          "Starting from rest, $v_f = 50$ m/s in the push direction."
         ],
-        "result": "$V = 1.0\\,\\text{m/s}$ to the right; total momentum is unchanged."
+        "result": "$J = 100\\,\\text{N-s}$ and $v_f = 50\\,\\text{m/s}$."
       },
       "checks": [
-        { "question": "A 1.5 kg block moving at $4.0\\,\\text{m/s}$ hits a stationary 2.5 kg block, and they stick together. What is their common speed, in m/s?", "answer": 1.5, "placeholder": "Enter a number" },
-        { "question": "Momentum is conserved only when the net external force on a system is what value?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 500 N force acts for 0.20 s. What impulse in N-s is delivered?",
+          "answer": 100,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "An airbag cuts peak force by stretching out what quantity?",
+          "answer": [
+            "time",
+            "stopping time",
+            "impact time"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "collision",
-        "title": "Mini Experiment: momentum before and after",
-        "description": "Vary the two cart masses and check that the total momentum is the same before and after they couple.",
-        "config": { "mode": "collision" },
+        "title": "Mini Experiment: force vs time trade",
+        "description": "Swap mass and incoming speed to see equal impulses move momentum identically.",
+        "config": {
+          "mode": "collision"
+        },
         "sliders": [
-          { "key": "m1", "label": "Mass of cart 1", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "kg" },
-          { "key": "m2", "label": "Mass of cart 2", "min": 0.5, "max": 10, "step": 0.5, "value": 4, "unit": "kg" }
+          {
+            "key": "m1",
+            "label": "Mass 1",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.1,
+            "value": 2,
+            "unit": "kg"
+          },
+          {
+            "key": "v1",
+            "label": "Initial speed",
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "value": 6,
+            "unit": "m/s"
+          }
         ]
       }
+    },
+    {
+      "title": "Closed Systems and Conservation",
+      "paragraphs": [
+        "A <strong>closed system</strong> exchanges no mass or net external impulse with its surroundings, so its total momentum cannot change: internal forces come in canceling action-reaction pairs. Two colliding carts push on each other equally and oppositely, and their momentum gains and losses sum exactly to zero. External forces like friction or a hand on the system are the only legal sources of change.",
+        "The accounting rule is $\\vec{p}_{initial} = \\vec{p}_{final}$ summed over every member, applied component by component. If two skaters push apart from rest, their momenta after the push are equal in size and opposite in direction, so the total stays zero. The heavier skater simply recoils slower by the mass ratio.",
+        "Choosing the system boundary is the key skill: widen it to include the Earth, the air, or the second object and a seeming violation becomes conservation again. A ball bouncing off the floor gains upward momentum only because the Earth gains a tiny downward share. Declaring the system first prevents sign errors later."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - momentum conservation",
+        "tex": "$$\\sum\\vec{p}_{initial} = \\sum\\vec{p}_{final}$$",
+        "note": "Sums run over all members of a closed system with no net external impulse between the two instants."
+      },
+      "figure": {
+        "caption": "Two skaters pushing apart with equal opposite momentum arrows summing to zero total."
+      },
+      "example": {
+        "title": "Skaters push apart",
+        "problem": "Skaters of $50$ kg and $75$ kg push apart from rest. The $50$ kg skater leaves at $3.0$ m/s. Find the other velocity.",
+        "steps": [
+          "Total starts at $0$: $(50)(3.0) + (75)v = 0$.",
+          "$150 + 75v = 0$, so $v = -150/75 = -2.0$ m/s.",
+          "The heavier skater recoils at $2.0$ m/s opposite."
+        ],
+        "result": "$v = -2.0\\,\\text{m/s}$ (opposite direction)."
+      },
+      "checks": [
+        {
+          "question": "Two 1.0 kg carts: one at 4.0 m/s hits one at rest and they stick. Total initial momentum in kg-m/s?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "In a closed system with no external impulse, total momentum is what?",
+          "answer": [
+            "conserved",
+            "constant",
+            "unchanged"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
     },
     {
       "title": "Recoil and Explosions",
       "paragraphs": [
-        "An <strong>explosion</strong> takes one object at rest and separates it into fragments that fly apart. The forces responsible are internal, so the total momentum stays at its initial value of zero. Every fragment's momentum must therefore be balanced by the momentum of the others: $m_1 v_1 + m_2 v_2 = 0$. A heavy fragment moves slowly, a light fragment moves quickly, and the vector sum remains exactly zero.",
-        "<strong>Recoil</strong> is the same physics viewed from one side. A rifle, cannon, or skateboarder pushes gas or a ball forward; the reaction pushes the launcher backward. Because the launcher is much heavier, its speed is much smaller, but the momentum magnitudes are equal. The kinetic energy of the fragments comes from stored chemical, elastic, or nuclear energy, not from momentum conservation, which says nothing about energy.",
-        "Sign discipline prevents most recoil errors. If the bullet leaves with velocity $+600\\,\\text{m/s}$, the rifle's velocity must be negative, and its magnitude follows from $|v_r| = m_b|v_b|/m_r$. Momentum is conserved even when the explosion is violent, provided no external force acts during the brief event. Afterward, gravity and friction act on the fragments, and their center of mass then follows the usual Newtonian trajectory."
+        "<strong>Recoil</strong> is conservation in action when one body breaks into pieces flying apart: the pieces share momenta summing to the original total. A gun fires a light bullet forward at high speed and kicks backward slowly, with $m_{gun}v_{gun} = m_{bullet}v_{bullet}$ from rest. The equal momenta hide very unequal kinetic energies, since the fast light fragment takes most of the energy.",
+        "Fireworks, spring releases, and radioactive decays follow the same ledger with more fragments. Each explosion converts stored chemical or nuclear potential into kinetic energy distributed by mass: light pieces race while heavy ones crawl. Momentum vectors still sum to the pre-blast total, often zero, which fixes one unknown velocity from the others.",
+        "Engineers tame recoil with muzzle brakes that redirect gases, recoil springs that stretch the impulse, and mass ratios that keep kick velocities small. Shoulder-fired weapons balance projectile momentum against what a human can absorb; artillery adds rolling carriages for the same reason. The physics is identical from popguns to supernovae."
       ],
       "formula": {
-        "heading": "KEY RELATION · explosion from rest",
-        "tex": "$$0 = m_1 v_1 + m_2 v_2 \\quad\\Longrightarrow\\quad m_1 v_1 = -m_2 v_2$$",
-        "note": "$m_1$ and $m_2$ are the fragment masses and $v_1$, $v_2$ their velocities after the event; the opposite signs encode equal and opposite momenta."
+        "heading": "KEY RELATION - recoil from rest",
+        "tex": "$$m_1 v_1 + m_2 v_2 = 0$$",
+        "note": "For a two-piece breakup from rest along one axis; signs encode opposite directions and the magnitudes obey m_1 v_1 = m_2 v_2."
       },
       "figure": {
-        "caption": "A rifle firing a 12 g bullet at 600 m/s recoils at 1.6 m/s; the equal and opposite momenta, 7.2 kg·m/s each, sum to zero."
+        "caption": "A gun firing a fast light bullet forward and recoiling slowly backward with equal momentum arrows."
       },
       "example": {
-        "title": "Recoil speed of a rifle",
-        "problem": "A 4.5 kg rifle fires a 12 g bullet at $600\\,\\text{m/s}$. Find the rifle's recoil speed, assuming the rifle is free to move.",
+        "title": "Rifle recoil speed",
+        "problem": "A $4.0$ kg rifle fires a $0.010$ kg bullet at $400$ m/s. Find the recoil speed of the rifle.",
         "steps": [
-          "Convert the bullet mass: $m_b = 12\\ \\text{g} = 0.012\\ \\text{kg}$.",
-          "Before firing the system is at rest, so $0 = m_b v_b + m_r v_r$.",
-          "Solve: $v_r = -m_b v_b/m_r = -(0.012)(600)/4.5$.",
-          "$v_r = -1.6\\,\\text{m/s}$."
+          "Recoil momentum equals bullet momentum: $m_r v_r = (0.010)(400) = 4.0$ kg-m/s.",
+          "$v_r = 4.0/4.0 = 1.0$ m/s backward.",
+          "Light-fast and heavy-slow share equal momenta."
         ],
-        "result": "The rifle recoils at $1.6\\,\\text{m/s}$ opposite the bullet."
+        "result": "$v_r = 1.0\\,\\text{m/s}$ backward."
       },
       "checks": [
-        { "question": "A 3.0 kg shell at rest explodes into two pieces. A 1.0 kg piece flies right at $6.0\\,\\text{m/s}$. What is the speed of the 2.0 kg piece, in m/s?", "answer": 3.0, "placeholder": "Enter a number" },
-        { "question": "During an explosion of an initially stationary object, the total momentum of all fragments equals what value?", "answer": ["zero", "0"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Center of Mass and Its Motion",
-      "paragraphs": [
-        "The <strong>center of mass</strong> is the mass-weighted average position of a system, $x_{\\text{cm}} = \\sum m_i x_i / \\sum m_i$. For a uniform symmetric object it lies at the geometric center; for a collection of blocks it sits closer to the heavier mass. A 2 kg block at $x=0$ and a 6 kg block at $x=4\\,\\text{m}$ have their center of mass at $x=3\\,\\text{m}$, three-quarters of the way toward the heavier block.",
-        "The center of mass obeys its own Newton's second law: $F_{\\text{ext}} = M a_{\\text{cm}}$. Internal forces cancel in pairs, so they can never accelerate the center of mass, no matter how violent the interaction. When a firework explodes, the glowing fragments scatter, but their collective center of mass continues along the original parabola as if the explosion never happened. Only external forces such as gravity, drag, or a launch rail alter that trajectory.",
-        "This principle turns hard problems into easy ones. For a diver rotating in midair, the center of mass follows a simple parabola while the body spins around it. For a rocket, the center of mass of rocket plus exhaust continues at constant velocity in deep space. Physicists therefore separate the motion of the system as a whole from the internal rearrangements that change shape, spin, or separation speed."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · center of mass and its acceleration",
-        "tex": "$$x_{\\text{cm}} = \\frac{\\sum m_i x_i}{\\sum m_i}, \\qquad F_{\\text{ext}} = M a_{\\text{cm}}$$",
-        "note": "$m_i$ and $x_i$ are each part's mass and position, $M$ the total mass, and $F_{\\text{ext}}$ the net external force; internal forces never appear on the right."
-      },
-      "figure": {
-        "caption": "A 2 kg block at x = 0 and a 6 kg block at x = 4 m place the center of mass at x = 3 m, closer to the heavier block."
-      },
-      "example": {
-        "title": "Center of mass of two blocks",
-        "problem": "A 2.0 kg block sits at $x = 0$ and a 6.0 kg block sits at $x = 4.0\\,\\text{m}$ on a light rod. Locate the center of mass.",
-        "steps": [
-          "Total mass: $\\sum m_i = 2.0 + 6.0 = 8.0\\ \\text{kg}$.",
-          "Moment sum: $\\sum m_i x_i = (2.0)(0) + (6.0)(4.0) = 24\\ \\text{kg}\\cdot\\text{m}$.",
-          "Divide: $x_{\\text{cm}} = 24/8.0 = 3.0\\,\\text{m}$."
-        ],
-        "result": "$x_{\\text{cm}} = 3.0\\,\\text{m}$, closer to the 6.0 kg block."
-      },
-      "checks": [
-        { "question": "A 1.0 kg mass is at $x = 0$ and a 3.0 kg mass is at $x = 8.0\\,\\text{m}$. Where is the center of mass, in metres?", "answer": 6.0, "placeholder": "Enter a number" },
-        { "question": "Internal forces alone can never change the velocity of a system's what?", "answer": ["center of mass", "centre of mass", "center-of-mass"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 4.0 kg gun fires a 0.010 kg bullet at 400 m/s. Recoil speed in m/s?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "In a breakup, which fragment carries most of the kinetic energy?",
+          "answer": [
+            "lighter",
+            "lightest",
+            "light one"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "collision",
-        "title": "Mini Experiment: where the center of mass goes",
-        "description": "Change the fragment masses and ejection speed; the center of mass of the pair stays at rest.",
-        "config": { "mode": "recoil" },
+        "title": "Mini Experiment: recoil tuning",
+        "description": "Change the two masses to see recoil speed follow the mass ratio.",
+        "config": {
+          "mode": "recoil"
+        },
         "sliders": [
-          { "key": "m1", "label": "Fragment mass (m₁)", "min": 1, "max": 8, "step": 0.5, "value": 2, "unit": "kg" },
-          { "key": "v1", "label": "Ejection speed (v₁)", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "m/s" }
+          {
+            "key": "m1",
+            "label": "Mass 1",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.1,
+            "value": 4,
+            "unit": "kg"
+          },
+          {
+            "key": "m2",
+            "label": "Mass 2",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.1,
+            "value": 1,
+            "unit": "kg"
+          }
         ]
       }
     },
     {
-      "title": "Elastic and Inelastic Collisions",
+      "title": "Center of Mass Motion",
       "paragraphs": [
-        "Collisions are classified by what happens to kinetic energy. In an <strong>elastic collision</strong>, the total kinetic energy after the impact equals the total before, as with hard steel balls or gas molecules. In an <strong>inelastic collision</strong>, some kinetic energy becomes heat, sound, or permanent deformation. A <strong>perfectly inelastic collision</strong> is the extreme case in which the bodies stick together and move as one.",
-        "Momentum is conserved in every collision of a closed system, elastic or not. Kinetic energy is not, so never assume $\\tfrac12 m v^2$ is unchanged unless the problem states the collision is elastic. The <strong>coefficient of restitution</strong> $e$ measures bounce: $e = 1$ for a perfectly elastic impact and $e = 0$ when the bodies stick. For a 2 kg ball at $6\\,\\text{m/s}$ hitting a stationary 4 kg ball elastically, the velocities become $-2\\,\\text{m/s}$ and $+4\\,\\text{m/s}$.",
-        "The <strong>ballistic pendulum</strong> shows how the two conservation laws cooperate. A bullet embeds in a hanging block, a perfectly inelastic collision in which momentum is conserved but kinetic energy is not. The combined mass then swings upward, and mechanical energy is conserved during the swing. Solving the collision first and the rise second lets you infer the bullet's speed from the measured height."
+        "The <strong>center of mass</strong> $x_{cm} = \\sum m_i x_i / M$ is the balance point of a system, and it moves as if all mass sat there under the net external force: $M\\vec{a}_{cm} = \\vec{F}_{ext}$. Internal pushes, however violent, cannot budge it. A tumbling wrench in flight spins around a center of mass gliding on a smooth parabola.",
+        "For two masses the formula is a weighted average: $m_1 = 2$ kg at $x = 0$ and $m_2 = 3$ kg at $x = 5$ m balance at $x_{cm} = 15/5 = 3.0$ m, nearer the heavier mass. Explosions mid-flight split trajectories but the center of mass sails on undisturbed until fragments hit the ground. Firework displays trace this hidden continuity beautifully.",
+        "Isolating the center-of-mass motion splits every problem into a simple drift plus interesting relative motion. Collisions look cleanest in the center-of-mass frame, where total momentum is zero and pieces arrive symmetrically. Rocket engineers and astrophysicists live in this frame to strip away the drift and see the physics."
       ],
       "formula": {
-        "heading": "KEY RELATION · restitution and elastic kinetic energy",
-        "tex": "$$e = \\frac{v_{2f} - v_{1f}}{v_{1i} - v_{2i}}, \\qquad \\tfrac12 m_1 v_{1i}^2 + \\tfrac12 m_2 v_{2i}^2 = \\tfrac12 m_1 v_{1f}^2 + \\tfrac12 m_2 v_{2f}^2$$",
-        "note": "$e = 1$ for a perfectly elastic collision and $e = 0$ when the bodies stick; the kinetic-energy equality holds only in the elastic case, while momentum is conserved always."
+        "heading": "KEY RELATION - center of mass",
+        "tex": "$$x_{cm} = \\frac{\\sum m_i x_i}{M} \\quad\\text{and}\\quad M\\vec{a}_{cm} = \\vec{F}_{ext}$$",
+        "note": "x_cm is the mass-weighted position, M total mass, and only external forces accelerate the center of mass."
       },
       "figure": {
-        "caption": "The same 2 kg and 4 kg balls collide elastically (velocities become −2 m/s and 4 m/s, kinetic energy stays 36 J) or perfectly inelastically (they stick at 2 m/s and kinetic energy falls to 12 J)."
+        "caption": "Two masses on a rod with the balance point marked nearer the heavier mass, plus a parabolic CM path."
       },
       "example": {
-        "title": "A dart embedding in a block",
-        "problem": "A 20 g dart moving at $30\\,\\text{m/s}$ embeds in a 1.0 kg block at rest on frictionless ice. Find the common speed and the kinetic energy lost.",
+        "title": "Balance point of two masses",
+        "problem": "Mass $m_1 = 2.0$ kg sits at $x = 0$ and $m_2 = 3.0$ kg at $x = 5.0$ m. Find $x_{cm}$.",
         "steps": [
-          "Convert and find momentum: $m_d = 0.020\\ \\text{kg}$, $p_i = (0.020)(30) = 0.60\\ \\text{kg}\\cdot\\text{m/s}$.",
-          "Common speed: $V = p_i/(m_d + m_b) = 0.60/1.020 \\approx 0.59\\,\\text{m/s}$.",
-          "Initial kinetic energy: $K_i = \\tfrac12(0.020)(30)^2 = 9.0\\ \\text{J}$.",
-          "Final kinetic energy: $K_f = \\tfrac12(1.020)(0.588)^2 \\approx 0.18\\ \\text{J}$, so about $8.8\\ \\text{J}$ is lost."
+          "$x_{cm} = (m_1 x_1 + m_2 x_2)/(m_1 + m_2)$.",
+          "$x_{cm} = (0 + 15)/5.0 = 3.0$ m.",
+          "The point lies $3.0$ m from mass 1, closer to mass 2."
         ],
-        "result": "$V \\approx 0.59\\,\\text{m/s}$ and $\\Delta K \\approx -8.8\\ \\text{J}$."
+        "result": "$x_{cm} = 3.0\\,\\text{m}$ from the $2$ kg mass."
       },
       "checks": [
-        { "question": "A 2.0 kg ball moving at $6.0\\,\\text{m/s}$ sticks to a stationary 4.0 kg ball. What is the speed of the combined mass, in m/s?", "answer": 2.0, "placeholder": "Enter a number" },
-        { "question": "In which type of collision is total kinetic energy conserved?", "answer": ["elastic", "elastic collision"], "placeholder": "Enter a keyword" }
+        {
+          "question": "2.0 kg at x=0 and 3.0 kg at x=5.0 m. Center of mass x in m?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Internal forces can or cannot move the center of mass?",
+          "answer": [
+            "cannot",
+            "can not"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Rockets and Variable-Mass Systems",
+      "title": "Sticking Together: Fully Inelastic Preview",
       "paragraphs": [
-        "A rocket does not push against air; it throws mass backward. The rocket plus its exhaust form a closed system, so the forward momentum gained by the rocket equals the backward momentum carried by the gas. Because the rocket is continuously losing mass, its acceleration is not constant even when the thrust is steady, and the changing mass must be included in the analysis.",
-        "<strong>Thrust</strong> equals the exhaust speed multiplied by the mass flow rate, $F = v_e\\,dm/dt$. Burn faster or expel gas faster and the thrust rises. In deep space, where gravity and drag are negligible, the rocket equation integrates the changing mass: $\\Delta v = v_e \\ln(m_0/m_f)$. The logarithm means that reaching high speed requires an exponentially large mass ratio, which is why rockets are mostly fuel.",
-        "The <strong>rocket equation</strong> is a preview of variable-mass mechanics, not a full trajectory model. Real launches must subtract gravity losses and atmospheric drag, and staging drops empty tanks to raise the effective mass ratio. For a rocket with $m_0 = 1200\\,\\text{kg}$, $m_f = 300\\,\\text{kg}$, and $v_e = 2500\\,\\text{m/s}$, the ideal $\\Delta v$ is about $3.47\\,\\text{km/s}$ — enough for a suborbital hop but not orbit."
+        "When colliding bodies stick, maximum kinetic energy is lost to deformation while momentum survives intact. The shared final velocity follows directly: $V = (m_1 v_1 + m_2 v_2)/(m_1 + m_2)$. A $2$ kg cart at $6$ m/s catching a stationary $3$ kg cart leaves both at $2.4$ m/s, keeping $12$ kg-m/s while kinetic energy falls from $36$ J to $14.4$ J.",
+        "Ballistic pendulums and freight-car coupling exploit this regime: catching is the goal, and the energy cost is the price. Forensics teams run the equation backward, reconstructing pre-crash speeds from the tangled wreckage velocity. The lost fraction grows when a light object strikes a heavy stationary one.",
+        "Sticking is one endpoint of a spectrum completed by bouncing collisions in the next lesson. The unifying habit is checking momentum first for the velocities, then auditing energy for the cost. Any claimed collision outcome failing the momentum sum is impossible regardless of its energy story."
       ],
       "formula": {
-        "heading": "KEY RELATION · rocket equation preview",
-        "tex": "$$\\Delta v = v_e \\ln\\frac{m_0}{m_f}, \\qquad F_{\\text{thrust}} = v_e \\frac{dm}{dt}$$",
-        "note": "$v_e$ is the effective exhaust speed, $m_0$ and $m_f$ the initial and final masses, and $dm/dt$ the mass flow rate; the result assumes no gravity or drag."
+        "heading": "KEY RELATION - perfectly sticking collision",
+        "tex": "$$V = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$$",
+        "note": "V is the shared final velocity along one axis for two masses that stick together after impact."
       },
       "figure": {
-        "caption": "A rocket with initial mass 1200 kg, final mass 300 kg and exhaust speed 2500 m/s reaches about 3.47 km/s; the graph shows how delta-v rises logarithmically with the mass ratio."
+        "caption": "A moving cart catching a stationary cart, with one momentum bar conserved and the kinetic bar shrinking."
       },
       "example": {
-        "title": "Ideal delta-v of a rocket",
-        "problem": "A rocket has initial mass $1200\\,\\text{kg}$, final mass $300\\,\\text{kg}$ and exhaust speed $2500\\,\\text{m/s}$. Estimate its delta-v in deep space.",
+        "title": "Freight cars couple",
+        "problem": "A $2.0$ kg cart at $6.0$ m/s couples to a stationary $3.0$ kg cart. Find the joint velocity and the kinetic energy lost.",
         "steps": [
-          "Mass ratio: $m_0/m_f = 1200/300 = 4.0$.",
-          "Natural logarithm: $\\ln 4.0 \\approx 1.386$.",
-          "Multiply by exhaust speed: $\\Delta v = (2500)(1.386)$.",
-          "$\\Delta v \\approx 3466\\,\\text{m/s}$."
+          "$V = (2.0)(6.0)/5.0 = 12/5.0 = 2.4$ m/s.",
+          "$K_i = \\frac{1}{2}(2.0)(36) = 36$ J; $K_f = \\frac{1}{2}(5.0)(2.4)^2 = 14.4$ J.",
+          "Lost: $36 - 14.4 = 21.6$ J to deformation and sound."
         ],
-        "result": "$\\Delta v \\approx 3.47\\,\\text{km/s}$, about $3.5\\,\\text{km/s}$."
+        "result": "$V = 2.4\\,\\text{m/s}$; $21.6\\,\\text{J}$ lost."
       },
       "checks": [
-        { "question": "A rocket with exhaust speed $2000\\,\\text{m/s}$ has initial mass 900 kg and final mass 300 kg. Using $\\ln 3 \\approx 1.10$, what is its delta-v, in m/s?", "answer": 2200, "placeholder": "Enter a number" },
-        { "question": "In deep space, what must a rocket expel backward to increase its forward momentum?", "answer": ["exhaust", "gas", "exhaust gas", "propellant"], "placeholder": "Enter a keyword" }
+        {
+          "question": "2.0 kg at 6.0 m/s sticks to stationary 3.0 kg. Joint speed in m/s?",
+          "answer": 2.4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "In a sticking collision, momentum is conserved but kinetic energy is what?",
+          "answer": [
+            "lost",
+            "reduced",
+            "not conserved"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "collision",
-        "title": "Mini Experiment: exhaust speed and delta-v",
-        "description": "Raise the exhaust speed and watch the ideal delta-v grow in proportion.",
-        "config": { "mode": "rocket" },
+        "title": "Mini Experiment: coupling carts",
+        "description": "Vary the incoming speed and target mass to price the sticking cost.",
+        "config": {
+          "mode": "collision"
+        },
         "sliders": [
-          { "key": "m1", "label": "Initial mass (m₀)", "min": 300, "max": 3000, "step": 100, "value": 1200, "unit": "kg" },
-          { "key": "v1", "label": "Exhaust speed (v_e)", "min": 500, "max": 5000, "step": 100, "value": 2500, "unit": "m/s" }
+          {
+            "key": "v1",
+            "label": "Incoming speed",
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "value": 6,
+            "unit": "m/s"
+          },
+          {
+            "key": "m2",
+            "label": "Target mass",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.1,
+            "value": 3,
+            "unit": "kg"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rockets: Throwing Mass Backward",
+      "paragraphs": [
+        "A rocket is a controlled continuous explosion: it expels exhaust backward and gains forward momentum in return, needing no air to push against. Because the system includes the expelled gas, momentum conservation holds at every instant even as the rocket mass shrinks. This is why rockets work in the vacuum of space where propellers and jets fail.",
+        "Tsiolkovsky <strong>rocket equation</strong> $\\Delta v = v_e \\ln(m_i/m_f)$ prices each maneuver: $v_e$ is exhaust speed and $m_i/m_f$ the mass ratio of fueled to empty rocket. With $v_e = 2500$ m/s and a mass ratio of $2$, the rocket gains $2500\\ln 2 = 1733$ m/s. Ratios multiply through staging, which is why multi-stage rockets discard dry tanks. Engineers also raise effective exhaust speed with lighter propellants and higher chamber pressures, since every extra hundred meters per second of exhaust velocity compounds through the logarithm.",
+        "The equation holds a brutal tyranny of logarithms: doubling the velocity change squares the required mass ratio. Reaching orbit near $9$ km/s with chemical exhaust near $4.5$ km/s demands ratios above $7$, meaning over $85$ percent propellant. Ion drives flip the trade with huge $v_e$ but tiny thrust, spiraling patiently for months."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Tsiolkovsky rocket equation",
+        "tex": "$$\\Delta v = v_e \\ln\\frac{m_i}{m_f}$$",
+        "note": "Delta v is the velocity gain, v_e exhaust speed relative to the rocket, and m_i, m_f the initial and final masses."
+      },
+      "figure": {
+        "caption": "A rocket expelling exhaust backward with momentum arrows balancing forward gain, plus a mass-ratio curve."
+      },
+      "example": {
+        "title": "Single-stage velocity gain",
+        "problem": "A rocket with exhaust speed $v_e = 2500$ m/s burns until its mass halves ($m_i/m_f = 2$). Find $\\Delta v$.",
+        "steps": [
+          "$\\ln 2 = 0.693$.",
+          "$\\Delta v = (2500)(0.693) = 1732.5$ m/s.",
+          "About $1.73$ km/s of velocity gain."
+        ],
+        "result": "$\\Delta v = 1.73\\,\\text{km/s}$."
+      },
+      "checks": [
+        {
+          "question": "Rocket ve=2500 m/s, mass ratio 2. Delta-v = ve ln 2 in m/s (nearest whole)?",
+          "answer": 1733,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "A rocket gains forward momentum by expelling what backward?",
+          "answer": [
+            "exhaust",
+            "gas",
+            "propellant",
+            "mass"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Two Dimensions and Problem Strategy",
+      "paragraphs": [
+        "Momentum conservation works independently along each axis: $p_x$ and $p_y$ balance separately even when objects scatter across a plane. Pool breaks, particle decays, and car intersection crashes all resolve by writing one equation per direction. A glancing blow transfers partial momentum sideways, sending both bodies off at angles whose vector sum restores the original.",
+        "The standard strategy runs in four moves: sketch before-and-after velocity arrows, pick axes, write $\\sum p_x$ and $\\sum p_y$ equations, and solve for the unknowns. Energy then checks what collision class occurred. Right-angle scatterings simplify beautifully because the momenta form a triangle closed by the original vector. After solving, always sanity-check directions against the sketch: a fragment recoiling the wrong way signals a sign error faster than any algebra review.",
+        "Mastery shows in choosing frames and systems wisely. Analyze a comet breakup in its own rest frame to read fragment energies cleanly, then transform back for ground speeds. Always verify the vector sum explicitly; scalar speed sums mislead whenever directions differ. Momentum never forgets direction, and neither should you."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - per-axis conservation",
+        "tex": "$$\\sum p_{x,i} = \\sum p_{x,f} \\quad\\text{and}\\quad \\sum p_{y,i} = \\sum p_{y,f}$$",
+        "note": "x and y momentum components balance independently in a closed system; solve the two equations for unknown velocity components."
+      },
+      "figure": {
+        "caption": "A glancing collision with before-after momentum vectors closing into a triangle in the x-y plane."
+      },
+      "example": {
+        "title": "Intersection crash analysis",
+        "problem": "A $1000$ kg car moves east at $12$ m/s and a $1500$ kg car moves north at $8.0$ m/s; they stick at impact. Find the wreck speed and direction.",
+        "steps": [
+          "$p_x = (1000)(12) = 12{,}000$; $p_y = (1500)(8.0) = 12{,}000$ kg-m/s.",
+          "$P = \\sqrt{12000^2 + 12000^2} = 16{,}971$; $M = 2500$ kg so $V = 6.79$ m/s.",
+          "Direction: $\\tan\\theta = 12000/12000 = 1$, so $45$ degrees north of east."
+        ],
+        "result": "$V = 6.79\\,\\text{m/s}$ at $45^\\circ$ north of east."
+      },
+      "checks": [
+        {
+          "question": "Wreck of 2500 kg carries P=16971 kg-m/s. Speed in m/s (2 decimals)?",
+          "answer": 6.79,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Momentum conservation in 2D is applied separately along how many axes?",
+          "answer": [
+            "two",
+            "2"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "collision",
+        "title": "Mini Experiment: angled impacts",
+        "description": "Adjust restitution and masses to explore angled momentum sharing.",
+        "config": {
+          "mode": "collision"
+        },
+        "sliders": [
+          {
+            "key": "restitution",
+            "label": "Restitution",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.6,
+            "unit": ""
+          },
+          {
+            "key": "m1",
+            "label": "Mass 1",
+            "min": 0.5,
+            "max": 10,
+            "step": 0.1,
+            "value": 2,
+            "unit": "kg"
+          }
         ]
       }
     }

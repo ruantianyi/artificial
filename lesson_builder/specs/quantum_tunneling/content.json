@@ -1,222 +1,486 @@
 {
   "slug": "quantum_tunneling",
   "title": "Quantum Tunneling",
-  "subtitle": "Learn how particles leak through barriers they cannot climb, compute transmission probabilities, and see tunneling at work in nuclei, stars, and microscopes.",
-  "heroLead": "Leaking Through Walls",
-  "overview": "Classical physics forbids crossing a barrier higher than the particle energy, but quantum waves leak through. This lesson derives exponential decay in barriers, the transmission coefficient, and the WKB approximation, then applies them to alpha decay, stellar fusion, scanning tunneling microscopy, and tunnel devices.",
+  "subtitle": "Follow matter waves into forbidden barriers, compute transmission by hand, and see tunneling drive microscopes, fusion, and decay.",
+  "heroLead": "The Physics of",
+  "overview": "From exponential tails inside barriers to STM images and stellar fusion, this lesson builds tunneling fluency step by step. You will compute decay constants, apply the WKB rule, predict transmission, and explain real devices that live on leakage.",
   "sim": {
     "type": "quantum",
-    "title": "Tunneling Lab: barrier width, height, and energy",
-    "description": "Change the barrier height, barrier width, and particle energy to watch the transmitted wave grow or vanish exponentially.",
-    "config": { "mode": "tunnel" },
+    "title": "Barrier Tunneling Lab: Tune the Wall",
+    "description": "Adjust the barrier height, barrier width, and incoming electron energy, then watch the transmission probability change.",
+    "config": {
+      "mode": "tunnel"
+    },
     "sliders": [
-      { "key": "barrierHeight", "label": "Barrier height (V0)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "eV" },
-      { "key": "wellWidth", "label": "Barrier width (L)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "nm" },
-      { "key": "photonEnergy", "label": "Particle energy (E)", "min": 0.5, "max": 8, "step": 0.5, "value": 3, "unit": "eV" }
+      {
+        "key": "barrierHeight",
+        "label": "Barrier height",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.1,
+        "value": 4,
+        "unit": "eV"
+      },
+      {
+        "key": "wellWidth",
+        "label": "Barrier width",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.05,
+        "value": 0.5,
+        "unit": "nm"
+      },
+      {
+        "key": "photonEnergy",
+        "label": "Electron energy",
+        "min": 0.5,
+        "max": 8,
+        "step": 0.1,
+        "value": 2,
+        "unit": "eV"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "When Particles Meet Walls They Cannot Climb",
+      "title": "What Classical Barriers Forbid",
       "paragraphs": [
-        "Imagine rolling a ball toward a hill with less kinetic energy than the potential energy at the top. Classical mechanics says the ball climbs partway, stops, turns around, and never appears on the far side, because energy conservation forbids it from entering the region where $E < V$. A classical particle striking a barrier higher than its energy simply reflects with certainty. This all-or-nothing rule feels obvious, yet experiments with electrons, protons, and alpha particles violate it every day.",
-        "In quantum mechanics a particle is described by a <strong>wave function</strong> $\\psi(x)$ whose squared magnitude $|\\psi|^2$ gives the probability density for finding the particle. The wave function and its slope must stay continuous everywhere, even at the sharp edges of a barrier, because the Schrodinger equation is a second-order differential equation. These matching conditions force a small transmitted wave to exist beyond the barrier whenever an incident wave strikes it. The particle therefore has a genuine probability of appearing on the far side, a process called <strong>barrier penetration</strong> or tunneling.",
-        "Whether tunneling matters depends on the barrier width, the barrier height above the particle energy, and the particle mass. An electron facing a barrier a few electron volts high and a nanometer wide tunnels readily, while a baseball facing a brick wall has a transmission probability so small that writing down its zeros would fill pages. The rest of this lesson makes that contrast quantitative: it derives the exponential decay inside the barrier, the <strong>transmission coefficient</strong> that measures the transmitted fraction, and the approximations physicists use for real barriers."
+        "A <strong>classical particle</strong> facing a hill it cannot climb always turns back. A ball rolled toward a high ridge with too little speed rises, stops, and rolls home, because its kinetic energy $E$ never exceeds the potential energy $V_0$ at the top. Energy conservation alone decides the outcome: when $E$ is smaller than $V_0$, the forbidden region stays empty and reflection is total.",
+        "Early nuclear physicists met this wall in <strong>alpha decay</strong>. An alpha particle inside uranium carries about 4.3 MeV, yet the electrostatic barrier around the nucleus rises above 20 MeV. Classically the particle should rattle inside forever, never escaping to a detector. But uranium does decay, spitting out alphas with clockwork regularity, so the classical picture of impenetrable barriers must be missing something essential.",
+        "That missing piece is the <strong>wave nature of matter</strong>, which lets a particle leak into regions its energy forbids. Quantum mechanics replaces the sharp trajectory with a wave function $\\psi$ whose tail stretches past the barrier edge. The tail carries no classical energy, only probability, yet beyond a thin barrier it reconnects to a travelling wave. Tunneling is therefore not climbing over the wall but seeping through it."
       ],
       "formula": {
-        "heading": "KEY RELATION · Time-independent Schrodinger equation",
-        "tex": "$$-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + V(x)\\psi = E\\psi$$",
-        "note": "$\\psi(x)$ is the wave function, $m$ the particle mass, $V(x)$ the potential energy, $E$ the total energy, and $\\hbar$ the reduced Planck constant; continuity of $\\psi$ and its slope at every boundary is what forces tunneling."
+        "heading": "KEY RELATION · classical turning point",
+        "tex": "$$E < V_0 \\;\\Rightarrow\\; \\text{total reflection}$$",
+        "note": "$E$ is the particle kinetic energy and $V_0$ the barrier height; the relation states the classical verdict that no particle enters a region where its energy falls short."
       },
-      "figure": { "caption": "Classical ball bouncing off a barrier of height V0 = 5 eV beside the quantum picture: an incident plus reflected wave at energy E = 3 eV and a small transmitted wave leaking through the forbidden region." },
+      "figure": {
+        "caption": "A classical ball stopped by a hill beside the energy diagram marking the forbidden region where E falls below V0."
+      },
       "example": {
-        "title": "Wavelength of an electron at the barrier",
-        "problem": "An electron with kinetic energy $E = 3.0\\,\\text{eV}$ approaches a barrier of height $V_0 = 5.0\\,\\text{eV}$. Classically it cannot enter, but quantum mechanically its wave extends everywhere. Compute its de Broglie wavelength outside the barrier.",
+        "title": "Ball versus hill",
+        "problem": "A $1.0$ kg ball rolls at $7.0$ m/s toward a $3.0$ m hill. Does it pass, and how high does it climb? Take $g = 9.8$ m/s².",
         "steps": [
-          "Convert the energy: $E = 3.0(1.602\\times10^{-19}) = 4.81\\times10^{-19}\\,\\text{J}$.",
-          "Momentum: $p = \\sqrt{2mE} = \\sqrt{2(9.11\\times10^{-31})(4.81\\times10^{-19})} = 9.36\\times10^{-25}\\,\\text{kg}\\cdot\\text{m/s}$.",
-          "Wavelength: $\\lambda = h/p = (6.626\\times10^{-34})/(9.36\\times10^{-25}) = 7.08\\times10^{-10}\\,\\text{m}$.",
-          "So $\\lambda \\approx 0.71\\,\\text{nm}$, comparable to atomic spacings, which is why nanometer barriers transmit measurable waves."
+          "Kinetic energy is $E = mv^2/2 = (1.0)(49)/2 = 24.5$ J.",
+          "The top needs $V_0 = mgh = (1.0)(9.8)(3.0) = 29.4$ J, so $E < V_0$ and the ball reflects.",
+          "It stops where $mgh = E$, giving $h = 24.5/9.8 = 2.5$ m.",
+          "Since $2.5 < 3.0$, the ball never reaches the crest."
         ],
-        "result": "$\\lambda \\approx 0.71\\,\\text{nm}$ for a $3.0\\,\\text{eV}$ electron."
+        "result": "The ball reflects and climbs $h = 2.5\\,\\text{m}$."
       },
       "checks": [
-        { "question": "An electron with kinetic energy $9.0\\,\\text{eV}$ has de Broglie wavelength $0.41\\,\\text{nm}$. Since wavelength scales as $1/\\sqrt{E}$, what is the wavelength in nm of a $36\\,\\text{eV}$ electron?", "answer": 0.205, "placeholder": "Enter a number" },
-        { "question": "A classical particle with energy below the barrier height strikes the barrier. Does it reflect or transmit?", "answer": ["reflect", "reflects", "reflection"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 1.0 kg ball rolls at 7.0 m/s toward a tall hill. How high in metres does it climb before stopping?",
+          "answer": 2.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What word describes a region where E lies below V0 and classical particles cannot go?",
+          "answer": [
+            "forbidden"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Exponential Decay Inside the Barrier",
+      "title": "Waves Meet a Step",
       "paragraphs": [
-        "Inside a rectangular barrier of height $V_0$ with particle energy $E < V_0$, the Schrodinger equation becomes $d^2\\psi/dx^2 = \\kappa^2\\psi$, where the <strong>decay constant</strong> is $\\kappa = \\sqrt{2m(V_0-E)}/\\hbar$. The physically acceptable solution is a decaying exponential, $\\psi(x) = Ae^{-\\kappa x}$, rather than a growing one, because the wave function must stay finite. This is the mathematical heart of tunneling: the wave function leaks into the forbidden zone instead of dropping to zero. Every extra unit of barrier width multiplies the amplitude by another factor of $e^{-\\kappa}$.",
-        "The reciprocal $\\delta = 1/\\kappa$ is called the <strong>penetration depth</strong>, the distance over which the amplitude falls by a factor of $e$. For an electron facing a $2\\,\\text{eV}$ energy deficit, $\\kappa$ is about $7.2\\times10^{9}\\,\\text{m}^{-1}$, so $\\delta$ is roughly $0.14\\,\\text{nm}$, a fraction of an atomic diameter. A barrier only a few penetration depths thick transmits a measurable fraction, while one dozens of depths thick is effectively opaque. Because $\\kappa$ grows with $\\sqrt{m}$, heavier particles such as protons decay far faster and tunnel only across much shorter distances.",
-        "At each barrier edge the wave function and its derivative join smoothly to oscillatory waves outside the barrier. On the incident side the wave is a sum of incoming and reflected parts, while on the far side only a transmitted wave travels outward. Matching amplitudes and slopes at both edges fixes all the coefficients, and the ratio of transmitted to incident probability current defines the transmission. The next chapter turns those matching conditions into a closed-form transmission coefficient for the rectangular barrier."
+        "Quantum particles travel as <strong>de Broglie waves</strong> with wavelength $\\lambda = h/p$ set by their momentum. A 54 eV electron, like those in the Davisson-Germer experiment, carries a wavelength of about 0.167 nm, comparable to atomic spacings. Because the particle is spread out, asking exactly where it turns around stops making sense, and the wave must be matched smoothly across every boundary.",
+        "When the wave reaches a sudden potential step, it splits into reflected and transmitted parts joined by <strong>continuity conditions</strong>. Both $\\psi$ and its slope $d\\psi/dx$ must connect without jumps, which fixes how much amplitude bounces back. If the step rises above the particle energy, the transmitted piece cannot oscillate, yet continuity still demands that something nonzero continue past the edge.",
+        "That surviving piece is an <strong>evanescent tail</strong> that fades with distance instead of swinging up and down. Nothing about it resembles a classical trajectory, since the kinetic energy there would be negative. Still, the mathematics is strict: kill the tail and the wave breaks at the boundary. The tail is the seed from which all tunneling grows."
       ],
       "formula": {
-        "heading": "KEY RELATION · Decay constant and penetration depth",
-        "tex": "$$\\kappa = \\frac{\\sqrt{2m(V_0 - E)}}{\\hbar}, \\qquad \\psi(x) = Ae^{-\\kappa x}, \\qquad \\delta = \\frac{1}{\\kappa}$$",
-        "note": "$\\kappa$ is the decay constant inside the barrier, $V_0 - E$ the energy deficit, $m$ the particle mass, $\\hbar$ the reduced Planck constant, and $\\delta$ the penetration depth over which the amplitude falls by $e$."
+        "heading": "KEY RELATION · de Broglie wavelength",
+        "tex": "$$\\lambda = \\frac{h}{p} = \\frac{1.227}{\\sqrt{E}}\\,\\text{nm}$$",
+        "note": "Wavelength in nanometres for an electron of energy E in electron-volts; it sets the length scale over which quantum waviness matters."
       },
-      "figure": { "caption": "Wave function across a rectangular barrier showing oscillation outside, exponential decay psi = A e^(-kx) inside with decay constant kappa, and penetration depth delta = 1/kappa = 0.098 nm marked under the barrier." },
+      "figure": {
+        "caption": "An incoming matter wave striking a potential step, splitting into reflected oscillation and a fading evanescent tail."
+      },
       "example": {
-        "title": "Decay constant for a 4 eV deficit",
-        "problem": "An electron tunnels through a barrier with energy deficit $V_0 - E = 4.0\\,\\text{eV}$ and width $L = 0.50\\,\\text{nm}$. Compute the decay constant, the penetration depth, and the amplitude factor across the barrier.",
+        "title": "Electron wavelength at 150 eV",
+        "problem": "Compute the de Broglie wavelength of a $150$ eV electron using $\\lambda = 1.227/\\sqrt{E}$ nm.",
         "steps": [
-          "Convert the deficit: $V_0 - E = 4.0(1.602\\times10^{-19}) = 6.41\\times10^{-19}\\,\\text{J}$.",
-          "Decay constant: $\\kappa = \\sqrt{2(9.11\\times10^{-31})(6.41\\times10^{-19})}/(1.055\\times10^{-34}) = 1.02\\times10^{10}\\,\\text{m}^{-1}$.",
-          "Penetration depth: $\\delta = 1/\\kappa = 9.76\\times10^{-11}\\,\\text{m} \\approx 0.098\\,\\text{nm}$.",
-          "Across $L = 0.50\\,\\text{nm}$ the amplitude falls by $e^{-L/\\delta} = e^{-5.1} \\approx 0.006$, so only six parts per thousand survive."
+          "Take the square root: $\\sqrt{150} = 12.25$.",
+          "Divide: $\\lambda = 1.227/12.25 = 0.100$ nm.",
+          "This is smaller than a typical atom, so the electron resolves atomic detail."
         ],
-        "result": "$\\kappa \\approx 1.02\\times10^{10}\\,\\text{m}^{-1}$, $\\delta \\approx 0.098\\,\\text{nm}$, amplitude factor $\\approx 0.006$."
+        "result": "$\\lambda = 0.100\\,\\text{nm}$."
       },
       "checks": [
-        { "question": "The decay constant for an electron with a $2.0\\,\\text{eV}$ deficit is $7.24\\times10^{9}\\,\\text{m}^{-1}$. Since kappa scales as the square root of the deficit, what is kappa in units of $10^{9}\\,\\text{m}^{-1}$ for an $8.0\\,\\text{eV}$ deficit?", "answer": 14.48, "placeholder": "Enter a number" },
-        { "question": "If the barrier width doubles at fixed height, does the transmitted amplitude fall exponentially or linearly?", "answer": ["exponentially", "exponential"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Using λ = 1.227/sqrt(E) nm, what is the wavelength in nm of a 54 eV electron, to three decimals?",
+          "answer": 0.167,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which two quantities must join smoothly at a potential step: the wave function and its what?",
+          "answer": [
+            "slope",
+            "derivative"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "quantum",
-        "title": "Mini Experiment: barrier height versus leakage",
-        "description": "Raise the barrier above the particle energy and watch the transmitted wave shrink as the decay constant grows.",
-        "config": { "mode": "tunnel" },
+        "title": "Mini Experiment: wavelength versus energy",
+        "description": "Raise the electron energy and watch its wavelength shrink toward atomic scales.",
+        "config": {
+          "mode": "tunnel"
+        },
         "sliders": [
-          { "key": "barrierHeight", "label": "Barrier height (V0)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "eV" },
-          { "key": "photonEnergy", "label": "Particle energy (E)", "min": 0.5, "max": 8, "step": 0.5, "value": 3, "unit": "eV" }
+          {
+            "key": "photonEnergy",
+            "label": "Electron energy",
+            "min": 10,
+            "max": 500,
+            "step": 5,
+            "value": 150,
+            "unit": "eV"
+          },
+          {
+            "key": "barrierHeight",
+            "label": "Step height",
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "value": 5,
+            "unit": "eV"
+          }
         ]
       }
+    },
+    {
+      "title": "Inside the Barrier: Exponential Decay",
+      "paragraphs": [
+        "Inside a rectangular barrier the Schrödinger equation flips sign, turning oscillation into <strong>exponential decay</strong>. The wave function becomes $\\psi \\propto e^{-\\kappa x}$ with the decay constant $\\kappa = \\sqrt{2m(V_0-E)}/\\hbar$. Every extra slice of barrier multiplies the amplitude by another shrinking factor, so penetration dies off fast but never truly reaches zero.",
+        "The constant $\\kappa$ packs all the physics: heavier particles, taller barriers, and larger energy deficits all steepen the fall. For an electron short of the top by 2 eV, $\\kappa$ is about $7.24$ nm⁻¹, giving a decay length $1/\\kappa$ of only $0.138$ nm. A barrier a few atoms thick therefore attenuates the wave by many orders of magnitude while still passing a measurable trickle.",
+        "Crucially, the decaying tail carries <strong>no net flow</strong> by itself, yet it stores the possibility of emergence. Like heat soaking into insulation, the amplitude is real at every depth even though nothing propagates. When the far wall finally arrives, the leftover amplitude seeds a fresh travelling wave, and that seeding is the tunneling event."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · barrier decay constant",
+        "tex": "$$\\kappa = \\frac{\\sqrt{2m(V_0 - E)}}{\\hbar}$$",
+        "note": "Kappa in inverse metres, with m the particle mass, V0 - E the energy deficit, and hbar the reduced Planck constant; 1/kappa is the penetration depth."
+      },
+      "figure": {
+        "caption": "Exponential decay of the wave function inside a rectangular barrier, annotated with kappa and the 1-over-kappa penetration depth."
+      },
+      "example": {
+        "title": "Decay constant for a 2 eV deficit",
+        "problem": "An electron faces a barrier $2.0$ eV above its energy. Show that $\\kappa \\approx 7.24$ nm⁻¹ and find the penetration depth.",
+        "steps": [
+          "Convert the deficit: $2.0$ eV $= 3.204 \\times 10^{-19}$ J.",
+          "$2m(V_0-E) = 2(9.11 \\times 10^{-31})(3.204 \\times 10^{-19}) = 5.84 \\times 10^{-49}$.",
+          "$\\kappa = \\sqrt{5.84 \\times 10^{-49}}/\\hbar = 7.64 \\times 10^{-25}/1.055 \\times 10^{-34} = 7.24 \\times 10^9$ m⁻¹.",
+          "Depth $\\delta = 1/\\kappa = 0.138$ nm."
+        ],
+        "result": "$\\kappa = 7.24\\,\\text{nm}^{-1}$, depth $0.138\\,\\text{nm}$."
+      },
+      "checks": [
+        {
+          "question": "If κ = 7.24 nm⁻¹, what is the penetration depth 1/κ in nm, to three decimals?",
+          "answer": 0.138,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Inside the barrier the wave function decays in what mathematical form: oscillating or exponential?",
+          "answer": [
+            "exponential"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
     },
     {
       "title": "The Transmission Coefficient",
       "paragraphs": [
-        "The <strong>transmission coefficient</strong> $T$ is the fraction of incident probability current that emerges on the far side of the barrier, so $T = 1$ means certain transmission and $T = 0$ means certain reflection. For a rectangular barrier of width $L$, solving the matching conditions gives an exact expression involving $\\sinh(\\kappa L)$, the hyperbolic sine that appears whenever decaying and growing exponentials combine. When the barrier is thick ($\\kappa L$ much larger than 1), the growing term dominates the algebra and the result simplifies dramatically. This thick-barrier limit covers nearly every practical tunneling estimate.",
-        "In the thick-barrier limit the transmission coefficient is approximately $T \\approx 16(E/V_0)(1 - E/V_0)e^{-2\\kappa L}$, where the prefactor accounts for reflections at the two edges and the exponential carries the dominant dependence. The factor of 2 in the exponent appears because transmission measures probability, the squared magnitude, so the amplitude factor $e^{-\\kappa L}$ is squared. Doubling the barrier width therefore squares the transmission: a barrier with $T = 10^{-3}$ becomes $T = 10^{-6}$ at twice the width. This extreme sensitivity to width is why tunneling currents make such precise distance sensors.",
-        "Probability conservation requires $R + T = 1$, where $R$ is the reflection coefficient, because every incident particle is either reflected or transmitted. Even a thin barrier reflects most of the wave when the energy deficit is large, and even a low barrier reflects part of the wave because any abrupt potential step causes partial reflection. The worked example below computes a realistic transmission for an electron crossing a nanometer-scale barrier. Later chapters apply the same formula to alpha decay, fusion, and the scanning tunneling microscope."
+        "What detectors measure is the <strong>transmission coefficient</strong> $T$, the fraction of incoming probability that emerges downstream. Matching waves at both walls of a rectangular barrier gives an exact but clumsy formula with hyperbolic sines. For thick, tall barriers it collapses to the celebrated $T \\approx e^{-2\\kappa L}$, where $L$ is the barrier width and the factor 2 appears because probabilities square amplitudes.",
+        "The exponential makes tunneling exquisitely sensitive: adding one decay length of width cuts $T$ by nearly another factor of ten. An electron facing a 0.5 nm wall with $\\kappa = 7.24$ nm⁻¹ transmits only about $7.2 \\times 10^{-4}$ of its flow. Double the width and the survivors drop to a few parts per ten million, which is why tunneling currents span so many decades.",
+        "Reflection takes the remainder, $R \\approx 1 - T$, since probability is conserved across the barrier. This trade-off is exact in one-dimensional scattering with no absorption. Engineers exploit the steepness deliberately: a sub-nanometre change in gap spacing swings a tunneling current by an order of magnitude, the principle behind the sharpest microscopes ever built."
       ],
       "formula": {
-        "heading": "KEY RELATION · Transmission through a rectangular barrier",
-        "tex": "$$T = \\left[1 + \\frac{V_0^2 \\sinh^2(\\kappa L)}{4E(V_0 - E)}\\right]^{-1} \\approx \\frac{16E(V_0 - E)}{V_0^2}\\,e^{-2\\kappa L}$$",
-        "note": "$T$ is the transmitted fraction, $V_0$ the barrier height, $E$ the particle energy, $L$ the barrier width, and $\\kappa$ the decay constant; the approximation holds when $\\kappa L$ is much larger than 1."
+        "heading": "KEY RELATION · thick-barrier transmission",
+        "tex": "$$T \\approx e^{-2\\kappa L}$$",
+        "note": "T is the transmitted probability fraction for a thick rectangular barrier of width L, with kappa the decay constant; R = 1 - T is reflected."
       },
-      "figure": { "caption": "Semilog plot of transmission T versus barrier width L for a 2 eV deficit, a straight line of slope -2k/ln10 with marked points showing that doubling the width roughly squares T." },
+      "figure": {
+        "caption": "Transmission versus barrier width on a logarithmic scale, showing the straight-line fall of log T with slope minus two kappa."
+      },
       "example": {
-        "title": "Transmission of a 3 eV electron",
-        "problem": "An electron with energy $E = 3.0\\,\\text{eV}$ strikes a rectangular barrier of height $V_0 = 5.0\\,\\text{eV}$ and width $L = 0.50\\,\\text{nm}$. Estimate the transmission coefficient with the thick-barrier formula.",
+        "title": "Transmission through 0.5 nm",
+        "problem": "With $\\kappa = 7.24$ nm⁻¹ and $L = 0.50$ nm, estimate $T \\approx e^{-2\\kappa L}$.",
         "steps": [
-          "The deficit is $V_0 - E = 2.0\\,\\text{eV}$, so $\\kappa = 7.24\\times10^{9}\\,\\text{m}^{-1}$ from the previous chapter.",
-          "Exponent: $2\\kappa L = 2(7.24\\times10^{9})(0.50\\times10^{-9}) = 7.24$, and $e^{-7.24} = 7.2\\times10^{-4}$.",
-          "Prefactor: $16(E/V_0)(1 - E/V_0) = 16(0.60)(0.40) = 3.84$.",
-          "Multiply: $T \\approx 3.84 \\times 7.2\\times10^{-4} = 2.8\\times10^{-3}$, so about 3 electrons in 1000 tunnel through."
+          "Form the exponent: $2\\kappa L = 2(7.24)(0.50) = 7.24$.",
+          "Take the exponential: $T = e^{-7.24}$.",
+          "Evaluate: $e^{-7} \\approx 9.1 \\times 10^{-4}$ and $e^{-0.24} \\approx 0.787$.",
+          "Multiply: $T \\approx 7.2 \\times 10^{-4}$."
         ],
-        "result": "$T \\approx 2.8\\times10^{-3}$, about $0.3\\%$ transmission."
+        "result": "$T \\approx 7.2 \\times 10^{-4}$ (about $0.07\\%$)."
       },
       "checks": [
-        { "question": "A barrier of width L has transmission $T = 1.0\\times10^{-4}$. Using the rule that doubling the width squares T, what is the transmission at width 2L? Give the plain decimal number.", "answer": 1e-8, "placeholder": "Enter a number" },
-        { "question": "Probability conservation says R + T equals what number?", "answer": ["1", "one", "unity"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "The WKB Approximation",
-      "paragraphs": [
-        "Real barriers are rarely rectangular: the Coulomb barrier around a nucleus curves smoothly, and the gap in a tunneling microscope follows the shape of the tip. The <strong>WKB approximation</strong>, named for Wentzel, Kramers, and Brillouin, handles any slowly varying barrier by slicing it into thin rectangular strips and multiplying their transmission factors. Within each slice the decay constant $\\kappa(x) = \\sqrt{2m(V(x)-E)}/\\hbar$ is nearly constant, so each strip contributes a factor $e^{-2\\kappa(x)\\,dx}$. Multiplying exponentials adds their exponents, turning the product into an integral over the whole forbidden region.",
-        "The WKB transmission estimate is $T \\approx \\exp(-2\\int_{x_1}^{x_2}\\kappa(x)\\,dx)$, where $x_1$ and $x_2$ are the <strong>classical turning points</strong> at which $V(x) = E$. The approximation is accurate when the potential changes little over one decay length, that is, when the slope of $\\kappa$ is much smaller than $\\kappa^2$, a condition easily satisfied by broad nuclear and atomic barriers. Near the turning points themselves the approximation breaks down, but connection formulas patch the WKB waves smoothly onto the oscillatory solutions outside. For most estimates the simple exponential integral above is all that is needed.",
-        "A famous application is the triangular barrier, for which the integral can be done in closed form and yields the Gamow factor used in alpha decay and fusion. The WKB integral also explains field emission, where a strong electric field bends the vacuum barrier into a triangle thin enough for electrons to tunnel out of a metal tip. Because the exponent integrates $\\sqrt{V(x)-E}$ along the path, both the height and the shape of the barrier matter, not just the width. The next chapter puts this machinery to work inside the atomic nucleus."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · WKB transmission integral",
-        "tex": "$$T \\approx \\exp\\left(-2\\int_{x_1}^{x_2}\\kappa(x)\\,dx\\right), \\qquad \\kappa(x) = \\frac{\\sqrt{2m(V(x) - E)}}{\\hbar}$$",
-        "note": "$x_1$ and $x_2$ are the classical turning points where $V(x) = E$, and $\\kappa(x)$ is the local decay constant; the formula applies when $V(x)$ varies slowly over one decay length."
-      },
-      "figure": { "caption": "Smooth potential V(x) with classical turning points x1 and x2 where V = E, the shaded forbidden region sliced into thin strips for the WKB integral of kappa(x) between the turning points." },
-      "example": {
-        "title": "WKB through a triangular barrier",
-        "problem": "A triangular barrier falls linearly from $V = 8.0\\,\\text{eV}$ at $x = 0$ to $V = 0$ at $x = 1.0\\,\\text{nm}$. An electron with $E = 4.0\\,\\text{eV}$ tunnels through it. Use the WKB integral to estimate $T$.",
-        "steps": [
-          "Turning points: $x_1 = 0$ since $V(0) = 8.0\\,\\text{eV} > E$, and $8.0(1 - x_2/1.0) = 4.0$ gives $x_2 = 0.50\\,\\text{nm}$.",
-          "Write $\\kappa(x) = 5.12\\times10^{9}\\sqrt{V(x) - E}$ with energies in eV, where $V(x) - E = 4.0 - 8.0x$ with $x$ in nm.",
-          "Integrate: $\\int_0^{0.5}\\sqrt{4.0 - 8.0x}\\,dx = 2/3 = 0.667\\,\\text{eV}^{1/2}\\cdot\\text{nm} = 6.67\\times10^{-10}\\,\\text{eV}^{1/2}\\cdot\\text{m}$.",
-          "Exponent: $2(5.12\\times10^{9})(6.67\\times10^{-10}) = 6.83$, so $T \\approx e^{-6.83} \\approx 1.1\\times10^{-3}$."
-        ],
-        "result": "$T \\approx 1.1\\times10^{-3}$, about $0.1\\%$ transmission."
-      },
-      "checks": [
-        { "question": "A WKB integral evaluates to 2.0, so T is approximately e raised to what exponent? Give the signed integer.", "answer": -4, "placeholder": "Enter a number" },
-        { "question": "The classical turning points are the positions where the potential V(x) equals what quantity?", "answer": ["e", "energy", "particle energy", "total energy"], "placeholder": "Enter a keyword" }
+        {
+          "question": "With κ = 7.24 nm⁻¹ and L = 0.50 nm, 2κL equals what number, to two decimals?",
+          "answer": 7.24,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "If T is transmitted, what symbol gives the reflected fraction R in terms of T?",
+          "answer": [
+            "1-t",
+            "1 - t",
+            "one minus t"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "quantum",
-        "title": "Mini Experiment: width versus transmission",
-        "description": "Widen the barrier at fixed height and watch the transmission fall exponentially, the behavior the WKB integral generalizes.",
-        "config": { "mode": "tunnel" },
+        "title": "Mini Experiment: width kills transmission",
+        "description": "Widen the barrier and watch the transmitted fraction collapse exponentially.",
+        "config": {
+          "mode": "tunnel"
+        },
         "sliders": [
-          { "key": "wellWidth", "label": "Barrier width (L)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "nm" },
-          { "key": "barrierHeight", "label": "Barrier height (V0)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "eV" }
+          {
+            "key": "wellWidth",
+            "label": "Barrier width",
+            "min": 0.1,
+            "max": 2,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": "nm"
+          },
+          {
+            "key": "barrierHeight",
+            "label": "Barrier height",
+            "min": 1,
+            "max": 10,
+            "step": 0.1,
+            "value": 4,
+            "unit": "eV"
+          }
         ]
       }
     },
     {
-      "title": "Alpha Decay and Fusion in the Sun",
+      "title": "WKB Approximation",
       "paragraphs": [
-        "Heavy nuclei such as uranium-238 survive for billions of years and then suddenly eject an alpha particle with a few MeV of kinetic energy. Inside the nucleus the alpha particle rattles back and forth against the Coulomb barrier, striking it about $10^{21}$ times per second, and each attempt has a tiny WKB transmission probability. The observed decay constant is the product $\\lambda = fT$, where $f$ is the assault frequency and $T$ is the Gamow transmission factor. Because $T$ depends exponentially on the alpha energy, a small change in energy changes the half-life by orders of magnitude, exactly as the Geiger-Nuttall data show.",
-        "George Gamow computed the Coulomb-barrier integral in 1928 and found $T \\approx \\exp(-2\\pi\\eta)$, where the Sommerfeld parameter $\\eta = Z_1Z_2e^2/(4\\pi\\epsilon_0\\hbar v)$ measures the barrier strength at the particle speed $v$. Faster alpha particles see a thinner effective barrier and tunnel far more easily, which explains why polonium-212 with $8.8\\,\\text{MeV}$ alphas decays in microseconds while uranium-238 with $4.2\\,\\text{MeV}$ alphas lasts billions of years. The same formula, with different charges and masses, governs proton tunneling in stars. Quantum tunneling is therefore the valve that sets the pace of radioactivity.",
-        "The Sun shines because protons tunnel through their mutual Coulomb repulsion at temperatures far below the classical ignition point. At fifteen million kelvin the average thermal energy is only about $1.3\\,\\text{keV}$, while the Coulomb barrier peaks near $1\\,\\text{MeV}$, so classical fusion is utterly impossible. Only the fastest protons in the Maxwell-Boltzmann tail have a real chance, and their fusion rate is the product of that falling tail and the rising Gamow factor, a narrow peak called the <strong>Gamow window</strong>. Without tunneling the stars would stay dark and the elements beyond hydrogen would never have formed."
+        "Real barriers are rarely rectangular, so physicists use the <strong>WKB approximation</strong>, named for Wentzel, Kramers, and Brillouin. It treats a smoothly varying barrier as a stack of thin rectangular slices, each contributing its local $\\kappa(x) = \\sqrt{2m(V(x)-E)}/\\hbar$. Multiplying the slice attenuations turns the sum in the exponent into an integral over the forbidden zone.",
+        "The result is $T \\approx \\exp(-2\\int \\kappa\\,dx)$ evaluated between the <strong>classical turning points</strong> where $V(x) = E$. Where the barrier is tall the integrand is large, and where it barely exceeds $E$ the wave glides through cheaply. The method needs slowly varying potentials and thick barriers, but those cover alpha decay, field emission, and fusion with fine accuracy.",
+        "WKB also explains why tunneling favors low, thin spots: the integral weights every nanometre by its local deficit. A barrier with a narrow notch can transmit far more than its average height suggests. Chemists meet the same integral in proton-transfer rates, where a light hydrogen nucleus tunnels through its activation hump far faster than deuterium does, and field-emission plots everywhere are WKB in action."
       ],
       "formula": {
-        "heading": "KEY RELATION · Gamow factor and decay constant",
-        "tex": "$$\\lambda = f\\,T, \\qquad T \\approx e^{-2\\pi\\eta}, \\qquad \\eta = \\frac{Z_1 Z_2 e^2}{4\\pi\\epsilon_0 \\hbar v}$$",
-        "note": "$\\lambda$ is the decay constant, $f$ the assault frequency, $T$ the Gamow transmission factor, $\\eta$ the Sommerfeld parameter, $Z_1$ and $Z_2$ the charge numbers, and $v$ the relative speed of the tunneling particle."
+        "heading": "KEY RELATION · WKB transmission",
+        "tex": "$$T \\approx \\exp\\left(-2\\int_{x_1}^{x_2} \\kappa(x)\\,dx\\right)$$",
+        "note": "Integral of the local decay constant between turning points x1 and x2 where V equals E; valid for smoothly varying, thick barriers."
       },
-      "figure": { "caption": "Alpha particle rattling in the nuclear well at assault frequency 10^21 per second, tunneling through the Coulomb barrier at energy 4.2 MeV, and escaping; U-238 half-life 4.4 billion years." },
+      "figure": {
+        "caption": "A curved Coulomb-like barrier sliced into thin rectangles, with turning points x1 and x2 bounding the WKB integral."
+      },
       "example": {
-        "title": "Half-life of uranium-238",
-        "problem": "An alpha particle of energy $4.2\\,\\text{MeV}$ rattles inside a uranium-238 nucleus with assault frequency $f \\approx 1.0\\times10^{21}\\,\\text{s}^{-1}$ and Gamow transmission factor $T \\approx 5.0\\times10^{-39}$. Estimate the half-life.",
+        "title": "Two-slice WKB estimate",
+        "problem": "A barrier has $\\kappa = 8$ nm⁻¹ over $0.2$ nm then $\\kappa = 4$ nm⁻¹ over $0.3$ nm. Estimate $T$ by the WKB sum.",
         "steps": [
-          "Decay constant: $\\lambda = fT = (1.0\\times10^{21})(5.0\\times10^{-39}) = 5.0\\times10^{-18}\\,\\text{s}^{-1}$.",
-          "Mean lifetime: $\\tau = 1/\\lambda = 2.0\\times10^{17}\\,\\text{s}$.",
-          "Half-life: $t_{1/2} = \\tau\\ln2 = (2.0\\times10^{17})(0.693) = 1.39\\times10^{17}\\,\\text{s}$.",
-          "Convert with $1\\,\\text{yr} = 3.156\\times10^{7}\\,\\text{s}$: $t_{1/2} = 4.4\\times10^{9}\\,\\text{yr}$, matching the measured value."
+          "First slice contributes $\\kappa L = 8(0.2) = 1.6$.",
+          "Second slice contributes $4(0.3) = 1.2$, so the integral is $2.8$.",
+          "Double it: $2 \\times 2.8 = 5.6$.",
+          "$T \\approx e^{-5.6} \\approx 3.7 \\times 10^{-3}$."
         ],
-        "result": "$t_{1/2} \\approx 4.4\\times10^{9}\\,\\text{yr}$, about 4.4 billion years."
+        "result": "$T \\approx 3.7 \\times 10^{-3}$."
       },
       "checks": [
-        { "question": "An alpha particle assaults the barrier $1.0\\times10^{21}$ times per second with transmission $1.0\\times10^{-30}$ per attempt. What is the decay constant in s^-1? Give the plain decimal number.", "answer": 1e-9, "placeholder": "Enter a number" },
-        { "question": "Comparing two alpha emitters, the one with higher alpha energy has a longer or shorter half-life?", "answer": ["shorter"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A WKB integral sums to 2.8. What is the doubled exponent 2×integral?",
+          "answer": 5.6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "WKB integrates between the two points where V equals E, called turning what?",
+          "answer": [
+            "points"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Microscopes, Diodes, and Qubits",
+      "title": "STM: Seeing Atoms",
       "paragraphs": [
-        "The scanning tunneling microscope drags an atomically sharp tip across a surface while a small bias voltage lets electrons tunnel through the vacuum gap. Because the tunneling current falls by roughly a factor of ten for every extra angstrom of gap, the feedback loop that holds the current steady traces height changes far smaller than an atom. The result is a topographic map in which individual atoms appear as bumps about $0.1\\,\\text{nm}$ high. Gerd Binnig and Heinrich Rohrer earned the 1986 Nobel Prize for this instrument, which turned an exponential into an imaging tool.",
-        "Tunneling also powers electronic devices. In a heavily doped <strong>tunnel diode</strong>, electrons punch through the thin depletion layer, and the current actually falls as the voltage rises over one range, a behavior called negative differential resistance used in fast oscillators. Flash memory stores bits as charge trapped on a floating gate, written and erased by controlled tunneling through a thin oxide. In a superconducting loop interrupted by thin insulating barriers, paired electrons tunnel coherently, the <strong>Josephson effect</strong>, and the resulting circuits form the qubits of leading quantum computers.",
-        "Every application exploits the same exponential sensitivity derived in this lesson: a tiny change in barrier width, height, or particle energy produces an enormous change in transmission. That sensitivity lets microscopes resolve atoms, lets stars burn slowly for billions of years, and lets engineers build switches from single-electron tunneling events. The classical rule that forbidden means impossible has been replaced by a quantitative question: how thick is the barrier in units of the penetration depth. Whenever that number is small, the quantum world leaks through."
+        "The <strong>scanning tunneling microscope</strong> turns leakage current into atomic vision. A sharp metal tip hovers about a nanometre above a surface, and electrons tunnel across the vacuum gap with current $I \\propto e^{-2\\kappa d}$. With a work function near 4 eV, $\\kappa$ is about $10$ nm⁻¹, so each extra $0.1$ nm of gap cuts the current roughly eightfold.",
+        "That brutally steep response is exactly what makes the STM sharp: only the single lowest atom of the tip carries measurable current. Rastering the tip while holding current fixed maps surface bumps atom by atom, revealing silicon reconstructions and molecular orbitals. The 1986 Nobel Prize honored Binnig and Rohrer for converting an exponential nuisance into the finest ruler in science.",
+        "Vibration isolation and piezoelectric positioning hold the gap steady to picometres while feedback adjusts height. Raising the tip just $0.05$ nm drops the current to about $37\\%$ of its value, and operators read topography from the voltage that restores it. What began as a quantum curiosity now inspects chips, catalysts, and DNA strands daily."
       ],
       "formula": {
-        "heading": "KEY RELATION · Tunneling current versus gap",
-        "tex": "$$I(d) = I_0\\,e^{-2\\kappa d}, \\qquad \\kappa = \\frac{\\sqrt{2m\\phi}}{\\hbar}$$",
-        "note": "$I(d)$ is the tunneling current at gap width $d$, $I_0$ a reference current, $\\kappa$ the vacuum decay constant, $m$ the electron mass, and $\\phi$ the work function setting the effective barrier height."
+        "heading": "KEY RELATION · STM current law",
+        "tex": "$$I \\propto e^{-2\\kappa d}$$",
+        "note": "Tunneling current versus tip-sample gap d, with kappa set by the average work function; feedback holds I fixed and reads height from position."
       },
-      "figure": { "caption": "STM tip held a gap d above surface atoms with tunneling current I = I0 e^(-2kd), alongside a semilog plot showing the current falling nearly tenfold per added angstrom of gap." },
+      "figure": {
+        "caption": "An STM tip above a surface with the tunneling gap d, decaying wave tails, and current falling exponentially with distance."
+      },
       "example": {
-        "title": "STM current drop over one angstrom",
-        "problem": "An STM tip faces a surface of work function $\\phi = 4.0\\,\\text{eV}$. The gap widens by $\\Delta d = 0.10\\,\\text{nm}$. By what factor does the tunneling current fall?",
+        "title": "Tip retraction of 0.05 nm",
+        "problem": "With $\\kappa = 10$ nm⁻¹, by what factor does the STM current change when the gap widens by $0.05$ nm?",
         "steps": [
-          "Decay constant: $\\kappa = \\sqrt{2m\\phi}/\\hbar = 1.02\\times10^{10}\\,\\text{m}^{-1}$, as for a $4.0\\,\\text{eV}$ deficit.",
-          "Exponent change: $2\\kappa\\Delta d = 2(1.02\\times10^{10})(0.10\\times10^{-9}) = 2.04$.",
-          "Current ratio: $I/I_0 = e^{-2.04} = 0.13$.",
-          "The current drops to 13 percent, a factor of about 7.7, confirming the tenfold-per-angstrom rule of thumb."
+          "Exponent change: $2\\kappa\\Delta d = 2(10)(0.05) = 1.0$.",
+          "New current is $e^{-1.0} = 0.368$ of the old value.",
+          "Equivalently the current drops by about $63\\%$.",
+          "Feedback must lower the tip back to restore the set point."
         ],
-        "result": "The current falls to $\\approx 0.13$ of its value, a factor of $\\approx 7.7$."
+        "result": "Current falls to $0.37$ of its value."
       },
       "checks": [
-        { "question": "With the same work function as the example, the STM gap widens by $0.20\\,\\text{nm}$ instead, doubling the exponent change to 4.08. What fraction of the current remains? Use e^-4.08 = 0.017.", "answer": 0.017, "placeholder": "Enter a number" },
-        { "question": "When the STM tip retracts from the surface, does the tunneling current rise or fall?", "answer": ["fall", "falls", "decrease", "decreases"], "placeholder": "Enter a keyword" }
+        {
+          "question": "With κ = 10 nm⁻¹, 2κΔd for Δd = 0.05 nm equals what number?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which component of the STM moves with picometre precision: the tip or the vacuum?",
+          "answer": [
+            "tip"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "quantum",
-        "title": "Mini Experiment: energy versus transmission",
-        "description": "Raise the particle energy toward the barrier top and watch the transmission climb toward unity as the effective barrier thins.",
-        "config": { "mode": "tunnel" },
+        "title": "Mini Experiment: gap versus current",
+        "description": "Pull the STM tip back and watch the tunneling current fall exponentially.",
+        "config": {
+          "mode": "tunnel"
+        },
         "sliders": [
-          { "key": "wellWidth", "label": "Barrier width (L)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "nm" },
-          { "key": "photonEnergy", "label": "Particle energy (E)", "min": 0.5, "max": 8, "step": 0.5, "value": 3, "unit": "eV" }
+          {
+            "key": "wellWidth",
+            "label": "Tip gap",
+            "min": 0.3,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "nm"
+          },
+          {
+            "key": "barrierHeight",
+            "label": "Work function",
+            "min": 2,
+            "max": 6,
+            "step": 0.1,
+            "value": 4,
+            "unit": "eV"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fusion and Alpha Decay",
+      "paragraphs": [
+        "Stars shine because tunneling defeats the <strong>Coulomb barrier</strong> between protons. At the Sun core temperature of 15 million kelvin, thermal energies near 1 keV fall far short of the 1 MeV repulsion peak. Yet the Gamow window near 6 keV lets enough protons tunnel to fuse 600 million tonnes of hydrogen every second, a triumph of the exponential tail over classical despair.",
+        "On Earth the same mathematics governs <strong>alpha decay</strong> lifetimes across thirty orders of magnitude. Polonium-212 halves in $0.3$ microseconds while uranium-238 needs $4.5$ billion years, a spread set almost entirely by the alpha energy inside the Gamow exponent. Raise the alpha energy from 4.27 to 8.78 MeV and the half-life collapses by twenty-four decades, the famous Geiger-Nuttall rule.",
+        "George Gamow 1928 model treats the alpha as preformed inside the nucleus, rattling against the walls some $10^{21}$ times per second with a tiny escape chance each hit. Multiplying assault frequency by WKB transmission reproduces measured lifetimes beautifully. Tunneling thus links the warmth of sunlight to the ticking of nuclear clocks."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Gamow factor",
+        "tex": "$$T \\approx \\exp\\left(-2\\pi Z_1 Z_2 e^2 / \\hbar v\\right)$$",
+        "note": "Coulomb tunneling probability with nuclear charges Z1, Z2 and relative speed v; slower particles face exponentially stronger suppression."
+      },
+      "figure": {
+        "caption": "Coulomb barrier with the Gamow window where the falling thermal tail overlaps the rising tunneling probability in the Sun."
+      },
+      "example": {
+        "title": "Alpha energy of uranium-238",
+        "problem": "Uranium-238 emits alphas of $4.27$ MeV while polonium-212 emits $8.78$ MeV. Which tunnels more easily, and what are the half-lives?",
+        "steps": [
+          "Higher alpha energy means a thinner, lower Coulomb wall, so polonium tunnels far more easily.",
+          "Measured half-life of polonium-212 is $0.30$ microseconds.",
+          "Measured half-life of uranium-238 is $4.5 \\times 10^9$ years.",
+          "The factor of two in energy buys twenty-four decades in lifetime."
+        ],
+        "result": "Po-212: $0.30\\,\\mu\\text{s}$; U-238: $4.5 \\times 10^9\\,\\text{yr}$."
+      },
+      "checks": [
+        {
+          "question": "Uranium-238 alpha energy is 4.27 MeV. Polonium-212 emits 8.78 MeV. What is the Po-212 energy minus the U-238 energy, in MeV to two decimals?",
+          "answer": 4.51,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What barrier, named for a French physicist, blocks fusion and traps alphas?",
+          "answer": [
+            "coulomb"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Designing with Tunneling",
+      "paragraphs": [
+        "Engineers now sculpt barriers on purpose in <strong>flash memory</strong> cells. A pulse of about 10 volts thins the oxide wall so electrons tunnel onto a floating gate, where they stay for years once the voltage drops. Erasing reverses the field and tunnels them back out, so every saved photo and file rests on controlled leakage through a few nanometres of glass.",
+        "<strong>Tunnel diodes</strong> push the idea further by doping a junction so heavily that carriers tunnel straight through at low bias. Current first rises, then falls as bands misalign, tracing a negative-resistance kink no classical device can mimic. Oscillators and fast switches exploit that kink to reach gigahertz speeds with a single junction.",
+        "Superconducting <strong>Josephson junctions</strong> tunnel whole Cooper pairs without resistance, sensing magnetic fields to a fraction of a flux quantum in SQUIDs. Quantum annealers and some qubits chain such junctions into artificial atoms. From memory sticks to magnetometers, the lesson is uniform: once you can compute $T$, you can manufacture with it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · width-doubling rule",
+        "tex": "$$\\frac{T_2}{T_1} = e^{-2\\kappa\\Delta L}$$",
+        "note": "Ratio of transmissions after widening a barrier by Delta L; each added decay length multiplies the current down exponentially."
+      },
+      "figure": {
+        "caption": "A flash-memory cell cross section with floating gate, thin oxide barrier, and tunneling arrows for write and erase pulses."
+      },
+      "example": {
+        "title": "Oxide thickened by 0.1 nm",
+        "problem": "With $\\kappa = 7.24$ nm⁻¹, by what factor does transmission fall when an oxide barrier thickens by $0.10$ nm?",
+        "steps": [
+          "Exponent: $2\\kappa\\Delta L = 2(7.24)(0.10) = 1.448$.",
+          "Ratio $T_2/T_1 = e^{-1.448}$.",
+          "$e^{-1.448} \\approx 0.235$.",
+          "Leakage drops to under a quarter of its value."
+        ],
+        "result": "Transmission falls to $0.235$ of its value."
+      },
+      "checks": [
+        {
+          "question": "With κ = 7.24 nm⁻¹ and ΔL = 0.10 nm, 2κΔL equals what, to three decimals?",
+          "answer": 1.448,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which memory technology stores bits as charge tunneled onto a floating gate?",
+          "answer": [
+            "flash"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: oxide scaling",
+        "description": "Thicken the tunnel oxide and watch memory leakage fall exponentially.",
+        "config": {
+          "mode": "tunnel"
+        },
+        "sliders": [
+          {
+            "key": "wellWidth",
+            "label": "Oxide thickness",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.1,
+            "value": 1,
+            "unit": "nm"
+          },
+          {
+            "key": "photonEnergy",
+            "label": "Write energy",
+            "min": 1,
+            "max": 10,
+            "step": 0.5,
+            "value": 5,
+            "unit": "eV"
+          }
         ]
       }
     }

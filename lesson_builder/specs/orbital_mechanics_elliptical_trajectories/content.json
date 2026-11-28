@@ -1,0 +1,284 @@
+{
+  "slug": "orbital_mechanics_elliptical_trajectories",
+  "title": "Orbital Mechanics: Elliptical Trajectories",
+  "subtitle": "Master Kepler's laws, ellipse geometry, and transfer orbits so you can design any satellite path with confidence.",
+  "heroLead": "The Paths of",
+  "overview": "From falling stones to interplanetary cruises, this lesson builds orbit fluency step by step. You will wield Kepler's laws, shape ellipses, budget vis-viva energy, and fly Hohmann transfers to any altitude.",
+  "sim": {
+    "type": "orbit",
+    "title": "Orbit Shaper: Eccentricity Lab",
+    "description": "Stretch the eccentricity and raise the altitude, then watch the ellipse and its period respond.",
+    "config": { "mode": "orbit" },
+    "sliders": [
+      { "key": "altitude", "label": "Orbit altitude", "min": 200, "max": 2000, "step": 10, "value": 400, "unit": "km" },
+      { "key": "eccentricity", "label": "Eccentricity", "min": 0, "max": 0.8, "step": 0.05, "value": 0.2, "unit": "" },
+      { "key": "speedFactor", "label": "Speed factor", "min": 0.5, "max": 1.5, "step": 0.05, "value": 1, "unit": "×" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Kepler's Three Laws",
+      "paragraphs": [
+        "<strong>Kepler's laws</strong> describe every orbit in three sentences: paths are ellipses with the planet at one focus, equal areas are swept in equal times, and the period squared grows with the semi-major axis cubed ($T^2 \\propto a^3$). The area law is angular-momentum conservation in disguise, forcing satellites to sprint near perigee and loiter near apogee. The harmonic law lets one known orbit calibrate all others around the same body.",
+        "Ratios make the harmonic law fast: $(T_2/T_1)^2 = (a_2/a_1)^3$. A satellite at four times the ISS semi-major axis circles with $4^{3/2} = 8$ times the period, so $92.4 \\times 8 = 739\\,\\text{min}$, about $12.3\\,\\text{hours}$. No gravitational constant needed when a reference orbit exists, which is why mission sketches start from LEO and GEO anchors. Memorize one anchor pair and every ratio problem becomes mental arithmetic.",
+        "Kepler worked empirically from Tycho's tables, but Newton later proved all three from $F = GMm/r^2$. The first law fixes the shape, the second the pacing, and the third the scale, so every design question maps onto one of them. Ask shape, pacing, or scale first, and the right law picks itself."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Kepler's third law",
+        "tex": "$$\\frac{T^2}{a^3} = \\frac{4\\pi^2}{GM} \\qquad \\left(\\frac{T_2}{T_1}\\right)^2 = \\left(\\frac{a_2}{a_1}\\right)^3$$",
+        "note": "T is period in seconds, a semi-major axis in meters, GM the central body's parameter; the ratio form needs no constants."
+      },
+      "figure": { "caption": "An ellipse with the planet at one focus, equal-area wedges at perigee and apogee, and the semi-major axis marked." },
+      "example": {
+        "title": "Period at four times the distance",
+        "problem": "The ISS circles with period $92.4$ min. Find the period of a satellite with $4$ times its semi-major axis around Earth.",
+        "steps": [
+          "Harmonic law: $T_2 = T_1(a_2/a_1)^{3/2} = 92.4 \\times 4^{3/2}$.",
+          "$4^{3/2} = (\\sqrt{4})^3 = 2^3 = 8$.",
+          "$T_2 = 92.4 \\times 8 = 739\\,\\text{min} \\approx 12.3\\,\\text{h}$."
+        ],
+        "result": "About $739\\,\\text{min}$ ($12.3\\,\\text{h}$)."
+      },
+      "checks": [
+        { "question": "ISS period is 92.4 min. What is the period at 4 times its semi-major axis in min?", "answer": 739, "placeholder": "Enter a number" },
+        { "question": "Whose laws state orbits are ellipses with equal areas in equal times?", "answer": ["kepler", "keplers"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Anatomy of an Ellipse",
+      "paragraphs": [
+        "An ellipse is fixed by its <strong>semi-major axis</strong> $a$ and <strong>eccentricity</strong> $e$: the perigee radius is $r_p = a(1-e)$ and apogee $r_a = a(1+e)$, with the planet pinned at one focus. Circles are simply $e = 0$, while Halley's $e = 0.967$ nearly touches the Sun then retreats past Neptune. With $a = 10000\\,\\text{km}$ and $e = 0.5$, perigee sits at $10000 \\times 0.5 = 5000\\,\\text{km}$ and apogee at $15000\\,\\text{km}$. Always sanity-check that perigee stays above the surface before trusting any result.",
+        "Eccentricity also measures shape at a glance: $e$ near zero looks round, $e$ near one looks like a stretched cigar with the planet near one tip. The center-to-focus distance is $ae$, and the semi-minor axis $b = a\\sqrt{1-e^2}$ sets the fatness. Sketching both radii plus the focus before computing prevents the classic mix-up of altitude with center-measured radius.",
+        "Altitude means height above the surface, so always add the body's radius first: a $400\\,\\text{km}$ LEO sits at $r = 6371 + 400 = 6771\\,\\text{km}$ from Earth's center. Orbit catalogs quote perigee and apogee altitudes, but every formula wants center distances. Convert once, compute calmly, and convert back only for the final answer."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - ellipse radii",
+        "tex": "$$r_p = a(1-e) \\qquad r_a = a(1+e)$$",
+        "note": "rp is perigee radius and ra apogee radius from the central body's center, a the semi-major axis, and e eccentricity between 0 and 1."
+      },
+      "figure": { "caption": "An ellipse with semi-major axis, focus offset, and perigee and apogee radii labeled from the planet focus." },
+      "example": {
+        "title": "Perigee and apogee of an orbit",
+        "problem": "An orbit has $a = 10000$ km and $e = 0.5$. Find its perigee and apogee radii from Earth's center.",
+        "steps": [
+          "$r_p = a(1-e) = 10000 \\times (1 - 0.5) = 5000\\,\\text{km}$.",
+          "$r_a = a(1+e) = 10000 \\times (1 + 0.5) = 15000\\,\\text{km}$.",
+          "Check: $(r_p + r_a)/2 = 20000/2 = 10000 = a$."
+        ],
+        "result": "$r_p = 5000\\,\\text{km}$, $r_a = 15000\\,\\text{km}$."
+      },
+      "checks": [
+        { "question": "An orbit has a = 10000 km and e = 0.5. What is its perigee radius in km?", "answer": 5000, "placeholder": "Enter a number" },
+        { "question": "What is the closest approach point of an orbit called?", "answer": ["perigee", "periapsis"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: stretching the ellipse",
+        "description": "Raise the eccentricity at fixed altitude and watch perigee dip while apogee climbs.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "eccentricity", "label": "Eccentricity", "min": 0, "max": 0.8, "step": 0.05, "value": 0.2, "unit": "" },
+          { "key": "altitude", "label": "Orbit altitude", "min": 200, "max": 2000, "step": 10, "value": 400, "unit": "km" }
+        ]
+      }
+    },
+    {
+      "title": "Vis-Viva: Speed at Any Point",
+      "paragraphs": [
+        "The <strong>vis-viva equation</strong> $v^2 = GM(2/r - 1/a)$ gives orbital speed at any distance $r$ on an ellipse of size $a$, merging energy and geometry in one line. At $r = a$ it simplifies to $v = \\sqrt{GM/a}$: for $a = 20000\\,\\text{km}$ around Earth ($GM = 398600\\,\\text{km}^3/\\text{s}^2$), $v = \\sqrt{398600/20000} = \\sqrt{19.93} = 4.46\\,\\text{km}/\\text{s}$. Perigee runs faster than this, apogee slower, exactly as Kepler's area law demands. Notice how a single equation replaces separate energy and momentum arguments in one stroke.",
+        "Energy hides inside: $1/a$ encodes total energy, with positive $a$ bound, infinite $a$ parabolic, and negative $a$ hyperbolic. A circular LEO at $6771\\,\\text{km}$ runs $v = \\sqrt{398600/6771} = \\sqrt{58.87} = 7.67\\,\\text{km}/\\text{s}$, the famous $7.7$ figure every space enthusiast memorizes. Raising the orbit at fixed position always costs speed first and buys altitude second. The sign of the axis therefore classifies the trajectory before any numbers are crunched.",
+        "Use vis-viva for every speed question: plug the current $r$ and the orbit's $a$, and out pops $v$ without integrating anything. Burn prograde to grow $a$, watch $v$ jump instantly then settle lower as you climb, and verify with the circular special case. One equation replaces pages of force diagrams."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - vis-viva equation",
+        "tex": "$$v^2 = GM\\left(\\frac{2}{r} - \\frac{1}{a}\\right)$$",
+        "note": "v is speed at distance r from the center, a the semi-major axis (infinity for parabolic, negative for hyperbolic), GM the central parameter."
+      },
+      "figure": { "caption": "Speed arrows along an ellipse, long at perigee and short at apogee, with the vis-viva balance at three points." },
+      "example": {
+        "title": "Speed on a mid-size orbit",
+        "problem": "Find the speed at $r = a$ on an orbit with $a = 20000$ km around Earth ($GM = 398600$ km³/s²).",
+        "steps": [
+          "At $r = a$: $v = \\sqrt{GM/a} = \\sqrt{398600/20000}$.",
+          "$398600/20000 = 19.93$.",
+          "$v = \\sqrt{19.93} = 4.46\\,\\text{km/s}$."
+        ],
+        "result": "$v = 4.46\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "At r = a on an orbit with a = 20000 km (GM = 398600), what is v = sqrt(GM/a) in km/s?", "answer": 4.46, "placeholder": "Enter a number" },
+        { "question": "What equation gives orbital speed at any point from r and a?", "answer": ["vis-viva", "vis viva"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Circular Speed Versus Elliptical Flow",
+      "paragraphs": [
+        "Circular speed $v_{circ} = \\sqrt{GM/r}$ is the steady cruise: at $400\\,\\text{km}$ altitude ($r = 6771\\,\\text{km}$), $v = \\sqrt{398600/6771} = 7.67\\,\\text{km}/\\text{s}$. An elliptical orbit through the same point runs faster if the point is its perigee and slower if it is apogee, because $a$ differs from $r$ in vis-viva. Speed at a shared point therefore reveals which orbit is bigger.",
+        "The ratio test is instant: $v^2/v_{circ}^2 = 2 - r/a$. If a craft passes $6771\\,\\text{km}$ at $8.5\\,\\text{km}/\\text{s}$ while circular speed is $7.67$, then $v^2/v_{circ}^2 = 72.25/58.87 = 1.227$, giving $r/a = 2 - 1.227 = 0.773$ and $a = 6771/0.773 = 8760\\,\\text{km}$. Faster than circular at a point means the orbit extends beyond it. This quick ratio test is a favorite exam shortcut because it exposes the orbit size without solving the full energy equation. Practice it with a few altitudes until the arithmetic feels automatic, and always compare against local circular speed first.",
+        "Burns exploit this directly: a prograde kick raises the opposite side, a retrograde kick lowers it, and the burn point itself becomes one apse of the new ellipse. Docking, rendezvous, and deorbit all reduce to choosing which side to lift or drop. Compare every measured speed to local circular first; the surplus or deficit tells the orbit's story."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - circular speed benchmark",
+        "tex": "$$v_{circ} = \\sqrt{\\frac{GM}{r}} \\qquad \\frac{v^2}{v_{circ}^2} = 2 - \\frac{r}{a}$$",
+        "note": "vcirc is the circular speed at distance r; comparing measured v to it reveals whether the true semi-major axis a is larger or smaller than r."
+      },
+      "figure": { "caption": "Three ellipses crossing at one point with speed arrows showing faster-than-circular climbing higher." },
+      "example": {
+        "title": "Sizing an orbit from one speed",
+        "problem": "At $r = 6771$ km a craft moves at $8.5$ km/s (local circular $7.67$ km/s). Find its semi-major axis.",
+        "steps": [
+          "Ratio $v^2/v_{circ}^2 = 8.5^2/7.67^2 = 72.25/58.87 = 1.227$.",
+          "$r/a = 2 - 1.227 = 0.773$.",
+          "$a = 6771/0.773 = 8760\\,\\text{km}$."
+        ],
+        "result": "$a \\approx 8760\\,\\text{km}$."
+      },
+      "checks": [
+        { "question": "Circular speed at 6771 km radius (GM = 398600) is what in km/s?", "answer": 7.67, "placeholder": "Enter a number" },
+        { "question": "A craft faster than circular at a point has its opposite apse higher or lower?", "answer": ["higher"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: kicking the orbit",
+        "description": "Push the speed factor above and below 1 to see the ellipse grow and shrink around the burn point.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "speedFactor", "label": "Speed factor", "min": 0.5, "max": 1.5, "step": 0.05, "value": 1, "unit": "×" },
+          { "key": "eccentricity", "label": "Eccentricity", "min": 0, "max": 0.8, "step": 0.05, "value": 0.2, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Hohmann Transfers Between Circles",
+      "paragraphs": [
+        "The cheapest climb between coplanar circles is the <strong>Hohmann transfer</strong>, a half-ellipse tangent to both orbits with $a_t = (r_1 + r_2)/2$. From LEO at $r_1 = 6771\\,\\text{km}$ to GEO at $r_2 = 42164\\,\\text{km}$, the transfer axis is $a_t = (6771 + 42164)/2 = 24468\\,\\text{km}$. Two burns, one to enter the ellipse and one to circularize, spend the theoretical minimum propellant. Sketching both circles plus the transfer half-ellipse keeps the geometry honest.",
+        "The first burn is the big one: $\\Delta v_1 = 7.67 \\times (\\sqrt{2 \\times 42164/(6771 + 42164)} - 1) = 7.67 \\times (1.3127 - 1) = 2.40\\,\\text{km}/\\text{s}$. After coasting half an ellipse, about $5.3\\,\\text{hours}$ for this jump, a second burn of $1.46\\,\\text{km}/\\text{s}$ circularizes at GEO. Total $3.86\\,\\text{km}/\\text{s}$ is the toll every geostationary satellite pays. Students often forget the coast time entirely, yet phasing determines whether the target is even there on arrival. Compute both burns plus the half-period coast, then roll them into one mission budget before declaring the design done.",
+        "Timing matters as much as fuel: the craft must arrive as the target arrives, so launch windows open only when the phase angle aligns. Faster bi-elliptic routes exist for huge radius ratios, trading time for a whisper less fuel above ratios near twelve. For exam problems, compute $a_t$, both burns with vis-viva, and the half-period coast, then report the sum."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Hohmann transfer",
+        "tex": "$$a_t = \\frac{r_1 + r_2}{2} \\qquad T_{coast} = \\pi\\sqrt{\\frac{a_t^3}{GM}}$$",
+        "note": "at is the transfer semi-major axis and Tcoast the half-ellipse travel time; each burn is the vis-viva speed difference at its apse."
+      },
+      "figure": { "caption": "A Hohmann half-ellipse tangent to LEO and GEO with the two burn arrows and coast time labeled." },
+      "example": {
+        "title": "First burn to GEO",
+        "problem": "Find the first Hohmann burn from $r_1 = 6771$ km to $r_2 = 42164$ km (LEO circular speed $7.67$ km/s).",
+        "steps": [
+          "$a_t = (6771 + 42164)/2 = 24468\\,\\text{km}$.",
+          "Departure factor $\\sqrt{2r_2/(r_1+r_2)} = \\sqrt{84328/48935} = 1.3127$.",
+          "$\\Delta v_1 = 7.67 \\times 0.3127 = 2.40\\,\\text{km/s}$."
+        ],
+        "result": "$\\Delta v_1 = 2.40\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "LEO-to-GEO Hohmann first burn is 2.40 km/s. What is it in m/s?", "answer": 2400, "placeholder": "Enter a number" },
+        { "question": "What minimum-fuel transfer uses a half-ellipse tangent to both circles?", "answer": ["hohmann", "hohmann transfer"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Real Satellite Orbits: LEO, MEO, GEO",
+      "paragraphs": [
+        "Operators park satellites in three belts, each a trade of latency, coverage, and cost. <strong>LEO</strong> ($400$–$2000\\,\\text{km}$) laps every $92$–$127\\,\\text{min}$ with sharp eyes and low delay, hosting the ISS at $400\\,\\text{km}$ and $7.67\\,\\text{km}/\\text{s}$. <strong>MEO</strong> near $20000\\,\\text{km}$ balances coverage and signal for GPS, while <strong>GEO</strong> at $42164\\,\\text{km}$ radius stares fixedly at one hemisphere with a $24\\,\\text{hour}$ period.",
+        "Period follows $a$ alone: GEO's $24\\,\\text{hour}$ day-matching lap is what freezes it over the equator, and any drift betrays an off-target axis. Sun-synchronous LEO planes precess once per year by design, holding constant lighting for imaging, while Molniya's $12\\,\\text{hour}$ highly elliptical loop lingers over high latitudes. Matching period to mission is orbit design in one step.",
+        "Drag draws the low boundary: below about $300\\,\\text{km}$ the atmosphere eats orbits within weeks, so stations need regular reboosts. Radiation draws the middle boundary through the Van Allen belts, hardening MEO electronics. Pick the belt by coverage math, then budget drag, radiation, and the Hohmann climb to get there."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - period from semi-major axis",
+        "tex": "$$T = 2\\pi\\sqrt{\\frac{a^3}{GM}}$$",
+        "note": "T is the period in seconds for semi-major axis a in meters; GEO satisfies T = 24 h at a = 42164 km from Earth's center."
+      },
+      "figure": { "caption": "Earth with LEO, MEO, and GEO rings to scale, with periods and example missions on each belt." },
+      "example": {
+        "title": "Period of the ISS orbit",
+        "problem": "The ISS circles at $r = 6771$ km ($GM = 398600$ km³/s²). Find its orbital period in minutes.",
+        "steps": [
+          "$T = 2\\pi\\sqrt{a^3/GM} = 2\\pi\\sqrt{6771^3/398600}$.",
+          "$6771^3/398600 = 778744$; square root $= 882.5\\,\\text{s}$.",
+          "$T = 2\\pi \\times 882.5 = 5545\\,\\text{s} = 92.4\\,\\text{min}$."
+        ],
+        "result": "$T = 92.4\\,\\text{min}$."
+      },
+      "checks": [
+        { "question": "The ISS orbits at r = 6771 km. What is its period in minutes?", "answer": 92.4, "placeholder": "Enter a number" },
+        { "question": "What orbit with a 24-hour period hovers fixed over the equator?", "answer": ["geo", "geostationary", "geosynchronous"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: climbing the belts",
+        "description": "Raise the altitude from LEO toward GEO and feel the period stretch with the axis.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "altitude", "label": "Orbit altitude", "min": 200, "max": 36000, "step": 100, "value": 400, "unit": "km" },
+          { "key": "centralMass", "label": "Central mass", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "Earths" }
+        ]
+      }
+    },
+    {
+      "title": "Escape and Hyperbolic Flybys",
+      "paragraphs": [
+        "Push past a parabola and the ellipse opens into a <strong>hyperbola</strong>, the path of everything arriving from or leaving to infinity with speed to spare. Vis-viva still works with a negative $a$: at distance $r$, $v^2 = v_{esc}^2 + v_\\infty^2$, where $v_\\infty$ is the leftover speed far away. From LEO ($v_{esc} = \\sqrt{2} \\times 7.67 = 10.85\\,\\text{km}/\\text{s}$), a $3.0\\,\\text{km}/\\text{s}$ excess needs launch speed $\\sqrt{10.85^2 + 3.0^2} = \\sqrt{117.7 + 9.0} = \\sqrt{126.7} = 11.26\\,\\text{km}/\\text{s}$.",
+        "The hyperbola bends around the planet by a turn angle set by the miss distance: closer passes whip harder, which is exactly the steering behind gravity assists. Interplanetary porkchop plots search these $v_\\infty$ vectors for cheap departure dates, balancing excess speed against alignment. Comets streaking through once and probes diving toward the Sun both ride hyperbolas, not ellipses.",
+        "Energy classifies everything: negative for bound ellipses, zero for parabolic escape, positive for hyperbolic excess. Because kinetic energy scales with $v^2$, a small excess demands only a small top-up above escape, which is why Mars ships barely exceed $11\\,\\text{km}/\\text{s}$ off the pad. Compute $v_{esc}$ first, add excess in quadrature, and never add speeds linearly."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - hyperbolic excess",
+        "tex": "$$v^2 = v_{esc}^2 + v_\\infty^2 \\qquad e > 1$$",
+        "note": "Launch speed v combines local escape speed with the hyperbolic excess v_inf by squares; eccentricity above 1 marks open hyperbolic paths."
+      },
+      "figure": { "caption": "A hyperbolic flyby bending around Earth with incoming and outgoing asymptotes and the excess speed vector." },
+      "example": {
+        "title": "Launch speed with excess",
+        "problem": "From LEO with $v_{esc} = 10.85$ km/s, a mission needs $v_\\infty = 3.0$ km/s. Find the required launch speed.",
+        "steps": [
+          "$v = \\sqrt{v_{esc}^2 + v_\\infty^2} = \\sqrt{10.85^2 + 3.0^2}$.",
+          "$10.85^2 = 117.7$; $3.0^2 = 9.0$; sum $= 126.7$.",
+          "$v = \\sqrt{126.7} = 11.26\\,\\text{km/s}$."
+        ],
+        "result": "$v = 11.26\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "LEO escape is 10.85 km/s and excess needed is 3.0 km/s. What is the launch speed in km/s?", "answer": 11.26, "placeholder": "Enter a number" },
+        { "question": "What open trajectory with e greater than 1 carries excess speed?", "answer": ["hyperbola", "hyperbolic", "hyperbolic trajectory"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Mission Design Playbook",
+      "paragraphs": [
+        "Design any mission with a fixed pipeline: size the orbit with Kepler, shape it with $r_p$ and $r_a$, price burns with vis-viva, and time the coast with the half-period. A GEO delivery reads $a_t = 24468\\,\\text{km}$, burns $2.40$ plus $1.46\\,\\text{km}/\\text{s}$, and coasts $5.3\\,\\text{hours}$, numbers you now own from this lesson. Writing the pipeline before touching numbers keeps multi-burn problems from tangling.",
+        "Watch the classic traps: radii measured from the center, not the surface; retrograde burns lowering the far side; and plane changes costing far more than size changes. A $90$-degree plane flip at $7.67\\,\\text{km}/\\text{s}$ costs $\\sqrt{2} \\times 7.67 = 10.85\\,\\text{km}/\\text{s}$, more than the whole Hohmann climb to GEO. Do plane changes where speed is lowest, ideally at high apogee.",
+        "With Kepler, ellipses, vis-viva, circular benchmarks, Hohmann transfers, belt choices, hyperbolas, and error traps in hand, no orbit problem can surprise you. Sketch the ellipses, label every radius from the center, write vis-viva at each burn, and check energy signs. The same loop that parks weather satellites also threads Voyagers between worlds."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - plane-change cost",
+        "tex": "$$\\Delta v = 2v\\sin\\frac{\\Delta i}{2}$$",
+        "note": "dv is the burn for a pure plane change of angle di at speed v; 90 degrees at 7.67 km/s costs 10.85 km/s, so combine plane changes with high slow apogees."
+      },
+      "figure": { "caption": "A mission pipeline diagram from LEO parking orbit through transfer ellipse to final GEO slot with burn labels." },
+      "example": {
+        "title": "Cost of a plane flip",
+        "problem": "Find the cost of a $90$-degree plane change at $v = 7.67$ km/s with no size change.",
+        "steps": [
+          "$\\Delta v = 2v\\sin(\\Delta i/2) = 2 \\times 7.67 \\times \\sin 45^\\circ$.",
+          "$\\sin 45^\\circ = 0.7071$.",
+          "$\\Delta v = 15.34 \\times 0.7071 = 10.85\\,\\text{km/s}$."
+        ],
+        "result": "$\\Delta v = 10.85\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "A 90-degree plane change at 7.67 km/s costs 2 x 7.67 x sin45. What is it in km/s?", "answer": 10.85, "placeholder": "Enter a number" },
+        { "question": "What maneuver rotating the orbit plane is cheapest at high slow apogee?", "answer": ["plane change", "plane-change", "inclination change"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: full mission sandbox",
+        "description": "Vary the speed factor and central mass to design bound, escape, and hyperbolic departures.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "speedFactor", "label": "Speed factor", "min": 0.5, "max": 1.5, "step": 0.05, "value": 1.1, "unit": "×" },
+          { "key": "centralMass", "label": "Central mass", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "Earths" }
+        ]
+      }
+    }
+  ]
+}

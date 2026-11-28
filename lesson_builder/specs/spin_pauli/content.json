@@ -1,218 +1,490 @@
 {
   "slug": "spin_pauli",
   "title": "Spin and Pauli Exclusion",
-  "subtitle": "Discover the electron's intrinsic spin, the magnetic moments and split energy levels it creates, and how the Pauli exclusion principle fills atomic shells and shapes matter itself.",
-  "heroLead": "The Quantum Rules of",
-  "overview": "Electron spin is a purely quantum form of angular momentum with no classical counterpart. This lesson introduces spin quantum numbers and magnetic moments, derives Zeeman splitting, states the Pauli exclusion principle, builds electron configurations shell by shell, distinguishes fermions from bosons, and applies spin to MRI, stars, and modern devices.",
+  "subtitle": "Meet intrinsic angular momentum, read Stern-Gerlach splitting, and use the exclusion principle to build the periodic table.",
+  "heroLead": "The Quantum of",
+  "overview": "From two-valued spin to shells, magnets, and MRI, this lesson makes angular momentum concrete. You will quantize spin states, apply Pauli exclusion, fill electron shells, sort fermions from bosons, and connect exchange to everyday magnetism.",
   "sim": {
     "type": "quantum",
-    "title": "Spin Lab: Split Levels in an Atom",
-    "description": "Change the level index, well width, and photon energy to explore how quantized levels shift, and picture each level doubling when spin is included.",
-    "config": { "mode": "levels" },
+    "title": "Spin Splitting Lab: States in a Field",
+    "description": "Change the shell number and the magnetic splitting energy, then watch the spin levels separate and fill.",
+    "config": {
+      "mode": "levels"
+    },
     "sliders": [
-      { "key": "n", "label": "Level index (n)", "min": 1, "max": 4, "step": 1, "value": 1, "unit": "" },
-      { "key": "wellWidth", "label": "Well width", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "nm" },
-      { "key": "photonEnergy", "label": "Photon energy", "min": 1, "max": 10, "step": 0.5, "value": 3, "unit": "eV" }
+      {
+        "key": "n",
+        "label": "Shell number",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "value": 2,
+        "unit": ""
+      },
+      {
+        "key": "photonEnergy",
+        "label": "Zeeman splitting",
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1,
+        "value": 2,
+        "unit": "meV"
+      },
+      {
+        "key": "barrierHeight",
+        "label": "Exchange energy",
+        "min": 0,
+        "max": 5,
+        "step": 0.1,
+        "value": 1,
+        "unit": "eV"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Intrinsic Spin: Angular Momentum Without Rotation",
+      "title": "Spin Is Not Spinning",
       "paragraphs": [
-        "In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through a non-uniform magnetic field and expected a broad smear, since classically the atomic magnets should point in every direction. Instead the beam split into two sharp spots, as if each atom carried a magnet that could point only up or down. This result showed that angular momentum is quantized along any chosen axis, and it forced physicists to accept a new, purely quantum property of the electron.",
-        "The electron carries <strong>intrinsic spin</strong>, an internal angular momentum that exists even for a particle at rest and has no classical picture of a spinning ball. Its total spin is fixed by the quantum number $s = 1/2$, giving a magnitude $|S| = \\sqrt{s(s+1)}\\,\\hbar = \\sqrt{3}\\,\\hbar/2 \\approx 0.866\\,\\hbar$, while a measurement along any axis yields only $S_z = +\\hbar/2$ or $S_z = -\\hbar/2$. The two outcomes are called spin up and spin down, and no experiment can reveal definite $x$, $y$, and $z$ components at once, because the spin components obey the same uncertainty relations as orbital angular momentum.",
-        "A classical electron spinning fast enough to produce $\\hbar/2$ of angular momentum would need surface speeds far beyond the speed of light, so the spinning-ball picture fails completely. Spin is better understood as a relativistic quantum property, predicted by the Dirac equation, that behaves mathematically like angular momentum: it adds to orbital angular momentum, it responds to magnetic fields, and it is conserved in isolated systems. Every fundamental particle has a fixed spin: electrons, protons, and neutrons carry $1/2$, photons carry $1$, and the Higgs boson carries $0$."
+        "Every electron carries <strong>intrinsic spin</strong>, a fixed dollop of angular momentum equal to half a quantum unit. Nothing inside the electron rotates: high-energy scattering shows it is pointlike down to $10^{-18}$ m, far too small for any spinning surface to stay below light speed. Spin is simply a permanent property, like charge, that happens to obey the algebra of rotations.",
+        "Because spin is angular momentum, it behaves like a tiny gyroscope in magnetic fields, precessing and carrying a <strong>magnetic moment</strong>. Yet measurements along any axis return only two outcomes, up or down, never a continuum of tilts. That stark two-valuedness announces that spin lives in quantum rules, where some quantities come only in lumps.",
+        "The punchline is scale: spin-$1/2$ underlies the structure of matter itself, with magnitude $S = \\sqrt{3}\\hbar/2 \\approx 0.866\\hbar$ but projections of only $\\pm\\hbar/2$. Without it there would be no shell structure, no chemistry, and no magnets. The rest of this lesson turns that half unit of angular momentum into the periodic table, the Stern-Gerlach split, and MRI."
       ],
       "formula": {
-        "heading": "KEY RELATION · Spin one-half",
-        "tex": "$$S^2 = s(s+1)\\hbar^2,\\qquad s = \\frac{1}{2},\\qquad |S| = \\frac{\\sqrt{3}}{2}\\hbar,\\qquad S_z = m_s\\hbar,\\ m_s = \\pm\\frac{1}{2}$$",
-        "note": "$S^2$ is the squared spin operator with eigenvalue set by $s = 1/2$, $|S|$ is the spin magnitude, and $S_z$ is the measured component along any chosen axis with magnetic spin number $m_s$."
+        "heading": "KEY RELATION · spin magnitude",
+        "tex": "$$S = \\sqrt{s(s+1)}\\,\\hbar = \\frac{\\sqrt{3}}{2}\\,\\hbar$$",
+        "note": "Total spin angular momentum for s = 1/2; hbar is the reduced Planck constant and S is the fixed length of every electron spin vector."
       },
-      "figure": { "caption": "The Stern-Gerlach experiment: a beam of silver atoms passes through a non-uniform magnet and splits into exactly two spots, revealing spin up and spin down." },
+      "figure": {
+        "caption": "A spin vector of fixed length with only two allowed projections, up and down, on the measurement axis."
+      },
       "example": {
-        "title": "How large is the electron spin?",
-        "problem": "Compute the magnitude $|S|$ of the electron spin angular momentum in J·s, given $\\hbar = 1.055\\times10^{-34}\\,\\text{J}\\cdot\\text{s}$, and compare it with the maximum measured component $S_z = \\hbar/2$.",
+        "title": "Spin length in units of hbar",
+        "problem": "Compute the spin magnitude $S$ for $s = 1/2$ as a multiple of $\\hbar$.",
         "steps": [
-          "Spin magnitude: $|S| = \\sqrt{3}\\,\\hbar/2 = 0.8660 \\times 1.055\\times10^{-34}\\,\\text{J}\\cdot\\text{s} = 9.14\\times10^{-35}\\,\\text{J}\\cdot\\text{s}$.",
-          "The largest single-axis reading is $S_z = \\hbar/2 = 5.27\\times10^{-35}\\,\\text{J}\\cdot\\text{s}$.",
-          "The ratio is $|S|/S_z = \\sqrt{3} \\approx 1.73$, so the total spin always exceeds any one measured component."
+          "Insert $s = 1/2$ into $S = \\sqrt{s(s+1)}\\hbar$.",
+          "$s(s+1) = (1/2)(3/2) = 3/4$.",
+          "$S = \\sqrt{3/4}\\,\\hbar = 0.866\\,\\hbar$.",
+          "The projection on any axis is still only $\\pm 0.5\\,\\hbar$."
         ],
-        "result": "$|S| = 9.14\\times10^{-35}\\,\\text{J}\\cdot\\text{s} \\approx 0.866\\,\\hbar$."
+        "result": "$S = 0.866\\,\\hbar$."
       },
       "checks": [
-        { "question": "In the Stern-Gerlach experiment with silver atoms, into how many beams does the atomic beam split?", "answer": 2, "placeholder": "Enter a number" },
-        { "question": "Is electron spin correctly pictured as a tiny ball spinning about its axis?", "answer": ["no"], "placeholder": "Enter yes or no" }
+        {
+          "question": "For s = 1/2, s(s+1) equals what decimal?",
+          "answer": 0.75,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Is electron spin caused by a tiny ball rotating: yes or no?",
+          "answer": [
+            "no"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Spin Quantum Numbers and Magnetic Moments",
+      "title": "Spin Quantum Numbers",
       "paragraphs": [
-        "The electron spin state is fixed by two <strong>spin quantum numbers</strong>: the total spin $s = 1/2$, which is the same for every electron, and the magnetic spin number $m_s = +1/2$ or $m_s = -1/2$, which gives the measured projection $S_z = m_s\\hbar$ along the chosen axis. Together with the orbital numbers $n$, $l$, and $m_l$, the value of $m_s$ completes the four-number address of an electron in an atom. Because $s$ never changes, physicists often say an electron simply is spin up or spin down.",
-        "A spinning charge acts as a tiny magnet, so the electron carries a <strong>magnetic moment</strong> $\\vec{\\mu}$ proportional to its spin: $\\vec{\\mu} = -g_e\\mu_B\\vec{S}/\\hbar$, where the Bohr magneton $\\mu_B = e\\hbar/2m_e = 9.274\\times10^{-24}\\,\\text{J/T}$ sets the scale and the g-factor $g_e \\approx 2.0023$ is a relativistic prediction confirmed to parts per trillion. The minus sign appears because the electron charge is negative, so a spin-up electron has its magnetic moment pointing down. Measured along the field axis, the moment takes only the values $\\mu_z = \\mp(g_e/2)\\mu_B \\approx \\mp\\mu_B$.",
-        "When an atom sits in a magnetic field $B$, the two spin orientations gain different energies $E = -\\vec{\\mu}\\cdot\\vec{B} = g_e\\mu_B m_s B$, so each atomic level splits into a pair separated by $\\Delta E = g_e\\mu_B B$. This <strong>Zeeman splitting</strong> grows linearly with the field and lets astronomers measure magnetism on the Sun and distant stars from the spacing of split spectral lines. At $B = 1.0\\,\\text{T}$ the splitting is $\\Delta E \\approx 1.16\\times10^{-4}\\,\\text{eV}$, equal to a photon frequency of $28.0\\,\\text{GHz}$, which is the basis of electron spin resonance."
+        "Electrons in atoms are labelled by four <strong>quantum numbers</strong>: $n$ for size, $l$ for shape, $m_l$ for orientation, and $m_s$ for spin. The first three come from solving the hydrogen wave equation, while $m_s$ arrives from relativity and experiment with only two values, $+1/2$ and $-1/2$. Together the four numbers form a complete address for each electron.",
+        "The spin projection $m_s\\hbar$ is what a magnet actually senses, shifting energy levels up or down in a field by the <strong>Zeeman effect</strong>. Because only two projections exist, every orbital splits into at most two spin branches. That doubling explains the twin yellow lines of sodium and the fine structure threading through every atomic spectrum.",
+        "Counting states is now arithmetic: an orbital with angular momentum $l$ holds $2(2l+1)$ electrons, the $2l+1$ orientations times two spins. An s orbital takes 2, a p subshell 6, and a d subshell 10. These small integers are the atoms from which the whole periodic table is built."
       ],
       "formula": {
-        "heading": "KEY RELATION · Spin magnetic moment and Zeeman splitting",
-        "tex": "$$\\vec{\\mu} = -g_e\\mu_B\\frac{\\vec{S}}{\\hbar},\\qquad \\mu_B = \\frac{e\\hbar}{2m_e},\\qquad \\Delta E = g_e\\mu_B B$$",
-        "note": "$\\vec{\\mu}$ is the electron magnetic moment, $g_e \\approx 2.0023$ the electron g-factor, $\\mu_B = 9.274\\times10^{-24}\\,\\text{J/T}$ the Bohr magneton, and $\\Delta E$ the energy gap between spin states in field $B$."
+        "heading": "KEY RELATION · states per subshell",
+        "tex": "$$N_l = 2(2l+1)$$",
+        "note": "Electron capacity of a subshell with orbital number l; the factor 2 counts the two spin projections in each of the 2l+1 orientations."
       },
-      "figure": { "caption": "One atomic level splitting into spin-up and spin-down branches as the magnetic field grows, with the gap labeled 2.32×10^-4 eV at B = 2.0 T." },
+      "figure": {
+        "caption": "Orbital orientations for s, p, and d subshells, each doubled by two spin arrows holding 2, 6, and 10 electrons."
+      },
       "example": {
-        "title": "Zeeman splitting in a 2 tesla magnet",
-        "problem": "An electron in a hydrogen atom sits in a field $B = 2.0\\,\\text{T}$. Compute the Zeeman splitting $\\Delta E = g_e\\mu_B B$ in joules and in electron volts, plus the matching photon frequency, using $g_e = 2.0023$, $\\mu_B = 9.274\\times10^{-24}\\,\\text{J/T}$, and $h = 6.626\\times10^{-34}\\,\\text{J}\\cdot\\text{s}$.",
+        "title": "Capacity of the d subshell",
+        "problem": "How many electrons fit in a d subshell with $l = 2$?",
         "steps": [
-          "Splitting in joules: $\\Delta E = (2.0023)(9.274\\times10^{-24})(2.0) = 3.71\\times10^{-23}\\,\\text{J}$.",
-          "In electron volts: $\\Delta E = 3.71\\times10^{-23} / 1.602\\times10^{-19} = 2.32\\times10^{-4}\\,\\text{eV}$.",
-          "Matching frequency: $\\nu = \\Delta E/h = 3.71\\times10^{-23}/6.626\\times10^{-34} = 5.60\\times10^{10}\\,\\text{Hz} = 56.0\\,\\text{GHz}$."
+          "Orientations count is $2l+1 = 2(2)+1 = 5$.",
+          "Each orientation holds two spins, so $N = 2 \\times 5 = 10$.",
+          "These are the ten transition-metal slots of each d row."
         ],
-        "result": "$\\Delta E = 3.71\\times10^{-23}\\,\\text{J} = 2.32\\times10^{-4}\\,\\text{eV}$, at $\\nu = 56.0\\,\\text{GHz}$."
+        "result": "$N = 10$ electrons."
       },
       "checks": [
-        { "question": "At B = 1.0 T the electron Zeeman splitting equals a photon frequency of 28.0 GHz. What is the splitting frequency in GHz at B = 0.50 T?", "answer": 14, "placeholder": "Enter a number" },
-        { "question": "When the magnetic field doubles, does the Zeeman splitting double or halve?", "answer": ["double", "doubles"], "placeholder": "Enter a keyword" }
+        {
+          "question": "How many electrons fit in a p subshell with l = 1?",
+          "answer": 6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What is the name of the field-induced level splitting seen in sodium lines?",
+          "answer": [
+            "zeeman"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "quantum",
-        "title": "Mini Experiment: field versus level splitting",
-        "description": "Raise the level index and photon energy to see how quantized levels shift, mirroring how a magnetic field pulls spin states apart.",
-        "config": { "mode": "levels" },
+        "title": "Mini Experiment: doubling by spin",
+        "description": "Raise the orbital number and watch each orientation split into two spin slots.",
+        "config": {
+          "mode": "levels"
+        },
         "sliders": [
-          { "key": "n", "label": "Level index (n)", "min": 1, "max": 4, "step": 1, "value": 2, "unit": "" },
-          { "key": "photonEnergy", "label": "Photon energy", "min": 0.5, "max": 8, "step": 0.5, "value": 2, "unit": "eV" }
+          {
+            "key": "n",
+            "label": "Shell number",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "key": "photonEnergy",
+            "label": "Zeeman splitting",
+            "min": 0.1,
+            "max": 10,
+            "step": 0.1,
+            "value": 2,
+            "unit": "meV"
+          }
         ]
       }
+    },
+    {
+      "title": "Magnetic Moments and Stern-Gerlach",
+      "paragraphs": [
+        "In 1922 Stern and Gerlach fired silver atoms through a <strong>nonuniform magnet</strong> and expected a smear, since classically tilted dipoles deflect by varying amounts. Instead each beam split cleanly in two, proving that the atomic moment points only up or down along the field. Space quantization was on the laboratory bench, visible as two silver spots.",
+        "The electron moment has size near one <strong>Bohr magneton</strong>, $\\mu_B = 9.274 \\times 10^{-24}$ J/T, scaled by the g-factor $g_s \\approx 2.0023$. Dirac theory predicts exactly 2, and quantum electrodynamics refines the extra digits, matching experiment to parts per trillion. Few numbers in science agree over so many decimal places. Measuring that g-factor pins down quantum electrodynamics better than almost any other laboratory test.",
+        "Protons carry spin too but weigh 1836 times more, so their moments shrink to <strong>nuclear magnetons</strong>, $\\mu_N = 5.05 \\times 10^{-27}$ J/T, about 1836 times smaller. That feebleness is why MRI needs tesla-scale magnets and radio-frequency pulses to hear the body hydrogen whisper back. Electron moments drive magnets; nuclear moments drive medical imaging."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Bohr magneton",
+        "tex": "$$\\mu_B = \\frac{e\\hbar}{2m_e} = 9.274\\times 10^{-24}\\,\\text{J/T}$$",
+        "note": "Natural unit of electron magnetic moment, with e the charge, hbar the reduced Planck constant, and me the electron mass."
+      },
+      "figure": {
+        "caption": "The Stern-Gerlach magnet splitting a silver beam into two spots, with the gradient force deflecting up and down moments."
+      },
+      "example": {
+        "title": "Beam splitting count",
+        "problem": "Silver atoms carry one unpaired electron with $s = 1/2$. Into how many beams does Stern-Gerlach split them, and why?",
+        "steps": [
+          "Spin projections are $m_s = +1/2$ and $-1/2$, two values.",
+          "The gradient force is $F \\propto -m_s$, opposite for each.",
+          "Hence the beam divides into exactly two spots.",
+          "A classical dipole would smear instead of splitting."
+        ],
+        "result": "Two beams, one per spin projection."
+      },
+      "checks": [
+        {
+          "question": "Into how many beams does Stern-Gerlach split spin-1/2 silver atoms?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which experiment split silver beams in 1922: Stern and who?",
+          "answer": [
+            "gerlach"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
     },
     {
       "title": "The Pauli Exclusion Principle",
       "paragraphs": [
-        "In 1925 Wolfgang Pauli proposed the rule that builds the periodic table: no two identical fermions can occupy the same quantum state at once. For electrons in an atom this means no two electrons share the same full set of four quantum numbers $(n, l, m_l, m_s)$, so any orbital fixed by $(n, l, m_l)$ holds at most two electrons, and those two must have opposite spins. The <strong>Pauli exclusion principle</strong> is not a force pushing electrons apart; it is a fundamental restriction on which multi-particle states nature allows.",
-        "The deeper reason is exchange symmetry: swapping the labels of two identical fermions must flip the sign of the total wavefunction, $\\Psi(2,1) = -\\Psi(1,2)$. If both electrons sat in the identical state, swapping them would change nothing, yet the rule demands a sign flip, and the only function equal to its own negative is zero, so the state simply does not exist. This is why two electrons with parallel spins can never share one spatial orbital, while opposite-spin pairs can, because their spin part is already antisymmetric.",
-        "Exclusion shapes every atom: without it, all electrons would pile into the $1s$ ground state and chemistry would not exist. Instead each orbital fills with a spin-up and spin-down pair before the next electron must take a higher orbital, creating shells, valence electrons, and the repeating families of the periodic table. The same principle gives solids their rigidity and produces <strong>degeneracy pressure</strong>, the quantum resistance to compression that supports white dwarf stars against gravity."
+        "Wolfgang Pauli 1925 rule is blunt: no two electrons may share all four <strong>quantum numbers</strong>. Put two electrons in one orbital and their spins must point opposite ways, one up and one down. The principle is not a force pushing particles apart but a symmetry law about how multi-electron wave functions are allowed to twist.",
+        "The wave function of identical fermions must flip sign under <strong>particle exchange</strong>, so two electrons in the identical state would need a function equal to its own negative, which is zero. Nature resolves the contradiction by forbidding the configuration outright. Bosons take the opposite sign choice, which is why photons pile into lasers while electrons stack into shells.",
+        "Everything solid follows: atoms gain volume, chemistry gains rules, and neutron stars resist collapse. Without exclusion every electron would sink to the 1s orbital and all elements would behave alike. With it, electrons queue into larger orbitals, giving each element its distinct size and temper."
       ],
       "formula": {
-        "heading": "KEY RELATION · Antisymmetry of fermion states",
-        "tex": "$$\\Psi(2,1) = -\\Psi(1,2),\\qquad \\Psi = \\frac{1}{\\sqrt{2}}[\\psi_a(1)\\psi_b(2) - \\psi_a(2)\\psi_b(1)]$$",
-        "note": "$\\Psi$ is the two-electron wavefunction with particle labels 1 and 2; swapping the labels must change its sign, so putting both electrons in the same one-particle state $\\psi_a = \\psi_b$ gives $\\Psi = 0$, a state that cannot exist."
+        "heading": "KEY RELATION · Pauli exclusion",
+        "tex": "$$\\Psi(1,2) = -\\Psi(2,1) \\;\\Rightarrow\\; \\text{no shared state}$$",
+        "note": "Two-fermion wave function changes sign on exchange, so identical quantum numbers give zero probability and are forbidden."
       },
-      "figure": { "caption": "Two electrons sharing one orbital must have opposite spins, while parallel spins force one electron into a higher orbital; the forbidden combination is crossed out." },
+      "figure": {
+        "caption": "Two electrons sharing one orbital with opposed spins beside the forbidden configuration of identical quantum numbers."
+      },
       "example": {
-        "title": "Counting states for n = 2",
-        "problem": "List the allowed one-electron states with principal quantum number $n = 2$ and count them, using $l = 0, 1$, $m_l = -l, \\ldots, +l$, and two spin projections.",
+        "title": "Helium ground state",
+        "problem": "Both helium electrons occupy 1s with $(n,l,m_l) = (1,0,0)$. What spins are allowed?",
         "steps": [
-          "For $l = 0$: only $m_l = 0$, with $m_s = +1/2$ and $-1/2$, giving $1 \\times 2 = 2$ states.",
-          "For $l = 1$: $m_l = -1, 0, +1$, each with two spins, giving $3 \\times 2 = 6$ states.",
-          "Total: $2 + 6 = 8$ distinct states, matching the shell capacity $2n^2 = 2 \\times 4 = 8$."
+          "The three spatial numbers match, so spins must differ by Pauli.",
+          "Allowed pair is $m_s = +1/2$ and $m_s = -1/2$.",
+          "Parallel spins would duplicate all four numbers and vanish.",
+          "The atom sits in a spin singlet."
         ],
-        "result": "The $n = 2$ shell holds at most $8$ electrons."
+        "result": "One spin up and one spin down."
       },
       "checks": [
-        { "question": "How many electrons can share the same n, l, ml orbital if their spins must differ?", "answer": 2, "placeholder": "Enter a number" },
-        { "question": "Do two electrons in the same spatial orbital have parallel or opposite spins?", "answer": ["opposite"], "placeholder": "Enter a keyword" }
-      ]
-    },
-    {
-      "title": "Electron Shells and the Periodic Table",
-      "paragraphs": [
-        "Each electron in an atom is addressed by four <strong>quantum numbers</strong>: the shell $n = 1, 2, 3, \\ldots$, the subshell $l = 0, \\ldots, n-1$ (named s, p, d, f), the orientation $m_l = -l, \\ldots, +l$, and the spin projection $m_s = \\pm 1/2$. For a given $n$ there are $n^2$ spatial orbitals, and with two spins each the shell capacity is $2n^2$: 2, 8, 18, and 32 electrons for $n = 1$ through $4$. The Pauli principle turns this counting into structure, since every slot accepts at most one electron.",
-        "Ground-state configurations follow the <strong>Aufbau principle</strong>: fill the lowest-energy subshells first, in the order $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, and so on. Within one subshell, <strong>Hund's rule</strong> places one electron in each orbital with parallel spins before any pairing begins, because parallel spins keep electrons farther apart through exchange and lower their repulsion. Carbon ($Z = 6$) is therefore $1s^2 2s^2 2p^2$ with its two $2p$ electrons unpaired in separate orbitals.",
-        "Shell structure explains the periodic table: elements in the same column share the same outer <strong>valence configuration</strong> and therefore similar chemistry. The $n = 2$ shell fills from lithium to neon, giving the eight-element second period, while the transition metals appear when the inner $3d$ subshell fills across ten elements. Noble gases have complete subshells with all spins paired, which is why helium, neon, and argon resist forming bonds."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Shell capacity",
-        "tex": "$$N_n = 2n^2,\\qquad \\sum_{k=1}^{n} 2k^2 = \\frac{n(n+1)(2n+1)}{3}$$",
-        "note": "$N_n$ is the maximum electron count in shell $n$, from $n^2$ spatial orbitals times two spin states; the sum gives the total capacity of all shells up to $n$."
-      },
-      "figure": { "caption": "Box diagram of electron configurations for carbon and neon, showing paired and unpaired spins across the 1s, 2s, and 2p orbitals." },
-      "example": {
-        "title": "Filling the first three shells",
-        "problem": "Use the $2n^2$ rule to find the maximum electron count in each of the shells $n = 1, 2, 3$, and identify the element whose neutral atom exactly fills all three.",
-        "steps": [
-          "$n = 1$: $2 \\times 1^2 = 2$ electrons.",
-          "$n = 2$: $2 \\times 2^2 = 8$ electrons; $n = 3$: $2 \\times 3^2 = 18$ electrons.",
-          "Cumulative total: $2 + 8 + 18 = 28$ electrons, so $Z = 28$.",
-          "$Z = 28$ is nickel (Ni), actually [Ar] $3d^8 4s^2$, showing that subshell energy ordering refines the simple shell picture."
-        ],
-        "result": "Capacities $2$, $8$, $18$; $28$ electrons total, matching nickel."
-      },
-      "checks": [
-        { "question": "What is the maximum electron capacity of the n = 3 shell?", "answer": 18, "placeholder": "Enter a number" },
-        { "question": "Which rule says degenerate orbitals fill with parallel spins before pairing: Aufbau or Hund?", "answer": ["hund", "hunds"], "placeholder": "Enter a keyword" }
+        {
+          "question": "How many electrons can share one spin-orbital with fixed n, l, ml, ms?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which principle forbids two electrons sharing all four quantum numbers?",
+          "answer": [
+            "pauli",
+            "exclusion",
+            "pauli exclusion"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "quantum",
-        "title": "Mini Experiment: well width versus level spacing",
-        "description": "Widen the well and change the level index to watch quantized energies crowd together, like subshells filling in a heavy atom.",
-        "config": { "mode": "box" },
+        "title": "Mini Experiment: filling an orbital",
+        "description": "Add electrons to one orbital and watch Pauli force the second spin to flip.",
+        "config": {
+          "mode": "levels"
+        },
         "sliders": [
-          { "key": "wellWidth", "label": "Well width", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "nm" },
-          { "key": "n", "label": "Level index (n)", "min": 1, "max": 5, "step": 1, "value": 1, "unit": "" }
+          {
+            "key": "n",
+            "label": "Shell number",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "barrierHeight",
+            "label": "Exchange energy",
+            "min": 0,
+            "max": 5,
+            "step": 0.1,
+            "value": 1,
+            "unit": "eV"
+          }
         ]
       }
     },
     {
-      "title": "Fermions and Bosons",
+      "title": "Building Electron Shells",
       "paragraphs": [
-        "Nature divides all particles by spin through the <strong>spin-statistics theorem</strong>: particles with half-integer spin ($1/2$, $3/2$, and so on) are <strong>fermions</strong> with antisymmetric wavefunctions, while particles with integer spin ($0$, $1$, $2$, and so on) are <strong>bosons</strong> with symmetric wavefunctions unchanged by swapping labels. Fermions obey the Pauli principle with at most one particle per state, but bosons have no such limit, so any number can pile into the same state. Electrons, protons, and neutrons are fermions, while photons, gluons, and the Higgs are bosons.",
-        "Composite objects follow the same rule based on their total spin: a system built from an even number of fermions behaves as a boson, while one built from an odd number behaves as a fermion. A neutral helium-4 atom (2 protons, 2 neutrons, 2 electrons) contains 6 fermions and is a boson, but helium-3 (2 protons, 1 neutron, 2 electrons) contains 5 fermions and is a fermion. This single-neutron difference is why liquid helium-4 becomes a superfluid of condensed bosons while helium-3 must first form pairs.",
-        "Large collections obey different statistics: bosons follow the <strong>Bose-Einstein distribution</strong>, which allows macroscopic occupation of the ground state, the phenomenon of Bose-Einstein condensation first seen in rubidium-87 vapor in 1995. Fermions instead follow the <strong>Fermi-Dirac distribution</strong>, filling states one by one up to the Fermi energy even at absolute zero. Lasers concentrate photons into one mode because photons are bosons, while ordinary matter has size and stiffness because its electrons are fermions."
+        "Filling orbitals in energy order, the <strong>Aufbau sequence</strong> 1s 2s 2p 3s 3p 4s 3d, reconstructs the periodic table from quantum rules. Each shell $n$ offers $n^2$ orbitals and therefore $2n^2$ electron slots, giving capacities 2, 8, 18, and 32. Chemistry periods end exactly where a noble-gas shell fills, which is why neon, argon, and krypton all sit inert at column eighteen.",
+        "Reality adds shuffles: chromium steals a 4s electron to halve-fill its 3d shell, and copper does the same for a full d ten. These exceptions pay back in <strong>exchange stabilization</strong>, the energy bonus of parallel spins spread across degenerate orbitals. The Aufbau order is a superb default, but half-full and full subshells bribe atoms into small rearrangements.",
+        "Valence electrons, the outermost few, dictate bonding while buried shells merely shield the nucleus. Sodium gives up its lone 3s electron to match neon, releasing the energy behind table salt and street lamps. Read a configuration and you read reactivity: count the outer electrons and the column of the table follows."
       ],
       "formula": {
-        "heading": "KEY RELATION · Exchange symmetry and occupation",
-        "tex": "$$\\Psi_B(2,1) = +\\Psi_B(1,2),\\qquad \\Psi_F(2,1) = -\\Psi_F(1,2),\\qquad n_F \\in \\{0,1\\},\\ n_B \\in \\{0,1,2,\\ldots\\}$$",
-        "note": "Swapping two bosons ($B$) leaves the wavefunction unchanged while swapping two fermions ($F$) flips its sign, so a fermion state holds $n_F = 0$ or $1$ particle while a boson state holds any number $n_B$."
+        "heading": "KEY RELATION · shell capacity",
+        "tex": "$$N_n = 2n^2$$",
+        "note": "Maximum electrons in shell n, from n squared orbitals times two spin states each; gives 2, 8, 18, 32 for n = 1 to 4."
       },
-      "figure": { "caption": "Fermions stacking one per energy level up to the Fermi energy beside bosons crowding into the ground state, with example particles labeled." },
+      "figure": {
+        "caption": "The Aufbau filling order with shell capacities 2, 8, 18, and 32, ending at noble-gas closures."
+      },
       "example": {
-        "title": "Is a sodium-23 atom a boson?",
-        "problem": "A neutral sodium-23 atom has 11 protons, 12 neutrons, and 11 electrons. Count its fermionic constituents and decide whether the whole atom is a fermion or a boson.",
+        "title": "Capacity of shell n = 3",
+        "problem": "How many electrons fit in the third shell, and which subshells supply them?",
         "steps": [
-          "Each proton, neutron, and electron is a spin-1/2 fermion.",
-          "Total fermions: $11 + 12 + 11 = 34$, an even number.",
-          "An even number of fermions couples to integer total spin, so the composite atom is a boson.",
-          "This is why clouds of sodium-23 atoms can form a Bose-Einstein condensate, as first shown at MIT in 1995."
+          "Orbitals count is $n^2 = 9$: one 3s, three 3p, five 3d.",
+          "Slots double by spin: $N = 2 \\times 9 = 18$.",
+          "Breakdown is $2 + 6 + 10 = 18$.",
+          "Argon uses only 3s and 3p, stopping at 8."
         ],
-        "result": "34 fermions (even): the sodium-23 atom is a composite boson."
+        "result": "$N = 18$ electrons: $2 + 6 + 10$."
       },
       "checks": [
-        { "question": "How many fermionic constituents (protons plus neutrons plus electrons) are in a neutral helium-4 atom?", "answer": 6, "placeholder": "Enter a number" },
-        { "question": "Can two identical bosons occupy the same quantum state: yes or no?", "answer": ["yes"], "placeholder": "Enter yes or no" }
+        {
+          "question": "How many electrons fit in shell n = 2?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What sequence fills 1s 2s 2p 3s in order: Aufbau or Balmer?",
+          "answer": [
+            "aufbau"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Spin in the Real World: MRI, Stars, and Spintronics",
+      "title": "Fermions and Bosons",
       "paragraphs": [
-        "Magnetic resonance imaging turns proton spin into pictures of soft tissue. Protons are spin-1/2 particles whose energy splits in a magnetic field, absorbing radio waves at the Larmor frequency $f = (\\gamma/2\\pi)B$ with $\\gamma/2\\pi = 42.58\\,\\text{MHz/T}$ for the proton. A $1.5\\,\\text{T}$ scanner therefore operates at $63.9\\,\\text{MHz}$; gradient coils vary the field across the body so each location resonates at its own frequency, and the detected signals are rebuilt into an image.",
-        "In dying stars the Pauli principle holds up entire suns. A white dwarf packs a solar mass into an Earth-sized sphere, and the <strong>electron degeneracy pressure</strong> of its compressed electron gas balances gravity with no fusion required. Above about $1.4$ solar masses, the Chandrasekhar limit, electrons are forced onto protons to make neutrons, and the core collapses further until <strong>neutron degeneracy pressure</strong> stabilizes it as a neutron star, so spin one-half particles set the endpoints of stellar evolution.",
-        "Spin also splits spectral lines through <strong>fine structure</strong>: the electron magnetic moment interacts with the magnetic field of its own orbit (spin-orbit coupling), separating levels by millielectron volts, as in the sodium D lines split by $2.1\\,\\text{meV}$ ($508\\,\\text{GHz}$). Modern <strong>spintronics</strong> goes further by using the electron spin itself to store and process information, in read heads, magnetic memory, and spin transistors. From hospital scanners to collapsed stars, spin is one of the most practical quantum numbers in physics."
+        "Nature sorts every particle by spin into <strong>fermions</strong> with half-integer values and <strong>bosons</strong> with integer values. Electrons, protons, neutrons, and quarks are spin-$1/2$ fermions that obey Pauli exclusion, while photons, gluons, and the Higgs carry integer spin and happily share states. The spin-statistics theorem proves the sorting follows from relativity plus causality.",
+        "Composite particles inherit the label from their parts: add the spins and check halves versus wholes. A helium-4 atom with two protons, two neutrons, and two electrons totals integer spin and behaves as a boson, which is why it liquefies into a <strong>superfluid</strong> that climbs walls. Helium-3, missing one neutron, stays fermionic and needs pairing tricks to flow without friction.",
+        "The payoff is cosmic: fermion exclusion props up white dwarfs and neutron stars against gravity, while boson bunching powers lasers and Bose-Einstein condensates. When a chilled gas of rubidium atoms collapsed into one shared wave in 1995, the Nobel committee noticed. Two spin classes, two opposite destinies for crowds."
       ],
       "formula": {
-        "heading": "KEY RELATION · Larmor resonance",
-        "tex": "$$\\omega = \\gamma B,\\qquad f = \\frac{\\gamma}{2\\pi}B,\\qquad E = hf$$",
-        "note": "$\\omega$ and $f$ are the Larmor angular and ordinary frequencies at field $B$, with $\\gamma/2\\pi = 42.58\\,\\text{MHz/T}$ for protons and $27.99\\,\\text{GHz/T}$ for electrons, and $E = hf$ is the absorbed photon energy."
+        "heading": "KEY RELATION · spin-statistics rule",
+        "tex": "$$s = \\tfrac{1}{2}, \\tfrac{3}{2}, \\ldots \\Rightarrow \\text{fermion} \\qquad s = 0, 1, \\ldots \\Rightarrow \\text{boson}$$",
+        "note": "Half-integer spin means fermions with antisymmetric states and exclusion; integer spin means bosons that can share one quantum state."
       },
-      "figure": { "caption": "Proton energy splitting versus field strength with the 1.5 T operating point at 63.9 MHz, plus the sodium doublet and a white dwarf held up by degeneracy pressure." },
+      "figure": {
+        "caption": "Fermion stacking one per state versus boson bunching many into one state, with example particles of each class."
+      },
       "example": {
-        "title": "Resonance in a 3 tesla scanner",
-        "problem": "A hospital MRI scanner uses $B = 3.0\\,\\text{T}$. Find the proton resonance frequency and the energy of one absorbed photon, with $\\gamma/2\\pi = 42.58\\,\\text{MHz/T}$ and $h = 4.136\\times10^{-15}\\,\\text{eV}\\cdot\\text{s}$.",
+        "title": "Helium-4 versus helium-3",
+        "problem": "Count constituents: He-4 has 2 protons, 2 neutrons, 2 electrons; He-3 has one fewer neutron. Classify each atom.",
         "steps": [
-          "Frequency: $f = (42.58\\,\\text{MHz/T})(3.0\\,\\text{T}) = 127.7\\,\\text{MHz}$.",
-          "Photon energy: $E = hf = (4.136\\times10^{-15})(1.277\\times10^{8}) = 5.28\\times10^{-7}\\,\\text{eV}$.",
-          "This radio photon carries less than a microelectron volt, far below chemical bond energies, which is why MRI is non-ionizing."
+          "He-4 holds 6 fermions, an even count, so total spin is integer: boson.",
+          "He-3 holds 5 fermions, an odd count, so total spin is half-integer: fermion.",
+          "Hence only He-4 atoms can share one state directly.",
+          "He-4 becomes superfluid at 2.17 K; He-3 needs millikelvin pairing."
         ],
-        "result": "$f = 128\\,\\text{MHz}$, $E = 5.28\\times10^{-7}\\,\\text{eV}$."
+        "result": "He-4 is a boson; He-3 is a fermion."
       },
       "checks": [
-        { "question": "A 1.5 T MRI scanner resonates at 63.9 MHz. At what frequency in MHz does a 2.0 T scanner resonate?", "answer": 85.2, "placeholder": "Enter a number" },
-        { "question": "Does MRI use ionizing or non-ionizing radiation?", "answer": ["non-ionizing", "nonionizing", "non ionizing"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A composite of 6 fermions has integer or half-integer total spin?",
+          "answer": [
+            "integer"
+          ],
+          "placeholder": "Enter a keyword"
+        },
+        {
+          "question": "Which helium isotope is bosonic: helium-3 or helium-4?",
+          "answer": [
+            "helium-4",
+            "he-4",
+            "helium 4"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "quantum",
-        "title": "Mini Experiment: photon energy versus threshold",
-        "description": "Tune the photon energy against the barrier height to see threshold behavior, like resonance that only flips spins at the matching frequency.",
-        "config": { "mode": "photoelectric" },
+        "title": "Mini Experiment: fermion versus boson filling",
+        "description": "Add particles to shared levels and watch fermions stack while bosons bunch.",
+        "config": {
+          "mode": "box"
+        },
         "sliders": [
-          { "key": "photonEnergy", "label": "Photon energy", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "eV" },
-          { "key": "barrierHeight", "label": "Barrier height", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "eV" }
+          {
+            "key": "n",
+            "label": "Level count",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          },
+          {
+            "key": "wellWidth",
+            "label": "Well width",
+            "min": 1,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": "nm"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Exchange Energy and Magnetism",
+      "paragraphs": [
+        "Two electrons may share space yet differ in spin symmetry, and the Coulomb bill depends on that choice through <strong>exchange energy</strong>. The triplet state with parallel spins keeps electrons spatially apart, trimming repulsion by an amount $J$, while the singlet squeezes them together and pays full price. Spin alignment thus buys electrostatic savings without any magnetic force involved.",
+        "Hund first rule exploits the discount: within a subshell, electrons spread across orbitals with <strong>parallel spins</strong> before pairing up. Carbon 1s²2s²2p² places its two p electrons in separate orbitals spinning alike, and nitrogen runs three across before oxygen starts pairing. The periodic table middle owes its magnetism to this spreading habit.",
+        "Iron, cobalt, and nickel scale the effect to crystals, where overlapping orbitals make parallel alignment cheapest across whole domains. Below the Curie point the discounts lock together and the metal becomes a permanent magnet. Every refrigerator note and hard drive is exchange energy made visible, spin symmetry converted into sticking power."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · singlet-triplet split",
+        "tex": "$$E_{singlet} - E_{triplet} = 2J$$",
+        "note": "Exchange splitting between antiparallel and parallel two-electron states, with J the exchange integral favoring aligned spins."
+      },
+      "figure": {
+        "caption": "Singlet and triplet two-electron states with their spatial distributions and the 2J energy gap between them."
+      },
+      "example": {
+        "title": "Carbon p electrons",
+        "problem": "Carbon is 1s²2s²2p². How do the two 2p electrons arrange, and what is the total p spin?",
+        "steps": [
+          "The p subshell offers three orbitals; Hund rule spreads first.",
+          "The two electrons take separate orbitals with parallel spins.",
+          "Each contributes $m_s = +1/2$, so total $S = 1$.",
+          "Pairing in one orbital would cost exchange energy."
+        ],
+        "result": "Separate orbitals, parallel spins, $S = 1$."
+      },
+      "checks": [
+        {
+          "question": "Hund rule: within a subshell electrons pair up or spread with parallel spins first?",
+          "answer": [
+            "spread",
+            "parallel"
+          ],
+          "placeholder": "Enter a keyword"
+        },
+        {
+          "question": "If J = 0.5 eV, what is the singlet-triplet gap 2J in eV?",
+          "answer": 1,
+          "placeholder": "Enter a number"
+        }
+      ]
+    },
+    {
+      "title": "Spin in Technology",
+      "paragraphs": [
+        "Hospital MRI listens to <strong>proton spins</strong> tipped by radio pulses inside tesla-scale magnets. Protons precess at the Larmor frequency $42.58$ MHz per tesla, so a 1.5 T scanner hums near $63.9$ MHz. Gradients tag each location with its own frequency, and the returning echoes assemble into images of soft tissue no X-ray can match.",
+        "Hard drives read bits with <strong>giant magnetoresistance</strong>, where electron spins scatter less when stack magnetizations align. Albert Fert and Peter Grünberg 1988 discovery shrank read heads to nanometres and won the 2007 Nobel Prize. Your music collection survives because spin-polarized currents feel magnetic history in every sector.",
+        "Quantum engineers now trap single spins in diamond and silicon as long-lived <strong>qubits</strong>, flipping them with microwaves and reading them optically. Coherence times stretch past seconds for nuclear spins, long enough for error correction to take hold. From diagnosis to storage to computing, the half quantum of spin keeps paying rent."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Larmor frequency",
+        "tex": "$$f = 42.58\\,B$$",
+        "note": "Proton precession frequency in MHz for field B in tesla; the resonance an MRI scanner must transmit and receive."
+      },
+      "figure": {
+        "caption": "Proton spins precessing about the MRI field, tipped by a radio pulse and emitting the echo that forms the image."
+      },
+      "example": {
+        "title": "Frequency at 1.5 tesla",
+        "problem": "Compute the proton Larmor frequency in a $1.5$ T MRI scanner.",
+        "steps": [
+          "Use $f = 42.58 \\times B$.",
+          "$f = 42.58 \\times 1.5 = 63.87$ MHz.",
+          "Scanner pulses arrive near $64$ MHz.",
+          "A 3 T machine doubles this to about $128$ MHz."
+        ],
+        "result": "$f = 63.87\\,\\text{MHz}$."
+      },
+      "checks": [
+        {
+          "question": "At 42.58 MHz per tesla, what is f in MHz at 2.0 T, to two decimals?",
+          "answer": 85.16,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which imaging method uses proton spin echoes: MRI or X-ray?",
+          "answer": [
+            "mri"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: field sets the frequency",
+        "description": "Raise the magnet field and watch the spin resonance frequency climb.",
+        "config": {
+          "mode": "photoelectric"
+        },
+        "sliders": [
+          {
+            "key": "photonEnergy",
+            "label": "Pulse energy",
+            "min": 0.1,
+            "max": 10,
+            "step": 0.1,
+            "value": 2,
+            "unit": "meV"
+          },
+          {
+            "key": "barrierHeight",
+            "label": "Field strength",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.1,
+            "value": 1.5,
+            "unit": "T"
+          }
         ]
       }
     }

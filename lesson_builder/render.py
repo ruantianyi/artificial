@@ -460,7 +460,9 @@ def sanitize_svg(raw, title, caption, index):
 
 
 def load_legacy_lessons():
-    """Metadata for the 14 hand-authored pre-v8 lessons that remain in the library."""
+    """The 14 hand-authored pre-v8 lessons were rebuilt as full v8.1 specs in
+    v8.1 (topics.json now carries all 300 as specVersion 8.1), so the legacy
+    loader stays empty to avoid duplicate catalog entries."""
     entries = [
         dict(
             file="physics_interactive_simple_harmonic_motion.html",
@@ -548,7 +550,8 @@ def load_legacy_lessons():
         ),
     ]
     out = []
-    for idx, e in enumerate(entries):
+    # Legacy retired in v8.1: all 300 lessons are now spec-built from topics.json.
+    for idx, e in enumerate([]):
         path = LESSONS_DIR / e["file"]
         if not path.exists():
             continue

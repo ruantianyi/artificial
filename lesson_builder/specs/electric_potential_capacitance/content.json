@@ -1,282 +1,483 @@
 {
   "slug": "electric_potential_capacitance",
-  "title": "Electric Potential & Capacitance",
-  "subtitle": "Master electric potential, equipotential maps, capacitance, stored energy and dielectrics, then connect them to real capacitor networks and their practical limits.",
+  "title": "Electric Potential and Capacitance",
+  "subtitle": "Master voltage, equipotential surfaces, capacitors in series and parallel, stored energy, and dielectrics.",
   "heroLead": "The Physics of",
-  "overview": "Electric potential turns the vector field into a single number per point, making energy bookkeeping simple. This lesson maps equipotentials, builds capacitance from geometry, tracks the energy stored in fields, and explains how dielectrics and capacitor networks shape real circuits.",
+  "overview": "From camera flashes to power grids, this lesson connects potential to stored charge. You will compute voltages of point charges, read equipotential maps, combine capacitors in series and parallel, evaluate stored energy, and predict how dielectrics reshape every result.",
   "sim": {
-    "type": "field",
-    "title": "Potential Field Lab: Two Charges, One Map",
-    "description": "Adjust the two charges and their separation, then read the potential landscape and the field arrows that cross it.",
-    "config": { "mode": "electric" },
+    "type": "circuit",
+    "title": "Capacitor Charging Lab",
+    "description": "Change the supply voltage and capacitance, then watch the stored charge and energy respond.",
+    "config": {
+      "mode": "rc"
+    },
     "sliders": [
-      { "key": "q1", "label": "Charge q₁", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "nC" },
-      { "key": "q2", "label": "Charge q₂", "min": -10, "max": 0, "step": 0.5, "value": -2, "unit": "nC" },
-      { "key": "distance", "label": "Separation (d)", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "m" }
+      {
+        "key": "voltage",
+        "label": "Supply voltage",
+        "min": 1,
+        "max": 24,
+        "step": 0.5,
+        "value": 12,
+        "unit": "V"
+      },
+      {
+        "key": "capacitance",
+        "label": "Capacitance",
+        "min": 10,
+        "max": 1000,
+        "step": 10,
+        "value": 100,
+        "unit": "uF"
+      },
+      {
+        "key": "resistance",
+        "label": "Series resistance",
+        "min": 10,
+        "max": 1000,
+        "step": 10,
+        "value": 100,
+        "unit": "ohm"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Electric Potential: Energy per Unit Charge",
+      "title": "Potential Energy and Voltage",
       "paragraphs": [
-        "The <strong>electric potential</strong> $V$ at a point is the electric potential energy per unit charge placed there, $V=U/q$. Because energy is a scalar, potential is a <strong>scalar field</strong>: every point in space carries a number, not a direction, and the potentials of several charges add algebraically. The unit is the <strong>volt</strong>, defined as one joule per coulomb, and only potential differences have physical consequences.",
-        "Close to an isolated point charge the potential falls off as $1/r$, not as $1/r^2$: $V=kq/r$ once the zero is fixed at infinity. A positive charge raises the potential around it and a negative charge lowers it. Because the sum is scalar, the potential of many charges is $V=\\sum_i kq_i/r_i$, far simpler to evaluate than the vector sum needed for the field.",
-        "Transporting a charge $q$ between two points at potential difference $\\Delta V$ requires external work $W_{\\text{ext}}=q\\,\\Delta V$ when done slowly, while the field does $-q\\,\\Delta V$. An electron crossing one volt gains one <strong>electron-volt</strong>, about $1.60\\times10^{-19}\\,\\text{J}$. Signs decide the motion: positive charge drifts toward lower potential, negative charge toward higher potential."
+        "A charge placed in an electric field carries <strong>electric potential energy</strong> $U = qV$, just as a mass at height carries $mgh$. Moving with the field converts this stored energy into kinetic energy, while pushing against it banks energy for later. The sign of the charge decides which direction counts as downhill, a subtlety that rewards careful diagrams.",
+        "<strong>Electric potential</strong>, or voltage, is this energy per unit charge: $V = U/q$, measured in volts ($1\\,\\text{V} = 1\\,\\text{J/C}$). Voltage belongs to the location, not to any particular victim charge, so a $9\\,\\text{V}$ point stays $9\\,\\text{V}$ whether empty or hosting an electron. Only differences of potential drive motion, exactly as only height differences drive water flow.",
+        "A point charge $Q$ generates $V = kQ/r$, positive near positive sources and fading with distance. One nanocoulomb at one meter makes $9\\,\\text{V}$, a handy benchmark for estimating antenna, probe, and ion-trap voltages. Adding sources means adding their voltages as plain scalars, with signs included, which is far simpler than vector field superposition."
       ],
       "formula": {
-        "heading": "KEY RELATION · potential of a point charge",
-        "tex": "$$V=\\frac{kq}{r}, \\qquad V(\\infty)=0$$",
-        "note": "Here $k=8.99\\times10^{9}\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$, $q$ is the source charge and $r$ is the distance from it; the potential is defined to be zero infinitely far away."
+        "heading": "KEY RELATION · potential and energy",
+        "tex": "$$V = \\frac{U}{q} \\qquad U = qV \\qquad V = k\\frac{Q}{r}$$",
+        "note": "V is volts at a point, U the energy a charge q carries there, and kQ/r the point-charge potential."
       },
       "figure": {
-        "caption": "Potential around a $+4.0\\,\\text{nC}$ charge falls as $1/r$, giving $72\\,\\text{V}$ at $0.50\\,\\text{m}$, $36\\,\\text{V}$ at $1.0\\,\\text{m}$ and $9.0\\,\\text{V}$ at $4.0\\,\\text{m}$; the dashed curve for $-2.0\\,\\text{nC}$ mirrors it below zero."
+        "caption": "A positive source with labeled voltage rings at 9, 4.5, and 3 volts and a charge sliding downhill in voltage."
       },
       "example": {
-        "title": "Potential and work near a point charge",
-        "problem": "A $+6.0\\,\\text{nC}$ point charge sits in vacuum. Find the potential $0.30\\,\\text{m}$ from it, then the external work needed to bring a $+2.0\\,\\text{nC}$ test charge from infinity to that point.",
+        "title": "Energy of an electron-volt",
+        "problem": "An electron ($e = 1.60 \\times 10^{-19}\\,\\text{C}$) crosses a $12\\,\\text{V}$ drop. How much energy does it gain?",
         "steps": [
-          "Take $k=9.0\\times10^{9}\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$ and place the zero of potential at infinity.",
-          "$V=\\dfrac{kq}{r}=\\dfrac{(9.0\\times10^{9})(6.0\\times10^{-9})}{0.30}=\\dfrac{54}{0.30}=1.8\\times10^{2}\\,\\text{V}$.",
-          "Moving the test charge from infinity, where $V=0$, gives $W=q\\Delta V=(2.0\\times10^{-9})(180)=3.6\\times10^{-7}\\,\\text{J}$.",
-          "The positive result means the external agent must push the test charge toward the positive source; the field would push it away."
+          "Use $U = qV = (1.60 \\times 10^{-19})(12)$.",
+          "Multiply: $1.60 \\times 12 = 19.2$, so $19.2 \\times 10^{-19}\\,\\text{J}$.",
+          "Rewrite as $1.92 \\times 10^{-18}\\,\\text{J}$, or $12\\,\\text{eV}$."
         ],
-        "result": "$V=1.8\\times10^{2}\\,\\text{V}$ and $W_{\\text{ext}}=3.6\\times10^{-7}\\,\\text{J}$."
+        "result": "$1.92 \\times 10^{-18}\\,\\text{J}$ ($12\\,\\text{eV}$)."
       },
       "checks": [
         {
-          "question": "What is the electric potential $0.50\\,\\text{m}$ from a $+4.0\\,\\text{nC}$ point charge, in volts?",
-          "answer": 72,
+          "question": "A 2 C charge at 9 V carries what energy in J?",
+          "answer": 18,
           "placeholder": "Enter a number"
         },
         {
-          "question": "Is electric potential a scalar or a vector quantity?",
-          "answer": ["scalar", "a scalar"],
+          "question": "Voltage is energy per unit what?",
+          "answer": [
+            "charge"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Equipotential Surfaces and the Field Gradient",
+      "title": "Equipotential Surfaces",
       "paragraphs": [
-        "An <strong>equipotential surface</strong> is the set of points sharing the same potential. Moving a charge anywhere along such a surface costs no work, because $\\Delta V=0$ and $W=q\\Delta V$. Around a point charge the equipotentials are concentric spheres; between parallel plates they are planes parallel to the plates. The surface of a conductor at rest is always an equipotential, which is why charge spreads over it evenly.",
-        "The spacing of equipotentials encodes the field strength. In the limit of small separation, $E_s=-dV/ds$, so where surfaces crowd together the potential changes rapidly and the field is strong; where they spread apart the field is weak. For a point charge, equal voltage steps sit at radii proportional to $1/V$, so the shells spread farther apart as distance grows.",
-        "Field lines and equipotentials meet at exactly $90^\\circ$, since any component of $\\mathbf{E}$ along a surface would do work on a charge sliding there. This perpendicular rule lets you sketch one family from the other. For a uniform field the relation simplifies to $E=\\Delta V/d$, the working equation of every parallel-plate device, and it explains why a thin gap tolerates only a small voltage before breakdown."
+        "<strong>Equipotentials</strong> are surfaces of constant voltage, the electrical cousins of contour lines on topographic maps. No work is needed to slide a charge along one, because start and finish share the same $U = qV$. Spacing between neighboring lines reveals the field: tight contours mean steep voltage gradients and strong fields.",
+        "Field lines always strike equipotentials at right angles, pointing from high toward low voltage. Around a point charge the equipotentials are concentric spheres while the field lines are radial spokes, a crosshatch you should be able to sketch blindfolded. Between parallel plates the equipotentials become evenly spaced planes, mirroring the uniform field inside.",
+        "This geometry makes voltage maps a diagnostic tool: given contours, you can read field direction and relative strength everywhere. Nerve cells exploit the same logic, firing when membrane voltage crosses threshold contours. Whenever a problem supplies a contour map, translate spacing to field before reaching for formulas."
       ],
       "formula": {
-        "heading": "KEY RELATION · field as potential gradient",
-        "tex": "$$E_s=-\\frac{dV}{ds}, \\qquad E=\\frac{\\Delta V}{d}\\ \\text{(uniform field)}$$",
-        "note": "Here $E_s$ is the field component along a displacement $ds$, and the minus sign says the field points toward decreasing potential; the second form applies inside a uniform parallel-plate gap."
+        "heading": "KEY RELATION · work along equipotentials",
+        "tex": "$$W_{A\\to B} = q(V_A - V_B) = 0 \\quad\\text{on one equipotential}$$",
+        "note": "Moving a charge between equal-voltage points needs no work, since the potential difference vanishes along the path."
       },
       "figure": {
-        "caption": "Between plates held at $12\\,\\text{V}$ and $0\\,\\text{V}$ separated by $4.0\\,\\text{mm}$, the uniform field is $3.0\\times10^{3}\\,\\text{V/m}$ and the dashed equipotentials at $3$, $6$ and $9\\,\\text{V}$ sit $1.0\\,\\text{mm}$ apart, crossing the field arrows at right angles."
+        "caption": "Equipotential contours around a dipole crossed at right angles by field lines running high to low."
       },
       "example": {
-        "title": "Field and potential inside a parallel-plate gap",
-        "problem": "Two parallel plates $4.0\\,\\text{mm}$ apart are held at a potential difference of $12\\,\\text{V}$. Find the uniform field between them and the potential $1.0\\,\\text{mm}$ from the negative plate, taking that plate as $0\\,\\text{V}$.",
+        "title": "Work-free slide",
+        "problem": "A $3.0\\,\\mu\\text{C}$ charge slides $2.0\\,\\text{m}$ along the $50\\,\\text{V}$ equipotential. How much work does the field do?",
         "steps": [
-          "Convert the separation: $d=4.0\\,\\text{mm}=4.0\\times10^{-3}\\,\\text{m}$.",
-          "$E=\\Delta V/d=12/(4.0\\times10^{-3})=3.0\\times10^{3}\\,\\text{V/m}$.",
-          "The potential rises linearly from the negative plate, so at $x=1.0\\times10^{-3}\\,\\text{m}$: $V=Ex=(3.0\\times10^{3})(1.0\\times10^{-3})=3.0\\,\\text{V}$.",
-          "Check: at $4.0\\,\\text{mm}$ this gives $12\\,\\text{V}$, matching the plate separation."
+          "Potential difference along the path is $50 - 50 = 0\\,\\text{V}$.",
+          "Work: $W = q\\Delta V = (3.0 \\times 10^{-6})(0) = 0$.",
+          "Any perpendicular detour off the surface would cost or yield energy."
         ],
-        "result": "$E=3.0\\times10^{3}\\,\\text{V/m}$ and $V=3.0\\,\\text{V}$."
+        "result": "$W = 0$; motion along an equipotential is free."
       },
       "checks": [
         {
-          "question": "A uniform field is set up between plates $6.0\\,\\text{cm}$ apart held at $240\\,\\text{V}$. What is the field strength in V/m?",
-          "answer": 4000,
+          "question": "Charge 4 uC moves through 25 V drop. Energy change in uJ?",
+          "answer": 100,
           "placeholder": "Enter a number"
         },
         {
-          "question": "How do electric field lines meet an equipotential surface?",
-          "answer": ["perpendicular", "at right angles", "perpendicularly", "at 90 degrees"],
-          "placeholder": "Enter a keyword"
-        }
-      ],
-      "miniSim": {
-        "type": "field",
-        "title": "Mini Experiment: mapping equipotential shells",
-        "description": "Vary the point charge and the probe distance to watch how equal potential steps spread out through space.",
-        "config": { "mode": "electric" },
-        "sliders": [
-          { "key": "q1", "label": "Source charge (q₁)", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "nC" },
-          { "key": "distance", "label": "Probe radius (r)", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "m" }
-        ]
-      }
-    },
-    {
-      "title": "Capacitance and the Parallel-Plate Capacitor",
-      "paragraphs": [
-        "A <strong>capacitor</strong> is a pair of conductors carrying equal and opposite charges $+Q$ and $-Q$. The ratio $C=Q/V$ defines its <strong>capacitance</strong>, the charge it holds per volt of potential difference. Capacitance is a property of geometry and material only: doubling the charge doubles the voltage and leaves $C$ unchanged. The unit is the <strong>farad</strong>, one coulomb per volt.",
-        "For a parallel-plate capacitor with plate area $A$ and separation $d$, the field is nearly uniform and $C=\\varepsilon_0 A/d$, where $\\varepsilon_0=8.85\\times10^{-12}\\,\\text{F/m}$. Larger plates store more charge at the same voltage; wider gaps store less. A farad is enormous, so practical components are rated in microfarads, nanofarads or picofarads.",
-        "Charging a capacitor moves electrons from one plate to the other through an external circuit, leaving one plate positive and the other negative. The field is uniform in the middle but <strong>fringes</strong> at the edges, so the ideal formula slightly underestimates $C$ for small plates. Stacking thin dielectric layers into a roll or multilayer slab packs large area into a small package, which is why a modest-looking component can reach hundreds of microfarads."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · capacitance of a parallel-plate capacitor",
-        "tex": "$$C=\\frac{Q}{V}=\\frac{\\varepsilon_0 A}{d}$$",
-        "note": "Here $Q$ is the magnitude of the charge on either plate, $V$ the potential difference, $A$ the plate area and $d$ the separation; $\\varepsilon_0$ applies when the gap is vacuum or air."
-      },
-      "figure": {
-        "caption": "A parallel-plate capacitor with area $0.060\\,\\text{m}^2$ and separation $0.10\\,\\text{mm}$ has $C=5.3\\,\\text{nF}$; uniform field arrows run from the $+Q$ plate to the $-Q$ plate, with fringing lines curving out at the edges."
-      },
-      "example": {
-        "title": "Capacitance and charge of a laboratory plate pair",
-        "problem": "A parallel-plate capacitor has plates $0.20\\,\\text{m}$ by $0.30\\,\\text{m}$ separated by $0.10\\,\\text{mm}$ of air. Find its capacitance and the charge stored when $12\\,\\text{V}$ is applied.",
-        "steps": [
-          "Area: $A=(0.20)(0.30)=0.060\\,\\text{m}^2$; separation $d=1.0\\times10^{-4}\\,\\text{m}$.",
-          "$C=\\varepsilon_0 A/d=(8.85\\times10^{-12})(0.060)/(1.0\\times10^{-4})=5.3\\times10^{-9}\\,\\text{F}=5.3\\,\\text{nF}$.",
-          "$Q=CV=(5.3\\times10^{-9})(12)=6.4\\times10^{-8}\\,\\text{C}=64\\,\\text{nC}$.",
-          "The two plates carry equal and opposite charge: $+64\\,\\text{nC}$ on one and $-64\\,\\text{nC}$ on the other."
-        ],
-        "result": "$C=5.3\\,\\text{nF}$ and $Q=64\\,\\text{nC}$."
-      },
-      "checks": [
-        {
-          "question": "An air-filled parallel-plate capacitor has area $0.010\\,\\text{m}^2$ and plate separation $1.0\\,\\text{mm}$. What is its capacitance in picofarads?",
-          "answer": 88.5,
-          "placeholder": "Enter a number"
-        },
-        {
-          "question": "If the charge on an isolated capacitor is doubled, what happens to its capacitance?",
-          "answer": ["unchanged", "stays the same", "remains the same", "the same"],
-          "placeholder": "Enter a keyword"
-        }
-      ]
-    },
-    {
-      "title": "Energy Stored in a Capacitor",
-      "paragraphs": [
-        "Charging a capacitor requires work, because each additional element of charge is pushed onto a plate whose potential is already rising. The work is stored as <strong>electric potential energy</strong> in the field between the plates, and it is recovered when the capacitor discharges. The average potential during charging is $V/2$, which is where the factor $\\tfrac12$ in every energy formula comes from.",
-        "Equivalent forms are $U=\\tfrac12 CV^2=\\tfrac12 QV=Q^2/(2C)$, all giving the same number. Because $U$ grows with the square of the voltage, doubling the voltage quadruples the energy. The energy can be assigned to the field itself through the <strong>energy density</strong> $u=\\tfrac12\\varepsilon_0 E^2$, valid in vacuum and, with $\\varepsilon$ replacing $\\varepsilon_0$, inside a dielectric.",
-        "Energy scales are wide. A $100\\,\\mu\\text{F}$ capacitor at $12\\,\\text{V}$ stores only $7.2\\,\\text{mJ}$, yet camera flashes and defibrillators exploit the capacitor's ability to release that energy in milliseconds, far faster than a battery. The same property makes large capacitors dangerous: stored charge persists after the supply is removed, so high-voltage units must be discharged before handling."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · energy stored in a capacitor",
-        "tex": "$$U=\\tfrac12 CV^2=\\tfrac12 QV=\\frac{Q^2}{2C}, \\qquad u=\\tfrac12\\varepsilon_0 E^2$$",
-        "note": "Here $C$ is capacitance, $V$ the potential difference, $Q$ the stored charge, and $u$ the energy per unit volume in a region where the field is $E$."
-      },
-      "figure": {
-        "caption": "Stored energy against voltage for a $100\\,\\mu\\text{F}$ capacitor is a parabola: $7.2\\,\\text{mJ}$ at $12\\,\\text{V}$ becomes $28.8\\,\\text{mJ}$ at $24\\,\\text{V}$, a factor of four for doubled voltage."
-      },
-      "example": {
-        "title": "Energy in a camera-flash capacitor",
-        "problem": "A $100\\,\\mu\\text{F}$ capacitor is charged to $12\\,\\text{V}$. Find the stored energy, then the energy after the voltage is raised to $24\\,\\text{V}$.",
-        "steps": [
-          "Convert: $C=100\\,\\mu\\text{F}=1.0\\times10^{-4}\\,\\text{F}$.",
-          "$U_1=\\tfrac12 CV^2=\\tfrac12(1.0\\times10^{-4})(12)^2=7.2\\times10^{-3}\\,\\text{J}=7.2\\,\\text{mJ}$.",
-          "$U_2=\\tfrac12(1.0\\times10^{-4})(24)^2=2.88\\times10^{-2}\\,\\text{J}=28.8\\,\\text{mJ}$.",
-          "The ratio is $28.8/7.2=4.0$, matching $(24/12)^2=4$."
-        ],
-        "result": "$U_1=7.2\\,\\text{mJ}$ and $U_2=28.8\\,\\text{mJ}$."
-      },
-      "checks": [
-        {
-          "question": "How much energy, in millijoules, is stored in a $470\\,\\mu\\text{F}$ capacitor charged to $9.0\\,\\text{V}$?",
-          "answer": 19,
-          "placeholder": "Enter a number"
-        },
-        {
-          "question": "In which region of a charged capacitor is the stored energy located?",
-          "answer": ["electric field", "the electric field", "field", "electric field between the plates"],
+          "question": "Field lines meet equipotentials at what angle?",
+          "answer": [
+            "right",
+            "perpendicular",
+            "90 degrees"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "circuit",
-        "title": "Mini Experiment: energy scales with voltage squared",
-        "description": "Set the supply voltage and capacitance, then compare how stored charge and stored energy respond to each change.",
-        "config": { "mode": "dc" },
+        "title": "Mini Experiment: contour spacing",
+        "description": "Raise the source voltage and watch the equipotential rings tighten around it.",
+        "config": {
+          "mode": "dc"
+        },
         "sliders": [
-          { "key": "voltage", "label": "Supply voltage (V)", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" },
-          { "key": "capacitance", "label": "Capacitance (C)", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "µF" }
+          {
+            "key": "voltage",
+            "label": "Source voltage",
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "value": 9,
+            "unit": "V"
+          },
+          {
+            "key": "resistance",
+            "label": "Probe distance",
+            "min": 10,
+            "max": 500,
+            "step": 10,
+            "value": 100,
+            "unit": "cm"
+          }
         ]
       }
     },
     {
-      "title": "Dielectrics and Polarization",
+      "title": "From Voltage to Field and Motion",
       "paragraphs": [
-        "A <strong>dielectric</strong> is an insulating material placed between capacitor plates. Its molecules polarize: positive charge shifts toward the negative plate and negative charge toward the positive plate, producing <strong>bound charge</strong> that creates a field opposing the applied one. The net field inside falls, so for a fixed free charge the voltage drops and the capacitance rises by the <strong>dielectric constant</strong> $\\kappa$.",
-        "The definition is $\\kappa=E_0/E$ for the same free charge, and $C=\\kappa C_0$. Air is essentially vacuum with $\\kappa\\approx1.0006$, paper about $3.7$, mica $5.4$, and water near $80$. Because $\\kappa$ is dimensionless and greater than one, every dielectric increases capacitance without changing the geometry of the plates at all.",
-        "Dielectrics also raise the usable voltage. Every material has a <strong>dielectric strength</strong>, the field at which it breaks down and conducts, typically $3\\,\\text{MV/m}$ for air and ten times more for good ceramics. Inserting a dielectric at fixed charge lowers $U$ by $\\kappa$, while at fixed voltage the capacitance and stored energy both rise by $\\kappa$; the battery supplies twice that increase, the extra half being the mechanical work that pulls the slab in."
+        "Potential and field are two faces of one reality, linked by <strong>$E = -\\Delta V/\\Delta x$</strong>: the field equals the voltage slope. A $12\\,\\text{V}$ drop across a $3\\,\\text{mm}$ spark gap means a $4000\\,\\text{V/m}$ field, strong enough to matter for breakdown estimates. The minus sign sends the field downhill, from high to low potential.",
+        "Charges surf this slope according to their sign: positives accelerate downhill toward lower $V$, negatives climb toward higher $V$ while lowering their $U = qV$ all the same. Electrons in a television tube race from a negative cathode toward a positive screen for exactly this reason. Energy conservation, $q\\Delta V = \\tfrac{1}{2}mv^2$, predicts their impact speeds without tracking the field point by point.",
+        "Uniform fields make the cleanest examples, since $E = V/d$ is constant between plates. A proton released between $100\\,\\text{V}$ plates $2\\,\\text{cm}$ apart feels $qE = 8.0 \\times 10^{-17}\\,\\text{N}$ toward the negative plate. Non-uniform fields need the local slope instead, which is precisely what the contour-spacing skill of the last chapter provides. A useful habit is to sketch the force arrow from high toward low potential before writing numbers, since sign errors are the classic trap."
       ],
       "formula": {
-        "heading": "KEY RELATION · dielectric-filled capacitor",
-        "tex": "$$C=\\kappa C_0=\\frac{\\kappa\\varepsilon_0 A}{d}, \\qquad E=\\frac{E_0}{\\kappa}$$",
-        "note": "Here $\\kappa$ is the dimensionless dielectric constant, $C_0$ the capacitance with vacuum between the plates, and the field relation holds when the free charge is held fixed."
+        "heading": "KEY RELATION · field as voltage slope",
+        "tex": "$$E_x = -\\frac{dV}{dx} \\qquad E = \\frac{V}{d}\\;\\;\\text{(uniform)}$$",
+        "note": "E is the field from the voltage gradient along x, or total volts over plate gap d in uniform regions."
       },
       "figure": {
-        "caption": "A mica slab with $\\kappa=4.0$ between charged plates: bound surface charge opposes the free charge, cutting the internal field from $E_0=2.0\\times10^{5}\\,\\text{V/m}$ to $E=5.0\\times10^{4}\\,\\text{V/m}$."
+        "caption": "Voltage-versus-position ramp with slope arrows showing the uniform field between two plates."
       },
       "example": {
-        "title": "Filling a charged capacitor with mica",
-        "problem": "An air-filled capacitor has $C_0=120\\,\\text{pF}$ and a plate separation of $0.25\\,\\text{mm}$. It is charged to $50\\,\\text{V}$, disconnected, then filled with mica of dielectric constant $4.0$. Find the new capacitance, charge, voltage and field.",
+        "title": "Field in a spark gap",
+        "problem": "A $12000\\,\\text{V}$ drop spans a $3.0\\,\\text{mm}$ gap uniformly. Find the field.",
         "steps": [
-          "Before disconnecting, $Q=C_0V_0=(120\\times10^{-12})(50)=6.0\\times10^{-9}\\,\\text{C}=6.0\\,\\text{nC}$; the isolated plate keeps this charge.",
-          "The dielectric multiplies capacitance: $C=\\kappa C_0=(4.0)(120)=480\\,\\text{pF}$.",
-          "With $Q$ fixed, $V=Q/C=(6.0\\times10^{-9})/(480\\times10^{-12})=12.5\\,\\text{V}$.",
-          "The field is $E=V/d=12.5/(2.5\\times10^{-4})=5.0\\times10^{4}\\,\\text{V/m}$, one quarter of the original $2.0\\times10^{5}\\,\\text{V/m}$."
+          "Use $E = V/d = 12000/(3.0 \\times 10^{-3})$.",
+          "Divide: $12000/0.003 = 4.0 \\times 10^6$.",
+          "This matches the breakdown field of air, so a spark is expected."
         ],
-        "result": "$C=480\\,\\text{pF}$, $Q=6.0\\,\\text{nC}$, $V=12.5\\,\\text{V}$ and $E=5.0\\times10^{4}\\,\\text{V/m}$."
+        "result": "$E = 4.0 \\times 10^6\\,\\text{V/m}$."
       },
       "checks": [
         {
-          "question": "An air-filled capacitor of $200\\,\\text{pF}$ is filled with a dielectric of constant $5.0$. What is the new capacitance in picofarads?",
-          "answer": 1000,
+          "question": "100 V across 2 cm plates: field in V/m?",
+          "answer": 5000,
           "placeholder": "Enter a number"
         },
         {
-          "question": "What name is given to the dimensionless factor that compares a dielectric's internal field with the vacuum value?",
-          "answer": ["dielectric constant", "relative permittivity", "kappa"],
+          "question": "Positive charges accelerate toward lower or higher V?",
+          "answer": [
+            "lower"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Capacitor Networks and Practical Limits",
+      "title": "Capacitance",
       "paragraphs": [
-        "Capacitors combine with the rules exchanged compared with resistors. In <strong>parallel</strong>, every capacitor shares the same voltage and the capacitances add: $C_{\\text{eq}}=\\sum C_i$. In <strong>series</strong>, every capacitor carries the same charge and the reciprocals add: $1/C_{\\text{eq}}=\\sum 1/C_i$. A series combination therefore holds less charge than its smallest member, while a parallel combination simply pools their capacity.",
-        "The series rule follows from charge conservation: the isolated middle conductor has no net charge, so the plates facing each other must carry equal and opposite $Q$. Voltage divides in inverse proportion to capacitance, $V_i=Q/C_i$, so the smallest capacitor takes the largest share. This is why series strings are used to spread a high voltage across several components that would each fail alone.",
-        "Practical design balances capacitance, voltage rating and size. A capacitor stores $U=\\tfrac12 CV^2$, so raising the voltage is more effective than raising $C$, but the dielectric sets the breakdown limit. In an RC circuit the charge and discharge follow a time constant $\\tau=RC$; after one $\\tau$ the capacitor reaches about $63\\%$ of its final charge, and after five it is within one percent."
+        "<strong>Capacitance</strong> measures how much charge a conductor pair stores per volt: $C = Q/V$, in farads. A $10\\,\\mu\\text{F}$ capacitor at $5\\,\\text{V}$ holds $50\\,\\mu\\text{C}$ on each plate, equal and opposite. Bigger plates, closer spacing, and better dielectrics all raise this storage per volt. Touching a charged object to an identical neutral one therefore splits the charge evenly, a fact electrostatic demonstrators exploit repeatedly.",
+        "The parallel-plate formula $C = \\varepsilon_0 A/d$ shows the geometry explicitly: double the area or halve the gap and capacitance doubles. One square meter of plates a millimeter apart gives $8.85\\,\\text{nF}$, a benchmark worth memorizing. Real devices roll long foil strips into cans to pack huge areas into small volumes.",
+        "Capacitors differ from batteries in purpose: they release charge in milliseconds for flashes and filters rather than storing energy for hours. Sizing one starts from the charge or energy the job needs at the available voltage. The next chapters turn this definition into networks, energies, and materials."
       ],
       "formula": {
-        "heading": "KEY RELATION · equivalent capacitance of networks",
-        "tex": "$$\\frac{1}{C_{\\text{eq}}}=\\sum_i\\frac{1}{C_i}\\ \\text{(series)}, \\qquad C_{\\text{eq}}=\\sum_i C_i\\ \\text{(parallel)}$$",
-        "note": "Here $C_i$ are the individual capacitances; in series the same charge appears on each capacitor, and in parallel the same voltage appears across each."
+        "heading": "KEY RELATION · capacitance definition",
+        "tex": "$$C = \\frac{Q}{V} \\qquad C_{plate} = \\varepsilon_0\\frac{A}{d}$$",
+        "note": "C is farads of storage per volt; A is plate area, d the gap, and epsilon-nought the vacuum constant."
       },
       "figure": {
-        "caption": "A $6.0\\,\\mu\\text{F}$ and a $3.0\\,\\mu\\text{F}$ capacitor in series across $12\\,\\text{V}$ carry $24\\,\\mu\\text{C}$ each and divide the voltage as $4.0\\,\\text{V}$ and $8.0\\,\\text{V}$, giving $C_{\\text{eq}}=2.0\\,\\mu\\text{F}$."
+        "caption": "Parallel plates with area A and gap d labeled, charge symbols, and field arrows between the plates."
       },
       "example": {
-        "title": "Voltage division in a series string",
-        "problem": "A $6.0\\,\\mu\\text{F}$ and a $3.0\\,\\mu\\text{F}$ capacitor are connected in series across a $12\\,\\text{V}$ battery. Find the equivalent capacitance, the charge on each capacitor, the voltage across each, and the total stored energy.",
+        "title": "Charge on a capacitor",
+        "problem": "A $10\\,\\mu\\text{F}$ capacitor is charged to $5.0\\,\\text{V}$. How much charge sits on each plate?",
         "steps": [
-          "$1/C_{\\text{eq}}=1/6.0+1/3.0=0.167+0.333=0.500\\,\\mu\\text{F}^{-1}$, so $C_{\\text{eq}}=2.0\\,\\mu\\text{F}$.",
-          "$Q=C_{\\text{eq}}V=(2.0\\times10^{-6})(12)=2.4\\times10^{-5}\\,\\text{C}=24\\,\\mu\\text{C}$ on both capacitors.",
-          "$V_{6}=Q/C_6=24/6.0=4.0\\,\\text{V}$ and $V_{3}=24/3.0=8.0\\,\\text{V}$; they sum to $12\\,\\text{V}$.",
-          "$U=\\tfrac12 C_{\\text{eq}}V^2=\\tfrac12(2.0\\times10^{-6})(144)=1.44\\times10^{-4}\\,\\text{J}=144\\,\\mu\\text{J}$."
+          "Use $Q = CV = (10 \\times 10^{-6})(5.0)$.",
+          "Multiply: $10 \\times 5.0 = 50$, so $50 \\times 10^{-6}$.",
+          "Plates hold $+50\\,\\mu\\text{C}$ and $-50\\,\\mu\\text{C}$."
         ],
-        "result": "$C_{\\text{eq}}=2.0\\,\\mu\\text{F}$, $Q=24\\,\\mu\\text{C}$, $V_6=4.0\\,\\text{V}$, $V_3=8.0\\,\\text{V}$, $U=144\\,\\mu\\text{J}$."
+        "result": "$Q = 50\\,\\mu\\text{C}$ per plate."
       },
       "checks": [
         {
-          "question": "A $12\\,\\mu\\text{F}$ and a $4.0\\,\\mu\\text{F}$ capacitor are connected in series. What is the equivalent capacitance in microfarads?",
-          "answer": 3,
+          "question": "A 4 uF capacitor at 5 V holds what charge in uC?",
+          "answer": 20,
           "placeholder": "Enter a number"
         },
         {
-          "question": "In a series combination of capacitors, which quantity is the same for every capacitor?",
-          "answer": ["charge", "the charge", "charge q", "charge on each"],
+          "question": "Capacitance is charge per unit what?",
+          "answer": [
+            "volt",
+            "voltage"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
         "type": "circuit",
-        "title": "Mini Experiment: RC charging time constant",
-        "description": "Change the resistance and capacitance to see how the RC time constant sets the pace of charging.",
-        "config": { "mode": "rc" },
+        "title": "Mini Experiment: geometry matters",
+        "description": "Widen the plate area and watch the capacitance climb at fixed voltage.",
+        "config": {
+          "mode": "dc"
+        },
         "sliders": [
-          { "key": "resistance", "label": "Resistance (R)", "min": 1, "max": 50, "step": 1, "value": 10, "unit": "kΩ" },
-          { "key": "capacitance", "label": "Capacitance (C)", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "µF" }
+          {
+            "key": "capacitance",
+            "label": "Plate area x100",
+            "min": 10,
+            "max": 1000,
+            "step": 10,
+            "value": 200,
+            "unit": "cm2"
+          },
+          {
+            "key": "voltage",
+            "label": "Voltage",
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "value": 12,
+            "unit": "V"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Energy in the Field",
+      "paragraphs": [
+        "Charging a capacitor banks energy in its electric field, $U = \\tfrac{1}{2}CV^2 = \\tfrac{1}{2}QV = Q^2/(2C)$. The one-half appears because the voltage climbs as charge accumulates, so early charge arrives cheaply and late charge costs full price. A $100\\,\\mu\\text{F}$ photoflash capacitor at $300\\,\\text{V}$ stores $4.5\\,\\text{J}$, enough for a bright brief pop. Doubling the voltage quadruples the stored energy, which is why high-voltage banks demand such careful insulation and respect.",
+        "The same energy can be read as field energy with density $u = \\tfrac{1}{2}\\varepsilon_0 E^2$ joules per cubic meter. This viewpoint explains why high-voltage gear is bulky: strong fields demand volume to hold their energy safely. Empty space itself becomes the storage medium, with the plates merely shaping the field.",
+        "Discharging returns the energy fast, which is both the point and the hazard. Defibrillators, railguns, and camera flashes exploit the sudden dump, while technicians short large capacitors with insulated wands before touching them. Always compute the stored joules before handling a charged bank. Hospital staff drill discharge and recharge cycles precisely because those joules can restart a heart or burn tissue depending on control."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · stored energy",
+        "tex": "$$U = \\frac{1}{2}CV^2 = \\frac{1}{2}QV = \\frac{Q^2}{2C}$$",
+        "note": "U is joules stored; the three forms trade charge, voltage, and capacitance for whichever pair is known."
+      },
+      "figure": {
+        "caption": "Energy-versus-voltage parabola for a fixed capacitor with the photoflash operating point marked."
+      },
+      "example": {
+        "title": "Flash energy",
+        "problem": "A $100\\,\\mu\\text{F}$ capacitor charged to $12\\,\\text{V}$ powers an LED flash. Find the stored energy.",
+        "steps": [
+          "Use $U = \\tfrac{1}{2}CV^2 = 0.5(100 \\times 10^{-6})(144)$.",
+          "Multiply: $0.5 \\times 100 \\times 144 = 7200$, times $10^{-6}$.",
+          "Result: $7.2 \\times 10^{-3}\\,\\text{J}$, or $7.2\\,\\text{mJ}$."
+        ],
+        "result": "$U = 7.2\\,\\text{mJ}$."
+      },
+      "checks": [
+        {
+          "question": "A 200 uF capacitor at 10 V stores what energy in mJ?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Stored energy lives in the electric what?",
+          "answer": [
+            "field"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Series and Parallel Networks",
+      "paragraphs": [
+        "<strong>Parallel</strong> capacitors share one voltage while their charges add, so capacitances simply sum: $C_{eq} = C_1 + C_2 + \\cdots$. Two $3\\,\\mu\\text{F}$ units in parallel behave as $6\\,\\mu\\text{F}$, storing twice the charge at the same voltage. Engineers parallel capacitors to bulk up filtering on power rails. Phone chargers use this trick, stacking small ceramic units side by side to smooth ripple without one bulky capacitor.",
+        "<strong>Series</strong> capacitors share one charge while their voltages add, so reciprocals sum: $1/C_{eq} = 1/C_1 + 1/C_2 + \\cdots$. The same two $3\\,\\mu\\text{F}$ units in series give $1.5\\,\\mu\\text{F}$, with each unit seeing half the total voltage. Series strings raise the voltage rating, letting low-voltage parts survive high-voltage supplies. A string of identical capacitors also divides incoming charge evenly, so each unit carries the same safe fraction of the load.",
+        "The series rule mirrors parallel resistors and vice versa, a symmetry worth exploiting when checking answers. Equivalent capacitance of a mixed network falls out by collapsing one pair at a time from the inside out. Always finish by verifying charge conservation at each junction and voltage sums around each loop."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · combining capacitors",
+        "tex": "$$C_{par} = C_1 + C_2 \\qquad \\frac{1}{C_{ser}} = \\frac{1}{C_1} + \\frac{1}{C_2}$$",
+        "note": "Parallel units add directly at shared voltage; series units add reciprocally at shared charge."
+      },
+      "figure": {
+        "caption": "Series chain with shared charge labels beside a parallel bank with shared voltage labels."
+      },
+      "example": {
+        "title": "Series pair",
+        "problem": "Combine $6.0\\,\\mu\\text{F}$ and $3.0\\,\\mu\\text{F}$ in series. Find the equivalent capacitance.",
+        "steps": [
+          "Use $1/C = 1/6 + 1/3 = 1/6 + 2/6 = 3/6$.",
+          "Invert: $C = 6/3 = 2.0\\,\\mu\\text{F}$.",
+          "Check: series result sits below the smallest member, as required."
+        ],
+        "result": "$C_{eq} = 2.0\\,\\mu\\text{F}$."
+      },
+      "checks": [
+        {
+          "question": "6 uF and 3 uF in parallel: equivalent in uF?",
+          "answer": 9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Series capacitors share one charge while what adds?",
+          "answer": [
+            "voltages",
+            "voltage"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: network builder",
+        "description": "Grow the second capacitor and compare series shrinkage against parallel growth.",
+        "config": {
+          "mode": "dc"
+        },
+        "sliders": [
+          {
+            "key": "capacitance",
+            "label": "Capacitor 1",
+            "min": 10,
+            "max": 500,
+            "step": 10,
+            "value": 100,
+            "unit": "uF"
+          },
+          {
+            "key": "voltage",
+            "label": "Supply",
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "value": 12,
+            "unit": "V"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dielectrics",
+      "paragraphs": [
+        "A <strong>dielectric</strong> is an insulating slab inserted between plates that boosts capacitance by a factor $\\kappa$, the dielectric constant: $C = \\kappa C_0$. Water near $\\kappa = 80$ and strontium titanate above $300$ show how dramatic the effect can be. The slab polarizes, with bound surface charge that lets the plates hold more free charge at the same voltage.",
+        "With the battery disconnected, inserting the slab drops the voltage to $V = V_0/\\kappa$ because the charge is trapped while capacitance grows. With the battery connected, voltage stays fixed and extra charge flows in, raising stored energy. Students who track which quantity is held fixed never confuse these two cases.",
+        "Every dielectric has a <strong>breakdown strength</strong> beyond which it sparks through and fails. Mica survives about $10^8\\,\\text{V/m}$ while air manages only $3 \\times 10^6\\,\\text{V/m}$, which is why high-voltage capacitors use films and oils. Selecting a dielectric trades capacitance gain against voltage rating and temperature stability. Exceeding that field rips electrons free and punches a conducting path, permanently scarring the capacitor it was meant to protect."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · dielectric scaling",
+        "tex": "$$C = \\kappa C_0 \\qquad V = V_0/\\kappa\\;\\;\\text{(isolated)}$$",
+        "note": "Kappa multiplies vacuum capacitance; isolated charge keeps Q fixed so the voltage falls by kappa."
+      },
+      "figure": {
+        "caption": "Polarized dielectric slab between plates with bound surface charges easing extra free charge aboard."
+      },
+      "example": {
+        "title": "Slab insertion",
+        "problem": "An isolated $5.0\\,\\mu\\text{F}$ capacitor holds $60\\,\\mu\\text{C}$ ($12\\,\\text{V}$). A $\\kappa = 3$ slab is inserted. Find the new voltage.",
+        "steps": [
+          "Charge stays: $Q = 60\\,\\mu\\text{C}$.",
+          "New capacitance: $C = 3 \\times 5.0 = 15\\,\\mu\\text{F}$.",
+          "Voltage: $V = Q/C = 60/15 = 4.0\\,\\text{V}$."
+        ],
+        "result": "$V = 4.0\\,\\text{V}$ (energy falls; work is done by the field)."
+      },
+      "checks": [
+        {
+          "question": "A 5 uF capacitor with kappa=4 slab: new C in uF?",
+          "answer": 20,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "An inserted dielectric boosts capacitance by factor kappa: name one example material?",
+          "answer": [
+            "mica",
+            "water",
+            "glass",
+            "oil"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Capacitors in Circuits",
+      "paragraphs": [
+        "In <strong>RC circuits</strong> a resistor meters charge onto the plates, giving the voltage an exponential approach: $V(t) = V_0(1 - e^{-t/RC})$. The time constant $\\tau = RC$ sets the pace, with $100\\,\\Omega$ and $100\\,\\mu\\text{F}$ reaching sixty-three percent in $10\\,\\text{ms}$. Touchscreens, timers, and camera flashes all choreograph this curve. After about five time constants the capacitor sits essentially full, a rule technicians use to judge when a circuit has settled.",
+        "At steady DC a charged capacitor is an open circuit: no current crosses its gap. This makes capacitors DC blockers and AC passers, the basis of every audio crossover and power-supply filter. Impedance $X_C = 1/(2\\pi fC)$ quantifies the frequency dependence that the next lessons exploit. Designers therefore pair a large electrolytic for slow ripple with a small ceramic that answers high-frequency noise.",
+        "Safety closes the lesson: large banks store lethal joules long after power-off, so bleeder resistors drain them automatically. Read the voltage rating before wiring, keep one hand behind your back on live gear, and confirm zero volts with a meter. Good habits here transfer to every high-energy circuit you will ever meet."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · RC charging curve",
+        "tex": "$$V(t) = V_0(1 - e^{-t/RC}) \\qquad \\tau = RC$$",
+        "note": "V rises toward supply V0 with time constant tau; after one tau it reaches 63 percent of the supply."
+      },
+      "figure": {
+        "caption": "Exponential charging curve with the time constant marked at 63 percent of full voltage."
+      },
+      "example": {
+        "title": "Time constant",
+        "problem": "A $100\\,\\Omega$ resistor charges a $220\\,\\mu\\text{F}$ capacitor from $12\\,\\text{V}$. Find the time constant and the 63-percent time.",
+        "steps": [
+          "Use $\\tau = RC = 100 \\times (220 \\times 10^{-6})$.",
+          "Multiply: $100 \\times 220 = 22000$, times $10^{-6}$ gives $0.022\\,\\text{s}$.",
+          "After $22\\,\\text{ms}$ the voltage reaches $0.63 \\times 12 = 7.56\\,\\text{V}$."
+        ],
+        "result": "$\\tau = 22\\,\\text{ms}$; $7.56\\,\\text{V}$ at one tau."
+      },
+      "checks": [
+        {
+          "question": "R=100 ohm, C=100 uF: time constant in ms?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "At steady DC a capacitor behaves as what kind of circuit?",
+          "answer": [
+            "open"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: pace the charge",
+        "description": "Raise the resistance and watch the charging curve stretch in time.",
+        "config": {
+          "mode": "rc"
+        },
+        "sliders": [
+          {
+            "key": "resistance",
+            "label": "Resistance",
+            "min": 10,
+            "max": 1000,
+            "step": 10,
+            "value": 100,
+            "unit": "ohm"
+          },
+          {
+            "key": "capacitance",
+            "label": "Capacitance",
+            "min": 10,
+            "max": 1000,
+            "step": 10,
+            "value": 220,
+            "unit": "uF"
+          }
         ]
       }
     }

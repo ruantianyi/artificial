@@ -1,222 +1,482 @@
 {
   "slug": "binary_star_systems",
   "title": "Binary Star Systems",
-  "subtitle": "Orbit a pair of stars about their common centre of mass, weigh them with Kepler's law, and read their masses from radial velocities and eclipse light curves.",
-  "heroLead": "The Physics of",
-  "overview": "Binary stars turn gravity into a measurable clock. This lesson derives the two-body orbit, introduces reduced mass, applies Kepler's third law to total masses, and shows how radial velocities and eclipse light curves yield the individual stellar masses astronomers need to test stellar structure.",
+  "subtitle": "Master two-body orbits, weigh stars with Kepler laws, and read eclipses and Doppler curves like a stellar astronomer.",
+  "heroLead": "The Gravity of",
+  "overview": "From the reduced-mass trick to chirping black holes, this lesson turns binary orbits into stellar weigh stations. You will apply Kepler third law, decode light curves and radial velocities, and follow mass transfer to gravitational-wave mergers.",
   "sim": {
     "type": "orbit",
-    "title": "Barycentre Lab: the relative orbit of two stars",
-    "description": "Change the separation, eccentricity and total mass of a scaled pair (1 M☉ = 3.33×10⁵ M⊕) and watch the relative orbit's period and speed respond.",
-    "config": { "mode": "orbit" },
+    "title": "Binary Orbit Lab: Weigh the Stars",
+    "description": "Adjust the stellar masses and eccentricity, then watch the two orbits and period respond.",
+    "config": {
+      "mode": "orbit"
+    },
     "sliders": [
-      { "key": "altitude", "label": "Separation (a)", "min": 5000000, "max": 100000000, "step": 5000000, "value": 20000000, "unit": "km" },
-      { "key": "eccentricity", "label": "Eccentricity (e)", "min": 0, "max": 0.8, "step": 0.05, "value": 0.2, "unit": "" },
-      { "key": "centralMass", "label": "Total mass (m₁ + m₂)", "min": 200000, "max": 1000000, "step": 20000, "value": 400000, "unit": "M⊕" }
+      {
+        "key": "centralMass",
+        "label": "Primary mass",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.1,
+        "value": 2,
+        "unit": "Msun"
+      },
+      {
+        "key": "eccentricity",
+        "label": "Eccentricity",
+        "min": 0,
+        "max": 0.8,
+        "step": 0.05,
+        "value": 0.3,
+        "unit": ""
+      },
+      {
+        "key": "speedFactor",
+        "label": "Orbit speed",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.1,
+        "value": 1,
+        "unit": "x"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Two Stars Around One Barycentre",
+      "title": "The Two-Body Problem",
       "paragraphs": [
-        "A binary star system contains two stars bound by their mutual gravity. Contrary to the familiar picture of a small body circling a fixed star, both stars orbit the <strong>centre of mass</strong>, or barycentre, of the pair. The two orbits share the same period and have the same shape in the sense that each is an ellipse with the barycentre at one focus. For the Sun and Jupiter the barycentre lies just outside the Sun's surface; for comparable stars it can sit in empty space between them.",
-        "The barycentre divides the separation in inverse proportion to mass. If the stars are separated by $a$ and have masses $m_1$ and $m_2$, then $m_1r_1=m_2r_2$ and $r_1=a\\,m_2/(m_1+m_2)$. A $3\\,M_\\odot$ star paired with a $1\\,M_\\odot$ companion at $4\\,\\text{AU}$ therefore sits only $1\\,\\text{AU}$ from the barycentre while the lighter star traces the larger $3\\,\\text{AU}$ orbit. The more massive star moves more slowly, with speeds in the same inverse ratio.",
-        "Because the stars move in step, a binary is a laboratory for measuring mass. Resolving both components of a <strong>visual binary</strong> and following their motion yields the separation and the mass ratio directly from the two orbit sizes. Combining that geometry with the orbital period then gives the total mass. Even when the pair is too close to resolve, the reflex motion of one star about the barycentre can reveal the invisible companion, which is how astrometric and spectroscopic binaries are discovered."
+        "Most stars in the galaxy are not loners like the Sun but members of <strong>binary star systems</strong>, pairs of stars bound by their mutual gravity and orbiting a shared balance point. Because each star pulls on the other with the same Newtonian force, neither star sits still at the center; both trace ellipses around their common <strong>center of mass</strong>. Understanding binaries therefore means solving the motion of two bodies at once, a classic problem whose solution unlocks the masses of stars.",
+        "The clever trick is the <strong>reduced mass</strong>, a single fictitious particle of mass $\\mu = M_1 M_2 / (M_1 + M_2)$ whose motion around the center of mass reproduces the relative orbit of the pair. Instead of tracking two stars separately, astronomers track one separation vector $r$ between them, governed by the familiar inverse-square force $F = G M_1 M_2 / r^2$. This reduction turns a six-coordinate nightmare into the same mathematics as a planet circling a fixed star.",
+        "Binary orbits obey the same Kepler laws as planets, with one change: the total mass $M_1 + M_2$ plays the role the Sun played alone. The orbital period $P$ and the separation $a$ therefore encode the combined mass directly, which is why binaries are the gold standard for weighing stars. Eclipses, Doppler shifts, and wobbles on the sky each reveal a different projection of this underlying two-body dance."
       ],
       "formula": {
-        "heading": "KEY RELATION · Barycentre and separation",
-        "tex": "$$m_1r_1=m_2r_2,\\qquad a=r_1+r_2,\\qquad r_1=\\frac{m_2}{m_1+m_2}\\,a$$",
-        "note": "$m_1$ and $m_2$ are the stellar masses, $r_1$ and $r_2$ their distances from the barycentre, and $a$ the separation of the two stars, which is also the semi-major axis of the relative orbit."
+        "heading": "KEY RELATION · reduced mass",
+        "tex": "$$\\mu = \\frac{M_1 M_2}{M_1 + M_2} \\quad\\text{and}\\quad F = \\frac{G M_1 M_2}{r^2}$$",
+        "note": "Mu is the reduced mass, M1 and M2 are the stellar masses, r is their separation, G is the gravitational constant, and F is the mutual gravitational force."
       },
-      "figure": { "caption": "Both stars orbit the barycentre: with masses 3 M☉ and 1 M☉ separated by 4 AU, the heavy star stays 1 AU from the centre of mass while the light star traces a 3 AU orbit." },
+      "figure": {
+        "caption": "Two stars orbiting their common center of mass, with the separation vector and the reduced-mass equivalent orbit marked."
+      },
       "example": {
-        "title": "Locating the barycentre of a 3 + 1 M☉ pair",
-        "problem": "Two stars of masses $3.0\\,M_\\odot$ and $1.0\\,M_\\odot$ are separated by $4.0\\,\\text{AU}$ in a circular orbit. Find each star's distance from the barycentre, the ratio of their speeds, and the orbital period.",
+        "title": "Reduced mass of a pair",
+        "problem": "A binary contains stars of $M_1 = 2.0\\,M_{\\odot}$ and $M_2 = 1.0\\,M_{\\odot}$. Compute the reduced mass $\\mu$ in solar masses.",
         "steps": [
-          "Total mass: $M=m_1+m_2=3.0+1.0=4.0\\,M_\\odot$.",
-          "Distance of the $3.0\\,M_\\odot$ star: $r_1=a\\,m_2/M=4.0\\times1.0/4.0=1.0\\,\\text{AU}$.",
-          "Distance of the $1.0\\,M_\\odot$ star: $r_2=a-r_1=3.0\\,\\text{AU}$, so $r_1/r_2=1/3$ and $v_1/v_2=m_2/m_1=1/3$.",
-          "Period from Kepler's law: $P=\\sqrt{a^3/M}=\\sqrt{4.0^3/4.0}=\\sqrt{16}=4.0\\,\\text{yr}$."
+          "Write $\\mu = M_1 M_2 / (M_1 + M_2)$ with both masses in solar units.",
+          "Numerator: $2.0 \\times 1.0 = 2.0$; denominator: $2.0 + 1.0 = 3.0$.",
+          "$\\mu = 2.0 / 3.0 = 0.667$, lighter than either star as always."
         ],
-        "result": "$r_1=1.0\\,\\text{AU}$, $r_2=3.0\\,\\text{AU}$, and $P=4.0\\,\\text{yr}$."
+        "result": "$\\mu = 0.67\\,M_{\\odot}$."
       },
       "checks": [
-        { "question": "Two stars of masses $2.0\\,M_\\odot$ and $6.0\\,M_\\odot$ are separated by $8.0\\,\\text{AU}$. How far is the $2.0\\,M_\\odot$ star from the barycentre, in AU?", "answer": 6.0, "placeholder": "Enter a number" },
-        { "question": "What is the name of the point about which both stars of a binary orbit?", "answer": ["barycenter", "barycentre", "center of mass", "centre of mass"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A binary has M1 = 3.0 and M2 = 3.0 solar masses. What is its reduced mass in solar masses?",
+          "answer": 1.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What shared point do both stars in a binary orbit around?",
+          "answer": [
+            "center of mass",
+            "barycenter",
+            "barycentre"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Reduced Mass and the Relative Orbit",
+      "title": "Center of Mass and Stellar Wobbles",
       "paragraphs": [
-        "Two bodies pulling on each other look like a complicated dance, but the problem simplifies when we follow only their separation vector $\\vec{r}=\\vec{r}_2-\\vec{r}_1$. In that relative frame the motion obeys a one-body equation with the total mass $M=m_1+m_2$ setting the gravitational field and a single effective mass, the <strong>reduced mass</strong> $\\mu=m_1m_2/(m_1+m_2)$, setting the inertia. The two-body problem collapses to a particle of mass $\\mu$ orbiting a fixed point, which is why one Kepler equation describes the pair.",
-        "The reduced mass is always smaller than either star. For equal masses $m$ it equals $m/2$, and for a very unequal pair it approaches the lighter mass, because the heavy star barely moves. It never appears in Kepler's third law for the period, which depends on $M$; instead it sets the kinetic energy and angular momentum of the relative motion. The relative kinetic energy is $\\tfrac{1}{2}\\mu v_{\\text{rel}}^2$, and the orbital angular momentum is $\\mu r^2\\dot{\\theta}$.",
-        "Reduced mass also explains how the energy is shared. In the centre-of-mass frame the two stars carry equal and opposite momenta, so the lighter star has the larger speed and the larger kinetic energy, in the ratio $K_1/K_2=m_2/m_1$. The binding energy of the pair is $-Gm_1m_2/(2a)$, independent of the mass split. Astronomers use these relations to convert a measured relative orbit into individual masses and to compare a binary with the equivalent one-body problem."
+        "The <strong>center of mass</strong> of a binary never accelerates; it drifts through space at constant velocity while the two stars whirl around it in opposite directions. The heavier star stays close to this balance point and the lighter star swings wide, with their distances satisfying $M_1 a_1 = M_2 a_2$, where $a_1$ and $a_2$ are the semi-major axes of the two individual orbits. This seesaw rule means the mass ratio is simply the inverse ratio of the observed orbit sizes.",
+        "<strong>Astrometric binaries</strong> are discovered by watching one visible star trace a tiny ellipse on the sky over years, betraying an unseen companion tugging it around. The period of the wobble gives $P$ and the angular size of the ellipse gives $a_1$ once the distance is known from parallax. Even when the companion is too dim to see, the reflex motion of the bright star measures the mass ratio through the center-of-mass condition.",
+        "The same seesaw explains exoplanet detection: a planet makes its host star wobble by a part in a thousand, exactly as a dim stellar companion does on a grander scale. Measuring the wobble amplitude $a_1$ together with the full separation $a = a_1 + a_2$ splits the total mass into individual masses via $M_1 / M_2 = a_2 / a_1$. Astronomers therefore prize any system where both orbits can be measured independently."
       ],
       "formula": {
-        "heading": "KEY RELATION · Reduced mass and orbital energy",
-        "tex": "$$\\mu=\\frac{m_1m_2}{m_1+m_2},\\qquad M=m_1+m_2,\\qquad E_{\\text{orb}}=-\\frac{Gm_1m_2}{2a}$$",
-        "note": "$\\mu$ is the reduced mass, $M$ the total mass, $m_1$ and $m_2$ the stellar masses, $a$ the relative semi-major axis, $G$ the gravitational constant, and $E_{\\text{orb}}$ the total orbital energy of the bound pair."
+        "heading": "KEY RELATION · center-of-mass seesaw",
+        "tex": "$$M_1 a_1 = M_2 a_2 \\quad\\text{so}\\quad \\frac{M_1}{M_2} = \\frac{a_2}{a_1}$$",
+        "note": "M1 and M2 are the stellar masses and a1 and a2 are the semi-major axes of their orbits about the shared center of mass."
       },
-      "figure": { "caption": "Reduced mass of a 1 M☉ star plus a companion: μ = m₂/(1 + m₂) rises toward 1 M☉ but never reaches it, reaching 0.50 M☉ when the companion is also 1 M☉." },
+      "figure": {
+        "caption": "Seesaw diagram of a binary center of mass with the two orbit sizes labelled and the mass-ratio rule shown."
+      },
       "example": {
-        "title": "Reduced mass and period of a 4 + 1 M☉ binary",
-        "problem": "A binary consists of a $4.0\\,M_\\odot$ star and a $1.0\\,M_\\odot$ star with a relative semi-major axis of $2.0\\,\\text{AU}$. Find the reduced mass, the orbital period, and the ratio of the two stars' kinetic energies.",
+        "title": "Splitting masses from orbit sizes",
+        "problem": "Astrometry shows star 1 orbiting with $a_1 = 2.0\\,\\text{AU}$ while the full separation is $a = 8.0\\,\\text{AU}$, and Kepler timing gives $M_1 + M_2 = 4.0\\,M_{\\odot}$. Find each mass.",
         "steps": [
-          "Total mass: $M=4.0+1.0=5.0\\,M_\\odot$.",
-          "Reduced mass: $\\mu=\\frac{4.0\\times1.0}{4.0+1.0}=\\frac{4.0}{5.0}=0.80\\,M_\\odot$.",
-          "Period: $P=\\sqrt{a^3/M}=\\sqrt{2.0^3/5.0}=\\sqrt{0.80}=1.26\\,\\text{yr}$.",
-          "The stars have equal momenta, so $K_1/K_2=m_2/m_1=1/4$: the light star carries four times the kinetic energy."
+          "$a_2 = a - a_1 = 8.0 - 2.0 = 6.0$ AU.",
+          "Mass ratio: $M_1/M_2 = a_2/a_1 = 6.0/2.0 = 3$, so $M_1 = 3M_2$.",
+          "With $3M_2 + M_2 = 4.0$: $M_2 = 1.0\\,M_{\\odot}$ and $M_1 = 3.0\\,M_{\\odot}$."
         ],
-        "result": "$\\mu=0.80\\,M_\\odot$, $P=1.26\\,\\text{yr}$, and the $1\\,M_\\odot$ star has four times the kinetic energy of the $4\\,M_\\odot$ star."
+        "result": "$M_1 = 3.0\\,M_{\\odot}$ and $M_2 = 1.0\\,M_{\\odot}$."
       },
       "checks": [
-        { "question": "Two stars of masses $6.0\\,M_\\odot$ and $3.0\\,M_\\odot$ form a binary. What is the reduced mass in solar masses?", "answer": 2.0, "placeholder": "Enter a number" },
-        { "question": "As the second mass becomes much larger than the first, what does the reduced mass approach?", "answer": ["m1", "m₁", "the smaller mass", "the lighter mass", "the first mass"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Star 1 orbits with a1 = 1.0 AU and star 2 with a2 = 4.0 AU. What is the mass ratio M1/M2?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What kind of binary is found by watching one star wobble on the sky?",
+          "answer": [
+            "astrometric"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
-        "type": "collision",
-        "title": "Mini Experiment: the mass ratio splits the motion",
-        "description": "Change the two masses and watch the recoil speeds stay inversely proportional to mass while the centre of mass stays at rest.",
-        "config": { "mode": "recoil" },
+        "type": "orbit",
+        "title": "Mini Experiment: seesaw orbits",
+        "description": "Change the central mass and eccentricity to see how the two orbits share the center of mass.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "m1", "label": "Mass 1 (m₁)", "min": 0.5, "max": 8, "step": 0.5, "value": 2, "unit": "" },
-          { "key": "m2", "label": "Mass 2 (m₂)", "min": 0.5, "max": 8, "step": 0.5, "value": 6, "unit": "" }
+          {
+            "key": "centralMass",
+            "label": "Primary mass",
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "value": 2,
+            "unit": "Msun"
+          },
+          {
+            "key": "eccentricity",
+            "label": "Eccentricity",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.05,
+            "value": 0.3,
+            "unit": ""
+          }
         ]
       }
     },
     {
-      "title": "Kepler's Third Law Weighs the Pair",
+      "title": "Kepler's Third Law for Two Stars",
       "paragraphs": [
-        "Newton's version of Kepler's third law applies to the relative orbit of a binary: $P^2=4\\pi^2a^3/[G(m_1+m_2)]$. The period depends on the separation and on the <strong>total mass</strong>, not on the mass ratio. In solar units the relation becomes $(P/1\\,\\text{yr})^2=(a/1\\,\\text{AU})^3/[(m_1+m_2)/M_\\odot]$, a form that lets astronomers read masses directly from an orbit measured in years and astronomical units.",
-        "The separation $a$ here is the semi-major axis of the relative orbit, the sum of the two barycentric semi-major axes. For a visual binary, the apparent orbit on the sky must be corrected for distance and orbital inclination before $a$ is known; otherwise the mass comes out wrong. For a spectroscopic binary the same law is used after the radial-velocity curve has supplied $a\\sin i$, and the unknown inclination propagates into the inferred mass.",
-        "Kepler's law is the backbone of stellar mass measurement. A visual binary with a period of decades and a separation of tens of AU yields masses a few times the Sun's; a pair with a one-day period must be nearly touching. The relation also explains why close binaries orbit so quickly and why wide pairs are so slow. Once $P$ and $a$ are known, the total mass follows immediately, and the mass ratio from the orbit sizes or velocities splits it between the stars."
+        "Newton generalized Kepler's third law to any two orbiting masses: $P^2 = 4\\pi^2 a^3 / G(M_1 + M_2)$, where $P$ is the orbital period and $a$ is the full separation between the stars. The sum of the masses appears because each star responds to the combined gravitational pull of the pair. Written in friendly units, the law becomes $(M_1+M_2)/M_{\\odot} = (a/\\text{AU})^3 / (P/\\text{yr})^2$, so years, astronomical units, and solar masses slot in directly.",
+        "This single equation makes binaries the primary source of all stellar masses. Measure the period from repeated observations, measure the separation from the angular size plus the distance, and the total mass drops out with no stellar theory required. Every entry in a table of stellar masses traces back, directly or by calibration, to Kepler timing of some binary system.",
+        "The law also runs in reverse as a prediction tool: given two masses and a separation, the period is fixed, so mission planners and eclipse hunters know exactly when to look. Wide pairs with separations of hundreds of astronomical units take millennia per orbit, while contact binaries whirl in hours. Plotting $\\log P$ against $\\log a$ for many pairs yields a straight line of slope $3/2$, the fingerprint of gravity."
       ],
       "formula": {
-        "heading": "KEY RELATION · Kepler's third law for a binary",
-        "tex": "$$P^2=\\frac{4\\pi^2a^3}{G(m_1+m_2)},\\qquad \\left(\\frac{P}{1\\,\\text{yr}}\\right)^2=\\frac{(a/1\\,\\text{AU})^3}{(m_1+m_2)/M_\\odot}$$",
-        "note": "$P$ is the orbital period, $a$ the relative semi-major axis, $m_1+m_2$ the total mass, and $G$ the gravitational constant; the second form is valid when $P$ is in years, $a$ in AU, and masses in solar masses."
+        "heading": "KEY RELATION · Newton Kepler law",
+        "tex": "$$P^2 = \\frac{4\\pi^2 a^3}{G(M_1+M_2)} \\quad\\text{or}\\quad \\frac{M_1+M_2}{M_{\\odot}} = \\frac{(a/\\mathrm{AU})^3}{(P/\\mathrm{yr})^2}$$",
+        "note": "P is the orbital period, a is the star-to-star separation, G is the gravitational constant, and M1 + M2 is the total mass."
       },
-      "figure": { "caption": "Kepler's third law for binaries: period against separation for total masses of 1, 2 and 4 M☉; at a = 4 AU the 2 M☉ curve gives P = 5.66 yr." },
+      "figure": {
+        "caption": "Log-log plot of binary period against separation showing the three-halves slope of Kepler third law."
+      },
       "example": {
-        "title": "Weighing a visual binary",
-        "problem": "A visual binary has a relative semi-major axis of $8.0\\,\\text{AU}$ and a period of $16\\,\\text{yr}$. The two stars are observed to have a mass ratio $m_1:m_2=3:1$. Find the total mass and the mass of each star.",
+        "title": "Weighing a binary from P and a",
+        "problem": "A visual binary has period $P = 8.0\\,\\text{yr}$ and separation $a = 4.0\\,\\text{AU}$. Find the total mass in solar masses.",
         "steps": [
-          "Kepler's law: $M_{\\text{tot}}=a^3/P^2=8.0^3/16^2=512/256=2.0\\,M_\\odot$.",
-          "Write $m_1=3m_2$, so $m_1+m_2=4m_2=2.0\\,M_\\odot$ and $m_2=0.50\\,M_\\odot$.",
-          "Then $m_1=3(0.50)=1.50\\,M_\\odot$.",
-          "Check the barycentric radii: $r_1=a\\,m_2/M_{\\text{tot}}=8.0(0.50)/2.0=2.0\\,\\text{AU}$ and $r_2=6.0\\,\\text{AU}$, as the $3:1$ ratio requires."
+          "Use $M_{tot} = a^3/P^2$ with $a$ in AU and $P$ in years.",
+          "$a^3 = 4.0^3 = 64$ and $P^2 = 8.0^2 = 64$.",
+          "$M_{tot} = 64/64 = 1.0$ solar mass."
         ],
-        "result": "$M_{\\text{tot}}=2.0\\,M_\\odot$, with $m_1=1.5\\,M_\\odot$ and $m_2=0.5\\,M_\\odot$."
+        "result": "$M_1 + M_2 = 1.0\\,M_{\\odot}$."
       },
       "checks": [
-        { "question": "A binary has total mass $4.0\\,M_\\odot$ and a relative separation of $4.0\\,\\text{AU}$. What is its period in years?", "answer": 4.0, "placeholder": "Enter a number" },
-        { "question": "If a binary's separation doubles while its total mass stays fixed, what happens to its period?", "answer": ["increases", "increase", "gets longer", "longer"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A binary has a = 2.0 AU and P = 2.0 yr. What is its total mass in solar masses?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "On a log-log plot of period versus separation, what slope does Kepler third law give: 3 divided by what number?",
+          "answer": [
+            "2",
+            "two"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Radial Velocity: Watching a Star Wobble",
+      "title": "Visual Binaries and True Masses",
       "paragraphs": [
-        "A star orbited by a companion moves around the barycentre, and part of that motion points toward or away from Earth. The Doppler effect shifts its spectral lines by $\\Delta\\lambda/\\lambda=v_r/c$, where $v_r$ is the line-of-sight velocity. As the star swings around, $v_r$ traces a smooth curve, usually a sinusoid for a circular orbit. The peak-to-peak half-range of that curve is the <strong>radial-velocity semi-amplitude</strong> $K_1$.",
-        "For a circular orbit the semi-amplitude is $K_1=2\\pi a_1\\sin i/P$, where $a_1$ is the star's orbital radius and $i$ the inclination between the orbital plane and the sky. Only the line-of-sight component survives, so an orbit seen face-on produces no signal at all, while an edge-on orbit shows the full speed. Written in terms of the companion, $K_1=(2\\pi G/P)^{1/3}(m_2\\sin i)/(m_1+m_2)^{2/3}$.",
-        "The method is most powerful for close, massive companions. A stellar companion typically produces a signal of kilometres per second, easily measured with an optical spectrograph; a Jupiter-mass planet produces only about $12\\,\\text{m/s}$, and an Earth-mass planet about $0.1\\,\\text{m/s}$. Modern instruments reach the few-metres-per-second level. Because $K_1$ grows with $m_2$ and shrinks with period, hot Jupiters and massive brown dwarfs were among the first companions found this way."
+        "A <strong>visual binary</strong> is a pair wide enough that telescopes resolve two separate points of light drifting around each other over years or centuries. Tracking their changing position angle and angular separation traces the apparent ellipse on the sky, and combining that with the parallax distance converts arcseconds into astronomical units. Because the full orbit is mapped, visual binaries deliver the separation $a$ and the inclination-corrected period $P$ needed for Kepler weighing.",
+        "The catch is projection: we see the orbit tilted by an inclination angle $i$, so the observed ellipse is a foreshortened shadow of the true one. Fitting the full apparent path recovers $i$, the eccentricity, and the true semi-major axis in one orbital solution. Famous pairs such as Sirius A and B, with a fifty-year period, and Alpha Centauri AB gave astronomers their first trustworthy stellar masses this way.",
+        "When both spectra are also visible, the system becomes doubly valuable: astrometry gives the inclination while Doppler shifts give the projected speeds, breaking every ambiguity. The individual masses then follow without assuming anything about stellar interiors. Catalogues of visual-binary masses anchor the entire <strong>mass-luminosity relation</strong>, the ladder by which single-star masses are estimated across the galaxy."
       ],
       "formula": {
-        "heading": "KEY RELATION · Radial-velocity semi-amplitude",
-        "tex": "$$K_1=\\frac{2\\pi a_1\\sin i}{P},\\qquad a_1=\\frac{m_2}{m_1+m_2}\\,a,\\qquad \\frac{\\Delta\\lambda}{\\lambda}=\\frac{v_r}{c}$$",
-        "note": "$K_1$ is the semi-amplitude of star 1's radial velocity, $a_1$ its orbital radius, $i$ the orbital inclination ($i=90^\\circ$ for edge-on), $P$ the period, and $\\Delta\\lambda/\\lambda$ the fractional Doppler shift produced by line-of-sight speed $v_r$."
+        "heading": "KEY RELATION · mass from angular orbit",
+        "tex": "$$M_1 + M_2 = \\frac{(\\alpha d)^3}{P^2} \\quad (\\mathrm{solar\\ units})$$",
+        "note": "Alpha is the angular semi-major axis in arcseconds, d is the distance in parsecs so alpha times d is a in AU, and P is the period in years."
       },
-      "figure": { "caption": "Radial-velocity curves of a 2 M☉ + 1 M☉ binary with a 2 yr period: the lighter star has the larger semi-amplitude, K₂ = 22.7 km/s against K₁ = 11.4 km/s, and the curves are in antiphase." },
+      "figure": {
+        "caption": "Apparent tilted ellipse of a visual binary on the sky with position angle, angular separation, and inclination marked."
+      },
       "example": {
-        "title": "Predicting the radial-velocity curve",
-        "problem": "A $2.0\\,M_\\odot$ star and a $1.0\\,M_\\odot$ star orbit their common centre of mass with a period of $2.0\\,\\text{yr}$ in a circular orbit seen edge-on. Find the separation, the $2.0\\,M_\\odot$ star's orbital radius, and its radial-velocity semi-amplitude.",
+        "title": "Mass of Sirius AB",
+        "problem": "Sirius AB has angular semi-major axis $\\alpha = 7.5$ arcsec, distance $d = 2.64\\,\\text{pc}$, and period $P = 50.0\\,\\text{yr}$. Estimate the total mass.",
         "steps": [
-          "Kepler's law gives the separation: $a=(M P^2)^{1/3}=(3.0\\times2.0^2)^{1/3}=12^{1/3}=2.289\\,\\text{AU}$.",
-          "The $2.0\\,M_\\odot$ star sits at $a_1=a\\,m_2/M=2.289\\times1.0/3.0=0.763\\,\\text{AU}$.",
-          "Its orbital speed is $v_1=2\\pi a_1/P=2\\pi(0.763)/2.0=2.397\\,\\text{AU/yr}$.",
-          "Convert with $1\\,\\text{AU/yr}=4.741\\,\\text{km/s}$: $K_1=2.397\\times4.741=11.4\\,\\text{km/s}$ for $i=90^\\circ$."
+          "Linear separation: $a = \\alpha d = 7.5 \\times 2.64 = 19.8$ AU.",
+          "$a^3 = 19.8^3 = 7762$ and $P^2 = 50.0^2 = 2500$.",
+          "$M_{tot} = 7762/2500 = 3.1$ solar masses."
         ],
-        "result": "$a=2.29\\,\\text{AU}$, $a_1=0.763\\,\\text{AU}$, and $K_1\\approx11.4\\,\\text{km/s}$; the $1\\,M_\\odot$ star has $K_2\\approx22.7\\,\\text{km/s}$."
+        "result": "$M_A + M_B \\approx 3.1\\,M_{\\odot}$."
       },
       "checks": [
-        { "question": "A star moves in a circular edge-on orbit with radius $a_1=0.50\\,\\text{AU}$ and period $1.0\\,\\text{yr}$. What is its radial-velocity semi-amplitude in km/s? (Use $1\\,\\text{AU/yr}=4.74\\,\\text{km/s}$.)", "answer": 14.9, "placeholder": "Enter a number" },
-        { "question": "For an orbit seen exactly edge-on, how much of the orbital speed is measured as radial velocity?", "answer": ["full", "all", "100%", "the full speed", "all of it"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A visual binary shows alpha = 2.0 arcsec at d = 5.0 pc, so a = 10 AU, with P = 10 yr. What is the total mass in solar masses?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which star in the Sirius system is the white dwarf companion: A or B?",
+          "answer": [
+            "b"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
-        "type": "wave",
-        "title": "Mini Experiment: Doppler shift from motion",
-        "description": "Change the emitted wavelength and frequency and watch wavefronts bunch ahead of the moving source and stretch behind it, the effect that reveals a star's radial velocity.",
-        "config": { "mode": "doppler" },
+        "type": "orbit",
+        "title": "Mini Experiment: viewing angle matters",
+        "description": "Vary the companion mass factor and orbit speed to see how projection changes the apparent ellipse.",
+        "config": {
+          "mode": "transfer"
+        },
         "sliders": [
-          { "key": "wavelength", "label": "Emitted wavelength (λ)", "min": 1, "max": 6, "step": 0.1, "value": 2, "unit": "m" },
-          { "key": "frequency", "label": "Emitted frequency (f)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "Hz" }
+          {
+            "key": "centralMass",
+            "label": "Primary mass",
+            "min": 0.5,
+            "max": 4,
+            "step": 0.1,
+            "value": 1.5,
+            "unit": "Msun"
+          },
+          {
+            "key": "speedFactor",
+            "label": "Orbit speed",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "x"
+          }
         ]
       }
     },
     {
-      "title": "The Mass Function and the Inclination Problem",
+      "title": "Eclipsing Binaries and Light Curves",
       "paragraphs": [
-        "Rearranging the radial-velocity relation isolates everything the observations determine about the companion. The result is the <strong>mass function</strong> $f(m)=\\dfrac{(m_2\\sin i)^3}{(m_1+m_2)^2}=\\dfrac{P K_1^3}{2\\pi G}$. It has units of mass and depends only on the measured period and semi-amplitude plus the gravitational constant. For a single-lined binary, where only one star's spectrum is visible, the mass function is the only direct handle on the unseen companion.",
-        "The function contains $m_2\\sin i$, not $m_2$, so an unknown inclination leaves a degeneracy. A small inclination hides most of the orbital motion and makes the true companion heavier than the value inferred by assuming an edge-on orbit. The mass function therefore sets a lower limit, $m_2\\ge f(m)$ when $m_2\\ll m_1$. If both stars are visible and both $K_1$ and $K_2$ are measured, the mass ratio follows from $m_1/m_2=K_2/K_1$, and the inclination can be found when the system is also eclipsing.",
-        "The mass function is where stellar and planetary astronomy meet. For a solar-mass primary, $f\\approx3.78\\times10^{-5}(K_1/1\\,\\text{km}\\,\\text{s}^{-1})^3(P/1\\,\\text{yr})\\,M_\\odot$. A $K_1=16.5\\,\\text{km/s}$ signal with a ten-year period gives $f\\approx1.7\\,M_\\odot$, implying a several-solar-mass companion; a $12\\,\\text{m/s}$ signal over years gives a Jupiter-like mass. The same algebra identifies black-hole candidates when the minimum mass exceeds any plausible stellar mass."
+        "When a binary orbit is viewed nearly edge-on, the stars take turns passing in front of each other and the combined light dips in a repeating <strong>light curve</strong>. The deeper primary eclipse occurs when the hotter, brighter star is hidden, and the shallower secondary eclipse when it blocks its cooler companion. Between eclipses the light stays nearly flat, so the timing of the dips gives the orbital period $P$ with exquisite precision.",
+        "The depths and durations of the eclipses encode the sizes and temperatures of both stars. For total eclipses the ratio of the dip depths equals the ratio of the surface brightnesses, which scales as $(T_2/T_1)^4$ by the Stefan-Boltzmann law, while the eclipse duration relative to the period gives $(R_1+R_2)/a$. Fitting the whole curve therefore yields both radii in units of the separation, a measurement no single star allows.",
+        "Eclipsing systems such as Algol, the Demon Star whose brightness winks every 2.87 days, are true Rosetta stones: light-curve fitting plus double-line spectra give masses AND radii simultaneously. These complete solutions calibrate models of stellar structure, because a theory must reproduce the measured radius for the measured mass. Space missions like Kepler and TESS have harvested thousands of such curves."
       ],
       "formula": {
-        "heading": "KEY RELATION · The mass function",
-        "tex": "$$f(m)=\\frac{(m_2\\sin i)^3}{(m_1+m_2)^2}=\\frac{P K_1^3}{2\\pi G}$$",
-        "note": "$f(m)$ is the mass function in kilograms, $m_1$ the visible star's mass, $m_2$ the companion mass, $i$ the orbital inclination, $P$ the period, $K_1$ the observed semi-amplitude, and $G$ the gravitational constant."
+        "heading": "KEY RELATION · eclipse depth ratio",
+        "tex": "$$\\frac{\\Delta F_1}{\\Delta F_2} = \\left(\\frac{T_1}{T_2}\\right)^4 \\quad\\text{and}\\quad \\frac{\\Delta t}{P} \\approx \\frac{R_1 + R_2}{\\pi a}$$",
+        "note": "Delta F are the two eclipse depths, T1 and T2 the effective temperatures, Delta t the eclipse duration, P the period, R the radii, and a the separation."
       },
-      "figure": { "caption": "Mass function f = P K₁³/(2πG) against K₁ for P = 10 yr; the marked point K₁ = 16.5 km/s gives f = 1.70 M☉, a lower bound on m₂ when the orbit is edge-on." },
+      "figure": {
+        "caption": "Eclipsing binary light curve with primary and secondary minima, eclipse depths, and duration labelled."
+      },
       "example": {
-        "title": "Reading a companion mass from one spectrum",
-        "problem": "A single-lined binary has a period of $10.0\\,\\text{yr}$, a radial-velocity semi-amplitude $K_1=16.5\\,\\text{km/s}$, and a visible star of mass $1.0\\,M_\\odot$. Assuming a circular, edge-on orbit, find the mass function and the companion mass.",
+        "title": "Temperature ratio from eclipse depths",
+        "problem": "An eclipsing binary shows primary depth $\\Delta F_1 = 0.40$ and secondary depth $\\Delta F_2 = 0.10$ in fractional flux. Find the temperature ratio $T_1/T_2$.",
         "steps": [
-          "Convert units: $K_1=1.65\\times10^4\\,\\text{m/s}$ and $P=10.0\\times3.156\\times10^7=3.156\\times10^8\\,\\text{s}$.",
-          "Mass function: $f=\\frac{P K_1^3}{2\\pi G}=\\frac{(3.156\\times10^8)(1.65\\times10^4)^3}{4.193\\times10^{-10}}=3.38\\times10^{30}\\,\\text{kg}$.",
-          "Convert to solar masses: $f=3.38\\times10^{30}/1.989\\times10^{30}=1.70\\,M_\\odot$.",
-          "With $i=90^\\circ$ and $m_1=1.0\\,M_\\odot$, solve $(m_2)^3/(1+m_2)^2=1.70$; $m_2=3.0$ gives $27/16=1.69$, so $m_2\\approx3.0\\,M_\\odot$."
+          "Depth ratio: $\\Delta F_1/\\Delta F_2 = 0.40/0.10 = 4.0$.",
+          "Set $(T_1/T_2)^4 = 4.0$, so $T_1/T_2 = 4.0^{1/4}$.",
+          "$4.0^{1/4} = \\sqrt{2} = 1.41$."
         ],
-        "result": "$f\\approx1.70\\,M_\\odot$ and $m_2\\approx3.0\\,M_\\odot$ for an edge-on orbit; for any other inclination the true companion is more massive."
+        "result": "$T_1/T_2 = 1.41$."
       },
       "checks": [
-        { "question": "A binary has $m_1=1.0\\,M_\\odot$, $m_2=1.0\\,M_\\odot$, and an edge-on orbit. What is its mass function in solar masses?", "answer": 0.25, "placeholder": "Enter a number" },
-        { "question": "If the inclination is unknown, does the mass function give the true companion mass, an upper limit, or a lower limit?", "answer": ["lower limit", "a lower limit", "minimum mass", "a minimum mass"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Primary depth 0.36 and secondary depth 0.04 give a depth ratio of what whole number?",
+          "answer": 9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What repeating brightness plot reveals eclipses in an edge-on binary?",
+          "answer": [
+            "light curve",
+            "lightcurve"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Eclipsing Binaries: Masses from Light Curves",
+      "title": "Radial Velocities and the Mass Function",
       "paragraphs": [
-        "When a binary's orbital plane is nearly edge-on, the stars periodically pass in front of one another and the system becomes an <strong>eclipsing binary</strong>. The light curve shows a steady out-of-eclipse level interrupted by two dips per orbit. The deeper, primary eclipse occurs when the hotter star is hidden; the shallower secondary eclipse occurs when the cooler star is hidden. The depths therefore encode the surface-brightness ratio and the relative radii of the two stars.",
-        "The light curve supplies what radial velocities alone cannot. Eclipse durations measure the sum of the radii in units of the orbital speed, the shape of ingress and egress reveals limb darkening and orbital inclination, and the depth ratio gives the temperature ratio. Combined with the two radial-velocity semi-amplitudes, these measurements yield absolute masses and radii. Density then follows immediately, which is why eclipsing binaries are the primary calibrators of stellar structure.",
-        "For a circular, edge-on orbit the velocities add simply: $M_{\\text{tot}}=(K_1+K_2)^3P/(2\\pi G)$ and $m_1/m_2=K_2/K_1$. Eclipsing systems also give the most precise periods in astronomy; changes in the eclipse timing reveal mass transfer, apsidal motion, or a third body. Famous examples include Algol, whose eclipses have been timed for centuries, and contact binaries whose components share a common envelope and vary almost sinusoidally."
+        "In a <strong>spectroscopic binary</strong> the stars are too close to separate visually, but their spectral lines shuffle back and forth as orbital motion alternately approaches and recedes. The amplitude $K$ of this <strong>radial-velocity</strong> curve measures the projected orbital speed $v \\sin i$, where $i$ is the unknown inclination. Because light from each star shifts in opposite directions, double-line systems show two anticorrelated sine curves whose amplitude ratio is the inverse mass ratio.",
+        "Even when only one spectrum is visible, the data still constrain the masses through the <strong>mass function</strong>, $f(M) = (M_2 \\sin i)^3/(M_1+M_2)^2 = P K_1^3 / 2\\pi G$. This combination of observables sets a rock-solid lower limit on the unseen companion: since $\\sin i \\le 1$, the companion must be at least as massive as $f(M)$ implies. Many stellar-mass black hole candidates were first flagged as spectroscopic binaries with suspiciously large mass functions.",
+        "The inclination ambiguity lifts when eclipses are present, because edge-on geometry pins $\\sin i \\approx 1$ and turns projected speeds into true speeds. Combining the radial-velocity amplitudes with the eclipse-derived radii and period then yields both masses and both radii with percent-level precision. This union of spectroscopy and photometry is the most powerful weighing machine in stellar astronomy."
       ],
       "formula": {
-        "heading": "KEY RELATION · Total mass from two velocity curves",
-        "tex": "$$M_{\\text{tot}}=\\frac{(K_1+K_2)^3P}{2\\pi G},\\qquad \\frac{m_1}{m_2}=\\frac{K_2}{K_1}$$",
-        "note": "Valid for a circular orbit seen edge-on: $K_1$ and $K_2$ are the two radial-velocity semi-amplitudes, $P$ the period, $M_{\\text{tot}}$ the total mass, and $m_1/m_2$ the mass ratio; for an eccentric orbit the total mass is multiplied by $(1-e^2)^{3/2}$."
+        "heading": "KEY RELATION · spectroscopic mass function",
+        "tex": "$$f(M) = \\frac{(M_2 \\sin i)^3}{(M_1+M_2)^2} = \\frac{P K_1^3}{2\\pi G}$$",
+        "note": "f(M) is the mass function, M1 and M2 the masses, i the inclination, P the period, K1 the velocity semi-amplitude of star 1, and G the gravitational constant."
       },
-      "figure": { "caption": "Light curve of an eclipsing binary with a 1.00 yr period: the primary eclipse is 4% deep and the secondary 1%, with flat out-of-eclipse intervals and sloped ingress and egress." },
+      "figure": {
+        "caption": "Opposite-phase radial-velocity curves of a double-line binary with amplitudes K1 and K2 marked against orbital phase."
+      },
       "example": {
-        "title": "Weighing both stars of an eclipsing pair",
-        "problem": "An eclipsing binary has a period of $1.00\\,\\text{yr}$ and a circular orbit seen edge-on. Both stars show the same radial-velocity semi-amplitude, $K_1=K_2=20.0\\,\\text{km/s}$, and the two eclipses have equal depth. Find each orbital radius, the total mass, and the individual masses.",
+        "title": "Companion limit from the mass function",
+        "problem": "A single-line binary has measured mass function $f(M) = 2.0\\,M_{\\odot}$. What is the minimum possible mass of the unseen companion?",
         "steps": [
-          "Convert the semi-amplitude: $20.0\\,\\text{km/s}\\div4.741\\,\\text{km/s per AU/yr}=4.22\\,\\text{AU/yr}$.",
-          "Orbital radius of each star: $a_1=K_1P/(2\\pi)=4.22\\times1.00/6.283=0.672\\,\\text{AU}$, so $a=2a_1=1.343\\,\\text{AU}$.",
-          "Kepler's law: $M_{\\text{tot}}=a^3/P^2=1.343^3/1.00^2=2.42\\,M_\\odot$.",
-          "Equal semi-amplitudes mean equal masses, and equal eclipse depths are consistent with equal surface brightness; hence $m_1=m_2=1.21\\,M_\\odot$."
+          "The mass function is a strict lower bound: $M_2 \\ge f(M)$ for any inclination.",
+          "Insert $f(M) = 2.0\\,M_{\\odot}$.",
+          "The companion must exceed $2.0\\,M_{\\odot}$, heavier than any white dwarf."
         ],
-        "result": "$a_1=a_2=0.67\\,\\text{AU}$, $M_{\\text{tot}}=2.42\\,M_\\odot$, and $m_1=m_2=1.21\\,M_\\odot$."
+        "result": "$M_2 \\ge 2.0\\,M_{\\odot}$."
       },
       "checks": [
-        { "question": "An eclipsing binary has $K_1=K_2=15.0\\,\\text{km/s}$ and a period of $2.00\\,\\text{yr}$ in a circular edge-on orbit. What is the total mass in solar masses?", "answer": 2.04, "placeholder": "Enter a number" },
-        { "question": "In a circular edge-on eclipsing binary, which star is hidden during the deeper (primary) eclipse?", "answer": ["hotter", "the hotter star", "hot", "the hotter one"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A single-line binary has f(M) = 5.0 solar masses. What is the minimum companion mass in solar masses?",
+          "answer": 5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What velocity component toward or away from us do spectral line shifts measure?",
+          "answer": [
+            "radial velocity",
+            "radial-velocity",
+            "radial"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
-        "type": "graph",
-        "title": "Mini Experiment: a sinusoidal contact-binary light curve",
-        "description": "A contact binary's phase-folded brightness is close to a sine wave; raise the amplitude to deepen the variation and raise the angular frequency to shorten the period.",
-        "config": { "mode": "sin" },
+        "type": "orbit",
+        "title": "Mini Experiment: Doppler amplitude",
+        "description": "Adjust the masses and speed to see how the radial-velocity amplitude responds.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "a", "label": "Amplitude (a)", "min": 0.01, "max": 0.10, "step": 0.01, "value": 0.04, "unit": "" },
-          { "key": "b", "label": "Angular frequency (b)", "min": 0.5, "max": 4, "step": 0.5, "value": 1.5, "unit": "rad per phase" }
+          {
+            "key": "centralMass",
+            "label": "Primary mass",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.1,
+            "value": 2,
+            "unit": "Msun"
+          },
+          {
+            "key": "speedFactor",
+            "label": "Orbit speed",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": "x"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Roche Lobes and Mass Transfer",
+      "paragraphs": [
+        "In a close binary, each star controls a teardrop-shaped zone called its <strong>Roche lobe</strong>, inside which its own gravity dominates over its companion. So long as both stars sit comfortably inside their lobes, the pair evolves as two isolated stars. But when the expanding giant in an aging system swells past its lobe surface, gas spills through the inner Lagrange point L1 onto its companion in a stream of <strong>Roche-lobe overflow</strong>.",
+        "This stolen gas carries angular momentum, so it spirals into a glowing <strong>accretion disk</strong> before settling onto the companion, heating the disk until it outshines both stars in X-rays. Paradoxically, the donor keeps shrinking its lobe as it loses mass, so the transfer accelerates in a runaway that can strip an entire stellar envelope. Algol-type systems, where the less massive star is paradoxically the more evolved, are the fossil record of this role reversal.",
+        "The approximate lobe radius $R_L \\approx 0.49\\,a\\,q^{2/3}/(0.6q^{2/3} + \\ln(1+q^{1/3}))$, with $q = M_1/M_2$, tells theorists exactly when overflow begins for any mass ratio. Mass transfer reshapes stellar populations: it makes blue stragglers, spins up millisecond pulsars, and builds the tight white-dwarf pairs that later explode as Type Ia supernovae. Close binaries are therefore engines of cosmic recycling."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Roche-lobe overflow condition",
+        "tex": "$$R_{\\star} \\ge R_L \\Rightarrow \\mathrm{overflow}, \\quad R_L \\approx 0.46\\,a\\left(\\frac{M_1}{M_1+M_2}\\right)^{1/3}$$",
+        "note": "Rstar is the stellar radius, RL the Roche-lobe radius, a the separation, and M1 and M2 the masses; the simple form suits comparable-mass pairs."
+      },
+      "figure": {
+        "caption": "Roche-lobe figure-eight lobes of a close binary with the L1 point and the mass-transfer stream drawn."
+      },
+      "example": {
+        "title": "Will the giant overflow?",
+        "problem": "A star of radius $R = 50\\,R_{\\odot}$ sits in a binary with $a = 200\\,R_{\\odot}$ and equal masses $M_1 = M_2$. Does it overflow its Roche lobe?",
+        "steps": [
+          "For equal masses the simple rule gives $R_L = 0.46 \\times 200 \\times (1/2)^{1/3}$.",
+          "$(1/2)^{1/3} = 0.794$, so $R_L = 0.46 \\times 200 \\times 0.794 = 73.0\\,R_{\\odot}$.",
+          "$R = 50 < 73.0\\,R_{\\odot}$: the star is still safely inside its lobe."
+        ],
+        "result": "No overflow yet; the lobe holds $73\\,R_{\\odot}$."
+      },
+      "checks": [
+        {
+          "question": "Equal-mass binary, a = 100 Rsun. Estimate RL = 0.46 x 100 x 0.794 in solar radii to one decimal.",
+          "answer": 36.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Through which Lagrange point does Roche-lobe overflow gas flow: L1, L2, or L3?",
+          "answer": [
+            "l1"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Compact Binaries and Gravitational Waves",
+      "paragraphs": [
+        "When both members of a binary are stellar remnants, white dwarfs, neutron stars, or black holes, the pair becomes a <strong>compact binary</strong> whose orbital energy leaks away as ripples in spacetime. Einstein predicts the separation shrinks at a rate set by the <strong>chirp mass</strong> $M_c = (M_1 M_2)^{3/5}/(M_1+M_2)^{1/5}$, which the gravitational-wave frequency evolution measures directly. The famous Hulse-Taylor pulsar, two neutron stars spiraling together, confirmed this orbital decay decades before detectors heard the waves themselves.",
+        "The merger clock runs brutally steeply: the inspiral time scales as $t \\propto a^4 / M^3$, so halving the separation shortens the wait by a factor of sixteen. Only pairs already closer than a few solar radii can merge within the age of the universe, which is why every LIGO event began as an extremely tight binary. As the stars plunge together, the wave frequency and loudness sweep upward in the characteristic chirp that gives the signal away.",
+        "These mergers are cosmic forges and lighthouses at once: neutron-star collisions synthesize gold and platinum in kilonova fireballs, while the waveforms test general relativity in its strongest regime. The 2017 event GW170817 arrived with light across the whole spectrum, marrying gravitational and electromagnetic astronomy. Future space detectors will hear compact binaries years before they merge, turning the whole sky into a monitored laboratory."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · chirp mass and inspiral",
+        "tex": "$$\\mathcal{M}_c = \\frac{(M_1 M_2)^{3/5}}{(M_1+M_2)^{1/5}} \\quad\\text{and}\\quad t_{merge} \\propto \\frac{a^4}{M_1 M_2 (M_1+M_2)}$$",
+        "note": "Mc is the chirp mass fixing the wave frequency sweep, tmerge the inspiral lifetime, a the separation, and M1 and M2 the component masses."
+      },
+      "figure": {
+        "caption": "Chirp waveform of a merging compact binary with rising frequency and amplitude toward the merger burst."
+      },
+      "example": {
+        "title": "Chirp mass of equal neutron stars",
+        "problem": "Two neutron stars each of $1.4\\,M_{\\odot}$ spiral together. Compute the chirp mass $\\mathcal{M}_c$.",
+        "steps": [
+          "$M_1 M_2 = 1.4 \\times 1.4 = 1.96$ and $M_1 + M_2 = 2.8$.",
+          "$(1.96)^{3/5} = 1.480$ and $(2.8)^{1/5} = 1.229$.",
+          "$\\mathcal{M}_c = 1.480/1.229 = 1.20\\,M_{\\odot}$."
+        ],
+        "result": "$\\mathcal{M}_c \\approx 1.2\\,M_{\\odot}$."
+      },
+      "checks": [
+        {
+          "question": "Two 2.0 solar-mass stars merge: (M1M2)^(3/5)=2.297 and (M1+M2)^(1/5)=1.320. What is the chirp mass to one decimal?",
+          "answer": 1.7,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What 2015-era observatory first directly detected gravitational waves from merging black holes?",
+          "answer": [
+            "ligo"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: countdown to merger",
+        "description": "Shrink the orbit and raise the masses to see the inspiral time collapse.",
+        "config": {
+          "mode": "galaxy"
+        },
+        "sliders": [
+          {
+            "key": "eccentricity",
+            "label": "Eccentricity",
+            "min": 0,
+            "max": 0.9,
+            "step": 0.05,
+            "value": 0.5,
+            "unit": ""
+          },
+          {
+            "key": "speedFactor",
+            "label": "Orbit speed",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.1,
+            "value": 1.5,
+            "unit": "x"
+          }
         ]
       }
     }

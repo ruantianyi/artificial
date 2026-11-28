@@ -1,217 +1,490 @@
 {
   "slug": "refrigerators_heat_pumps",
   "title": "Refrigerators & Heat Pumps",
-  "subtitle": "Master the reversed cycles that move heat uphill: COP, Carnot limits, vapor-compression hardware, and the real efficiency of fridges and heat pumps.",
-  "heroLead": "The Physics of",
-  "overview": "Refrigerators and heat pumps move heat from cold to hot using work. This lesson derives the coefficient of performance, proves the Carnot cooling limit, walks the vapor-compression cycle through evaporator, compressor, condenser, and valve, introduces exergy and second-law efficiency, and ends with ratings and cold-climate performance, with worked numbers and interactive simulators throughout.",
+  "subject": "Physics",
+  "category": "Thermodynamics",
+  "icon": "fa-snowflake",
+  "brand": "#f97316",
+  "engine": "thermo",
+  "blurb": "Analyze reversed cycles, coefficient of performance, and real refrigeration.",
+  "mustCover": [
+    "reversed Carnot cycle",
+    "coefficient of performance",
+    "vapor-compression cycle",
+    "exergy",
+    "efficiency limits"
+  ],
   "sim": {
     "type": "thermo",
-    "title": "Cooling Lab: Reversed Carnot Performance",
-    "description": "Change the hot and cold reservoir temperatures and the cycle ratio to watch the Carnot COP and the required work respond.",
-    "config": { "mode": "carnot" },
+    "title": "Cooling Lab: Pump Heat Uphill",
+    "description": "Set the cold box and warm kitchen temperatures to watch cooling power and COP respond.",
+    "config": {
+      "mode": "carnot"
+    },
     "sliders": [
-      { "key": "Th", "label": "Hot reservoir (Th)", "min": 280, "max": 350, "step": 1, "value": 300, "unit": "K" },
-      { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 240, "max": 290, "step": 1, "value": 265, "unit": "K" },
-      { "key": "ratio", "label": "Cycle ratio", "min": 2, "max": 16, "step": 0.5, "value": 8, "unit": ":1" }
+      {
+        "key": "Th",
+        "label": "Warm room",
+        "min": 280,
+        "max": 320,
+        "step": 1,
+        "value": 300,
+        "unit": "K"
+      },
+      {
+        "key": "Tc",
+        "label": "Cold box",
+        "min": 240,
+        "max": 280,
+        "step": 1,
+        "value": 260,
+        "unit": "K"
+      },
+      {
+        "key": "ratio",
+        "label": "Compression ratio",
+        "min": 1,
+        "max": 12,
+        "step": 0.5,
+        "value": 4,
+        "unit": "x"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Moving Heat Uphill: The Reversed Cycle Idea",
+      "title": "Running the Cycle Backward",
       "paragraphs": [
-        "Heat flows spontaneously from hot to cold and never the reverse; that everyday fact is the Clausius statement of the second law of thermodynamics. A refrigerator therefore cannot just let heat leak out of the cold food compartment into the warm kitchen, because that flow runs uphill. Instead it executes a thermodynamic cycle that consumes work $W$, absorbs heat $Q_c$ from the cold reservoir, and rejects a larger heat $Q_h$ to the hot surroundings.",
-        "Because the working fluid returns to its starting state after each cycle, its internal energy is unchanged, so the first law reduces to a simple balance: $Q_h = Q_c + W$. Every joule of work you pay for reappears as extra heat dumped to the hot side, which is why the back of a running fridge feels warm. The same balance governs freezers, air conditioners, and heat pumps; only the labels hot and cold change.",
-        "The identical machine earns different names from its purpose: a <strong>refrigerator</strong> is valued for the heat $Q_c$ it removes, while a <strong>heat pump</strong> is valued for the heat $Q_h$ it delivers. An air conditioner is simply a refrigerator that cools a room and rejects heat outdoors. On a pressure-volume diagram the cycle is traced counterclockwise, enclosing an area equal to the net work input, the mirror image of the clockwise power cycle of a heat engine."
+        "A refrigerator is a heat engine played in reverse: instead of turning heat into work, work is spent to force heat uphill from cold to hot. The same Carnot loop that delivered work now consumes it, pumping heat out of the freezer and dumping it — plus the work energy — into the kitchen. Every fridge, freezer, and air conditioner is this idea in a box.",
+        "The <strong>reversed Carnot cycle</strong> sets the gold standard: expand at the cold temperature to absorb heat, compress adiabatically to reach room temperature, reject heat, then expand back down. Because each step is reversible, no real machine between the same two temperatures can pump more heat per joule of work. Real cycles round the corners but chase the same loop.",
+        "A kitchen freezer illustrates the stakes: holding $260$ K against a $300$ K kitchen, the Carnot refrigerator moves at most $260/(300-260) = 6.5$ J of heat per joule of electricity. The gap between that ceiling and the machine's actual ratio measures every friction, finite-temperature gap, and throttling loss inside. Direction reversed, limits intact."
       ],
       "formula": {
-        "heading": "KEY RELATION · First-law balance of a reversed cycle",
-        "tex": "$$Q_h = Q_c + W$$",
-        "note": "$Q_c$ is the heat absorbed from the cold reservoir, $W$ the net work input per cycle, and $Q_h$ the heat rejected to the hot reservoir, all in joules per cycle or watts at steady state."
+        "heading": "KEY RELATION · reversed Carnot refrigerator",
+        "tex": "$$COP_{R,max} = \\frac{T_c}{T_h - T_c}$$",
+        "note": "Maximum heat removed per unit work between cold Tc and hot Th in kelvin; mild gaps allow large COPs."
       },
-      "figure": { "caption": "Energy flows of a reversed cycle: 450 W absorbed from the cold food compartment plus 150 W of work becomes 600 W rejected to the warm kitchen, satisfying Qh = Qc + W." },
+      "figure": {
+        "caption": "Reversed Carnot loop on a p-V diagram with work input arrow, heat absorbed from the cold box, and larger heat rejected to the kitchen."
+      },
       "example": {
-        "title": "Heat rejected by a kitchen fridge",
-        "problem": "A kitchen refrigerator removes $450\\,\\text{W}$ of heat from its food compartment while its compressor draws $150\\,\\text{W}$ of electrical power. Assuming steady cyclic operation, how much heat does the machine reject to the kitchen?",
+        "title": "Freezer ceiling",
+        "problem": "A freezer holds $T_c = 260$ K in a $T_h = 300$ K kitchen. Find the maximum refrigerator COP.",
         "steps": [
-          "Apply the first-law cycle balance $Q_h = Q_c + W$ with $Q_c = 450\\,\\text{W}$ and $W = 150\\,\\text{W}$.",
-          "Add the two inputs: $Q_h = 450 + 150 = 600\\,\\text{W}$.",
-          "The extra $150\\,\\text{W}$ is the electrical work reappearing as heat, so the kitchen gains more heat than the food loses."
+          "Use $COP_{R,max} = T_c/(T_h - T_c) = 260/(300 - 260)$.",
+          "$COP_{R,max} = 260/40 = 6.5$.",
+          "Each joule of electricity can move at most $6.5$ J of heat out of the food."
         ],
-        "result": "$Q_h = 600\\,\\text{W}$ of heat rejected to the kitchen."
+        "result": "$COP_{R,max} = 6.5$ for the $260$ K freezer."
       },
       "checks": [
-        { "question": "A freezer removes $900\\,\\text{J}$ from its interior during one cycle while $300\\,\\text{J}$ of work is supplied. How much heat in J is rejected to the room?", "answer": 1200, "placeholder": "Enter a number" },
-        { "question": "A refrigeration cycle on a P-V diagram is traced clockwise or counterclockwise?", "answer": ["counterclockwise", "counter-clockwise", "anticlockwise"], "placeholder": "Enter a keyword" }
+        {
+          "question": "What is the maximum COP for a 260 K freezer in a 300 K kitchen?",
+          "answer": 6.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "A refrigerator moves heat from cold to hot by consuming what?",
+          "answer": [
+            "work",
+            "electricity",
+            "power"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Coefficient of Performance: What You Get per Joule",
+      "title": "Coefficient of Performance",
       "paragraphs": [
-        "The <strong>coefficient of performance</strong>, or COP, measures what a cooling machine gives you per joule you pay for. For a refrigerator the useful effect is the heat removed, so $\\mathrm{COP}_R = Q_c/W$; for a heat pump the useful effect is the heat delivered, so $\\mathrm{COP}_{HP} = Q_h/W$. Both ratios are dimensionless, and unlike a heat-engine efficiency they can be much larger than one, because heat is moved rather than created from work.",
-        "Dividing the first-law balance $Q_h = Q_c + W$ by the work input gives the exact link $\\mathrm{COP}_{HP} = \\mathrm{COP}_R + 1$. A machine that pumps three joules of cold-side heat per joule of work therefore delivers four joules of hot-side heat for the same joule. Typical real values run from about $2$ to $4$ for domestic refrigerators and from about $3$ to $5$ for heat pumps in mild weather.",
-        "The COP also sizes the power supply: the required work is $W = Q_c/\\mathrm{COP}_R$ for cooling or $W = Q_h/\\mathrm{COP}_{HP}$ for heating. Doubling the cooling load at fixed COP doubles the electricity bill, while improving the COP cuts it proportionally. Because real COPs fall as the temperature gap widens, the same heat pump costs far more to run on a freezing night than on a mild evening."
+        "Efficiency makes no sense for a refrigerator, because the goal is moving heat rather than making work. The <strong>coefficient of performance</strong> replaces it: $COP_R = Q_c/W$ for cooling, the heat removed per unit work. Unlike efficiency, COP routinely exceeds one — moving heat is cheaper than making it, so values of $2$ to $5$ are normal.",
+        "Heating flips the numerator: a <strong>heat pump</strong> delivers $Q_h = Q_c + W$ into the house, so $COP_{HP} = Q_h/W = COP_R + 1$. The same machine that cools at COP $4$ heats at COP $5$, which is why heat pumps slash winter bills. Both COPs share the same work input; heating simply counts the work itself as useful output too.",
+        "Carnot caps both forms: $COP_{R,max} = T_c/(T_h-T_c)$ and $COP_{HP,max} = T_h/(T_h-T_c)$. Mild weather means towering COPs, while deep winter squeezes them toward one — electric resistance heating, with COP exactly $1$, becomes the fallback. Climate sets the prize; the machine collects part of it. A handy check is that the heating value always exceeds the cooling value by exactly one, since rejected heat equals absorbed heat plus compressor work."
       ],
       "formula": {
-        "heading": "KEY RELATION · Coefficients of performance",
-        "tex": "$$\\mathrm{COP}_R = \\frac{Q_c}{W},\\qquad \\mathrm{COP}_{HP} = \\frac{Q_h}{W} = \\mathrm{COP}_R + 1$$",
-        "note": "$Q_c$ is the cooling effect, $Q_h$ the heating effect, and $W$ the work input, all in the same energy units; the $+1$ follows from $Q_h = Q_c + W$."
+        "heading": "KEY RELATION · COP definitions",
+        "tex": "$$COP_R = \\frac{Q_c}{W} \\quad\\text{and}\\quad COP_{HP} = \\frac{Q_h}{W} = COP_R + 1$$",
+        "note": "Qc heat removed, Qh heat delivered, W work input; heating COP always exceeds cooling COP by exactly one."
       },
-      "figure": { "caption": "Coefficient of performance compared: with COP_R = 3.0 the refrigerator moves 3 J per joule of work while the same machine as a heat pump delivers 4 J, showing COP_HP = COP_R + 1." },
+      "figure": {
+        "caption": "Energy-flow bars for a refrigerator versus a heat pump, showing work plus moved heat combining into delivered heating."
+      },
       "example": {
-        "title": "Freezer power and rejected heat",
-        "problem": "A chest freezer must remove $240\\,\\text{W}$ of heat leaking through its walls, and its measured coefficient of performance is $\\mathrm{COP}_R = 2.0$. Find the electrical power draw and the heat rejected to the room.",
+        "title": "Rating a small fridge",
+        "problem": "A fridge removes $400$ J of heat per cycle using $100$ J of electrical work. Find its cooling COP and its heating COP run as a heat pump.",
         "steps": [
-          "Power follows from the COP definition: $W = Q_c/\\mathrm{COP}_R = 240/2.0 = 120\\,\\text{W}$.",
-          "Apply the cycle balance $Q_h = Q_c + W = 240 + 120 = 360\\,\\text{W}$.",
-          "Equivalently $\\mathrm{COP}_{HP} = 2.0 + 1 = 3.0$, so $Q_h = 3.0 \\times 120 = 360\\,\\text{W}$, confirming the sum."
+          "$COP_R = Q_c/W = 400/100 = 4.0$.",
+          "As a heat pump it would deliver $Q_h = 400 + 100 = 500$ J.",
+          "$COP_{HP} = 500/100 = 5.0$, exactly one above the cooling COP."
         ],
-        "result": "$W = 120\\,\\text{W}$ drawn and $Q_h = 360\\,\\text{W}$ rejected."
+        "result": "$COP_R = 4.0$ cooling and $COP_{HP} = 5.0$ heating."
       },
       "checks": [
-        { "question": "A refrigerator removes $500\\,\\text{J}$ per cycle using $125\\,\\text{J}$ of work. What is its $\\mathrm{COP}_R$?", "answer": 4, "placeholder": "Enter a number" },
-        { "question": "Can the COP of a heat pump exceed one?", "answer": ["yes"], "placeholder": "Enter yes or no" }
+        {
+          "question": "A fridge removes 400 J using 100 J of work. What is its cooling COP?",
+          "answer": 4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "A machine with cooling COP 4 has what heating COP?",
+          "answer": 5,
+          "placeholder": "Enter a number"
+        }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: temperature lift versus COP",
-        "description": "Raise the hot reservoir or lower the cold one and watch the Carnot COP fall as the lift grows.",
-        "config": { "mode": "carnot" },
+        "title": "Mini Experiment: mild weather bonus",
+        "description": "Raise the cold-box temperature toward room temperature and watch both COPs soar.",
+        "config": {
+          "mode": "carnot"
+        },
         "sliders": [
-          { "key": "Th", "label": "Hot reservoir (Th)", "min": 280, "max": 330, "step": 1, "value": 300, "unit": "K" },
-          { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 240, "max": 290, "step": 1, "value": 270, "unit": "K" }
+          {
+            "key": "Th",
+            "label": "Warm room",
+            "min": 280,
+            "max": 320,
+            "step": 1,
+            "value": 300,
+            "unit": "K"
+          },
+          {
+            "key": "Tc",
+            "label": "Cold box",
+            "min": 240,
+            "max": 280,
+            "step": 1,
+            "value": 260,
+            "unit": "K"
+          }
         ]
       }
     },
     {
-      "title": "The Reversed Carnot Cycle and the Cooling Limit",
+      "title": "The Vapor-Compression Cycle",
       "paragraphs": [
-        "Run a Carnot engine backward and every arrow reverses: heat $Q_c$ enters at the cold temperature $T_c$, work $W$ enters from outside, and heat $Q_h$ leaves at the hot temperature $T_h$. The <strong>reversed Carnot cycle</strong> keeps the same four reversible steps, two isotherms joined by two adiabats, and on a temperature-entropy diagram it is a rectangle traced opposite to the engine direction. Because each step is reversible, the entropy delivered equals the entropy collected, so $Q_h/T_h = Q_c/T_c$.",
-        "Combining $Q_h/T_h = Q_c/T_c$ with $Q_h = Q_c + W$ gives the ceiling no real machine can beat: $\\mathrm{COP}_{R,\\max} = T_c/(T_h - T_c)$ for cooling and $\\mathrm{COP}_{HP,\\max} = T_h/(T_h - T_c)$ for heating. Both formulas demand absolute temperatures in kelvin, and they obey the $+1$ rule exactly. Any claim of beating them between the same two reservoirs is a claim of a perpetual-motion machine of the second kind.",
-        "The numbers explain why mild gaps are cheap and deep cold is dear. A fridge holding $4^\\circ\\text{C}$ ($277\\,\\text{K}$) in a $25^\\circ\\text{C}$ ($298\\,\\text{K}$) kitchen faces a limit of $277/21 \\approx 13.2$, while a freezer at $-18^\\circ\\text{C}$ ($255\\,\\text{K}$) faces $255/43 \\approx 5.9$. As $T_c$ approaches absolute zero the denominator dominates and the work per joule removed grows without bound, which is the refrigeration face of the third law."
+        "Real fridges do not pump gas around a Carnot loop; they exploit boiling. In the <strong>vapor-compression cycle</strong> a cold low-pressure liquid evaporates inside the fridge, soaking up latent heat from the food. The resulting vapor is compressed to high pressure, condenses in coils behind or beneath the unit, and dumps its latent heat into the kitchen before throttling back down.",
+        "Four components do the work: the <strong>evaporator</strong> absorbs heat at low pressure, the <strong>compressor</strong> squeezes the vapor, the <strong>condenser</strong> rejects heat at high pressure, and the <strong>expansion valve</strong> drops the pressure with no work extracted. Throttling is irreversible — a deliberate sacrifice of efficiency for simplicity, cheapness, and reliability.",
+        "Enthalpy bookkeeping rates the cycle: $COP_R = (h_1-h_4)/(h_2-h_1)$, where $h$ values are read from refrigerant tables at each station. A typical small unit evaporates with $h_1-h_4 = 150$ kJ/kg and compresses with $h_2-h_1 = 50$ kJ/kg, giving COP $3$. Tables turn plumbing into arithmetic. Students often forget that throttling holds enthalpy constant, so the expansion valve exit inherits the condenser exit value directly."
       ],
       "formula": {
-        "heading": "KEY RELATION · Reversed Carnot limits",
-        "tex": "$$\\mathrm{COP}_{R,\\max} = \\frac{T_c}{T_h - T_c},\\qquad \\mathrm{COP}_{HP,\\max} = \\frac{T_h}{T_h - T_c}$$",
-        "note": "$T_c$ and $T_h$ are the absolute cold and hot reservoir temperatures in kelvin; no machine operating between them can exceed these COPs."
+        "heading": "KEY RELATION · vapor-compression COP",
+        "tex": "$$COP_R = \\frac{h_1 - h_4}{h_2 - h_1}$$",
+        "note": "h1 evaporator exit, h4 valve exit, h2 compressor exit enthalpies; numerator is cooling per kg, denominator work per kg."
       },
-      "figure": { "caption": "The reversed Carnot cycle on a temperature-entropy diagram: a rectangle between Tc = 277 K and Th = 298 K traced counterclockwise, with Qc/Tc = Qh/Th and COP_R,max = 13.2." },
+      "figure": {
+        "caption": "Vapor-compression loop diagram: evaporator, compressor, condenser, and expansion valve with refrigerant state at each station."
+      },
       "example": {
-        "title": "Minimum power for a cold-night heat pump",
-        "problem": "A house needs $6.0\\,\\text{kW}$ of heating while the outdoor air is $-3^\\circ\\text{C}$ ($270\\,\\text{K}$) and the indoor air is $22^\\circ\\text{C}$ ($295\\,\\text{K}$). Find the Carnot heating COP and the minimum possible electrical power.",
+        "title": "COP from enthalpies",
+        "problem": "A refrigerant has $h_1 = 400$ kJ/kg leaving the evaporator, $h_2 = 450$ kJ/kg leaving the compressor, and $h_4 = 250$ kJ/kg entering the evaporator. Find the COP.",
         "steps": [
-          "Carnot heating limit: $\\mathrm{COP}_{HP,\\max} = T_h/(T_h - T_c) = 295/(295 - 270) = 295/25 = 11.8$.",
-          "Minimum work for the required heat: $W_{\\min} = Q_h/\\mathrm{COP}_{HP,\\max} = 6000/11.8 = 508\\,\\text{W}$.",
-          "A real pump with $\\mathrm{COP} \\approx 3$ would draw about $2.0\\,\\text{kW}$, roughly four times this reversible minimum."
+          "Cooling per kg is $h_1 - h_4 = 400 - 250 = 150$ kJ/kg.",
+          "Work per kg is $h_2 - h_1 = 450 - 400 = 50$ kJ/kg.",
+          "$COP_R = 150/50 = 3.0$."
         ],
-        "result": "$\\mathrm{COP}_{HP,\\max} = 11.8$ and $W_{\\min} \\approx 0.51\\,\\text{kW}$."
+        "result": "$COP_R = 3.0$ for this cycle."
       },
       "checks": [
-        { "question": "A Carnot refrigerator works between $T_c = 250\\,\\text{K}$ and $T_h = 300\\,\\text{K}$. What is its maximum $\\mathrm{COP}_R$?", "answer": 5, "placeholder": "Enter a number" },
-        { "question": "The Carnot COP formulas require temperatures on which scale?", "answer": ["kelvin", "absolute", "absolute scale"], "placeholder": "Enter a keyword" }
+        {
+          "question": "With 150 kJ/kg cooling and 50 kJ/kg work, what is the COP?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which component squeezes low-pressure vapor to high pressure?",
+          "answer": [
+            "compressor"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Vapor-Compression Cycle: Real Hardware",
+      "title": "Refrigerants: Choosing the Fluid",
       "paragraphs": [
-        "Almost every domestic machine runs the <strong>vapor-compression cycle</strong>, which exploits boiling and condensing to absorb and release large heats at nearly constant temperature. Cold low-pressure liquid evaporates in the evaporator, soaking up $Q_c$; the resulting vapor is compressed to a hot high-pressure gas; that gas condenses in the condenser, dumping $Q_h$; and the warm liquid flashes back to a cold mixture through the expansion valve. Four steady-flow devices, one circulating refrigerant, continuous cooling.",
-        "On a pressure-enthalpy diagram the cycle is a rounded loop with one beautifully simple leg: throttling through the valve is <strong>isenthalpic</strong>, so the enthalpies before and after the valve are equal ($h_4 = h_3$). Compression is ideally isentropic, and the cooling effect per kilogram is $h_1 - h_4$ while the work per kilogram is $h_2 - h_1$, giving $\\mathrm{COP}_R = (h_1 - h_4)/(h_2 - h_1)$. Real cycles add a little superheat at the evaporator exit to protect the compressor and a little subcooling at the condenser exit to raise capacity.",
-        "Losses separate textbook loops from hardware: the compressor is not perfectly isentropic, pressure drops line the piping, and finite temperature gaps in both heat exchangers force extra lift. Refrigerant choice matters as well, with older CFCs and HCFCs phased out for ozone damage and high-GWP HFCs now giving way to low-GWP options such as R-32, propane, and carbon dioxide. Good design chases every degree of unnecessary lift out of the cycle."
+        "The working fluid decides everything: it must boil at the cold temperature, condense at room temperature, carry large latent heat, and play nicely with oils, seals, lungs, and the planet. Early <strong>refrigerants</strong> like ammonia cooled superbly but poisoned; CFCs like R-12 were safe to breathe yet devoured the ozone layer. Each generation fixed one flaw and revealed another.",
+        "Two environmental scores now dominate: <strong>ozone depletion potential</strong> (ODP), with CFCs at $1$ and modern HFCs near $0$, and <strong>global warming potential</strong> (GWP), the $100$-year CO2 equivalence of one kilogram leaked. R-12 carries a GWP near $10900$ while R-134a sits near $1430$ — about seven times gentler per leaked kilogram, though still far from harmless.",
+        "Today's shift favors hydrocarbons like propane (R-290, GWP under $1$) and CO2 itself (R-744) despite flammability and high-pressure plumbing. The ideal refrigerant — efficient, safe, and green — does not exist, so engineers match the fluid to the job: ammonia for warehouses, CO2 for supermarkets, propane for small sealed units."
       ],
       "formula": {
-        "heading": "KEY RELATION · Vapor-compression COP from enthalpies",
-        "tex": "$$\\mathrm{COP}_R = \\frac{h_1 - h_4}{h_2 - h_1},\\qquad h_4 = h_3$$",
-        "note": "$h_1$ is the compressor-inlet enthalpy, $h_2$ the compressor-exit enthalpy, and $h_3 = h_4$ the condenser-exit and valve-exit enthalpies, all in kJ/kg; throttling is isenthalpic."
+        "heading": "KEY RELATION · leak climate cost",
+        "tex": "$$m_{CO2e} = m \\times GWP$$",
+        "note": "m is leaked refrigerant mass, GWP its 100-year warming potential; one kg of R-12 leaked equals ~10900 kg of CO2."
       },
-      "figure": { "caption": "The vapor-compression loop through evaporator, compressor, condenser, and expansion valve, with state enthalpies h1 = 256, h2 = 296, h3 = h4 = 120 kJ/kg giving COP_R = 3.4." },
+      "figure": {
+        "caption": "Refrigerant generations timeline from ammonia to CFCs to HFCs to propane and CO2, with ODP and GWP bars shrinking across generations."
+      },
       "example": {
-        "title": "COP from refrigerant enthalpies",
-        "problem": "A vapor-compression cycle uses a refrigerant with compressor-inlet enthalpy $h_1 = 256\\,\\text{kJ/kg}$, compressor-exit enthalpy $h_2 = 296\\,\\text{kJ/kg}$, and condenser-exit enthalpy $h_3 = 120\\,\\text{kJ/kg}$. The valve throttles the liquid so $h_4 = h_3$. For $2.0\\,\\text{kW}$ of cooling, find the COP, the refrigerant mass flow, and the compressor power.",
+        "title": "R-12 versus R-134a leaks",
+        "problem": "Compare the climate cost of leaking $1.00$ kg of R-12 (GWP $10900$) versus R-134a (GWP $1430$).",
         "steps": [
-          "Cooling per kilogram: $q_c = h_1 - h_4 = 256 - 120 = 136\\,\\text{kJ/kg}$; work per kilogram: $w = h_2 - h_1 = 296 - 256 = 40\\,\\text{kJ/kg}$.",
-          "Coefficient of performance: $\\mathrm{COP}_R = 136/40 = 3.4$.",
-          "Mass flow: $\\dot{m} = Q_c/q_c = 2.0/136 = 0.0147\\,\\text{kg/s}$ (about $14.7\\,\\text{g/s}$).",
-          "Compressor power: $W = \\dot{m}w = 0.0147 \\times 40 = 0.59\\,\\text{kW}$, consistent with $W = 2.0/3.4$."
+          "R-12 cost: $1.00 \\times 10900 = 10900$ kg CO2e.",
+          "R-134a cost: $1.00 \\times 1430 = 1430$ kg CO2e.",
+          "Ratio is $10900/1430 = 7.6$: the older fluid warms about seven times more per kilogram."
         ],
-        "result": "$\\mathrm{COP}_R = 3.4$ with $\\dot{m} \\approx 14.7\\,\\text{g/s}$ and $W \\approx 0.59\\,\\text{kW}$."
+        "result": "R-12: $10900$ kg CO2e; R-134a: $1430$ kg CO2e; ratio $7.6$."
       },
       "checks": [
-        { "question": "A cycle has $h_1 = 250$, $h_4 = 110$, and $h_2 = 290$ kJ/kg. What is $\\mathrm{COP}_R$?", "answer": 3.5, "placeholder": "Enter a number" },
-        { "question": "Which component of the vapor-compression cycle consumes shaft work?", "answer": ["compressor"], "placeholder": "Enter a keyword" }
+        {
+          "question": "How many times larger is the GWP of R-12 (10900) than R-134a (1430), nearest tenth?",
+          "answer": 7.6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What does GWP measure: the warming effect relative to which gas?",
+          "answer": [
+            "carbon dioxide",
+            "co2"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: pressures on the P-V loop",
-        "description": "Shift the reservoir temperatures to see the vapor-compression loop stretch and the work area grow.",
-        "config": { "mode": "pv" },
+        "title": "Mini Experiment: leak cost calculator",
+        "description": "Adjust the charge size and compare the climate cost of old versus modern refrigerants.",
+        "config": {
+          "mode": "carnot"
+        },
         "sliders": [
-          { "key": "Th", "label": "Hot reservoir (Th)", "min": 280, "max": 330, "step": 1, "value": 305, "unit": "K" },
-          { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 240, "max": 290, "step": 1, "value": 265, "unit": "K" }
+          {
+            "key": "Th",
+            "label": "Warm room",
+            "min": 280,
+            "max": 320,
+            "step": 1,
+            "value": 300,
+            "unit": "K"
+          },
+          {
+            "key": "ratio",
+            "label": "Compression ratio",
+            "min": 1,
+            "max": 12,
+            "step": 0.5,
+            "value": 4,
+            "unit": "x"
+          }
         ]
       }
     },
     {
-      "title": "Exergy: Measuring the Quality of Cold",
+      "title": "Heat Pumps for Heating",
       "paragraphs": [
-        "Energy is conserved, but usefulness is not, and <strong>exergy</strong> is the name for the useful part: the maximum work obtainable from a system brought reversibly into equilibrium with the environment at $T_0$. Heat delivered near ambient temperature carries little exergy, while the same heat at a large temperature difference carries much more. Cold below ambient also carries exergy, because a reversible engine running between the environment and the cold space could still produce work.",
-        "Every irreversibility destroys exergy in exact proportion to the entropy it generates, through the Gouy-Stodola relation $X_{destroyed} = T_0 S_{gen}$. The <strong>second-law efficiency</strong> of a cooling machine compares its actual COP with the reversible ceiling at the same temperatures, $\\eta_{II} = \\mathrm{COP}/\\mathrm{COP}_{Carnot}$. Typical household machines score only $0.2$ to $0.4$, meaning three-quarters or more of the thermodynamic potential is thrown away inside real hardware.",
-        "An exergy audit usually convicts the same suspects: throttling across the expansion valve, irreversible compression, and heat transfer across finite temperature gaps in the evaporator and condenser. Widening the heat exchangers shrinks those gaps, variable-speed compressors avoid on-off cycling losses, and economizer or two-stage layouts cut throttling waste. Each improvement raises the COP toward, but never above, the Carnot ceiling set by the two reservoir temperatures."
+        "A <strong>heat pump</strong> is an air conditioner pointed inward: it chills the outdoors to warm the house, delivering several joules of heat per joule of electricity. On a mild $10$°C day with a $20$°C interior, Carnot allows COP near $28$, and real units achieve $4$ to $5$. The colder it gets outside, the harder each joule is squeezed — exactly the Carnot squeeze.",
+        "Cold-climate pumps add tricks: variable-speed compressors, larger outdoor coils, and brief defrost reversals that melt accumulated frost. Below about $-15$°C many systems blend in resistance heat, gliding from COP $2$ toward COP $1$. Sizing for the coldest week plus a backup strip keeps houses warm through polar snaps.",
+        "The payoff is decarbonization: a COP-$4$ pump turns one unit of grid electricity into four units of heat, beating gas furnaces on both cost and carbon wherever grids are reasonably clean. Heating, once the hardest climate problem, becomes a refrigeration problem already solved. The freezer and the furnace converge."
       ],
       "formula": {
-        "heading": "KEY RELATION · Second-law efficiency and exergy destruction",
-        "tex": "$$\\eta_{II} = \\frac{\\mathrm{COP}}{\\mathrm{COP}_{Carnot}},\\qquad X_{destroyed} = T_0 S_{gen}$$",
-        "note": "$\\eta_{II}$ is the fraction of the reversible COP actually achieved, $T_0$ the environment temperature in kelvin, and $S_{gen} \\ge 0$ the entropy generated by irreversibilities."
+        "heading": "KEY RELATION · heating COP ceiling",
+        "tex": "$$COP_{HP,max} = \\frac{T_h}{T_h - T_c}$$",
+        "note": "Maximum heat delivered per unit work between indoor Th and outdoor Tc in kelvin; falls as the outdoor temperature drops."
       },
-      "figure": { "caption": "Exergy audit of a kitchen fridge: of the work input, only 23 percent becomes useful cooling exergy while throttling, compression, and finite-gap heat transfer destroy the rest." },
+      "figure": {
+        "caption": "A house warmed by a heat pump drawing heat from cold outdoor air, with COP bars falling as outdoor temperature drops."
+      },
       "example": {
-        "title": "Second-law efficiency of a fridge",
-        "problem": "A refrigerator holds $4^\\circ\\text{C}$ ($277\\,\\text{K}$) in a $25^\\circ\\text{C}$ ($298\\,\\text{K}$) kitchen and runs with a measured $\\mathrm{COP}_R = 3.0$. Find its Carnot limit and its second-law efficiency.",
+        "title": "Mild-day heating ceiling",
+        "problem": "A heat pump warms a $T_h = 300$ K house from $T_c = 270$ K outdoor air. Find the maximum heating COP.",
         "steps": [
-          "Carnot cooling limit: $\\mathrm{COP}_{R,\\max} = T_c/(T_h - T_c) = 277/(298 - 277) = 277/21 = 13.2$.",
-          "Second-law efficiency: $\\eta_{II} = 3.0/13.2 = 0.227$, about $23\\%$.",
-          "More than three-quarters of the incoming exergy is destroyed by throttling, compression, and finite-gap heat transfer."
+          "Use $COP_{HP,max} = T_h/(T_h - T_c) = 300/(300 - 270)$.",
+          "$COP_{HP,max} = 300/30 = 10.0$.",
+          "Real units reach perhaps half of this; resistance heat manages only $1$."
         ],
-        "result": "$\\eta_{II} \\approx 0.23$, so the fridge reaches about $23\\%$ of its reversible potential."
+        "result": "$COP_{HP,max} = 10.0$ on this mild day."
       },
       "checks": [
-        { "question": "A machine has actual $\\mathrm{COP}_R = 2.5$ against a Carnot limit of $10$. What is its second-law efficiency?", "answer": 0.25, "placeholder": "Enter a number" },
-        { "question": "Exergy destruction equals $T_0$ times what generated quantity?", "answer": ["entropy", "entropy generation"], "placeholder": "Enter a keyword" }
+        {
+          "question": "What is the maximum heating COP between 300 K indoors and 270 K outdoors?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What device delivers several joules of heat per joule of electricity by chilling the outdoors?",
+          "answer": [
+            "heat pump",
+            "heatpump"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Real Machines: Ratings, Climates, and Limits",
+      "title": "Sizing, Power, and Bills",
       "paragraphs": [
-        "Catalog ratings translate the COP into shopping numbers: the energy efficiency ratio is $\\mathrm{EER} = 3.412 \\times \\mathrm{COP}_R$ in Btu per watt-hour, while seasonal ratings such as SEER and HSPF average performance over a representative climate. Cooling capacity is often quoted in tons of refrigeration, with $1\\,\\text{ton} = 3.517\\,\\text{kW}$, the cooling rate that freezes one ton of ice per day. A $3$-ton unit with $\\mathrm{EER} = 12$ therefore cools at $10.6\\,\\text{kW}$ with a COP near $3.5$.",
-        "Cold weather squeezes heat pumps from both sides: the Carnot ceiling falls as the outdoor temperature drops, and frost on the outdoor coil forces energy-hungry defrost cycles. Below the <strong>balance point</strong>, where the shrinking capacity meets the growing heating load, backup resistance heat must close the gap at a COP of exactly $1$. Cold-climate models fight back with vapor injection, larger coils, and variable-speed drives that hold useful capacity well below freezing.",
-        "The ultimate limits are therefore a stack: Carnot caps the COP at the reservoir temperatures, exergy losses take their cut inside real components, and climate plus regulation constrain the refrigerant and the rating. Even so, a pump with $\\mathrm{COP} = 3$ heats with one-third the electricity of resistance heating, which is why heat pumps anchor most low-carbon heating plans. Size the unit for the coldest week, minimize the lift, and every joule of work moves several joules of heat."
+        "Buying cooling means matching capacity to load: a room gaining $2$ kW of heat needs $2$ kW of heat removal, and the electricity drawn is that load divided by COP. A COP-$4$ unit removes $2$ kW while sipping only $0.5$ kW. Oversizing wastes money and short-cycles; undersizing runs forever on the hottest day.",
+        "Energy bills follow from power times time. A $2$ kW-input heat pump at COP $4$ delivers $8$ kW of heat; running five evening hours moves $40$ kWh of warmth while the meter records only $10$ kWh. At $0.20$ per kWh that evening costs $2.00$ instead of the $8.00$ resistance heating would charge. Oversized units short-cycle and dehumidify poorly, so matching capacity to the design heating load matters more than raw tonnage.",
+        "Labels compress all this into seasonal numbers: <strong>SEER</strong> for cooling and <strong>HSPF</strong> for heating average COP over a whole climate year. Comparing two units is then arithmetic — divide the seasonal load by each rating, multiply by the tariff, and the payback time appears. Thermodynamics becomes shopping."
       ],
       "formula": {
-        "heading": "KEY RELATION · Ratings and capacity conversions",
-        "tex": "$$\\mathrm{EER} = 3.412\\times\\mathrm{COP}_R,\\qquad 1\\,\\text{ton} = 3.517\\,\\text{kW}$$",
-        "note": "EER is the energy efficiency ratio in Btu/Wh, $\\mathrm{COP}_R$ the dimensionless cooling COP, and the ton of refrigeration a cooling-capacity unit equal to $3.517\\,\\text{kW}$."
+        "heading": "KEY RELATION · electricity from heat load",
+        "tex": "$$E = \\frac{Q}{COP} \\quad\\text{and}\\quad \\text{cost} = E \\times \\text{tariff}$$",
+        "note": "E is electrical energy, Q the heat moved, COP the rated performance; multiply by the tariff for the bill."
       },
-      "figure": { "caption": "Heating COP versus outdoor temperature for an air-source heat pump: capacity and COP fall as it gets colder until backup resistance heat takes over below the balance point." },
+      "figure": {
+        "caption": "Bill comparison bars: resistance heating versus COP-2, COP-4, and COP-5 heat pumps for the same 40 kWh of delivered warmth."
+      },
       "example": {
-        "title": "Power draw of a 3-ton air conditioner",
-        "problem": "A $3$-ton residential air conditioner ($1\\,\\text{ton} = 3.517\\,\\text{kW}$) is rated at $\\mathrm{EER} = 12$. Find its COP and its electrical power draw at full load.",
+        "title": "Evening heating bill",
+        "problem": "A COP-$4$ heat pump draws $2.0$ kW of electricity for $5.0$ hours at $0.20$ per kWh. Find the electricity used, the heat delivered, and the cost.",
         "steps": [
-          "Cooling capacity: $Q_c = 3 \\times 3.517 = 10.55\\,\\text{kW}$.",
-          "Convert the rating: $\\mathrm{COP}_R = \\mathrm{EER}/3.412 = 12/3.412 = 3.52$.",
-          "Power draw: $W = Q_c/\\mathrm{COP}_R = 10.55/3.52 = 3.0\\,\\text{kW}$."
+          "Electricity: $E = 2.0 \\times 5.0 = 10$ kWh.",
+          "Heat delivered: $Q = 4.0 \\times 10 = 40$ kWh of warmth.",
+          "Cost: $10 \\times 0.20 = 2.00$ currency units for the evening."
         ],
-        "result": "$\\mathrm{COP}_R \\approx 3.5$ and $W \\approx 3.0\\,\\text{kW}$ at full load."
+        "result": "$10$ kWh used, $40$ kWh delivered, costing $2.00$."
       },
       "checks": [
-        { "question": "An air conditioner is rated at $\\mathrm{EER} = 13.648$. What is its $\\mathrm{COP}_R$?", "answer": 4, "placeholder": "Enter a number" },
-        { "question": "As the outdoor temperature falls, the heating COP of an air-source heat pump rises or falls?", "answer": ["falls", "decreases", "drops"], "placeholder": "Enter a keyword" }
+        {
+          "question": "The heat pump above uses how many kWh of electricity?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What seasonal rating averages cooling performance over a climate year?",
+          "answer": [
+            "seer"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: cold-climate penalty",
-        "description": "Drop the outdoor temperature and watch the heating COP slide toward resistance heating.",
-        "config": { "mode": "carnot" },
+        "title": "Mini Experiment: bills versus COP",
+        "description": "Change the compression ratio and room temperature to see bills fall as COP rises.",
+        "config": {
+          "mode": "carnot"
+        },
         "sliders": [
-          { "key": "Th", "label": "Indoor temperature (Th)", "min": 280, "max": 310, "step": 1, "value": 295, "unit": "K" },
-          { "key": "Tc", "label": "Outdoor temperature (Tc)", "min": 240, "max": 290, "step": 1, "value": 265, "unit": "K" }
+          {
+            "key": "Th",
+            "label": "Warm room",
+            "min": 280,
+            "max": 320,
+            "step": 1,
+            "value": 300,
+            "unit": "K"
+          },
+          {
+            "key": "Tc",
+            "label": "Cold box",
+            "min": 240,
+            "max": 280,
+            "step": 1,
+            "value": 260,
+            "unit": "K"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Second-Law Efficiency",
+      "paragraphs": [
+        "Raw COP flatters mild climates, so engineers grade machines against their own ceiling. <strong>Second-law efficiency</strong> is actual COP divided by Carnot COP: a freezer at COP $2.5$ against a ceiling of $6.5$ runs at $38$ percent of perfection. Two machines with different COPs in different climates can thus be compared fairly — the higher second-law score is the better machine.",
+        "Where does the missing share go? Finite-temperature gaps in both heat exchangers, friction and electrical losses in the compressor, and the irreversible throttling step each mint entropy. The lost cooling equals $T_c$ times the entropy generated per cycle, a direct bill for every irreversibility. Better exchangers and gentler compression buy back the largest slices.",
+        "This framing guides upgrades: doubling heat-exchanger area or switching to a lower-GWP fluid with better transport properties lifts second-law efficiency measurably, while polishing an already near-reversible compressor barely moves it. Attack the biggest entropy source first. The Carnot ceiling tells you how much room remains."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · second-law efficiency",
+        "tex": "$$\\eta_{II} = \\frac{COP}{COP_{max}}$$",
+        "note": "Eta-II compares actual COP to the Carnot COP between the same reservoirs; lost capacity equals Tc times entropy generated."
+      },
+      "figure": {
+        "caption": "Waterfall chart from the Carnot ceiling down through exchanger, compressor, and throttling losses to the actual COP."
+      },
+      "example": {
+        "title": "Grading a freezer",
+        "problem": "A freezer runs at $COP = 2.5$ between $260$ K and $300$ K, where $COP_{max} = 6.5$. Find its second-law efficiency.",
+        "steps": [
+          "Use $\\eta_{II} = COP/COP_{max} = 2.5/6.5$.",
+          "$\\eta_{II} = 0.3846$, or $38.5$ percent.",
+          "Over $60$ percent of the ceiling is lost to exchangers, compressor, and valve."
+        ],
+        "result": "$\\eta_{II} = 38.5\\%$ of the Carnot ideal."
+      },
+      "checks": [
+        {
+          "question": "A COP-2.5 freezer against a 6.5 ceiling has what second-law efficiency in percent (nearest tenth)?",
+          "answer": 38.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Actual COP divided by Carnot COP is called what efficiency?",
+          "answer": [
+            "second-law",
+            "second law",
+            "second law efficiency"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Cold Without Costing the Earth",
+      "paragraphs": [
+        "Cooling demand is exploding: billions of new air conditioners will switch on in warming cities this decade. Each unit leaks a little refrigerant and draws grid power for decades, so its lifetime footprint — the <strong>total equivalent warming impact</strong> (TEWI) — sums direct leaks plus indirect electricity emissions. Designing for TEWI means efficient cycles, tight joints, and low-GWP fluids together.",
+        "Numbers focus the mind: leaking $0.50$ kg of R-410A (GWP $2088$) equals $1044$ kg of CO2 — a year's driving — before counting a single kilowatt-hour. Recovery, leak detection, and destruction of retired banks keep that banked warming out of the sky. Servicing practice matters as much as chemistry. Natural options like propane and carbon dioxide carry tiny warming potentials, which is why many new systems favor them despite added design care.",
+        "The path forward pairs heat pumps with clean grids, swaps in propane, CO2, and ammonia where each fits, and cools buildings with shade and thermal mass before machines. The second law sets the floor on energy use; human choices decide the fluid and the fuel. Cold comfort need not cost the climate."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · total warming impact",
+        "tex": "$$TEWI = m \\times GWP + E \\times \\beta$$",
+        "note": "m is leaked mass with warming potential GWP, E lifetime electricity use, beta grid emissions per kWh; both terms must fall."
+      },
+      "figure": {
+        "caption": "TEWI stacked bars for old versus modern systems: direct leak warming shrinking beside indirect electricity warming, with grid and fluid fixes labeled."
+      },
+      "example": {
+        "title": "Cost of a slow leak",
+        "problem": "A unit leaks $0.50$ kg of R-410A (GWP $2088$). Find the direct CO2-equivalent warming.",
+        "steps": [
+          "Direct impact is $m \\times GWP = 0.50 \\times 2088$.",
+          "$0.50 \\times 2088 = 1044$ kg CO2e.",
+          "That single leak rivals a year of driving an efficient car."
+        ],
+        "result": "$1044$ kg CO2e from the $0.50$ kg leak."
+      },
+      "checks": [
+        {
+          "question": "Leaking 0.50 kg of R-410A (GWP 2088) equals how many kg of CO2?",
+          "answer": 1044,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What acronym totals direct leak warming plus indirect electricity emissions?",
+          "answer": [
+            "tewi"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: greening the cycle",
+        "description": "Tighten the reservoir gap and raise compression efficiency to shrink lifetime warming impact.",
+        "config": {
+          "mode": "carnot"
+        },
+        "sliders": [
+          {
+            "key": "Th",
+            "label": "Warm room",
+            "min": 280,
+            "max": 320,
+            "step": 1,
+            "value": 300,
+            "unit": "K"
+          },
+          {
+            "key": "Tc",
+            "label": "Cold box",
+            "min": 240,
+            "max": 280,
+            "step": 1,
+            "value": 260,
+            "unit": "K"
+          }
         ]
       }
     }

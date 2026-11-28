@@ -1,222 +1,482 @@
 {
   "slug": "damped_driven_oscillations",
-  "title": "Damped & Driven Oscillations",
-  "subtitle": "Master damping ratios, resonance curves and quality factors, then predict how real oscillators ring down, respond to forcing and lose energy.",
+  "title": "Damped and Driven Oscillations",
+  "subtitle": "Master damping regimes, forced response, resonance curves, and the quality factor so you can predict how real oscillators behave.",
   "heroLead": "The Physics of",
-  "overview": "Every real oscillator loses energy and every machine is pushed by something. This lesson follows a damped spring from free ring-down through the three damping regimes, quantifies energy loss, then adds a periodic drive to derive the steady-state response, the resonance peak and the quality factor that summarises it all.",
+  "overview": "From shock absorbers to tuned circuits, this lesson turns the ideal spring into a realistic damped and driven oscillator. You will classify damping regimes, derive resonance, measure the quality factor, and control forced vibrations with confidence.",
   "sim": {
     "type": "oscillator",
-    "title": "Ring-Down Lab: Damping and Resonance",
-    "description": "Sweep the drive frequency and damping ratio to watch the transient die away and the steady-state amplitude rise toward resonance.",
-    "config": { "mode": "spring" },
+    "title": "Driven Spring Lab: Hunting Resonance",
+    "description": "Set the damping and drive frequency, then watch the steady amplitude peak sharply near resonance.",
+    "config": {
+      "mode": "spring"
+    },
     "sliders": [
-      { "key": "amplitude", "label": "Initial amplitude (A₀)", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
-      { "key": "frequency", "label": "Drive frequency (f)", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "Hz" },
-      { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "" }
+      {
+        "key": "damping",
+        "label": "Damping coeff.",
+        "min": 0,
+        "max": 0.8,
+        "step": 0.01,
+        "value": 0.08,
+        "unit": "kg/s"
+      },
+      {
+        "key": "frequency",
+        "label": "Drive freq.",
+        "min": 0.1,
+        "max": 3,
+        "step": 0.05,
+        "value": 0.8,
+        "unit": "Hz"
+      },
+      {
+        "key": "amplitude",
+        "label": "Drive amplitude",
+        "min": 0.1,
+        "max": 2,
+        "step": 0.05,
+        "value": 1,
+        "unit": "m"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Free Oscillation with Damping",
+      "title": "Simple Harmonic Motion Revisited",
       "paragraphs": [
-        "In a real spring-mass system, air resistance and internal friction remove mechanical energy, so the motion is a <strong>damped oscillation</strong>. The simplest model adds a velocity-dependent drag force $F_{\\text{drag}}=-b\\dot{x}$ to the restoring force $-kx$, where the constant $b$ is the damping coefficient in kg/s. Newton's second law then gives $m\\ddot{x}+b\\dot{x}+kx=0$, the master equation for every oscillator in this lesson.",
-        "Dividing by $m$ rewrites the equation using two parameters. The <strong>natural frequency</strong> $\\omega_0=\\sqrt{k/m}$ is the rate the oscillator would have with no drag at all. The <strong>decay rate</strong> $\\gamma=b/(2m)$ has units of inverse seconds and controls exactly how quickly the amplitude shrinks. When $\\gamma<\\omega_0$ the mass still oscillates, but at the slightly lower <strong>damped frequency</strong> $\\omega_d=\\sqrt{\\omega_0^2-\\gamma^2}$ rather than at the natural rate $\\omega_0$.",
-        "The underdamped solution is $x(t)=A_0e^{-\\gamma t}\\cos(\\omega_d t+\\phi)$. The cosine sets the oscillation while the exponential is an <strong>envelope</strong> that squeezes the peaks toward zero. Because the envelope is exponential, successive peaks shrink by the same factor per period, so a plot of $\\ln A_n$ against cycle number is a straight line with slope $-\\gamma T_d$. The rhythm survives; the size fades."
+        "A <strong>simple harmonic oscillator</strong> is any system pulled back toward equilibrium by a force proportional to displacement, $F = -kx$. A mass on a spring obeys $m d^2x/dt^2 + kx = 0$, whose solution $x(t) = A \\cos(\\omega_0 t + \\phi)$ repeats forever with natural frequency $\\omega_0 = \\sqrt{k/m}$. Because no energy leaves this ideal model, the amplitude $A$ stays fixed and the motion traces a perfect sinusoid in time.",
+        "The trio of amplitude, frequency, and phase fully describes the motion: $A$ sets the swing size, $f_0 = \\omega_0/2\\pi$ sets how many cycles occur per second, and $\\phi$ sets where the cycle starts. Velocity leads displacement by a quarter cycle and acceleration opposes it, so energy sloshes back and forth between kinetic $mv^2/2$ and elastic $kx^2/2$ forms while the total $E = kA^2/2$ stays constant.",
+        "Real springs approximate this ideal only for small stretches and short times, which is why this chapter is the launchpad rather than the destination. Clocks, seismometers, and radio tuners all start from $\\omega_0 = \\sqrt{k/m}$, then add the two ingredients reality demands: a <strong>damping</strong> force that drains energy and a periodic <strong>drive</strong> that feeds it back. The rest of the lesson studies their contest."
       ],
       "formula": {
-        "heading": "KEY RELATION · The damped oscillator",
-        "tex": "$$m\\ddot{x}+b\\dot{x}+kx=0,\\qquad \\gamma=\\frac{b}{2m},\\qquad \\omega_0=\\sqrt{\\frac{k}{m}},\\qquad \\omega_d=\\sqrt{\\omega_0^2-\\gamma^2}$$",
-        "note": "$m$ is the mass in kg, $b$ the damping coefficient in kg/s, $k$ the spring constant in N/m, $\\gamma$ the amplitude decay rate in s⁻¹, $\\omega_0$ the undamped natural frequency and $\\omega_d$ the damped oscillation frequency, both in rad/s."
+        "heading": "KEY RELATION - natural frequency",
+        "tex": "$$\\omega_0 = \\sqrt{\\frac{k}{m}} \\quad\\text{and}\\quad x(t) = A\\cos(\\omega_0 t + \\phi)$$",
+        "note": "k is the spring constant, m the mass, A the amplitude, and phi the phase; valid for undamped free oscillation about a stable equilibrium."
       },
-      "figure": { "caption": "Displacement of an underdamped oscillator against time: the oscillation at ω_d sits inside the exponential envelope ±A₀e^(−γt), and successive peaks shrink by the same factor each period." },
+      "figure": {
+        "caption": "A mass on a spring tracing a sinusoidal position curve with amplitude, period, and energy exchange labelled."
+      },
       "example": {
-        "title": "Ring-down of a light spring oscillator",
-        "problem": "A $0.50\\,\\text{kg}$ mass hangs on a spring of stiffness $50\\,\\text{N/m}$. Air drag gives a damping coefficient $b=0.20\\,\\text{kg/s}$. The mass is released from rest with amplitude $A_0=10\\,\\text{cm}$. Find the undamped natural frequency, the decay rate, the damped frequency, and the amplitude after $5.0\\,\\text{s}$.",
+        "title": "Natural frequency of a lab cart",
+        "problem": "A $2.0$ kg cart rides a frictionless track between springs with effective $k = 50$ N/m. It is pulled $0.10$ m from equilibrium and released. Find $\\omega_0$, $f_0$, and the period.",
         "steps": [
-          "Natural frequency: $\\omega_0=\\sqrt{k/m}=\\sqrt{50/0.50}=\\sqrt{100}=10.0\\,\\text{rad/s}$.",
-          "Decay rate: $\\gamma=b/(2m)=0.20/(2\\times0.50)=0.20\\,\\text{s}^{-1}$.",
-          "Damped frequency: $\\omega_d=\\sqrt{\\omega_0^2-\\gamma^2}=\\sqrt{100-0.04}=\\sqrt{99.96}=9.998\\approx10.0\\,\\text{rad/s}$.",
-          "Amplitude after $5.0\\,\\text{s}$: $A=A_0e^{-\\gamma t}=(0.10)\\,e^{-(0.20)(5.0)}=(0.10)\\,e^{-1}=0.0368\\,\\text{m}$."
+          "$\\omega_0 = \\sqrt{k/m} = \\sqrt{50/2.0} = \\sqrt{25} = 5.0$ rad/s.",
+          "$f_0 = \\omega_0/2\\pi = 5.0/6.28 = 0.80$ Hz.",
+          "$T = 1/f_0 = 1/0.80 = 1.25$ s, independent of the $0.10$ m amplitude."
         ],
-        "result": "$A\\approx3.7\\,\\text{cm}$ after $5.0\\,\\text{s}$; the damping shifts the frequency by only $0.02\\%$, so the oscillation keeps essentially its natural rhythm."
+        "result": "$\\omega_0 = 5.0\\,\\text{rad/s}$, $f_0 = 0.80\\,\\text{Hz}$, $T = 1.25\\,\\text{s}$."
       },
       "checks": [
-        { "question": "An oscillator has natural frequency $\\omega_0=12.0\\,\\text{rad/s}$ and decay rate $\\gamma=3.0\\,\\text{s}^{-1}$. What is its damped frequency $\\omega_d$, in rad/s?", "answer": 11.6, "placeholder": "Enter a number" },
-        { "question": "In the underdamped solution, which quantity shrinks with time: the oscillation frequency or the amplitude?", "answer": ["amplitude", "the amplitude"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A 4.0 kg mass and a 100 N/m spring form an undamped oscillator. What is omega_0 in rad/s?",
+          "answer": 5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What name is given to the constant phi that sets the starting point of the oscillation cycle?",
+          "answer": [
+            "phase"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Three Damping Regimes",
+      "title": "The Damping Force",
       "paragraphs": [
-        "The ratio of the decay rate to the natural frequency defines the <strong>damping ratio</strong> $\\zeta=\\gamma/\\omega_0=b/(2\\sqrt{mk})$. It is dimensionless, so it travels between systems: $\\zeta=0.05$ describes the same qualitative behaviour for a pendulum, a car suspension or an electrical circuit. The <strong>critical damping coefficient</strong> is the value at $\\zeta=1$, namely $b_c=2\\sqrt{mk}$.",
-        "If $\\zeta<1$ the oscillator is <strong>underdamped</strong>: it crosses equilibrium repeatedly while its amplitude decays. If $\\zeta=1$ it is <strong>critically damped</strong>: it returns to equilibrium as fast as possible without crossing it, a property exploited in door closers and galvanometer needles. If $\\zeta>1$ it is <strong>overdamped</strong>: strong drag throttles the restoring motion, so it creeps back more slowly than a critically damped system released from the same displacement.",
-        "Pure critical damping is rare in practice because it requires exact tuning, but the neighbourhood matters. Systems slightly underdamped settle almost as quickly and permit a small overshoot, while slightly overdamped ones settle almost as quickly without any. Engineers choose the side that suits the task: precision balances lean toward critical damping, whereas clocks need the sustained ringing of light underdamping."
+        "Every real oscillator loses energy to friction, air drag, or internal heating, and the simplest faithful model is <strong>viscous damping</strong>, a drag force proportional to velocity, $F_d = -bv$. The equation of motion becomes $m d^2x/dt^2 + b dx/dt + kx = 0$, where the damping coefficient $b$ measures how aggressively the surroundings steal mechanical energy. Oil dashpots, eddy-current brakes, and resistor losses in circuits all behave nearly this way.",
+        "Damping is usefully quoted as a dimensionless <strong>damping ratio</strong> $\\zeta = b/b_c$, where $b_c = 2\\sqrt{km} = 2m\\omega_0$ is the critical value derived later. Small $\\zeta$ means the system rings for many cycles, while $\\zeta$ near one means motion dies almost immediately. Engineers tune $\\zeta$ deliberately: a car suspension wants about $0.2$ to $0.3$, but a door closer wants $\\zeta$ near one.",
+        "Because the drag always opposes the velocity, damping removes a fixed fraction of the energy each cycle rather than a fixed amount. Successive peaks therefore shrink geometrically, tracing an exponential envelope that the next chapters quantify. This fractional loss per cycle is exactly what the <strong>quality factor</strong> $Q$ will invert into a single memorable number."
       ],
       "formula": {
-        "heading": "KEY RELATION · Damping ratio and the critical value",
-        "tex": "$$\\zeta=\\frac{b}{2\\sqrt{mk}}=\\frac{\\gamma}{\\omega_0},\\qquad b_c=2\\sqrt{mk}$$",
-        "note": "$\\zeta$ is the dimensionless damping ratio, $b$ the damping coefficient in kg/s, $m$ the mass, $k$ the spring constant, $\\gamma=b/(2m)$ the decay rate, and $b_c$ the damping coefficient at critical damping."
+        "heading": "KEY RELATION - damped equation and damping ratio",
+        "tex": "$$m\\frac{d^2x}{dt^2} + b\\frac{dx}{dt} + kx = 0 \\quad\\text{and}\\quad \\zeta = \\frac{b}{2\\sqrt{km}}$$",
+        "note": "b is the viscous damping coefficient and zeta the damping ratio; the critical value bc = 2 sqrt(km) separates oscillatory from non-oscillatory return."
       },
-      "figure": { "caption": "The same initial displacement released with three damping ratios: underdamped (ζ = 0.3) oscillates while decaying, critically damped (ζ = 1) returns fastest without crossing zero, and overdamped (ζ = 2) creeps back slowly." },
+      "figure": {
+        "caption": "A dashpot damper beside a spring with the velocity-dependent drag arrow opposing the motion at three instants."
+      },
       "example": {
-        "title": "Classifying a damped oscillator",
-        "problem": "A $2.0\\,\\text{kg}$ mass is attached to a spring of stiffness $200\\,\\text{N/m}$ and moves with damping coefficient $b=10\\,\\text{kg/s}$. Determine the natural frequency, the critical damping coefficient, the damping ratio and the damping regime. Also find the damped oscillation frequency.",
+        "title": "Damping ratio of a model suspension",
+        "problem": "A $25$ kg test rig rides on a spring of $k = 3600$ N/m with damper $b = 120$ kg/s. Compute the critical damping and the damping ratio.",
         "steps": [
-          "Natural frequency: $\\omega_0=\\sqrt{k/m}=\\sqrt{200/2.0}=\\sqrt{100}=10\\,\\text{rad/s}$.",
-          "Critical damping: $b_c=2\\sqrt{mk}=2\\sqrt{2.0\\times200}=2\\sqrt{400}=40\\,\\text{kg/s}$.",
-          "Damping ratio: $\\zeta=b/b_c=10/40=0.25$.",
-          "Since $0<\\zeta<1$ the system is underdamped, and $\\omega_d=\\omega_0\\sqrt{1-\\zeta^2}=10\\sqrt{1-0.0625}=10(0.9682)=9.68\\,\\text{rad/s}$."
+          "$b_c = 2\\sqrt{km} = 2\\sqrt{3600 \\times 25} = 2\\sqrt{90000} = 2(300) = 600$ kg/s.",
+          "$\\zeta = b/b_c = 120/600 = 0.20$.",
+          "Since $\\zeta < 1$, the rig is underdamped and will oscillate while settling."
         ],
-        "result": "$\\zeta=0.25$: the oscillator is underdamped and oscillates at $\\omega_d\\approx9.7\\,\\text{rad/s}$ inside a decaying envelope."
+        "result": "$b_c = 600\\,\\text{kg/s}$ and $\\zeta = 0.20$ (underdamped)."
       },
       "checks": [
-        { "question": "A $0.50\\,\\text{kg}$ mass hangs on a spring of stiffness $18\\,\\text{N/m}$. What damping coefficient $b$ gives critical damping, in kg/s?", "answer": 6.0, "placeholder": "Enter a number" },
-        { "question": "A system returns to equilibrium without oscillating, but more slowly than a slightly less damped one would. Is it critically damped or overdamped?", "answer": ["overdamped", "over-damped"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A system has critical damping bc = 40 kg/s and actual damping b = 10 kg/s. What is the damping ratio?",
+          "answer": 0.25,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word term describes a drag force that is proportional to velocity?",
+          "answer": [
+            "viscous damping",
+            "viscous drag"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "oscillator",
-        "title": "Mini Experiment: damping regimes",
-        "description": "Raise the damping ratio through 1 and watch the oscillation disappear as the motion becomes critically damped and then overdamped.",
-        "config": { "mode": "spring" },
+        "title": "Mini Experiment: dialling the drag",
+        "description": "Raise the damping coefficient and watch successive peaks shrink inside a collapsing envelope.",
+        "config": {
+          "mode": "spring"
+        },
         "sliders": [
-          { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 2, "step": 0.05, "value": 0.2, "unit": "" },
-          { "key": "amplitude", "label": "Initial amplitude (A₀)", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" }
+          {
+            "key": "damping",
+            "label": "Damping coeff.",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.01,
+            "value": 0.08,
+            "unit": "kg/s"
+          },
+          {
+            "key": "amplitude",
+            "label": "Start amplitude",
+            "min": 0.2,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          }
         ]
       }
     },
     {
-      "title": "Energy Dissipation and the Log Decrement",
+      "title": "Three Damping Regimes",
       "paragraphs": [
-        "Damping converts ordered mechanical energy into thermal energy, and the bookkeeping is simplest for the <strong>energy envelope</strong>. For a lightly damped oscillator the stored energy is proportional to the square of the amplitude, $E=\\frac{1}{2}kA^2$. Because $A=A_0e^{-\\gamma t}$, the energy falls as $E(t)=E_0e^{-2\\gamma t}$, so it decays twice as fast as the amplitude, with time constant $\\tau_E=1/(2\\gamma)=m/b$.",
-        "Differentiating gives the instantaneous power lost, $P_{\\text{loss}}=2\\gamma E$, so a lightly damped oscillator sheds energy at a rate set by both its decay rate and the energy it currently holds. Equivalently, the drag force does negative work at the rate $P=b\\dot{x}^2$. Averaged over a full cycle this equals $2\\gamma E$, confirming the exponential envelope. Damping peaks when the mass moves fastest, at the centre of each swing.",
-        "A convenient bookkeeping measure is the <strong>logarithmic decrement</strong> $\\Lambda=\\ln(A_n/A_{n+1})=\\gamma T_d$, the logarithm of the ratio of successive peak amplitudes. It can be read straight from a measured trace and inverted to give $\\gamma=\\Lambda/T_d$. The same decay appears in shock absorbers, loudspeaker cones and plucked strings: a guitar string keeps its pitch while the sound fades, exactly as the envelope model predicts."
+        "Solving the damped equation gives three qualitatively different motions selected by the damping ratio. When $\\zeta < 1$ the system is <strong>underdamped</strong>: it oscillates at the reduced frequency $\\omega_d = \\omega_0\\sqrt{1-\\zeta^2}$ while its amplitude decays as $e^{-\\zeta\\omega_0 t}$. Most musical instruments, tuning forks, and quartz crystals live here, ringing for thousands of cycles before falling silent. A car shock absorber with a ratio near 0.3, for instance, settles after two or three visible bounces, trading a slightly longer stop for a far more comfortable ride.",
+        "<strong>Critical damping</strong> at exactly $\\zeta = 1$ returns the mass to equilibrium in the shortest possible time without overshooting, following $(C_1 + C_2 t)e^{-\\omega_0 t}$. Galvanometer needles, bathroom scales, and automatic doors target this boundary because any overshoot would look sloppy. When $\\zeta > 1$ the system is <strong>overdamped</strong> and creeps back exponentially with two slow time constants and no oscillation at all.",
+        "The practical lesson is that faster settling is not always better: an overdamped suspension feels dead and transmits harsh forces, while an underdamped one bounces repeatedly over bumps. Designers therefore place $\\zeta$ deliberately on one side of the critical line, then verify the choice against overshoot and settling-time charts. Recognizing which regime a trace belongs to is a core laboratory skill."
       ],
       "formula": {
-        "heading": "KEY RELATION · Energy decay and the logarithmic decrement",
-        "tex": "$$E(t)=E_0e^{-2\\gamma t},\\qquad \\tau_E=\\frac{1}{2\\gamma}=\\frac{m}{b},\\qquad \\Lambda=\\ln\\frac{A_n}{A_{n+1}}=\\gamma T_d$$",
-        "note": "$E$ is the stored mechanical energy in J, $\\tau_E$ the energy decay time in s, $\\Lambda$ the logarithmic decrement (dimensionless), $A_n$ the nth peak amplitude, and $T_d$ the damped period."
+        "heading": "KEY RELATION - damped frequency",
+        "tex": "$$\\omega_d = \\omega_0\\sqrt{1-\\zeta^2} \\quad (\\zeta < 1)$$",
+        "note": "omega_d is the observed ringing frequency of an underdamped oscillator; at zeta = 1 the return is critically fast with no overshoot, and above 1 it is overdamped."
       },
-      "figure": { "caption": "Normalised energy E/E₀ = e^(−2γt) against time: the energy time constant τ_E = 1/(2γ) marks the fall to 1/e, and the inset shows that the logarithm of successive peak amplitudes falls linearly with cycle number." },
+      "figure": {
+        "caption": "Three displacement curves from one release: ringing underdamped, fastest critical return, and slow overdamped creep."
+      },
       "example": {
-        "title": "How fast does an oscillator lose its energy?",
-        "problem": "An oscillator of mass $1.0\\,\\text{kg}$ and stiffness $400\\,\\text{N/m}$ has damping coefficient $b=1.0\\,\\text{kg/s}$. It starts with $E_0=8.0\\,\\text{J}$ of mechanical energy. Find the decay rate, the energy time constant, the energy remaining after $2.0\\,\\text{s}$, and the initial rate of energy loss.",
+        "title": "Ringing frequency of a fork",
+        "problem": "A tuning fork has $f_0 = 440$ Hz and damping ratio $\\zeta = 0.002$. Find its damped frequency and decide the regime.",
         "steps": [
-          "Decay rate: $\\gamma=b/(2m)=1.0/(2\\times1.0)=0.50\\,\\text{s}^{-1}$.",
-          "Energy time constant: $\\tau_E=1/(2\\gamma)=1/(1.0)=1.0\\,\\text{s}$.",
-          "Energy after $t=2.0\\,\\text{s}$: $E=E_0e^{-2\\gamma t}=8.0\\,e^{-(1.0)(2.0)}=8.0\\,e^{-2.0}=1.08\\,\\text{J}$.",
-          "Initial loss rate: $P=2\\gamma E_0=2(0.50)(8.0)=8.0\\,\\text{W}$."
+          "$\\omega_0 = 2\\pi(440) = 2765$ rad/s.",
+          "$\\omega_d = \\omega_0\\sqrt{1-\\zeta^2} = 2765\\sqrt{1-4\\times 10^{-6}} \\approx 2765$ rad/s.",
+          "Since $\\zeta < 1$ the fork is underdamped; the shift is only about $0.001$ Hz."
         ],
-        "result": "$E\\approx1.08\\,\\text{J}$ remains after $2.0\\,\\text{s}$, and the oscillator is shedding energy at $8.0\\,\\text{W}$ at the start."
+        "result": "$f_d \\approx 440\\,\\text{Hz}$ (underdamped; shift negligible)."
       },
       "checks": [
-        { "question": "An oscillator with $\\gamma=0.25\\,\\text{s}^{-1}$ starts with $12\\,\\text{J}$ of energy. How much energy remains after $4.0\\,\\text{s}$, in joules?", "answer": 1.62, "placeholder": "Enter a number" },
-        { "question": "Damping converts the mechanical energy of an oscillator mainly into which form?", "answer": ["thermal energy", "thermal", "heat", "internal energy"], "placeholder": "Enter a keyword" }
+        {
+          "question": "An oscillator has omega_0 = 10 rad/s and zeta = 0.6. What is omega_d in rad/s?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which damping regime returns to equilibrium fastest without overshooting?",
+          "answer": [
+            "critical",
+            "critically damped",
+            "critical damping"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Driven Oscillators and Steady State",
+      "title": "Energy Loss and Logarithmic Decrement",
       "paragraphs": [
-        "A <strong>driven oscillator</strong> receives energy from an external force, often a periodic one such as $F(t)=F_0\\cos\\omega t$. The equation of motion becomes $m\\ddot{x}+b\\dot{x}+kx=F_0\\cos\\omega t$. Here $\\omega$ is the <strong>driving frequency</strong>, chosen by the external source and generally different from the natural frequency $\\omega_0$ of the oscillator, while $F_0$ sets how hard the source pushes.",
-        "The full solution is the sum of a <strong>transient</strong> and a <strong>steady state</strong>. The transient dies away at the rate $\\gamma$ and carries the information about how the motion started. The steady state persists as long as the drive acts and has the form $x(t)=A\\cos(\\omega t-\\delta)$. After several time constants $1/\\gamma$ only the steady state remains, a fact worth watching in any driven experiment.",
-        "The steady-state amplitude is $A=(F_0/m)/\\sqrt{(\\omega_0^2-\\omega^2)^2+(2\\gamma\\omega)^2}$, and the mass lags the force by $\\delta=\\arctan[2\\gamma\\omega/(\\omega_0^2-\\omega^2)]$. At low drive frequency the mass closely follows the force in phase. At high frequency it lags by nearly $180^\\circ$ and moves very little, because inertia dominates the response. The lag passes through exactly $90^\\circ$ when the drive matches $\\omega_0$."
+        "Damping converts ordered mechanical energy into heat at the rate $P = bv^2$, so the stored energy of an underdamped oscillator falls as $E(t) = E_0 e^{-b t/m} = E_0 e^{-2\\zeta\\omega_0 t}$. Energy therefore decays twice as fast as the amplitude envelope, a fact that simplifies power bookkeeping in vibrating machinery. Measuring how quickly successive peaks shrink gives $b$ without ever touching the damper directly.",
+        "The laboratory tool for this is the <strong>logarithmic decrement</strong> $\\delta = \\ln(x_n/x_{n+1})$, the natural log of the ratio of two consecutive peak amplitudes. For light damping it reduces to $\\delta \\approx 2\\pi\\zeta$, so counting down $n$ cycles yields $\\zeta = \\ln(x_0/x_n)/(2\\pi n)$. A freely ringing tuning fork or bridge cable is characterized exactly this way from a recorded trace.",
+        "This exponential picture also explains why resonance can be dangerous: if each cycle loses only a tiny fraction of its energy, even a small periodic push accumulates into enormous motion. Damping therefore plays a double role, setting both how fast free vibration dies and how tall driven vibration grows. The same $\\zeta$ will reappear in the resonance width and the quality factor."
       ],
       "formula": {
-        "heading": "KEY RELATION · Steady-state amplitude and phase",
-        "tex": "$$A=\\frac{F_0/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+(2\\gamma\\omega)^2}},\\qquad \\tan\\delta=\\frac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}$$",
-        "note": "$F_0$ is the driving-force amplitude in N, $\\omega$ the driving frequency in rad/s, $A$ the steady-state amplitude, and $\\delta$ the phase by which displacement lags the force."
+        "heading": "KEY RELATION - logarithmic decrement",
+        "tex": "$$\\delta = \\ln\\frac{x_n}{x_{n+1}} \\approx 2\\pi\\zeta \\quad\\text{and}\\quad E(t) = E_0 e^{-bt/m}$$",
+        "note": "x_n are successive peak amplitudes and delta their log ratio; valid for an underdamped free oscillator with small zeta."
       },
-      "figure": { "caption": "Steady-state amplitude against driving frequency for three damping rates with ω₀ = 10 rad/s: lighter damping gives a taller, narrower peak, and every curve peaks near the natural frequency." },
+      "figure": {
+        "caption": "An exponentially decaying oscillation with peak amplitudes marked and the log-decrement ratio between neighbours."
+      },
       "example": {
-        "title": "Steady-state response below resonance",
-        "problem": "A $0.50\\,\\text{kg}$ mass on a spring of stiffness $50\\,\\text{N/m}$ has damping coefficient $b=1.0\\,\\text{kg/s}$. A driving force $F(t)=(2.0\\,\\text{N})\\cos(8.0t)$ acts on it. Find the steady-state amplitude and the phase lag at this drive frequency.",
+        "title": "Decrement of a ringing bar",
+        "problem": "A metal bar rings at $500$ Hz. Its peak amplitude falls from $8.0$ mm to $5.0$ mm over $20$ cycles. Find $\\delta$ and $\\zeta$.",
         "steps": [
-          "Natural frequency and decay rate: $\\omega_0=\\sqrt{50/0.50}=10\\,\\text{rad/s}$ and $\\gamma=1.0/(2\\times0.50)=1.0\\,\\text{s}^{-1}$.",
-          "Frequency terms: $\\omega_0^2-\\omega^2=100-64=36\\,\\text{s}^{-2}$ and $2\\gamma\\omega=2(1.0)(8.0)=16\\,\\text{s}^{-2}$.",
-          "Denominator: $\\sqrt{36^2+16^2}=\\sqrt{1552}=39.4\\,\\text{s}^{-2}$, so $A=(F_0/m)/39.4=(2.0/0.50)/39.4=4.0/39.4=0.102\\,\\text{m}$.",
-          "Phase: $\\tan\\delta=16/36=0.444$, so $\\delta=\\arctan(0.444)=24.0^\\circ$."
+          "$\\ln(x_0/x_{20}) = \\ln(8.0/5.0) = \\ln(1.60) = 0.470$.",
+          "$\\delta = 0.470/20 = 0.0235$ per cycle.",
+          "$\\zeta = \\delta/2\\pi = 0.0235/6.283 = 0.00374$."
         ],
-        "result": "$A\\approx0.10\\,\\text{m}$, with the displacement lagging the driving force by $24^\\circ$."
+        "result": "$\\delta = 0.0235$ and $\\zeta = 0.0037$ (lightly damped)."
       },
       "checks": [
-        { "question": "For the oscillator above ($m=0.50\\,\\text{kg}$, $b=1.0\\,\\text{kg/s}$, $F_0=2.0\\,\\text{N}$), what is the steady-state amplitude at exactly $\\omega=\\omega_0=10\\,\\text{rad/s}$, in metres?", "answer": 0.20, "placeholder": "Enter a number" },
-        { "question": "At a driving frequency well below the natural frequency, does the mass move in phase with the driving force or in antiphase?", "answer": ["in phase", "in-phase", "same phase"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Successive peaks measure 10.0 mm and 8.2 mm. What is the logarithmic decrement delta?",
+          "answer": 0.199,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word quantity is the natural log of the ratio of two consecutive peak amplitudes?",
+          "answer": [
+            "logarithmic decrement"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "oscillator",
-        "title": "Mini Experiment: driving below and above resonance",
-        "description": "Change the drive frequency relative to the natural frequency and compare the steady-state amplitude and the phase of the motion.",
-        "config": { "mode": "spring" },
+        "title": "Mini Experiment: counting down the ring",
+        "description": "Vary the damping and count how many cycles fit before the envelope halves.",
+        "config": {
+          "mode": "energy"
+        },
         "sliders": [
-          { "key": "frequency", "label": "Drive frequency (f)", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "Hz" },
-          { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 0.5, "step": 0.01, "value": 0.1, "unit": "" }
+          {
+            "key": "damping",
+            "label": "Damping coeff.",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.01,
+            "value": 0.08,
+            "unit": "kg/s"
+          },
+          {
+            "key": "frequency",
+            "label": "Natural freq.",
+            "min": 0.1,
+            "max": 3,
+            "step": 0.05,
+            "value": 0.8,
+            "unit": "Hz"
+          }
         ]
       }
     },
     {
-      "title": "Resonance",
+      "title": "Forced Oscillations",
       "paragraphs": [
-        "Resonance is the large response that occurs when the drive frequency approaches the natural frequency, because the denominator in the amplitude formula becomes small. Differentiating the amplitude shows that the precise maximum lies at $\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}$, a little below $\\omega_0$. For light damping $\\gamma\\ll\\omega_0$ the shift is negligible, so resonance effectively happens at the natural frequency.",
-        "At the peak the amplitude is approximately $F_0/(b\\omega_0)=QF_0/k$, which shows why light damping produces enormous response. The oscillator absorbs the most energy per cycle at resonance, because the driving force stays in step with the velocity. The <strong>phase lag</strong> passes through $90^\\circ$ at $\\omega_0$, changing from nearly zero below resonance to nearly $180^\\circ$ above it.",
-        "Resonance is a tool or a hazard depending on design. Tuning forks, radio receivers and magnetic resonance coils exploit sharp resonance to select one frequency, whereas bridges, turbine blades and buildings must avoid it. Soldiers breaking step on a footbridge, a washing machine that shakes at one spin speed and a turbine blade driven near its natural frequency are standard warnings. Adding damping lowers the peak and widens it."
+        "Pushing an oscillator with a sinusoidal force $F(t) = F_0 \\cos(\\omega t)$ adds energy every cycle, and after transients die the mass settles into <strong>steady-state</strong> motion at the drive frequency $\\omega$, not its own $\\omega_0$. The response $x(t) = A(\\omega)\\cos(\\omega t - \\phi)$ has an amplitude $A(\\omega) = F_0/\\sqrt{(k-m\\omega^2)^2 + (b\\omega)^2}$ that depends sharply on how close the drive sits to resonance. Loudspeakers, bridges in wind, and MRI coils all live in this driven regime.",
+        "The <strong>phase lag</strong> $\\phi$ between force and displacement tells the deeper story: at low drive frequency the mass moves with the push ($\\phi \\approx 0$), at resonance it lags by a quarter cycle ($\\phi = 90^\\circ$), and far above resonance it moves opposite to the push ($\\phi \\to 180^\\circ$). Exactly at resonance the force points along the velocity, so every instant of pushing does positive work and the amplitude soars.",
+        "Damping alone caps this growth: doubling $b$ roughly halves the resonant amplitude while barely touching the low-frequency response $F_0/k$. Forced-response curves of $A$ versus $\\omega$ therefore serve as fingerprints of a system, revealing $\\omega_0$ from the peak position and $b$ from the peak width. Reading such curves is the central skill of vibration testing."
       ],
       "formula": {
-        "heading": "KEY RELATION · Resonance peak and phase",
-        "tex": "$$\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2},\\qquad A_{\\max}\\approx\\frac{F_0}{b\\omega_0}=\\frac{QF_0}{k},\\qquad \\delta(\\omega_0)=90^\\circ$$",
-        "note": "$\\omega_r$ is the resonant drive frequency in rad/s, $A_{\\max}$ the peak steady-state amplitude, $Q$ the quality factor, and $\\delta$ the phase lag, which is $90^\\circ$ when $\\omega=\\omega_0$."
+        "heading": "KEY RELATION - forced-response amplitude",
+        "tex": "$$A(\\omega) = \\frac{F_0}{\\sqrt{(k-m\\omega^2)^2 + (b\\omega)^2}}$$",
+        "note": "F0 is the drive amplitude and omega the drive frequency; the steady-state motion follows the drive at frequency omega with this amplitude."
       },
-      "figure": { "caption": "Close-up of a resonance curve with ω₀ = 10 rad/s and γ = 1.0 s⁻¹: the peak sits at ω_r = 9.90 rad/s, the half-power width is Δω = 2γ = 2.0 rad/s, and the phase lag passes through 90° at ω₀." },
+      "figure": {
+        "caption": "A motor-driven mass with the force arrow, displacement response, and the 90-degree phase lag at resonance."
+      },
       "example": {
-        "title": "Peak response of a driven table",
-        "problem": "A $1.0\\,\\text{kg}$ tabletop is mounted on springs of stiffness $100\\,\\text{N/m}$ with damping $b=4.0\\,\\text{kg/s}$. A motor applies a force of amplitude $F_0=8.0\\,\\text{N}$. Find the drive frequency of maximum amplitude, the amplitude at $\\omega=\\omega_0$, and the amplitude at $\\omega=5.0\\,\\text{rad/s}$.",
+        "title": "Static versus resonant push",
+        "problem": "A $1.0$ kg display platform on $k = 400$ N/m with $b = 4.0$ kg/s is driven by $F_0 = 8.0$ N. Compare the static deflection with the resonant amplitude.",
         "steps": [
-          "Natural frequency and decay rate: $\\omega_0=\\sqrt{100/1.0}=10\\,\\text{rad/s}$ and $\\gamma=4.0/(2\\times1.0)=2.0\\,\\text{s}^{-1}$.",
-          "Peak frequency: $\\omega_r=\\sqrt{\\omega_0^2-2\\gamma^2}=\\sqrt{100-8}=\\sqrt{92}=9.59\\,\\text{rad/s}$.",
-          "At $\\omega=\\omega_0$: $A=F_0/(b\\omega_0)=8.0/(4.0\\times10)=0.20\\,\\text{m}$.",
-          "At $\\omega=5.0\\,\\text{rad/s}$: the denominator is $\\sqrt{(100-25)^2+(2\\times2.0\\times5.0)^2}=\\sqrt{5625+400}=77.6$, so $A=(8.0/1.0)/77.6=0.103\\,\\text{m}$."
+          "Static: $A(0) = F_0/k = 8.0/400 = 0.020$ m.",
+          "$\\omega_0 = \\sqrt{400/1.0} = 20$ rad/s; at resonance $A \\approx F_0/(b\\omega_0) = 8.0/(4.0 \\times 20) = 0.10$ m.",
+          "Ratio $0.10/0.020 = 5$: resonance amplifies the static push fivefold."
         ],
-        "result": "The response peaks near $\\omega_r\\approx9.6\\,\\text{rad/s}$ at $A\\approx0.20\\,\\text{m}$, but is only $0.10\\,\\text{m}$ at $\\omega=5.0\\,\\text{rad/s}$: resonance more than doubles the amplitude."
+        "result": "Static $0.020\\,\\text{m}$; resonant $0.10\\,\\text{m}$ (gain 5)."
       },
       "checks": [
-        { "question": "A driven oscillator has $\\omega_0=15\\,\\text{rad/s}$ and $\\gamma=3.0\\,\\text{s}^{-1}$. At what drive frequency, in rad/s, does its steady-state amplitude reach a maximum?", "answer": 14.4, "placeholder": "Enter a number" },
-        { "question": "At resonance, the displacement lags the driving force by ___ degrees.", "answer": ["90", "90 degrees", "ninety"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A static force of 8.0 N on a 400 N/m spring gives what deflection in metres?",
+          "answer": 0.02,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "At resonance, by how many degrees does the displacement lag the driving force?",
+          "answer": [
+            90,
+            "ninety"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
+    },
+    {
+      "title": "Resonance Curves",
+      "paragraphs": [
+        "Plotting steady-state amplitude against drive frequency produces the <strong>resonance curve</strong>, whose peak sits just below $\\omega_0$ for displacement and exactly at $\\omega_0$ for velocity. Light damping makes a tall narrow spike, while heavy damping flattens the curve until the peak nearly vanishes. Radio tuners exploit the narrow version to select one station, and suspension designers exploit the flat version to avoid amplifying bumps.",
+        "The sharpness is quantified by the <strong>half-power bandwidth</strong> $\\Delta\\omega = b/m$, the frequency span over which the response carries at least half its peak power. A Crystal oscillator with $\\Delta\\omega/\\omega_0$ of one part per million rings almost monochromatically, whereas a car shock absorber spreads its response over a wide band. Bandwidth and damping are two faces of the same coin.",
+        "Velocity resonance deserves special attention because power input $P = Fv$ peaks exactly when velocity is largest and in phase with the force. Electrical engineers therefore plot current rather than charge in RLC circuits, the exact analog of plotting velocity here. Whether the vertical axis is displacement, velocity, or acceleration, the curve family tells one consistent story about stored versus lost energy."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - bandwidth and damping",
+        "tex": "$$\\Delta\\omega = \\frac{b}{m} \\quad\\text{and}\\quad A_{max} \\approx \\frac{F_0}{b\\omega_0}$$",
+        "note": "Delta omega is the half-power bandwidth and Amax the resonant amplitude; both follow from the forced-response formula for light damping."
+      },
+      "figure": {
+        "caption": "A family of resonance curves for light, medium, and heavy damping with peak height and bandwidth marked."
+      },
+      "example": {
+        "title": "Bandwidth of a sensor",
+        "problem": "A $0.050$ kg accelerometer element has $b = 0.020$ kg/s. Find its half-power bandwidth in rad/s and in Hz.",
+        "steps": [
+          "$\\Delta\\omega = b/m = 0.020/0.050 = 0.40$ rad/s.",
+          "$\\Delta f = \\Delta\\omega/2\\pi = 0.40/6.283 = 0.064$ Hz.",
+          "Only drives within about $\\pm 0.032$ Hz of resonance deliver over half power."
+        ],
+        "result": "$\\Delta\\omega = 0.40\\,\\text{rad/s}$ ($\\Delta f = 0.064\\,\\text{Hz}$)."
+      },
+      "checks": [
+        {
+          "question": "A 0.20 kg oscillator has damping b = 0.050 kg/s. What is its bandwidth delta-omega in rad/s?",
+          "answer": 0.25,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What two-word term names the frequency span carrying at least half the peak power?",
+          "answer": [
+            "half-power bandwidth",
+            "bandwidth"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: sharpening the peak",
+        "description": "Lower the damping and watch the resonance curve grow taller and narrower.",
+        "config": {
+          "mode": "spring"
+        },
+        "sliders": [
+          {
+            "key": "damping",
+            "label": "Damping coeff.",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.01,
+            "value": 0.08,
+            "unit": "kg/s"
+          },
+          {
+            "key": "frequency",
+            "label": "Drive freq.",
+            "min": 0.1,
+            "max": 3,
+            "step": 0.05,
+            "value": 0.8,
+            "unit": "Hz"
+          }
+        ]
+      }
     },
     {
       "title": "The Quality Factor",
       "paragraphs": [
-        "The <strong>quality factor</strong> $Q$ compares the energy an oscillator stores with the energy it loses each cycle. Its formal definition is $Q=2\\pi E_{\\text{stored}}/\\Delta E_{\\text{per cycle}}$. For weak damping this reduces to $Q=\\omega_0/(2\\gamma)=\\sqrt{mk}/b=1/(2\\zeta)$, making $Q$ another dimensionless measure of how lightly a system is damped. Doubling the damping coefficient halves the quality factor.",
-        "A high-$Q$ oscillator rings for many cycles: its amplitude falls to $1/e$ after roughly $Q/\\pi$ periods, because the decay time is $2Q/\\omega_0$. In the frequency domain the same number controls the sharpness of the resonance peak: the <strong>bandwidth</strong> $\\Delta\\omega$, the full width where the amplitude is $1/\\sqrt{2}$ of its peak, is $\\Delta\\omega=2\\gamma=\\omega_0/Q$. Sharp peaks therefore mean large $Q$.",
-        "Quality factors span an enormous range. A car suspension has $Q\\approx1$, a tuning fork or guitar string around $10^2$ to $10^3$, a quartz crystal of order $10^5$, and a superconducting cavity can exceed $10^9$. In each case $Q$ predicts both how long a free oscillation survives and how narrowly the system selects a frequency, which is why it is the standard figure of merit for clocks, filters and accelerometers."
+        "The <strong>quality factor</strong> $Q = \\omega_0 m/b = 1/(2\\zeta)$ compresses the whole damping story into one number: high $Q$ means many radians of ringing per unit of energy lost. Equivalently $Q = 2\\pi$ times the stored energy divided by the energy dissipated per cycle, so a quartz watch Crystal with $Q$ near $10^5$ loses only a few parts per million of its energy each swing. Radio engineers quote $Q$ the way musicians quote sustain.",
+        "Sharpness of tuning follows directly: the fractional bandwidth obeys $\\Delta\\omega/\\omega_0 = 1/Q$, so high-$Q$ systems respond only to drives extremely close to resonance. An FM receiver with $Q = 100$ accepts a band about one percent wide, while a gravitational-wave detector test mass with $Q$ near $10^8$ must be shielded from the tiniest disturbance at its resonant frequency. Selectivity and fragility grow together.",
+        "Measuring $Q$ is straightforward in the lab: ring the system up, cut the drive, and count oscillations until the amplitude falls to $1/e$, which takes about $Q/\\pi$ cycles; or sweep the drive and divide peak frequency by bandwidth. Both routes give the same number because free decay and driven width share one damping constant. This chapter turns $Q$ from a catalog number into something you can extract yourself."
       ],
       "formula": {
-        "heading": "KEY RELATION · Quality factor, bandwidth and ring-down",
-        "tex": "$$Q=2\\pi\\frac{E_{\\text{stored}}}{\\Delta E_{\\text{per cycle}}}=\\frac{\\omega_0}{2\\gamma}=\\frac{\\sqrt{mk}}{b},\\qquad \\Delta\\omega=\\frac{\\omega_0}{Q}=2\\gamma$$",
-        "note": "$Q$ is dimensionless, $E_{\\text{stored}}$ is the energy stored, $\\Delta E_{\\text{per cycle}}$ the energy lost in one cycle, and $\\Delta\\omega$ the half-power bandwidth in rad/s; the amplitude decay time is $1/\\gamma=2Q/\\omega_0$."
+        "heading": "KEY RELATION - quality factor",
+        "tex": "$$Q = \\frac{\\omega_0 m}{b} = \\frac{1}{2\\zeta} = \\frac{\\omega_0}{\\Delta\\omega}$$",
+        "note": "Q compares stored energy to loss per radian; it is large for lightly damped systems and equals peak frequency over bandwidth."
       },
-      "figure": { "caption": "Two oscillators with the same ω₀ = 10 rad/s compared: the high-Q system has a narrow resonance and a slow ring-down, while the low-Q system has a broad peak and loses its energy within a few cycles." },
+      "figure": {
+        "caption": "Two decay envelopes side by side: a high-Q ring lasting hundreds of cycles and a low-Q thud dying in two."
+      },
       "example": {
-        "title": "Quality factor of a laboratory oscillator",
-        "problem": "An oscillator has mass $0.50\\,\\text{kg}$, stiffness $200\\,\\text{N/m}$ and damping coefficient $b=0.20\\,\\text{kg/s}$. Find the natural frequency, decay rate, quality factor and half-power bandwidth. Estimate the fraction of stored energy lost per cycle and the amplitude decay time.",
+        "title": "Q of a guitar string",
+        "problem": "A guitar string vibrates at $196$ Hz with damping ratio $\\zeta = 0.0015$. Find $Q$, the bandwidth in Hz, and the energy lost per cycle as a fraction.",
         "steps": [
-          "Natural frequency and decay rate: $\\omega_0=\\sqrt{200/0.50}=20\\,\\text{rad/s}$ and $\\gamma=0.20/(2\\times0.50)=0.20\\,\\text{s}^{-1}$.",
-          "Quality factor: $Q=\\omega_0/(2\\gamma)=20/0.40=50$.",
-          "Bandwidth: $\\Delta\\omega=\\omega_0/Q=20/50=0.40\\,\\text{rad/s}$, which equals $2\\gamma$.",
-          "Energy fraction lost per cycle $\\approx2\\pi/Q=2\\pi/50=0.126$, about $13\\%$, and the amplitude decay time is $1/\\gamma=5.0\\,\\text{s}$."
+          "$Q = 1/(2\\zeta) = 1/0.0030 = 333$.",
+          "$\\Delta f = f_0/Q = 196/333 = 0.59$ Hz.",
+          "Fraction lost per cycle $= 2\\pi/Q = 6.283/333 = 0.0189$, about $1.9$ percent."
         ],
-        "result": "$Q=50$, with a half-power bandwidth of $0.40\\,\\text{rad/s}$; about $13\\%$ of the stored energy is lost each cycle and the amplitude falls to $1/e$ in $5.0\\,\\text{s}$."
+        "result": "$Q = 333$, $\\Delta f = 0.59\\,\\text{Hz}$, loss $1.9\\%$ per cycle."
       },
       "checks": [
-        { "question": "An oscillator has natural frequency $\\omega_0=60\\,\\text{rad/s}$ and decay rate $\\gamma=1.5\\,\\text{s}^{-1}$. What is its quality factor $Q$?", "answer": 20, "placeholder": "Enter a number" },
-        { "question": "If the damping coefficient of an oscillator is increased while $\\omega_0$ stays fixed, does its quality factor increase or decrease?", "answer": ["decrease", "decreases", "lower"], "placeholder": "Enter a keyword" }
+        {
+          "question": "An oscillator has damping ratio zeta = 0.002. What is its quality factor Q?",
+          "answer": 250,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What single-letter symbol denotes the quality factor of an oscillator?",
+          "answer": [
+            "q"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Resonance in the Real World",
+      "paragraphs": [
+        "Engineers either court or kill resonance depending on the job: a wine glass shattering to a singer, the Tacoma Narrows Bridge twisting in wind, and an MRI coil pouring energy into tissue all show driven amplitude runaway. Countermeasures include adding damping, detuning the natural frequency away from expected drives, and splitting one resonance into two with tuned-mass dampers. Skyscrapers hide hundred-ton pendulum dampers near their roofs for exactly this reason.",
+        "The same physics becomes a precision tool when controlled: quartz timing crystals, atomic-force microscope tips, and LIGO mirror suspensions all exploit ultra-high $Q$ to sense or stabilize tiny signals. Seismometers invert the idea, using a deliberately low-frequency suspension so ground motion drives the proof mass through resonance into a readable band. Whether hero or villain, the mathematics of $A(\\omega)$ stays identical.",
+        "Your working checklist is now complete: find $\\omega_0$ from stiffness and mass, estimate $\\zeta$ from materials or a ring-down trace, convert to $Q$ and bandwidth, then predict the driven response to any periodic force. If the drive sits inside the bandwidth, either strengthen the damping or move a frequency. That decision loop is the professional habit this lesson was built to leave behind."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - energy lost per cycle",
+        "tex": "$$\\frac{\\Delta E}{E} = \\frac{2\\pi}{Q} \\quad\\text{(per cycle at resonance)}$$",
+        "note": "Delta E is the energy dissipated in one resonant cycle and E the stored energy; small Q means fast loss, large Q means slow loss."
+      },
+      "figure": {
+        "caption": "A skyscraper tuned-mass damper beside a bridge deck, each annotated with its natural frequency and damping strategy."
+      },
+      "example": {
+        "title": "Sizing a tuned-mass damper",
+        "problem": "A footbridge mode at $2.0$ Hz with $Q = 40$ must keep resonant amplification below $10$. The damper will double the effective damping. Does the plan succeed, and what is the new $Q$?",
+        "steps": [
+          "Resonant gain is about $Q$: currently $40$, above the limit of $10$.",
+          "Doubling $b$ halves $Q$: $Q_{new} = 40/2 = 20$.",
+          "Gain $20$ still exceeds $10$, so the plan fails; damping must rise at least fourfold."
+        ],
+        "result": "$Q_{new} = 20$; still above the limit, quadruple damping instead."
+      },
+      "checks": [
+        {
+          "question": "A resonator with Q = 314 loses what fraction of its stored energy per cycle? Give 2*pi/Q rounded to 3 decimals.",
+          "answer": 0.02,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What hyphenated device, hung in skyscrapers, splits a resonance by adding a second mass?",
+          "answer": [
+            "tuned-mass damper",
+            "tuned mass damper"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "oscillator",
-        "title": "Mini Experiment: quality factor and bandwidth",
-        "description": "Lower the damping to raise Q, then watch the resonance sharpen and the free oscillation ring for many more cycles.",
-        "config": { "mode": "energy" },
+        "title": "Mini Experiment: taming resonance",
+        "description": "Add damping to a driven bridge model and watch the resonant peak collapse.",
+        "config": {
+          "mode": "pendulum"
+        },
         "sliders": [
-          { "key": "damping", "label": "Damping ratio (ζ)", "min": 0, "max": 0.3, "step": 0.01, "value": 0.05, "unit": "" },
-          { "key": "frequency", "label": "Natural frequency (f)", "min": 0.2, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "Hz" }
+          {
+            "key": "damping",
+            "label": "Damping coeff.",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.01,
+            "value": 0.08,
+            "unit": "kg/s"
+          },
+          {
+            "key": "length",
+            "label": "Pendulum length",
+            "min": 0.2,
+            "max": 2,
+            "step": 0.05,
+            "value": 1,
+            "unit": "m"
+          }
         ]
       }
     }

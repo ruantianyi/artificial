@@ -1,223 +1,484 @@
 {
   "slug": "escape_velocity_energy",
-  "title": "Escape Velocity & Orbital Energy",
-  "subtitle": "Learn how specific orbital energy separates bound, parabolic, and hyperbolic paths, compute escape speeds and binding energies, and find the radius where escape speed reaches light.",
-  "heroLead": "The Physics of",
-  "overview": "Specific orbital energy is the single number that decides whether a spacecraft is trapped, marginal, or free. This lesson connects escape speed, binding energy, elliptical orbits, and the Schwarzschild radius through one conserved quantity, with interactive orbit simulators and worked calculations.",
+  "title": "Escape Velocity and Orbital Energy",
+  "subtitle": "Use specific orbital energy to sort bound, parabolic, and hyperbolic paths so you can price escapes from any world.",
+  "heroLead": "The Energy of",
+  "overview": "From binding debt to black-hole previews: master escape speed, specific orbital energy, parabolic and hyperbolic paths, and mission energetics across planets, moons, and compact stellar remnants, pricing every real departure throughout the entire solar system.",
   "sim": {
     "type": "orbit",
-    "title": "Orbit Lab: Energy Sets the Shape",
-    "description": "Raise the altitude and eccentricity, then read how semi-major axis, current speed, and escape speed respond.",
-    "config": { "mode": "orbit" },
+    "title": "Escape Lab: Leaving Worlds",
+    "description": "Boost speed past circular and vary central mass to cross the escape threshold.",
+    "config": {
+      "mode": "orbit"
+    },
     "sliders": [
-      { "key": "altitude", "label": "Orbit altitude", "min": 200, "max": 20000, "step": 100, "value": 400, "unit": "km" },
-      { "key": "eccentricity", "label": "Eccentricity (e)", "min": 0, "max": 0.8, "step": 0.01, "value": 0.2, "unit": "" },
-      { "key": "centralMass", "label": "Central mass", "min": 0.1, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "M⊕" }
+      {
+        "key": "altitude",
+        "label": "Orbit altitude",
+        "min": 200,
+        "max": 2000,
+        "step": 10,
+        "value": 400,
+        "unit": "km"
+      },
+      {
+        "key": "eccentricity",
+        "label": "Eccentricity",
+        "min": 0,
+        "max": 0.8,
+        "step": 0.01,
+        "value": 0.2,
+        "unit": ""
+      },
+      {
+        "key": "centralMass",
+        "label": "Central mass",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.1,
+        "value": 1,
+        "unit": "Earth masses"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Specific Orbital Energy",
+      "title": "Bound Orbits and Binding Energy",
       "paragraphs": [
-        "A spacecraft's motion is governed not by its speed alone but by the balance between kinetic and gravitational potential energy. Dividing the total mechanical energy by the spacecraft mass gives the <strong>specific orbital energy</strong> $\\varepsilon = v^2/2 - \\mu/r$, where $\\mu = GM$ is the gravitational parameter of the central body. The result is measured in joules per kilogram and is the same for a 1 kg cubesat and a 500 tonne rocket upper stage.",
-        "Specific orbital energy is conserved along any unpowered trajectory, because gravity is a conservative force. Only a burn, atmospheric drag, or a gravity assist from a third body changes it. Its sign therefore fixes the shape of the path: negative for a bound ellipse or circle, exactly zero for a parabola, positive for a hyperbola. A spacecraft can be bound at one moment and unbound after a single engine burn.",
-        "The magnitude of $\\varepsilon$ also sets the size of a bound orbit. For an ellipse, $\\varepsilon = -\\mu/(2a)$, so a larger semi-major axis means energy closer to zero. Two orbits may have identical energy but very different shapes, because energy fixes $a$ while angular momentum fixes eccentricity. This separation is why mission designers quote both a delta-v budget and a launch azimuth."
+        "A satellite that cannot reach infinity is <strong>bound</strong>, trapped in an elliptical prison whose walls are made of energy deficit. The <strong>binding energy</strong> is the positive amount you must add to free it: for a kilogram on Earth surface this debt is about $62.6$ megajoules, the price of lifting it out of the well entirely. Negative total energy is the mathematical signature of every bound orbit, from low circles to long ellipses.",
+        "Binding deepens as orbits shrink: low-orbit satellites owe more than high ones because they sit deeper in the funnel, even though they move faster. This surprises newcomers who equate speed with freedom, but the potential term dominates the kinetic one by a factor of two in every circular orbit. Falling inward liberates energy; climbing out demands it, and the ledger always balances through the work of rocket engines.",
+        "Astronauts feel none of this accountancy directly, yet every reentry vehicle collects the debt as heat: the shuttle converted its orbital binding energy into glowing plasma across thousands of kilometers of descent. Understanding binding as stored obligation reframes spaceflight as energy management rather than mere speed. The next chapters price each kind of freedom exactly."
       ],
       "formula": {
-        "heading": "KEY RELATION · Specific orbital energy",
-        "tex": "$$\\varepsilon=\\frac{v^2}{2}-\\frac{\\mu}{r}=\\frac{v^2}{2}-\\frac{GM}{r}$$",
-        "note": "$v$ is speed, $r$ distance from the central body's centre, $\\mu = GM$ its gravitational parameter, and $\\varepsilon$ the energy per unit mass; $\\varepsilon<0$ bound, $\\varepsilon=0$ parabolic, $\\varepsilon>0$ hyperbolic."
+        "heading": "KEY RELATION - binding energy per kilogram",
+        "tex": "$$e_{bind} = \\frac{GM}{r} - \\frac{v^2}{2} = \\frac{GM}{2a}$$",
+        "note": "Binding energy per unit mass for an orbit of size a at radius r; positive for bound ellipses, zero at escape, from specific-energy bookkeeping."
       },
-      "figure": { "caption": "Specific orbital energy for a fixed radius r = 7.0×10⁶ m: the curve ε = v²/2 − μ/r crosses zero at the escape speed 10.67 km/s; slower speeds are bound (ε < 0) and faster speeds give hyperbolic escape (ε > 0)." },
+      "figure": {
+        "caption": "An energy ledger bar for low, high, and escape trajectories showing kinetic versus potential shares."
+      },
       "example": {
-        "title": "Energy of a satellite crossing a high point",
-        "problem": "A satellite moves at $9.0\\times10^{3}\\,\\text{m/s}$ at a distance $r=7.0\\times10^{6}\\,\\text{m}$ from Earth's centre. Find its specific orbital energy, decide whether the orbit is bound, and estimate its semi-major axis. Use $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "title": "Binding a surface kilogram",
+        "problem": "Find the binding energy per kilogram at Earth surface ($GM = 3.986 \\times 10^{14}$ m$^3$/s$^2$, $R = 6.371 \\times 10^6$ m).",
         "steps": [
-          "Kinetic term: $\\frac{v^2}{2}=\\frac{(9.0\\times10^{3})^2}{2}=4.05\\times10^{7}\\,\\text{J/kg}$.",
-          "Potential term: $-\\frac{\\mu}{r}=-\\frac{3.986\\times10^{14}}{7.0\\times10^{6}}=-5.694\\times10^{7}\\,\\text{J/kg}$.",
-          "Add them: $\\varepsilon=4.05\\times10^{7}-5.694\\times10^{7}=-1.64\\times10^{7}\\,\\text{J/kg}$.",
-          "The negative sign means a bound ellipse, with $a=-\\frac{\\mu}{2\\varepsilon}=\\frac{3.986\\times10^{14}}{3.288\\times10^{7}}=1.21\\times10^{7}\\,\\text{m}$."
+          "$e = GM/R = 3.986 \\times 10^{14}/6.371 \\times 10^6$.",
+          "$e = 6.256 \\times 10^7$ J/kg.",
+          "That is $62.6$ MJ per kilogram to reach infinity with zero leftover speed."
         ],
-        "result": "$\\varepsilon\\approx-1.64\\times10^{7}\\,\\text{J/kg}$, a bound orbit with $a\\approx1.21\\times10^{7}\\,\\text{m}$."
+        "result": "$e_{bind} = 62.6\\,\\text{MJ/kg}$ at the surface."
       },
       "checks": [
-        { "question": "A probe is at $r=7.0\\times10^{6}\\,\\text{m}$ from Earth's centre and moves at $10.0\\,\\text{km/s}$. What is its specific orbital energy, in J/kg?", "answer": -6940000, "placeholder": "Enter a number" },
-        { "question": "Is an orbit with negative specific orbital energy bound or unbound?", "answer": ["bound", "bound orbit", "elliptical"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Surface binding energy per kilogram is about how many MJ/kg?",
+          "answer": 62.6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What word describes an orbit with negative total energy?",
+          "answer": [
+            "bound",
+            "bound orbit"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Escape Speed",
+      "title": "Escape Speed from Earth",
       "paragraphs": [
-        "Escape speed is the minimum speed needed to coast away from a gravitating body and never return. Setting $\\varepsilon = 0$ in the energy equation gives $v_{\\text{esc}} = \\sqrt{2\\mu/r}$. The derivation needs no engine model: at the threshold, all kinetic energy is exchanged for potential energy as the object climbs, and the speed tends to zero only at infinite distance.",
-        "The formula is mass-independent: a pebble and a rocket leave Earth at the same 11.2 km/s if atmospheric drag is ignored. Escape speed falls with distance, so it is 11.2 km/s at Earth's surface but 10.85 km/s from a 400 km orbit. Direction matters only in practice; a horizontal launch hits the atmosphere, while a radial launch still reaches infinity but on a degenerate parabolic path.",
-        "Real launches gain help from Earth's rotation and lose speed to drag, so the quoted 11.2 km/s is a lower bound in an idealised airless model. From low orbit, the extra velocity beyond circular speed is about 3.2 km/s, which is why reaching orbit is most of the cost and escaping adds a further substantial stage. Airless worlds such as the Moon need only 2.4 km/s."
+        "Give a projectile enough muzzle velocity and it never falls back: the threshold is the <strong>escape speed</strong> $v_{esc} = \\sqrt{2GM/R}$, about $11.2$ km/s at Earth surface. Derive it by demanding zero total energy at infinity, so kinetic exactly cancels the potential debt. Direction does not matter in a vacuum: up, sideways, or angled all escape at the same speed, though the atmosphere punishes straight-up attempts with drag.",
+        "Escape speed is $\\sqrt{2}$ times the local circular speed, a factor worth memorizing: from low orbit at $7.67$ km/s you need only $3.18$ km/s more to leave Earth forever. Apollo used exactly this trick, first parking in low orbit, then firing the translunar burn to exceed escape energy. The $\\sqrt{2}$ gap between circling and leaving is the cheapest door to interplanetary space.",
+        "Air changes the story because no cannon can throw payloads through thick atmosphere at Mach $33$ without vaporizing them. Rockets therefore climb above the air first, then accelerate sideways to orbital and escape speeds where drag is negligible. Escape speed is an energy threshold, not a flight plan: real departures spiral through parking orbits rather than firing vertically like cartoon cannons."
       ],
       "formula": {
-        "heading": "KEY RELATION · Escape speed",
-        "tex": "$$v_{\\text{esc}}=\\sqrt{\\frac{2\\mu}{r}}=\\sqrt{\\frac{2GM}{r}},\\qquad \\varepsilon=0\\ \\text{at escape}$$",
-        "note": "$G$ is the gravitational constant, $M$ the central mass, $\\mu = GM$, and $r$ the distance from the centre; the result is independent of the escaping object's mass and of the launch direction in the ideal two-body model."
+        "heading": "KEY RELATION - escape speed",
+        "tex": "$$v_{esc} = \\sqrt{\\frac{2GM}{R}}$$",
+        "note": "Minimum launch speed at distance R from center to reach infinity with zero leftover speed, ignoring atmosphere and other bodies."
       },
-      "figure": { "caption": "Surface escape speeds on a logarithmic scale: the Moon 2.38 km/s, Mars 5.03 km/s, Earth 11.2 km/s, Jupiter 59.5 km/s, and the Sun 617.7 km/s, all from v_esc = √(2μ/R)." },
+      "figure": {
+        "caption": "Three launch paths at one site: suborbital fall-back, circular orbit, and escape hyperbola with speeds."
+      },
       "example": {
-        "title": "Escaping from low Earth orbit",
-        "problem": "A spacecraft circles Earth at an altitude of $400\\,\\text{km}$, where $r=6.771\\times10^{6}\\,\\text{m}$. Find its circular speed, the escape speed at that radius, and the extra velocity needed to escape. Use $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "title": "Leaving Earth surface",
+        "problem": "Compute escape speed at Earth surface with $GM = 3.986 \\times 10^{14}$ m$^3$/s$^2$ and $R = 6.371 \\times 10^6$ m.",
         "steps": [
-          "Circular speed: $v_c=\\sqrt{\\mu/r}=\\sqrt{3.986\\times10^{14}/6.771\\times10^{6}}=7.67\\times10^{3}\\,\\text{m/s}$.",
-          "Escape speed: $v_{\\text{esc}}=\\sqrt{2\\mu/r}=\\sqrt{2(3.986\\times10^{14})/6.771\\times10^{6}}=1.085\\times10^{4}\\,\\text{m/s}$.",
-          "The ratio is exactly $\\sqrt{2}$, so the escape speed is $1.414\\times7.67=10.85\\,\\text{km/s}$.",
-          "Extra velocity: $\\Delta v=10.85-7.67=3.18\\,\\text{km/s}$."
+          "$v^2 = 2GM/R = 2(3.986 \\times 10^{14})/(6.371 \\times 10^6) = 1.2513 \\times 10^8$.",
+          "$v = \\sqrt{1.2513 \\times 10^8} = 11186$ m/s.",
+          "About $11.2$ km/s, or $\\sqrt{2}$ times low-orbit circular speed."
         ],
-        "result": "Escape requires about $3.2\\,\\text{km/s}$ beyond circular speed, giving $v_{\\text{esc}}\\approx10.85\\,\\text{km/s}$ at 400 km altitude."
+        "result": "$v_{esc} = 11.2\\,\\text{km/s}$ at the surface."
       },
       "checks": [
-        { "question": "What is the escape speed at a distance of twice Earth's radius from its centre, $r=1.274\\times10^{7}\\,\\text{m}$, in km/s?", "answer": 7.91, "placeholder": "Enter a number" },
-        { "question": "In the idealised two-body model, does escape speed depend on the mass of the escaping object?", "answer": ["no"], "placeholder": "Enter yes or no" }
+        {
+          "question": "Earth surface escape speed is about how many km/s?",
+          "answer": 11.2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What speed threshold must a projectile exceed to never fall back?",
+          "answer": [
+            "eleven point two",
+            "escape"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "orbit",
-        "title": "Mini Experiment: escape speed versus altitude and mass",
-        "description": "Lower the central mass or raise the altitude and watch the escape-speed readout fall.",
-        "config": { "mode": "orbit" },
+        "title": "Mini Experiment: outrunning the well",
+        "description": "Boost speed past circular toward escape and watch the ellipse open into a hyperbola.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "altitude", "label": "Orbit altitude", "min": 200, "max": 20000, "step": 100, "value": 400, "unit": "km" },
-          { "key": "centralMass", "label": "Central mass", "min": 0.1, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "M⊕" }
+          {
+            "key": "speedFactor",
+            "label": "Speed boost",
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.01,
+            "value": 1,
+            "unit": "x"
+          },
+          {
+            "key": "altitude",
+            "label": "Orbit altitude",
+            "min": 200,
+            "max": 2000,
+            "step": 10,
+            "value": 500,
+            "unit": "km"
+          }
         ]
       }
     },
     {
-      "title": "Binding Energy",
+      "title": "Specific Orbital Energy",
       "paragraphs": [
-        "A bound spacecraft is trapped in a potential well, and the depth of that well is measured by its <strong>binding energy</strong>. Because the zero of potential energy is placed at infinity, a bound orbit has negative total energy, and the binding energy is the positive quantity $E_b = -E$ that must be supplied to remove the spacecraft completely. It is the exact energy price of a departure.",
-        "For a circular orbit the kinetic energy is exactly half the magnitude of the potential energy, so $E = -K = U/2$ and $E_b = GMm/(2r)$. This is a special case of the virial theorem. A satellite in a higher circular orbit moves more slowly but holds more total energy, because the rise in potential energy outweighs the drop in kinetic energy.",
-        "Binding energy matters for mission design because it is the price of a departure. A 1200 kg satellite in a 500 km circular orbit is bound by about 35 GJ, which is the energy a perfect engine would have to add. Real engines must also overcome gravity losses and drag, and the rocket equation turns the required delta-v into a far larger propellant mass."
+        "Divide total orbital energy by mass and you get the <strong>specific orbital energy</strong> $\\epsilon = v^2/2 - GM/r = -GM/2a$, the single number that classifies every trajectory. Negative means a bound ellipse of size $a$, zero means a parabolic escape, positive means a hyperbola arriving from or departing to infinity. Navigators quote $\\epsilon$ the way accountants quote balances: one signed figure tells the whole story.",
+        "For the space station $\\epsilon \\approx -29.5$ MJ/kg, deep in the red, while a translunar Apollo coast sat near zero, barely solvent. Adding a burn raises $\\epsilon$ by roughly $v\\Delta v$, so identical thrusts buy more energy when applied at high speed, the Oberth effect hidden inside the $v^2/2$ term. Energy per kilogram is the fair currency for comparing maneuvers across different spacecraft masses.",
+        "Because $\\epsilon$ fixes $a$ through $a = -GM/2\\epsilon$, measuring speed and position at any instant reveals the entire orbit size without waiting a full lap. Tracking stations exploit this to catalog debris from single radar passes. Specific energy compresses six orbital elements into one verdict: bound, marginal, or free. A frequent slip is confusing a high instantaneous speed with escape itself, when only the sum of kinetic and potential terms settles the question. A satellite sprinting at 7 kilometers per second low over Earth, for example, is still bound, while a probe crawling far from any planet with barely positive energy will never return."
       ],
       "formula": {
-        "heading": "KEY RELATION · Binding energy of a bound orbit",
-        "tex": "$$E=-\\frac{GMm}{2a},\\qquad E_b=\\frac{GMm}{2a},\\qquad E=-\\frac{GMm}{2r}\\ \\text{(circular)}$$",
-        "note": "$M$ is the central mass, $m$ the orbiting mass, $a$ the semi-major axis, $r$ the circular radius, $E$ the total mechanical energy, and $E_b$ the positive energy needed to reach infinity with zero speed."
+        "heading": "KEY RELATION - specific orbital energy",
+        "tex": "$$\\epsilon = \\frac{v^2}{2} - \\frac{GM}{r} = -\\frac{GM}{2a}$$",
+        "note": "Epsilon is energy per kilogram; its sign sorts ellipses (negative), parabolas (zero), and hyperbolas (positive) with size a."
       },
-      "figure": { "caption": "Energy budget of a 1200 kg satellite in a 500 km circular orbit: potential energy is −69.6 GJ, kinetic energy is +34.8 GJ, total energy is −34.8 GJ, and the binding energy that must be supplied to escape is 34.8 GJ." },
+      "figure": {
+        "caption": "A number line of specific energy from bound ellipses through zero to hyperbolic excess with example craft."
+      },
       "example": {
-        "title": "Binding energy of a communications satellite",
-        "problem": "A $1200\\,\\text{kg}$ satellite is in a circular orbit $500\\,\\text{km}$ above Earth's surface. Taking $R_E=6.371\\times10^{6}\\,\\text{m}$ and $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$, find its potential, kinetic, total, and binding energies.",
+        "title": "Station energy balance",
+        "problem": "The station flies at $v = 7.67$ km/s and $r = 6.771 \\times 10^6$ m. Find $\\epsilon$ in MJ/kg.",
         "steps": [
-          "Orbital radius: $r=6.371\\times10^{6}+5.00\\times10^{5}=6.871\\times10^{6}\\,\\text{m}$.",
-          "Potential energy: $U=-\\frac{GMm}{r}=-\\frac{(3.986\\times10^{14})(1200)}{6.871\\times10^{6}}=-6.96\\times10^{10}\\,\\text{J}$.",
-          "Kinetic energy is half the magnitude: $K=\\frac{GMm}{2r}=+3.48\\times10^{10}\\,\\text{J}$, so $E=-3.48\\times10^{10}\\,\\text{J}$.",
-          "Binding energy: $E_b=-E=3.48\\times10^{10}\\,\\text{J}$, about $34.8\\,\\text{GJ}$."
+          "Kinetic: $v^2/2 = (7670)^2/2 = 2.941 \\times 10^7$ J/kg.",
+          "Potential: $-GM/r = -5.887 \\times 10^7$ J/kg.",
+          "Sum: $\\epsilon = -2.946 \\times 10^7$ J/kg $= -29.5$ MJ/kg."
         ],
-        "result": "$E=-3.48\\times10^{10}\\,\\text{J}$ and $E_b=3.48\\times10^{10}\\,\\text{J}$; roughly $35\\,\\text{GJ}$ must be supplied to escape."
+        "result": "$\\epsilon = -29.5\\,\\text{MJ/kg}$, firmly bound."
       },
       "checks": [
-        { "question": "A $500\\,\\text{kg}$ satellite is in a circular orbit of radius $7.0\\times10^{6}\\,\\text{m}$. What is its binding energy, in joules? Use $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.", "answer": 1.42e10, "placeholder": "Enter a number" },
-        { "question": "For a circular orbit, the total mechanical energy equals the negative of which other energy?", "answer": ["kinetic", "kinetic energy"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Station specific energy is about how many MJ/kg?",
+          "answer": -29.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What effect makes burns at high speed buy more energy per delta-v?",
+          "answer": [
+            "oberth",
+            "oberth effect"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
+    },
+    {
+      "title": "Parabolas and Hyperbolas",
+      "paragraphs": [
+        "At exactly zero energy the trajectory is a <strong>parabola</strong>, the knife edge between capture and escape, arriving from infinity with no excess speed or departing to rest there. Slightly positive energy bends the path into a <strong>hyperbola</strong> that swings past the planet and leaves with leftover speed $v_{\\infty} = \\sqrt{2\\epsilon}$. Every interplanetary probe rides a hyperbola at both ends of its cruise, bent by each planet it visits.",
+        "The bending angle tightens as excess speed rises: slow arrivals swing widely and linger, fast ones barely deflect. Gravity assists harvest this bending, stealing or donating momentum by entering and exiting the moving planet velocity field at chosen angles. Voyager 2 chained four such swings into its grand tour, each hyperbola tuned by targeting the aim point.",
+        "A spacecraft with $v_{\\infty} = 3$ km/s at Earth carries $\\epsilon = 4.5$ MJ/kg of excess, enough to reach Mars transfer with the right direction. Mission designers quote $C_3 = v_{\\infty}^2$, the launch energy, to rank launch vehicles: higher $C_3$ means heavier throw to faster departures. Parabolas and hyperbolas are the grammar of going somewhere rather than around."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - hyperbolic excess",
+        "tex": "$$v_{\\infty}^2 = v^2 - \\frac{2GM}{r} = 2\\epsilon$$",
+        "note": "Excess speed squared far from the planet equals twice the positive specific energy; C3 is this value quoted in km^2/s^2."
+      },
+      "figure": {
+        "caption": "Parabola versus hyperbola flybys with aim points, bending angles, and excess-speed arrows."
+      },
+      "example": {
+        "title": "Excess to Mars",
+        "problem": "A departure has $v_{\\infty} = 3.0$ km/s. Find $\\epsilon$ and $C_3$.",
+        "steps": [
+          "$\\epsilon = v_{\\infty}^2/2 = 9.0/2 = 4.5$ MJ/kg.",
+          "$C_3 = v_{\\infty}^2 = 9.0$ km$^2$/s$^2$.",
+          "Positive energy confirms a hyperbolic escape."
+        ],
+        "result": "$\\epsilon = 4.5$ MJ/kg; $C_3 = 9.0\\,\\text{km}^2/\\text{s}^2$."
+      },
+      "checks": [
+        {
+          "question": "The C3 of a 3.0 km/s excess departure is how many km^2/s^2?",
+          "answer": 9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What trajectory with positive energy departs to infinity with leftover speed?",
+          "answer": [
+            "hyperbola",
+            "hyperbolic"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: bending past planets",
+        "description": "Raise excess speed and eccentricity to flatten the flyby bending angle.",
+        "config": {
+          "mode": "transfer"
+        },
+        "sliders": [
+          {
+            "key": "speedFactor",
+            "label": "Speed boost",
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.01,
+            "value": 1,
+            "unit": "x"
+          },
+          {
+            "key": "eccentricity",
+            "label": "Eccentricity",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.01,
+            "value": 0.3,
+            "unit": ""
+          }
+        ]
+      }
     },
     {
       "title": "Energy in Elliptical Orbits",
       "paragraphs": [
-        "On an elliptical orbit the distance and speed both vary, yet the total specific energy stays fixed at $\\varepsilon = -\\mu/(2a)$, where $a$ is the semi-major axis. Rearranging the energy equation gives the <strong>vis-viva equation</strong> $v^2=\\mu(2/r-1/a)$, which yields the speed at any point once $r$ and $a$ are known. This single relation supplies the speed anywhere on the ellipse.",
-        "Because $r$ is smallest at periapsis, the kinetic energy peaks there and the speed is greatest; at apoapsis the spacecraft is farthest away and slowest. The product $rv$ is not constant, but $rv\\sin\\phi$ is: angular momentum is separately conserved. Energy and angular momentum together fix both the size and the shape of the ellipse.",
-        "The semi-major axis is a pure energy label. A circular orbit and an ellipse with the same $a$ have identical specific energy, so a single burn that changes speed at a fixed point alters $a$ while leaving the current position fixed. Raising apoapsis means adding energy, and circularising there requires a second burn because the velocity direction must change as well."
+        "An elliptical orbit splits its fixed energy unevenly: kinetic peaks at perigee while potential peaks at apogee, trading back and forth twice per lap. The average over one orbit divides exactly in the virial ratio, with mean kinetic equal to half the magnitude of mean potential. This balancing act is why satellites speed through low passes and linger at high ones without any onboard effort.",
+        "The transfer ellipse from low orbit to GEO altitude carries $\\epsilon = -GM/2a = -8.15$ MJ/kg, shallower than low orbit $-29.5$ but still bound. Raising a satellite from one ellipse to a higher one therefore costs the difference, $21.3$ MJ/kg here, paid through the two Hohmann burns. Energy differences price every climb, and the destination size $a$ alone sets the fare.",
+        "Operators exploit the trade deliberately: highly eccentric science orbits dip low for sharp imaging, then retreat high for long downlinks, spending no fuel on the exchange. Only drag at perigee and tugs from the Moon slowly corrupt the balance, demanding correction burns. Elliptical energy is a free pendulum between speed and height, drawn on once at insertion."
       ],
       "formula": {
-        "heading": "KEY RELATION · Vis-viva equation",
-        "tex": "$$v^2=\\mu\\left(\\frac{2}{r}-\\frac{1}{a}\\right),\\qquad \\varepsilon=-\\frac{\\mu}{2a},\\qquad a=\\frac{r_p+r_a}{2}$$",
-        "note": "$v$ is the speed at distance $r$ from the focus, $a$ the semi-major axis, $r_p$ and $r_a$ the periapsis and apoapsis radii, and $\\mu=GM$ the gravitational parameter."
+        "heading": "KEY RELATION - energy sets orbit size",
+        "tex": "$$a = -\\frac{GM}{2\\epsilon}$$",
+        "note": "Semi-major axis a follows directly from specific energy epsilon; more negative energy means a tighter smaller orbit."
       },
-      "figure": { "caption": "An elliptical orbit with perigee altitude 500 km and apogee altitude 20 000 km: r_p = 6.871×10⁶ m at 9.59 km/s and r_a = 2.637×10⁷ m at 2.50 km/s, with fixed specific energy ε = −1.20×10⁷ J/kg." },
+      "figure": {
+        "caption": "An ellipse with kinetic and potential bars at perigee, middle, and apogee showing the trade."
+      },
       "example": {
-        "title": "Speed at perigee and apogee",
-        "problem": "A satellite orbits Earth with a perigee altitude of $500\\,\\text{km}$ and an apogee altitude of $20\\,000\\,\\text{km}$. Find the semi-major axis, the specific orbital energy, and the speeds at both apsides. Use $R_E=6.371\\times10^{6}\\,\\text{m}$ and $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "title": "Pricing the climb",
+        "problem": "Transfer ellipse $a = 2.4468 \\times 10^7$ m. Find $\\epsilon$ and the lift cost from LEO ($-29.5$ MJ/kg).",
         "steps": [
-          "Radii: $r_p=6.871\\times10^{6}\\,\\text{m}$ and $r_a=2.637\\times10^{7}\\,\\text{m}$.",
-          "Semi-major axis: $a=\\frac{r_p+r_a}{2}=1.662\\times10^{7}\\,\\text{m}$.",
-          "Energy: $\\varepsilon=-\\frac{\\mu}{2a}=-\\frac{3.986\\times10^{14}}{3.324\\times10^{7}}=-1.20\\times10^{7}\\,\\text{J/kg}$.",
-          "Vis-viva at perigee: $v_p^2=3.986\\times10^{14}\\left(\\frac{2}{6.871\\times10^{6}}-\\frac{1}{1.662\\times10^{7}}\\right)=9.20\\times10^{7}$, so $v_p=9.59\\,\\text{km/s}$.",
-          "At apogee: $v_a^2=3.986\\times10^{14}\\left(\\frac{2}{2.637\\times10^{7}}-\\frac{1}{1.662\\times10^{7}}\\right)=6.24\\times10^{6}$, so $v_a=2.50\\,\\text{km/s}$."
+          "$\\epsilon = -GM/2a = -3.986 \\times 10^{14}/(2 \\times 2.4468 \\times 10^7) = -8.146 \\times 10^6$ J/kg.",
+          "That is $-8.15$ MJ/kg.",
+          "Climb cost: $-8.15 - (-29.5) = 21.35$ MJ/kg."
         ],
-        "result": "$a=1.662\\times10^{7}\\,\\text{m}$, $\\varepsilon=-1.20\\times10^{7}\\,\\text{J/kg}$, $v_p\\approx9.59\\,\\text{km/s}$, and $v_a\\approx2.50\\,\\text{km/s}$."
+        "result": "$\\epsilon = -8.15\\,\\text{MJ/kg}$; climb $21.4\\,\\text{MJ/kg}$."
       },
       "checks": [
-        { "question": "An elliptical orbit around Earth has semi-major axis $a=1.0\\times10^{7}\\,\\text{m}$. What is the speed when $r=1.2\\times10^{7}\\,\\text{m}$, in km/s?", "answer": 5.16, "placeholder": "Enter a number" },
-        { "question": "At which point of an elliptical orbit is the kinetic energy greatest?", "answer": ["periapsis", "perigee", "perihelion"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Transfer ellipse specific energy is about how many MJ/kg?",
+          "answer": -8.15,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What theorem fixes the average kinetic-to-potential ratio in orbits?",
+          "answer": [
+            "virial",
+            "virial theorem"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Escape from Other Worlds",
+      "paragraphs": [
+        "Every world posts its own exit fee through $\\sqrt{2GM/R}$: the Moon asks $2.38$ km/s, Mars $5.03$ km/s, and Jupiter a crushing $59.5$ km/s. Low fees explain why Mars lost its air to solar stripping while Earth kept nitrogen and oxygen, and why Titan alone among moons holds a thick atmosphere. Escape speed is destiny for planetary air, deciding which gases stay for geological ages.",
+        "The same numbers govern sample return: lifting rocks off Mars demands a climbing $5$ km/s ascent vehicle, while lunar samples leave on a modest kick. Mission architects therefore stage fuel where the well is shallow, parking depots in high orbits or on Phobos to dodge repeated deep climbs. Choosing the battlefield means choosing the gravity well you fight in.",
+        "Stars raise the stakes beyond chemistry: the Sun surface escape is $617$ km/s, yet even that cannot hold photons, which always escape at light speed. Compact remnants push the fee toward $c$ itself, previewing black holes where the invoice exceeds light. Comparing exit fees across worlds trains intuition for where atmospheres survive and where missions refuel."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - comparing exit fees",
+        "tex": "$$\\frac{v_2}{v_1} = \\sqrt{\\frac{M_2}{M_1}\\frac{R_1}{R_2}}$$",
+        "note": "Escape-speed ratio between worlds two and one from their mass and radius ratios; no GM needed for comparisons."
+      },
+      "figure": {
+        "caption": "Bar chart of escape speeds for Moon, Mars, Earth, and Jupiter with atmosphere fates labeled."
+      },
+      "example": {
+        "title": "Leaving Mars",
+        "problem": "Mars has $GM = 4.283 \\times 10^{13}$ m$^3$/s$^2$ and $R = 3.390 \\times 10^6$ m. Find its escape speed.",
+        "steps": [
+          "$v^2 = 2GM/R = 2(4.283 \\times 10^{13})/(3.390 \\times 10^6) = 2.527 \\times 10^7$.",
+          "$v = \\sqrt{2.527 \\times 10^7} = 5027$ m/s.",
+          "About $5.0$ km/s, under half of Earth."
+        ],
+        "result": "$v_{esc} = 5.03\\,\\text{km/s}$ for Mars."
+      },
+      "checks": [
+        {
+          "question": "Mars escape speed is about how many km/s?",
+          "answer": 5.03,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What process lets light gases leak away when thermal speed nears escape speed?",
+          "answer": [
+            "stripping",
+            "atmospheric escape"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "orbit",
-        "title": "Mini Experiment: speed along an ellipse",
-        "description": "Increase the eccentricity and compare the current-speed readout near periapsis and apoapsis.",
-        "config": { "mode": "orbit" },
+        "title": "Mini Experiment: exit fees compared",
+        "description": "Raise central mass and lower altitude to feel exit fees climb across worlds.",
+        "config": {
+          "mode": "orbit"
+        },
         "sliders": [
-          { "key": "eccentricity", "label": "Eccentricity (e)", "min": 0, "max": 0.8, "step": 0.01, "value": 0.2, "unit": "" },
-          { "key": "altitude", "label": "Orbit altitude", "min": 200, "max": 20000, "step": 100, "value": 2000, "unit": "km" }
+          {
+            "key": "centralMass",
+            "label": "Central mass",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.1,
+            "value": 1,
+            "unit": "Earth masses"
+          },
+          {
+            "key": "altitude",
+            "label": "Orbit altitude",
+            "min": 200,
+            "max": 2000,
+            "step": 10,
+            "value": 500,
+            "unit": "km"
+          }
         ]
       }
     },
     {
-      "title": "The Black-Hole Radius",
+      "title": "The Schwarzschild Preview",
       "paragraphs": [
-        "If escape speed grows as the central body becomes more compact, there must be a radius at which it reaches the speed of light. Setting $v_{\\text{esc}}=c$ in the Newtonian formula gives the <strong>Schwarzschild radius</strong> $r_s=2GM/c^2$, the radius of the event horizon of a non-rotating black hole. The coincidence with general relativity is exact, although the Newtonian derivation is only a heuristic.",
-        "The result is startlingly small for ordinary masses: 8.9 mm for Earth, 2.95 km for the Sun, and about 29.5 km for a ten-solar-mass black hole. Because $r_s$ scales linearly with mass while volume scales as $r_s^3$, the mean density inside the horizon falls as $1/M^2$, so a billion-solar-mass black hole has a mean density below that of water.",
-        "The event horizon is not a solid surface but a causal boundary. Inside it, every path, including light, leads inward. The photon sphere at $1.5r_s$ and the shadow imaged by the Event Horizon Telescope sit outside the horizon, while the radius itself is inferred from the mass. Escape speed equals $c$ only at $r_s$, not everywhere inside."
+        "Push escape speed to light speed and Newton points beyond itself: setting $\\sqrt{2GM/R} = c$ gives the <strong>Schwarzschild radius</strong> $R_s = 2GM/c^2$, near $3.0$ km for the Sun and $8.9$ mm for Earth. Squeeze mass inside this radius and not even light escapes, the Newtonian shadow of a black hole. Real black holes need general relativity, but the radius estimate survives intact.",
+        "Nothing in this lesson crosses the horizon, yet the formula organizes compact objects: white dwarfs sit thousands of times wider than their $R_s$, neutron stars mere factors of a few. The closeness ratio $R/R_s$ measures how relativistic an object is, warning navigators when Newton starts to wobble. GPS satellites already need Einstein corrections at the part-per-billion level despite their mild field.",
+        "Treat $R_s$ as a preview, not a derivation: full relativity replaces the potential well with curved spacetime and caps all motion at $c$. Still, the energy language transfers beautifully, with binding energy morphing into gravitational redshift. When this course reaches relativity you will recognize every landmark, relabeled in geometry."
       ],
       "formula": {
-        "heading": "KEY RELATION · Schwarzschild radius",
-        "tex": "$$r_s=\\frac{2GM}{c^2},\\qquad v_{\\text{esc}}(r_s)=c,\\qquad \\rho_{\\text{mean}}=\\frac{3c^6}{32\\pi G^3M^2}$$",
-        "note": "$G$ is the gravitational constant, $M$ the black-hole mass, $c$ the speed of light, $r_s$ the event-horizon radius, and $\\rho_{\\text{mean}}$ the average density enclosed within that radius."
+        "heading": "KEY RELATION - Schwarzschild radius",
+        "tex": "$$R_s = \\frac{2GM}{c^2}$$",
+        "note": "Radius at which Newtonian escape speed equals light speed c; the characteristic scale of black holes of mass M."
       },
-      "figure": { "caption": "Schwarzschild radii on a logarithmic scale: Earth 8.9 mm, the Sun 2.95 km, a 10 M☉ black hole 29.5 km, and Sagittarius A* 1.18×10⁷ km, with the event horizon and photon sphere at 1.5 r_s marked on the diagram." },
+      "figure": {
+        "caption": "Spheres to scale for Sun, white dwarf, neutron star, and black hole beside their Schwarzschild radii."
+      },
       "example": {
-        "title": "The horizon of a stellar-mass black hole",
-        "problem": "A black hole has a mass of $10$ solar masses, with $M=1.989\\times10^{30}\\,\\text{kg}$ per solar mass. Find its Schwarzschild radius and confirm that the Newtonian escape speed there equals $c=2.998\\times10^{8}\\,\\text{m/s}$.",
+        "title": "Sun squeezed to darkness",
+        "problem": "Find $R_s$ for the Sun ($M = 1.989 \\times 10^{30}$ kg) with $c = 2.998 \\times 10^8$ m/s.",
         "steps": [
-          "Total mass: $M=10(1.989\\times10^{30})=1.989\\times10^{31}\\,\\text{kg}$.",
-          "$r_s=\\frac{2GM}{c^2}=\\frac{2(6.674\\times10^{-11})(1.989\\times10^{31})}{(2.998\\times10^{8})^2}$.",
-          "Evaluate: $r_s=\\frac{2.655\\times10^{21}}{8.988\\times10^{16}}=2.95\\times10^{4}\\,\\text{m}=29.5\\,\\text{km}$.",
-          "Escape-speed check: $\\sqrt{2GM/r_s}=\\sqrt{2(6.674\\times10^{-11})(1.989\\times10^{31})/2.95\\times10^{4}}=2.998\\times10^{8}\\,\\text{m/s}=c$."
+          "$R_s = 2GM/c^2 = 2(6.674 \\times 10^{-11})(1.989 \\times 10^{30})/(2.998 \\times 10^8)^2$.",
+          "Numerator: $2.655 \\times 10^{20}$; denominator: $8.988 \\times 10^{16}$.",
+          "$R_s = 2954$ m $\\approx 3.0$ km."
         ],
-        "result": "$r_s\\approx29.5\\,\\text{km}$, about the size of a small city, and the escape speed at the horizon is exactly $c$."
+        "result": "$R_s \\approx 3.0\\,\\text{km}$ for the Sun."
       },
       "checks": [
-        { "question": "What is the Schwarzschild radius of a black hole of $4.0\\times10^{6}$ solar masses, in kilometres? A solar-mass horizon is 2.95 km.", "answer": 1.18e7, "placeholder": "Enter a number" },
-        { "question": "What is the name of the boundary at the Schwarzschild radius?", "answer": ["event horizon", "horizon"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Sun Schwarzschild radius is about how many km?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What boundary, once crossed, permits no return even for light?",
+          "answer": [
+            "event horizon",
+            "horizon"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Energy Budgets of Real Missions",
+      "title": "Mission Energetics Capstone",
       "paragraphs": [
-        "Once a spacecraft has more than escape energy, the surplus never disappears. Far from the planet the potential term vanishes and all that remains is the <strong>hyperbolic excess speed</strong> $v_\\infty$, defined by $v_\\infty^2=v^2-2\\mu/r$. A probe with $v_\\infty=5$ km/s crosses the solar system at that speed relative to the planet, whatever its speed was deep in the gravity well.",
-        "This identity explains the <strong>Oberth effect</strong>: a burn deep in a gravity well buys more energy because the spacecraft is moving faster there. A fixed delta-v applied at periapsis changes kinetic energy by $v\\,\\Delta v$, so the same engine burn is far more effective near a planet than far from it. Mission planners therefore perform escape and transfer burns as low as possible.",
-        "Gravity assists convert planetary orbital energy into spacecraft energy without propellant. In the planet's frame the flyby is nearly elastic and the speed relative to the planet is unchanged; in the Sun's frame the planet's motion tilts the outgoing velocity, adding or removing heliocentric energy. Voyager 2 used Jupiter, Saturn, Uranus and Neptune in this way, gaining several kilometres per second at each encounter."
+        "Real departures chain every idea in this lesson: climb $9.4$ km/s to low orbit, add $3.2$ km/s to escape Earth, then spend hyperbolic excess on the interplanetary leg. From low orbit the escape burn is only $10.85 - 7.67 = 3.18$ km/s because you keep the orbital kinetic energy already banked. Parking orbits are springboards, not detours, which is why every deep-space mission stages through one.",
+        "Launch vehicles advertise performance as payload mass versus $C_3$: higher excess shrinks the throw weight steeply along the rocket-equation curve. A launcher lofting $10$ tonnes to low orbit may deliver barely $2$ tonnes to a $C_3 = 10$ departure. Reading these performance curves is how scientists match dreams to rockets before bending any metal.",
+        "Your final drill prices an Earth escape: starting from the station speed $7.67$ km/s, compute the $3.18$ km/s top-up, then add the $4.5$ MJ/kg Mars excess from Chapter 4 to size the full budget. Chain binding, escape, and excess fluently and no trajectory invoice can surprise you. Energy thinking turns the solar system from a map into a menu with prices."
       ],
       "formula": {
-        "heading": "KEY RELATION · Hyperbolic excess speed and the Oberth gain",
-        "tex": "$$v_\\infty^2=v^2-\\frac{2\\mu}{r}=2\\varepsilon,\\qquad \\Delta K\\approx m\\,v\\,\\Delta v$$",
-        "note": "$v$ is the speed at distance $r$, $v_\\infty$ the speed remaining at infinity, $\\mu$ the gravitational parameter, $\\varepsilon$ the specific orbital energy, and the second relation the first-order kinetic-energy gain of a small burn $\\Delta v$ along the velocity."
+        "heading": "KEY RELATION - escape top-up from orbit",
+        "tex": "$$\\Delta v = \\sqrt{v_{circ}^2 + v_{\\infty}^2 + 2v_{esc,surf}^2\\frac{R}{2r}} - v_{circ}$$",
+        "note": "Top-up burn from circular speed vcirc to reach excess vinf; in practice evaluate speeds locally with vis-viva at radius r."
       },
-      "figure": { "caption": "A hyperbolic departure from r = 6.671×10⁶ m at 12.0 km/s: the trajectory speed falls toward the asymptote v∞ = 4.95 km/s, while the escape-speed curve approaches zero; their squared difference is constant at v∞²." },
+      "figure": {
+        "caption": "A stacked budget from ground through parking orbit, escape burn, and interplanetary excess."
+      },
       "example": {
-        "title": "Hyperbolic excess speed after a departure burn",
-        "problem": "A probe in a $300\\,\\text{km}$ circular parking orbit ($r=6.671\\times10^{6}\\,\\text{m}$) is accelerated by a burn to $12.0\\,\\text{km/s}$ at that point. Find the escape speed there, the hyperbolic excess speed $v_\\infty$, and the specific orbital energy. Use $\\mu=3.986\\times10^{14}\\,\\text{m}^3/\\text{s}^2$.",
+        "title": "Top-up from the station",
+        "problem": "At $r = 6.771 \\times 10^6$ m, escape speed is $10.85$ km/s and circular is $7.67$ km/s. Find the escape top-up.",
         "steps": [
-          "Escape speed squared: $2\\mu/r=2(3.986\\times10^{14})/6.671\\times10^{6}=1.195\\times10^{8}\\,\\text{m}^2/\\text{s}^2$, so $v_{\\text{esc}}=10.93\\,\\text{km/s}$.",
-          "$v_\\infty^2=v^2-2\\mu/r=(1.20\\times10^{4})^2-1.195\\times10^{8}=2.45\\times10^{7}\\,\\text{m}^2/\\text{s}^2$.",
-          "$v_\\infty=\\sqrt{2.45\\times10^{7}}=4.95\\times10^{3}\\,\\text{m/s}=4.95\\,\\text{km/s}$.",
-          "Specific energy: $\\varepsilon=v_\\infty^2/2=1.22\\times10^{7}\\,\\text{J/kg}$, positive as required for a hyperbola."
+          "Local escape: $v = \\sqrt{2} \\times 7.67 = 10.85$ km/s.",
+          "$\\Delta v = 10.85 - 7.67 = 3.18$ km/s.",
+          "Far cheaper than $11.2$ from the ground."
         ],
-        "result": "$v_\\infty\\approx4.95\\,\\text{km/s}$ and $\\varepsilon=+1.22\\times10^{7}\\,\\text{J/kg}$; the probe leaves the Earth-Moon system at about 5 km/s relative to Earth."
+        "result": "$\\Delta v = 3.18\\,\\text{km/s}$ to escape from LEO."
       },
       "checks": [
-        { "question": "A probe at $r=6.771\\times10^{6}\\,\\text{m}$ from Earth's centre is moving at $11.5\\,\\text{km/s}$. What is its hyperbolic excess speed, in km/s?", "answer": 3.81, "placeholder": "Enter a number" },
-        { "question": "In an ideal gravity assist, does the spacecraft's speed relative to the planet change?", "answer": ["no"], "placeholder": "Enter yes or no" }
+        {
+          "question": "Escape top-up from low orbit is about how many km/s?",
+          "answer": 3.18,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What staging orbit banks kinetic energy before the escape burn?",
+          "answer": [
+            "springboard",
+            "parking orbit"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "orbit",
-        "title": "Mini Experiment: transfer burns and delta-v",
-        "description": "Change the parking altitude and central mass to see how the two Hohmann burns and total delta-v shift.",
-        "config": { "mode": "transfer" },
+        "title": "Mini Experiment: pricing departures",
+        "description": "Vary boost speed and central mass to compare top-up costs across worlds.",
+        "config": {
+          "mode": "galaxy"
+        },
         "sliders": [
-          { "key": "altitude", "label": "Parking altitude", "min": 200, "max": 20000, "step": 100, "value": 400, "unit": "km" },
-          { "key": "centralMass", "label": "Central mass", "min": 0.1, "max": 2.0, "step": 0.1, "value": 1.0, "unit": "M⊕" }
+          {
+            "key": "speedFactor",
+            "label": "Speed boost",
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.01,
+            "value": 1,
+            "unit": "x"
+          },
+          {
+            "key": "centralMass",
+            "label": "Central mass",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.1,
+            "value": 1,
+            "unit": "Earth masses"
+          }
         ]
       }
     }

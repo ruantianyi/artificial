@@ -1,222 +1,488 @@
 {
-  "slug": "vectors_polar_coordinates",
-  "title": "Vectors & Polar Coordinates",
-  "subtitle": "Master vector components, polar form, the dot and cross products, and rotations, the geometric toolkit behind forces, fields, graphics, and orbits.",
-  "heroLead": "The Geometry of",
-  "overview": "Vectors carry both size and direction, and polar coordinates aim them with radius and angle. This lesson builds components, magnitude, polar conversion, dot and cross products, projections, and rotation matrices, then applies them to navigation and circular motion with interactive simulators throughout.",
-  "sim": {
-    "type": "vector",
-    "title": "Vector Lab: Components, Sums, and Products",
-    "description": "Change the components of two vectors and watch their sum, difference, dot product, and cross product respond geometrically.",
-    "config": { "mode": "vectors" },
-    "sliders": [
-      { "key": "ax", "label": "Vector a, x-component (ax)", "min": -5, "max": 5, "step": 0.5, "value": 3, "unit": "" },
-      { "key": "ay", "label": "Vector a, y-component (ay)", "min": -5, "max": 5, "step": 0.5, "value": 2, "unit": "" },
-      { "key": "bx", "label": "Vector b, x-component (bx)", "min": -5, "max": 5, "step": 0.5, "value": 1, "unit": "" }
-    ]
-  },
   "chapters": [
     {
-      "title": "Vector Components and Magnitude",
-      "paragraphs": [
-        "A scalar is fully described by one number, such as a temperature of $20$ degrees or a mass of $5\\,\\text{kg}$. A vector needs both a magnitude and a direction, like a displacement of $10\\,\\text{m}$ east or a velocity of $25\\,\\text{m/s}$ at $30$ degrees above the horizontal. Every plane vector $\\vec{a}$ can be written through its <strong>components</strong> $(a_x, a_y)$, which are the signed projections of the arrow onto the $x$ and $y$ axes.",
-        "The <strong>magnitude</strong> $|\\vec{a}|$, also written $a$, is the length of the arrow and follows from the Pythagorean theorem: the components form the legs of a right triangle whose hypotenuse is the vector itself. The <strong>unit vectors</strong> $\\hat{i}$ and $\\hat{j}$ point along the positive $x$ and $y$ axes with length one, so any vector can be written $\\vec{a} = a_x\\hat{i} + a_y\\hat{j}$. Dividing a nonzero vector by its own magnitude produces a unit vector in the same direction, which is the standard way to separate direction from size.",
-        "Vectors add component by component: $\\vec{a} + \\vec{b} = (a_x + b_x, a_y + b_y)$, which is the familiar head-to-tail triangle or parallelogram rule written algebraically. Multiplying by a scalar stretches the arrow, so $2\\vec{a}$ is twice as long in the same direction while $-\\vec{a}$ points the opposite way with unchanged length. Subtraction is addition of the reversed vector, $\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$, and it gives the displacement from the tip of $\\vec{b}$ to the tip of $\\vec{a}$ when both start at the origin."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Magnitude, direction, and unit vector",
-        "tex": "$$|\\vec{a}|=\\sqrt{a_x^2+a_y^2},\\qquad \\theta=\\text{atan2}(a_y,a_x),\\qquad \\hat{a}=\\frac{\\vec{a}}{|\\vec{a}|}$$",
-        "note": "$a_x$ and $a_y$ are the Cartesian components, $|\\vec{a}|$ the magnitude, $\\theta$ the standard angle from the positive $x$ axis, and $\\hat{a}$ the unit vector in the direction of $\\vec{a}$."
-      },
-      "figure": { "caption": "A vector a = (3, 4) drawn from the origin with dashed projections onto each axis, magnitude 5 from the 3-4-5 triangle, and direction angle 53.1 degrees above the x axis." },
-      "example": {
-        "title": "Magnitude and direction of a force",
-        "problem": "A force $\\vec{F} = (6.0, 8.0)\\,\\text{N}$ acts on a crate. Find its magnitude, its direction angle above the positive $x$ axis, and the unit vector in its direction.",
-        "steps": [
-          "Magnitude: $|\\vec{F}|=\\sqrt{6.0^2+8.0^2}=\\sqrt{36+64}=\\sqrt{100}=10.0\\,\\text{N}$.",
-          "Direction: $\\theta=\\text{atan2}(8.0,6.0)=\\arctan(8/6)=53.1^\\circ$ above the $x$ axis.",
-          "Unit vector: $\\hat{F}=\\vec{F}/|\\vec{F}|=(0.60, 0.80)$, which has length $\\sqrt{0.36+0.64}=1$.",
-          "Check: $10.0\\,\\text{N}$ at $53.1^\\circ$ recovers $10\\cos53.1^\\circ=6.0$ and $10\\sin53.1^\\circ=8.0$."
-        ],
-        "result": "$|\\vec{F}|=10.0\\,\\text{N}$ at $53.1^\\circ$, with $\\hat{F}=(0.60, 0.80)$."
-      },
       "checks": [
-        { "question": "A displacement vector has components $(5, 12)\\,\\text{m}$. What is its magnitude in meters?", "answer": 13, "placeholder": "Enter a number" },
-        { "question": "What is a vector of length exactly one called?", "answer": ["unit vector", "unit"], "placeholder": "Enter a keyword" }
-      ]
+        {
+          "answer": 13,
+          "placeholder": "Enter a number",
+          "question": "A displacement of 5 km east followed by 12 km north forms a right triangle. What is the straight-line distance in km?"
+        },
+        {
+          "answer": [
+            "magnitude",
+            "length",
+            "size"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What is the name for the length of a vector, written with double bars?"
+        }
+      ],
+      "example": {
+        "problem": "A hiker walks $5$ km east and then $12$ km north. Find the straight-line distance from the start.",
+        "result": "The straight-line distance is $13$ km.",
+        "steps": [
+          "East and north legs are perpendicular, forming a right triangle.",
+          "Apply Pythagoras: $d = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144}$.",
+          "Simplify: $d = \\sqrt{169} = 13$ km."
+        ],
+        "title": "Resultant of a 5-12 hike"
+      },
+      "figure": {
+        "caption": "A 5 km east arrow plus a 12 km north arrow forming a 13 km resultant hypotenuse."
+      },
+      "formula": {
+        "heading": "KEY RELATION · vector magnitude",
+        "note": "vx and vy are the perpendicular legs; the magnitude is the hypotenuse length, always nonnegative.",
+        "tex": "$$\\|\\mathbf{v}\\| = \\sqrt{v_x^2 + v_y^2}$$"
+      },
+      "paragraphs": [
+        "A <strong>scalar</strong> carries only size, like $20^\\circ$C or $5$ kg, while a <strong>vector</strong> carries size plus direction, like $30$ m/s due east or a $10$ N push angled upward. Geometrically a vector is an arrow: its length encodes magnitude and its heading encodes direction, so two arrows represent the same vector whenever they share length and heading regardless of where they are drawn. That freedom to slide arrows tip-to-tail is the whole secret of vector geometry.",
+        "Position, displacement, velocity, acceleration, and force are all vectors, and confusing them with scalars causes classic errors: speed is the scalar length of the velocity vector, while distance is the scalar odometer reading behind the displacement arrow. The hiker example walks $5$ km east then $12$ km north, covering $17$ km of distance but ending only $13$ km away, because the $5$-$12$-$13$ triangle shortcuts the corner. Direction must always accompany the number, usually as a compass bearing or an angle from an axis.",
+        "Vectors add geometrically by placing them tip-to-tail and reading the arrow from the first tail to the last tip, the <strong>resultant</strong> that replaces the whole journey. Multiplying by a positive scalar stretches the arrow, multiplying by a negative scalar flips it backward, and multiplying by zero collapses it to a point. These two operations, tip-to-tail addition and stretching, generate every vector computation in this lesson, from components to rotations."
+      ],
+      "title": "Vectors and Scalars"
     },
     {
-      "title": "Polar Coordinates and Conversion",
-      "paragraphs": [
-        "The <strong>polar coordinates</strong> $(r, \\theta)$ locate a point by its distance $r$ from the origin and the angle $\\theta$ swept from the positive $x$ axis to the ray through the point. The origin is called the <strong>pole</strong> and the ray $\\theta = 0$ is the <strong>polar axis</strong>, so polar coordinates describe position the way a radar operator thinks: how far away and in which direction. This framing is ideal for circular motion, orbits, antennas, and any pattern with a natural center.",
-        "Conversion between the two systems follows from right-triangle trigonometry. Given polar coordinates, the Cartesian position is $x = r\\cos\\theta$ and $y = r\\sin\\theta$, which simply resolves the radius into adjacent and opposite sides. Going the other way, $r = \\sqrt{x^2 + y^2}$ always gives the distance, while the angle needs the two-argument arctangent $\\theta = \\text{atan2}(y, x)$ so that the quadrant is correct: plain $\\arctan(y/x)$ cannot distinguish $(x, y)$ from $(-x, -y)$.",
-        "Polar representations are not unique, and that flexibility is a feature rather than a flaw. Adding any integer multiple of $360$ degrees leaves the point unchanged, so $(5, 30^\\circ)$ and $(5, 390^\\circ)$ name the same location. A negative radius reflects the ray through the pole, meaning $(-4, 60^\\circ)$ equals $(4, 240^\\circ)$; this convention lets smooth curves such as spirals and cardioids pass through the origin without a kink. Always state whether angles are in degrees or radians before computing, since mixing them is the most common polar error."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Cartesian-polar conversion",
-        "tex": "$$x=r\\cos\\theta,\\qquad y=r\\sin\\theta,\\qquad r=\\sqrt{x^2+y^2},\\qquad \\theta=\\text{atan2}(y,x)$$",
-        "note": "$r \\ge 0$ is the distance from the pole, $\\theta$ the angle from the polar axis, and $\\text{atan2}(y,x)$ returns the quadrant-correct angle for the point $(x,y)$."
-      },
-      "figure": { "caption": "The point (r, theta) = (10, 30 deg) plotted with radius ray, angle arc, dashed Cartesian projections x = 8.66 and y = 5.00, plus the equivalent negative-radius label (-10, 210 deg)." },
-      "example": {
-        "title": "Radar fix to map coordinates",
-        "problem": "A radar contact is reported at range $r = 10.0\\,\\text{km}$ and bearing angle $\\theta = 30.0^\\circ$ above the $x$ axis. Find its Cartesian coordinates $(x, y)$ in kilometers.",
-        "steps": [
-          "East component: $x=r\\cos\\theta=10.0\\cos30.0^\\circ=10.0(0.8660)=8.66\\,\\text{km}$.",
-          "North component: $y=r\\sin\\theta=10.0\\sin30.0^\\circ=10.0(0.5000)=5.00\\,\\text{km}$.",
-          "Check the radius: $\\sqrt{8.66^2+5.00^2}=\\sqrt{75.0+25.0}=10.0\\,\\text{km}$ as required."
-        ],
-        "result": "$(x, y) = (8.66, 5.00)\\,\\text{km}$."
-      },
       "checks": [
-        { "question": "A point has Cartesian coordinates $(9, 12)\\,\\text{m}$. What is its polar radius $r$ in meters?", "answer": 15, "placeholder": "Enter a number" },
-        { "question": "In polar coordinates, what is the origin called?", "answer": ["pole"], "placeholder": "Enter a keyword" }
+        {
+          "answer": 5,
+          "placeholder": "Enter a number",
+          "question": "A vector has components (3, 4). What is its magnitude?"
+        },
+        {
+          "answer": [
+            "unit vector",
+            "unit"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What is a vector of length 1 that records pure direction called?"
+        }
       ],
+      "example": {
+        "problem": "Write the vector with components $(3, 4)$ as a combination of $\\mathbf{i}$ and $\\mathbf{j}$, and find its magnitude.",
+        "result": "$\\mathbf{v} = 3\\mathbf{i} + 4\\mathbf{j}$ with magnitude $5$.",
+        "steps": [
+          "Expand: $\\mathbf{v} = 3\\mathbf{i} + 4\\mathbf{j}$.",
+          "Magnitude: $\\|\\mathbf{v}\\| = \\sqrt{3^2 + 4^2} = \\sqrt{25}$.",
+          "Conclude $\\|\\mathbf{v}\\| = 5$."
+        ],
+        "title": "A 3-4-5 component vector"
+      },
+      "figure": {
+        "caption": "A (3, 4) vector with its x and y component legs and the unit vectors i and j."
+      },
+      "formula": {
+        "heading": "KEY RELATION · component form and unit vectors",
+        "note": "vx and vy are the signed horizontal and vertical legs; i and j are the unit vectors along the axes.",
+        "tex": "$$\\mathbf{v} = \\langle v_x, v_y \\rangle = v_x\\mathbf{i} + v_y\\mathbf{j}$$"
+      },
       "miniSim": {
-        "type": "vector",
-        "title": "Mini Experiment: Cartesian versus polar",
-        "description": "Drag the components of vector a and watch its polar radius and angle update together.",
-        "config": { "mode": "vectors" },
+        "config": {
+          "mode": "vectors"
+        },
+        "description": "Drag the x and y components and watch the arrow, magnitude readout, and unit-vector build respond.",
         "sliders": [
-          { "key": "ax", "label": "x-component (ax)", "min": -5, "max": 5, "step": 0.5, "value": 3, "unit": "" },
-          { "key": "ay", "label": "y-component (ay)", "min": -5, "max": 5, "step": 0.5, "value": 2, "unit": "" }
-        ]
-      }
+          {
+            "key": "ax",
+            "label": "ax component",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 3
+          },
+          {
+            "key": "ay",
+            "label": "ay component",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 4
+          }
+        ],
+        "title": "Mini Experiment: building arrows",
+        "type": "vector"
+      },
+      "paragraphs": [
+        "Every arrow breaks into <strong>components</strong>, its shadows on the axes: $v_x = \\|\\mathbf{v}\\|\\cos\\theta$ runs horizontally and $v_y = \\|\\mathbf{v}\\|\\sin\\theta$ runs vertically, where $\\theta$ is the angle from the positive $x$-axis. The vector $\\langle 3, 4\\rangle$ therefore steps $3$ right and $4$ up, and Pythagoras returns its length as $\\sqrt{9+16} = 5$, the $3$-$4$-$5$ triangle every student should recognize on sight. Components turn geometry into arithmetic that adds coordinate by coordinate.",
+        "The <strong>unit vectors</strong> $\\mathbf{i} = \\langle 1, 0\\rangle$ and $\\mathbf{j} = \\langle 0, 1\\rangle$ are direction labels of length $1$ along each axis, so $3\\mathbf{i} + 4\\mathbf{j}$ reads as three steps east plus four steps north. Dividing any nonzero vector by its own magnitude produces its <strong>direction unit vector</strong> $\\mathbf{u} = \\mathbf{v}/\\|\\mathbf{v}\\|$, which keeps the heading while shrinking the length to exactly $1$. Scaling $\\mathbf{u}$ back up by any distance then aims that far along the original heading.",
+        "Signs carry the quadrant information: $\\langle -3, 4\\rangle$ points up-left with the same length $5$ as $\\langle 3, 4\\rangle$, and angle $\\theta = \\tan^{-1}(v_y/v_x)$ needs a $180^\\circ$ correction whenever $v_x$ is negative. The check question confirms $\\|\\langle 3, 4\\rangle\\| = 5$, the anchor computation of the chapter. With components and unit vectors fluent, addition, scaling, and dot products all become coordinate arithmetic."
+      ],
+      "title": "Components and Unit Vectors"
     },
     {
-      "title": "The Dot Product and Projections",
-      "paragraphs": [
-        "The <strong>dot product</strong> $\\vec{a} \\cdot \\vec{b} = a_x b_x + a_y b_y$ multiplies two vectors to produce a single number, a scalar, rather than another vector. Each term pairs the components along one axis, so the sum measures how much the two arrows reinforce each other axis by axis. The operation is commutative and distributes over addition, which makes it behave much like ordinary multiplication when expanding expressions such as $(\\vec{a} + \\vec{b}) \\cdot (\\vec{a} - \\vec{b}) = |\\vec{a}|^2 - |\\vec{b}|^2$.",
-        "Geometrically the dot product encodes the angle between the arrows: $\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\phi$, where $\\phi$ is the smaller angle between them, from $0$ to $180$ degrees. A positive product means the vectors point roughly the same way, a negative one means they oppose each other, and a zero product is the algebraic test for perpendicularity. Rearranging gives the angle directly, $\\cos\\phi = (\\vec{a} \\cdot \\vec{b})/(|\\vec{a}||\\vec{b}|)$, which is how software measures the alignment of forces, velocities, and surface normals.",
-        "The dot product also builds the <strong>projection</strong> of one vector onto another. The scalar projection $a_{\\parallel} = (\\vec{a} \\cdot \\hat{u})$ is the signed length of $\\vec{a}$ along the unit direction $\\hat{u}$, while the vector projection $((\\vec{a} \\cdot \\hat{u}))\\hat{u}$ is the actual shadow arrow lying along $\\hat{u}$. Physics uses this constantly: the work done by a force is $W = \\vec{F} \\cdot \\vec{d}$, only the component of force along the displacement counts, so pushing perpendicular to the motion does zero work."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Dot product, angle, and projection",
-        "tex": "$$\\vec{a}\\cdot\\vec{b}=a_xb_x+a_yb_y=|\\vec{a}||\\vec{b}|\\cos\\phi,\\qquad a_{\\parallel}=\\vec{a}\\cdot\\hat{u}$$",
-        "note": "$\\phi$ is the smaller angle between $\\vec{a}$ and $\\vec{b}$, and $a_{\\parallel}$ is the signed projection of $\\vec{a}$ onto the unit direction $\\hat{u}$."
-      },
-      "figure": { "caption": "Vectors a = (3, 4) and b = (1, -2) with the 116.6 deg angle between them, the dashed projection of a onto b, and the dot product value -5." },
-      "example": {
-        "title": "Angle between two arrows",
-        "problem": "Let $\\vec{a} = (3, 4)$ and $\\vec{b} = (1, -2)$. Compute the dot product $\\vec{a} \\cdot \\vec{b}$ and the angle $\\phi$ between the vectors.",
-        "steps": [
-          "Component form: $\\vec{a}\\cdot\\vec{b}=(3)(1)+(4)(-2)=3-8=-5$.",
-          "Magnitudes: $|\\vec{a}|=\\sqrt{9+16}=5$ and $|\\vec{b}|=\\sqrt{1+4}=\\sqrt{5}=2.236$.",
-          "Cosine of the angle: $\\cos\\phi=-5/(5 \\times 2.236)=-0.4472$.",
-          "$\\phi=\\arccos(-0.4472)=116.6^\\circ$, obtuse as expected from the negative product."
-        ],
-        "result": "$\\vec{a}\\cdot\\vec{b}=-5$ with $\\phi=116.6^\\circ$."
-      },
       "checks": [
-        { "question": "Compute the dot product $(2, 3) \\cdot (4, -1)$.", "answer": 5, "placeholder": "Enter a number" },
-        { "question": "Two nonzero vectors are perpendicular. Is their dot product positive, negative, or zero?", "answer": ["zero"], "placeholder": "Enter a keyword" }
-      ]
+        {
+          "answer": 7,
+          "placeholder": "Enter a number",
+          "question": "Vectors a = (3, 1) and b = (4, 2) add component by component. What is the x-component of a + b?"
+        },
+        {
+          "answer": [
+            "tip-to-tail",
+            "head-to-tail",
+            "triangle"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Placing arrows nose-to-tail to add them is known by which hyphenated phrase?"
+        }
+      ],
+      "example": {
+        "problem": "Let $\\mathbf{a} = \\langle 3, 1\\rangle$ and $\\mathbf{b} = \\langle 4, 2\\rangle$. Compute $\\mathbf{a} + \\mathbf{b}$ and $2\\mathbf{a}$.",
+        "result": "$\\mathbf{a} + \\mathbf{b} = \\langle 7, 3\\rangle$ and $2\\mathbf{a} = \\langle 6, 2\\rangle$.",
+        "steps": [
+          "Add coordinates: $\\langle 3+4, 1+2\\rangle = \\langle 7, 3\\rangle$.",
+          "Scale coordinates: $2\\mathbf{a} = \\langle 6, 2\\rangle$.",
+          "Both operations act separately on each axis."
+        ],
+        "title": "Adding and doubling"
+      },
+      "figure": {
+        "caption": "Two arrows added tip-to-tail with the resultant diagonal and a doubled scalar multiple."
+      },
+      "formula": {
+        "heading": "KEY RELATION · addition and scalar multiplication",
+        "note": "Addition matches coordinates in order and scaling multiplies each coordinate; k negative reverses direction.",
+        "tex": "$$\\langle a_x, a_y \\rangle + \\langle b_x, b_y \\rangle = \\langle a_x+b_x, a_y+b_y \\rangle, \\quad k\\mathbf{a} = \\langle ka_x, ka_y \\rangle$$"
+      },
+      "paragraphs": [
+        "Vector <strong>addition</strong> adds matching coordinates: $\\langle 3, 1\\rangle + \\langle 4, 2\\rangle = \\langle 7, 3\\rangle$, exactly the tip-to-tail diagonal the figure draws. Geometrically the two orders of travel, $\\mathbf{a}$ then $\\mathbf{b}$ versus $\\mathbf{b}$ then $\\mathbf{a}$, land on the same point, which proves addition commutes by completing a parallelogram. Subtraction is addition of the reversed arrow, so $\\mathbf{a} - \\mathbf{b}$ points from the tip of $\\mathbf{b}$ to the tip of $\\mathbf{a}$ when both start together.",
+        "<strong>Scalar multiplication</strong> $k\\mathbf{a}$ stretches every coordinate by $k$: doubling gives $\\langle 6, 2\\rangle$ in the example, tripling the length while keeping the heading. Negative scalars flip the arrow backward, so $-\\mathbf{a}$ has identical length but opposite direction, and $|k|$ reports the stretch factor. Combining the two operations builds any weighted route, such as $2\\mathbf{a} - 3\\mathbf{b}$, in one coordinate pass.",
+        "These rules power relative-motion problems: an airplane heading $\\langle 200, 0\\rangle$ in wind $\\langle -30, 20\\rangle$ actually travels $\\langle 170, 20\\rangle$ over the ground, and the ground speed is that resultant's magnitude. Force tables balance the same way, with tension arrows summing to zero at equilibrium. Whenever arrows chain or scale, coordinates add and multiply while geometry follows along."
+      ],
+      "title": "Vector Addition and Scalar Multiplication"
     },
     {
-      "title": "The Cross Product and Area",
-      "paragraphs": [
-        "While the dot product measures alignment, the <strong>cross product</strong> measures perpendicularity and signed area. In the plane it returns a scalar, the $z$ component $(\\vec{a} \\times \\vec{b})_z = a_x b_y - a_y b_x$, whose magnitude equals the area of the parallelogram spanned by the two arrows. The sign records orientation: a positive value means $\\vec{b}$ lies counterclockwise from $\\vec{a}$, and swapping the order flips the sign, so $\\vec{a} \\times \\vec{b} = -\\vec{b} \\times \\vec{a}$.",
-        "In three dimensions the cross product is a full vector perpendicular to both inputs, with magnitude $|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\sin\\phi$ where $\\phi$ is the angle between them. Its direction follows the <strong>right-hand rule</strong>: point the fingers of your right hand from $\\vec{a}$ toward $\\vec{b}$ and your thumb gives the product direction, so $\\hat{i} \\times \\hat{j} = \\hat{k}$. Parallel vectors have zero cross product because $\\sin 0 = 0$, which makes the cross product the natural algebraic test for parallel arrows just as the dot product tests for perpendicular ones.",
-        "Torque is the flagship application: $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$ gives the turning effect of a force applied at position $\\vec{r}$, with magnitude $rF\\sin\\phi$ where $\\phi$ is the angle between the lever arm and the force. Pushing straight along the wrench ($\\phi = 0$) produces no torque, while pushing at right angles maximizes it, which is why door handles sit far from the hinge. The same mathematics yields angular momentum $\\vec{L} = \\vec{r} \\times \\vec{p}$ and the magnetic force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ on a moving charge."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Cross product, sine rule, and torque",
-        "tex": "$$(\\vec{a}\\times\\vec{b})_z=a_xb_y-a_yb_x,\\qquad |\\vec{a}\\times\\vec{b}|=|\\vec{a}||\\vec{b}|\\sin\\phi,\\qquad \\vec{\\tau}=\\vec{r}\\times\\vec{F}$$",
-        "note": "$\\phi$ is the angle from $\\vec{a}$ to $\\vec{b}$, the $z$ component gives the signed parallelogram area in the plane, and $\\vec{\\tau}$ is the torque of force $\\vec{F}$ applied at $\\vec{r}$."
-      },
-      "figure": { "caption": "Vectors a = (3, 1) and b = (2, 4) spanning a shaded parallelogram of area 10, with the cross-product arrow pointing out of the page and a wrench showing torque r cross F." },
-      "example": {
-        "title": "Parallelogram area from the cross product",
-        "problem": "Vectors $\\vec{a} = (3, 1)\\,\\text{m}$ and $\\vec{b} = (2, 4)\\,\\text{m}$ span a parallelogram. Find the $z$ component of $\\vec{a} \\times \\vec{b}$ and the areas of the parallelogram and of the triangle with the same sides.",
-        "steps": [
-          "Cross component: $(\\vec{a}\\times\\vec{b})_z=(3)(4)-(1)(2)=12-2=10$.",
-          "The parallelogram area is the magnitude: $A_{\\text{para}}=|10|=10\\,\\text{m}^2$.",
-          "The triangle uses half the parallelogram: $A_{\\text{tri}}=10/2=5.0\\,\\text{m}^2$.",
-          "The positive sign confirms $\\vec{b}$ sits counterclockwise from $\\vec{a}$."
-        ],
-        "result": "$(\\vec{a}\\times\\vec{b})_z=10$, $A_{\\text{para}}=10\\,\\text{m}^2$, $A_{\\text{tri}}=5.0\\,\\text{m}^2$."
-      },
       "checks": [
-        { "question": "Compute the z-component of $(3, 0) \\times (0, 4)$.", "answer": 12, "placeholder": "Enter a number" },
-        { "question": "Which hand gives the direction of a cross product, left or right?", "answer": ["right", "right hand"], "placeholder": "Enter a keyword" }
+        {
+          "answer": 10,
+          "placeholder": "Enter a number",
+          "question": "A point has Cartesian coordinates (6, 8). What is its polar radius r? Use r² = x² + y²."
+        },
+        {
+          "answer": [
+            "polar coordinates",
+            "polar"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What coordinate pair of radius and angle locates a point from the origin?"
+        }
       ],
+      "example": {
+        "problem": "Convert the point $(1, 1)$ to polar form $(r, \\theta)$.",
+        "result": "$(r, \\theta) = (\\sqrt{2},\\, 45^\\circ)$ with theta also $\\pi/4$ radians.",
+        "steps": [
+          "Radius: $r = \\sqrt{1^2+1^2} = \\sqrt{2}$.",
+          "Angle: $\\tan\\theta = 1/1 = 1$, so $\\theta = 45^\\circ$.",
+          "Both coordinates positive, confirming quadrant I."
+        ],
+        "title": "Cartesian (1, 1) to polar"
+      },
+      "figure": {
+        "caption": "A point plotted with radius r and angle theta beside its x and y legs."
+      },
+      "formula": {
+        "heading": "KEY RELATION · polar coordinates",
+        "note": "r is the distance from the origin and theta the angle from the positive x-axis; r is never negative in basic use.",
+        "tex": "$$x = r\\cos\\theta, \\quad y = r\\sin\\theta, \\quad r = \\sqrt{x^2+y^2}$$"
+      },
       "miniSim": {
-        "type": "vector",
-        "title": "Mini Experiment: cross product and area",
-        "description": "Change the components of vector b and watch the signed area spanned with vector a grow, shrink, and flip sign.",
-        "config": { "mode": "vectors" },
+        "config": {
+          "mode": "vectors"
+        },
+        "description": "Move the arrow tip and watch the Cartesian pair and the polar radius-angle pair update together.",
         "sliders": [
-          { "key": "bx", "label": "Vector b, x-component (bx)", "min": -5, "max": 5, "step": 0.5, "value": 1, "unit": "" },
-          { "key": "by", "label": "Vector b, y-component (by)", "min": -5, "max": 5, "step": 0.5, "value": 4, "unit": "" }
-        ]
-      }
+          {
+            "key": "ax",
+            "label": "x value",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 6
+          },
+          {
+            "key": "ay",
+            "label": "y value",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 8
+          }
+        ],
+        "title": "Mini Experiment: two addresses, one point",
+        "type": "vector"
+      },
+      "paragraphs": [
+        "<strong>Polar coordinates</strong> $(r, \\theta)$ address a point by how far and in which direction: $r$ is the distance from the origin and $\\theta$ the angle from the positive $x$-axis. The same point wears two addresses, since $(1, 1)$ in Cartesian is $(\\sqrt{2}, 45^\\circ)$ in polar, trading a horizontal-vertical pair for a distance-heading pair. Radar screens, robot arms, and navigation fixes all think natively in this language, where turning and ranging are the primitive moves.",
+        "Conversion flows through the right triangle hiding inside every point: $x = r\\cos\\theta$ and $y = r\\sin\\theta$ project the radius onto the axes, while $r = \\sqrt{x^2+y^2}$ and $\\tan\\theta = y/x$ read them back. The check $(6, 8)$ has radius $\\sqrt{36+64} = 10$, the scaled $6$-$8$-$10$ triangle, and its angle $\\tan^{-1}(8/6) \\approx 53.1^\\circ$ sits in quadrant I. Angles need quadrant care: $(-1, 1)$ has $\\tan\\theta = -1$ but lives at $135^\\circ$, not $-45^\\circ$.",
+        "Negative radii and angles beyond $360^\\circ$ give every point infinitely many polar names, since $(r, \\theta) = (-r, \\theta+180^\\circ) = (r, \\theta+360^\\circ)$. This redundancy is a feature for spirals and rotating machinery, where the angle keeps unwinding past one turn instead of resetting. Choosing the principal name with $r > 0$ and $0^\\circ \\le \\theta < 360^\\circ$ keeps answers comparable, which is the convention the checks follow."
+      ],
+      "title": "Polar Coordinates"
     },
     {
-      "title": "Rotations in the Plane",
-      "paragraphs": [
-        "A <strong>rotation</strong> turns every vector through the same angle about the origin while preserving lengths and the angles between vectors. Counterclockwise by $\\alpha$ sends the basis vectors to $\\hat{i} \\to (\\cos\\alpha, \\sin\\alpha)$ and $\\hat{j} \\to (-\\sin\\alpha, \\cos\\alpha)$, and linearity extends this to any arrow: each output component is a fixed combination of the input components. Rotations therefore belong to the family of linear transformations, which are exactly the maps that send lines through the origin to lines and preserve the origin.",
-        "The rotation is captured compactly by the <strong>rotation matrix</strong>, which multiplies the column vector of components to produce the rotated arrow. Applying it twice composes the angles, so rotating by $\\alpha$ and then by $\\beta$ equals a single rotation by $\\alpha + \\beta$, and the inverse rotation is simply the transpose with $\\alpha$ replaced by $-\\alpha$. Every rotation matrix has determinant one, which is the algebraic signature of a length- and orientation-preserving map, distinguishing pure rotations from reflections that flip handedness.",
-        "Rotating the vector and rotating the coordinate frame are opposite operations, and confusing them is the classic trap. Turning an arrow counterclockwise by $\\alpha$ while the axes stay fixed gives the same components as keeping the arrow fixed and turning the axes clockwise by $\\alpha$. Navigation software, robotics, and computer graphics convert between these active and passive viewpoints constantly, so always ask whether the angle describes the object moving or the observer moving before applying the matrix."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Rotation matrix (counterclockwise by alpha)",
-        "tex": "$$\\begin{pmatrix}x'\\\\y'\\end{pmatrix}=\\begin{pmatrix}\\cos\\alpha&-\\sin\\alpha\\\\\\sin\\alpha&\\cos\\alpha\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}$$",
-        "note": "$(x, y)$ are the original components, $(x', y')$ the rotated components, and $\\alpha$ the counterclockwise rotation angle about the origin."
-      },
-      "figure": { "caption": "The vector (4, 0) rotated counterclockwise by 60 deg to (2.00, 3.46), with the rotation arc, dashed unit circle, and the before-and-after components labeled." },
-      "example": {
-        "title": "Rotating a position vector",
-        "problem": "Rotate the position vector $(4.0, 0)\\,\\text{m}$ counterclockwise by $\\alpha = 60^\\circ$ about the origin. Find the new components $(x', y')$.",
-        "steps": [
-          "Write the matrix entries: $\\cos60^\\circ=0.500$ and $\\sin60^\\circ=0.866$.",
-          "$x'=x\\cos\\alpha-y\\sin\\alpha=(4.0)(0.500)-(0)(0.866)=2.00\\,\\text{m}$.",
-          "$y'=x\\sin\\alpha+y\\cos\\alpha=(4.0)(0.866)+(0)(0.500)=3.46\\,\\text{m}$.",
-          "Check the length: $\\sqrt{2.00^2+3.46^2}=\\sqrt{4.00+12.0}=4.0\\,\\text{m}$, unchanged."
-        ],
-        "result": "$(x', y')=(2.00, 3.46)\\,\\text{m}$."
-      },
       "checks": [
-        { "question": "Rotate $(0, 2)$ counterclockwise by $90^\\circ$ about the origin. What is the new x-coordinate?", "answer": -2, "placeholder": "Enter a number" },
-        { "question": "What is the determinant of every 2D rotation matrix?", "answer": ["1", "one"], "placeholder": "Enter a keyword" }
-      ]
+        {
+          "answer": 3,
+          "placeholder": "Enter a number",
+          "question": "The polar point (r, theta) = (3, 90°) lies on the positive y-axis. What is its y-coordinate? Use y = r sin theta."
+        },
+        {
+          "answer": [
+            "circle",
+            "circles"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "In polar form, the equation r = 4 graphs as which round shape?"
+        }
+      ],
+      "example": {
+        "problem": "Convert $r = 4$ and $\\theta = \\pi/2$ into Cartesian coordinates.",
+        "result": "The Cartesian point is $(0, 4)$.",
+        "steps": [
+          "Use $x = r\\cos\\theta = 4\\cos(\\pi/2) = 0$.",
+          "Use $y = r\\sin\\theta = 4\\sin(\\pi/2) = 4$.",
+          "The point sits on the positive $y$-axis."
+        ],
+        "title": "Polar (4, 90 degrees) to Cartesian"
+      },
+      "figure": {
+        "caption": "A circle of radius 4, a 90-degree ray, and their intersection point at (0, 4)."
+      },
+      "formula": {
+        "heading": "KEY RELATION · polar curves",
+        "note": "Constant r draws circles, constant theta draws rays from the origin, and r as a function of theta draws petals and spirals.",
+        "tex": "$$r = a \\;(\\text{circle}), \\quad \\theta = c \\;(\\text{ray}), \\quad r = a\\cos(k\\theta) \\;(\\text{rose})$$"
+      },
+      "paragraphs": [
+        "Plotting in polar form sweeps the angle and lets the radius follow: $r = 4$ holds distance fixed while $\\theta$ turns, tracing the circle of radius $4$, and $\\theta = \\pi/2$ holds direction fixed while $r$ varies, drawing the vertical ray. The example lands $(4, \\pi/2)$ at $(0, 4)$, the top of that circle, exactly where the ray pierces it. Thinking radius-first makes circles trivial, while Cartesian needs a full equation $x^2 + y^2 = 16$ for the same curve.",
+        "Richer rules grow <strong>polar curves</strong>: $r = a\\cos(k\\theta)$ blooms into a <strong>rose</strong> with $k$ petals for odd $k$ and $2k$ for even $k$, $r = a \\pm b\\cos\\theta$ dimples into limacons, and $r = a\\theta$ winds an Archimedean spiral outward forever. Cardioids, the heart-shaped $r = a(1 - \\cos\\theta)$, model microphone pickup patterns that hear forward and ignore the rear. Each family is one short equation whose Cartesian expansion would sprawl across the page.",
+        "Symmetry testing is quick in polar form: replacing $\\theta$ with $-\\theta$ checks $x$-axis symmetry, and replacing $r$ with $-r$ checks origin symmetry. The check ray at $90^\\circ$ reaches height $3$ when $r = 3$, since $y = 3\\sin 90^\\circ = 3$. Sketching point by point at $0^\\circ$, $30^\\circ$, $45^\\circ$, and beyond reveals the petals before any algebra, which is how the figures in this chapter were drawn."
+      ],
+      "title": "Converting and Graphing in Polar"
     },
     {
-      "title": "Navigation, Polar Motion, and Phasors",
-      "paragraphs": [
-        "Navigation puts every tool in this lesson to work at once. A ship reporting a fix at range $12\\,\\text{km}$ and bearing $060$ degrees is giving polar coordinates with angles measured clockwise from north, which must be converted to standard math angles before using $x = r\\cos\\theta$ and $y = r\\sin\\theta$. Adding the resulting Cartesian vectors strings legs of a voyage into one resultant displacement, and converting back to $(r, \\theta)$ tells the crew the direct distance home and the heading to steer.",
-        "Motion in polar form splits velocity into radial and transverse parts through the moving unit vectors $\\hat{r}$ and $\\hat{\\theta}$, which point outward along the ray and $90$ degrees ahead of it. Because these directions swing as the angle changes, the velocity gains an extra term: $\\vec{v} = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta}$, where dots denote time derivatives. For uniform circular motion $\\dot{r} = 0$, leaving pure transverse speed $v = r\\omega$, while a spiral adds the radial crawl $\\dot{r}$ alongside the sweep.",
-        "Complex numbers are vectors in disguise: $z = x + iy$ adds exactly like $(x, y)$, while its polar form $z = r(\\cos\\theta + i\\sin\\theta)$ turns multiplication into adding angles and multiplying radii. This is why electrical engineers describe alternating current with rotating <strong>phasors</strong> and why multiplying by $i$ rotates the plane $90$ degrees counterclockwise. Mastering components, polar form, the two products, and rotations therefore unlocks circuits, waves, graphics, and orbital mechanics in one stroke."
-      ],
-      "formula": {
-        "heading": "KEY RELATION · Polar velocity and circular speed",
-        "tex": "$$\\vec{v}=\\dot{r}\\,\\hat{r}+r\\dot{\\theta}\\,\\hat{\\theta},\\qquad v=r\\omega\\ \\ \\text{(uniform circular motion)}$$",
-        "note": "$\\dot{r}$ is the radial speed, $\\dot{\\theta}=\\omega$ the angular speed, $\\hat{r}$ and $\\hat{\\theta}$ the moving polar unit vectors, and $r$ the radius of the circular path."
-      },
-      "figure": { "caption": "A compass rose with bearings 000 to 270 beside uniform circular motion of radius 2.5 m at 1.2 rad/s, showing radial and transverse unit vectors and speed v = 3.0 m/s." },
-      "example": {
-        "title": "Speed on a merry-go-round",
-        "problem": "A child rides a merry-go-round of radius $r = 2.5\\,\\text{m}$ turning steadily at angular speed $\\omega = 1.2\\,\\text{rad/s}$. Find the tangential speed $v$ and the rotation period $T$.",
-        "steps": [
-          "Circular speed: $v=r\\omega=(2.5)(1.2)=3.0\\,\\text{m/s}$.",
-          "Period from angular speed: $T=2\\pi/\\omega=6.283/1.2=5.24\\,\\text{s}$.",
-          "Consistency check: circumference $2\\pi r=15.7\\,\\text{m}$ divided by $3.0\\,\\text{m/s}$ gives $5.24\\,\\text{s}$."
-        ],
-        "result": "$v=3.0\\,\\text{m/s}$ with period $T=5.24\\,\\text{s}$."
-      },
       "checks": [
-        { "question": "A satellite circles at radius $4.0\\,\\text{m}$ (model scale) with angular speed $0.50\\,\\text{rad/s}$. What is its tangential speed in m/s?", "answer": 2, "placeholder": "Enter a number" },
-        { "question": "A compass bearing of 000 degrees points in which cardinal direction?", "answer": ["north"], "placeholder": "Enter a keyword" }
+        {
+          "answer": 11,
+          "placeholder": "Enter a number",
+          "question": "Vectors a = (4, 1) and b = (2, 3) have dot product 4·2 + 1·3. What is a · b?"
+        },
+        {
+          "answer": [
+            "dot product",
+            "dot"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which scalar-returning vector operation tests for right angles?"
+        }
       ],
+      "example": {
+        "problem": "Find the angle between $\\mathbf{a} = \\langle 2, 3\\rangle$ and $\\mathbf{b} = \\langle -3, 2\\rangle$.",
+        "result": "The vectors are perpendicular, with $90^\\circ$ between them.",
+        "steps": [
+          "Dot product: $\\mathbf{a}\\cdot\\mathbf{b} = 2(-3) + 3(2) = 0$.",
+          "Zero dot product means $\\cos\\theta = 0$.",
+          "Hence $\\theta = 90^\\circ$."
+        ],
+        "title": "A perpendicular pair"
+      },
+      "figure": {
+        "caption": "Two perpendicular arrows of lengths root 13 with a right-angle square and zero dot product."
+      },
+      "formula": {
+        "heading": "KEY RELATION · the dot product",
+        "note": "The dot product multiplies matching components and adds; theta is the smaller angle between the arrows when joined tail to tail.",
+        "tex": "$$\\mathbf{a}\\cdot\\mathbf{b} = a_x b_x + a_y b_y = \\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\cos\\theta$$"
+      },
       "miniSim": {
-        "type": "vector",
-        "title": "Mini Experiment: rotating a vector",
-        "description": "Change the components of vector a and observe how a fixed rotation transforms them into the new frame.",
-        "config": { "mode": "transform" },
+        "config": {
+          "mode": "vectors"
+        },
+        "description": "Reshape the two arrows and watch the dot product readout swing positive, zero, then negative.",
         "sliders": [
-          { "key": "ax", "label": "Vector a, x-component (ax)", "min": -5, "max": 5, "step": 0.5, "value": 3, "unit": "" },
-          { "key": "bx", "label": "Vector b, x-component (bx)", "min": -5, "max": 5, "step": 0.5, "value": 1, "unit": "" }
-        ]
-      }
+          {
+            "key": "ax",
+            "label": "a x-value",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 4
+          },
+          {
+            "key": "bx",
+            "label": "b x-value",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 2
+          }
+        ],
+        "title": "Mini Experiment: sign of the projection",
+        "type": "vector"
+      },
+      "paragraphs": [
+        "The <strong>dot product</strong> $\\mathbf{a}\\cdot\\mathbf{b} = a_x b_x + a_y b_y$ compresses two arrows into one number that reports alignment: positive for acute angles, zero for right angles, negative for obtuse ones. The check $\\langle 4, 1\\rangle\\cdot\\langle 2, 3\\rangle = 8 + 3 = 11$ is positive, so those arrows point roughly together. Dividing by the lengths isolates $\\cos\\theta$, turning the dot product into an angle-finder for any pair in the plane or in space.",
+        "Geometrically the dot product is a <strong>projection</strong>: $\\mathbf{a}\\cdot\\mathbf{b} = \\|\\mathbf{a}\\| (\\|\\mathbf{b}\\|\\cos\\theta)$ multiplies the length of $\\mathbf{a}$ by the shadow $\\mathbf{b}$ casts along it. Physics cashes this out as <strong>work</strong> $W = \\mathbf{F}\\cdot\\mathbf{d}$, the force component along the displacement times the distance moved. Pushing $\\langle 10, 0\\rangle$ N along $\\langle 3, 4\\rangle$ m does $30$ J, because only the $3$ m of forward progress counts and the $4$ m sideways earns nothing.",
+        "Orthogonality testing is the dot product's killer use: $\\langle 2, 3\\rangle\\cdot\\langle -3, 2\\rangle = 0$ certifies perpendicularity without measuring any angle, as the example shows. Computer graphics normalizes surfaces, machine learning scores similarity, and statistics computes correlation, all with this same sum of products. Whenever right angles or along-ness matter, the dot product answers first."
+      ],
+      "title": "The Dot Product"
+    },
+    {
+      "checks": [
+        {
+          "answer": 12,
+          "placeholder": "Enter a number",
+          "question": "Vectors a = (3, 0, 0) and b = (0, 4, 0) cross to (0, 0, 12). What is the magnitude of a × b?"
+        },
+        {
+          "answer": [
+            "right-hand rule",
+            "right hand rule"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which hand rule gives the direction of a cross product?"
+        }
+      ],
+      "example": {
+        "problem": "Compute $\\mathbf{a}\\times\\mathbf{b}$ for $\\mathbf{a} = \\langle 3, 0, 0\\rangle$ and $\\mathbf{b} = \\langle 0, 4, 0\\rangle$.",
+        "result": "$\\mathbf{a}\\times\\mathbf{b} = \\langle 0, 0, 12\\rangle$.",
+        "steps": [
+          "Set up the determinant with rows $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$, then $\\mathbf{a}$, then $\\mathbf{b}$.",
+          "Only the $\\mathbf{k}$ cofactor survives: $(3)(4) - (0)(0) = 12$.",
+          "The product points along $+z$ with length $12$."
+        ],
+        "title": "i-axis crossed with j-axis"
+      },
+      "figure": {
+        "caption": "The x, y, and z axes with a 3-4 rectangle and its area vector of length 12."
+      },
+      "formula": {
+        "heading": "KEY RELATION · the cross product",
+        "note": "The cross product is perpendicular to both inputs with length area of their parallelogram; theta is the angle between them.",
+        "tex": "$$\\|\\mathbf{a}\\times\\mathbf{b}\\| = \\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\sin\\theta$$"
+      },
+      "paragraphs": [
+        "The <strong>cross product</strong> $\\mathbf{a}\\times\\mathbf{b}$ needs three dimensions and returns a vector perpendicular to both inputs, with length equal to their parallelogram's area. The example crosses $\\langle 3,0,0\\rangle$ with $\\langle 0,4,0\\rangle$ to get $\\langle 0,0,12\\rangle$: the $3$-by-$4$ rectangle has area $12$, and the <strong>right-hand rule</strong> points the result along $+z$. Swapping the order flips the sign, so $\\mathbf{b}\\times\\mathbf{a} = \\langle 0,0,-12\\rangle$, an anticommutativity with no dot-product analogue.",
+        "Computation runs through a $3\\times 3$ determinant with $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$ across the top row and the two vectors below, expanding into three $2\\times 2$ cofactors with a minus on the middle one. Parallel vectors cross to zero because their parallelogram collapses flat, so a nonzero cross product certifies independence while its direction certifies orientation. Unit cycling is worth memorizing: $\\mathbf{i}\\times\\mathbf{j} = \\mathbf{k}$, $\\mathbf{j}\\times\\mathbf{k} = \\mathbf{i}$, $\\mathbf{k}\\times\\mathbf{i} = \\mathbf{j}$.",
+        "Torque $\\boldsymbol{\\tau} = \\mathbf{r}\\times\\mathbf{F}$ and angular momentum $\\mathbf{L} = \\mathbf{r}\\times\\mathbf{p}$ are cross products in work clothes: a wrench turns hardest when pulled at $90^\\circ$, exactly when $\\sin\\theta = 1$ maximizes the product. Graphics engines use the cross product for surface normals that decide lighting and visibility. Whenever rotation, area, or perpendicularity in space is needed, the cross product delivers all three at once."
+      ],
+      "title": "The Cross Product"
+    },
+    {
+      "checks": [
+        {
+          "answer": 0,
+          "placeholder": "Enter a number",
+          "question": "Rotating the point (0, 5) by 90° counterclockwise gives (-5, 0). What is the new x-coordinate?"
+        },
+        {
+          "answer": [
+            "rotation matrix",
+            "matrix"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "A 2x2 array that spins every vector by a fixed angle is called what?"
+        }
+      ],
+      "example": {
+        "problem": "Rotate the vector $\\langle 2, 0\\rangle$ by $60^\\circ$ counterclockwise about the origin.",
+        "result": "The rotated vector is $\\langle 1, \\sqrt{3}\\rangle$.",
+        "steps": [
+          "Apply $x' = x\\cos60^\\circ - y\\sin60^\\circ = 2(1/2) - 0$.",
+          "Apply $y' = x\\sin60^\\circ + y\\cos60^\\circ = 2(\\sqrt{3}/2) + 0$.",
+          "Conclude $\\langle 1, \\sqrt{3}\\rangle$."
+        ],
+        "title": "Spinning (2, 0) by 60 degrees"
+      },
+      "figure": {
+        "caption": "A vector rotated by 60 degrees with the rotation matrix and its before-after coordinates."
+      },
+      "formula": {
+        "heading": "KEY RELATION · rotation matrix",
+        "note": "theta is the counterclockwise angle; the matrix columns are the images of i and j after the spin.",
+        "tex": "$$R(\\theta) = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "transform"
+        },
+        "description": "Spin the vector with the angle control and watch its coordinates trace the circle.",
+        "sliders": [
+          {
+            "key": "ax",
+            "label": "x value",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 2
+          },
+          {
+            "key": "ay",
+            "label": "y value",
+            "max": 8,
+            "min": -8,
+            "step": 0.5,
+            "unit": "",
+            "value": 0
+          }
+        ],
+        "title": "Mini Experiment: spinning arrows",
+        "type": "vector"
+      },
+      "paragraphs": [
+        "A <strong>rotation</strong> spins every vector by a fixed angle through the <strong>rotation matrix</strong> $R(\\theta)$, whose columns record where $\\mathbf{i}$ and $\\mathbf{j}$ land after the turn. For $90^\\circ$ the matrix is $[[0,-1],[1,0]]$, sending $(x, y)$ to $(-y, x)$, which is why $(0, 5)$ becomes $(-5, 0)$ in the check question. The example rotates $\\langle 2, 0\\rangle$ by $60^\\circ$ to $\\langle 1, \\sqrt{3}\\rangle$, halving the $x$-reach while growing $y$ by the sine. Rotations preserve lengths and angles, so they are rigid motions of the whole plane.",
+        "Polar form makes rotation trivial: multiplying the radius is scaling, and adding to the angle is spinning, so $(r, \\theta)$ rotated by $\\phi$ is simply $(r, \\theta+\\phi)$. Spacecraft, game sprites, and robotic joints all chain such spins, multiplying matrices in order because rotations do not commute in three dimensions. Two $45^\\circ$ turns compose to one $90^\\circ$ turn, and every rotation undoes itself by negating the angle.",
+        "Applications close the loop of the lesson: GPS converts satellite polar fixes into Cartesian maps, torque crosses radius with force to open doors, and work dots force with displacement to price the effort. Choosing coordinates is strategy, with polar for turning and Cartesian for adding, and fluency means switching mid-problem. From arrows on paper to matrices in code, vectors plus polar form describe motion, force, and shape in one language."
+      ],
+      "title": "Rotations and Applications"
     }
-  ]
+  ],
+  "heroLead": "The Geometry of",
+  "overview": "From arrow arithmetic to polar curves, dot products, and rotation matrices, this lesson builds vector fluency step by step. You will resolve components, convert coordinates, test angles, and spin vectors.",
+  "sim": {
+    "type": "vector",
+    "config": {
+      "mode": "vectors"
+    },
+    "description": "Drag the components of two arrows and watch their sum, lengths, and dot product update.",
+    "sliders": [
+      {
+        "key": "ax",
+        "label": "a x-value",
+        "max": 8,
+        "min": -8,
+        "step": 0.5,
+        "unit": "",
+        "value": 3
+      },
+      {
+        "key": "ay",
+        "label": "a y-value",
+        "max": 8,
+        "min": -8,
+        "step": 0.5,
+        "unit": "",
+        "value": 4
+      },
+      {
+        "key": "bx",
+        "label": "b x-value",
+        "max": 8,
+        "min": -8,
+        "step": 0.5,
+        "unit": "",
+        "value": 1
+      }
+    ],
+    "title": "Vector Lab: Arrows, Sums, Angles"
+  },
+  "slug": "vectors_polar_coordinates",
+  "subtitle": "Add arrows, convert to polar form, dot and cross vectors, and rotate anything with matrices.",
+  "title": "Vectors & Polar Coordinates"
 }

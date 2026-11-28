@@ -1,217 +1,286 @@
 {
   "slug": "first_law_thermodynamics",
   "title": "First Law of Thermodynamics",
-  "subtitle": "Master energy accounting for gases: apply the first law to isothermal, adiabatic, and cyclic processes, read work from PV diagrams, and predict the efficiency of heat engines.",
-  "heroLead": "The Energy of",
-  "overview": "The first law of thermodynamics is energy conservation for thermal systems. This lesson defines internal energy, heat, and work, derives boundary work from PV diagrams, analyzes isothermal, adiabatic, isochoric, and isobaric processes, and applies the energy budget to cycles and heat engines, with interactive simulators and worked examples throughout.",
+  "subject": "Physics",
+  "category": "Thermodynamics",
+  "icon": "fa-thermometer",
+  "brand": "#f97316",
+  "engine": "thermo",
+  "blurb": "Track internal energy, heat, and work through isothermal, adiabatic, and cyclic processes.",
+  "mustCover": ["internal energy", "heat and work", "isothermal and adiabatic", "cyclic processes", "PV diagrams"],
   "sim": {
     "type": "thermo",
-    "title": "First Law Lab: Heat, Work, and Internal Energy",
-    "description": "Set the reservoir temperatures and compression ratio, then trace how heat splits into work and internal energy on the PV diagram.",
+    "title": "Gas Piston Lab: Heat, Squeeze, Expand",
+    "description": "Set the hot temperature and compression ratio, then watch heat, work, and internal energy trade off.",
     "config": { "mode": "pv" },
     "sliders": [
-      { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 900, "step": 10, "value": 600, "unit": "K" },
-      { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 200, "max": 500, "step": 10, "value": 300, "unit": "K" },
-      { "key": "ratio", "label": "Compression ratio", "min": 2, "max": 12, "step": 0.5, "value": 8, "unit": "x" }
+      { "key": "Th", "label": "Hot temperature", "min": 300, "max": 800, "step": 10, "value": 600, "unit": "K" },
+      { "key": "ratio", "label": "Compression ratio", "min": 1, "max": 12, "step": 0.5, "value": 4, "unit": "x" },
+      { "key": "Tc", "label": "Cold temperature", "min": 200, "max": 400, "step": 10, "value": 300, "unit": "K" }
     ]
   },
   "chapters": [
     {
-      "title": "Internal Energy and the First Law",
+      "title": "Systems and State Functions",
       "paragraphs": [
-        "The first law of thermodynamics is the law of energy conservation applied to thermal systems. It states that energy can move between a system and its surroundings as heat or work, but the total can never be created or destroyed. For a gas in a cylinder, the ledger has three entries: the heat $Q$ added to the gas, the work $W$ done by the gas on its surroundings, and the change in its stored energy. Every joule must appear somewhere in this balance.",
-        "The stored energy is called the <strong>internal energy</strong> $U$: the sum of the kinetic energies of all the molecules plus the potential energy of their interactions. For an ideal gas with no attractive forces, the internal energy depends only on temperature, so $U$ rises whenever the gas warms and falls whenever it cools. A monatomic ideal gas has $U = (3/2)nRT$, where $n$ is the number of moles, $R = 8.314\\,\\text{J}/(\\text{mol}\\cdot\\text{K})$ is the gas constant, and $T$ is the absolute temperature. Heating a gas at fixed volume raises $U$ with no work involved.",
-        "The first law is written $\\Delta U = Q - W$, where $\\Delta U = U_f - U_i$ is the change in internal energy, $Q$ is the heat added to the system, and $W$ is the work done by the system on the surroundings. Heat flowing into the gas is positive, and expansion work done by the gas is also positive, so an expanding gas pays for its work partly from incoming heat and partly from its own internal store. If instead work is done on the gas, $W$ is negative and the internal energy grows. This sign convention is used by physicists and throughout this lesson."
+        "Thermodynamics begins by drawing a boundary: the <strong>system</strong> is whatever you study, and the <strong>surroundings</strong> are everything else. A sealed piston of gas is a closed system that exchanges energy but not matter, while an insulated thermos approximates an isolated system exchanging neither. Choosing the boundary wisely turns messy reality into solvable bookkeeping.",
+        "A <strong>state function</strong> depends only on the current condition of the system — pressure, volume, temperature, and internal energy all qualify. It does not matter whether the gas was heated, squeezed, or stirred into its present state; the state variables are identical. Heat and work, by contrast, are path-dependent: they describe the journey, not the destination.",
+        "This distinction powers the whole lesson: because internal energy is a state function, any round trip that returns the system to its start leaves internal energy unchanged. Energy can enter as heat, leave as work, or hide as molecular motion, but the ledger must balance. The first law is that ledger written as an equation."
       ],
       "formula": {
-        "heading": "KEY RELATION · First law of thermodynamics",
-        "tex": "$$\\Delta U = Q - W,\\qquad U = \\frac{3}{2}nRT\\ \\text{(monatomic ideal gas)}$$",
-        "note": "$\\Delta U$ is the change in internal energy, $Q$ the heat added to the system, $W$ the work done by the system, $n$ the number of moles, $R$ the gas constant, and $T$ the absolute temperature."
+        "heading": "KEY RELATION · ideal gas state",
+        "tex": "$$pV = nRT$$",
+        "note": "p is pressure, V volume, n moles, T Kelvin temperature, R = 8.314 J/(mol·K); it fixes the state of an ideal gas at equilibrium."
       },
-      "figure": { "caption": "A gas in a cylinder with a movable piston: heat Q = 800 J flows in through the walls while the gas does W = 450 J of expansion work on the piston, leaving ΔU = 350 J stored as internal energy." },
+      "figure": { "caption": "Three system types — open, closed, isolated — with matter and energy arrows crossing or blocked at each boundary." },
       "example": {
-        "title": "Heat in, work out",
-        "problem": "A gas in a cylinder absorbs $800\\,\\text{J}$ of heat from a burner while pushing its piston outward, doing $450\\,\\text{J}$ of work on the surroundings. What is the change in internal energy of the gas?",
+        "title": "State of a piston sample",
+        "problem": "A closed piston holds $2.00$ mol of gas at $p = 2.00\\times 10^5$ Pa and $T = 300$ K. Find its volume, then express the pressure energy $pV$ in joules.",
         "steps": [
-          "Apply the first law $\\Delta U = Q - W$ with the physics sign convention: heat in is positive and work done by the gas is positive.",
-          "Substitute the given values: $\\Delta U = 800\\,\\text{J} - 450\\,\\text{J}$.",
-          "The gas keeps the difference: $\\Delta U = 350\\,\\text{J}$, so its internal energy rises and a thermometer on the gas would read higher."
+          "$V = nRT/p = 2.00 \\times 8.314 \\times 300/(2.00\\times 10^5) = 0.0249$ m³, about $24.9$ L.",
+          "$pV = 2.00\\times 10^5 \\times 0.0249 = 4988$ J, about $4.99$ kJ stored against the piston.",
+          "Both $V$ and $pV$ are fixed by the current state, however the gas arrived there."
         ],
-        "result": "$\\Delta U = +350\\,\\text{J}$: the gas stores 350 J of the incoming heat as internal energy."
+        "result": "$V = 0.0249\\,\\text{m}^3$ and $pV = 4988\\,\\text{J}$."
       },
       "checks": [
-        { "question": "A system absorbs $1200\\,\\text{J}$ of heat and does $700\\,\\text{J}$ of expansion work. What is the change in internal energy in joules?", "answer": 500, "placeholder": "Enter a number" },
-        { "question": "In the sign convention used in this lesson, is work done BY the system on the surroundings positive or negative?", "answer": ["positive"], "placeholder": "Enter positive or negative" }
+        { "question": "The piston energy pV above is about how many joules?", "answer": 4988, "placeholder": "Enter a number" },
+        { "question": "What kind of quantity depends only on the current state, not the path taken?", "answer": ["state function", "state"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Heat, Work, and Path Dependence",
+      "title": "Internal Energy Up Close",
       "paragraphs": [
-        "Heat and work are both ways of transferring energy, but neither one is stored in the system. Heat $Q$ is energy transferred because of a temperature difference, flowing spontaneously from hot to cold, while work $W$ is energy transferred by an organized macroscopic force acting through a distance. Once the transfer ends, the energy sits in the system as internal energy, and no record remains of which route it took. Saying a body contains a certain amount of heat is therefore incorrect.",
-        "Because heat and work describe transfers rather than states, they are <strong>path functions</strong>: their values depend on the route taken between two states. A gas can travel from an initial state to the same final state along many different paths on a $P$-$V$ diagram, performing a different amount of work and absorbing a different amount of heat along each one. Internal energy, pressure, volume, and temperature are different: they are <strong>state functions</strong> whose values depend only on the current state. Only the combination $Q - W$ is fixed by the endpoints, because it equals $\\Delta U$.",
-        "A useful consequence is that both $Q$ and $W$ for a process can be measured or computed separately, and the first law then fixes $\\Delta U$. If a gas expands along two different paths between the same states and the measured work differs by $200\\,\\text{J}$, the heat absorbed must also differ by $200\\,\\text{J}$ so that $\\Delta U$ stays the same. Chemists sometimes write the first law as $\\Delta U = Q + W$, with $W$ meaning work done on the system, which is the same physics with the opposite sign for work. Always check which convention a source uses before comparing numbers."
+        "The <strong>internal energy</strong> $U$ of a gas is the total microscopic kinetic and potential energy of its molecules. For an ideal gas there are no attractions, so $U$ is purely the kinetic energy counted by equipartition: $U = (f/2)nRT$, or $3nRT/2$ for a monatomic gas. Warming the gas at fixed composition always raises $U$ in direct proportion to temperature.",
+        "Energy crosses the boundary in two currencies. <strong>Heat</strong> $Q$ is energy transferred by random molecular collisions across a temperature difference — conduction, convection, and radiation. <strong>Work</strong> $W$ is energy transferred by organized motion against a force, such as gas pushing a piston outward. Both are measured in joules, and heating a stove and compressing a pump can deliver the very same joule.",
+        "Joule's paddle-wheel experiment proved heat and work are interchangeable, fixing the mechanical equivalent of heat at $4.184$ J per calorie. Stirring water with falling weights raised its temperature exactly as a flame would. From that day on, heat counted as energy in transit rather than a separate fluid."
       ],
       "formula": {
-        "heading": "KEY RELATION · Path functions versus state functions",
-        "tex": "$$W = \\int_{V_i}^{V_f} P\\,dV,\\qquad \\Delta U = Q - W\\ \\text{(fixed by the endpoints)}$$",
-        "note": "$W$ is the boundary work done by the gas, $P$ the pressure, and $V_i$ and $V_f$ the initial and final volumes; $Q$ and $W$ depend on the path while $\\Delta U$ depends only on the endpoints."
+        "heading": "KEY RELATION · internal energy of an ideal gas",
+        "tex": "$$U = \\frac{f}{2}nRT \\quad\\text{(monatomic: } U = \\frac{3}{2}nRT\\text{)}$$",
+        "note": "U is internal energy, f active molecular degrees of freedom, n moles, T Kelvin temperature; ideal-gas U depends on T only."
       },
-      "figure": { "caption": "Two different paths on a P-V diagram between the same initial state X and final state Y: path A does 600 J of work while path B does 350 J, so path A must absorb 250 J more heat to reach the same ΔU = 300 J." },
+      "figure": { "caption": "Internal energy as a swarm of molecular motions inside a piston, with heat arrows entering randomly and work arrows pushing the piston outward." },
       "example": {
-        "title": "Same endpoints, different path",
-        "problem": "A gas goes from state X to state Y along path A, absorbing $900\\,\\text{J}$ of heat and doing $600\\,\\text{J}$ of work. Along a different path B between the same two states it does only $350\\,\\text{J}$ of work. How much heat does it absorb along path B?",
+        "title": "Warming one mole of helium",
+        "problem": "Find the internal energy of $1.00$ mol of monatomic helium at $300$ K ($R = 8.314$ J/(mol·K)).",
         "steps": [
-          "Find $\\Delta U$ from path A: $\\Delta U = Q_A - W_A = 900 - 600 = 300\\,\\text{J}$.",
-          "Internal energy is a state function, so $\\Delta U$ is also $300\\,\\text{J}$ along path B.",
-          "Solve the first law for the unknown heat: $Q_B = \\Delta U + W_B = 300 + 350 = 650\\,\\text{J}$."
+          "Monatomic gas has $f = 3$, so $U = 1.5 \\times 1.00 \\times 8.314 \\times 300$.",
+          "$U = 1.5 \\times 2494.2 = 3741.3$ J.",
+          "That $3.74$ kJ is pure translational motion, with no potential energy included."
         ],
-        "result": "$Q_B = 650\\,\\text{J}$: the path with less work needs less heat to reach the same final state."
+        "result": "$U = 3741\\,\\text{J}$ for $1.00$ mol of helium at $300$ K."
       },
       "checks": [
-        { "question": "A gas expands from state A to state B along a path with $W = 250\\,\\text{J}$ and $Q = 400\\,\\text{J}$. What is the change in internal energy in joules?", "answer": 150, "placeholder": "Enter a number" },
-        { "question": "Is work a state function or a path function?", "answer": ["path function", "path"], "placeholder": "Enter a keyword" }
+        { "question": "What is the internal energy in J of 1.00 mol of helium at 300 K (nearest whole number)?", "answer": 3741, "placeholder": "Enter a number" },
+        { "question": "Energy transferred by random molecular collisions across a temperature difference is called what?", "answer": ["heat"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: paths between the same states",
-        "description": "Change the reservoir temperatures and observe how the pressure-volume loop shifts while the endpoint states stay fixed.",
+        "title": "Mini Experiment: heating at fixed volume",
+        "description": "Raise the hot temperature at fixed compression ratio and watch internal energy climb with no work done.",
         "config": { "mode": "pv" },
         "sliders": [
-          { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 900, "step": 10, "value": 600, "unit": "K" },
-          { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 200, "max": 500, "step": 10, "value": 300, "unit": "K" }
+          { "key": "Th", "label": "Hot temperature", "min": 300, "max": 800, "step": 10, "value": 600, "unit": "K" },
+          { "key": "Tc", "label": "Cold temperature", "min": 200, "max": 400, "step": 10, "value": 300, "unit": "K" }
         ]
       }
     },
     {
-      "title": "PV Diagrams and Boundary Work",
+      "title": "The First Law Ledger",
       "paragraphs": [
-        "A <strong>$P$-$V$ diagram</strong> plots pressure against volume, so every equilibrium state of a gas is a single point and every slow (quasi-static) process is a curve. Moving to the right means the volume grows, which is expansion, while moving to the left means compression; moving up means the pressure rises and moving down means it falls. Reading such diagrams is a core thermodynamic skill because the shape of the curve reveals at a glance which quantities change. The four benchmark processes, isochoric, isobaric, isothermal, and adiabatic, each have a distinctive signature on this diagram.",
-        "The work done by the gas during expansion equals the area under the process curve between the initial and final volumes. For a constant-pressure (isobaric) process this is simply $W = P\\Delta V = P(V_f - V_i)$, positive for expansion and negative for compression. A constant-volume (isochoric) process is a vertical line with zero area underneath, so it does no boundary work at all. Because work is an area, it scales with both the pressure and the size of the volume change: doubling either one doubles the work.",
-        "For a general curved path the work is the integral $W = \\int P\\,dV$ from $V_i$ to $V_f$, which is still the area under the curve. Curves that run higher on the diagram enclose more area and therefore do more work between the same two volumes. This geometric fact explains why work is path dependent: different routes sweep out different areas. If the gas is compressed instead, the integral runs backward and the work is negative, representing energy flowing from the surroundings into the gas."
+        "The <strong>first law of thermodynamics</strong> states that energy is conserved: $\\Delta U = Q - W$, where $Q$ is heat added to the system and $W$ is work done by the system. Heat flowing in raises the balance; work flowing out lowers it. Every engine, refrigerator, and living cell obeys this accounting without exception.",
+        "Sign errors are the classic trap, so fix one convention and keep it: physicists use $\\Delta U = Q - W_{by}$, with work done by expansion counted positive. Chemists often write $\\Delta U = Q + W_{on}$, which is the same law with the opposite work sign. Converting between them just flips the sign of $W$, so always check which convention a problem uses.",
+        "The law also separates what is measurable from what is hidden. You cannot dip a meter into internal energy directly, but you can measure heat with calorimetry and work from pressure and volume change, then infer $\\Delta U$. The first law turns two measurable flows into knowledge of the invisible molecular accounts."
       ],
       "formula": {
-        "heading": "KEY RELATION · Boundary work as area",
-        "tex": "$$W = \\int_{V_i}^{V_f} P\\,dV,\\qquad W = P(V_f - V_i)\\ \\text{(isobaric)}$$",
-        "note": "$W$ is the work done by the gas, $P$ the pressure, and $V_i$ and $V_f$ the initial and final volumes; for constant pressure the integral reduces to $P$ times the volume change."
+        "heading": "KEY RELATION · first law of thermodynamics",
+        "tex": "$$\\Delta U = Q - W$$",
+        "note": "Delta U is the change in internal energy, Q heat added to the system, W work done by the system; energy is conserved exactly."
       },
-      "figure": { "caption": "Isobaric expansion at 200 kPa from 0.010 to 0.030 cubic meters on a P-V diagram: the shaded rectangle under the curve has area W = PΔV = 4000 J, beside a vertical isochoric line that does zero work." },
+      "figure": { "caption": "Energy ledger diagram: heat arrow in, work arrow out, and the internal-energy reservoir rising or falling by the difference." },
       "example": {
-        "title": "Work of an isobaric expansion",
-        "problem": "A gas expands at a constant pressure of $200\\,\\text{kPa}$ from $0.010\\,\\text{m}^3$ to $0.030\\,\\text{m}^3$. How much work does the gas do?",
+        "title": "Gas heated while expanding",
+        "problem": "A gas absorbs $800$ J of heat and expands, doing $500$ J of work on its surroundings. Find $\\Delta U$ and state whether the gas warms or cools overall.",
         "steps": [
-          "For constant pressure the work integral reduces to $W = P(V_f - V_i)$.",
-          "The volume change is $\\Delta V = 0.030 - 0.010 = 0.020\\,\\text{m}^3$ and the pressure is $P = 2.00\\times10^{5}\\,\\text{Pa}$.",
-          "Multiply: $W = (2.00\\times10^{5})(0.020) = 4000\\,\\text{J}$, positive because the gas expands."
+          "Apply $\\Delta U = Q - W = 800 - 500 = 300$ J.",
+          "Positive $\\Delta U$ means stored molecular energy grew, so the gas warms overall.",
+          "Of the $800$ J that entered, $500$ J left as work and $300$ J stayed behind."
         ],
-        "result": "$W = 4000\\,\\text{J} = 4.0\\,\\text{kJ}$ of work done by the gas on the surroundings."
+        "result": "$\\Delta U = +300\\,\\text{J}$; the gas warms."
       },
       "checks": [
-        { "question": "A gas expands at constant pressure $150\\,\\text{kPa}$ from $0.020\\,\\text{m}^3$ to $0.050\\,\\text{m}^3$. What is the work done by the gas in joules?", "answer": 4500, "placeholder": "Enter a number" },
-        { "question": "On a P-V diagram, does the area under the process curve represent heat or work?", "answer": ["work"], "placeholder": "Enter a keyword" }
+        { "question": "A gas absorbs 800 J of heat and does 500 J of work. What is Delta U in J?", "answer": 300, "placeholder": "Enter a number" },
+        { "question": "In the physics sign convention, expansion work done BY the system is positive or negative?", "answer": ["positive"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Isothermal and Adiabatic Processes",
+      "title": "Isothermal Processes",
       "paragraphs": [
-        "An <strong>isothermal</strong> process holds the temperature fixed, so for an ideal gas the internal energy cannot change and $\\Delta U = 0$. The first law then reduces to $Q = W$: every joule of heat absorbed is converted into expansion work, and every joule of compression work is expelled as heat. On a $P$-$V$ diagram the isotherms are hyperbolas $PV = \\text{constant}$, falling gently as volume grows. Slow expansion in good thermal contact with a large reservoir is approximately isothermal.",
-        "An <strong>adiabatic</strong> process exchanges no heat with the surroundings, so $Q = 0$ and the first law becomes $\\Delta U = -W$. An adiabatically expanding gas pays for every joule of work from its own internal energy and therefore cools, while adiabatic compression warms the gas. Fast processes in insulated cylinders are nearly adiabatic because heat has no time to flow through the walls. On the diagram the adiabats $PV^\\gamma = \\text{constant}$ fall more steeply than the isotherms, with $\\gamma = C_p/C_v$ equal to $5/3$ for a monatomic gas.",
-        "The work of a reversible isothermal expansion of an ideal gas is $W = nRT\\ln(V_f/V_i)$, which grows only logarithmically with the expansion ratio. Doubling the volume at fixed temperature always costs the same $nRT\\ln 2$ of work, no matter how large the starting volume. For a reversible adiabatic change between two states, the work is $W = (P_iV_i - P_fV_f)/(\\gamma - 1)$, positive when the gas expands and cools. Comparing these two formulas shows why the same volume change costs more work isothermally: heat keeps flowing in to sustain the pressure."
+        "An <strong>isothermal</strong> process holds temperature fixed, usually by keeping the gas in contact with a large heat bath. For an ideal gas, constant $T$ means constant $U$, so the first law reduces to $Q = W$: every joule of heat absorbed is converted into expansion work, and every joule of compression work is expelled as heat. The gas is a perfect energy pass-through.",
+        "On a $p$-$V$ diagram the isotherm is the hyperbola $p = nRT/V$, and the work of expansion from $V_1$ to $V_2$ is the area beneath it: $W = nRT\\ln(V_2/V_1)$. Doubling the volume at fixed temperature always costs $nRT\\ln 2$ of work, supplied joule-for-joule by incoming heat. Slow, bath-coupled expansion is the gentlest way to extract work.",
+        "Real devices approximate isotherms with slow strokes and good thermal contact: the compression stroke of a well-cooled compressor, or a gas expanding in a thermostat bath. The faster the stroke, the further the gas strays from the bath temperature, and the next chapter shows the opposite, fully insulated extreme."
       ],
       "formula": {
-        "heading": "KEY RELATION · Isothermal and adiabatic ideal gas",
-        "tex": "$$PV = nRT,\\qquad W = nRT\\ln\\frac{V_f}{V_i}\\ \\text{(isothermal)},\\qquad PV^{\\gamma} = \\text{const}\\ \\text{(adiabatic)}$$",
-        "note": "$n$ is the number of moles, $R$ the gas constant, $T$ the absolute temperature, and $\\gamma = C_p/C_v$ the heat-capacity ratio; isothermal means $\\Delta U = 0$ so $Q = W$, while adiabatic means $Q = 0$ so $\\Delta U = -W$."
+        "heading": "KEY RELATION · isothermal work",
+        "tex": "$$W = Q = nRT\\ln\\frac{V_2}{V_1}$$",
+        "note": "Work by the gas equals heat absorbed at constant Kelvin temperature T; V1, V2 are initial and final volumes, n moles."
       },
-      "figure": { "caption": "Isotherms (PV = constant) and the steeper adiabats (PV^γ = constant) through one point on a P-V diagram: expanding from 1.0 to 2.0 L along the 300 K isotherm absorbs heat to stay warm, while the adiabatic path to the same volume cools the gas." },
+      "figure": { "caption": "An isotherm hyperbola on a p-V diagram with the expansion work shaded beneath the curve between V1 and V2." },
       "example": {
-        "title": "Isothermal expansion of one mole",
-        "problem": "One mole of ideal gas expands reversibly and isothermally at $300\\,\\text{K}$ from $1.0\\,\\text{L}$ to $3.0\\,\\text{L}$. Find the work done by the gas and the heat absorbed.",
+        "title": "Slow expansion at room temperature",
+        "problem": "$1.00$ mol of gas expands isothermally at $300$ K from $V_1$ to $V_2 = 3V_1$. Find the work done and the heat absorbed ($R = 8.314$ J/(mol·K)).",
         "steps": [
-          "For a reversible isothermal change $W = nRT\\ln(V_f/V_i)$ with $n = 1.0\\,\\text{mol}$, $R = 8.314\\,\\text{J}/(\\text{mol}\\cdot\\text{K})$, and $T = 300\\,\\text{K}$.",
-          "The expansion ratio is $3.0/1.0 = 3$, and $\\ln 3 = 1.099$.",
-          "Substitute: $W = (1.0)(8.314)(300)(1.099) = 2740\\,\\text{J}$.",
-          "Because $\\Delta U = 0$ at fixed temperature, the first law gives $Q = W = 2740\\,\\text{J}$ absorbed from the reservoir."
+          "$W = nRT\\ln(V_2/V_1) = 1.00 \\times 8.314 \\times 300 \\times \\ln 3$.",
+          "$\\ln 3 = 1.0986$, so $W = 2494.2 \\times 1.0986 = 2740$ J.",
+          "Since $\\Delta U = 0$, the gas absorbs $Q = W = 2740$ J from the bath."
         ],
-        "result": "$W = Q \\approx 2.74\\,\\text{kJ}$: all the absorbed heat leaves the gas again as expansion work."
+        "result": "$W = Q = 2740\\,\\text{J}$ for the threefold expansion."
       },
       "checks": [
-        { "question": "Two moles of ideal gas expand isothermally at $300\\,\\text{K}$ from $2.0\\,\\text{L}$ to $4.0\\,\\text{L}$. Using $W = nRT\\ln 2$ with $R = 8.314$, what is W in joules (nearest whole)?", "answer": 3458, "placeholder": "Enter a number" },
-        { "question": "An ideal gas expands adiabatically with no heat exchange. Does its temperature rise, fall, or stay the same?", "answer": ["fall", "falls", "decrease", "decreases", "cool", "cools"], "placeholder": "Enter a keyword" }
+        { "question": "How much work in J does 1.00 mol do expanding threefold at 300 K (nearest whole number)?", "answer": 2740, "placeholder": "Enter a number" },
+        { "question": "What stays constant for an ideal gas in an isothermal process: temperature or pressure?", "answer": ["temperature"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: isothermal versus adiabatic expansion",
-        "description": "Raise the compression ratio and the hot temperature to compare the work of warm and insulated expansions.",
+        "title": "Mini Experiment: slow warm expansion",
+        "description": "Raise the hot temperature and compression ratio to grow the shaded work area under the isotherm.",
         "config": { "mode": "pv" },
         "sliders": [
-          { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 900, "step": 10, "value": 600, "unit": "K" },
-          { "key": "ratio", "label": "Compression ratio", "min": 2, "max": 12, "step": 0.5, "value": 8, "unit": "x" }
+          { "key": "Th", "label": "Hot temperature", "min": 300, "max": 800, "step": 10, "value": 600, "unit": "K" },
+          { "key": "ratio", "label": "Expansion ratio", "min": 1, "max": 12, "step": 0.5, "value": 4, "unit": "x" }
         ]
       }
     },
     {
-      "title": "Isochoric, Isobaric, and Heat Capacities",
+      "title": "Adiabatic Processes",
       "paragraphs": [
-        "The two simplest processes fix one variable so the first law takes an especially clean form. In an <strong>isochoric</strong> process the volume is locked, so no boundary work is done and $Q = \\Delta U$: all the heat goes into internal energy. In an <strong>isobaric</strong> process the pressure stays fixed while the gas expands, so the heat supplied splits between raising the internal energy and doing work, $Q = \\Delta U + P\\Delta V$. This split is why heating a gas at constant pressure always takes more heat than heating it at constant volume.",
-        "The molar heat capacities $C_v$ and $C_p$ measure how much heat one mole needs per kelvin at constant volume and constant pressure. For an ideal gas, $C_v = \\Delta U/(n\\Delta T)$, which is $(3/2)R$ for a monatomic gas because $U = (3/2)nRT$. At constant pressure some heat is diverted into work, and the ideal gas law shows the extra cost is exactly $nR\\Delta T$, giving Mayer's relation $C_p = C_v + R$. For a monatomic gas $C_p = (5/2)R$, so the ratio $\\gamma = C_p/C_v$ is $5/3$.",
-        "These relations make first-law bookkeeping fast for any isochoric or isobaric leg. Heating $2.0\\,\\text{mol}$ of monatomic gas by $50\\,\\text{K}$ at constant volume needs $Q = nC_v\\Delta T = (2.0)(3R/2)(50) \\approx 1247\\,\\text{J}$, and all of it becomes internal energy. The same temperature rise at constant pressure needs $Q = nC_p\\Delta T \\approx 2079\\,\\text{J}$, with the extra $831\\,\\text{J}$ leaving as expansion work. Checking that $Q - W$ equals $nC_v\\Delta T$ in both cases confirms the calculation."
+        "An <strong>adiabatic</strong> process exchanges no heat ($Q = 0$), because the system is insulated or the change is too fast for heat to flow. The first law then reads $\\Delta U = -W$: expansion work is paid for entirely from internal energy, so the gas cools as it expands and warms as it is compressed. Pump a bicycle tire quickly and the barrel grows hot for exactly this reason.",
+        "The adiabatic curve $pV^\\gamma = \\text{constant}$, with $\\gamma = C_P/C_V$, falls steeper than any isotherm because pressure drops from both expansion and cooling. For a monatomic gas $\\gamma = 5/3$, and temperature follows $TV^{\\gamma-1} = \\text{constant}$. Doubling the volume of monatomic gas adiabatically drops its temperature to about $63$ percent. Students often expect the adiabat and isotherm to share a slope, but the extra cooling term makes the adiabat roughly 67 percent steeper for monatomic gas. Think of pushing a piston down fast versus inching it: the fast push traps the heat and spikes the pressure, while the slow squeeze leaks warmth to the walls.",
+        "Sound waves, diesel ignition, and the chill of a spray can all run on adiabatic physics. Diesel engines squeeze air so violently that compression heating alone ignites the fuel, while a released spray can cools because its expanding propellant spends internal energy on work. Insulation turns motion directly into temperature change."
       ],
       "formula": {
-        "heading": "KEY RELATION · Heat capacities and Mayer relation",
-        "tex": "$$Q = nC_v\\Delta T\\ \\text{(isochoric)},\\qquad Q = nC_p\\Delta T\\ \\text{(isobaric)},\\qquad C_p = C_v + R$$",
-        "note": "$n$ is the number of moles, $C_v$ the molar heat capacity at constant volume ($3R/2$ for a monatomic gas), $C_p$ the molar heat capacity at constant pressure, and $R$ the gas constant."
+        "heading": "KEY RELATION · adiabatic condition",
+        "tex": "$$pV^{\\gamma} = \\text{constant} \\quad\\text{and}\\quad TV^{\\gamma-1} = \\text{constant}$$",
+        "note": "Gamma is the heat-capacity ratio Cp/Cv (5/3 monatomic, 7/5 diatomic); Q = 0 so expansion work cools the gas."
       },
-      "figure": { "caption": "Heating 2.0 mol of monatomic gas by 50 K two ways: at constant volume all 1247 J becomes internal energy, while at constant pressure 2079 J of heat splits into 1247 J of internal energy plus 831 J of expansion work." },
+      "figure": { "caption": "Adiabatic and isothermal curves from the same point on a p-V diagram, with the steeper adiabatic fall and cooling-versus-heating arrows." },
       "example": {
-        "title": "Heating at constant pressure",
-        "problem": "$0.50\\,\\text{mol}$ of monatomic ideal gas is heated at constant pressure from $300\\,\\text{K}$ to $400\\,\\text{K}$. Find the heat supplied, the change in internal energy, and the work done by the gas.",
+        "title": "Adiabatic doubling of helium",
+        "problem": "Monatomic helium ($\\gamma = 5/3$) at $300$ K expands adiabatically to twice its volume. Find the final temperature.",
         "steps": [
-          "For a monatomic gas $C_p = (5/2)R = 20.8\\,\\text{J}/(\\text{mol}\\cdot\\text{K})$, so $Q = nC_p\\Delta T = (0.50)(20.8)(100) = 1039\\,\\text{J}$.",
-          "The internal energy change uses $C_v = (3/2)R = 12.5\\,\\text{J}/(\\text{mol}\\cdot\\text{K})$: $\\Delta U = (0.50)(12.5)(100) = 624\\,\\text{J}$.",
-          "The first law gives the work: $W = Q - \\Delta U = 1039 - 624 = 415\\,\\text{J}$, which also equals $nR\\Delta T$."
+          "Use $T_2 = T_1(V_1/V_2)^{\\gamma-1} = 300 \\times (1/2)^{2/3}$.",
+          "$(1/2)^{2/3} = 0.630$, so $T_2 = 300 \\times 0.630 = 189$ K.",
+          "The gas spent $111$ K worth of internal energy on expansion work."
         ],
-        "result": "$Q \\approx 1040\\,\\text{J}$, $\\Delta U \\approx 624\\,\\text{J}$, and $W \\approx 415\\,\\text{J}$ done by the gas."
+        "result": "$T_2 = 189\\,\\text{K}$ after adiabatic doubling."
       },
       "checks": [
-        { "question": "One mole of monatomic ideal gas ($C_v = 3R/2$, $R = 8.314$) is heated at constant volume by $40\\,\\text{K}$. What is the heat absorbed in joules (nearest whole)?", "answer": 499, "placeholder": "Enter a number" },
-        { "question": "Which molar heat capacity is larger for an ideal gas, Cp or Cv?", "answer": ["cp"], "placeholder": "Enter Cp or Cv" }
+        { "question": "Helium at 300 K doubles volume adiabatically. What is the final temperature in K (nearest whole number)?", "answer": 189, "placeholder": "Enter a number" },
+        { "question": "How much heat is exchanged in an adiabatic process?", "answer": ["zero", "none", "0"], "placeholder": "Enter a keyword" }
       ]
     },
     {
-      "title": "Cyclic Processes and Heat Engines",
+      "title": "Heating at Fixed Volume or Pressure",
       "paragraphs": [
-        "A <strong>cyclic process</strong> returns the gas to its starting state, so the net change in every state function over one full cycle is zero. In particular $\\Delta U = 0$ for the cycle, and the first law gives $W_{\\text{net}} = Q_{\\text{net}}$: the net work delivered equals the net heat absorbed. On a $P$-$V$ diagram a cycle is a closed loop, and the net work is the area enclosed by the loop. A clockwise loop does positive net work and acts as a heat engine, while a counterclockwise loop consumes work like a refrigerator.",
-        "A heat engine takes in heat $Q_h$ from a hot reservoir, converts part of it into work $W$, and dumps the remainder $Q_c$ to a cold reservoir. The first law for one cycle gives $W = Q_h - Q_c$, so no engine can turn all the incoming heat into work while dumping nothing: some exhaust heat is unavoidable. The <strong>thermal efficiency</strong> $e = W/Q_h = 1 - Q_c/Q_h$ measures the converted fraction, and real power plants achieve roughly $0.3$ to $0.4$. Raising $Q_h$ or shrinking $Q_c$ both improve the efficiency.",
-        "The best possible efficiency between two reservoirs at temperatures $T_h$ and $T_c$ is the Carnot limit $e_{\\text{max}} = 1 - T_c/T_h$, which follows from the second law. An engine running between $600\\,\\text{K}$ and $300\\,\\text{K}$ can at most reach $e = 0.50$, and any claim above that signals an error or a different temperature range. The Carnot cycle itself consists of two isotherms joined by two adiabats, and its $P$-$V$ loop makes the roles of heat and work visible. The first law sets the energy budget of every engine, while the second law caps how much of it can become work."
+        "At constant volume no piston moves, so $W = 0$ and all heat becomes internal energy: $Q_V = nC_V\\Delta T$. This makes the <strong>isochoric</strong> process the cleanest way to measure heat capacities — seal the gas in a rigid bomb calorimeter and every joule of heating shows up as temperature rise. Pressure climbs in step with temperature along a vertical $p$-$V$ line.",
+        "At constant pressure the piston slides freely, so added heat splits between warming the gas and pushing the atmosphere back: $Q_P = nC_P\\Delta T$ with $C_P = C_V + R$. The extra $R$ per mole is exactly the expansion work $p\\Delta V$ per degree. Heating a balloon on a stove demonstrates the split: it swells as it warms.",
+        "Mayer's relation $C_P - C_V = R$ for ideal gases is the first law in disguise, converting one measured heat capacity into the other. Monatomic gases give $C_V = 3R/2$ and $C_P = 5R/2$; room-temperature diatomic gases give $C_V = 5R/2$ and $C_P = 7R/2$. Real-gas corrections are small at ordinary pressures. For gases the relation saves real bench time: nail down the easier capacity and the harder one follows by arithmetic, no second delicate heating run required."
       ],
       "formula": {
-        "heading": "KEY RELATION · Cycles and thermal efficiency",
-        "tex": "$$W_{\\text{net}} = Q_{\\text{net}},\\qquad e = \\frac{W}{Q_h} = 1 - \\frac{Q_c}{Q_h},\\qquad e_{\\text{max}} = 1 - \\frac{T_c}{T_h}$$",
-        "note": "$W$ is the net work per cycle, $Q_h$ the heat taken from the hot reservoir, $Q_c$ the heat rejected to the cold reservoir, and $T_h$ and $T_c$ the absolute reservoir temperatures."
+        "heading": "KEY RELATION · heat capacities and Mayer relation",
+        "tex": "$$Q_V = nC_V\\Delta T \\quad Q_P = nC_P\\Delta T \\quad C_P - C_V = R$$",
+        "note": "Qv heat at constant volume, Qp at constant pressure; Cp exceeds Cv by R = 8.314 J/(mol·K) for ideal gases."
       },
-      "figure": { "caption": "A clockwise rectangular cycle on a P-V diagram between 100 and 300 kPa and 1.0 and 3.0 L: the enclosed area gives net work W = 400 J, with Qh = 1200 J absorbed on the hot legs and Qc = 800 J rejected, for efficiency e = 0.33." },
+      "figure": { "caption": "Isochoric heating as a vertical p-V line versus isobaric heating as a horizontal line, with heat arrows splitting into warming and work." },
       "example": {
-        "title": "Efficiency of a model engine",
-        "problem": "A heat engine absorbs $1200\\,\\text{J}$ from its hot reservoir each cycle and rejects $800\\,\\text{J}$ to its cold reservoir. Find the net work per cycle and the thermal efficiency.",
+        "title": "Isobaric expansion work",
+        "problem": "A gas at $p = 1.00\\times 10^5$ Pa expands isobarically by $\\Delta V = 0.0300$ m³. Find the work done and the heat needed if $C_V = 5R/2$ with $n = 1.00$ mol and $\\Delta T = 120$ K.",
         "steps": [
-          "Over one full cycle $\\Delta U = 0$, so the first law gives $W = Q_h - Q_c = 1200 - 800 = 400\\,\\text{J}$.",
-          "The thermal efficiency is the work divided by the heat paid for: $e = W/Q_h = 400/1200 = 0.333$.",
-          "As a percentage the engine converts $33.3\\%$ of the incoming heat into work and dumps the rest as exhaust."
+          "Work is $W = p\\Delta V = 1.00\\times 10^5 \\times 0.0300 = 3000$ J.",
+          "Warming costs $nC_V\\Delta T = 1.00 \\times 20.785 \\times 120 = 2494$ J of internal energy.",
+          "Total heat in is $Q = 2494 + 3000 = 5494$ J, split between warming and work."
         ],
-        "result": "$W = 400\\,\\text{J}$ per cycle with thermal efficiency $e = 0.33$ (33%)."
+        "result": "$W = 3000\\,\\text{J}$ with $Q = 5494\\,\\text{J}$ supplied."
       },
       "checks": [
-        { "question": "An engine takes in $2500\\,\\text{J}$ and rejects $1500\\,\\text{J}$ per cycle. What is the net work output in joules?", "answer": 1000, "placeholder": "Enter a number" },
-        { "question": "On a P-V diagram, does a clockwise cycle produce or consume net work?", "answer": ["produce", "produces", "output", "deliver", "delivers"], "placeholder": "Enter a keyword" }
+        { "question": "What is the expansion work in J for 0.0300 m3 against 1.00e5 Pa?", "answer": 3000, "placeholder": "Enter a number" },
+        { "question": "Which heat capacity is larger for an ideal gas, Cp or Cv?", "answer": ["cp"], "placeholder": "Enter a keyword" }
       ],
       "miniSim": {
         "type": "thermo",
-        "title": "Mini Experiment: Carnot efficiency limits",
-        "description": "Move the reservoir temperatures apart or together and watch the maximum possible efficiency respond.",
-        "config": { "mode": "carnot" },
+        "title": "Mini Experiment: pressure versus volume heating",
+        "description": "Compare heating at fixed compression ratio against free expansion driven by the hot reservoir.",
+        "config": { "mode": "pv" },
         "sliders": [
-          { "key": "Th", "label": "Hot reservoir (Th)", "min": 400, "max": 900, "step": 10, "value": 600, "unit": "K" },
-          { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 200, "max": 500, "step": 10, "value": 300, "unit": "K" }
+          { "key": "Th", "label": "Hot temperature", "min": 300, "max": 800, "step": 10, "value": 600, "unit": "K" },
+          { "key": "ratio", "label": "Compression ratio", "min": 1, "max": 12, "step": 0.5, "value": 4, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Cyclic Processes and PV Diagrams",
+      "paragraphs": [
+        "A <strong>cyclic process</strong> returns the gas to its starting state, so $\\Delta U = 0$ over the full loop and the first law gives $W = Q_{net}$: net work out equals net heat in. On a $p$-$V$ diagram the cycle traces a closed loop, and the enclosed area is exactly the net work. Clockwise loops deliver work; counterclockwise loops consume it.",
+        "Reading loop direction is the key engine skill. Expansion at high pressure followed by compression at low pressure encloses clockwise area and yields net work — the power stroke pattern of every heat engine. Reversing the order costs work, which is how refrigerators pump heat uphill. Area arithmetic replaces pages of algebra.",
+        "A rectangular cycle makes the math transparent: with pressures $1$ and $2$ bar and volumes $0.01$ and $0.03$ m³, the enclosed work is simply $\\Delta p\\times\\Delta V = 10^5\\times 0.02 = 2000$ J. Real engine cycles round the corners with isotherms and adiabats, but the area rule never changes. Read the numbers as a sanity check on the diagram: width times height in matching SI units always lands in joules, so a loop tall in pressure but thin in volume still encloses modest work. Sketching the rectangle to scale before calculating stops the usual error of multiplying bar by liters and misplacing the answer by orders of magnitude."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · cyclic work as loop area",
+        "tex": "$$\\oint dU = 0 \\quad\\text{so}\\quad W_{net} = Q_{net} = \\text{enclosed } p\\text{-}V \\text{ area}$$",
+        "note": "Over a closed cycle the internal energy returns to its start; net work equals net heat equals the loop area, clockwise positive."
+      },
+      "figure": { "caption": "A clockwise rectangular cycle on a p-V diagram with the enclosed net-work area shaded and heat-in and heat-out arrows labeled." },
+      "example": {
+        "title": "Work of a rectangular cycle",
+        "problem": "A gas runs a clockwise rectangle between $p = 1.00$ and $2.00$ bar ($1$ bar $= 10^5$ Pa) and $V = 0.0100$ and $0.0300$ m³. Find the net work and the required net heat.",
+        "steps": [
+          "$\\Delta p = 1.00\\times 10^5$ Pa and $\\Delta V = 0.0200$ m³.",
+          "$W_{net} = \\Delta p\\times\\Delta V = 1.00\\times 10^5 \\times 0.0200 = 2000$ J.",
+          "The cycle returns to its start, so $Q_{net} = W_{net} = 2000$ J of heat converted to work."
+        ],
+        "result": "$W_{net} = Q_{net} = 2000\\,\\text{J}$ per clockwise loop."
+      },
+      "checks": [
+        { "question": "What is the net work in J of the rectangular cycle above?", "answer": 2000, "placeholder": "Enter a number" },
+        { "question": "Does a clockwise or counterclockwise p-V loop deliver net work output?", "answer": ["clockwise"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "First Law in the Wild",
+      "paragraphs": [
+        "Engines, bodies, and batteries all balance the same ledger. A car engine burns fuel to release heat, converts part into shaft work, and dumps the rest through the radiator — the first law guarantees the three flows sum correctly. Human metabolism is a steady-flow version: food energy in equals work plus body heat out, which is why exercise warms you.",
+        "Everyday gadgets trace textbook processes. A refrigerator compressor approximates an adiabatic squeeze that heats the coolant, which then rejects heat at high pressure; a pressure cooker raises the boiling point by holding volume nearly fixed. Even charging a battery stores electrical work as chemical internal energy for later release.",
+        "The first law permits any conversion that balances, so it never forbids a perfect engine — that limit belongs to the second law. What it does forbid is free energy: no device can output more work than the heat and stored energy it consumes. Perpetual motion of the first kind is ledger fraud, and the audit always catches it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · steady-flow energy balance",
+        "tex": "$$Q_{in} = W_{out} + Q_{out}$$",
+        "note": "Heat released by fuel equals useful work plus rejected waste heat; nothing is created or destroyed, only converted."
+      },
+      "figure": { "caption": "Energy-flow Sankey diagram for an engine: fuel heat splitting into shaft work and exhaust plus radiator waste heat." },
+      "example": {
+        "title": "Car engine bookkeeping",
+        "problem": "An engine burns fuel releasing $5000$ J of heat, delivers $1500$ J of shaft work, and rejects $3500$ J through cooling. Verify the first law and find the thermal efficiency.",
+        "steps": [
+          "Check the balance: $1500 + 3500 = 5000$ J, matching the fuel heat exactly.",
+          "Efficiency is useful output over input: $\\eta = 1500/5000 = 0.30$.",
+          "The missing $70$ percent is not lost energy but waste heat the cycle must reject."
+        ],
+        "result": "Balance holds; efficiency $\\eta = 30\\%$."
+      },
+      "checks": [
+        { "question": "An engine takes 5000 J of heat and delivers 1500 J of work. What is its efficiency in percent?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "What kind of machine does the first law forbid: one making energy from nothing?", "answer": ["perpetual motion", "perpetual"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: engine heat split",
+        "description": "Move heat between the hot and cold reservoirs and watch work output follow the energy balance.",
+        "config": { "mode": "pv" },
+        "sliders": [
+          { "key": "Th", "label": "Hot temperature", "min": 300, "max": 800, "step": 10, "value": 600, "unit": "K" },
+          { "key": "Tc", "label": "Cold temperature", "min": 200, "max": 400, "step": 10, "value": 300, "unit": "K" }
         ]
       }
     }

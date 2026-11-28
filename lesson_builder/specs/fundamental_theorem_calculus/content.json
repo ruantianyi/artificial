@@ -1,218 +1,480 @@
 {
   "slug": "fundamental_theorem_calculus",
   "title": "Fundamental Theorem of Calculus",
-  "subtitle": "Trace area under a curve from rough rectangles to exact antiderivatives, and master both parts of the theorem that ties differentiation and integration together.",
-  "heroLead": "The Heart of",
-  "overview": "The Fundamental Theorem of Calculus links two big ideas: integrals that accumulate area and derivatives that measure rate. This lesson builds Riemann sums, definite integrals, and accumulation functions, proves both parts of the theorem, and applies them to motion, total change, and average value with worked examples.",
+  "subtitle": "Connect accumulation to area, antidifferentiate fluently, and evaluate definite integrals with both parts of the FTC.",
+  "heroLead": "The Link Between",
+  "overview": "From rectangles under curves to the theorem joining rates and totals, this lesson builds integration step by step. You will estimate area with Riemann sums, reverse every derivative, wield accumulation functions, and apply both parts of the Fundamental Theorem.",
   "sim": {
     "type": "graph",
-    "title": "Area Lab: Riemann Sums Becoming Integrals",
-    "description": "Change the curve coefficients and drag the upper limit to watch rectangles merge into exact shaded area.",
-    "config": { "mode": "integral" },
+    "title": "Accumulation Explorer: area grows with x",
+    "description": "Move the right endpoint and the curve coefficients to watch accumulated area build up live.",
+    "config": {
+      "mode": "integral"
+    },
     "sliders": [
-      { "key": "a", "label": "Quadratic coefficient (a)", "min": 0, "max": 2, "step": 0.1, "value": 1, "unit": "coeff" },
-      { "key": "b", "label": "Linear coefficient (b)", "min": -2, "max": 2, "step": 0.5, "value": 0, "unit": "coeff" },
-      { "key": "x0", "label": "Upper limit (x0)", "min": 1, "max": 5, "step": 0.5, "value": 3, "unit": "units" }
+      {
+        "key": "a",
+        "label": "Curve bend",
+        "min": -2,
+        "max": 2,
+        "step": 0.1,
+        "value": 1,
+        "unit": ""
+      },
+      {
+        "key": "b",
+        "label": "Curve tilt",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "value": 0,
+        "unit": ""
+      },
+      {
+        "key": "x0",
+        "label": "Right end",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "value": 3,
+        "unit": ""
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Area Under a Curve: From Rectangles to Riemann Sums",
+      "title": "Area Under a Curve",
       "paragraphs": [
-        "Finding the area under a curve is one of the oldest problems in mathematics. When the region has straight edges we use simple geometry, but a curved boundary such as a parabola or a velocity graph defeats those formulas. The strategy is approximation: slice the region into thin vertical strips, treat each strip as a rectangle, and add their areas. Rectangles that stay below the curve underestimate the area, while rectangles that poke above it overestimate, so the true area is trapped between the two totals.",
-        "A <strong>Riemann sum</strong> makes this idea precise. Divide the interval $[a, b]$ into $n$ subintervals of width $\\Delta x = (b-a)/n$, pick a sample point $x_i^*$ in each strip, and form the sum $\\sum f(x_i^*)\\,\\Delta x$. Choosing left endpoints, right endpoints, or midpoints gives different approximations, and the $\\Delta x$ factor converts each height into a strip area. As $n$ grows the strips get thinner, the rectangles hug the curve more closely, and the over and under estimates squeeze toward the same number.",
-        "The exact area is the limit of these sums as $n$ approaches infinity. This limit exists whenever $f$ is continuous on $[a, b]$, which covers nearly every curve in physics and engineering, from projectile paths to pressure curves. The same construction measures any accumulated quantity: if $v(t)$ is velocity in meters per second, each term $v(t_i^*)\\,\\Delta t$ is a small distance in meters, and the limit is the total displacement. Area under a rate graph always has the units of rate times input."
+        "The area trapped between a nonnegative curve and the x-axis measures something real: distance from velocity, total rainfall from a rate graph, or charge from a current curve. Geometry answers for straight lines, since triangles and trapezoids have exact formulas. Curves demand a new idea, because no elementary shape matches a bent boundary exactly.",
+        "The strategy is approximation by rectangles: slice the interval into strips, build a rectangle on each strip, and add the areas. Taller strips overshoot dips while shorter ones undershoot humps, yet thinner slices always shrink the total error. With enough strips the sum lands as close to the true area as patience allows.",
+        "Whether rectangles sit above or below the curve decides if an estimate is high or low, a fact sketches reveal instantly. Left endpoints overestimate falling graphs and underestimate rising ones; right endpoints do the reverse. Recognizing the bias direction turns a raw number into a trustworthy bound."
       ],
       "formula": {
-        "heading": "KEY RELATION · Riemann sum and the exact area",
-        "tex": "$$\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty}\\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x,\\qquad \\Delta x = \\frac{b-a}{n}$$",
-        "note": "$n$ is the number of strips, $\\Delta x$ the width of each strip, $x_i^*$ the sample point in strip $i$, and the limit gives the exact area when $f$ is continuous on $[a,b]$."
+        "heading": "KEY RELATION - rectangle estimate",
+        "tex": "$$\\text{Area} \\approx \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x, \\quad \\Delta x = \\frac{b-a}{n}$$",
+        "note": "n is the strip count, delta-x the strip width on [a,b], and f of x-sub-i-star the sampled height in each strip."
       },
-      "figure": { "caption": "Right-endpoint rectangles with n = 4 under v(t) = 2t + 1 from t = 0 to t = 4 s, giving 24 m against the exact trapezoidal area of 20 m." },
+      "figure": {
+        "caption": "Rectangles under a rising curve with left endpoints too short and right endpoints too tall."
+      },
       "example": {
-        "title": "Right-endpoint estimate of a distance",
-        "problem": "A cyclist's velocity is $v(t) = 2t + 1$ in meters per second for $0 \\le t \\le 4$ seconds. Estimate the distance traveled using a right-endpoint Riemann sum with $n = 4$ subintervals, then compare with the exact area.",
+        "title": "Two strips under x squared",
+        "problem": "Estimate the area under $f(x) = x^2$ from $0$ to $2$ with $n = 2$ right endpoints.",
         "steps": [
-          "Width: $\\Delta t = (4-0)/4 = 1\\,\\text{s}$, with right endpoints $t = 1, 2, 3, 4\\,\\text{s}$.",
-          "Heights: $v(1) = 3$, $v(2) = 5$, $v(3) = 7$, $v(4) = 9$, all in $\\text{m/s}$.",
-          "Sum: $(3 + 5 + 7 + 9)(1) = 24$, so the estimate is $24\\,\\text{m}$.",
-          "Exact area is the trapezoid $(1 + 9)/2 \\times 4 = 20\\,\\text{m}$, so the right-endpoint sum overestimates by $4\\,\\text{m}$."
+          "Width: $\\Delta x = (2 - 0)/2 = 1$, with right endpoints $x = 1, 2$.",
+          "Heights: $f(1) = 1$ and $f(2) = 4$.",
+          "Sum: $(1 + 4)(1) = 5$, an overestimate since $x^2$ rises."
         ],
-        "result": "$24\\,\\text{m}$ estimated versus $20\\,\\text{m}$ exact."
+        "result": "Estimate $5$ square units (true area $8/3 \\approx 2.67$)."
       },
       "checks": [
-        { "question": "Using right endpoints with $n = 2$ subintervals, estimate $\\int_0^2 x\\,dx$. What is the estimate?", "answer": 3.0, "placeholder": "Enter a number" },
-        { "question": "As the number of subintervals grows, does the Riemann sum approximation get better or worse?", "answer": ["better"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Four strips cover [0,8]. What is delta-x?",
+          "answer": 2,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What shape tiles the interval to estimate curved area?",
+          "answer": [
+            "rectangle",
+            "rectangles"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "The Definite Integral and Signed Area",
+      "title": "Riemann Sums",
       "paragraphs": [
-        "The <strong>definite integral</strong> $\\int_a^b f(x)\\,dx$ is the exact signed area between the graph of $f$ and the $x$-axis from $a$ to $b$. The word signed is important: regions above the axis count as positive area, while regions below the axis count as negative area, so the integral reports the net balance. A velocity graph that dips below zero, for example, describes motion backward, and its negative area subtracts from the forward distance automatically.",
-        "Integrals obey simple combination rules that make calculations easier. A constant factor can be pulled outside the integral, the integral of a sum is the sum of the integrals, and splitting the interval at any point $p$ between $a$ and $b$ gives $\\int_a^b f = \\int_a^p f + \\int_p^b f$. Reversing the limits flips the sign, so $\\int_b^a f = -\\int_a^b f$. These rules hold for every integrable function and are used constantly when breaking a hard integral into easy pieces.",
-        "Some definite integrals need no calculus at all because their regions are familiar shapes. The integral of a constant is a rectangle, the integral of a straight line through the origin is a triangle, and $\\int_{-r}^{r} \\sqrt{r^2-x^2}\\,dx$ is half the area of a circle of radius $r$. Reading an integral as geometry is a fast way to check symbolic answers: if the antiderivative machinery claims that $\\int_0^4 3t\\,dt$ is $400\\,\\text{L}$, a quick triangle sketch shows the true value is $24\\,\\text{L}$."
+        "A <strong>Riemann sum</strong> formalizes rectangle estimates: $\\sum f(x_i^*)\\Delta x$ over $n$ strips of width $(b-a)/n$. Choosing left endpoints, right endpoints, or midpoints only changes where inside each strip the height is sampled. Midpoints usually win for smooth curves because overshoots and undershoots partly cancel inside every strip. Upper sums sample each peak while lower sums sample each valley, bracketing truth.",
+        "The <strong>definite integral</strong> is the limit of these sums as $n$ approaches infinity, written $\\int_a^b f(x)\\,dx$. When $f$ stays nonnegative the integral equals the exact area; when $f$ dips below the axis, those regions subtract. The limit exists for every continuous function, which covers nearly every model in this course.",
+        "Integral notation packs five pieces of meaning: the integrand $f(x)$, the variable $x$, the bounds $a$ and $b$, the operation of summation, and the limiting process. Reading $\\int_1^3 x^2\\,dx$ as accumulate $x^2$ from $1$ to $3$ keeps the symbols tied to their job. Every evaluation rule ahead computes exactly this limit faster. Veterans annotate each symbol aloud until the sentence reads like plain English."
       ],
       "formula": {
-        "heading": "KEY RELATION · Linearity and interval additivity",
-        "tex": "$$\\int_a^b [c\\,f(x) + g(x)]\\,dx = c\\int_a^b f(x)\\,dx + \\int_a^b g(x)\\,dx,\\qquad \\int_a^b f = \\int_a^p f + \\int_p^b f$$",
-        "note": "$c$ is any constant, $f$ and $g$ are integrable on $[a,b]$, and $p$ is any point between $a$ and $b$."
+        "heading": "KEY RELATION - definite integral as a limit",
+        "tex": "$$\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x$$",
+        "note": "a and b are the bounds, n the strip count growing without bound, and dx the limiting form of the strip width."
       },
-      "figure": { "caption": "Signed area for f(x) = x - 2 on [0, 4]: a negative triangle of -2 below the axis and a positive triangle of +2 above it, beside the flow triangle with base 4 min and height 12 L/min totaling 24 L." },
+      "figure": {
+        "caption": "Left, right, and midpoint Riemann sums on one curve with errors shrinking as n grows."
+      },
       "example": {
-        "title": "Flow into a tank, read as a triangle",
-        "problem": "Water flows into a tank at rate $r(t) = 3t$ liters per minute for $0 \\le t \\le 4$ minutes. Find the total volume that enters the tank.",
+        "title": "Midpoint beats endpoints",
+        "problem": "Estimate $\\int_0^2 x^2\\,dx$ with $n = 2$ midpoints and compare with the exact $8/3$.",
         "steps": [
-          "Total volume is the definite integral $V = \\int_0^4 3t\\,dt$.",
-          "The graph is a straight line from $(0, 0)$ to $(4, 12)$, so the region is a triangle with base $4\\,\\text{min}$ and height $12\\,\\text{L/min}$.",
-          "Area: $V = \\frac{1}{2}(4)(12) = 24$."
+          "Width $\\Delta x = 1$; midpoints are $x = 0.5$ and $x = 1.5$.",
+          "Heights: $0.25$ and $2.25$, summing to $2.50$.",
+          "Error $|2.67 - 2.50| = 0.17$, far better than the right-endpoint $5$."
         ],
-        "result": "$V = 24\\,\\text{L}$."
+        "result": "Midpoint estimate $2.50$ against true $2.67$."
       },
       "checks": [
-        { "question": "What is $\\int_1^6 2\\,dx$?", "answer": 10.0, "placeholder": "Enter a number" },
-        { "question": "Area below the x-axis contributes positive or negative signed area?", "answer": ["negative"], "placeholder": "Enter a keyword" }
+        {
+          "question": "Midpoints 0.5 and 1.5 with heights 0.25 and 2.25 and width 1 give what sum?",
+          "answer": 2.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What sum with sampled heights and delta-x defines the integral limit?",
+          "answer": [
+            "riemann sum",
+            "riemann"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: coefficients versus accumulated area",
-        "description": "Change the curve coefficients and the upper limit to watch the shaded area under the curve grow.",
-        "config": { "mode": "integral" },
+        "title": "Mini Experiment: more strips, less error",
+        "description": "Raise the strip count and watch the rectangles hug the curve tighter.",
+        "config": {
+          "mode": "integral"
+        },
         "sliders": [
-          { "key": "a", "label": "Quadratic coefficient (a)", "min": 0, "max": 2, "step": 0.1, "value": 1, "unit": "coeff" },
-          { "key": "x0", "label": "Upper limit (x0)", "min": 1, "max": 5, "step": 0.5, "value": 3, "unit": "units" }
+          {
+            "key": "a",
+            "label": "Curve bend",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "x0",
+            "label": "Strip count",
+            "min": 2,
+            "max": 20,
+            "step": 1,
+            "value": 4,
+            "unit": ""
+          }
         ]
       }
     },
     {
-      "title": "Accumulation Functions: Running Totals",
+      "title": "Antiderivatives and Indefinite Integrals",
       "paragraphs": [
-        "An <strong>accumulation function</strong> turns the definite integral into a function of its upper limit: $A(x) = \\int_a^x f(t)\\,dt$. Think of $a$ as the starting line and $x$ as a slider; as $x$ moves right, the integral sweeps up more area, and $A(x)$ reports the running total. If $f$ is a flow rate in liters per minute, then $A(x)$ is the total volume in liters that has arrived by time $x$.",
-        "Two facts follow immediately from the definition. First, $A(a) = 0$, because an integral from a point to itself has zero width and therefore zero area. Second, $A$ rises exactly where $f$ is positive and falls exactly where $f$ is negative, since each new slice $f(x)\\,dx$ adds or subtracts area. A velocity graph that crosses zero thus produces an accumulation that climbs, peaks at the crossing, and then declines, matching a trip out and back.",
-        "The steepness of $A$ also reveals $f$: where $f$ is large, each step of $x$ piles on lots of area and $A$ climbs steeply, while where $f$ is near zero the graph of $A$ goes nearly flat. In other words, the rate at which accumulation grows at $x$ is precisely the value $f(x)$. This observation is the Fundamental Theorem in disguise: the derivative of the accumulation function is the original function, or $A'(x) = f(x)$."
+        "An <strong>antiderivative</strong> reverses differentiation: $F$ qualifies when $F'(x) = f(x)$ everywhere on an interval. Since derivatives kill constants, every antiderivative comes with a $+ C$ tail: if $x^3$ works for $3x^2$, so does $x^3 + 5$ and $x^3 - 100$. The <strong>indefinite integral</strong> $\\int f(x)\\,dx$ denotes the whole family at once. Physicists meet this daily, since every velocity formula hides a family of position curves differing by starting point.",
+        "The power rule runs backward as $\\int x^n\\,dx = x^{n+1}/(n+1) + C$ for $n \\ne -1$, turning each polynomial term into a one-step job. Exponentials, sines, and cosines reverse just as cleanly: $e^x$ reproduces itself, $\\sin x$ comes from $-\\cos x$, and $\\cos x$ from $\\sin x$. One reversed rule per derivative rule rebuilds the entire toolkit. A fast self-test is integrating three x squared to x cubed mentally and differentiating back in seconds.",
+        "Checking is free: differentiate the answer and confirm the integrand returns. The lone exception $n = -1$ gives $\\int x^{-1}\\,dx = \\ln|x| + C$, the logarithm whose derivative is $1/x$. Forgetting $+ C$ is the signature error, since it silently drops infinitely many otherwise valid antiderivatives. Engineers who skip the check risk shipping a bridge load computed from a dropped constant term."
       ],
       "formula": {
-        "heading": "KEY RELATION · The accumulation function",
-        "tex": "$$A(x) = \\int_a^x f(t)\\,dt,\\qquad A(a) = 0$$",
-        "note": "$a$ is the fixed starting point, $t$ is the dummy variable of integration, and $A(x)$ is the net accumulated area from $a$ up to the moving limit $x$."
+        "heading": "KEY RELATION - reverse power rule",
+        "tex": "$$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C, \\quad n \\ne -1$$",
+        "note": "n is any constant exponent except negative one, and C is the arbitrary constant covering every vertical shift."
       },
-      "figure": { "caption": "An accumulation function for v(t) = 10 - 2t: the velocity line falls while its running total s(x) = 10x - x^2 climbs from s(0) = 0 to s(3) = 21 m." },
+      "figure": {
+        "caption": "A family of antiderivatives as vertically shifted copies with one highlighted curve through a given point."
+      },
       "example": {
-        "title": "Distance as a running total",
-        "problem": "A car moves with velocity $v(t) = 10 - 2t$ meters per second for $0 \\le t \\le 5$ seconds. Write its accumulation function $s(x) = \\int_0^x v(t)\\,dt$ and find how far it has traveled by $x = 3\\,\\text{s}$.",
+        "title": "Reversing a polynomial",
+        "problem": "Evaluate $\\int (3x^2 + 4x)\\,dx$.",
         "steps": [
-          "Integrate term by term: $s(x) = \\int_0^x (10 - 2t)\\,dt = 10x - x^2$, in meters.",
-          "Check the start: $s(0) = 0$, as every accumulation function must satisfy.",
-          "Substitute $x = 3$: $s(3) = 10(3) - 3^2 = 30 - 9 = 21$."
+          "Reverse each term: $3x^3/3 + 4x^2/2 + C$.",
+          "Simplify coefficients: $x^3 + 2x^2 + C$.",
+          "Check: $d/dx[x^3 + 2x^2 + C] = 3x^2 + 4x$."
         ],
-        "result": "$s(3) = 21\\,\\text{m}$."
+        "result": "$x^3 + 2x^2 + C$."
       },
       "checks": [
-        { "question": "If $A(x) = \\int_0^x 3t\\,dt$, what is $A(4)$?", "answer": 24.0, "placeholder": "Enter a number" },
-        { "question": "Where f is negative, does its accumulation function increase or decrease?", "answer": ["decrease", "decreases"], "placeholder": "Enter a keyword" }
+        {
+          "question": "What is the integral of 2x dx, evaluated at x=3 ignoring +C (that is, x^2 at 3)?",
+          "answer": 9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What constant tail completes every indefinite integral?",
+          "answer": [
+            "c",
+            "+c",
+            "constant"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Part 1: Differentiating an Accumulation",
+      "title": "Accumulation Functions",
       "paragraphs": [
-        "The first part of the <strong>Fundamental Theorem of Calculus</strong> states that differentiation undoes accumulation: if $f$ is continuous on $[a, b]$, then $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$ for every $x$ in the interval. The derivative asks how fast the running total grows, and the answer is simply the current height of the graph. No matter how complicated $f$ looks, its accumulation function is always an antiderivative of $f$.",
-        "The reason is visible in a thin slice. Extending the limit from $x$ to $x + h$ adds a sliver of area roughly $f(x)$ tall and $h$ wide, so $A(x+h) - A(x)$ is approximately $f(x)\\,h$. Dividing by $h$ gives the difference quotient $f(x)$, and as $h$ shrinks to zero the approximation becomes exact because continuity keeps $f$ nearly constant across the sliver. This is why the theorem demands a continuous $f$: a jump in height would break the thin-slice estimate.",
-        "When the upper limit is itself a function, the chain rule joins in: $\\frac{d}{dx}\\int_a^{g(x)} f(t)\\,dt = f(g(x))\\,g'(x)$. The accumulation still grows at the height of $f$, but now that height is sampled at $u = g(x)$, and the limit itself moves at speed $g'(x)$. Forgetting the $g'(x)$ factor is the most common error in this chapter, so always ask where the $x$ sits: inside the integrand it integrates normally, but on the limit it triggers the chain rule."
+        "An <strong>accumulation function</strong> $A(x) = \\int_a^x f(t)\\,dt$ reports the running total of $f$ from a fixed start $a$ to a moving finish $x$. As $x$ marches right, each new sliver $f(x)\\Delta x$ joins the total, so the graph of $A$ climbs exactly where $f$ is positive and falls where $f$ is negative. The total is a living quantity with its own shape.",
+        "The dummy variable $t$ inside the integral keeps the roles straight: $t$ sweeps across completed territory while $x$ marks the moving frontier. Confusing the two is the classic reading error, since $x$ also appears as the upper bound. Renaming the sweep variable changes nothing, which is precisely why it is called dummy.",
+        "Accumulation previews the great surprise ahead: the rate at which the total grows is just the original function, $A'(x) = f(x)$. A velocity graph accumulates into position, and differentiating position returns velocity. This mirror relationship is the celebrated Fundamental Theorem waiting to be stated in the next chapter."
       ],
       "formula": {
-        "heading": "KEY RELATION · FTC Part 1 and the chain-rule form",
-        "tex": "$$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x),\\qquad \\frac{d}{dx}\\int_a^{g(x)} f(t)\\,dt = f(g(x))\\,g'(x)$$",
-        "note": "$f$ must be continuous near $x$, $a$ is any constant starting point, and $g$ must be differentiable in the second form."
+        "heading": "KEY RELATION - accumulation function",
+        "tex": "$$A(x) = \\int_a^x f(t)\\,dt$$",
+        "note": "a is the fixed start, x the moving endpoint, and t the sweep variable covering ground already accumulated."
       },
-      "figure": { "caption": "A thin slice of width h under f(x) = 0.5x^2 + 1 near x = 2: the slice area is about f(2) times h = 3h, so the ratio tends to f(2) = 3 as h shrinks." },
+      "figure": {
+        "caption": "A rate curve with shaded accumulated region growing as the frontier x slides rightward."
+      },
       "example": {
-        "title": "Current from an accumulated charge",
-        "problem": "The charge stored in a device is $Q(T) = \\int_0^{T^2} 5t\\,dt$ coulombs, where $T$ is time in seconds. Find the current $I = dQ/dT$ as a function of $T$, and evaluate it at $T = 2\\,\\text{s}$.",
+        "title": "Running total of 2t",
+        "problem": "Let $A(x) = \\int_0^x 2t\\,dt$. Find a formula for $A(x)$ and its derivative.",
         "steps": [
-          "Apply FTC Part 1 with the chain rule: $dQ/dT = 5(T^2)\\,\\frac{d}{dT}(T^2)$.",
-          "Since $\\frac{d}{dT}(T^2) = 2T$, the current is $I(T) = 5T^2(2T) = 10T^3$ amperes.",
-          "At $T = 2$: $I = 10(2)^3 = 10(8) = 80$."
+          "Antidifferentiate: $2t$ reverses to $t^2$, so $A(x) = x^2 - 0^2 = x^2$.",
+          "Differentiate the total: $A'(x) = 2x$.",
+          "The derivative $2x$ matches the integrand with $t$ swapped for $x$."
         ],
-        "result": "$I(2) = 80\\,\\text{A}$."
+        "result": "$A(x) = x^2$ and $A'(x) = 2x$."
       },
       "checks": [
-        { "question": "If $h(x) = \\int_0^x (t^2 + 1)\\,dt$, what is $h'(3)$?", "answer": 10.0, "placeholder": "Enter a number" },
-        { "question": "FTC Part 1 says differentiation undoes which operation: integration or multiplication?", "answer": ["integration"], "placeholder": "Enter a keyword" }
+        {
+          "question": "A(x) is the integral from 0 to x of 3t dt. What is A(2)?",
+          "answer": 6,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What variable sweeps inside the integral while x marks the frontier: one letter?",
+          "answer": [
+            "t"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: slope of the accumulation curve",
-        "description": "Move the sample point along the accumulation curve to see its tangent slope equal the height of the original curve.",
-        "config": { "mode": "derivative" },
+        "title": "Mini Experiment: sweep the frontier",
+        "description": "Drag the frontier rightward and watch the shaded total grow or shrink with the sign.",
+        "config": {
+          "mode": "integral"
+        },
         "sliders": [
-          { "key": "a", "label": "Curve coefficient (a)", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "coeff" },
-          { "key": "x0", "label": "Sample point (x0)", "min": 0, "max": 4, "step": 0.25, "value": 2, "unit": "units" }
+          {
+            "key": "x0",
+            "label": "Frontier",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": ""
+          },
+          {
+            "key": "a",
+            "label": "Curve bend",
+            "min": -2,
+            "max": 2,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          }
         ]
       }
     },
     {
-      "title": "Part 2: Antiderivatives and the Evaluation Theorem",
+      "title": "FTC Part 1",
       "paragraphs": [
-        "An <strong>antiderivative</strong> of $f$ is any function $F$ with $F'(x) = f(x)$. Antiderivatives always come in families: if $F$ works, then so does $F + C$ for any constant $C$, because constants vanish under differentiation. Conversely, two antiderivatives of the same continuous function can only differ by a constant, since a function whose derivative is zero everywhere must be flat. Finding antiderivatives reverses every differentiation rule you already know.",
-        "The second part of the theorem, the <strong>evaluation theorem</strong>, turns area problems into algebra: $\\int_a^b f(x)\\,dx = F(b) - F(a)$, where $F$ is any antiderivative of $f$. Instead of summing infinitely many rectangles, find one antiderivative, evaluate it at the two endpoints, and subtract. The arbitrary constant $+C$ cancels in the subtraction, which is why definite integrals give plain numbers while indefinite integrals carry a $+C$.",
-        "The two parts fit together neatly. Part 1 says the accumulation function $A(x) = \\int_a^x f$ is itself an antiderivative of $f$, and any two antiderivatives differ by a constant, so $A(x) = F(x) + C$. Pinning down $C$ with $A(a) = 0$ gives $C = -F(a)$, and setting $x = b$ yields $\\int_a^b f = F(b) - F(a)$. This argument needs $f$ continuous on $[a, b]$; with a jump or a gap, antiderivatives can behave badly and the subtraction shortcut may fail."
+        "The <strong>Fundamental Theorem Part 1</strong> states that differentiating an accumulation function returns the integrand: $d/dx[\\int_a^x f(t)\\,dt] = f(x)$ for continuous $f$. Integration and differentiation undo each other in this direction, just as squaring undoes the square root. The running total grows at exactly the rate being totaled. Finance analysts use the same logic when a running balance differentiates back into daily cash flow.",
+        "The proof idea fits in one picture: nudging the frontier by $h$ adds a sliver of area about $f(x)h$, so the difference quotient is about $f(x)$, and shrinking $h$ makes about exact. No antiderivative is computed; the theorem works directly from the area picture. Continuity guarantees the sliver height settles onto $f(x)$.",
+        "Part 1 differentiates integrals with moving bounds, a skill the chain rule extends to bounds like $x^2$. For $G(x) = \\int_1^{x^2} \\sin t\\,dt$ the derivative is $\\sin(x^2)$ times $2x$, giving $2x\\sin(x^2)$. Spotting the moving bound and multiplying by its derivative handles every variation reliably without extra formulas. Exams love bounds like three x or sine x, so always multiply by the inner derivative after spotting the moving limit."
       ],
       "formula": {
-        "heading": "KEY RELATION · FTC Part 2, the evaluation theorem",
-        "tex": "$$\\int_a^b f(x)\\,dx = F(b) - F(a),\\qquad \\text{where } F'(x) = f(x)$$",
-        "note": "$F$ is any antiderivative of the continuous function $f$ on $[a,b]$; the $+C$ constants cancel when subtracting."
+        "heading": "KEY RELATION - FTC part 1",
+        "tex": "$$\\frac{d}{dx}\\left[\\int_a^x f(t)\\,dt\\right] = f(x)$$",
+        "note": "f must be continuous near x with fixed start a; the derivative of the running total is the integrand itself."
       },
-      "figure": { "caption": "The evaluation theorem for v(t) = 2t + 3 from t = 1 to t = 3 s: endpoint values F(1) = 4 and F(3) = 18 give F(3) - F(1) = 14 m of shaded area." },
+      "figure": {
+        "caption": "A frontier sliver of width h and height f(x) showing why the total grows at rate f(x)."
+      },
       "example": {
-        "title": "Displacement from a velocity formula",
-        "problem": "A drone climbs with vertical velocity $v(t) = 2t + 3$ meters per second from $t = 1\\,\\text{s}$ to $t = 3\\,\\text{s}$. Find its net gain in altitude.",
+        "title": "Differentiating a total",
+        "problem": "Find $G'(x)$ for $G(x) = \\int_1^{x^2} \\sin t\\,dt$.",
         "steps": [
-          "An antiderivative of $2t + 3$ is $F(t) = t^2 + 3t$.",
-          "Evaluate at the endpoints: $F(3) = 9 + 9 = 18$ and $F(1) = 1 + 3 = 4$.",
-          "Subtract: $18 - 4 = 14$."
+          "Outer FTC 1 step: derivative of the accumulation is $\\sin(x^2)$.",
+          "Chain factor: the bound $x^2$ differentiates to $2x$.",
+          "Multiply: $G'(x) = 2x\\sin(x^2)$."
         ],
-        "result": "$14\\,\\text{m}$ of altitude gained."
+        "result": "$G'(x) = 2x\\sin(x^2)$."
       },
       "checks": [
-        { "question": "What is $\\int_0^2 5x\\,dx$?", "answer": 10.0, "placeholder": "Enter a number" },
-        { "question": "Two antiderivatives of the same function differ by a constant or by a variable?", "answer": ["constant", "a constant"], "placeholder": "Enter a keyword" }
+        {
+          "question": "d/dx of the integral from 1 to x of t^3 dt equals what at x=2?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "FTC part 1 says differentiating accumulation returns which function: one word?",
+          "answer": [
+            "integrand"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ]
     },
     {
-      "title": "Net Change, Distance, and Average Value",
+      "title": "FTC Part 2: The Evaluation Theorem",
       "paragraphs": [
-        "The <strong>net change theorem</strong> reads FTC Part 2 as a statement about rates: $\\int_a^b F'(x)\\,dx = F(b) - F(a)$. The integral of a rate of change over an interval is the net change of the quantity itself. Integrate a velocity to get displacement, a current to get charge, a growth rate to get population change, or a marginal cost to get total cost; the units always work out to the quantity, never the rate.",
-        "Net change is not the whole story when a rate changes sign. Displacement counts backward motion against forward motion, but an odometer-style total uses speed, the absolute value of velocity: total distance equals $\\int_a^b |v(t)|\\,dt$. To evaluate it, find where $v$ crosses zero, integrate each stretch separately, and add the absolute values. Skipping the split and integrating $v$ directly is the classic trap; symmetric trips out and back give zero displacement but large distance.",
-        "The <strong>average value</strong> of $f$ on $[a, b]$ is $f_{\\text{avg}} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx$. Geometrically it is the height of the rectangle over $[a, b]$ whose area equals the integral, flattening all the bumps of the graph into one level. Average daily power consumption in watts, mean drug concentration in milligrams per liter, and root-mean-square voltage all come from this idea. Multiplying both sides by $(b-a)$ recovers the integral as average times width."
+        "The <strong>Fundamental Theorem Part 2</strong> evaluates definite integrals with one antiderivative: $\\int_a^b f(x)\\,dx = F(b) - F(a)$ where $F' = f$. Millennia of rectangle labor collapse into subtracting two values. For $f(x) = x^2$ on $[1, 3]$ the antiderivative $x^3/3$ gives $9 - 1/3 = 26/3$, exact in one line. Astronomers summing a varying thrust curve over a burn window rely on the same subtraction, turning telemetry into exact velocity gained.",
+        "The argument behind the shortcut is that any two accumulation-style totals differ by a constant, and constants cancel in the subtraction $F(b) - F(a)$. Choosing the most convenient antiderivative is therefore always safe. The $+ C$ that haunts indefinite integrals vanishes the moment bounds are applied. Surveyors chaining adjacent parcels exploit this cancellation, since shared boundary values vanish from the grand total.",
+        "Part 2 demands a continuous integrand on the whole closed interval, since gaps break the subtraction logic. The integral $\\int_{-1}^{1} 1/x^2\\,dx$ looks tempting with $F = -1/x$, but the blow-up at zero makes the formula illegal and the true area infinite. Checking continuity first keeps the evaluation honest. When continuity fails, split the interval or abandon the shortcut."
       ],
       "formula": {
-        "heading": "KEY RELATION · Net change and average value",
-        "tex": "$$\\int_a^b F'(x)\\,dx = F(b) - F(a),\\qquad f_{\\text{avg}} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx$$",
-        "note": "$F'$ is the rate of change of $F$ on $[a,b]$, and $f_{\\text{avg}}$ is the height of the equal-area rectangle over the interval."
+        "heading": "KEY RELATION - FTC part 2 evaluation",
+        "tex": "$$\\int_a^b f(x)\\,dx = F(b) - F(a), \\quad F' = f$$",
+        "note": "F is any antiderivative of a function f continuous on [a,b]; different C choices cancel in the subtraction."
       },
-      "figure": { "caption": "Velocity v(t) = 6 - 2t from t = 0 to t = 5 s: forward area 9 m above the axis, backward area 4 m below it, displacement 5 m, and total distance 13 m." },
+      "figure": {
+        "caption": "Area from 1 to 3 under x squared as the difference of antiderivative values F(3) minus F(1)."
+      },
       "example": {
-        "title": "Displacement versus distance",
-        "problem": "A robot moves with velocity $v(t) = 6 - 2t$ meters per second for $0 \\le t \\le 5$ seconds. Find its displacement and its total distance traveled.",
+        "title": "Exact area in one line",
+        "problem": "Evaluate $\\int_1^3 x^2\\,dx$.",
         "steps": [
-          "Displacement: $\\int_0^5 (6-2t)\\,dt = [6t - t^2]_0^5 = 30 - 25 = 5\\,\\text{m}$.",
-          "Velocity hits zero at $t = 3\\,\\text{s}$: forward stretch gives $[6t-t^2]_0^3 = 18 - 9 = 9\\,\\text{m}$.",
-          "Backward stretch: $[6t-t^2]_3^5 = 5 - 9 = -4\\,\\text{m}$, a retreat of $4\\,\\text{m}$.",
-          "Total distance: $9 + 4 = 13\\,\\text{m}$, while net displacement stays $5\\,\\text{m}$."
+          "Antiderivative: $F(x) = x^3/3$.",
+          "Evaluate: $F(3) = 27/3 = 9$ and $F(1) = 1/3$.",
+          "Subtract: $9 - 1/3 = 26/3$."
         ],
-        "result": "Displacement $5\\,\\text{m}$; total distance $13\\,\\text{m}$."
+        "result": "$26/3 \\approx 8.67$ square units."
       },
       "checks": [
-        { "question": "What is the average value of $f(x) = x^2$ on $[0, 3]$?", "answer": 3.0, "placeholder": "Enter a number" },
-        { "question": "Total distance is the integral of velocity or of speed?", "answer": ["speed"], "placeholder": "Enter a keyword" }
+        {
+          "question": "F(x)=x^3/3. What is F(3)-F(0)?",
+          "answer": 9,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What word names a function F whose derivative equals f: one word?",
+          "answer": [
+            "antiderivative"
+          ],
+          "placeholder": "Enter a keyword"
+        }
       ],
       "miniSim": {
         "type": "graph",
-        "title": "Mini Experiment: rate, net change, and average",
-        "description": "Shift the rate curve and stretch the interval to compare signed area, total area, and average value.",
-        "config": { "mode": "integral" },
+        "title": "Mini Experiment: F(b) minus F(a)",
+        "description": "Slide each bound and watch the antiderivative difference track the shaded area.",
+        "config": {
+          "mode": "integral"
+        },
         "sliders": [
-          { "key": "b", "label": "Vertical shift (b)", "min": -2, "max": 2, "step": 0.5, "value": 1, "unit": "coeff" },
-          { "key": "x0", "label": "Interval end (x0)", "min": 1, "max": 5, "step": 0.5, "value": 4, "unit": "units" }
+          {
+            "key": "a",
+            "label": "Lower bound",
+            "min": 0,
+            "max": 3,
+            "step": 0.5,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "x0",
+            "label": "Upper bound",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "value": 3,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Net Area vs Total Distance",
+      "paragraphs": [
+        "Integrals keep score with signs: area above the axis counts positive while area below counts negative, so $\\int_a^b f$ is the <strong>net signed area</strong>. For $f(x) = x - 2$ on $[0, 4]$ the triangle below from $0$ to $2$ cancels the triangle above from $2$ to $4$, giving net zero. Zero net never means nothing happened, only that gains balanced losses.",
+        "When the physical question wants everything that happened, integrate the absolute value instead: <strong>total distance</strong> is $\\int_a^b |v(t)|\\,dt$ while displacement is $\\int_a^b v(t)\\,dt$. The same $v(t) = t - 2$ trip has displacement $0$ but total distance $4$, two units out plus two back. Splitting the integral at each zero crossing isolates the pieces to add.",
+        "Sketching first decides which computation fits: symmetric humps above and below cancel in net area but double in total. A velocity graph spending $3$ seconds at $4$ m/s then $1$ second at $-4$ m/s gives displacement $8$ m but distance $16$ m. Matching the integral to the question is the entire skill."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - displacement vs distance",
+        "tex": "$$\\text{displacement} = \\int_a^b v\\,dt, \\quad \\text{distance} = \\int_a^b |v|\\,dt$$",
+        "note": "v is signed velocity on [a,b]; absolute value turns every below-axis stretch positive before adding."
+      },
+      "figure": {
+        "caption": "A velocity line crossing zero with canceling signed areas beside doubled-up absolute areas."
+      },
+      "example": {
+        "title": "Out and back",
+        "problem": "For $v(t) = t - 2$ on $[0, 4]$, find displacement and total distance.",
+        "steps": [
+          "Antiderivative $t^2/2 - 2t$ gives $(8 - 8) - 0 = 0$ displacement.",
+          "Zero crossing at $t = 2$ splits the trip into two triangles of area $2$ each.",
+          "Distance adds magnitudes: $2 + 2 = 4$."
+        ],
+        "result": "Displacement $0$ m; total distance $4$ m."
+      },
+      "checks": [
+        {
+          "question": "v=4 for 3 s then v=-4 for 1 s. What is the displacement in meters?",
+          "answer": 8,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What signed quantity can cancel to zero while distance stays positive: one word?",
+          "answer": [
+            "displacement"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Substitution and Applications",
+      "paragraphs": [
+        "<strong>u-substitution</strong> reverses the chain rule: spot an inner function $u = g(x)$, convert $du = g'(x)\\,dx$, and integrate the simpler outer form. For $\\int 2x(x^2+1)^3\\,dx$ the choice $u = x^2 + 1$ gives $du = 2x\\,dx$, collapsing the integral to $\\int u^3\\,du = u^4/4 + C$. The derivative sitting beside the nesting is the signal that substitution will work. Chemistry students meet the pattern in rate laws, where recognizing du inside an integral unlocks otherwise hopeless concentration totals.",
+        "Definite integrals change their bounds with the variable: when $x$ runs $0$ to $2$ under $u = x^2 + 1$, $u$ runs $1$ to $5$, and no return trip to $x$ is needed. Forgetting to convert the bounds while keeping $u$ is the classic substitution error. Either convert bounds and stay in $u$, or back-substitute and use the original bounds.",
+        "The payoff spans every rate-and-total story: populations from growth rates, fuel from consumption rates, and charge from current. A tank filling at $r(t) = 5 + 2t$ liters per minute for $10$ minutes gains $\\int_0^{10}(5+2t)\\,dt = 150$ liters. The Fundamental Theorem turns each flowing rate into a counted stock. Grid operators integrate wind ramps the same way, converting each gusty megawatt curve into stored megawatt-hours."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - substitution rule",
+        "tex": "$$\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du, \\quad u = g(x)$$",
+        "note": "g is the inner function with u as its alias; du absorbs the g-prime factor so the outer form integrates directly."
+      },
+      "figure": {
+        "caption": "Substitution map from x to u with converted bounds beside a tank-filling rate accumulating 150 liters."
+      },
+      "example": {
+        "title": "Power inside out",
+        "problem": "Evaluate $\\int 2x(x^2 + 1)^3\\,dx$ and the tank total $\\int_0^{10}(5 + 2t)\\,dt$.",
+        "steps": [
+          "Set $u = x^2 + 1$, so $du = 2x\\,dx$ and the first integral becomes $\\int u^3\\,du = u^4/4 + C$.",
+          "Back-substitute: $(x^2 + 1)^4/4 + C$; check by differentiating.",
+          "Tank: $[5t + t^2]_0^{10} = 50 + 100 = 150$ liters."
+        ],
+        "result": "$(x^2+1)^4/4 + C$ and a $150$-liter total."
+      },
+      "checks": [
+        {
+          "question": "u-substitution on integral from 0 to 10 of (5+2t) dt gives what total?",
+          "answer": 150,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What rule reverses the chain rule inside integrals: one word?",
+          "answer": [
+            "substitution"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: change variables",
+        "description": "Stretch the inner coefficient and watch the u-interval rescale with the area preserved.",
+        "config": {
+          "mode": "exp"
+        },
+        "sliders": [
+          {
+            "key": "a",
+            "label": "Inner scale",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.1,
+            "value": 1,
+            "unit": ""
+          },
+          {
+            "key": "b",
+            "label": "Outer power",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 3,
+            "unit": ""
+          }
         ]
       }
     }

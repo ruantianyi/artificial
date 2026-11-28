@@ -1,278 +1,482 @@
 {
   "slug": "stellar_structure_fusion",
-  "title": "Stellar Structure & Fusion",
-  "subtitle": "Balance gravity against gas pressure, trace hydrogen through the proton-proton chain, and follow the nuclear reactions that fix a star's luminosity, lifetime and final fate.",
-  "heroLead": "Gravity, Pressure, and Fire",
-  "overview": "Why does a star not collapse, and where does its light come from? This lesson derives hydrostatic equilibrium, follows the proton-proton chain, explains the main sequence and the mass-luminosity relation, and traces nucleosynthesis from helium to iron and the endpoints of stellar evolution.",
+  "title": "Stellar Structure and Fusion",
+  "subtitle": "Balance gravity against pressure and follow hydrogen fusion from the proton chain to the heavy elements stars forge.",
+  "heroLead": "The Fire Inside",
+  "overview": "From hydrostatic balance to the CNO cycle and the mass-luminosity relation, this lesson builds stars layer by layer. You will weigh cores, time stellar lives, and trace nucleosynthesis to the iron end of the road.",
   "sim": {
     "type": "gas",
-    "title": "Gas Lab: The Microscopic Origin of Pressure",
-    "description": "Heat the gas, change the volume or add molecules, then watch the molecular speeds and the wall pressure respond, the same physics that supports a stellar core.",
-    "config": { "mode": "kinetic" },
+    "title": "Stellar Core Lab: Pressure vs Gravity",
+    "description": "Heat the gas and change the particle count, then watch pressure fight gravity as in a stellar core.",
+    "config": {
+      "mode": "kinetic"
+    },
     "sliders": [
-      { "key": "temperature", "label": "Temperature (T)", "min": 200, "max": 2000, "step": 10, "value": 600, "unit": "K" },
-      { "key": "volume", "label": "Volume (V)", "min": 5, "max": 40, "step": 1, "value": 10, "unit": "L" },
-      { "key": "moles", "label": "Amount of gas (n)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "mol" }
+      {
+        "key": "temperature",
+        "label": "Core temp",
+        "min": 100,
+        "max": 3000,
+        "step": 50,
+        "value": 1500,
+        "unit": "K"
+      },
+      {
+        "key": "particles",
+        "label": "Particles",
+        "min": 20,
+        "max": 400,
+        "step": 10,
+        "value": 120,
+        "unit": ""
+      },
+      {
+        "key": "volume",
+        "label": "Core volume",
+        "min": 1,
+        "max": 20,
+        "step": 0.5,
+        "value": 10,
+        "unit": "L"
+      }
     ]
   },
   "chapters": [
     {
-      "title": "Hydrostatic Equilibrium: Gravity Against Pressure",
+      "title": "What Holds Up a Star",
       "paragraphs": [
-        "<strong>Hydrostatic equilibrium</strong> is the balance that holds a star together: at every radius the outward push of gas pressure matches the inward pull of gravity. Astronomers describe it with a thin spherical shell, comparing the pressure difference across its faces with the weight of the gas inside. When the two balance, the shell neither rises nor sinks, and the star keeps a nearly constant size for millions of years.",
-        "The condition is local, not global. Each mass shell of thickness $dr$ obeys $dP/dr = -\\rho g(r)$: pressure must fall outward exactly fast enough to carry the weight of the layers above. Deep in the core, where density and gravity are largest, the pressure gradient is steepest; near the photosphere both pressure and its gradient are almost negligible. A star's whole interior follows from this one equation together with the equation of state.",
-        "If the balance were perfect forever, the star would never change. In practice it is self-correcting: a small compression raises density and temperature, which raises pressure and pushes back. This negative feedback gives main-sequence stars their stability. <strong>Thermal pressure</strong> from hot gas and radiation supports ordinary stars, while <strong>degeneracy pressure</strong>, which barely depends on temperature, takes over in white dwarfs and neutron stars."
+        "A star is a continuous tug-of-war: gravity pulls every layer inward while gas pressure pushes outward, and the two forces balance at every depth in a condition called <strong>hydrostatic equilibrium</strong>. Imagine the weight of all the layers above squeezing a thin shell; the pressure below that shell must exceed the pressure above by exactly the shell weight. This differential balance, $dP/dr = -\\rho g$, holds from the photosphere down to the center and fixes how pressure and density rise inward.",
+        "Because the weight grows with depth, the core of the Sun endures pressures near $2.5 \\times 10^{16}$ pascals, about two hundred billion atmospheres, with densities around $150\\,\\text{g/cm}^3$. These crushing conditions are not assumed; they follow from integrating the equilibrium equation with the observed mass and radius. Any proposed model of the solar interior must satisfy this mechanical balance first, before nuclear physics even enters the picture.",
+        "Hydrostatic balance is stable but responsive: if the core heats up, pressure rises, the star expands slightly, and the expansion cools the core back down, a natural thermostat. Only when a fuel runs out does this regulation fail, letting gravity win a round and compress the core until the next fuel ignites. Every later chapter traces this cycle of balance, exhaustion, contraction, and renewed burning."
       ],
       "formula": {
-        "heading": "KEY RELATION · Hydrostatic equilibrium",
-        "tex": "$$\\frac{dP}{dr} = -\\rho\\, \\frac{G M(r)}{r^2}$$",
-        "note": "Pressure $P$ must fall outward at the rate set by the local density $\\rho$ and the enclosed mass $M(r)$; $G$ is Newton's constant, so each shell is supported by the pressure difference across it."
+        "heading": "KEY RELATION · hydrostatic equilibrium",
+        "tex": "$$\\frac{dP}{dr} = -\\rho(r)\\, g(r) \\quad\\text{with}\\quad g(r) = \\frac{GM(r)}{r^2}$$",
+        "note": "P is pressure, r is radius from the center, rho is local density, g is local gravity, and M(r) is the mass enclosed within r."
       },
       "figure": {
-        "caption": "A spherical mass shell of thickness $dr$ at radius $r$ inside a star: the outward force $P\\,dA$ on its inner face exceeds the force on its outer face by exactly the weight $\\rho g\\,dV$ of the shell, which is the condition for hydrostatic equilibrium."
+        "caption": "Shell balance inside a star with weight pressing down and pressure forces on a thin layer marked."
       },
       "example": {
-        "title": "The pressure gradient in the Sun's core",
-        "problem": "Near the centre of the Sun the density is about $1.5\\times10^{5}\\,\\text{kg/m}^3$. Model the inner region as uniform and use $r = 0.05\\,R_\\odot = 3.48\\times10^{7}\\,\\text{m}$. Estimate $dP/dr$ and the pressure drop across that shell.",
+        "title": "Central pressure estimate",
+        "problem": "Estimate the Sun central pressure with $P_c \\approx GM^2/R^4$, using $M = 2.0 \\times 10^{30}\\,\\text{kg}$, $R = 7.0 \\times 10^8\\,\\text{m}$, $G = 6.67 \\times 10^{-11}$.",
         "steps": [
-          "Enclosed mass: $M(r) = \\tfrac{4}{3}\\pi r^3 \\rho = \\tfrac{4}{3}\\pi (3.48\\times10^{7})^3 (1.5\\times10^{5}) = 2.7\\times10^{28}\\,\\text{kg}$.",
-          "Local gravity: $g = GM(r)/r^2 = (6.674\\times10^{-11})(2.7\\times10^{28})/(3.48\\times10^{7})^2 = 1.5\\times10^{3}\\,\\text{m/s}^2$.",
-          "Pressure gradient: $dP/dr = -\\rho g = -(1.5\\times10^{5})(1.5\\times10^{3}) = -2.3\\times10^{8}\\,\\text{Pa/m}$.",
-          "Pressure drop across the shell: $\\Delta P \\approx (2.3\\times10^{8})(3.5\\times10^{7}) = 8\\times10^{15}\\,\\text{Pa}$."
+          "$M^2 = 4.0 \\times 10^{60}$ and $R^4 = (7.0 \\times 10^8)^4 = 2.4 \\times 10^{35}$.",
+          "$GM^2 = 6.67 \\times 10^{-11} \\times 4.0 \\times 10^{60} = 2.7 \\times 10^{50}$.",
+          "$P_c = 2.7 \\times 10^{50} / 2.4 \\times 10^{35} = 1.1 \\times 10^{15}\\,\\text{Pa}$, within reach of the true value."
         ],
-        "result": "$dP/dr \\approx -2.3\\times10^{8}\\,\\text{Pa/m}$, so the pressure falls by roughly $8\\times10^{15}\\,\\text{Pa}$ over the inner $0.05\\,R_\\odot$."
+        "result": "$P_c \\approx 1.1 \\times 10^{15}\\,\\text{Pa}$."
       },
       "checks": [
         {
-          "question": "In the worked example the enclosed mass is $M(r) = \\tfrac{4}{3}\\pi r^3\\rho$. Using $r = 3.48\\times10^{7}\\,\\text{m}$ and $\\rho = 1.5\\times10^{5}\\,\\text{kg/m}^3$, what is $M(r)$ in units of $10^{28}\\,\\text{kg}$?",
-          "answer": 2.7,
-          "placeholder": "Enter the mass in 10^28 kg"
+          "question": "Core pressure is about 2.5 x 10^16 Pa. What is that power-of-ten exponent?",
+          "answer": 16,
+          "placeholder": "Enter a number"
         },
         {
-          "question": "In hydrostatic equilibrium, what balances the inward pull of gravity?",
-          "answer": ["pressure", "gas pressure", "the pressure gradient", "pressure gradient"],
+          "question": "In hydrostatic equilibrium, what force balances the weight of overlying layers?",
+          "answer": [
+            "pressure",
+            "gas pressure",
+            "pressure gradient"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Nuclear Fusion and the Proton-Proton Chain",
+      "title": "The Core Furnace",
       "paragraphs": [
-        "<strong>Nuclear fusion</strong> is the merging of light nuclei into heavier ones, and it is the energy source of stars. In the Sun's core, four protons combine into one helium-4 nucleus and release $26.7\\,\\text{MeV}$. The net reaction consumes two protons as positrons are emitted and two neutrinos carry away part of the energy, but the mass bookkeeping is simple: about $0.7\\%$ of the original proton mass becomes energy.",
-        "Fusion must overcome the <strong>Coulomb barrier</strong>: two protons repel each other until they are within about a femtometre, where the strong force takes over. At the Sun's central temperature of $1.5\\times10^{7}\\,\\text{K}$, typical thermal energies are only about $1.3\\,\\text{keV}$, far below the barrier height of roughly $1\\,\\text{MeV}$. Quantum tunnelling through the barrier, helped by the high-energy tail of the Maxwell distribution, makes the reaction slow enough that the Sun burns for ten billion years.",
-        "The <strong>proton-proton chain</strong> proceeds in steps. Two protons form deuterium, a positron and a neutrino; the deuteron captures a proton to make helium-3; then two helium-3 nuclei fuse into helium-4 and return two protons. Because the first step depends on the weak interaction, it is the bottleneck, and it sets the modest fusion rate per cubic metre in the solar core."
+        "Pressure alone cannot tell us the temperature; for that we need the <strong>ideal gas law</strong> $P = nkT$ linking pressure to particle number density and temperature. Combined with hydrostatic balance, it predicts core temperatures around fifteen million kelvin for the Sun, hot enough that protons slam together despite their electric repulsion. Quantum tunneling lets a small fraction of these collisions fuse, which is fortunate: without tunneling, stars as we know them could not shine.",
+        "The <strong>virial theorem</strong> adds a deep insight: a self-gravitating ball of gas must heat up when it loses energy, because contraction converts gravitational energy into thermal motion faster than radiation carries it away. This negative heat capacity means young protostars grow hotter as they shrink, climbing toward ignition. Once fusion starts, its energy output replaces contraction heating and the core settles at a steady burning temperature.",
+        "Energy escapes the core slowly, random-walking outward as gamma rays scatter for up to a hundred thousand years before reaching the surface as sunlight. The temperature therefore falls smoothly from fifteen million kelvin at the center to about 5800 kelvin at the photosphere. This gradient drives the outward energy flow that we measure as the stellar luminosity."
       ],
       "formula": {
-        "heading": "KEY RELATION · Energy from the mass defect",
-        "tex": "$$Q = \\left(\\sum m_{\\text{reactants}} - \\sum m_{\\text{products}}\\right)c^2 = 4m_p - m_{\\text{He}} \\approx 26.7\\,\\text{MeV}$$",
-        "note": "The $Q$-value is the rest-mass difference between reactants and products times $c^2$; for the net proton-proton chain four protons yield one $^4$He nucleus."
+        "heading": "KEY RELATION · gas law and core temperature",
+        "tex": "$$P = nkT \\quad\\text{and}\\quad T_c \\sim \\frac{GM m_p}{kR}$$",
+        "note": "P is pressure, n is particle number density, k is Boltzmann constant, T is temperature, Tc the core estimate, Mp the proton mass, M the mass, and R the radius."
       },
       "figure": {
-        "caption": "The proton-proton chain: two protons fuse to deuterium with a positron and a neutrino, deuterium captures a proton to form helium-3, and two helium-3 nuclei combine into helium-4 while returning two protons; the net mass defect appears as $26.7\\,\\text{MeV}$."
+        "caption": "Temperature and pressure profiles falling from the stellar core to the photosphere with key values marked."
       },
       "example": {
-        "title": "Energy released per kilogram of hydrogen",
-        "problem": "The proton-proton chain releases $26.7\\,\\text{MeV}$ for every $^4$He nucleus formed from four protons. How much energy is released per kilogram of hydrogen fused, and what fraction of the rest mass is converted?",
+        "title": "Core temperature estimate",
+        "problem": "Estimate the Sun core temperature with $T_c = GMm_p/(3kR)$ using $M = 2.0 \\times 10^{30}\\,\\text{kg}$, $R = 7.0 \\times 10^8\\,\\text{m}$, $m_p = 1.67 \\times 10^{-27}\\,\\text{kg}$, $k = 1.38 \\times 10^{-23}\\,\\text{J/K}$.",
         "steps": [
-          "Convert the energy per helium nucleus: $Q = (26.7\\,\\text{MeV})(1.602\\times10^{-13}\\,\\text{J/MeV}) = 4.28\\times10^{-12}\\,\\text{J}$.",
-          "One kilogram of hydrogen contains $N = 1000/(1.673\\times10^{-27}) = 5.98\\times10^{26}$ protons, hence $N/4 = 1.49\\times10^{26}$ helium nuclei.",
-          "Energy per kilogram: $E = (1.49\\times10^{26})(4.28\\times10^{-12}) = 6.4\\times10^{14}\\,\\text{J/kg}$.",
-          "The rest energy of one kilogram is $9.0\\times10^{16}\\,\\text{J}$, so the converted fraction is $6.4\\times10^{14}/9.0\\times10^{16} = 0.0071$."
+          "Numerator: $GMm_p = 6.67 \\times 10^{-11} \\times 2.0 \\times 10^{30} \\times 1.67 \\times 10^{-27} = 2.23 \\times 10^{-7}$.",
+          "Denominator: $3kR = 3 \\times 1.38 \\times 10^{-23} \\times 7.0 \\times 10^8 = 2.9 \\times 10^{-14}$.",
+          "$T_c = 2.23 \\times 10^{-7}/2.9 \\times 10^{-14} = 7.7 \\times 10^6\\,\\text{K}$, the right order of magnitude."
         ],
-        "result": "$6.4\\times10^{14}\\,\\text{J}$ per kilogram of hydrogen, a mass-to-energy conversion of about $0.71\\%$."
+        "result": "$T_c \\approx 8 \\times 10^6\\,\\text{K}$."
       },
       "checks": [
         {
-          "question": "Four protons have a total mass of $4.0313\\,\\text{u}$ and one helium-4 nucleus has a mass of $4.0026\\,\\text{u}$. Using $1\\,\\text{u} = 931.5\\,\\text{MeV}/c^2$, what energy is released in MeV?",
-          "answer": 26.7,
-          "placeholder": "Enter the energy in MeV"
+          "question": "Roughly how many million kelvin is the Sun core temperature of 15 million K?",
+          "answer": 15,
+          "placeholder": "Enter a number"
         },
         {
-          "question": "Which fundamental interaction makes the first step of the proton-proton chain so slow?",
-          "answer": ["weak", "weak interaction", "the weak interaction", "weak force", "the weak force"],
+          "question": "The ideal gas law P = nkT links pressure to density and which other quantity?",
+          "answer": [
+            "temperature"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
-        "type": "quantum",
-        "title": "Mini Experiment: Tunnelling the Coulomb Barrier",
-        "description": "Raise the barrier or widen it and watch the transmission probability collapse; lower the particle energy and tunnelling shuts off, which is why fusion needs both heat and quantum mechanics.",
-        "config": { "mode": "tunnel" },
+        "type": "gas",
+        "title": "Mini Experiment: squeeze and heat a gas",
+        "description": "Compress the volume and add particles to watch pressure and temperature climb like a contracting core.",
+        "config": {
+          "mode": "kinetic"
+        },
         "sliders": [
-          { "key": "barrierHeight", "label": "Barrier height (V)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "eV" },
-          { "key": "wellWidth", "label": "Barrier width (a)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "nm" }
+          {
+            "key": "temperature",
+            "label": "Temperature",
+            "min": 100,
+            "max": 2000,
+            "step": 50,
+            "value": 300,
+            "unit": "K"
+          },
+          {
+            "key": "volume",
+            "label": "Volume",
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "value": 10,
+            "unit": "L"
+          }
         ]
       }
     },
     {
-      "title": "The Main Sequence: Mass Sets the Luminosity",
+      "title": "The Proton-Proton Chain",
       "paragraphs": [
-        "<strong>The main sequence</strong> is the band on the Hertzsprung-Russell diagram where stars fuse hydrogen into helium in their cores. A star's position on it is set almost entirely by its mass. More massive stars are hotter, denser at the centre and far more luminous: doubling the mass raises the luminosity by roughly a factor of ten, so mass and luminosity are locked together by a steep power law.",
-        "The observed <strong>mass-luminosity relation</strong> is approximately $L/L_\\odot = (M/M_\\odot)^{3.5}$ for stars between about $0.5$ and $10$ solar masses. The exponent comes from radiative transport: a heavier star must carry a larger energy flux through its interior, and its opacity and temperature structure adjust so that luminosity rises steeply with mass. Below half a solar mass the exponent flattens to about $2.3$.",
-        "Main-sequence structure also changes with mass. The Sun has a radiative core and a convective envelope, while stars above about $1.3\\,M_\\odot$ have convective cores and radiative envelopes. Fusion in the core releases energy that diffuses outward as radiation or is carried by rising convection cells. Because the core's hydrogen supply is finite, the main sequence is a phase of steady burning rather than a permanent state."
+        "In stars like the Sun, hydrogen burns through the <strong>proton-proton chain</strong>, a sequence that fuses four protons into one helium-4 nucleus. The first step joins two protons into deuterium, releasing a positron and a neutrino; later steps build helium-3 and finally helium-4. The net reaction is $4p \\rightarrow {^4He} + 2e^+ + 2\\nu_e$, and the positrons annihilate with electrons to add their energy to the starlight.",
+        "The energy pay-off is fixed by $E = mc^2$: the helium nucleus weighs about 0.7 percent less than the four protons, and that missing mass becomes energy worth $26.7\\,\\text{MeV}$ per helium made. Neutrinos escape instantly, carrying off roughly half an MeV each, so about $25\\,\\text{MeV}$ stays behind to support the star. Every watt of sunlight therefore corresponds to nearly $10^{11}$ kilograms of hydrogen fusing per second across the whole Sun.",
+        "The chain is slow because the first step needs a weak-force conversion of a proton into a neutron, giving a typical proton a ten-billion-year wait before reacting. This bottleneck is why the Sun burns steadily instead of exploding: only a tiny fraction of core protons react at any moment. The slowness of the chain sets the long, stable lifetimes of all Sun-like stars."
       ],
       "formula": {
-        "heading": "KEY RELATION · Mass-luminosity relation",
-        "tex": "$$\\frac{L}{L_\\odot} = \\left(\\frac{M}{M_\\odot}\\right)^{3.5}$$",
-        "note": "Luminosity grows as the 3.5 power of mass for main-sequence stars of roughly $0.5$-$10\\,M_\\odot$; the exponent drops to about $2.3$ below half a solar mass."
+        "heading": "KEY RELATION · proton-proton energy",
+        "tex": "$$4p \\rightarrow {^4He} + 2e^+ + 2\\nu_e, \\quad E = 26.7\\,\\mathrm{MeV}$$",
+        "note": "p is a proton, He-4 the helium nucleus product, e+ positrons, nu_e electron neutrinos, and E the total energy released per helium nucleus formed."
       },
       "figure": {
-        "caption": "The main sequence on the Hertzsprung-Russell diagram: luminosity versus surface temperature for stars from about $0.1$ to $30\\,M_\\odot$, with the Sun at $1\\,L_\\odot$ and $5800\\,\\text{K}$, and arrows showing that higher-mass stars are hotter and far more luminous."
+        "caption": "Flow diagram of the proton-proton chain from protons through deuterium and helium-3 to helium-4 with energy outputs."
       },
       "example": {
-        "title": "Luminosity of a two solar-mass star",
-        "problem": "A main-sequence star has twice the Sun's mass. Using $L/L_\\odot = (M/M_\\odot)^{3.5}$, find its luminosity in solar units.",
+        "title": "Mass turned to energy",
+        "problem": "Four protons mass $4 \\times 1.0073 = 4.0292\\,\\text{u}$ fuse into helium-4 of $4.0026\\,\\text{u}$. Find the fractional mass loss.",
         "steps": [
-          "The mass ratio is $M/M_\\odot = 2.0$.",
-          "Take logarithms: $\\log_{10}(L/L_\\odot) = 3.5\\log_{10}2 = 3.5(0.301) = 1.054$.",
-          "Invert the logarithm: $L/L_\\odot = 10^{1.054} = 11.3$."
+          "Mass difference: $4.0292 - 4.0026 = 0.0266\\,\\text{u}$.",
+          "Fraction: $0.0266/4.0292 = 0.0066$.",
+          "About 0.7 percent of the mass becomes energy."
         ],
-        "result": "$L \\approx 11\\,L_\\odot$, about eleven times the Sun's luminosity."
+        "result": "Fraction $\\approx 0.007$ (0.7 percent)."
       },
       "checks": [
         {
-          "question": "A main-sequence star has $3\\,M_\\odot$. Using $L/L_\\odot = (M/M_\\odot)^{3.5}$, what is its luminosity in solar units, to the nearest whole number?",
-          "answer": 47,
-          "placeholder": "Enter luminosity in L_sun"
+          "question": "How many protons fuse to make one helium-4 nucleus in the pp chain?",
+          "answer": 4,
+          "placeholder": "Enter a number"
         },
         {
-          "question": "For a star of about one solar mass, which region is convective: the core or the envelope?",
-          "answer": ["envelope", "the envelope", "outer envelope", "convective envelope"],
+          "question": "Which instantly-escaping particle carries energy away from the core unseen?",
+          "answer": [
+            "neutrino"
+          ],
           "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "Nucleosynthesis: Forging the Elements",
+      "title": "The CNO Cycle Takes Over",
       "paragraphs": [
-        "<strong>Nucleosynthesis</strong> is the manufacture of elements inside stars. Hydrogen burning makes helium; helium burning through the <strong>triple-alpha process</strong> makes carbon and oxygen; and further stages of carbon, neon, oxygen and silicon burning build up to iron. Each stage needs a higher temperature because the Coulomb barrier grows with nuclear charge, and each releases less energy per nucleon than the one before.",
-        "The <strong>binding energy per nucleon</strong> curve explains the sequence. It rises steeply to a peak near iron-56 and then falls for heavier nuclei, so fusion releases energy only up to iron. Beyond iron, energy must be supplied, and heavy elements form mostly through neutron capture: the slow <strong>s-process</strong> in asymptotic giant branch stars and the rapid <strong>r-process</strong> in neutron-star mergers and core-collapse supernovae.",
-        "Stellar winds, planetary nebulae and supernova explosions return these nuclei to the interstellar medium, where later generations of stars incorporate them. The abundance pattern we observe, including the oxygen in rocks and the iron in blood, records the integrated history of stellar processing. Massive stars die young and enrich the galaxy quickly, while low-mass stars release their products only after billions of years."
+        "Hotter, heavier stars burn hydrogen mainly through the <strong>CNO cycle</strong>, in which carbon, nitrogen, and oxygen nuclei act as catalysts. The carbon captures protons in turn, cycling through nitrogen and oxygen isotopes before releasing a helium nucleus and regenerating the original carbon. Net hydrogen consumed and helium produced match the proton-proton chain exactly, but the path runs far faster at high temperature.",
+        "The cycle rate climbs roughly as $T^{17}$, an astonishingly steep dependence, versus only $T^4$ for the proton-proton chain. This switch happens near 1.3 solar masses: above it the CNO cycle dominates and concentrates burning in a small convective core, while below it the gentler chain fills a broad radiative core. One exponent therefore divides Sun-like stars from the upper main sequence.",
+        "Because CNO burning is so temperature-sensitive, massive stars develop churning convective cores that mix fresh hydrogen into the flame, extending their fuel supply slightly. The cycle also slowly converts most of its catalyst into nitrogen-14, the slowest step, which is why nitrogen is overabundant in processed stellar gas. Reading nitrogen excess in a spectrum is reading the fingerprint of CNO burning."
       ],
       "formula": {
-        "heading": "KEY RELATION · Triple-alpha energy release",
-        "tex": "$$3\\,^{4}\\text{He} \\rightarrow {}^{12}\\text{C} + \\gamma, \\qquad Q = \\left(3m_{\\text{He}} - m_{\\text{C}}\\right)c^2 \\approx 7.3\\,\\text{MeV}$$",
-        "note": "Three helium-4 nuclei fuse into carbon-12; the small mass defect of about $0.0078\\,\\text{u}$ provides the $7.3\\,\\text{MeV}$ released, and the process needs a rare three-body encounter, so it requires about $10^{8}\\,\\text{K}$."
+        "heading": "KEY RELATION · CNO temperature sensitivity",
+        "tex": "$$\\epsilon_{CNO} \\propto \\rho X T^{17} \\quad\\text{vs}\\quad \\epsilon_{pp} \\propto \\rho X^2 T^4$$",
+        "note": "Epsilon is the energy generation rate per kilogram, rho the density, X the hydrogen fraction, and T the core temperature in kelvin."
       },
       "figure": {
-        "caption": "Binding energy per nucleon against mass number: the curve climbs steeply through helium, flattens near $8.8\\,\\text{MeV}$ per nucleon at iron-56, and decreases slowly for heavier nuclei, marking the boundary between energy-releasing fusion and energy-consuming capture."
+        "caption": "CNO catalytic loop diagram with carbon nitrogen and oxygen isotopes cycling back to carbon."
       },
       "example": {
-        "title": "Mass defect in helium burning",
-        "problem": "Three helium-4 nuclei, each of mass $4.0026\\,\\text{u}$, fuse into carbon-12 of mass $12.0000\\,\\text{u}$. Find the mass defect and the energy released, using $1\\,\\text{u} = 931.5\\,\\text{MeV}/c^2$.",
+        "title": "How much faster when hotter",
+        "problem": "Core temperature rises by 10 percent in a CNO-burning star. By what factor does the CNO energy rate grow?",
         "steps": [
-          "Total reactant mass: $3 \\times 4.0026 = 12.0078\\,\\text{u}$.",
-          "Mass defect: $\\Delta m = 12.0078 - 12.0000 = 0.0078\\,\\text{u}$.",
-          "Energy released: $Q = (0.0078)(931.5) = 7.27\\,\\text{MeV}$."
+          "Rate scales as $T^{17}$, so factor $= 1.10^{17}$.",
+          "$\\ln(1.10^{17}) = 17 \\times 0.0953 = 1.62$.",
+          "$e^{1.62} = 5.05 \\approx 5$."
         ],
-        "result": "$\\Delta m = 0.0078\\,\\text{u}$ and $Q \\approx 7.3\\,\\text{MeV}$ per carbon-12 nucleus."
+        "result": "About $5$ times faster."
       },
       "checks": [
         {
-          "question": "In the triple-alpha process, three helium-4 nuclei of $4.0026\\,\\text{u}$ become carbon-12 of $12.0000\\,\\text{u}$. What is the mass defect in $\\text{u}$?",
-          "answer": 0.0078,
-          "placeholder": "Enter the mass defect in u"
+          "question": "Roughly as T to what power does the CNO rate scale: 4, 17, or 40?",
+          "answer": 17,
+          "placeholder": "Enter a number"
         },
         {
-          "question": "Fusion releases energy only for nuclei lighter than which element, where the binding-energy curve peaks?",
-          "answer": ["iron", "fe", "iron-56", "iron 56"],
-          "placeholder": "Enter an element"
+          "question": "Which elements catalyze the CNO cycle: name the first one alphabetically.",
+          "answer": [
+            "carbon"
+          ],
+          "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
-        "type": "collision",
-        "title": "Mini Experiment: Capture or Scatter",
-        "description": "Fire one nucleus at another and vary the restitution: near 1 the nuclei bounce apart as Coulomb scattering, near 0 they stick together in an inelastic capture that leaves an excited, merged nucleus.",
-        "config": { "mode": "collision" },
+        "type": "gas",
+        "title": "Mini Experiment: steeper burning",
+        "description": "Raise the temperature to feel how violently CNO-style burning responds compared with gentle pp burning.",
+        "config": {
+          "mode": "kinetic"
+        },
         "sliders": [
-          { "key": "restitution", "label": "Restitution (e)", "min": 0, "max": 1, "step": 0.05, "value": 0.2, "unit": "" },
-          { "key": "v1", "label": "Approach speed (v₁)", "min": 1, "max": 10, "step": 0.5, "value": 6, "unit": "m/s" }
+          {
+            "key": "temperature",
+            "label": "Core temp",
+            "min": 100,
+            "max": 3000,
+            "step": 50,
+            "value": 1500,
+            "unit": "K"
+          },
+          {
+            "key": "particles",
+            "label": "Particles",
+            "min": 20,
+            "max": 400,
+            "step": 10,
+            "value": 120,
+            "unit": ""
+          }
         ]
       }
     },
     {
-      "title": "Stellar Lifetimes: The Mass Clock",
+      "title": "The Main Sequence and Mass-Luminosity",
       "paragraphs": [
-        "A star's <strong>main-sequence lifetime</strong> is set by how much fuel it has and how fast it spends it. The fuel is proportional to mass, but the luminosity rises as roughly $M^{3.5}$, so the lifetime scales as $M/L \\propto M^{-2.5}$. Massive stars therefore live briefly, while low-mass stars endure for billions of years.",
-        "For the Sun this gives about ten billion years, and the Sun is roughly halfway through its main-sequence life. A $10\\,M_\\odot$ star has ten times the fuel but is more than three thousand times as luminous, so it lasts only a few tens of millions of years. A $0.5\\,M_\\odot$ red dwarf is so dim that it can shine for hundreds of billions of years, longer than the current age of the universe.",
-        "The estimate also depends on the fuel actually available: only about $10\\%$ of a star's hydrogen lies in the core region hot enough to fuse, which is why the scaling is an order-of-magnitude clock. After core hydrogen runs out, a star leaves the main sequence and enters its giant phases. The mass that remains, and how much has been lost to winds, decides whether it ends as a white dwarf, a neutron star or a black hole."
+        "Plot stellar luminosity against surface temperature and most stars fall on one diagonal band, the <strong>main sequence</strong>, which is really a mass sequence in disguise. Position along it is set almost entirely by birth mass: massive blue stars blaze at the top left while dim red dwarfs huddle at the bottom right. The Sun sits mid-band as an unremarkable G-type dwarf, and every star spends about ninety percent of its life somewhere on this line.",
+        "The band shape follows the <strong>mass-luminosity relation</strong> $L \\propto M^{3.5}$: doubling the mass makes a star roughly eleven times brighter. The steepness comes from hotter cores and stronger CNO burning in heavy stars, which force far more energy through the surface. This one relation lets astronomers weigh single stars from their brightness alone, once the distance is known.",
+        "Radius grows gently too, roughly $R \\propto M^{0.8}$, so massive stars are puffier as well as brighter. Together these scalings explain the whole main-sequence band with mass as the single control knob. When hydrogen exhausts in the core, the star leaves the sequence and the mass that placed it there dictates everything that follows."
       ],
       "formula": {
-        "heading": "KEY RELATION · Main-sequence lifetime",
-        "tex": "$$t_{\\text{MS}} \\approx 10^{10}\\,\\text{yr}\\left(\\frac{M}{M_\\odot}\\right)^{-2.5}$$",
-        "note": "This order-of-magnitude estimate follows from $t \\sim M/L$ with $L \\propto M^{3.5}$; it gives about ten billion years for the Sun and is accurate to a factor of a few."
+        "heading": "KEY RELATION · mass-luminosity scaling",
+        "tex": "$$\\frac{L}{L_{\\odot}} \\approx \\left(\\frac{M}{M_{\\odot}}\\right)^{3.5} \\quad\\text{and}\\quad \\frac{R}{R_{\\odot}} \\approx \\left(\\frac{M}{M_{\\odot}}\\right)^{0.8}$$",
+        "note": "L is luminosity, M is mass, R is radius, and the solar symbols mark the Sun reference values for each quantity."
       },
       "figure": {
-        "caption": "Main-sequence lifetime against stellar mass on logarithmic axes: the line $t \\propto M^{-2.5}$ passes through the Sun at $10^{10}\\,\\text{yr}$ and falls to about $3\\times10^{7}\\,\\text{yr}$ at $10\\,M_\\odot$, while a $0.5\\,M_\\odot$ star sits near $6\\times10^{10}\\,\\text{yr}$."
+        "caption": "Hertzsprung-Russell diagram with the main-sequence band, temperature axis reversed, and the Sun marked."
       },
       "example": {
-        "title": "Lifetime of a ten solar-mass star",
-        "problem": "Estimate the main-sequence lifetime of a $10\\,M_\\odot$ star using $t_{\\text{MS}} = 10^{10}\\,(M/M_\\odot)^{-2.5}\\,\\text{yr}$, and compare it with the Sun's lifetime.",
+        "title": "Luminosity of a 2-solar-mass star",
+        "problem": "Use $L \\propto M^{3.5}$ to estimate the luminosity of a $2.0\\,M_{\\odot}$ main-sequence star.",
         "steps": [
-          "The mass factor is $(M/M_\\odot)^{-2.5} = 10^{-2.5} = 3.16\\times10^{-3}$.",
-          "Multiply by the solar calibration: $t = (10^{10})(3.16\\times10^{-3}) = 3.16\\times10^{7}\\,\\text{yr}$.",
-          "Compare with the Sun: $3.16\\times10^{7}/10^{10} = 0.0032$, or about $0.3\\%$."
+          "$L/L_{\\odot} = 2.0^{3.5} = 8 \\times \\sqrt{2}$.",
+          "$\\sqrt{2} = 1.414$, so $L/L_{\\odot} = 8 \\times 1.414 = 11.3$.",
+          "The star shines about eleven times brighter than the Sun."
         ],
-        "result": "$t_{\\text{MS}} \\approx 3.2\\times10^{7}\\,\\text{yr}$, about 32 million years, roughly three hundred times shorter than the Sun's life."
+        "result": "$L \\approx 11\\,L_{\\odot}$."
       },
       "checks": [
         {
-          "question": "Using $t = 10^{10}(M/M_\\odot)^{-2.5}\\,\\text{yr}$, estimate the main-sequence lifetime of a $2\\,M_\\odot$ star in billions of years.",
-          "answer": 1.77,
-          "placeholder": "Enter the lifetime in Gyr"
+          "question": "A star has 2.0 solar masses. Using L = M^3.5, its luminosity is about 11 solar. What exponent was used?",
+          "answer": 3.5,
+          "placeholder": "Enter a number"
         },
         {
-          "question": "Which lives longer on the main sequence: a $10\\,M_\\odot$ star or a $0.5\\,M_\\odot$ star?",
-          "answer": ["0.5", "0.5 solar mass", "the 0.5 solar mass star", "low-mass star", "the low mass star", "0.5 m"],
-          "placeholder": "Enter the mass that lives longer"
+          "question": "What diagonal band holds ninety percent of stars on a luminosity-temperature plot?",
+          "answer": [
+            "main sequence",
+            "main-sequence"
+          ],
+          "placeholder": "Enter a keyword"
         }
       ]
     },
     {
-      "title": "When the Balance Breaks: Endpoints and Supernovae",
+      "title": "Building Heavier Elements",
       "paragraphs": [
-        "When core hydrogen is exhausted, the balance shifts. The core contracts and heats, hydrogen burns in a shell around it, and the envelope swells into a red giant. Helium then ignites, and for stars above about eight solar masses, successive shells of carbon, neon, oxygen and silicon burning build an <strong>onion-shell structure</strong> around a growing iron core.",
-        "Iron cannot release energy by fusion, so the core loses its pressure support and collapses in less than a second. The infall is halted by <strong>neutron degeneracy pressure</strong>, producing a neutron star, or, above roughly two solar masses, by nothing known, producing a black hole. The rebound drives a <strong>core-collapse supernova</strong>, briefly outshining a galaxy and dispersing heavy elements into space. Gas that carries angular momentum settles into a disk before draining inward.",
-        "Lower-mass stars end differently. A star below about eight solar masses sheds its envelope as a planetary nebula and leaves a carbon-oxygen core supported by electron degeneracy pressure: a white dwarf. If a white dwarf accretes too much mass and approaches the <strong>Chandrasekhar limit</strong> of about $1.4\\,M_\\odot$, it can explode as a thermonuclear supernova, a standard candle used to measure cosmic distances."
+        "Hydrogen exhaustion does not end burning; contraction reheats the helium ash until it ignites through the <strong>triple-alpha process</strong>, fusing three helium nuclei into carbon-12. The reaction runs through unstable beryllium-8 as a stepping stone, and a lucky resonance in carbon-12, the Hoyle state, makes it fast enough to power red giants. Without that resonance, predicted by Fred Hoyle before it was measured, the universe would hold almost no carbon.",
+        "Each new fuel burns at a higher temperature and leaves a heavier ash: carbon fuses into neon and magnesium, neon into oxygen, oxygen into silicon, and silicon into iron-peak nuclei. This ladder of <strong>nucleosynthesis</strong> builds the periodic table inside massive stars, onion-layer by onion-layer, with each shell burning a different fuel. Low-mass stars stall at carbon and oxygen, while only stars above about eight solar masses climb all the way to iron.",
+        "Iron is the end of the energy road: fusing iron consumes energy instead of releasing it, because iron-group nuclei are the most tightly bound of all. When a silicon-burning shell finishes making an iron core, no further burning can support the star, and collapse begins within hours. Everything heavier than iron is forged later, in the supernova explosion and neutron-star mergers."
       ],
       "formula": {
-        "heading": "KEY RELATION · Free-fall collapse time",
-        "tex": "$$t_{\\text{ff}} = \\sqrt{\\frac{3\\pi}{32G\\rho}}$$",
-        "note": "The time for a pressureless sphere of density $\\rho$ to collapse; an iron core at $10^{10}\\,\\text{kg/m}^3$ falls in under a second, which is why core collapse is so abrupt."
+        "heading": "KEY RELATION · triple-alpha step",
+        "tex": "$$3\\,{^4He} \\rightarrow {^{12}C} + \\gamma, \\quad E = 7.27\\,\\mathrm{MeV}$$",
+        "note": "Three helium-4 nuclei fuse into one carbon-12 nucleus plus a gamma ray, releasing 7.27 mega-electron-volts per carbon made."
       },
       "figure": {
-        "caption": "The onion-shell structure of a massive star before collapse: concentric zones of hydrogen, helium, carbon, neon, oxygen and silicon burning surround an inert iron core, each shell labelled with its approximate burning temperature from $10^{7}$ to $3\\times10^{9}\\,\\text{K}$."
+        "caption": "Onion-layer interior of a massive star with nested burning shells from hydrogen down to an iron core."
       },
       "example": {
-        "title": "Free-fall time of an iron core",
-        "problem": "An iron core has a density of $1.0\\times10^{10}\\,\\text{kg/m}^3$. Using $t_{\\text{ff}} = \\sqrt{3\\pi/(32G\\rho)}$ with $G = 6.674\\times10^{-11}\\,\\text{N·m}^2/\\text{kg}^2$, find the free-fall time.",
+        "title": "Carbon from helium burning",
+        "problem": "A shell burns $12\\,\\text{kg}$ of helium via triple-alpha. How much carbon mass results, given 7.27 MeV released per 3 alphas (mass 12.0 u total)?",
         "steps": [
-          "Compute the denominator: $32G\\rho = 32(6.674\\times10^{-11})(1.0\\times10^{10}) = 21.4\\,\\text{s}^{-2}$.",
-          "Form the ratio: $3\\pi/(32G\\rho) = 9.425/21.4 = 0.440\\,\\text{s}^2$.",
-          "Take the square root: $t_{\\text{ff}} = \\sqrt{0.440} = 0.66\\,\\text{s}$."
+          "Energy per reaction is tiny versus rest mass, so mass is nearly conserved: carbon mass is $12\\,\\text{kg}$ minus the mass equivalent of the gamma energy.",
+          "Fraction lost is of order $7.27\\,\\text{MeV} / 11200\\,\\text{MeV} \\approx 0.00065$.",
+          "Carbon made is about $11.99\\,\\text{kg}$, essentially the full 12 kg."
         ],
-        "result": "$t_{\\text{ff}} \\approx 0.66\\,\\text{s}$, consistent with the sub-second collapse of a massive star's core."
+        "result": "About $12\\,\\text{kg}$ of carbon."
       },
       "checks": [
         {
-          "question": "For a core density of $1.0\\times10^{10}\\,\\text{kg/m}^3$ and $G = 6.674\\times10^{-11}\\,\\text{N·m}^2/\\text{kg}^2$, what is $32G\\rho$ in $\\text{s}^{-2}$?",
-          "answer": 21.4,
-          "placeholder": "Enter 32Gρ in s^-2"
+          "question": "How many helium-4 nuclei fuse in one triple-alpha reaction?",
+          "answer": 3,
+          "placeholder": "Enter a number"
         },
         {
-          "question": "What pressure supports a white dwarf against gravity?",
-          "answer": ["electron degeneracy pressure", "degeneracy pressure", "electron degeneracy"],
+          "question": "Fusing which element consumes energy instead of releasing it, ending the burning ladder?",
+          "answer": [
+            "iron"
+          ],
           "placeholder": "Enter a keyword"
         }
       ],
       "miniSim": {
-        "type": "gravity",
-        "title": "Mini Experiment: Energy and Angular Momentum in a Gravity Well",
-        "description": "Change the orbital energy and angular momentum of infalling gas and watch the effective potential well: tighter binding pulls the turning points inward, while enough angular momentum holds the gas out in a disk.",
-        "config": { "mode": "well" },
+        "type": "gas",
+        "title": "Mini Experiment: ignite the next shell",
+        "description": "Compress the gas to cross the next ignition threshold as exhausted cores do.",
+        "config": {
+          "mode": "atmosphere"
+        },
         "sliders": [
-          { "key": "energy", "label": "Orbital energy (E)", "min": -3, "max": -0.05, "step": 0.05, "value": -1, "unit": "" },
-          { "key": "angularMomentum", "label": "Angular momentum (L)", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "" }
+          {
+            "key": "temperature",
+            "label": "Shell temp",
+            "min": 100,
+            "max": 3000,
+            "step": 50,
+            "value": 2000,
+            "unit": "K"
+          },
+          {
+            "key": "moles",
+            "label": "Fuel moles",
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "value": 1,
+            "unit": "mol"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Stellar Lifetimes and Fuel Budgets",
+      "paragraphs": [
+        "A star lifetime is a fuel budget: the available hydrogen divided by the rate it burns, $t \\approx (0.007 \\times 0.1 M c^2)/L$, where only the inner ten percent ever gets hot enough to fuse. Because luminosity climbs as $M^{3.5}$ while fuel grows only as $M$, lifetime falls steeply as $t \\propto 1/M^{2.5}$. Massive stars are gas-guzzlers that live fast and die young, while red dwarfs sip their fuel for trillions of years.",
+        "The Sun, with ten billion years of main-sequence life, will burn for about five billion more before its core hydrogen runs out. A ten-solar-mass star, eleven thousand times brighter but holding only ten times the fuel, exhausts itself in roughly thirty million years. This is why young clusters still show brilliant blue giants while ancient globular clusters keep only dim red dwarfs.",
+        "The budget sharpens when burning stages past hydrogen are added, but they barely extend the total: helium burning lasts about ten percent as long as hydrogen burning, and carbon burning mere millennia. A star lifetime is therefore essentially its hydrogen-burning time, and the mass-luminosity relation converts any mass into a reliable expiry date."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · lifetime scaling",
+        "tex": "$$t_{MS} \\approx 10^{10}\\,\\mathrm{yr}\\,\\left(\\frac{M}{M_{\\odot}}\\right)^{-2.5}$$",
+        "note": "tMS is the main-sequence lifetime in years and M is the stellar mass, normalized to the Sun ten-billion-year benchmark."
+      },
+      "figure": {
+        "caption": "Stellar lifetime against mass on a log-log plot showing massive stars dying young and dwarfs enduring."
+      },
+      "example": {
+        "title": "Lifetime of a massive star",
+        "problem": "Estimate the main-sequence lifetime of a $10\\,M_{\\odot}$ star with $t \\approx 10^{10} M^{-2.5}$ years.",
+        "steps": [
+          "$M^{-2.5} = 10^{-2.5} = 1/(100 \\times \\sqrt{10})$.",
+          "$\\sqrt{10} = 3.16$, so $10^{-2.5} = 0.00316$.",
+          "$t = 10^{10} \\times 0.00316 = 3.2 \\times 10^7\\,\\text{yr}$."
+        ],
+        "result": "About $3 \\times 10^7$ years."
+      },
+      "checks": [
+        {
+          "question": "A 10-solar-mass star lives about 3.2 x 10^7 years. What is that exponent: 10 to what power?",
+          "answer": 7,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which burning phase sets almost a whole star lifetime: hydrogen, helium, or carbon?",
+          "answer": [
+            "hydrogen",
+            "hydrogen burning",
+            "main sequence"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "End States and Stellar Remnants",
+      "paragraphs": [
+        "When fuel runs out for good, gravity compresses the leftover core until quantum rules intervene: electrons refuse to share space and supply <strong>degeneracy pressure</strong> that holds up white dwarfs. Below 1.4 solar masses, the <strong>Chandrasekhar limit</strong>, this pressure wins and the remnant cools forever as a Earth-sized ember. Our Sun will end this way, shedding its envelope as a planetary nebula first.",
+        "Heavier cores crush electrons into protons, leaving a neutron star: a city-sized ball of neutrons spinning rapidly and beaming radio pulses as a pulsar. Above about two to three solar masses even neutron degeneracy fails, and nothing halts collapse into a black hole. The dividing mass is set by nuclear physics, so counting neutron stars versus black holes tests the behavior of matter beyond laboratory densities.",
+        "Remnants are time capsules and laboratories at once: white-dwarf cooling ages date star clusters, pulsar clocks test relativity, and supernova debris seeds new stars with heavy elements. The mass you are born with thus chooses not only how brightly you shine but what kind of corpse you leave. Stellar structure and fusion together write the full biography, from collapsing cloud to cooling ember."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Chandrasekhar limit",
+        "tex": "$$M_{Ch} \\approx 1.4\\,M_{\\odot} \\quad\\text{and}\\quad R_{WD} \\propto M^{-1/3}$$",
+        "note": "MCh is the maximum white-dwarf mass, 1.4 solar masses, and RWD the white-dwarf radius, which shrinks as mass grows."
+      },
+      "figure": {
+        "caption": "Remnant map from white dwarfs through neutron stars to black holes against progenitor mass with limits marked."
+      },
+      "example": {
+        "title": "Fate of a 1.0-solar-mass remnant",
+        "problem": "A star leaves a $1.0\\,M_{\\odot}$ carbon-oxygen core. White dwarf, neutron star, or black hole?",
+        "steps": [
+          "$1.0\\,M_{\\odot}$ is below the Chandrasekhar limit of $1.4\\,M_{\\odot}$.",
+          "Electron degeneracy pressure can therefore support it stably.",
+          "It cools as a white dwarf; it never reaches neutron-star densities."
+        ],
+        "result": "A white dwarf."
+      },
+      "checks": [
+        {
+          "question": "What is the Chandrasekhar limit in solar masses, to one decimal?",
+          "answer": 1.4,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What pressure from crowded electrons supports a white dwarf?",
+          "answer": [
+            "degeneracy pressure",
+            "degeneracy"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: squeeze to degeneracy",
+        "description": "Shrink the volume toward remnant densities and watch pressure resist compression.",
+        "config": {
+          "mode": "atmosphere"
+        },
+        "sliders": [
+          {
+            "key": "volume",
+            "label": "Core volume",
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "value": 5,
+            "unit": "L"
+          },
+          {
+            "key": "particles",
+            "label": "Particles",
+            "min": 20,
+            "max": 400,
+            "step": 10,
+            "value": 300,
+            "unit": ""
+          }
         ]
       }
     }

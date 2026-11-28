@@ -1,1 +1,490 @@
-{"heroLead": "From Light to Sugar", "overview": "Trace photons through chlorophyll, two photosystems, electron transport, and the Calvin cycle into sugar. Master quantum yields, ATP budgets, photorespiration, C4 and CAM adaptations, and the global carbon budget with real numbers and working simulations.", "sim": {"config": {"mode": "kinetics"}, "description": "Adjust carbon dioxide, temperature, and light intensity to see how the photosynthetic rate responds.", "sliders": [{"key": "concentration", "label": "CO2 concentration", "max": 2000, "min": 0, "step": 20, "unit": "ppm", "value": 420}, {"key": "temperature", "label": "Leaf temperature", "max": 45, "min": 0, "step": 1, "unit": "°C", "value": 25}, {"key": "rate", "label": "Light intensity", "max": 2000, "min": 0, "step": 25, "unit": "umol/m2/s", "value": 800}], "title": "Photosynthesis Lab: Light, CO2, and Temperature", "type": "chem"}, "slug": "photosynthesis", "subtitle": "Master how plants turn light, water, and carbon dioxide into sugar through photosystems, electron transport, and the Calvin cycle.", "title": "Photosynthesis: Light to Sugar", "chapters": [{"checks": [{"answer": 60.0, "placeholder": "Enter a number", "question": "A leaf fixes 88.0 g of CO2 in one week. How many grams of glucose does it build?"}, {"answer": ["chloroplast"], "placeholder": "Enter a keyword", "question": "Which organelle hosts photosynthesis in plant cells?"}], "example": {"problem": "A potted plant fixes $44.0\\,\\text{g}$ of $CO_2$ in one day. What mass of glucose does it synthesize, assuming all fixed carbon becomes glucose?", "result": "$m = 30.0\\,\\text{g}$ of glucose", "steps": ["Molar mass of $CO_2$ is $44.0\\,\\text{g/mol}$, so $44.0\\,\\text{g}$ is $1.00\\,\\text{mol}$ of $CO_2$.", "The overall equation fixes $6\\,\\text{mol}$ $CO_2$ per $1\\,\\text{mol}$ glucose, so $1.00/6 = 0.1667\\,\\text{mol}$ of glucose forms.", "Molar mass of glucose is $180\\,\\text{g/mol}$: $0.1667 \\times 180 = 30.0\\,\\text{g}$."], "title": "Glucose from captured carbon dioxide"}, "figure": {"caption": "Chloroplast anatomy with grana stacks and stroma, showing light, water, and carbon dioxide inputs and oxygen and sugar outputs."}, "formula": {"heading": "KEY RELATION \u00b7 Overall equation", "note": "Six moles each of carbon dioxide and water yield one mole of glucose and six moles of oxygen; the reaction is strongly endergonic and driven by absorbed photons.", "tex": "$$6CO_2 + 6H_2O \\xrightarrow{light} C_6H_{12}O_6 + 6O_2$$"}, "paragraphs": ["Photosynthesis converts light energy into chemical energy, producing nearly all the oxygen we breathe and forming the base of almost every food chain. In oxygenic photosynthesis, plants, algae, and cyanobacteria use light to strip electrons from water and fix carbon dioxide into sugar. The overall reaction releases oxygen as a byproduct. Without this process, Earth's atmosphere would lack free oxygen and heterotrophic life would have no energy source.", "In plants, photosynthesis happens inside the <strong>chloroplast</strong>, a double-membraned organelle packed with stacks of thylakoid membranes called grana. The <strong>light reactions</strong> run in the thylakoid membranes, where chlorophyll captures photons and the energy carriers $ATP$ and $NADPH$ are built. The <strong>Calvin cycle</strong> runs in the surrounding stroma, using that stored energy to assemble $CO_2$ into three-carbon sugars.", "This lesson follows energy from photon to sugar across eight chapters: light absorption, the two photosystems, electron transport, the Calvin cycle, photorespiration, $C_4$ and $CAM$ adaptations, and global efficiency. You will compute photon energies, trace electrons through the $Z$-scheme, balance the $ATP$ budget of carbon fixation, and quantify why some crops outperform others in heat. Even chapters add a small simulation to explore."], "title": "The Equation That Feeds the World"}, {"checks": [{"answer": 2.25, "placeholder": "Enter a number", "question": "Use E(eV) = 1240 / wavelength(nm). What is the energy in eV of a 550 nm green photon?"}, {"answer": ["chlorophyll a", "chlorophyll-a", "chl a"], "placeholder": "Enter a keyword", "question": "Which pigment is the primary photochemical pigment of the reaction centers?"}], "example": {"problem": "Compute the energy of one $680\\,\\text{nm}$ photon and of one mole of such photons.", "result": "$E = 2.92\\times 10^{-19}\\,\\text{J}$ per photon, $176\\,\\text{kJ/mol}$ per mole", "steps": ["Convert wavelength: $\\lambda = 680\\,\\text{nm} = 6.80\\times 10^{-7}\\,\\text{m}$.", "One photon: $E = hc/\\lambda = (6.626\\times 10^{-34})(2.998\\times 10^8)/(6.80\\times 10^{-7}) = 2.92\\times 10^{-19}\\,\\text{J}$.", "One mole: multiply by Avogadro's number, $2.92\\times 10^{-19} \\times 6.022\\times 10^{23} = 176\\,\\text{kJ/mol}$."], "title": "Energy of a red photon"}, "figure": {"caption": "Absorption spectra of chlorophyll a, chlorophyll b, and carotenoids across 400 to 700 nm, with the green gap marked."}, "formula": {"heading": "KEY RELATION \u00b7 Photon energy", "note": "Photon energy E in joules equals the Planck constant h times light speed c divided by wavelength lambda in meters; multiply by Avogadro's number for energy per mole.", "tex": "$$E = \\frac{hc}{\\lambda}$$"}, "miniSim": {"config": {"mode": "em"}, "description": "Sweep wavelength across the visible band and watch relative chlorophyll absorption rise and fall.", "sliders": [{"key": "wavelength", "label": "Wavelength", "max": 750, "min": 380, "step": 5, "unit": "nm", "value": 550}, {"key": "amplitude", "label": "Light intensity", "max": 2, "min": 0, "step": 0.1, "unit": "rel.", "value": 1}], "title": "Mini Experiment: wavelength vs absorption", "type": "wave"}, "paragraphs": ["Light arrives as photons whose energy falls with wavelength, $E = hc/\\lambda$. Only <strong>photosynthetically active radiation (PAR)</strong>, roughly $400$-$700\\,\\text{nm}$, carries enough energy per photon to drive photochemistry without wrecking biomolecules. Ultraviolet photons are too destructive and infrared photons too weak, so pigments evolved to harvest the visible band where solar output peaks.", "The workhorse pigment is <strong>chlorophyll a</strong>, which absorbs strongly near $430\\,\\text{nm}$ (blue) and $662\\,\\text{nm}$ (red) but reflects green light near $550\\,\\text{nm}$, giving plants their color. <strong>Chlorophyll b</strong> widens coverage with peaks near $453\\,\\text{nm}$ and $642\\,\\text{nm}$, while carotenoids harvest blue-green light and dump excess energy as heat. Together they form antenna complexes that funnel excitation to the reaction center.", "Absorption and action spectra reveal this tuning: oxygen evolution peaks under red and blue light and dips in the green, a pattern Engelmann showed in 1883 with oxygen-seeking bacteria. Growers exploit it with red-blue LED arrays, and ecologists use the green gap to detect vegetation from satellites. The mini-simulation below lets you sweep wavelength and watch absorption change across the PAR band."], "title": "Light and the Chlorophyll Spectrum"}, {"checks": [{"answer": 8, "placeholder": "Enter a number", "question": "How many photons are minimally required to evolve one O2 molecule?"}, {"answer": ["ii", "2", "photosystem ii", "photosystem 2"], "placeholder": "Enter a keyword", "question": "Which photosystem splits water, I or II?"}], "example": {"problem": "A chloroplast suspension evolves $3.0$ micromoles of $O_2$ per hour. How many micromoles of photons must the two photosystems absorb?", "result": "$24$ micromoles of photons per hour", "steps": ["Each $O_2$ needs $4$ electrons from water, and each electron is excited twice (once per photosystem), so $8$ photons are needed per $O_2$.", "Photon amount: $3.0 \\times 8 = 24$ micromoles of photons per hour.", "About half are captured by each photosystem: $12$ micromoles by PSII and $12$ micromoles by PSI."], "title": "Photons per oxygen molecule"}, "figure": {"caption": "Z-scheme of electron energy from water through PSII and PSI to NADPH, with two photon boosts marked."}, "formula": {"heading": "KEY REACTION \u00b7 Photolysis of water", "note": "Two water molecules yield one oxygen molecule plus four protons released into the thylakoid lumen and four electrons fed to PSII; the reaction is driven by four successive charge separations.", "tex": "$$2H_2O \\rightarrow O_2 + 4H^+ + 4e^-$$"}, "paragraphs": ["Two photochemical engines work in series. <strong>Photosystem II (PSII)</strong> holds the $P_{680}$ reaction center, named for its $680\\,\\text{nm}$ absorption peak, and is the only known biological complex that can oxidize water. <strong>Photosystem I (PSI)</strong> holds $P_{700}$ and generates the strong reductant that ultimately reduces $NADP^+$. They were numbered by discovery order, but electrons flow through II first and then I.", "The <strong>Z-scheme</strong> traces electron energy through this series: PSII boosts electrons from water to a moderate level, the cytochrome $b_6f$ complex drains some energy to pump protons, then PSI re-excites the electrons to reduce $NADP^+$. The zigzag plot of redox potential against position gives the scheme its name. Each electron must be lifted twice, which is why oxygenic photosynthesis needs two photons per electron moved.", "Water splitting happens at the oxygen-evolving complex, a $Mn_4CaO_5$ cluster that stores four oxidizing equivalents through the $S_0$-to-$S_4$ Kok cycle before releasing one $O_2$. Four electrons therefore pass through each photosystem per oxygen molecule, demanding eight photons in total. This stoichiometry underlies every efficiency calculation later in the lesson, including the maximum quantum yield near $0.125$ $O_2$ per absorbed photon."], "title": "Photosystems and the Z-Scheme"}, {"checks": [{"answer": 3, "placeholder": "Enter a number", "question": "If 12 protons flow through ATP synthase at 4 protons per ATP, how many ATP molecules form?"}, {"answer": ["atp synthase", "atp-synthase"], "placeholder": "Enter a keyword", "question": "Which complex phosphorylates ADP using the proton gradient?"}], "example": {"problem": "Four moles of protons fall through a $0.15\\,\\text{V}$ proton motive force. Show this can drive synthesis of $1\\,\\text{mol}$ of $ATP$ ($\\Delta G \\approx +50\\,\\text{kJ/mol}$ under cellular conditions).", "result": "$58\\,\\text{kJ}$ released, enough for $1\\,\\text{mol}$ of ATP", "steps": ["Electrical work per mole of unit charge: $W = F\\Delta\\psi = 96.5 \\times 0.15 = 14.5\\,\\text{kJ/mol}$.", "Four moles of protons release $4 \\times 14.5 = 58\\,\\text{kJ}$ (the concentration term adds further driving force).", "Since $58\\,\\text{kJ} > 50\\,\\text{kJ}$, the gradient can pay for one mole of ATP with margin for losses."], "title": "Energy in the proton gradient"}, "figure": {"caption": "Thylakoid membrane electron transport chain from PSII to NADPH, with proton pumping and ATP synthase."}, "formula": {"heading": "KEY RELATION \u00b7 ATP synthesis", "note": "About n = 4 protons flowing down their gradient through ATP synthase drive formation of one ATP from ADP and inorganic phosphate; the standard free energy of ATP hydrolysis is about -30.5 kJ/mol.", "tex": "$$ADP + P_i + nH^+_{lumen} \\rightarrow ATP + H_2O + nH^+_{stroma}$$"}, "miniSim": {"config": {"mode": "dc"}, "description": "Vary the proton motive force and the ATP synthase load to see how ATP output responds.", "sliders": [{"key": "voltage", "label": "Proton motive force", "max": 0.5, "min": 0, "step": 0.01, "unit": "V", "value": 0.2}, {"key": "resistance", "label": "ATP synthase load", "max": 100, "min": 1, "step": 1, "unit": "ohm", "value": 25}], "title": "Mini Experiment: gradient vs ATP output", "type": "circuit"}, "paragraphs": ["Between and around the photosystems runs the <strong>electron transport chain</strong>: plastoquinone shuttles electrons from PSII to cytochrome $b_6f$, plastocyanin carries them to PSI, and ferredoxin delivers them to $NADP^+$ reductase. Each transfer steps downhill in redox potential, and cytochrome $b_6f$ spends that fall pumping protons from the stroma into the thylakoid lumen.", "The resulting <strong>proton motive force</strong> combines a concentration gradient (lumen pH near $5$, stroma near $8$) with a small electric potential. Protons flow back through <strong>ATP synthase</strong>, whose rotating ring and catalytic head phosphorylate $ADP$; roughly four protons pass per $ATP$ made. <strong>Cyclic electron flow</strong> around PSI pumps extra protons without making $NADPH$, tuning the $ATP$-to-$NADPH$ ratio to demand.", "Linear flow from water to $NADP^+$ yields $2$ $NADPH$ per $O_2$ evolved plus about $2.6$ $ATP$; cyclic flow tops this up toward the $3$ $ATP$ per $O_2$ that the Calvin cycle consumes. Light intensity, $CO_2$ supply, and temperature all shift this balance, which is why the main simulator couples them. The mini-simulation below models the proton gradient as a voltage discharging through the ATP synthase load."], "title": "Electron Transport and Chemiosmosis"}, {"checks": [{"answer": 18, "placeholder": "Enter a number", "question": "How many ATP does the Calvin cycle spend to build one glucose from 6 CO2?"}, {"answer": ["rubisco", "ribulose bisphosphate carboxylase"], "placeholder": "Enter a keyword", "question": "Which enzyme carboxylates RuBP in the Calvin cycle?"}], "example": {"problem": "How many $ATP$ and $NADPH$ does the Calvin cycle spend to build one glucose molecule from $6$ $CO_2$?", "result": "$18$ ATP and $12$ NADPH per glucose", "steps": ["Per $CO_2$ fixed: $3$ ATP and $2$ NADPH are consumed.", "Six $CO_2$ per glucose: $6 \\times 3 = 18$ ATP.", "$6 \\times 2 = 12$ NADPH, so electron flow must supply an ATP-to-NADPH ratio of $1.5$."], "title": "ATP budget for one glucose"}, "figure": {"caption": "Calvin cycle wheel with carboxylation, reduction, and regeneration phases, ATP and NADPH inputs, and G3P output."}, "formula": {"heading": "KEY STOICHIOMETRY \u00b7 Calvin cycle per CO2", "note": "Fixing one CO2 into carbohydrate-level biomass (CH2O) costs 2 NADPH and 3 ATP; six cycles build one glucose equivalent.", "tex": "$$CO_2 + 2NADPH + 3ATP \\rightarrow CH_2O + 2NADP^+ + 3ADP + 3P_i$$"}, "paragraphs": ["The <strong>Calvin-Benson cycle</strong> fixes $CO_2$ in the stroma in three phases: carboxylation, reduction, and regeneration. First, the enzyme <strong>Rubisco</strong> attaches $CO_2$ to the five-carbon acceptor $RuBP$, forming two molecules of $3$-phosphoglycerate ($3$-$PGA$). This carboxylation is the gateway through which nearly all biospheric carbon enters organic form.", "Reduction then spends the light reactions' products: each $3$-$PGA$ is phosphorylated by $ATP$ and reduced by $NADPH$ to glyceraldehyde $3$-phosphate ($G3P$). Regeneration rearranges five of every six $G3P$ molecules back into three $RuBP$ at further $ATP$ cost. Net cost per $CO_2$ fixed is $3$ $ATP$ and $2$ $NADPH$, and six turns export two $G3P$ that combine into one glucose.", "Rubisco is famously slow, fixing only $3$-$10$ $CO_2$ per active site per second, so leaves pack it in bulk: it may be the most abundant protein on Earth. Its slowness and its side reaction with oxygen motivate the adaptations in chapters $6$ and $7$. The cycle's products feed starch synthesis in the chloroplast by day and sucrose export to the rest of the plant by night."], "title": "The Calvin Cycle"}, {"checks": [{"answer": 18, "placeholder": "Enter a number", "question": "Gross fixation is 24 units and photorespiration costs 25 percent. What is net fixation?"}, {"answer": ["phosphoglycolate", "2-phosphoglycolate", "glycolate"], "placeholder": "Enter a keyword", "question": "What toxic product of oxygenation must the leaf recycle?"}], "example": {"problem": "A wheat leaf gross-fixes $20.0$ micromol $CO_2$ m$^{-2}$ s$^{-1}$ but photorespiration releases carbon equal to $25$ percent of gross fixation. Find net assimilation.", "result": "$15.0$ micromol $CO_2$ m$^{-2}$ s$^{-1}$ net", "steps": ["Loss: $0.25 \\times 20.0 = 5.0$ micromol m$^{-2}$ s$^{-1}$.", "Net: $20.0 - 5.0 = 15.0$ micromol m$^{-2}$ s$^{-1}$.", "Warming that closes stomata pushes internal $CO_2$ down and raises this penalty further."], "title": "Net fixation under photorespiration"}, "figure": {"caption": "Rubisco carboxylation versus oxygenation branch, with the photorespiratory salvage path and its CO2 loss."}, "formula": {"heading": "KEY REACTION \u00b7 Rubisco oxygenation", "note": "Oxygenation produces one useful 3-PGA and one 2-phosphoglycolate that must be recycled with loss of CO2; the carboxylation-to-oxygenation ratio rises with CO2 concentration.", "tex": "$$RuBP + O_2 \\rightarrow 3\\text{-}PGA + 2\\text{-phosphoglycolate}$$"}, "miniSim": {"config": {"mode": "kinetics"}, "description": "Raise CO2 or lower temperature to suppress photorespiration and watch net fixation recover.", "sliders": [{"key": "concentration", "label": "CO2 concentration", "max": 2000, "min": 0, "step": 20, "unit": "ppm", "value": 420}, {"key": "temperature", "label": "Leaf temperature", "max": 45, "min": 0, "step": 1, "unit": "\u00b0C", "value": 30}], "title": "Mini Experiment: beating photorespiration", "type": "chem"}, "paragraphs": ["Rubisco evolved before oxygenic photosynthesis, so it cannot fully distinguish $CO_2$ from $O_2$. In <strong>photorespiration</strong>, oxygenation of $RuBP$ yields one $3$-$PGA$ plus one $2$-phosphoglycolate, a toxic two-carbon compound the leaf must recycle through peroxisomes and mitochondria at the cost of previously fixed carbon and energy.", "The salvage pathway releases one $CO_2$ for every two oxygenations, so photorespiration can erase $20$-$30$ percent of gross fixation in $C_3$ crops on hot afternoons when stomata close and internal $CO_2$ falls. The leaf's <strong>$CO_2$ compensation point</strong>, near $40$-$50\\,\\text{ppm}$ for $C_3$ plants, marks where photosynthetic uptake exactly balances respiratory and photorespiratory release.", "Photorespiration is often called wasteful, yet it protects the photosystems from excess excitation and recycles carbon that would otherwise trap phosphate. Still, suppressing it is a major bioengineering target: experimental shortcuts that oxidize glycolate inside the chloroplast have raised field biomass over $20$ percent in trials. The next chapter shows how evolution already solved the problem twice."], "title": "Photorespiration: Rubisco's Costly Mistake"}, {"checks": [{"answer": 3.0, "placeholder": "Enter a number", "question": "C3 water-use efficiency is 1.2 g per kg water and C4 is 2.5 times higher. What is the C4 value in g per kg?"}, {"answer": ["pep carboxylase", "phosphoenolpyruvate carboxylase", "pep"], "placeholder": "Enter a keyword", "question": "Which enzyme performs the first fixation step in C4 and CAM plants?"}], "example": {"problem": "A $C_3$ wheat field fixes $1.5\\,\\text{g}$ of biomass per $\\text{kg}$ of transpired water, while neighboring $C_4$ maize fixes double that. How much water does each use per $\\text{kg}$ of biomass?", "result": "Wheat $667\\,\\text{kg}$, maize $333\\,\\text{kg}$ of water per kg of biomass", "steps": ["Wheat: $1000/1.5 = 667\\,\\text{kg}$ of water per kg of biomass.", "Maize: $1000/3.0 = 333\\,\\text{kg}$ of water per kg of biomass.", "Maize saves about $334\\,\\text{kg}$ of water per kg of biomass grown."], "title": "Water savings of C4"}, "figure": {"caption": "C4 Kranz anatomy carbon pump beside the CAM day-night acid storage cycle."}, "formula": {"heading": "KEY REACTION \u00b7 PEP carboxylation", "note": "PEP carboxylase fixes bicarbonate with no oxygenation side reaction, feeding the C4 and CAM pumps that concentrate CO2 around Rubisco.", "tex": "$$PEP + HCO_3^- \\rightarrow oxaloacetate + P_i$$"}, "paragraphs": ["$C_4$ plants such as maize and sugarcane defeat photorespiration with a carbon pump. In mesophyll cells, <strong>PEP carboxylase</strong> fixes bicarbonate into four-carbon oxaloacetate; this shuttle moves into <strong>bundle-sheath cells</strong> (Kranz anatomy) where $CO_2$ is released around Rubisco at concentrations many times ambient, nearly saturating carboxylation.", "<strong>CAM plants</strong> such as pineapple and cacti run the same pump in time rather than space: stomata open at night to store $CO_2$ as malic acid in the vacuole, then close by day while the acid is decarboxylated behind sealed stomata. Both tricks cost extra $ATP$ ($C_4$ spends about $5$ $ATP$ per $CO_2$ versus $3$ in $C_3$) but pay off in heat, drought, or salinity.", "The payoff shows in water-use efficiency: $C_4$ crops fix roughly twice the carbon per unit of transpired water as $C_3$ crops, and $CAM$ agaves can be several times thriftier still. Breeders now pursue $C_4$ rice to lift yields in warming climates, while ecologists map $C_3$-$C_4$ grass boundaries as living thermometers of rainfall seasonality."], "title": "C4 and CAM: Carbon-Concentrating Strategies"}, {"checks": [{"answer": 576, "placeholder": "Enter a number", "question": "At 2 percent efficiency with 28800 kJ per m2 of solar input, how many kJ per m2 are stored?"}, {"answer": ["fluorescence", "chlorophyll fluorescence"], "placeholder": "Enter a keyword", "question": "What pigment signal reports PSII operating efficiency in the field?"}], "example": {"problem": "A field receives $1000\\,\\text{W/m}^2$ for $8\\,\\text{h}$ and converts $2.0$ percent into glucose ($\\Delta H_c = 15.6\\,\\text{kJ/g}$). Find stored energy and glucose mass per square meter.", "result": "$576\\,\\text{kJ/m}^2$ stored, $36.9\\,\\text{g/m}^2$ of glucose", "steps": ["Solar input: $1000 \\times 8 \\times 3600 = 2.88\\times 10^7\\,\\text{J/m}^2 = 28800\\,\\text{kJ/m}^2$.", "Stored: $0.020 \\times 28800 = 576\\,\\text{kJ/m}^2$.", "Glucose: $576/15.6 = 36.9\\,\\text{g/m}^2$ per day."], "title": "Daily biomass from sunlight"}, "figure": {"caption": "Light-response curve of net assimilation with compensation and saturation points, plus global production figures."}, "formula": {"heading": "KEY RELATION \u00b7 Photosynthetic efficiency", "note": "Efficiency eta is the chemical energy stored in biomass divided by total incident solar energy over the same area and time; compare field values near 1-2 percent with the 4.6 percent C3 theoretical maximum.", "tex": "$$\\eta = \\frac{E_{stored}}{E_{solar}}$$"}, "miniSim": {"config": {"mode": "climate"}, "description": "Vary atmospheric CO2 and latitude to explore how growing conditions shift global photosynthesis.", "sliders": [{"key": "co2", "label": "Atmospheric CO2", "max": 1000, "min": 200, "step": 10, "unit": "ppm", "value": 420}, {"key": "latitude", "label": "Latitude", "max": 70, "min": 0, "step": 1, "unit": "deg", "value": 40}], "title": "Mini Experiment: CO2 and latitude", "type": "earth"}, "paragraphs": ["Only a slice of sunlight becomes sugar. Of incident solar energy, about $45$ percent is PAR, antenna losses and the quantum requirement discard most of the rest, and respiration takes its share, leaving theoretical maxima near $4.6$ percent for $C_3$ and $6$ percent for $C_4$ plants. Field crops typically realize $1$-$2$ percent over a season, yet that thin margin powers the biosphere.", "Physiologists measure performance with <strong>light-response curves</strong>: net assimilation rises linearly from the <strong>light compensation point</strong> (often $10$-$40$ micromol m$^{-2}$ s$^{-1}$), bends at the knee, and saturates near $500$-$1500$ micromol m$^{-2}$ s$^{-1}$ depending on species. Gas-exchange chambers track $CO_2$ uptake directly, while chlorophyll fluorescence reports the operating efficiency of PSII in the field.", "Globally, terrestrial gross primary production is about $120\\,\\text{Pg}$ of carbon per year, roughly matching respiration, with oceans adding a similar term. Rising $CO_2$ fertilizes $C_3$ photosynthesis but heat, drought, and nutrient limits increasingly offset the gain. Mastering this chapter's numbers equips you to read crop trials, forest carbon budgets, and climate projections critically."], "title": "Efficiency and Global Photosynthesis"}]}
+{
+  "heroLead": "From Light to Sugar",
+  "overview": "Trace photons through chlorophyll, two photosystems, electron transport, and the Calvin cycle into sugar. Master quantum yields, ATP budgets, photorespiration, C4 and CAM adaptations, and the global carbon budget with real numbers and working simulations.",
+  "sim": {
+    "config": {
+      "mode": "kinetics"
+    },
+    "description": "Adjust carbon dioxide, temperature, and light intensity to see how the photosynthetic rate responds.",
+    "sliders": [
+      {
+        "key": "concentration",
+        "label": "CO2 concentration",
+        "max": 2000,
+        "min": 0,
+        "step": 20,
+        "unit": "ppm",
+        "value": 420
+      },
+      {
+        "key": "temperature",
+        "label": "Leaf temperature",
+        "max": 45,
+        "min": 0,
+        "step": 1,
+        "unit": "°C",
+        "value": 25
+      },
+      {
+        "key": "rate",
+        "label": "Light intensity",
+        "max": 2000,
+        "min": 0,
+        "step": 25,
+        "unit": "umol/m2/s",
+        "value": 800
+      }
+    ],
+    "title": "Photosynthesis Lab: Light, CO2, and Temperature",
+    "type": "chem"
+  },
+  "slug": "photosynthesis",
+  "subtitle": "Master how plants turn light, water, and carbon dioxide into sugar through photosystems, electron transport, and the Calvin cycle.",
+  "title": "Photosynthesis: Light to Sugar",
+  "chapters": [
+    {
+      "checks": [
+        {
+          "answer": 60,
+          "placeholder": "Enter a number",
+          "question": "A leaf fixes 88.0 g of CO2 in one week. How many grams of glucose does it build?"
+        },
+        {
+          "answer": [
+            "chloroplast"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which organelle hosts photosynthesis in plant cells?"
+        }
+      ],
+      "example": {
+        "problem": "A potted plant fixes $44.0\\,\\text{g}$ of $CO_2$ in one day. What mass of glucose does it synthesize, assuming all fixed carbon becomes glucose?",
+        "result": "$m = 30.0\\,\\text{g}$ of glucose",
+        "steps": [
+          "Molar mass of $CO_2$ is $44.0\\,\\text{g/mol}$, so $44.0\\,\\text{g}$ is $1.00\\,\\text{mol}$ of $CO_2$.",
+          "The overall equation fixes $6\\,\\text{mol}$ $CO_2$ per $1\\,\\text{mol}$ glucose, so $1.00/6 = 0.1667\\,\\text{mol}$ of glucose forms.",
+          "Molar mass of glucose is $180\\,\\text{g/mol}$: $0.1667 \\times 180 = 30.0\\,\\text{g}$."
+        ],
+        "title": "Glucose from captured carbon dioxide"
+      },
+      "figure": {
+        "caption": "Chloroplast anatomy with grana stacks and stroma, showing light, water, and carbon dioxide inputs and oxygen and sugar outputs."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Overall equation",
+        "note": "Six moles each of carbon dioxide and water yield one mole of glucose and six moles of oxygen; the reaction is strongly endergonic and driven by absorbed photons.",
+        "tex": "$$6CO_2 + 6H_2O \\xrightarrow{light} C_6H_{12}O_6 + 6O_2$$"
+      },
+      "paragraphs": [
+        "Photosynthesis converts light energy into chemical energy, producing nearly all the oxygen we breathe and forming the base of almost every food chain. In oxygenic photosynthesis, plants, algae, and cyanobacteria use light to strip electrons from water and fix carbon dioxide into sugar. The overall reaction releases oxygen as a byproduct. Without this process, Earth's atmosphere would lack free oxygen and heterotrophic life would have no energy source.",
+        "In plants, photosynthesis happens inside the <strong>chloroplast</strong>, a double-membraned organelle packed with stacks of thylakoid membranes called grana. The <strong>light reactions</strong> run in the thylakoid membranes, where chlorophyll captures photons and the energy carriers $ATP$ and $NADPH$ are built. The <strong>Calvin cycle</strong> runs in the surrounding stroma, using that stored energy to assemble $CO_2$ into three-carbon sugars.",
+        "This lesson follows energy from photon to sugar across eight chapters: light absorption, the two photosystems, electron transport, the Calvin cycle, photorespiration, $C_4$ and $CAM$ adaptations, and global efficiency. You will compute photon energies, trace electrons through the $Z$-scheme, balance the $ATP$ budget of carbon fixation, and quantify why some crops outperform others in heat. Even chapters add a small simulation to explore."
+      ],
+      "title": "The Equation That Feeds the World"
+    },
+    {
+      "checks": [
+        {
+          "answer": 2.25,
+          "placeholder": "Enter a number",
+          "question": "Use E(eV) = 1240 / wavelength(nm). What is the energy in eV of a 550 nm green photon?"
+        },
+        {
+          "answer": [
+            "chlorophyll a",
+            "chlorophyll-a",
+            "chl a"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which pigment is the primary photochemical pigment of the reaction centers?"
+        }
+      ],
+      "example": {
+        "problem": "Compute the energy of one $680\\,\\text{nm}$ photon and of one mole of such photons.",
+        "result": "$E = 2.92\\times 10^{-19}\\,\\text{J}$ per photon, $176\\,\\text{kJ/mol}$ per mole",
+        "steps": [
+          "Convert wavelength: $\\lambda = 680\\,\\text{nm} = 6.80\\times 10^{-7}\\,\\text{m}$.",
+          "One photon: $E = hc/\\lambda = (6.626\\times 10^{-34})(2.998\\times 10^8)/(6.80\\times 10^{-7}) = 2.92\\times 10^{-19}\\,\\text{J}$.",
+          "One mole: multiply by Avogadro's number, $2.92\\times 10^{-19} \\times 6.022\\times 10^{23} = 176\\,\\text{kJ/mol}$."
+        ],
+        "title": "Energy of a red photon"
+      },
+      "figure": {
+        "caption": "Absorption spectra of chlorophyll a, chlorophyll b, and carotenoids across 400 to 700 nm, with the green gap marked."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Photon energy",
+        "note": "Photon energy E in joules equals the Planck constant h times light speed c divided by wavelength lambda in meters; multiply by Avogadro's number for energy per mole.",
+        "tex": "$$E = \\frac{hc}{\\lambda}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "em"
+        },
+        "description": "Sweep wavelength across the visible band and watch relative chlorophyll absorption rise and fall.",
+        "sliders": [
+          {
+            "key": "wavelength",
+            "label": "Wavelength",
+            "max": 750,
+            "min": 380,
+            "step": 5,
+            "unit": "nm",
+            "value": 550
+          },
+          {
+            "key": "amplitude",
+            "label": "Light intensity",
+            "max": 2,
+            "min": 0,
+            "step": 0.1,
+            "unit": "rel.",
+            "value": 1
+          }
+        ],
+        "title": "Mini Experiment: wavelength vs absorption",
+        "type": "wave"
+      },
+      "paragraphs": [
+        "Light arrives as photons whose energy falls with wavelength, $E = hc/\\lambda$. Only <strong>photosynthetically active radiation (PAR)</strong>, roughly $400$-$700\\,\\text{nm}$, carries enough energy per photon to drive photochemistry without wrecking biomolecules. Ultraviolet photons are too destructive and infrared photons too weak, so pigments evolved to harvest the visible band where solar output peaks.",
+        "The workhorse pigment is <strong>chlorophyll a</strong>, which absorbs strongly near $430\\,\\text{nm}$ (blue) and $662\\,\\text{nm}$ (red) but reflects green light near $550\\,\\text{nm}$, giving plants their color. <strong>Chlorophyll b</strong> widens coverage with peaks near $453\\,\\text{nm}$ and $642\\,\\text{nm}$, while carotenoids harvest blue-green light and dump excess energy as heat. Together they form antenna complexes that funnel excitation to the reaction center.",
+        "Absorption and action spectra reveal this tuning: oxygen evolution peaks under red and blue light and dips in the green, a pattern Engelmann showed in 1883 with oxygen-seeking bacteria. Growers exploit it with red-blue LED arrays, and ecologists use the green gap to detect vegetation from satellites. The mini-simulation below lets you sweep wavelength and watch absorption change across the PAR band."
+      ],
+      "title": "Light and the Chlorophyll Spectrum"
+    },
+    {
+      "checks": [
+        {
+          "answer": 8,
+          "placeholder": "Enter a number",
+          "question": "How many photons are minimally required to evolve one O2 molecule?"
+        },
+        {
+          "answer": [
+            "ii",
+            "2",
+            "photosystem ii",
+            "photosystem 2"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which photosystem splits water, I or II?"
+        }
+      ],
+      "example": {
+        "problem": "A chloroplast suspension evolves $3.0$ micromoles of $O_2$ per hour. How many micromoles of photons must the two photosystems absorb?",
+        "result": "$24$ micromoles of photons per hour",
+        "steps": [
+          "Each $O_2$ needs $4$ electrons from water, and each electron is excited twice (once per photosystem), so $8$ photons are needed per $O_2$.",
+          "Photon amount: $3.0 \\times 8 = 24$ micromoles of photons per hour.",
+          "About half are captured by each photosystem: $12$ micromoles by PSII and $12$ micromoles by PSI."
+        ],
+        "title": "Photons per oxygen molecule"
+      },
+      "figure": {
+        "caption": "Z-scheme of electron energy from water through PSII and PSI to NADPH, with two photon boosts marked."
+      },
+      "formula": {
+        "heading": "KEY REACTION · Photolysis of water",
+        "note": "Two water molecules yield one oxygen molecule plus four protons released into the thylakoid lumen and four electrons fed to PSII; the reaction is driven by four successive charge separations.",
+        "tex": "$$2H_2O \\rightarrow O_2 + 4H^+ + 4e^-$$"
+      },
+      "paragraphs": [
+        "Two photochemical engines work in series. <strong>Photosystem II (PSII)</strong> holds the $P_{680}$ reaction center, named for its $680\\,\\text{nm}$ absorption peak, and is the only known biological complex that can oxidize water. <strong>Photosystem I (PSI)</strong> holds $P_{700}$ and generates the strong reductant that ultimately reduces $NADP^+$. They were numbered by discovery order, but electrons flow through II first and then I.",
+        "The <strong>Z-scheme</strong> traces electron energy through this series: PSII boosts electrons from water to a moderate level, the cytochrome $b_6f$ complex drains some energy to pump protons, then PSI re-excites the electrons to reduce $NADP^+$. The zigzag plot of redox potential against position gives the scheme its name. Each electron must be lifted twice, which is why oxygenic photosynthesis needs two photons per electron moved.",
+        "Water splitting happens at the oxygen-evolving complex, a $Mn_4CaO_5$ cluster that stores four oxidizing equivalents through the $S_0$-to-$S_4$ Kok cycle before releasing one $O_2$. Four electrons therefore pass through each photosystem per oxygen molecule, demanding eight photons in total. This stoichiometry underlies every efficiency calculation later in the lesson, including the maximum quantum yield near $0.125$ $O_2$ per absorbed photon."
+      ],
+      "title": "Photosystems and the Z-Scheme"
+    },
+    {
+      "checks": [
+        {
+          "answer": 3,
+          "placeholder": "Enter a number",
+          "question": "If 12 protons flow through ATP synthase at 4 protons per ATP, how many ATP molecules form?"
+        },
+        {
+          "answer": [
+            "atp synthase",
+            "atp-synthase"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which complex phosphorylates ADP using the proton gradient?"
+        }
+      ],
+      "example": {
+        "problem": "Four moles of protons fall through a $0.15\\,\\text{V}$ proton motive force. Show this can drive synthesis of $1\\,\\text{mol}$ of $ATP$ ($\\Delta G \\approx +50\\,\\text{kJ/mol}$ under cellular conditions).",
+        "result": "$58\\,\\text{kJ}$ released, enough for $1\\,\\text{mol}$ of ATP",
+        "steps": [
+          "Electrical work per mole of unit charge: $W = F\\Delta\\psi = 96.5 \\times 0.15 = 14.5\\,\\text{kJ/mol}$.",
+          "Four moles of protons release $4 \\times 14.5 = 58\\,\\text{kJ}$ (the concentration term adds further driving force).",
+          "Since $58\\,\\text{kJ} > 50\\,\\text{kJ}$, the gradient can pay for one mole of ATP with margin for losses."
+        ],
+        "title": "Energy in the proton gradient"
+      },
+      "figure": {
+        "caption": "Thylakoid membrane electron transport chain from PSII to NADPH, with proton pumping and ATP synthase."
+      },
+      "formula": {
+        "heading": "KEY RELATION · ATP synthesis",
+        "note": "About n = 4 protons flowing down their gradient through ATP synthase drive formation of one ATP from ADP and inorganic phosphate; the standard free energy of ATP hydrolysis is about -30.5 kJ/mol.",
+        "tex": "$$ADP + P_i + nH^+_{lumen} \\rightarrow ATP + H_2O + nH^+_{stroma}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "dc"
+        },
+        "description": "Vary the proton motive force and the ATP synthase load to see how ATP output responds.",
+        "sliders": [
+          {
+            "key": "voltage",
+            "label": "Proton motive force",
+            "max": 0.5,
+            "min": 0,
+            "step": 0.01,
+            "unit": "V",
+            "value": 0.2
+          },
+          {
+            "key": "resistance",
+            "label": "ATP synthase load",
+            "max": 100,
+            "min": 1,
+            "step": 1,
+            "unit": "ohm",
+            "value": 25
+          }
+        ],
+        "title": "Mini Experiment: gradient vs ATP output",
+        "type": "circuit"
+      },
+      "paragraphs": [
+        "Between and around the photosystems runs the <strong>electron transport chain</strong>: plastoquinone shuttles electrons from PSII to cytochrome $b_6f$, plastocyanin carries them to PSI, and ferredoxin delivers them to $NADP^+$ reductase. Each transfer steps downhill in redox potential, and cytochrome $b_6f$ spends that fall pumping protons from the stroma into the thylakoid lumen.",
+        "The resulting <strong>proton motive force</strong> combines a concentration gradient (lumen pH near $5$, stroma near $8$) with a small electric potential. Protons flow back through <strong>ATP synthase</strong>, whose rotating ring and catalytic head phosphorylate $ADP$; roughly four protons pass per $ATP$ made. <strong>Cyclic electron flow</strong> around PSI pumps extra protons without making $NADPH$, tuning the $ATP$-to-$NADPH$ ratio to demand.",
+        "Linear flow from water to $NADP^+$ yields $2$ $NADPH$ per $O_2$ evolved plus about $2.6$ $ATP$; cyclic flow tops this up toward the $3$ $ATP$ per $O_2$ that the Calvin cycle consumes. Light intensity, $CO_2$ supply, and temperature all shift this balance, which is why the main simulator couples them. The mini-simulation below models the proton gradient as a voltage discharging through the ATP synthase load."
+      ],
+      "title": "Electron Transport and Chemiosmosis"
+    },
+    {
+      "checks": [
+        {
+          "answer": 18,
+          "placeholder": "Enter a number",
+          "question": "How many ATP does the Calvin cycle spend to build one glucose from 6 CO2?"
+        },
+        {
+          "answer": [
+            "rubisco",
+            "ribulose bisphosphate carboxylase"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which enzyme carboxylates RuBP in the Calvin cycle?"
+        }
+      ],
+      "example": {
+        "problem": "How many $ATP$ and $NADPH$ does the Calvin cycle spend to build one glucose molecule from $6$ $CO_2$?",
+        "result": "$18$ ATP and $12$ NADPH per glucose",
+        "steps": [
+          "Per $CO_2$ fixed: $3$ ATP and $2$ NADPH are consumed.",
+          "Six $CO_2$ per glucose: $6 \\times 3 = 18$ ATP.",
+          "$6 \\times 2 = 12$ NADPH, so electron flow must supply an ATP-to-NADPH ratio of $1.5$."
+        ],
+        "title": "ATP budget for one glucose"
+      },
+      "figure": {
+        "caption": "Calvin cycle wheel with carboxylation, reduction, and regeneration phases, ATP and NADPH inputs, and G3P output."
+      },
+      "formula": {
+        "heading": "KEY STOICHIOMETRY · Calvin cycle per CO2",
+        "note": "Fixing one CO2 into carbohydrate-level biomass (CH2O) costs 2 NADPH and 3 ATP; six cycles build one glucose equivalent.",
+        "tex": "$$CO_2 + 2NADPH + 3ATP \\rightarrow CH_2O + 2NADP^+ + 3ADP + 3P_i$$"
+      },
+      "paragraphs": [
+        "The <strong>Calvin-Benson cycle</strong> fixes $CO_2$ in the stroma in three phases: carboxylation, reduction, and regeneration. First, the enzyme <strong>Rubisco</strong> attaches $CO_2$ to the five-carbon acceptor $RuBP$, forming two molecules of $3$-phosphoglycerate ($3$-$PGA$). This carboxylation is the gateway through which nearly all biospheric carbon enters organic form. Each turn of the cycle fixes one carbon, so building one six-carbon sugar requires six turns and consumes eighteen ATP plus twelve NADPH, which is why the cycle is often called the most expensive biosynthetic pathway in the cell.",
+        "Reduction then spends the light reactions' products: each $3$-$PGA$ is phosphorylated by $ATP$ and reduced by $NADPH$ to glyceraldehyde $3$-phosphate ($G3P$). Regeneration rearranges five of every six $G3P$ molecules back into three $RuBP$ at further $ATP$ cost. Net cost per $CO_2$ fixed is $3$ $ATP$ and $2$ $NADPH$, and six turns export two $G3P$ that combine into one glucose.",
+        "Rubisco is famously slow, fixing only $3$-$10$ $CO_2$ per active site per second, so leaves pack it in bulk: it may be the most abundant protein on Earth. Its slowness and its side reaction with oxygen motivate the adaptations in chapters $6$ and $7$. The cycle's products feed starch synthesis in the chloroplast by day and sucrose export to the rest of the plant by night."
+      ],
+      "title": "The Calvin Cycle"
+    },
+    {
+      "checks": [
+        {
+          "answer": 18,
+          "placeholder": "Enter a number",
+          "question": "Gross fixation is 24 units and photorespiration costs 25 percent. What is net fixation?"
+        },
+        {
+          "answer": [
+            "phosphoglycolate",
+            "2-phosphoglycolate",
+            "glycolate"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What toxic product of oxygenation must the leaf recycle?"
+        }
+      ],
+      "example": {
+        "problem": "A wheat leaf gross-fixes $20.0$ micromol $CO_2$ m$^{-2}$ s$^{-1}$ but photorespiration releases carbon equal to $25$ percent of gross fixation. Find net assimilation.",
+        "result": "$15.0$ micromol $CO_2$ m$^{-2}$ s$^{-1}$ net",
+        "steps": [
+          "Loss: $0.25 \\times 20.0 = 5.0$ micromol m$^{-2}$ s$^{-1}$.",
+          "Net: $20.0 - 5.0 = 15.0$ micromol m$^{-2}$ s$^{-1}$.",
+          "Warming that closes stomata pushes internal $CO_2$ down and raises this penalty further."
+        ],
+        "title": "Net fixation under photorespiration"
+      },
+      "figure": {
+        "caption": "Rubisco carboxylation versus oxygenation branch, with the photorespiratory salvage path and its CO2 loss."
+      },
+      "formula": {
+        "heading": "KEY REACTION · Rubisco oxygenation",
+        "note": "Oxygenation produces one useful 3-PGA and one 2-phosphoglycolate that must be recycled with loss of CO2; the carboxylation-to-oxygenation ratio rises with CO2 concentration.",
+        "tex": "$$RuBP + O_2 \\rightarrow 3\\text{-}PGA + 2\\text{-phosphoglycolate}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "kinetics"
+        },
+        "description": "Raise CO2 or lower temperature to suppress photorespiration and watch net fixation recover.",
+        "sliders": [
+          {
+            "key": "concentration",
+            "label": "CO2 concentration",
+            "max": 2000,
+            "min": 0,
+            "step": 20,
+            "unit": "ppm",
+            "value": 420
+          },
+          {
+            "key": "temperature",
+            "label": "Leaf temperature",
+            "max": 45,
+            "min": 0,
+            "step": 1,
+            "unit": "°C",
+            "value": 30
+          }
+        ],
+        "title": "Mini Experiment: beating photorespiration",
+        "type": "chem"
+      },
+      "paragraphs": [
+        "Rubisco evolved before oxygenic photosynthesis, so it cannot fully distinguish $CO_2$ from $O_2$. In <strong>photorespiration</strong>, oxygenation of $RuBP$ yields one $3$-$PGA$ plus one $2$-phosphoglycolate, a toxic two-carbon compound the leaf must recycle through peroxisomes and mitochondria at the cost of previously fixed carbon and energy. On a hot dry afternoon stomata close, internal carbon dioxide falls, oxygenation can exceed one in three Rubisco reactions, and yield losses in wheat and rice reach an estimated twenty percent or more.",
+        "The salvage pathway releases one $CO_2$ for every two oxygenations, so photorespiration can erase $20$-$30$ percent of gross fixation in $C_3$ crops on hot afternoons when stomata close and internal $CO_2$ falls. The leaf's <strong>$CO_2$ compensation point</strong>, near $40$-$50\\,\\text{ppm}$ for $C_3$ plants, marks where photosynthetic uptake exactly balances respiratory and photorespiratory release.",
+        "Photorespiration is often called wasteful, yet it protects the photosystems from excess excitation and recycles carbon that would otherwise trap phosphate. Still, suppressing it is a major bioengineering target: experimental shortcuts that oxidize glycolate inside the chloroplast have raised field biomass over $20$ percent in trials. The next chapter shows how evolution already solved the problem twice."
+      ],
+      "title": "Photorespiration: Rubisco's Costly Mistake"
+    },
+    {
+      "checks": [
+        {
+          "answer": 3,
+          "placeholder": "Enter a number",
+          "question": "C3 water-use efficiency is 1.2 g per kg water and C4 is 2.5 times higher. What is the C4 value in g per kg?"
+        },
+        {
+          "answer": [
+            "pep carboxylase",
+            "phosphoenolpyruvate carboxylase",
+            "pep"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which enzyme performs the first fixation step in C4 and CAM plants?"
+        }
+      ],
+      "example": {
+        "problem": "A $C_3$ wheat field fixes $1.5\\,\\text{g}$ of biomass per $\\text{kg}$ of transpired water, while neighboring $C_4$ maize fixes double that. How much water does each use per $\\text{kg}$ of biomass?",
+        "result": "Wheat $667\\,\\text{kg}$, maize $333\\,\\text{kg}$ of water per kg of biomass",
+        "steps": [
+          "Wheat: $1000/1.5 = 667\\,\\text{kg}$ of water per kg of biomass.",
+          "Maize: $1000/3.0 = 333\\,\\text{kg}$ of water per kg of biomass.",
+          "Maize saves about $334\\,\\text{kg}$ of water per kg of biomass grown."
+        ],
+        "title": "Water savings of C4"
+      },
+      "figure": {
+        "caption": "C4 Kranz anatomy carbon pump beside the CAM day-night acid storage cycle."
+      },
+      "formula": {
+        "heading": "KEY REACTION · PEP carboxylation",
+        "note": "PEP carboxylase fixes bicarbonate with no oxygenation side reaction, feeding the C4 and CAM pumps that concentrate CO2 around Rubisco.",
+        "tex": "$$PEP + HCO_3^- \\rightarrow oxaloacetate + P_i$$"
+      },
+      "paragraphs": [
+        "$C_4$ plants such as maize and sugarcane defeat photorespiration with a carbon pump. In mesophyll cells, <strong>PEP carboxylase</strong> fixes bicarbonate into four-carbon oxaloacetate; this shuttle moves into <strong>bundle-sheath cells</strong> (Kranz anatomy) where $CO_2$ is released around Rubisco at concentrations many times ambient, nearly saturating carboxylation. The pump costs two extra ATP per carbon delivered, a price worth paying in hot bright fields, which explains why maize outyields wheat there while losing the advantage in cool climates.",
+        "<strong>CAM plants</strong> such as pineapple and cacti run the same pump in time rather than space: stomata open at night to store $CO_2$ as malic acid in the vacuole, then close by day while the acid is decarboxylated behind sealed stomata. Both tricks cost extra $ATP$ ($C_4$ spends about $5$ $ATP$ per $CO_2$ versus $3$ in $C_3$) but pay off in heat, drought, or salinity.",
+        "The payoff shows in water-use efficiency: $C_4$ crops fix roughly twice the carbon per unit of transpired water as $C_3$ crops, and $CAM$ agaves can be several times thriftier still. Breeders now pursue $C_4$ rice to lift yields in warming climates, while ecologists map $C_3$-$C_4$ grass boundaries as living thermometers of rainfall seasonality."
+      ],
+      "title": "C4 and CAM: Carbon-Concentrating Strategies"
+    },
+    {
+      "checks": [
+        {
+          "answer": 576,
+          "placeholder": "Enter a number",
+          "question": "At 2 percent efficiency with 28800 kJ per m2 of solar input, how many kJ per m2 are stored?"
+        },
+        {
+          "answer": [
+            "fluorescence",
+            "chlorophyll fluorescence"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What pigment signal reports PSII operating efficiency in the field?"
+        }
+      ],
+      "example": {
+        "problem": "A field receives $1000\\,\\text{W/m}^2$ for $8\\,\\text{h}$ and converts $2.0$ percent into glucose ($\\Delta H_c = 15.6\\,\\text{kJ/g}$). Find stored energy and glucose mass per square meter.",
+        "result": "$576\\,\\text{kJ/m}^2$ stored, $36.9\\,\\text{g/m}^2$ of glucose",
+        "steps": [
+          "Solar input: $1000 \\times 8 \\times 3600 = 2.88\\times 10^7\\,\\text{J/m}^2 = 28800\\,\\text{kJ/m}^2$.",
+          "Stored: $0.020 \\times 28800 = 576\\,\\text{kJ/m}^2$.",
+          "Glucose: $576/15.6 = 36.9\\,\\text{g/m}^2$ per day."
+        ],
+        "title": "Daily biomass from sunlight"
+      },
+      "figure": {
+        "caption": "Light-response curve of net assimilation with compensation and saturation points, plus global production figures."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Photosynthetic efficiency",
+        "note": "Efficiency eta is the chemical energy stored in biomass divided by total incident solar energy over the same area and time; compare field values near 1-2 percent with the 4.6 percent C3 theoretical maximum.",
+        "tex": "$$\\eta = \\frac{E_{stored}}{E_{solar}}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "climate"
+        },
+        "description": "Vary atmospheric CO2 and latitude to explore how growing conditions shift global photosynthesis.",
+        "sliders": [
+          {
+            "key": "co2",
+            "label": "Atmospheric CO2",
+            "max": 1000,
+            "min": 200,
+            "step": 10,
+            "unit": "ppm",
+            "value": 420
+          },
+          {
+            "key": "latitude",
+            "label": "Latitude",
+            "max": 70,
+            "min": 0,
+            "step": 1,
+            "unit": "deg",
+            "value": 40
+          }
+        ],
+        "title": "Mini Experiment: CO2 and latitude",
+        "type": "earth"
+      },
+      "paragraphs": [
+        "Only a slice of sunlight becomes sugar. Of incident solar energy, about $45$ percent is PAR, antenna losses and the quantum requirement discard most of the rest, and respiration takes its share, leaving theoretical maxima near $4.6$ percent for $C_3$ and $6$ percent for $C_4$ plants. Field crops typically realize $1$-$2$ percent over a season, yet that thin margin powers the biosphere.",
+        "Physiologists measure performance with <strong>light-response curves</strong>: net assimilation rises linearly from the <strong>light compensation point</strong> (often $10$-$40$ micromol m$^{-2}$ s$^{-1}$), bends at the knee, and saturates near $500$-$1500$ micromol m$^{-2}$ s$^{-1}$ depending on species. Gas-exchange chambers track $CO_2$ uptake directly, while chlorophyll fluorescence reports the operating efficiency of PSII in the field.",
+        "Globally, terrestrial gross primary production is about $120\\,\\text{Pg}$ of carbon per year, roughly matching respiration, with oceans adding a similar term. Rising $CO_2$ fertilizes $C_3$ photosynthesis but heat, drought, and nutrient limits increasingly offset the gain. Mastering this chapter's numbers equips you to read crop trials, forest carbon budgets, and climate projections critically."
+      ],
+      "title": "Efficiency and Global Photosynthesis"
+    }
+  ]
+}

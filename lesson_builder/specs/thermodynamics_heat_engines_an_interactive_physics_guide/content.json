@@ -1,0 +1,485 @@
+{
+  "slug": "thermodynamics_heat_engines_an_interactive_physics_guide",
+  "title": "Heat Engines: From Fire to Work",
+  "subtitle": "Master reservoirs, entropy, and the Carnot limit, then analyze Otto, Diesel, and refrigerator cycles like a working thermal engineer.",
+  "heroLead": "The Physics of",
+  "overview": "From temperature scales to the Carnot ceiling, this lesson builds engine fluency step by step. You will apply both laws of thermodynamics, compute ideal and real cycle efficiencies, and judge refrigerators, heat pumps, and future power technologies.",
+  "sim": {
+    "type": "thermo",
+    "title": "Carnot Engine Lab: Hot and Cold Reservoirs",
+    "description": "Raise the hot-reservoir temperature or lower the cold one and watch the Carnot efficiency and work output climb.",
+    "config": {
+      "mode": "carnot"
+    },
+    "sliders": [
+      {
+        "key": "Th",
+        "label": "Hot reservoir",
+        "min": 400,
+        "max": 1200,
+        "step": 10,
+        "value": 600,
+        "unit": "K"
+      },
+      {
+        "key": "Tc",
+        "label": "Cold reservoir",
+        "min": 200,
+        "max": 500,
+        "step": 10,
+        "value": 300,
+        "unit": "K"
+      },
+      {
+        "key": "ratio",
+        "label": "Compression ratio",
+        "min": 2,
+        "max": 12,
+        "step": 0.5,
+        "value": 8,
+        "unit": ":1"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Heat, Temperature, and Thermal Equilibrium",
+      "paragraphs": [
+        "A <strong>heat engine</strong> is any device that converts thermal energy flowing from a hot reservoir to a cold reservoir into useful mechanical work. Before analyzing cycles, you must separate the concepts of <strong>temperature</strong>, which measures the average kinetic energy of particles, from <strong>heat</strong>, which is energy transferred because of a temperature difference. A spark and a furnace can share a temperature while containing vastly different thermal energies.",
+        "When two objects at different temperatures touch, heat flows spontaneously from hot to cold until they reach <strong>thermal equilibrium</strong> at one common temperature. The zeroth law of thermodynamics elevates this observation into a definition: if body A is in equilibrium with B, and B with C, then A is in equilibrium with C. This transitivity is what lets a thermometer reading stand in for the temperature of anything it equilibrates with.",
+        "Engine analysis always uses the absolute <strong>Kelvin scale</strong>, where $0\\,\\text{K}$ is absolute zero and ice melts at $273.15\\,\\text{K}$. The conversion $T(K) = T(^\\circ C) + 273.15$ matters because efficiency formulas use ratios of temperatures, and ratios are meaningless on shifted scales like Celsius. A reservoir at $300^\\circ\\text{C}$ is $573\\,\\text{K}$, nearly twice as hot in absolute terms as one at $27^\\circ\\text{C}$ ($300\\,\\text{K}$)."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Kelvin conversion",
+        "tex": "$$T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$$",
+        "note": "T(K) is absolute temperature in kelvin and T(C) the Celsius reading; engine efficiency ratios must always use kelvin."
+      },
+      "figure": {
+        "caption": "Heat flowing from a hot reservoir to a cold reservoir through an engine, with the Kelvin scale beside Celsius."
+      },
+      "example": {
+        "title": "Kelvin doubling check",
+        "problem": "A hot reservoir is heated from $27^\\circ\\text{C}$ to $327^\\circ\\text{C}$. By what factor does its absolute temperature grow?",
+        "steps": [
+          "Convert the start: $T_1 = 27 + 273.15 = 300.15 \\approx 300\\,\\text{K}$.",
+          "Convert the end: $T_2 = 327 + 273.15 = 600.15 \\approx 600\\,\\text{K}$.",
+          "Form the ratio $T_2/T_1 = 600/300 = 2.0$."
+        ],
+        "result": "The absolute temperature doubles, a factor of $2.0$."
+      },
+      "checks": [
+        {
+          "question": "Convert 127 C to kelvin. What is the absolute temperature in K?",
+          "answer": 400,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Energy transferred solely because of a temperature difference is called what?",
+          "answer": [
+            "heat"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "The First Law: Energy Is Conserved",
+      "paragraphs": [
+        "The <strong>first law of thermodynamics</strong> states that energy is conserved: heat added to a system either raises its internal energy or leaves as work done by the system. In symbols, $\\Delta U = Q - W$, where $\\Delta U$ is the change in <strong>internal energy</strong>, $Q$ is heat entering the system, and $W$ is work the system performs. This sign convention, standard in physics, treats the engine as the system producing work for the outside world.",
+        "For a complete engine cycle the working gas returns to its starting state, so its internal energy change over one cycle is zero ($\\Delta U = 0$). The first law then collapses to $W = Q_h - Q_c$: net work equals heat absorbed from the hot reservoir minus heat rejected to the cold reservoir. Every joule of shaft work must be accounted for as heat taken in minus heat thrown away, and no cycle can output more work than the heat it absorbs.",
+        "Work itself is the area enclosed by the cycle on a pressure-volume ($p$-$V$) diagram, since $W = \\int p\\,dV$ along each stroke. Isothermal expansion at high temperature absorbs heat while producing work; compression at low temperature costs less work and rejects heat. Tracing the loop direction tells you the machine type: clockwise loops are engines, while counterclockwise loops are refrigerators driven by input work."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - first law for a cycle",
+        "tex": "$$W = Q_h - Q_c \\quad\\text{(one complete cycle)}$$",
+        "note": "W is net work output, Qh heat absorbed from the hot reservoir, Qc heat rejected to the cold reservoir; valid because internal energy returns to its start."
+      },
+      "figure": {
+        "caption": "A clockwise p-V cycle loop whose enclosed area equals net work, with heat in at the top and heat out at the bottom."
+      },
+      "example": {
+        "title": "Work from reservoir heats",
+        "problem": "One cycle of an engine absorbs $Q_h = 800\\,\\text{J}$ and rejects $Q_c = 500\\,\\text{J}$. Find the net work and the thermal efficiency.",
+        "steps": [
+          "$W = Q_h - Q_c = 800 - 500 = 300\\,\\text{J}$.",
+          "Efficiency $\\eta = W/Q_h = 300/800 = 0.375$.",
+          "Convert to percent: $0.375 \\times 100 = 37.5$ percent."
+        ],
+        "result": "$W = 300\\,\\text{J}$ and $\\eta = 37.5\\%$."
+      },
+      "checks": [
+        {
+          "question": "An engine absorbs 1200 J and rejects 900 J per cycle. What is the net work in J?",
+          "answer": 300,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "On a p-V diagram, what geometric quantity equals the net work of a cycle?",
+          "answer": [
+            "area",
+            "enclosed area",
+            "loop area"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: bookkeeping heat and work",
+        "description": "Change the reservoir heats and watch the net cycle work respond.",
+        "config": {
+          "mode": "pv"
+        },
+        "sliders": [
+          {
+            "key": "Th",
+            "label": "Heat in Qh",
+            "min": 400,
+            "max": 1200,
+            "step": 20,
+            "value": 800,
+            "unit": "J"
+          },
+          {
+            "key": "Tc",
+            "label": "Heat out Qc",
+            "min": 200,
+            "max": 900,
+            "step": 20,
+            "value": 500,
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "title": "The Second Law and Entropy",
+      "paragraphs": [
+        "The <strong>second law of thermodynamics</strong> says heat never flows spontaneously from cold to hot, and no engine can convert heat fully into work. Every real cycle must reject some waste heat $Q_c$ to its cold reservoir, which caps efficiency below $100\\%$. This asymmetry gives time its arrow: eggs scramble but never unscramble, because the universe counts rearrangements, not intentions.",
+        "The law is quantified by <strong>entropy</strong> $S$, a measure of microscopic disorder defined through reversible heat exchange as $dS = dQ_{rev}/T$. In any isolated system entropy never decreases ($\\Delta S \\ge 0$), reaching its maximum at equilibrium. Friction, unrestrained expansion, and heat flow across finite temperature gaps all generate entropy, and that generated entropy is exactly the lost opportunity to do work.",
+        "For engines the message is practical: rejected heat is not an engineering failure but a physical requirement. Lowering the cold-reservoir temperature or raising the hot one shrinks the unavoidable waste fraction, while any irreversibility inside the machine adds extra waste on top. Entropy bookkeeping therefore sets the budget that every design in later chapters must live within."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - entropy change",
+        "tex": "$$\\Delta S = \\frac{Q_{rev}}{T} \\quad\\text{and}\\quad \\Delta S_{isolated} \\ge 0$$",
+        "note": "Qrev is reversible heat exchanged at absolute temperature T; total entropy of an isolated system can only stay constant or grow."
+      },
+      "figure": {
+        "caption": "Entropy rising as heat crosses a finite temperature gap, with reversible transfer shown beside irreversible mixing."
+      },
+      "example": {
+        "title": "Entropy of rejected heat",
+        "problem": "An engine rejects $Q_c = 600\\,\\text{J}$ reversibly to a reservoir at $T_c = 300\\,\\text{K}$. What entropy does the reservoir gain?",
+        "steps": [
+          "Use $\\Delta S = Q_{rev}/T$ with $Q_{rev} = 600\\,\\text{J}$.",
+          "Divide: $\\Delta S = 600/300 = 2.0\\,\\text{J/K}$.",
+          "The reservoir gains $2.0\\,\\text{J/K}$, which the hot reservoir must at least match in loss."
+        ],
+        "result": "$\\Delta S = 2.0\\,\\text{J/K}$ gained by the cold reservoir."
+      },
+      "checks": [
+        {
+          "question": "A reservoir absorbs 900 J reversibly at 300 K. What is its entropy gain in J/K?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What quantity never decreases in an isolated system?",
+          "answer": [
+            "entropy"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "The Carnot Cycle and Maximum Efficiency",
+      "paragraphs": [
+        "The <strong>Carnot cycle</strong> is the most efficient possible heat engine operating between two reservoirs, built from two isothermal and two adiabatic strokes. Gas expands isothermally at $T_h$ while absorbing $Q_h$, expands adiabatically down to $T_c$, is compressed isothermally while rejecting $Q_c$, then returns adiabatically to $T_h$. Because every step is reversible, no entropy is generated and no other engine between the same reservoirs can beat it.",
+        "Its efficiency depends only on the reservoir temperatures through $\\eta_{Carnot} = 1 - T_c/T_h$, with both temperatures in kelvin. Raising $T_h$ from $600\\,\\text{K}$ to $900\\,\\text{K}$ against $300\\,\\text{K}$ lifts the ceiling from $50\\%$ to $67\\%$, while chilling $T_c$ helps symmetrically. Real power plants approach but never reach this bound, since reversible strokes would take infinitely long and produce zero power.",
+        "Carnot also founded <strong>absolute temperature</strong> itself: the efficiency law defines temperature ratios through measurable heat ratios, independent of any thermometric fluid. Running the cycle backward gives the ideal refrigerator, whose coefficient of performance likewise depends only on the two temperatures. Whenever you meet a new engine, computing its Carnot limit first tells you how much room physics leaves for improvement."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Carnot efficiency",
+        "tex": "$$\\eta_{Carnot} = 1 - \\frac{T_c}{T_h}$$",
+        "note": "Tc and Th are the cold and hot reservoir temperatures in kelvin; no engine between them can exceed this efficiency."
+      },
+      "figure": {
+        "caption": "The four Carnot strokes on a p-V diagram with isotherms at Th and Tc connected by adiabats."
+      },
+      "example": {
+        "title": "Carnot limit of a steam plant",
+        "problem": "A plant works between $T_h = 800\\,\\text{K}$ and $T_c = 320\\,\\text{K}$. Find the Carnot efficiency and the waste heat per $1000\\,\\text{J}$ absorbed.",
+        "steps": [
+          "Form the ratio $T_c/T_h = 320/800 = 0.40$.",
+          "Efficiency $\\eta = 1 - 0.40 = 0.60$, or $60$ percent.",
+          "Waste $Q_c = (1 - 0.60)(1000) = 400\\,\\text{J}$ must be rejected."
+        ],
+        "result": "$\\eta_{Carnot} = 60\\%$ with $400\\,\\text{J}$ rejected per kilojoule absorbed."
+      },
+      "checks": [
+        {
+          "question": "A Carnot engine works between 600 K and 300 K. What is its efficiency in percent?",
+          "answer": 50,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What reversible cycle sets the maximum efficiency between two reservoirs?",
+          "answer": [
+            "carnot",
+            "carnot cycle"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: chasing the Carnot limit",
+        "description": "Push Th up and Tc down to see the reversible ceiling rise.",
+        "config": {
+          "mode": "carnot"
+        },
+        "sliders": [
+          {
+            "key": "Th",
+            "label": "Hot reservoir",
+            "min": 400,
+            "max": 1200,
+            "step": 10,
+            "value": 600,
+            "unit": "K"
+          },
+          {
+            "key": "Tc",
+            "label": "Cold reservoir",
+            "min": 200,
+            "max": 500,
+            "step": 10,
+            "value": 300,
+            "unit": "K"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Otto and Diesel: Engines That Move the World",
+      "paragraphs": [
+        "The <strong>Otto cycle</strong> models the gasoline engines in most cars with four piston strokes: intake, compression, power, and exhaust. Its idealized efficiency is $\\eta = 1 - r^{1-\\gamma}$, where $r$ is the <strong>compression ratio</strong> and $\\gamma \\approx 1.4$ for air. Squeezing the mixture harder extracts more work from the same fuel, which is why sports cars use high compression and high-octane fuel that resists premature detonation.",
+        "The <strong>Diesel cycle</strong> compresses air alone until it glows hot enough to ignite injected fuel spontaneously, reaching ratios of 14:1 to 22:1 versus about 8:1 to 12:1 for gasoline engines. Its efficiency $\\eta = 1 - (1/r^{\\gamma-1})((\\rho^\\gamma - 1)/(\\gamma(\\rho - 1)))$ includes the cutoff ratio $\\rho$ describing how long combustion lasts at constant pressure. Because diesels run leaner and hotter, they convert more fuel energy into work and dominate trucks, ships, and generators.",
+        "Both cycles add heat irreversibly through combustion rather than through gentle isothermal contact, so their efficiencies sit well below the Carnot ceiling for the same peak temperatures. Turbochargers recover exhaust energy to pack more air into each stroke, while hybrids let a small Atkinson-cycle engine linger near its sweet spot. Choosing a cycle means trading peak efficiency against weight, cost, and the pollutants each combustion style produces."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Otto efficiency",
+        "tex": "$$\\eta_{Otto} = 1 - \\frac{1}{r^{\\gamma-1}}$$",
+        "note": "r is the compression ratio Vmax/Vmin and gamma about 1.4 for air; higher compression directly raises ideal gasoline-engine efficiency."
+      },
+      "figure": {
+        "caption": "Otto and Diesel p-V loops side by side, showing compression ratio r and the Diesel constant-pressure heat-addition step."
+      },
+      "example": {
+        "title": "Otto efficiency at 8 to 1",
+        "problem": "A gasoline engine has compression ratio $r = 8$ with $\\gamma = 1.4$. Estimate its ideal Otto efficiency.",
+        "steps": [
+          "Compute $r^{\\gamma-1} = 8^{0.4}$: $\\ln 8 = 2.079$, times $0.4$ gives $0.832$, and $e^{0.832} = 2.30$.",
+          "Invert: $1/2.30 = 0.435$.",
+          "Efficiency $\\eta = 1 - 0.435 = 0.565$, about $56$ percent ideal."
+        ],
+        "result": "$\\eta_{Otto} \\approx 56\\%$ ideally; real engines deliver near half of this."
+      },
+      "checks": [
+        {
+          "question": "An Otto engine has r = 8 and gamma = 1.4 with 1/r^(gamma-1) = 0.435. What is the ideal efficiency in percent?",
+          "answer": 56.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What ratio of maximum to minimum gas volume sets Otto efficiency?",
+          "answer": [
+            "compression ratio",
+            "compression"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Refrigerators and Heat Pumps",
+      "paragraphs": [
+        "Run any engine backward and it becomes a <strong>refrigerator</strong>: input work pumps heat from a cold box into a warm room. Performance is measured by the <strong>coefficient of performance</strong>, $COP = Q_c/W$ for cooling, which unlike efficiency can exceed one because heat moved is not energy created. A refrigerator with $COP = 4$ delivers four joules of cooling per joule of electricity, moving three from inside plus the one supplied.",
+        "A <strong>heat pump</strong> is the same machine aimed at heating, warming a house with heat drawn from cold outdoor air plus the drive work, so $COP_{heat} = Q_h/W = COP_{cool} + 1$. The Carnot refrigerator sets the ceiling at $COP_{Carnot} = T_c/(T_h - T_c)$, which soars when indoor and outdoor temperatures are close. Mild-climate heat pumps therefore deliver three to five units of heat per unit of electricity, far beating resistive heaters.",
+        "Everyday machines embody these cycles: kitchen fridges throttle refrigerant through expansion valves, air conditioners dump indoor heat outside, and winter heat pumps harvest outdoor warmth that feels useless. Defrost cycles, compressor friction, and fan power all trim real COP below the Carnot value. Sizing insulation and choosing refrigerants with gentle environmental impact complete the engineering picture started by pure thermodynamics."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - refrigerator COP",
+        "tex": "$$COP_{cool} = \\frac{Q_c}{W} \\quad\\text{and}\\quad COP_{Carnot} = \\frac{T_c}{T_h - T_c}$$",
+        "note": "Qc is heat removed, W work input, Tc cold and Th hot absolute temperatures; real machines always fall short of the Carnot COP."
+      },
+      "figure": {
+        "caption": "A reversed cycle with work driving heat from the cold box to the warm room, labeled with Qc, W, and Qh arrows."
+      },
+      "example": {
+        "title": "Carnot COP of a freezer",
+        "problem": "An ideal freezer holds $T_c = 260\\,\\text{K}$ in a $T_h = 300\\,\\text{K}$ kitchen. Find its maximum COP and the work needed to remove $800\\,\\text{J}$.",
+        "steps": [
+          "Apply $COP = T_c/(T_h - T_c) = 260/(300 - 260) = 260/40 = 6.5$.",
+          "Work $W = Q_c/COP = 800/6.5 = 123\\,\\text{J}$.",
+          "Real freezers need roughly twice this work because $COP$ falls short of ideal."
+        ],
+        "result": "$COP_{max} = 6.5$, needing at least $123\\,\\text{J}$ of work."
+      },
+      "checks": [
+        {
+          "question": "A Carnot fridge works between 260 K and 300 K. What is its maximum COP?",
+          "answer": 6.5,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What machine uses work to move heat from cold outdoors to warm indoors?",
+          "answer": [
+            "heat pump",
+            "heatpump"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: COP versus temperature gap",
+        "description": "Widen the indoor-outdoor gap and watch the maximum COP fall.",
+        "config": {
+          "mode": "carnot"
+        },
+        "sliders": [
+          {
+            "key": "Tc",
+            "label": "Cold reservoir",
+            "min": 200,
+            "max": 500,
+            "step": 10,
+            "value": 300,
+            "unit": "K"
+          },
+          {
+            "key": "Th",
+            "label": "Hot reservoir",
+            "min": 400,
+            "max": 1200,
+            "step": 10,
+            "value": 600,
+            "unit": "K"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Real Engines: Friction, Finite Time, and Emissions",
+      "paragraphs": [
+        "Real engines fall short of ideal cycles because combustion is violent, heat leaks through cylinder walls, and friction devours sliding motion. Each irreversibility generates entropy $S_{gen}$ and destroys work potential exactly equal to $T_0 S_{gen}$, where $T_0$ is the ambient temperature. Engineers call this destroyed potential <strong>exergy loss</strong>, and minimizing it guides everything from piston coatings to exhaust-heat recovery systems.",
+        "Finite-time thermodynamics adds that reversible operation takes forever, so maximum power arrives at the <strong>Curzon-Ahlborn efficiency</strong> $\\eta = 1 - \\sqrt{T_c/T_h}$, below the Carnot value. A plant between $600\\,\\text{K}$ and $300\\,\\text{K}$ has a Carnot ceiling of $50\\%$ but delivers peak power near $29\\%$. Running slower raises efficiency toward Carnot while shrinking output, so operators choose a compromise between fuel economy and electricity sold.",
+        "Pollution control adds further constraints: high flame temperatures that raise efficiency also breed nitrogen oxides, while incomplete combustion leaves carbon monoxide and soot. Catalytic converters, exhaust-gas recirculation, and particulate filters clean the exhaust at some cost in back-pressure and complexity. The modern engine is therefore a three-way negotiation among thermodynamics, power demand, and clean air."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Curzon-Ahlborn power optimum",
+        "tex": "$$\\eta_{CA} = 1 - \\sqrt{\\frac{T_c}{T_h}}$$",
+        "note": "Efficiency at maximum power for an endoreversible engine; Tc and Th are reservoir kelvin temperatures, always below the Carnot value."
+      },
+      "figure": {
+        "caption": "Power versus efficiency tradeoff curve peaking at the Curzon-Ahlborn point below the Carnot ceiling."
+      },
+      "example": {
+        "title": "Power-optimal efficiency",
+        "problem": "A solar-thermal unit works between $T_h = 600\\,\\text{K}$ and $T_c = 300\\,\\text{K}$. Compare the Carnot ceiling with the Curzon-Ahlborn maximum-power efficiency.",
+        "steps": [
+          "Carnot: $\\eta_C = 1 - 300/600 = 0.50$, or $50$ percent.",
+          "Square root: $\\sqrt{300/600} = \\sqrt{0.5} = 0.707$.",
+          "Curzon-Ahlborn: $\\eta_{CA} = 1 - 0.707 = 0.293$, about $29$ percent."
+        ],
+        "result": "Carnot $50\\%$ bounds; peak power sits near $29\\%$."
+      },
+      "checks": [
+        {
+          "question": "A plant works between 600 K and 300 K. What is the Curzon-Ahlborn efficiency in percent (use 29)?",
+          "answer": 29,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What destroyed potential equals T0 times generated entropy?",
+          "answer": [
+            "exergy",
+            "exergy loss",
+            "availability"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Entropy, Statistics, and the Future of Engines",
+      "paragraphs": [
+        "Ludwig Boltzmann revealed entropy as counting: $S = k_B \\ln W$, where $W$ is the number of microscopic arrangements matching a macrostate and $k_B$ is his constant. Ordered states like separated hot and cold gas occupy few arrangements, while mixed lukewarm gas occupies astronomically many, so random motion almost surely drifts toward uniformity. The second law is thus overwhelming probability, not an extra force pushing heat downhill.",
+        "This statistical view powers technologies beyond pistons: thermoelectric generators convert temperature gaps directly into voltage, fuel cells sidestep Carnot by reacting fuel electrochemically, and combined-cycle plants stack a gas turbine atop a steam turbine to wring out $60\\%$ efficiency. Each innovation either finds a gentler, more reversible path or harvests waste heat a cruder machine discarded.",
+        "Looking ahead, concentrating solar plants store molten salt heat for nighttime generation, geothermal wells tap planetary warmth, and waste-heat recovery outfits ships and factories. Whatever the source, the Carnot ceiling computed from reservoir temperatures still governs, and entropy accounting still prices every shortcut. Mastering these two tools lets you judge any engine claim, from miracle carburetors to fusion startups, in minutes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boltzmann entropy",
+        "tex": "$$S = k_B \\ln W$$",
+        "note": "S is entropy, kB the Boltzmann constant 1.38e-23 J/K, and W the count of microstates; more arrangements means higher entropy."
+      },
+      "figure": {
+        "caption": "Microstate counting for ordered versus mixed gas, showing why entropy grows toward uniform temperature."
+      },
+      "example": {
+        "title": "Combined-cycle ceiling",
+        "problem": "A combined-cycle plant burns gas at $T_h = 1500\\,\\text{K}$ and rejects heat at $T_c = 300\\,\\text{K}$. What Carnot ceiling bounds its advertised $60\\%$ efficiency?",
+        "steps": [
+          "Form $T_c/T_h = 300/1500 = 0.20$.",
+          "Ceiling $\\eta_C = 1 - 0.20 = 0.80$, or $80$ percent.",
+          "An honest $60\\%$ claim sits below $80\\%$, so physics permits it."
+        ],
+        "result": "The Carnot ceiling is $80\\%$, allowing a $60\\%$ real plant."
+      },
+      "checks": [
+        {
+          "question": "A plant works between 1500 K and 300 K. What is its Carnot ceiling in percent?",
+          "answer": 80,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Whose formula S = kB ln W links entropy to microstate counting?",
+          "answer": [
+            "boltzmann"
+          ],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: future fuels and ceilings",
+        "description": "Raise the flame temperature and watch how much headroom physics grants.",
+        "config": {
+          "mode": "carnot"
+        },
+        "sliders": [
+          {
+            "key": "Th",
+            "label": "Hot reservoir",
+            "min": 400,
+            "max": 1200,
+            "step": 10,
+            "value": 600,
+            "unit": "K"
+          },
+          {
+            "key": "ratio",
+            "label": "Compression ratio",
+            "min": 2,
+            "max": 12,
+            "step": 0.5,
+            "value": 8,
+            "unit": ":1"
+          }
+        ]
+      }
+    }
+  ]
+}

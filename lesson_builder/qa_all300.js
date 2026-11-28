@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const ROOT = 'C:\\Users\\ruant\\OneDrive\\Documents\\Omnibot';
+const ROOT = 'C:\\Users\\ruant\\OneDrive\\Documents\\Projects\\Omnibot';
 const OUT = path.join(ROOT, 'lesson_builder', 'qa', 'full');
 fs.mkdirSync(OUT, { recursive: true });
 let topics = JSON.parse(fs.readFileSync(path.join(ROOT, 'lesson_builder', 'topics.json'), 'utf8'))
@@ -29,6 +29,8 @@ async function verifyOne(browser, topic, idx) {
   try {
     await page.goto('file:///' + ROOT.replace(/\\/g, '/') + '/lessons/' + slug + '.html', { waitUntil: 'load', timeout: 45000 });
     await page.waitForTimeout(1000);
+    // Site CSS uses scroll-behavior:smooth; instant jumps keep screenshots honest.
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     const struct = await page.evaluate(() => {
       const root = document.documentElement, body = document.body;
       const d = JSON.parse(document.getElementById('lesson-data').textContent);
@@ -124,6 +126,25 @@ async function verifyOne(browser, topic, idx) {
       return st === 'correct' ? { ok: true } : { ok: false, why: 'state=' + st };
     });
     if (!quiz.ok) fails.push('quiz: ' + quiz.why);
+    // Review section (same .check card markup as chapter checks): wrong then right.
+    const review = await page.evaluate(() => {
+      const el = document.querySelector('#review .check[data-check]');
+      if (!el) return { ok: false, why: 'no review check found' };
+      const answer = JSON.parse(el.getAttribute('data-answer'));
+      const input = el.querySelector('.check-input');
+      const btn = el.querySelector('.check-btn');
+      if (!input || !btn) return { ok: false, why: 'review controls missing' };
+      el.scrollIntoView({ block: 'center' });
+      input.value = typeof answer === 'number' ? String(answer + Math.abs(answer) + 9999) : 'zzz_nope_zzz';
+      btn.click();
+      if (el.getAttribute('data-state') !== 'wrong') return { ok: false, why: 'wrong answer not rejected' };
+      input.value = Array.isArray(answer) ? answer[0] : String(answer);
+      btn.click();
+      const st = el.getAttribute('data-state');
+      const fb = (el.querySelector('.check-feedback') || {}).textContent || '';
+      return st === 'correct' && /Correct/.test(fb) ? { ok: true } : { ok: false, why: 'right answer not accepted' };
+    });
+    if (!review.ok) fails.push('review: ' + review.why);
     // Theme toggle both ways.
     const theme = await page.evaluate(() => {
       const btn = document.querySelector('.theme-toggle');

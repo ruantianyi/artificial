@@ -1,1 +1,499 @@
-{"chapters": [{"checks": [{"answer": 5, "placeholder": "Enter a number", "question": "For $T(x, y) = (3x - y, 2y)$, what is the first component of $T(2, 1)$?"}, {"answer": ["origin", "zero", "zero vector", "(0,0)"], "placeholder": "Enter a keyword", "question": "Which single point must every linear transformation leave fixed?"}], "example": {"problem": "Consider $T(x, y) = (2x + y, x - y)$. Verify that it fixes the origin, and compute $T(3, -1)$.", "result": "$T(3, -1) = (5, 4)$.", "steps": ["Origin test: $T(0, 0) = (2(0) + 0, 0 - 0) = (0, 0)$, so the map passes the first necessary check.", "First component at $(3, -1)$: $2(3) + (-1) = 6 - 1 = 5$.", "Second component at $(3, -1)$: $3 - (-1) = 3 + 1 = 4$.", "Each output component combines $x$ and $y$ with no constant term, so $T$ is linear and $T(3, -1) = (5, 4)$."], "title": "Testing a map for linearity"}, "figure": {"caption": "The plane under a linear map: vectors u = (2, 1) and v = (1, 2) with their sum w = (3, 3), the origin pinned, and grid lines staying straight and parallel."}, "formula": {"heading": "KEY RELATION \u00b7 Linearity rules", "note": "$T$ maps plane vectors to plane vectors, $\\mathbf{u}$ and $\\mathbf{v}$ are any vectors, and $c$ is any scalar; together the two rules define linearity.", "tex": "$$T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v}), \\qquad T(c\\mathbf{v}) = c\\,T(\\mathbf{v})$$"}, "paragraphs": ["A linear transformation of the plane is a function $T$ that takes each vector to another vector while respecting the two operations that make vectors useful: addition and scaling. Formally, $T$ is linear when $T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ for all vectors $\\mathbf{u}$ and $\\mathbf{v}$, and $T(c\\mathbf{v}) = cT(\\mathbf{v})$ for every scalar $c$. These two rules, called <strong>additivity</strong> and <strong>homogeneity</strong>, are the entire definition, and everything else in this lesson follows from them.", "Two quick consequences shape all geometric thinking about linear maps. Setting $c = 0$ in the homogeneity rule gives $T(\\mathbf{0}) = \\mathbf{0}$, so every linear transformation fixes the <strong>origin</strong>, and any map that moves the origin, such as a translation, is instantly disqualified. Additivity further forces straight lines through the origin to map to straight lines through the origin, and parallel lines to stay parallel, so a square grid always deforms into a grid of parallelograms.", "The most useful fact of the chapter is that every linear transformation of the plane can be written as multiplication by a $2 \\times 2$ matrix, and every such matrix defines a linear transformation. This turns abstract rules into concrete arithmetic: once you know where the two basis vectors go, you know the whole map, because every other vector is a combination of those two. The next chapter shows exactly how to read that matrix from the image of the unit square."], "title": "What Makes a Transformation Linear"}, {"checks": [{"answer": 5, "placeholder": "Enter a number", "question": "With $A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}$, what is the first component of $T(2, -1)$?"}, {"answer": ["basis vectors", "standard basis vectors", "e1 and e2", "standard basis"], "placeholder": "Enter a keyword", "question": "The columns of the standard matrix are the images of which vectors?"}], "example": {"problem": "A linear map sends $\\mathbf{e}_1$ to $(2, 1)$ and $\\mathbf{e}_2$ to $(-1, 3)$. Write its standard matrix $A$ and compute $T(1, 2)$.", "result": "$A = \\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\end{pmatrix}$ and $T(1, 2) = (0, 7)$.", "steps": ["Stack the images as columns: $A = \\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\end{pmatrix}$.", "Expand the input vector: $T(1, 2) = 1 \\cdot (2, 1) + 2 \\cdot (-1, 3)$.", "First component: $2 + 2(-1) = 2 - 2 = 0$; second component: $1 + 2(3) = 7$.", "Hence $T(1, 2) = (0, 7)$, which also equals $A$ times $(1, 2)$ computed row by row."], "title": "Building a matrix from basis images"}, "figure": {"caption": "The unit square with edges e1 and e2 mapping to the parallelogram spanned by columns (2, 1) and (-1, 3), the standard matrix read from the image."}, "formula": {"heading": "KEY RELATION \u00b7 Standard matrix from basis images", "note": "The first column $(a, c)$ is $T(\\mathbf{e}_1)$, the second column $(b, d)$ is $T(\\mathbf{e}_2)$, and every output is $x$ times column 1 plus $y$ times column 2.", "tex": "$$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}, \\qquad T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax + by \\\\ cx + dy \\end{pmatrix}$$"}, "miniSim": {"config": {"mode": "transform"}, "description": "Change the diagonal entries and watch each basis vector carry its matrix column and the unit square image with it.", "sliders": [{"key": "a", "label": "a (column 1, x)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 2}, {"key": "d", "label": "d (column 2, y)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 1}], "title": "Mini Experiment: columns follow the basis images", "type": "matrix"}, "paragraphs": ["Write $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$ for the <strong>standard basis</strong> vectors. Because any vector splits as $(x, y) = x\\mathbf{e}_1 + y\\mathbf{e}_2$, linearity determines the whole map from just two outputs: $T(x, y) = xT(\\mathbf{e}_1) + yT(\\mathbf{e}_2)$. If $T(\\mathbf{e}_1) = (a, c)$ and $T(\\mathbf{e}_2) = (b, d)$, stacking these images as columns gives the <strong>standard matrix</strong> of the transformation $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, and then $T(\\mathbf{v}) = A\\mathbf{v}$ for every input vector $\\mathbf{v}$.", "The unit square with corners $(0,0)$, $(1,0)$, $(1,1)$, and $(0,1)$ is the perfect diagnostic picture. Its edges along $\\mathbf{e}_1$ and $\\mathbf{e}_2$ map to the two columns of $A$, so the square always lands on the parallelogram spanned by those columns, with the origin pinned. Reading a transformation from its picture therefore means reading the matrix columns as the landing spots of $(1, 0)$ and $(0, 1)$, a skill the figures in this lesson drill repeatedly.", "To compute with the matrix, use <strong>matrix-vector multiplication</strong>: $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax + by \\\\ cx + dy \\end{pmatrix}$. Each output component dots one matrix row with the input vector, which is exactly the combination $xT(\\mathbf{e}_1) + yT(\\mathbf{e}_2)$ written compactly. Try it on the worked example below, then confirm in the simulator that dragging the entries $a$ and $d$ moves the basis images and reshapes the unit-square parallelogram."], "title": "The Unit Square and the Standard Matrix"}, {"checks": [{"answer": -1, "placeholder": "Enter a number", "question": "What is the first component of $R(90^\\circ)$ applied to $(0, 1)$?"}, {"answer": ["1", "one"], "placeholder": "Enter a keyword", "question": "What is the determinant of every rotation matrix?"}], "example": {"problem": "Apply $R(60^\\circ)$ to the vector $(1, 0)$ and give both components of the image.", "result": "$R(60^\\circ)(1, 0) \\approx (0.5, 0.866)$.", "steps": ["Look up the angle values: $\\cos 60^\\circ = 0.5$ and $\\sin 60^\\circ = \\sqrt{3}/2 \\approx 0.866$.", "First component: $x' = (0.5)(1) + (-0.866)(0) = 0.5$.", "Second component: $y' = (0.866)(1) + (0.5)(0) \\approx 0.866$.", "Length check: $\\sqrt{0.5^2 + 0.866^2} = \\sqrt{0.25 + 0.75} = 1$, as rotation preserves length."], "title": "Rotating by 60 degrees"}, "figure": {"caption": "Rotation by 60 degrees on the unit circle: (1, 0) swings along the arc to (0.5, 0.866) while the angle theta is marked at the origin."}, "formula": {"heading": "KEY RELATION \u00b7 Rotation matrix", "note": "$\\theta$ is the counterclockwise angle from the positive $x$-axis, the columns are the rotated basis vectors, and the transpose $R^T$ undoes the rotation.", "tex": "$$R(\\theta) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}, \\qquad R(\\theta)^{-1} = R(-\\theta) = R(\\theta)^T$$"}, "paragraphs": ["A counterclockwise <strong>rotation</strong> by angle $\\theta$ about the origin sends $\\mathbf{e}_1 = (1, 0)$ to $(\\cos\\theta, \\sin\\theta)$, because that point sits at angle $\\theta$ on the unit circle. The second basis vector $\\mathbf{e}_2 = (0, 1)$ starts a quarter turn ahead, so it lands on $(-\\sin\\theta, \\cos\\theta)$. Stacking these images as columns gives the rotation matrix $R(\\theta) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$.", "Rotations are the gentlest linear maps: they preserve every length and every angle, so shapes turn without stretching or distorting. Their determinant is $\\cos^2\\theta + \\sin^2\\theta = 1$, which Chapter 6 will interpret as preserving area exactly. The inverse of $R(\\theta)$ is simply $R(-\\theta)$, a rotation back by the same angle, and it also equals the transpose of the matrix, a property called <strong>orthogonality</strong>.", "Three special angles deserve memory: $R(90^\\circ) = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ sends $(x, y)$ to $(-y, x)$, $R(180^\\circ) = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ negates both components, and $R(270^\\circ)$ sends $(x, y)$ to $(y, -x)$. Applying two rotations in a row adds their angles, so $R(30^\\circ)$ twice equals $R(60^\\circ)$, a first glimpse of the composition rule developed in Chapter 5."], "title": "Rotations of the Plane"}, {"checks": [{"answer": 6, "placeholder": "Enter a number", "question": "Scale $(2, 4)$ by $s_x = 3$ and $s_y = 0.5$. What is the first component of the image?"}, {"answer": ["shear", "a shear", "shearing", "horizontal shear"], "placeholder": "Enter a keyword", "question": "Which transformation tilts vertical lines but preserves every area?"}], "example": {"problem": "Apply the horizontal shear with $k = 2$ to the point $(1, 3)$.", "result": "The point $(1, 3)$ shears to $(7, 3)$.", "steps": ["Write the shear matrix: $H = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$.", "First component: $x' = 1 + 2(3) = 7$, pushed right by twice its height.", "Second component: $y' = 0(1) + 1(3) = 3$, unchanged as promised."], "title": "Shearing a point"}, "figure": {"caption": "A horizontal shear with k = 2: the unit square leans into a parallelogram as each point slides right by twice its height, with area unchanged."}, "formula": {"heading": "KEY RELATION \u00b7 Scale, reflect, shear", "note": "$S$ scales by $s_x$ and $s_y$, $F$ reflects across the $x$-axis, and $H$ shears horizontally with factor $k$, sliding $(x, y)$ to $(x + ky, y)$.", "tex": "$$S = \\begin{pmatrix} s_x & 0 \\\\ 0 & s_y \\end{pmatrix}, \\quad F = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}, \\quad H = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$$"}, "miniSim": {"config": {"mode": "transform"}, "description": "Slide the off-diagonal entries and watch horizontal and vertical shears tilt the grid in perpendicular directions.", "sliders": [{"key": "b", "label": "b (x shear)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 1}, {"key": "c", "label": "c (y shear)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 0}], "title": "Mini Experiment: shearing both ways", "type": "matrix"}, "paragraphs": ["A <strong>scaling</strong> matrix $S = \\begin{pmatrix} s_x & 0 \\\\ 0 & s_y \\end{pmatrix}$ stretches the plane by $s_x$ horizontally and $s_y$ vertically, so $(x, y)$ lands on $(s_x x, s_y y)$. When $s_x = s_y = s$ the scaling is uniform and every shape keeps its proportions, as in zooming a map; when the factors differ, circles become ellipses and the grid rectangles change aspect ratio. Negative factors flip the plane across an axis while scaling it.", "A <strong>reflection</strong> flips the plane across a line through the origin. Flipping across the $x$-axis uses $\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$, across the $y$-axis $\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$, and across the diagonal $y = x$ the swap matrix $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$. Every reflection has determinant $-1$, the algebraic fingerprint of reversing orientation: clockwise orderings of shapes come out counterclockwise.", "A horizontal <strong>shear</strong> $H = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$ slides each point sideways by an amount proportional to its height, sending $(x, y)$ to $(x + ky, y)$. Vertical lines tilt while horizontal lines stay put, so rectangles lean into parallelograms, yet the area never changes because the determinant is $1$. Shears model sliding layers of rock, italic typefaces, and the sideways smear in the mini simulator below."], "title": "Scales, Reflections, and Shears"}, {"checks": [{"answer": 4, "placeholder": "Enter a number", "question": "With $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ and $B = \\begin{pmatrix} 2 & 0 \\\\ 1 & 1 \\end{pmatrix}$, what is the top-left entry of $AB$?"}, {"answer": ["no"], "placeholder": "Enter yes or no", "question": "Does $AB$ always equal $BA$ for $2 \\times 2$ matrices?"}], "example": {"problem": "Let $T$ rotate by $90^\\circ$ counterclockwise and $S$ double the $x$-component. Find the standard matrix of $S \\circ T$ and apply it to $(1, 1)$.", "result": "$[S \\circ T] = \\begin{pmatrix} 0 & -2 \\\\ 1 & 0 \\end{pmatrix}$ and the image of $(1, 1)$ is $(-2, 1)$.", "steps": ["Write the factors: $[T] = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ and $[S] = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$.", "Multiply in application order, $[S]$ on the left: $[S \\circ T] = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & -2 \\\\ 1 & 0 \\end{pmatrix}$.", "Step-by-step check: $T(1, 1) = (-1, 1)$, then $S(-1, 1) = (-2, 1)$.", "One-shot check: $\\begin{pmatrix} 0 & -2 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = (-2, 1)$, matching the two-step result."], "title": "Rotate, then stretch"}, "figure": {"caption": "Composition in two steps: (1, 1) rotates 90 degrees to (-1, 1), then doubles its x-component to land on (-2, 1)."}, "formula": {"heading": "KEY RELATION \u00b7 Composition is matrix product", "note": "$[T]$ denotes the standard matrix of $T$, the rightmost factor acts first, and each entry of the product dots a row of the left matrix with a column of the right one.", "tex": "$$[S \\circ T] = [S]\\,[T], \\qquad \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} e & f \\\\ g & h \\end{pmatrix} = \\begin{pmatrix} ae+bg & af+bh \\\\ ce+dg & cf+dh \\end{pmatrix}$$"}, "paragraphs": ["Applying one transformation after another builds a <strong>composition</strong>: first $T$, then $S$, written $S \\circ T$ with the first map on the right. Because each map is just matrix multiplication, the combination is too, and its standard matrix is the product $[S][T]$ in that same right-to-left order. This is the whole reason matrix multiplication is defined the way it is: it makes the algebra of matrices mirror the geometry of doing one deformation after another.", "Order almost always matters, so $S \\circ T$ usually differs from $T \\circ S$. Rotating $(1, 0)$ by $90^\\circ$ and then doubling the $x$-component gives $(0, 1)$ and then $(0, 1)$, unchanged by the second step, but doubling first gives $(2, 0)$ and then the rotation carries it to $(0, 2)$. The two orders land a full unit apart, and the corresponding matrix products $SR$ and $RS$ differ as matrices, a non-<strong>commutativity</strong> you must never ignore.", "To multiply matrices by hand, dot each row of the left matrix with each column of the right one: row $i$ of $A$ times column $j$ of $B$ becomes entry $(i, j)$ of $AB$. For $2 \\times 2$ matrices this gives four such dot products, spelled out in the key relation below. Repeated application is just powers, so $A^2 = AA$ applies $A$ twice, $A^3$ applies it three times, and the shear $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ squared is $\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$."], "title": "Composition and Matrix Multiplication"}, {"checks": [{"answer": 10, "placeholder": "Enter a number", "question": "What is the determinant of $\\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$?"}, {"answer": ["singular", "noninvertible", "non-invertible"], "placeholder": "Enter a keyword", "question": "A matrix with determinant zero is called what?"}], "example": {"problem": "For $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$, compute $\\det A$ and use it to find the image area of a triangle of area $2$.", "result": "$\\det A = 6$, so the triangle maps to area $12$.", "steps": ["Apply the $2 \\times 2$ rule: $\\det A = (2)(3) - (1)(0) = 6$.", "The unit square therefore maps to a parallelogram of area $6$, spanned by columns $(2, 0)$ and $(1, 3)$.", "Scale the triangle: new area $= |6| \\cdot 2 = 12$."], "title": "A unit square scaled to area 6"}, "figure": {"caption": "The determinant as area: the unit square of area 1 maps under columns (2, 0) and (1, 3) to a parallelogram of area det = 6."}, "formula": {"heading": "KEY RELATION \u00b7 Determinant and area scaling", "note": "$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, $R$ is any plane region, and the absolute value converts the signed area factor into a true area multiplier.", "tex": "$$\\det A = ad - bc, \\qquad \\text{area}(T(R)) = |\\det A|\\,\\text{area}(R), \\qquad \\det(AB) = (\\det A)(\\det B)$$"}, "miniSim": {"config": {"mode": "transform"}, "description": "Change the diagonal entries and watch the unit square image grow or shrink while its area tracks a times d minus b times c.", "sliders": [{"key": "a", "label": "a (x stretch)", "max": 3, "min": -1, "step": 0.1, "unit": "", "value": 2}, {"key": "d", "label": "d (y stretch)", "max": 3, "min": -1, "step": 0.1, "unit": "", "value": 3}], "title": "Mini Experiment: stretching area", "type": "matrix"}, "paragraphs": ["The <strong>determinant</strong> of $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ is the single number $\\det A = ad - bc$, and its geometry is vivid: it is the signed area of the parallelogram that the unit square maps to. Because every region is tiled by tiny squares that all deform the same way, the determinant scales every area by the same factor, so $\\text{area}(T(R)) = |\\det A| \\cdot \\text{area}(R)$ for any region $R$.", "The sign carries orientation information: a positive determinant preserves the counterclockwise ordering of shapes, while a negative one reverses it, as every reflection does with $\\det = -1$. The extreme case $\\det A = 0$ means the unit square collapses flat onto a line or a point, so the whole plane crushes into something with zero area. Such a matrix is called <strong>singular</strong>, and it can never be undone, the theme of Chapter 7.", "Determinants multiply across compositions: $\\det(AB) = (\\det A)(\\det B)$, because applying two area scalings in a row multiplies their factors. This one rule recovers every special case met so far: rotations and shears keep $\\det = 1$ and preserve area, scalings give $\\det = s_x s_y$, and reflections give $\\det = -1$. Drag $a$ and $d$ in the simulator below and watch the reported area factor track the product $ad - bc$ exactly."], "title": "The Determinant as Area Scale"}, {"checks": [{"answer": 0.5, "placeholder": "Enter a number", "question": "For $A = \\begin{pmatrix} 2 & 0 \\\\ 1 & 2 \\end{pmatrix}$, what is the top-left entry of $A^{-1}$?"}, {"answer": ["a", "a inverse", "a-inverse", "the a inverse"], "placeholder": "Enter a keyword", "question": "To undo the product $AB$, which factor's inverse is applied to a vector first?"}], "example": {"problem": "Invert $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ and use the inverse to find the input vector that maps to $(3, 2)$.", "result": "$A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$ and the preimage of $(3, 2)$ is $(1, 1)$.", "steps": ["Determinant: $\\det A = (2)(1) - (1)(1) = 1$, nonzero, so the inverse exists.", "Pocket formula: $A^{-1} = \\frac{1}{1}\\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.", "Apply it to the output: $\\mathbf{x} = A^{-1}(3, 2) = (3 - 2, -3 + 4) = (1, 1)$.", "Verify forward: $A(1, 1) = (2 + 1, 1 + 1) = (3, 2)$, confirming the round trip."], "title": "Inverting and verifying"}, "figure": {"caption": "Inverse round trip: A sends (1, 1) to (3, 2) and the inverse matrix walks it back to (1, 1), with the identity restoring every point."}, "formula": {"heading": "KEY RELATION \u00b7 Inverse of a 2x2 matrix", "note": "The formula needs $\\det A = ad - bc \\ne 0$; $I$ is the $2 \\times 2$ identity, and the reversed order in $(AB)^{-1}$ undoes the last map first.", "tex": "$$A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}, \\qquad A^{-1}A = AA^{-1} = I, \\qquad (AB)^{-1} = B^{-1}A^{-1}$$"}, "paragraphs": ["The <strong>inverse</strong> of a transformation $T$ is the map $T^{-1}$ that undoes it, sending every output back to its input, so $T^{-1}(T(\\mathbf{v})) = \\mathbf{v}$ for all $\\mathbf{v}$. In matrix terms the inverse matrix $A^{-1}$ satisfies $A^{-1}A = AA^{-1} = I$, where $I = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ is the identity that leaves every vector alone. Geometrically the inverse un-rotates, un-scales, and un-shears, walking the deformation backwards step by step.", "For $2 \\times 2$ matrices there is a pocket formula: if $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ and $\\det A \\ne 0$, then $A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$, swapping the diagonal, negating the off-diagonal, and dividing by the determinant. The division explains exactly when inverses fail: if $\\det A = 0$ the formula divides by zero, because a map that crushes the plane flat destroys the information needed to reverse it.", "Undoing a composition reverses its order: $(AB)^{-1} = B^{-1}A^{-1}$, like taking off shoes before socks after putting socks on first. Inverses also solve linear systems in one stroke, since $A\\mathbf{x} = \\mathbf{b}$ multiplies through by $A^{-1}$ to give $\\mathbf{x} = A^{-1}\\mathbf{b}$, a unique solution whenever $A$ is invertible. Graphics engines lean on this constantly, inverting camera and model matrices to shuttle points between world and screen coordinates."], "title": "Inverse Transformations"}, {"checks": [{"answer": 2, "placeholder": "Enter a number", "question": "Translate $(3, 4)$ by $(-1, 2)$. What is the first component of the result?"}, {"answer": ["homogeneous", "homogeneous coordinates"], "placeholder": "Enter a keyword", "question": "What coordinate trick lets translations act as matrix multiplications?"}], "example": {"problem": "A game engine rotates the sprite point $(1, 0)$ by $90^\\circ$ counterclockwise, then translates it by $(5, 2)$. Where does the point land?", "result": "The sprite point lands on $(5, 3)$.", "steps": ["Rotate first: $R(90^\\circ)(1, 0) = (0, 1)$, so the point now aims straight up.", "Translate the result: $(0, 1) + (5, 2) = (5, 3)$.", "In homogeneous form this is one chain: the translation matrix times the embedded rotation times $(1, 0, 1)$ gives $(5, 3, 1)$, read off as $(5, 3)$."], "title": "Posing a sprite"}, "figure": {"caption": "A game sprite posed by matrices: triangle vertex (1, 0) rotates 90 degrees to (0, 1), then translates by (5, 2) to rest at (5, 3)."}, "formula": {"heading": "KEY RELATION \u00b7 Homogeneous translation", "note": "$(t_x, t_y)$ is the translation vector, the appended $1$ carries the shift through the multiplication, and rotations and scalings embed as the top-left $2 \\times 2$ block.", "tex": "$$T_{trans} = \\begin{pmatrix} 1 & 0 & t_x \\\\ 0 & 1 & t_y \\\\ 0 & 0 & 1 \\end{pmatrix}, \\qquad T_{trans}\\begin{pmatrix} x \\\\ y \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} x + t_x \\\\ y + t_y \\\\ 1 \\end{pmatrix}$$"}, "miniSim": {"config": {"mode": "transform"}, "description": "Tune two matrix entries to rotate and stretch a sprite, the same posing step a game engine runs once per object.", "sliders": [{"key": "a", "label": "a (x aim)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 1}, {"key": "c", "label": "c (y lean)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 0}], "title": "Mini Experiment: posing the sprite", "type": "matrix"}, "paragraphs": ["Every frame of a 2D game is a storm of matrix multiplications: each sprite carries a <strong>model matrix</strong> that rotates, scales, and positions it, and the graphics chip multiplies every vertex by that matrix, millions of points per frame. Rotation matrices aim turrets and spin puzzle pieces, scalings grow explosions and shrink distant objects, and shears fake motion blur or italic text. Because compositions collapse into a single matrix, the whole pose of an object costs just one multiplication per vertex.", "One everyday move is missing: translations slide the origin, so by Chapter 1 they cannot be linear maps of the plane. Graphics solves this with <strong>homogeneous coordinates</strong>, writing each point $(x, y)$ as $(x, y, 1)$ so that a $3 \\times 3$ matrix can smuggle the shift into its third column: $\\begin{pmatrix} 1 & 0 & t_x \\\\ 0 & 1 & t_y \\\\ 0 & 0 & 1 \\end{pmatrix}$ sends $(x, y, 1)$ to $(x + t_x, y + t_y, 1)$. Rotations and scalings embed into the same $3 \\times 3$ format, so every rigid motion becomes one uniform multiplication.", "The full rendering <strong>pipeline</strong> chains these matrices: a model matrix poses each object, a view matrix moves the world opposite the camera, and a projection matrix flattens depth onto the screen. The engine multiplies all three once per object into a single matrix $P = P_{proj} P_{view} P_{model}$, then streams every vertex through it. That final matrix is the destination of this whole lesson: one small table of numbers that rotates, scales, shears, and translates entire worlds."], "title": "Transformations in Computer Graphics"}], "heroLead": "The Geometry of", "overview": "Every 2D video game, map projection, and robotics controller runs on linear transformations. This lesson builds matrices from the images of basis vectors, explores rotations, scales, reflections, and shears, explains composition and determinants geometrically, and ends with the homogeneous coordinates behind computer graphics.", "sim": {"config": {"mode": "transform"}, "description": "Drag the matrix entries and watch the grid, the unit square, and the basis vectors deform in real time.", "sliders": [{"key": "a", "label": "a (top-left)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 1}, {"key": "b", "label": "b (top-right)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 0}, {"key": "d", "label": "d (bottom-right)", "max": 2, "min": -2, "step": 0.1, "unit": "", "value": 1}], "title": "Transformation Lab: Deform the Grid", "type": "matrix"}, "slug": "linear_transformations", "subtitle": "Master the geometry of matrices: rotate, scale, shear, and compose transformations of the plane, and see how graphics engines use them.", "title": "Linear Transformations & Geometry"}
+{
+  "chapters": [
+    {
+      "checks": [
+        {
+          "answer": 5,
+          "placeholder": "Enter a number",
+          "question": "For $T(x, y) = (3x - y, 2y)$, what is the first component of $T(2, 1)$?"
+        },
+        {
+          "answer": [
+            "origin",
+            "zero",
+            "zero vector",
+            "(0,0)"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which single point must every linear transformation leave fixed?"
+        }
+      ],
+      "example": {
+        "problem": "Consider $T(x, y) = (2x + y, x - y)$. Verify that it fixes the origin, and compute $T(3, -1)$.",
+        "result": "$T(3, -1) = (5, 4)$.",
+        "steps": [
+          "Origin test: $T(0, 0) = (2(0) + 0, 0 - 0) = (0, 0)$, so the map passes the first necessary check.",
+          "First component at $(3, -1)$: $2(3) + (-1) = 6 - 1 = 5$.",
+          "Second component at $(3, -1)$: $3 - (-1) = 3 + 1 = 4$.",
+          "Each output component combines $x$ and $y$ with no constant term, so $T$ is linear and $T(3, -1) = (5, 4)$."
+        ],
+        "title": "Testing a map for linearity"
+      },
+      "figure": {
+        "caption": "The plane under a linear map: vectors u = (2, 1) and v = (1, 2) with their sum w = (3, 3), the origin pinned, and grid lines staying straight and parallel."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Linearity rules",
+        "note": "$T$ maps plane vectors to plane vectors, $\\mathbf{u}$ and $\\mathbf{v}$ are any vectors, and $c$ is any scalar; together the two rules define linearity.",
+        "tex": "$$T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v}), \\qquad T(c\\mathbf{v}) = c\\,T(\\mathbf{v})$$"
+      },
+      "paragraphs": [
+        "A linear transformation of the plane is a function $T$ that takes each vector to another vector while respecting the two operations that make vectors useful: addition and scaling. Formally, $T$ is linear when $T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ for all vectors $\\mathbf{u}$ and $\\mathbf{v}$, and $T(c\\mathbf{v}) = cT(\\mathbf{v})$ for every scalar $c$. These two rules, called <strong>additivity</strong> and <strong>homogeneity</strong>, are the entire definition, and everything else in this lesson follows from them.",
+        "Two quick consequences shape all geometric thinking about linear maps. Setting $c = 0$ in the homogeneity rule gives $T(\\mathbf{0}) = \\mathbf{0}$, so every linear transformation fixes the <strong>origin</strong>, and any map that moves the origin, such as a translation, is instantly disqualified. Additivity further forces straight lines through the origin to map to straight lines through the origin, and parallel lines to stay parallel, so a square grid always deforms into a grid of parallelograms.",
+        "The most useful fact of the chapter is that every linear transformation of the plane can be written as multiplication by a $2 \\times 2$ matrix, and every such matrix defines a linear transformation. This turns abstract rules into concrete arithmetic: once you know where the two basis vectors go, you know the whole map, because every other vector is a combination of those two. The next chapter shows exactly how to read that matrix from the image of the unit square."
+      ],
+      "title": "What Makes a Transformation Linear"
+    },
+    {
+      "checks": [
+        {
+          "answer": 5,
+          "placeholder": "Enter a number",
+          "question": "With $A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}$, what is the first component of $T(2, -1)$?"
+        },
+        {
+          "answer": [
+            "basis vectors",
+            "standard basis vectors",
+            "e1 and e2",
+            "standard basis"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "The columns of the standard matrix are the images of which vectors?"
+        }
+      ],
+      "example": {
+        "problem": "A linear map sends $\\mathbf{e}_1$ to $(2, 1)$ and $\\mathbf{e}_2$ to $(-1, 3)$. Write its standard matrix $A$ and compute $T(1, 2)$.",
+        "result": "$A = \\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\end{pmatrix}$ and $T(1, 2) = (0, 7)$.",
+        "steps": [
+          "Stack the images as columns: $A = \\begin{pmatrix} 2 & -1 \\\\ 1 & 3 \\end{pmatrix}$.",
+          "Expand the input vector: $T(1, 2) = 1 \\cdot (2, 1) + 2 \\cdot (-1, 3)$.",
+          "First component: $2 + 2(-1) = 2 - 2 = 0$; second component: $1 + 2(3) = 7$.",
+          "Hence $T(1, 2) = (0, 7)$, which also equals $A$ times $(1, 2)$ computed row by row."
+        ],
+        "title": "Building a matrix from basis images"
+      },
+      "figure": {
+        "caption": "The unit square with edges e1 and e2 mapping to the parallelogram spanned by columns (2, 1) and (-1, 3), the standard matrix read from the image."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Standard matrix from basis images",
+        "note": "The first column $(a, c)$ is $T(\\mathbf{e}_1)$, the second column $(b, d)$ is $T(\\mathbf{e}_2)$, and every output is $x$ times column 1 plus $y$ times column 2.",
+        "tex": "$$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}, \\qquad T\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax + by \\\\ cx + dy \\end{pmatrix}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "transform"
+        },
+        "description": "Change the diagonal entries and watch each basis vector carry its matrix column and the unit square image with it.",
+        "sliders": [
+          {
+            "key": "a",
+            "label": "a (column 1, x)",
+            "max": 2,
+            "min": -2,
+            "step": 0.1,
+            "unit": "",
+            "value": 2
+          },
+          {
+            "key": "d",
+            "label": "d (column 2, y)",
+            "max": 2,
+            "min": -2,
+            "step": 0.1,
+            "unit": "",
+            "value": 1
+          }
+        ],
+        "title": "Mini Experiment: columns follow the basis images",
+        "type": "matrix"
+      },
+      "paragraphs": [
+        "Write $\\mathbf{e}_1 = (1, 0)$ and $\\mathbf{e}_2 = (0, 1)$ for the <strong>standard basis</strong> vectors. Because any vector splits as $(x, y) = x\\mathbf{e}_1 + y\\mathbf{e}_2$, linearity determines the whole map from just two outputs: $T(x, y) = xT(\\mathbf{e}_1) + yT(\\mathbf{e}_2)$. If $T(\\mathbf{e}_1) = (a, c)$ and $T(\\mathbf{e}_2) = (b, d)$, stacking these images as columns gives the <strong>standard matrix</strong> of the transformation $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, and then $T(\\mathbf{v}) = A\\mathbf{v}$ for every input vector $\\mathbf{v}$. For instance, if the images are (2, 1) and (0, 3), the matrix has those columns and the input (4, 5) lands on four times the first plus five times the second, namely (8, 19).",
+        "The unit square with corners $(0,0)$, $(1,0)$, $(1,1)$, and $(0,1)$ is the perfect diagnostic picture. Its edges along $\\mathbf{e}_1$ and $\\mathbf{e}_2$ map to the two columns of $A$, so the square always lands on the parallelogram spanned by those columns, with the origin pinned. Reading a transformation from its picture therefore means reading the matrix columns as the landing spots of $(1, 0)$ and $(0, 1)$, a skill the figures in this lesson drill repeatedly.",
+        "To compute with the matrix, use <strong>matrix-vector multiplication</strong>: $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} ax + by \\\\ cx + dy \\end{pmatrix}$. Each output component dots one matrix row with the input vector, which is exactly the combination $xT(\\mathbf{e}_1) + yT(\\mathbf{e}_2)$ written compactly. Try it on the worked example below, then confirm in the simulator that dragging the entries $a$ and $d$ moves the basis images and reshapes the unit-square parallelogram."
+      ],
+      "title": "The Unit Square and the Standard Matrix"
+    },
+    {
+      "checks": [
+        {
+          "answer": -1,
+          "placeholder": "Enter a number",
+          "question": "What is the first component of $R(90^\\circ)$ applied to $(0, 1)$?"
+        },
+        {
+          "answer": [
+            "1",
+            "one"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What is the determinant of every rotation matrix?"
+        }
+      ],
+      "example": {
+        "problem": "Apply $R(60^\\circ)$ to the vector $(1, 0)$ and give both components of the image.",
+        "result": "$R(60^\\circ)(1, 0) \\approx (0.5, 0.866)$.",
+        "steps": [
+          "Look up the angle values: $\\cos 60^\\circ = 0.5$ and $\\sin 60^\\circ = \\sqrt{3}/2 \\approx 0.866$.",
+          "First component: $x' = (0.5)(1) + (-0.866)(0) = 0.5$.",
+          "Second component: $y' = (0.866)(1) + (0.5)(0) \\approx 0.866$.",
+          "Length check: $\\sqrt{0.5^2 + 0.866^2} = \\sqrt{0.25 + 0.75} = 1$, as rotation preserves length."
+        ],
+        "title": "Rotating by 60 degrees"
+      },
+      "figure": {
+        "caption": "Rotation by 60 degrees on the unit circle: (1, 0) swings along the arc to (0.5, 0.866) while the angle theta is marked at the origin."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Rotation matrix",
+        "note": "$\\theta$ is the counterclockwise angle from the positive $x$-axis, the columns are the rotated basis vectors, and the transpose $R^T$ undoes the rotation.",
+        "tex": "$$R(\\theta) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}, \\qquad R(\\theta)^{-1} = R(-\\theta) = R(\\theta)^T$$"
+      },
+      "paragraphs": [
+        "A counterclockwise <strong>rotation</strong> by angle $\\theta$ about the origin sends $\\mathbf{e}_1 = (1, 0)$ to $(\\cos\\theta, \\sin\\theta)$, because that point sits at angle $\\theta$ on the unit circle. The second basis vector $\\mathbf{e}_2 = (0, 1)$ starts a quarter turn ahead, so it lands on $(-\\sin\\theta, \\cos\\theta)$. Stacking these images as columns gives the rotation matrix $R(\\theta) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$. A common slip is to transpose the off-diagonal signs, which produces a clockwise rotation instead; always test your matrix on (1, 0) and confirm it lands in the expected quadrant before trusting it.",
+        "Rotations are the gentlest linear maps: they preserve every length and every angle, so shapes turn without stretching or distorting. Their determinant is $\\cos^2\\theta + \\sin^2\\theta = 1$, which Chapter 6 will interpret as preserving area exactly. The inverse of $R(\\theta)$ is simply $R(-\\theta)$, a rotation back by the same angle, and it also equals the transpose of the matrix, a property called <strong>orthogonality</strong>.",
+        "Three special angles deserve memory: $R(90^\\circ) = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ sends $(x, y)$ to $(-y, x)$, $R(180^\\circ) = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ negates both components, and $R(270^\\circ)$ sends $(x, y)$ to $(y, -x)$. Applying two rotations in a row adds their angles, so $R(30^\\circ)$ twice equals $R(60^\\circ)$, a first glimpse of the composition rule developed in Chapter 5. Check the middle case by hand: feeding (3, 1) through the 180-degree matrix negates each entry to give (minus 3, minus 1), exactly the point opposite the origin, which is why a half-turn equals two quarter-turns."
+      ],
+      "title": "Rotations of the Plane"
+    },
+    {
+      "checks": [
+        {
+          "answer": 6,
+          "placeholder": "Enter a number",
+          "question": "Scale $(2, 4)$ by $s_x = 3$ and $s_y = 0.5$. What is the first component of the image?"
+        },
+        {
+          "answer": [
+            "shear",
+            "a shear",
+            "shearing",
+            "horizontal shear"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "Which transformation tilts vertical lines but preserves every area?"
+        }
+      ],
+      "example": {
+        "problem": "Apply the horizontal shear with $k = 2$ to the point $(1, 3)$.",
+        "result": "The point $(1, 3)$ shears to $(7, 3)$.",
+        "steps": [
+          "Write the shear matrix: $H = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$.",
+          "First component: $x' = 1 + 2(3) = 7$, pushed right by twice its height.",
+          "Second component: $y' = 0(1) + 1(3) = 3$, unchanged as promised."
+        ],
+        "title": "Shearing a point"
+      },
+      "figure": {
+        "caption": "A horizontal shear with k = 2: the unit square leans into a parallelogram as each point slides right by twice its height, with area unchanged."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Scale, reflect, shear",
+        "note": "$S$ scales by $s_x$ and $s_y$, $F$ reflects across the $x$-axis, and $H$ shears horizontally with factor $k$, sliding $(x, y)$ to $(x + ky, y)$.",
+        "tex": "$$S = \\begin{pmatrix} s_x & 0 \\\\ 0 & s_y \\end{pmatrix}, \\quad F = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}, \\quad H = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "transform"
+        },
+        "description": "Slide the off-diagonal entries and watch horizontal and vertical shears tilt the grid in perpendicular directions.",
+        "sliders": [
+          {
+            "key": "b",
+            "label": "b (x shear)",
+            "max": 2,
+            "min": -2,
+            "step": 0.1,
+            "unit": "",
+            "value": 1
+          },
+          {
+            "key": "c",
+            "label": "c (y shear)",
+            "max": 2,
+            "min": -2,
+            "step": 0.1,
+            "unit": "",
+            "value": 0
+          }
+        ],
+        "title": "Mini Experiment: shearing both ways",
+        "type": "matrix"
+      },
+      "paragraphs": [
+        "A <strong>scaling</strong> matrix $S = \\begin{pmatrix} s_x & 0 \\\\ 0 & s_y \\end{pmatrix}$ stretches the plane by $s_x$ horizontally and $s_y$ vertically, so $(x, y)$ lands on $(s_x x, s_y y)$. When $s_x = s_y = s$ the scaling is uniform and every shape keeps its proportions, as in zooming a map; when the factors differ, circles become ellipses and the grid rectangles change aspect ratio. Negative factors flip the plane across an axis while scaling it.",
+        "A <strong>reflection</strong> flips the plane across a line through the origin. Flipping across the $x$-axis uses $\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$, across the $y$-axis $\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$, and across the diagonal $y = x$ the swap matrix $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$. Every reflection has determinant $-1$, the algebraic fingerprint of reversing orientation: clockwise orderings of shapes come out counterclockwise. Test the diagonal case on (2, 5): it swaps to (5, 2), mirroring the point across the line y equals x, just as folding graph paper along that diagonal would.",
+        "A horizontal <strong>shear</strong> $H = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$ slides each point sideways by an amount proportional to its height, sending $(x, y)$ to $(x + ky, y)$. Vertical lines tilt while horizontal lines stay put, so rectangles lean into parallelograms, yet the area never changes because the determinant is $1$. Shears model sliding layers of rock, italic typefaces, and the sideways smear in the mini simulator below."
+      ],
+      "title": "Scales, Reflections, and Shears"
+    },
+    {
+      "checks": [
+        {
+          "answer": 4,
+          "placeholder": "Enter a number",
+          "question": "With $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ and $B = \\begin{pmatrix} 2 & 0 \\\\ 1 & 1 \\end{pmatrix}$, what is the top-left entry of $AB$?"
+        },
+        {
+          "answer": [
+            "no"
+          ],
+          "placeholder": "Enter yes or no",
+          "question": "Does $AB$ always equal $BA$ for $2 \\times 2$ matrices?"
+        }
+      ],
+      "example": {
+        "problem": "Let $T$ rotate by $90^\\circ$ counterclockwise and $S$ double the $x$-component. Find the standard matrix of $S \\circ T$ and apply it to $(1, 1)$.",
+        "result": "$[S \\circ T] = \\begin{pmatrix} 0 & -2 \\\\ 1 & 0 \\end{pmatrix}$ and the image of $(1, 1)$ is $(-2, 1)$.",
+        "steps": [
+          "Write the factors: $[T] = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ and $[S] = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$.",
+          "Multiply in application order, $[S]$ on the left: $[S \\circ T] = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & -2 \\\\ 1 & 0 \\end{pmatrix}$.",
+          "Step-by-step check: $T(1, 1) = (-1, 1)$, then $S(-1, 1) = (-2, 1)$.",
+          "One-shot check: $\\begin{pmatrix} 0 & -2 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = (-2, 1)$, matching the two-step result."
+        ],
+        "title": "Rotate, then stretch"
+      },
+      "figure": {
+        "caption": "Composition in two steps: (1, 1) rotates 90 degrees to (-1, 1), then doubles its x-component to land on (-2, 1)."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Composition is matrix product",
+        "note": "$[T]$ denotes the standard matrix of $T$, the rightmost factor acts first, and each entry of the product dots a row of the left matrix with a column of the right one.",
+        "tex": "$$[S \\circ T] = [S]\\,[T], \\qquad \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\begin{pmatrix} e & f \\\\ g & h \\end{pmatrix} = \\begin{pmatrix} ae+bg & af+bh \\\\ ce+dg & cf+dh \\end{pmatrix}$$"
+      },
+      "paragraphs": [
+        "Applying one transformation after another builds a <strong>composition</strong>: first $T$, then $S$, written $S \\circ T$ with the first map on the right. Because each map is just matrix multiplication, the combination is too, and its standard matrix is the product $[S][T]$ in that same right-to-left order. This is the whole reason matrix multiplication is defined the way it is: it makes the algebra of matrices mirror the geometry of doing one deformation after another.",
+        "Order almost always matters, so $S \\circ T$ usually differs from $T \\circ S$. Rotating $(1, 0)$ by $90^\\circ$ and then doubling the $x$-component gives $(0, 1)$ and then $(0, 1)$, unchanged by the second step, but doubling first gives $(2, 0)$ and then the rotation carries it to $(0, 2)$. The two orders land a full unit apart, and the corresponding matrix products $SR$ and $RS$ differ as matrices, a non-<strong>commutativity</strong> you must never ignore.",
+        "To multiply matrices by hand, dot each row of the left matrix with each column of the right one: row $i$ of $A$ times column $j$ of $B$ becomes entry $(i, j)$ of $AB$. For $2 \\times 2$ matrices this gives four such dot products, spelled out in the key relation below. Repeated application is just powers, so $A^2 = AA$ applies $A$ twice, $A^3$ applies it three times, and the shear $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ squared is $\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$."
+      ],
+      "title": "Composition and Matrix Multiplication"
+    },
+    {
+      "checks": [
+        {
+          "answer": 10,
+          "placeholder": "Enter a number",
+          "question": "What is the determinant of $\\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$?"
+        },
+        {
+          "answer": [
+            "singular",
+            "noninvertible",
+            "non-invertible"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "A matrix with determinant zero is called what?"
+        }
+      ],
+      "example": {
+        "problem": "For $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}$, compute $\\det A$ and use it to find the image area of a triangle of area $2$.",
+        "result": "$\\det A = 6$, so the triangle maps to area $12$.",
+        "steps": [
+          "Apply the $2 \\times 2$ rule: $\\det A = (2)(3) - (1)(0) = 6$.",
+          "The unit square therefore maps to a parallelogram of area $6$, spanned by columns $(2, 0)$ and $(1, 3)$.",
+          "Scale the triangle: new area $= |6| \\cdot 2 = 12$."
+        ],
+        "title": "A unit square scaled to area 6"
+      },
+      "figure": {
+        "caption": "The determinant as area: the unit square of area 1 maps under columns (2, 0) and (1, 3) to a parallelogram of area det = 6."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Determinant and area scaling",
+        "note": "$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, $R$ is any plane region, and the absolute value converts the signed area factor into a true area multiplier.",
+        "tex": "$$\\det A = ad - bc, \\qquad \\text{area}(T(R)) = |\\det A|\\,\\text{area}(R), \\qquad \\det(AB) = (\\det A)(\\det B)$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "transform"
+        },
+        "description": "Change the diagonal entries and watch the unit square image grow or shrink while its area tracks a times d minus b times c.",
+        "sliders": [
+          {
+            "key": "a",
+            "label": "a (x stretch)",
+            "max": 3,
+            "min": -1,
+            "step": 0.1,
+            "unit": "",
+            "value": 2
+          },
+          {
+            "key": "d",
+            "label": "d (y stretch)",
+            "max": 3,
+            "min": -1,
+            "step": 0.1,
+            "unit": "",
+            "value": 3
+          }
+        ],
+        "title": "Mini Experiment: stretching area",
+        "type": "matrix"
+      },
+      "paragraphs": [
+        "The <strong>determinant</strong> of $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ is the single number $\\det A = ad - bc$, and its geometry is vivid: it is the signed area of the parallelogram that the unit square maps to. Because every region is tiled by tiny squares that all deform the same way, the determinant scales every area by the same factor, so $\\text{area}(T(R)) = |\\det A| \\cdot \\text{area}(R)$ for any region $R$.",
+        "The sign carries orientation information: a positive determinant preserves the counterclockwise ordering of shapes, while a negative one reverses it, as every reflection does with $\\det = -1$. The extreme case $\\det A = 0$ means the unit square collapses flat onto a line or a point, so the whole plane crushes into something with zero area. Such a matrix is called <strong>singular</strong>, and it can never be undone, the theme of Chapter 7.",
+        "Determinants multiply across compositions: $\\det(AB) = (\\det A)(\\det B)$, because applying two area scalings in a row multiplies their factors. This one rule recovers every special case met so far: rotations and shears keep $\\det = 1$ and preserve area, scalings give $\\det = s_x s_y$, and reflections give $\\det = -1$. Drag $a$ and $d$ in the simulator below and watch the reported area factor track the product $ad - bc$ exactly."
+      ],
+      "title": "The Determinant as Area Scale"
+    },
+    {
+      "checks": [
+        {
+          "answer": 0.5,
+          "placeholder": "Enter a number",
+          "question": "For $A = \\begin{pmatrix} 2 & 0 \\\\ 1 & 2 \\end{pmatrix}$, what is the top-left entry of $A^{-1}$?"
+        },
+        {
+          "answer": [
+            "a",
+            "a inverse",
+            "a-inverse",
+            "the a inverse"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "To undo the product $AB$, which factor's inverse is applied to a vector first?"
+        }
+      ],
+      "example": {
+        "problem": "Invert $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ and use the inverse to find the input vector that maps to $(3, 2)$.",
+        "result": "$A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$ and the preimage of $(3, 2)$ is $(1, 1)$.",
+        "steps": [
+          "Determinant: $\\det A = (2)(1) - (1)(1) = 1$, nonzero, so the inverse exists.",
+          "Pocket formula: $A^{-1} = \\frac{1}{1}\\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.",
+          "Apply it to the output: $\\mathbf{x} = A^{-1}(3, 2) = (3 - 2, -3 + 4) = (1, 1)$.",
+          "Verify forward: $A(1, 1) = (2 + 1, 1 + 1) = (3, 2)$, confirming the round trip."
+        ],
+        "title": "Inverting and verifying"
+      },
+      "figure": {
+        "caption": "Inverse round trip: A sends (1, 1) to (3, 2) and the inverse matrix walks it back to (1, 1), with the identity restoring every point."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Inverse of a 2x2 matrix",
+        "note": "The formula needs $\\det A = ad - bc \\ne 0$; $I$ is the $2 \\times 2$ identity, and the reversed order in $(AB)^{-1}$ undoes the last map first.",
+        "tex": "$$A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}, \\qquad A^{-1}A = AA^{-1} = I, \\qquad (AB)^{-1} = B^{-1}A^{-1}$$"
+      },
+      "paragraphs": [
+        "The <strong>inverse</strong> of a transformation $T$ is the map $T^{-1}$ that undoes it, sending every output back to its input, so $T^{-1}(T(\\mathbf{v})) = \\mathbf{v}$ for all $\\mathbf{v}$. In matrix terms the inverse matrix $A^{-1}$ satisfies $A^{-1}A = AA^{-1} = I$, where $I = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ is the identity that leaves every vector alone. Geometrically the inverse un-rotates, un-scales, and un-shears, walking the deformation backwards step by step.",
+        "For $2 \\times 2$ matrices there is a pocket formula: if $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ and $\\det A \\ne 0$, then $A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$, swapping the diagonal, negating the off-diagonal, and dividing by the determinant. The division explains exactly when inverses fail: if $\\det A = 0$ the formula divides by zero, because a map that crushes the plane flat destroys the information needed to reverse it.",
+        "Undoing a composition reverses its order: $(AB)^{-1} = B^{-1}A^{-1}$, like taking off shoes before socks after putting socks on first. Inverses also solve linear systems in one stroke, since $A\\mathbf{x} = \\mathbf{b}$ multiplies through by $A^{-1}$ to give $\\mathbf{x} = A^{-1}\\mathbf{b}$, a unique solution whenever $A$ is invertible. Graphics engines lean on this constantly, inverting camera and model matrices to shuttle points between world and screen coordinates."
+      ],
+      "title": "Inverse Transformations"
+    },
+    {
+      "checks": [
+        {
+          "answer": 2,
+          "placeholder": "Enter a number",
+          "question": "Translate $(3, 4)$ by $(-1, 2)$. What is the first component of the result?"
+        },
+        {
+          "answer": [
+            "homogeneous",
+            "homogeneous coordinates"
+          ],
+          "placeholder": "Enter a keyword",
+          "question": "What coordinate trick lets translations act as matrix multiplications?"
+        }
+      ],
+      "example": {
+        "problem": "A game engine rotates the sprite point $(1, 0)$ by $90^\\circ$ counterclockwise, then translates it by $(5, 2)$. Where does the point land?",
+        "result": "The sprite point lands on $(5, 3)$.",
+        "steps": [
+          "Rotate first: $R(90^\\circ)(1, 0) = (0, 1)$, so the point now aims straight up.",
+          "Translate the result: $(0, 1) + (5, 2) = (5, 3)$.",
+          "In homogeneous form this is one chain: the translation matrix times the embedded rotation times $(1, 0, 1)$ gives $(5, 3, 1)$, read off as $(5, 3)$."
+        ],
+        "title": "Posing a sprite"
+      },
+      "figure": {
+        "caption": "A game sprite posed by matrices: triangle vertex (1, 0) rotates 90 degrees to (0, 1), then translates by (5, 2) to rest at (5, 3)."
+      },
+      "formula": {
+        "heading": "KEY RELATION · Homogeneous translation",
+        "note": "$(t_x, t_y)$ is the translation vector, the appended $1$ carries the shift through the multiplication, and rotations and scalings embed as the top-left $2 \\times 2$ block.",
+        "tex": "$$T_{trans} = \\begin{pmatrix} 1 & 0 & t_x \\\\ 0 & 1 & t_y \\\\ 0 & 0 & 1 \\end{pmatrix}, \\qquad T_{trans}\\begin{pmatrix} x \\\\ y \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} x + t_x \\\\ y + t_y \\\\ 1 \\end{pmatrix}$$"
+      },
+      "miniSim": {
+        "config": {
+          "mode": "transform"
+        },
+        "description": "Tune two matrix entries to rotate and stretch a sprite, the same posing step a game engine runs once per object.",
+        "sliders": [
+          {
+            "key": "a",
+            "label": "a (x aim)",
+            "max": 2,
+            "min": -2,
+            "step": 0.1,
+            "unit": "",
+            "value": 1
+          },
+          {
+            "key": "c",
+            "label": "c (y lean)",
+            "max": 2,
+            "min": -2,
+            "step": 0.1,
+            "unit": "",
+            "value": 0
+          }
+        ],
+        "title": "Mini Experiment: posing the sprite",
+        "type": "matrix"
+      },
+      "paragraphs": [
+        "Every frame of a 2D game is a storm of matrix multiplications: each sprite carries a <strong>model matrix</strong> that rotates, scales, and positions it, and the graphics chip multiplies every vertex by that matrix, millions of points per frame. Rotation matrices aim turrets and spin puzzle pieces, scalings grow explosions and shrink distant objects, and shears fake motion blur or italic text. Because compositions collapse into a single matrix, the whole pose of an object costs just one multiplication per vertex.",
+        "One everyday move is missing: translations slide the origin, so by Chapter 1 they cannot be linear maps of the plane. Graphics solves this with <strong>homogeneous coordinates</strong>, writing each point $(x, y)$ as $(x, y, 1)$ so that a $3 \\times 3$ matrix can smuggle the shift into its third column: $\\begin{pmatrix} 1 & 0 & t_x \\\\ 0 & 1 & t_y \\\\ 0 & 0 & 1 \\end{pmatrix}$ sends $(x, y, 1)$ to $(x + t_x, y + t_y, 1)$. Rotations and scalings embed into the same $3 \\times 3$ format, so every rigid motion becomes one uniform multiplication.",
+        "The full rendering <strong>pipeline</strong> chains these matrices: a model matrix poses each object, a view matrix moves the world opposite the camera, and a projection matrix flattens depth onto the screen. The engine multiplies all three once per object into a single matrix $P = P_{proj} P_{view} P_{model}$, then streams every vertex through it. That final matrix is the destination of this whole lesson: one small table of numbers that rotates, scales, shears, and translates entire worlds."
+      ],
+      "title": "Transformations in Computer Graphics"
+    }
+  ],
+  "heroLead": "The Geometry of",
+  "overview": "Every 2D video game, map projection, and robotics controller runs on linear transformations. This lesson builds matrices from the images of basis vectors, explores rotations, scales, reflections, and shears, explains composition and determinants geometrically, and ends with the homogeneous coordinates behind computer graphics.",
+  "sim": {
+    "config": {
+      "mode": "transform"
+    },
+    "description": "Drag the matrix entries and watch the grid, the unit square, and the basis vectors deform in real time.",
+    "sliders": [
+      {
+        "key": "a",
+        "label": "a (top-left)",
+        "max": 2,
+        "min": -2,
+        "step": 0.1,
+        "unit": "",
+        "value": 1
+      },
+      {
+        "key": "b",
+        "label": "b (top-right)",
+        "max": 2,
+        "min": -2,
+        "step": 0.1,
+        "unit": "",
+        "value": 0
+      },
+      {
+        "key": "d",
+        "label": "d (bottom-right)",
+        "max": 2,
+        "min": -2,
+        "step": 0.1,
+        "unit": "",
+        "value": 1
+      }
+    ],
+    "title": "Transformation Lab: Deform the Grid",
+    "type": "matrix"
+  },
+  "slug": "linear_transformations",
+  "subtitle": "Master the geometry of matrices: rotate, scale, shear, and compose transformations of the plane, and see how graphics engines use them.",
+  "title": "Linear Transformations & Geometry"
+}
