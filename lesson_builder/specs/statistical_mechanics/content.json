@@ -1,0 +1,286 @@
+{
+  "slug": "statistical_mechanics",
+  "title": "Statistical Mechanics and Entropy",
+  "subtitle": "Count microstates to derive entropy, temperature, and the Boltzmann distribution, then apply the partition function to gases, fluctuations, and the arrow of time.",
+  "heroLead": "From Counting to",
+  "overview": "Statistical mechanics builds thermodynamics from counting. This lesson moves from microstates and Boltzmann entropy through temperature, the Boltzmann distribution, and the partition function to the ideal gas, fluctuations, and the information view of entropy, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "probability",
+    "title": "Multiplicity Lab: Counting Microstates",
+    "description": "Change the number of coins and their bias, then watch the multiplicity peak narrow around its most likely macrostate.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "n", "label": "Number of coins (N)", "min": 2, "max": 100, "step": 1, "value": 20, "unit": "" },
+      { "key": "p", "label": "Heads probability (p)", "min": 0, "max": 1, "step": 0.01, "value": 0.5, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Microstates and Macrostates",
+      "paragraphs": [
+        "A container of gas can be described at two very different levels. The <strong>macrostate</strong> lists bulk quantities you can measure directly, such as pressure, volume, temperature, and particle number. The <strong>microstate</strong> instead specifies the position and momentum of every single molecule. One macrostate corresponds to an enormous number of microstates, because countless molecular arrangements produce the same bulk readings.",
+        "The <strong>multiplicity</strong> $W$ counts how many microstates realize a given macrostate. For $N$ labelled coins with $k$ heads showing, the macrostate is fixed by $k$ and the multiplicity is the binomial coefficient $W(N,k)=N!/(k!(N-k)!)$. Ten coins with five heads admit $W=252$ arrangements. This counting is the foundation of everything that follows: equilibrium macrostates are simply the ones with the largest multiplicity.",
+        "Why should nature prefer large multiplicity? The <strong>fundamental postulate</strong> of statistical mechanics states that an isolated system is equally likely to be found in any accessible microstate. A macrostate with ten times the multiplicity is therefore visited ten times as often. Macroscopic irreversibility emerges from this simple rule: systems drift toward macrostates with overwhelmingly more microstates, and the reverse journey becomes so improbable that we never observe it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Multiplicity of a macrostate",
+        "tex": "$$W(N,k)=\\frac{N!}{k!\\,(N-k)!},\\qquad P(k)=\\frac{W(N,k)}{2^N}$$",
+        "note": "$N$ is the number of coins or two-state particles, $k$ the number showing heads, $W$ the multiplicity of that macrostate, and $P(k)$ its probability under the fundamental postulate."
+      },
+      "figure": { "caption": "Six microstates of four coins with exactly two heads: each row is one arrangement, all sharing the macrostate k = 2 with multiplicity W = 6 out of 16." },
+      "example": {
+        "title": "Four coins, two heads",
+        "problem": "Four labelled coins are tossed. How many microstates give the macrostate of exactly two heads, and what is its probability?",
+        "steps": [
+          "The macrostate $k=2$ out of $N=4$ has multiplicity $W=C(4,2)=4!/(2!\\,2!)=24/4=6$.",
+          "The total number of microstates is $2^4=16$, all equally likely by the fundamental postulate.",
+          "Hence $P(2)=W/16=6/16=0.375$, the largest probability of any macrostate."
+        ],
+        "result": "$W=6$ microstates, $P=0.375$."
+      },
+      "checks": [
+        { "question": "Six labelled coins are tossed. How many microstates give exactly three heads?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "The postulate that every accessible microstate of an isolated system is equally likely is called the what postulate?", "answer": ["fundamental"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Boltzmann Entropy",
+      "paragraphs": [
+        "Ludwig Boltzmann connected multiplicity directly to the entropy of thermodynamics with the relation $S=k_B\\ln W$. The <strong>Boltzmann entropy</strong> $S$ grows only logarithmically with the number of microstates, so it stays manageable even when $W$ has millions of digits. The Boltzmann constant $k_B=1.38\\times10^{-23}\\,\\text{J/K}$ converts the pure count into joules per kelvin. Entropy is therefore a measure of microscopic ignorance: the more arrangements compatible with what we observe, the higher the entropy.",
+        "The logarithm is essential because it makes entropy <strong>additive</strong>. Two independent systems with multiplicities $W_A$ and $W_B$ have a combined multiplicity $W_A W_B$, yet their entropies add: $S=k_B\\ln(W_A W_B)=S_A+S_B$. Any other function of $W$ would fail this test, and thermodynamics demands that the entropy of two bricks side by side equals the sum of the parts. Boltzmann's formula is essentially the unique definition satisfying additivity.",
+        "Entropy differences are what experiments measure, and they depend only on multiplicity ratios: $\\Delta S=k_B\\ln(W_2/W_1)$. When an ideal gas expands freely to twice its volume, each of the $N$ molecules gains twice the positional room, so $W_2/W_1=2^N$. The entropy change is $\\Delta S=Nk_B\\ln2$, or $R\\ln2$ per mole. This famous result reproduces the thermodynamic prediction exactly, confirming that counting microstates captures real physics."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boltzmann entropy",
+        "tex": "$$S=k_B\\ln W,\\qquad \\Delta S=k_B\\ln\\frac{W_2}{W_1}$$",
+        "note": "$S$ is entropy, $k_B=1.38\\times10^{-23}\\,\\text{J/K}$ the Boltzmann constant, $W$ the multiplicity of the macrostate, and $\\Delta S$ the entropy change between two macrostates."
+      },
+      "figure": { "caption": "A gas expanding freely from volume V to 2V: each molecule doubles its positional microstates, so the entropy rises by Nk ln 2." },
+      "example": {
+        "title": "Free expansion of one mole",
+        "problem": "One mole of ideal gas expands freely and isothermally from $1.0\\,\\text{L}$ to $2.0\\,\\text{L}$. Compute the entropy change.",
+        "steps": [
+          "Each molecule has twice the volume available, so $W_2/W_1=2^N$ with $N=N_A=6.02\\times10^{23}$.",
+          "$\\Delta S=k_B\\ln(2^N)=Nk_B\\ln2=nR\\ln2$ with $n=1$ mole.",
+          "$\\Delta S=(8.314)(0.6931)=5.76\\,\\text{J/K}$."
+        ],
+        "result": "$\\Delta S=+5.76\\,\\text{J/K}$."
+      },
+      "checks": [
+        { "question": "Two moles of ideal gas double their volume in a free expansion. What is the entropy change in J/K?", "answer": 11.53, "placeholder": "Enter a number" },
+        { "question": "Entropy is additive because the Boltzmann formula uses which mathematical function?", "answer": ["logarithm", "log"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: expansion and disorder",
+        "description": "Raise the temperature and add particles, then watch faster, more numerous molecules explore the box and raise its entropy.",
+        "config": { "mode": "kinetic" },
+        "sliders": [
+          { "key": "temperature", "label": "Temperature", "min": 100, "max": 600, "step": 10, "value": 300, "unit": "K" },
+          { "key": "particles", "label": "Particles", "min": 20, "max": 500, "step": 10, "value": 120, "unit": "" }
+        ]
+      }
+    }
+,
+    {
+      "title": "Temperature from Entropy",
+      "paragraphs": [
+        "Temperature emerges when two systems share energy. Consider two solids in thermal contact, isolated as a pair, with total energy $U=U_A+U_B$ fixed. The pair's multiplicity $W(U_A)=W_A(U_A)W_B(U-U_A)$ is sharply peaked at one split, and equilibrium sits at that peak. Setting the derivative of $\\ln W$ to zero gives $d\\ln W_A/dU_A=d\\ln W_B/dU_B$: the quantity that equalizes at equilibrium defines <strong>temperature</strong> through $1/T=dS/dU$.",
+        "The statistical definition $1/T=(\\partial S/\\partial U)_{V,N}$ reproduces every familiar property of temperature. Heat flows from higher to lower $T$ because energy moves toward the split with greater total multiplicity. A thermometer works by reaching equilibrium with the sample so that both share the same slope of entropy versus energy. When the slope is steep, adding a little energy creates many new microstates, and the temperature is low.",
+        "This definition even handles exotic cases. A normal system gains microstates as energy rises, so $T$ is positive. But a system with bounded energy, such as a collection of spins in a magnetic field, can reach a point where adding energy reduces the multiplicity. The slope $dS/dU$ turns negative, giving a <strong>negative temperature</strong> that is formally hotter than any positive temperature. Energy then flows from the negative-temperature body to any ordinary one."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Statistical temperature",
+        "tex": "$$\\frac{1}{T}=\\left(\\frac{\\partial S}{\\partial U}\\right)_{V,N}$$",
+        "note": "$T$ is absolute temperature, $S$ entropy, and $U$ internal energy; the derivative is taken at fixed volume $V$ and particle number $N$, and equality of this slope between bodies means thermal equilibrium."
+      },
+      "figure": { "caption": "Entropy versus energy with tangent slope 1/T: two bodies reach equilibrium when their slopes match at the shared temperature." },
+      "example": {
+        "title": "Reading temperature off a slope",
+        "problem": "Near equilibrium a solid's entropy rises by $1.38\\times10^{-21}\\,\\text{J/K}$ when its energy rises by $4.14\\times10^{-21}\\,\\text{J}$ at fixed volume. Find its temperature.",
+        "steps": [
+          "$1/T=\\Delta S/\\Delta U=(1.38\\times10^{-21})/(4.14\\times10^{-21})=1/300\\,\\text{K}^{-1}$.",
+          "Invert the slope: $T=300\\,\\text{K}$.",
+          "Any body in equilibrium with this solid shares the same slope, so it also sits at $300\\,\\text{K}$."
+        ],
+        "result": "$T=300\\,\\text{K}$."
+      },
+      "checks": [
+        { "question": "A system's entropy rises by 2.0 J/K when its energy rises by 600 J at fixed volume. Estimate its temperature in kelvin.", "answer": 300, "placeholder": "Enter a number" },
+        { "question": "Two bodies in thermal contact have equal values of which quantity: dS/dU or S itself?", "answer": ["ds/du", "1/t", "slope"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Boltzmann Distribution",
+      "paragraphs": [
+        "A small system in contact with a large reservoir exchanges energy freely but keeps the reservoir's temperature. Counting the reservoir's microstates as a function of the energy it retains shows that the probability of the small system having energy $E$ falls exponentially: $P(E)\\propto e^{-E/k_BT}$. This is the <strong>Boltzmann distribution</strong>, the central result of the canonical ensemble. Low energies dominate at low temperature, while higher states gain population as temperature rises.",
+        "The exponential factor $e^{-E/k_BT}$ is called the <strong>Boltzmann factor</strong>. It balances two competing tendencies: the system prefers low energy, while the reservoir prefers to keep the energy for its own vastly larger menu of microstates. The product of these pulls produces the exponential. Comparing two states gives the clean ratio $P_2/P_1=e^{-(E_2-E_1)/k_BT}$, which needs no normalization constant and directly predicts excited-state populations.",
+        "Chemistry and spectroscopy run on this distribution. The Arrhenius rate law inherits its exponential from the fraction of molecules with energy above a barrier. Atomic emission lines are bright or faint according to the Boltzmann populations of their upper levels. At room temperature $k_BT$ is about $1/40\\,\\text{eV}$, so an energy gap of $1\\,\\text{eV}$ suppresses the upper state by about $e^{-40}$, an astronomically small factor that explains why most atoms sit in their ground state."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boltzmann distribution",
+        "tex": "$$P(E)=\\frac{e^{-E/k_BT}}{Z},\\qquad \\frac{P_2}{P_1}=e^{-(E_2-E_1)/k_BT}$$",
+        "note": "$P(E)$ is the probability of a state with energy $E$, $k_B$ the Boltzmann constant, $T$ the reservoir temperature, and $Z$ the partition function; the ratio form applies to any two states in thermal equilibrium."
+      },
+      "figure": { "caption": "Boltzmann populations of energy levels E0, E1, E2 falling as e^(-E/kT), shown for a cool and a warm reservoir." },
+      "example": {
+        "title": "Excited fraction of a two-level atom",
+        "problem": "An atom has a ground state and an excited state $0.10\\,\\text{eV}$ higher. What fraction sits in the excited state at $T=300\\,\\text{K}$?",
+        "steps": [
+          "Thermal energy: $k_BT=(8.617\\times10^{-5}\\,\\text{eV/K})(300\\,\\text{K})=0.0259\\,\\text{eV}$.",
+          "Population ratio: $P_1/P_0=e^{-0.10/0.0259}=e^{-3.87}=0.0209$.",
+          "Excited fraction: $f=P_1/(P_0+P_1)=0.0209/1.0209=0.0205$, about two percent."
+        ],
+        "result": "$f\\approx 0.020$ (about $2\\%$)."
+      },
+      "checks": [
+        { "question": "A two-level system has gap E with E/(kT) = ln 2. What is the probability of the excited state?", "answer": 0.333, "placeholder": "Enter a number" },
+        { "question": "The exponential e^(-E/kT) is called the Boltzmann what?", "answer": ["factor"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: Boltzmann factor versus gap",
+        "description": "Steepen the slope toward colder temperatures and watch the exponential crush the population of higher energy states.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Prefactor", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Slope (-1/kT)", "min": -2, "max": -0.05, "step": 0.05, "value": -0.5, "unit": "" }
+        ]
+      }
+    }
+,
+    {
+      "title": "The Partition Function",
+      "paragraphs": [
+        "The <strong>partition function</strong> $Z=\\sum_i e^{-E_i/k_BT}$ sums the Boltzmann factor over every state, packaging the entire energy spectrum into one number. It normalizes probabilities through $P_i=e^{-E_i/k_BT}/Z$, so computing $Z$ answers every population question at once. The sum runs over all distinct states, including degenerate states separately. For continuous energies the sum becomes an integral weighted by the density of states.",
+        "The true power of $Z$ is that its logarithm generates every thermodynamic quantity. The average energy is $U=-\\partial\\ln Z/\\partial\\beta$ with $\\beta=1/k_BT$, the Helmholtz free energy is $F=-k_BT\\ln Z$, and entropy follows from $S=(U-F)/T$. Once the partition function is known, the whole of thermodynamics unfolds by differentiation. Statistical mechanics thus reduces hard thermal problems to the task of evaluating one sum.",
+        "A two-level system with energies $0$ and $\\epsilon$ shows the machinery in miniature: $Z=1+e^{-\\beta\\epsilon}$. At low temperature $Z$ is near $1$ and the system freezes into the ground state; at high temperature $Z$ is near $2$ and both states are equally likely. The heat capacity derived from $Z$ rises to a peak called the <strong>Schottky anomaly</strong> and then falls, a signature seen in real crystals with low-lying energy levels."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Partition function and its derivatives",
+        "tex": "$$Z=\\sum_i e^{-\\beta E_i},\\qquad U=-\\frac{\\partial\\ln Z}{\\partial\\beta},\\qquad F=-k_BT\\ln Z$$",
+        "note": "$Z$ is the partition function, $\\beta=1/k_BT$ the inverse temperature, $U$ the average internal energy, and $F$ the Helmholtz free energy; the sum runs over all microstates $i$."
+      },
+      "figure": { "caption": "An energy ladder whose Boltzmann-weighted levels sum into the partition function Z, generator of U, F, and S." },
+      "example": {
+        "title": "Two-level system at kT equal to the gap",
+        "problem": "A two-level system has energies $0$ and $\\epsilon$, with $k_BT=\\epsilon$. Compute $Z$ and the average energy $U$.",
+        "steps": [
+          "$\\beta\\epsilon=\\epsilon/k_BT=1$, so $Z=1+e^{-1}=1+0.3679=1.368$.",
+          "Ground probability $P_0=1/Z=0.731$; excited probability $P_1=e^{-1}/Z=0.269$.",
+          "$U=0\\times P_0+\\epsilon\\times P_1=0.269\\,\\epsilon$."
+        ],
+        "result": "$Z=1.368$, $U=0.269\\,\\epsilon$."
+      },
+      "checks": [
+        { "question": "A two-level system has partition function Z = 1.5. What is the excited-state probability?", "answer": 0.333, "placeholder": "Enter a number" },
+        { "question": "F = -kT ln Z is the Helmholtz free what?", "answer": ["energy"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Ideal Gas and Maxwell-Boltzmann Speeds",
+      "paragraphs": [
+        "Applying the Boltzmann distribution to the kinetic energy $mv^2/2$ of gas molecules yields the <strong>Maxwell-Boltzmann distribution</strong> of speeds. The most probable speed is $v_p=\\sqrt{2k_BT/m}$, while the root-mean-square speed is $v_{rms}=\\sqrt{3k_BT/m}$. These differ because the distribution is skewed: a long tail of fast molecules pulls the average above the peak. Nitrogen at room temperature has $v_{rms}$ near $517\\,\\text{m/s}$, faster than a jetliner.",
+        "Each quadratic term in the energy carries average energy $k_BT/2$, a rule called <strong>equipartition</strong>. A monatomic gas has three translational terms, so $U=3Nk_BT/2$ and the molar heat capacity at constant volume is $C_V=3R/2$. Diatomic gases add two rotational terms at room temperature, raising $C_V$ toward $5R/2$. Vibrational modes freeze out when $k_BT$ falls below their level spacing, which is why heat capacities drop as gases cool.",
+        "Pressure itself emerges from molecular bombardment. Molecules striking a wall rebound with reversed normal momentum, and summing these kicks over the Maxwell-Boltzmann distribution gives $PV=Nk_BT$, the ideal gas law derived from scratch. The same calculation predicts that a tiny suspended grain is jostled by unbalanced impacts, producing <strong>Brownian motion</strong>. Einstein used this random walk in 1905 to prove atoms were real and to measure their size."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Maxwell-Boltzmann distribution",
+        "tex": "$$f(v)=4\\pi\\left(\\frac{m}{2\\pi k_BT}\\right)^{3/2}v^2e^{-mv^2/2k_BT},\\qquad v_{rms}=\\sqrt{\\frac{3k_BT}{m}}$$",
+        "note": "$f(v)$ is the probability density for molecular speed $v$, $m$ the molecular mass, $k_B$ the Boltzmann constant, $T$ the temperature, and $v_{rms}$ the root-mean-square speed."
+      },
+      "figure": { "caption": "The Maxwell-Boltzmann speed distribution with most probable speed vp and root-mean-square speed vrms marked, plus the fast tail." },
+      "example": {
+        "title": "rms speed of nitrogen at room temperature",
+        "problem": "Compute $v_{rms}$ for nitrogen ($M=28.0\\,\\text{g/mol}$) at $T=300\\,\\text{K}$.",
+        "steps": [
+          "$v_{rms}=\\sqrt{3RT/M}$ with $R=8.314\\,\\text{J/(mol K)}$ and $M=0.0280\\,\\text{kg/mol}$.",
+          "$v_{rms}=\\sqrt{3(8.314)(300)/0.0280}=\\sqrt{2.67\\times10^5}$.",
+          "$v_{rms}=517\\,\\text{m/s}$."
+        ],
+        "result": "$v_{rms}=517\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "Oxygen (M = 32.0 g/mol) at 300 K has what rms speed in m/s?", "answer": 484, "placeholder": "Enter a number" },
+        { "question": "Average energy kT/2 per quadratic term is a rule called what?", "answer": ["equipartition"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: bell curves and thermal spread",
+        "description": "Shift the mean and widen the spread to see how a bell curve flattens, the same mathematics behind thermal speed spreads.",
+        "config": { "mode": "normal" },
+        "sliders": [
+          { "key": "mean", "label": "Mean speed", "min": 0, "max": 1000, "step": 10, "value": 400, "unit": "m/s" },
+          { "key": "sd", "label": "Spread", "min": 10, "max": 300, "step": 10, "value": 100, "unit": "m/s" }
+        ]
+      }
+    }
+,
+    {
+      "title": "Fluctuations",
+      "paragraphs": [
+        "Averages rule thermodynamics, but fluctuations reveal its statistical roots. In a gas with $N$ molecules, the number in the left half of the box averages $N/2$ with standard deviation $\\sigma=\\sqrt{N}/2$. The <strong>relative fluctuation</strong> $\\sigma/\\langle n\\rangle=1/\\sqrt{N}$ shrinks as $N$ grows. For a mole of gas this ratio is about $10^{-12}$, far below any detector, which is why macroscopic variables look perfectly steady.",
+        "Small systems fluctuate visibly. Colloidal grains dance under the microscope, electronic voltages hiss with <strong>Johnson noise</strong> proportional to $\\sqrt{T}$, and critical opalescence turns fluids milky near the critical point as density fluctuations grow to optical wavelengths. The general energy-fluctuation theorem states $\\sigma_E^2=k_BT^2C_V$: measuring the variance of the energy reveals the heat capacity. Fluctuation and response are two faces of the same physics.",
+        "Fluctuations also set ultimate measurement limits. A $100\\,\\Omega$ resistor at room temperature produces about $1.3\\,\\text{nV}/\\sqrt{\\text{Hz}}$ of Johnson noise, a floor no amplifier can dodge. Photon shot noise with $\\sqrt{N}$ scaling limits cameras and gravitational-wave detectors alike. Far from being a nuisance to ignore, fluctuations are quantitative predictions of statistical mechanics, and their agreement with experiment ranks among the theory's finest confirmations."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fluctuation scaling",
+        "tex": "$$\\frac{\\sigma_n}{\\langle n\\rangle}=\\frac{1}{\\sqrt{N}},\\qquad \\sigma_E^2=k_BT^2C_V$$",
+        "note": "$\\sigma_n/\\langle n\\rangle$ is the relative fluctuation of a count with mean $N$, $\\sigma_E^2$ the variance of the energy, $k_B$ the Boltzmann constant, $T$ temperature, and $C_V$ the heat capacity at constant volume."
+      },
+      "figure": { "caption": "Count histograms for N = 10 and N = 1000 particles: the relative width shrinks as 1/sqrt(N), vanishing for a mole." },
+      "example": {
+        "title": "Density flicker in a tiny volume",
+        "problem": "A laser probes $N=10^6$ molecules of air. Estimate the relative fluctuation of the count and the absolute standard deviation.",
+        "steps": [
+          "Relative fluctuation: $1/\\sqrt{N}=1/\\sqrt{10^6}=10^{-3}=0.1\\%$.",
+          "Absolute standard deviation: $\\sigma=\\sqrt{N}=10^3$ molecules.",
+          "The count reads $(1.000\\pm0.001)\\times10^6$, a flicker just large enough for sensitive light-scattering detection."
+        ],
+        "result": "$0.1\\%$ relative, $\\sigma=1000$ molecules."
+      },
+      "checks": [
+        { "question": "A pixel collects 10,000 photons. Estimate the shot-noise standard deviation.", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Voltage hiss in a resistor proportional to sqrt(T) is called Johnson what?", "answer": ["noise"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Gibbs Entropy, Information, and the Arrow of Time",
+      "paragraphs": [
+        "Boltzmann's formula generalizes to the <strong>Gibbs entropy</strong> $S=-k_B\\sum_i p_i\\ln p_i$, which applies to any probability distribution over microstates. For equally likely states it reduces to $k_B\\ln W$. For a sharply peaked distribution it approaches zero: certainty carries no entropy. The Gibbs form proves that entropy is maximized, subject to fixed average energy, exactly by the Boltzmann distribution, closing the logical circle of the lesson.",
+        "Drop the $k_B$ and change the logarithm base, and the Gibbs entropy becomes Shannon's information entropy $H=-\\sum p_i\\log_2 p_i$, measured in bits. Learning the outcome of a fair coin flip gains exactly one bit. <strong>Maxwell's demon</strong>, an imagined being that sorts fast molecules from slow ones, seemed to break the second law until Landauer and Bennett showed that erasing the demon's one-bit memory raises the entropy of the surroundings by at least $k_B\\ln2$. Information is physical.",
+        "Why does entropy increase toward the future? The microscopic laws are reversible, so the <strong>arrow of time</strong> must come from boundary conditions: the early universe began in an extraordinarily low-entropy state. Boltzmann's H-theorem shows entropy grows as molecular chaos washes out correlations, and Poincare recurrences that would undo the growth take vastly longer than the age of the universe for macroscopic systems. The second law is thus a statement of cosmology plus counting."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gibbs and Shannon entropy",
+        "tex": "$$S=-k_B\\sum_i p_i\\ln p_i,\\qquad H=-\\sum_i p_i\\log_2 p_i$$",
+        "note": "$S$ is the Gibbs entropy for probabilities $p_i$, $k_B$ the Boltzmann constant, and $H$ the Shannon information entropy in bits; both are maximized by the flattest distribution consistent with the constraints."
+      },
+      "figure": { "caption": "The arrow of time as a climb from a low-entropy past to a high-entropy future, driven by overwhelmingly larger multiplicity." },
+      "example": {
+        "title": "Entropy of a biased coin",
+        "problem": "A coin lands heads with probability $p=0.75$. Compute its Shannon entropy in bits and compare with a fair coin.",
+        "steps": [
+          "$\\log_2 0.75=\\ln0.75/\\ln2=-0.4150$ and $\\log_2 0.25=-2$.",
+          "$H=-(0.75\\times(-0.4150)+0.25\\times(-2))=0.3113+0.5000$.",
+          "$H=0.811\\,\\text{bits}$, below the $1$-bit maximum of a fair coin."
+        ],
+        "result": "$H=0.811\\,\\text{bits}$."
+      },
+      "checks": [
+        { "question": "Erasing one bit at 300 K dissipates at least kT ln 2 joules. Give this energy in units of 1e-21 J.", "answer": 2.87, "placeholder": "Enter a number" },
+        { "question": "The imagined being that sorts molecules by speed is Maxwell's what?", "answer": ["demon"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: fluctuations shrink with sample size",
+        "description": "Grow the sample size and lower the noise to watch scattered data collapse onto its mean, the 1/sqrt(N) law in action.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "n", "label": "Sample size", "min": 10, "max": 1000, "step": 10, "value": 100, "unit": "" },
+          { "key": "noise", "label": "Noise level", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

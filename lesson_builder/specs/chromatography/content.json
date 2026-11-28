@@ -1,0 +1,292 @@
+{
+  "slug": "chromatography",
+  "title": "Chromatography and Separations",
+  "subtitle": "Master partition, retention, and resolution, and run separations from TLC plates to GC and HPLC instruments.",
+  "heroLead": "The Science of",
+  "overview": "Learn how mixtures separate by partition between phases, how retention and resolution are measured, and how TLC, GC, and HPLC methods are chosen and quantified.",
+  "sim": {
+    "type": "chem",
+    "title": "Elution Lab: Partition in Motion",
+    "description": "Change concentration, temperature, and flow rate to watch bands migrate and separate like peaks on a chromatogram.",
+    "config": { "mode": "kinetics" },
+    "sliders": [
+      { "key": "concentration", "label": "Sample conc.", "min": 0.01, "max": 1, "step": 0.01, "value": 0.1, "unit": "M" },
+      { "key": "temperature", "label": "Column temp.", "min": 0, "max": 100, "step": 1, "value": 25, "unit": "C" },
+      { "key": "rate", "label": "Flow rate", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "mL/min" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Partition Principle",
+      "paragraphs": [
+        "Chromatography separates the components of a mixture by distributing them between two phases: a stationary phase that stays fixed and a mobile phase that flows past it. Each solute partitions between the phases according to its own equilibrium constant, so molecules that favor the stationary phase linger while those favoring the mobile phase race ahead. Repeated equilibration as the mobile phase advances amplifies tiny differences in affinity into complete separation.",
+        "The key equilibrium is the distribution or partition coefficient $K = C_s/C_m$, the ratio of solute concentration in the stationary phase to that in the mobile phase. A large $K$ means the solute spends most of its time stationary and elutes late; $K = 0$ means it never interacts and moves at the mobile-phase velocity. Because $K$ depends on intermolecular forces such as polarity, hydrogen bonding, and dispersion, chemists choose phase pairs that maximize differences in $K$ between analytes.",
+        "Every chromatographic method, from a paper strip dipped in solvent to a twenty-thousand-dollar HPLC, runs on this same principle. The <strong>mobile phase</strong> may be a liquid or a gas, and the <strong>stationary phase</strong> may be a solid adsorbent, a liquid film on a support, or a bonded layer. What changes between techniques is only the engineering: column length, particle size, temperature, and detection. Master partition, and every later chapter becomes a special case of one idea."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Distribution (partition) coefficient",
+        "tex": "$$K = \\frac{C_s}{C_m}$$",
+        "note": "$C_s$ and $C_m$ are the equilibrium solute concentrations in the stationary and mobile phases; $K$ is constant at fixed temperature for dilute solutions."
+      },
+      "figure": { "caption": "Solute molecules distributing between a flowing mobile phase and fixed stationary-phase beads, with high-K molecules lingering and low-K molecules racing ahead." },
+      "example": {
+        "title": "Who moves faster?",
+        "problem": "Two dyes A and B have partition coefficients $K_A = 4.0$ and $K_B = 1.0$ on a column where the phase volumes give $V_s/V_m = 0.5$. Compute the fraction of each dye in the mobile phase and decide which elutes first.",
+        "steps": [
+          "The mobile-phase fraction is $f = 1/(1 + K \\cdot V_s/V_m)$ from a mass balance over both phases.",
+          "For A: $f_A = 1/(1 + 4.0 \\times 0.5) = 1/3.0 = 0.333$.",
+          "For B: $f_B = 1/(1 + 1.0 \\times 0.5) = 1/1.5 = 0.667$.",
+          "B spends twice the fraction of its time moving, so B migrates twice as fast and elutes first."
+        ],
+        "result": "$f_A = 0.333$, $f_B = 0.667$; dye B elutes first"
+      },
+      "checks": [
+        { "question": "A solute has K = 3.0 and Vs/Vm = 1.0. What fraction of it is in the mobile phase?", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "Which phase flows through the chromatograph: stationary or mobile?", "answer": ["mobile", "mobile phase"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Retention: Rf, k, and Retention Time",
+      "paragraphs": [
+        "<strong>Retention</strong> measures how long a solute is held up by the stationary phase. In planar methods the retardation factor $R_f$ is the distance a spot travels divided by the distance the solvent front travels, always between 0 and 1. In column methods the <strong>retention time</strong> $t_R$ is the clock time from injection to the peak maximum. Both scales express the same physics: stronger stationary-phase affinity means slower migration.",
+        "The dimensionless <strong>retention factor</strong> $k = (t_R - t_M)/t_M$ is the most useful retention scale, where $t_M$ is the dead time of an unretained marker. It equals the ratio of moles in the stationary phase to moles in the mobile phase, $k = K(V_s/V_m)$, linking the measured time directly to the partition coefficient. Analysts target $1 < k < 10$: smaller values crowd peaks near the solvent front, while larger values waste time on broad, late peaks.",
+        "Retention identifies compounds only under fixed conditions, because $k$ shifts with temperature, solvent strength, and column chemistry. That is why methods report retention relative to standards run the same day, and why <strong>selectivity</strong> $\\alpha = k_2/k_1$ matters more than absolute time: it says whether two peaks can separate at all. If $\\alpha = 1.00$, the pair co-elutes no matter how long the column; chromatography then needs a different phase, not more plates."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Retention factor",
+        "tex": "$$k = \\frac{t_R - t_M}{t_M} = K\\frac{V_s}{V_m}$$",
+        "note": "$t_R$ is the solute retention time, $t_M$ the dead time of an unretained marker, and $V_s/V_m$ the phase-volume ratio; aim for $1 < k < 10$."
+      },
+      "figure": { "caption": "A chromatogram showing the dead-time marker at tM and a retained peak at tR, with the retention factor k computed from their spacing." },
+      "example": {
+        "title": "Retention factor from a run",
+        "problem": "An HPLC run shows the solvent marker at $t_M = 1.10\\,\\text{min}$ and caffeine at $t_R = 6.20\\,\\text{min}$. Calculate the retention factor of caffeine and judge whether it is well retained.",
+        "steps": [
+          "Subtract the dead time: $t_R - t_M = 6.20 - 1.10 = 5.10\\,\\text{min}$ of net interaction time.",
+          "Divide by the dead time: $k = 5.10/1.10 = 4.64$.",
+          "Compare with the target window $1 < k < 10$.",
+          "The value 4.64 sits comfortably inside, so caffeine is well retained and well clear of the solvent front."
+        ],
+        "result": "$k = 4.64$; well retained"
+      },
+      "checks": [
+        { "question": "A peak has tR = 8.4 min and tM = 1.2 min. What is its retention factor k?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "What is the standard symbol for the dead time of an unretained marker?", "answer": ["tm", "t_m", "dead time"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: temperature versus retention",
+        "description": "Raise the column temperature and flow rate to see retained bands speed up while the dead-time marker stays fixed.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "temperature", "label": "Column temp.", "min": 0, "max": 100, "step": 1, "value": 25, "unit": "C" },
+          { "key": "rate", "label": "Flow rate", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "mL/min" }
+        ]
+      }
+    },
+    {
+      "title": "Paper and Thin-Layer Chromatography",
+      "paragraphs": [
+        "<strong>Thin-layer chromatography</strong> (TLC) is the simplest working chromatograph: a glass or aluminum plate coated with silica gel, spotted with sample near the bottom, and stood in a developing chamber. Capillary action draws the solvent up the layer, carrying solutes at rates set by their adsorption to the silica. Within minutes the plate shows a ladder of spots, each located by its $R_f$ value, the spot distance divided by the solvent-front distance.",
+        "Silica is polar, so TLC normally runs in <strong>normal phase</strong>: nonpolar compounds ride high with large $R_f$ while polar compounds hydrogen-bond to the surface and stay low. Reversing the chemistry gives <strong>reversed phase</strong>, where a nonpolar C18 coating retains greasy molecules longest. Chemists tune $R_f$ into the readable 0.2 to 0.8 window by blending solvents: adding ethyl acetate to hexane raises polarity and pushes every spot upward.",
+        "Spots are visualized under ultraviolet light, in an iodine chamber, or with stains such as ninhydrin for amines. Because plates are cheap and disposable, TLC is the everyday monitor of synthetic reactions: co-spot starting material with the reaction mixture, and a new spot at a different $R_f$ announces product. Paper chromatography works identically on cellulose fibers, but the fine uniform particles of TLC give sharper spots and faster runs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Retardation factor",
+        "tex": "$$R_f = \\frac{d_{solute}}{d_{solvent}}$$",
+        "note": "$d_{solute}$ is measured from the origin to the spot center and $d_{solvent}$ from the origin to the solvent front; $R_f$ always lies between 0 and 1."
+      },
+      "figure": { "caption": "A developed TLC plate with three spots at different heights, showing how Rf is measured from the origin to each spot center and the solvent front." },
+      "example": {
+        "title": "Reading an Rf value",
+        "problem": "After development, a TLC spot center sits $3.6\\,\\text{cm}$ above the origin line and the solvent front sits $9.0\\,\\text{cm}$ above the origin. Calculate $R_f$ and state whether the compound is polar or nonpolar on silica.",
+        "steps": [
+          "Measure both distances from the origin, not from the plate bottom: 3.6 cm and 9.0 cm.",
+          "Divide: $R_f = 3.6/9.0 = 0.40$.",
+          "On polar silica, low $R_f$ means strong adsorption and high polarity.",
+          "At 0.40 the compound is moderately polar, retained about halfway up the plate."
+        ],
+        "result": "$R_f = 0.40$; moderately polar compound"
+      },
+      "checks": [
+        { "question": "A spot is 5.2 cm above the origin and the solvent front is 8.0 cm above the origin. What is Rf?", "answer": 0.65, "placeholder": "Enter a number" },
+        { "question": "What polar adsorbent coats a standard normal-phase TLC plate?", "answer": ["silica", "silica gel"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Column Chromatography and Elution",
+      "paragraphs": [
+        "A glass column packed with silica or alumina turns TLC upright: sample loads at the top and solvent percolates down, so bands separate vertically and drip out in sequence. Each component elutes when its own <strong>retention volume</strong> $V_R = t_R F$ of solvent has passed, where $F$ is the flow rate. Collecting small fractions and spotting each on TLC reveals which tubes hold pure product and which hold mixtures.",
+        "Chemists choose between <strong>isocratic</strong> elution at fixed solvent strength and <strong>gradient</strong> elution that ramps polarity during the run. Isocratic runs are simple but punish wide-polarity mixtures: early peaks crowd while late ones broaden and crawl. A gradient starts weak to resolve the fast movers, then strengthens to push stubborn compounds off, compressing every band and cutting run time on preparative separations.",
+        "Overloading is the classic beginner failure: too much sample saturates the adsorbent, so bands tail, merge, and streak instead of resolving. A safe rule loads about one gram of crude mixture per thirty grams of silica for difficult separations, and more for easy ones. Dry packing leaves channels that ruin resolution, so slurry-pack the adsorbent, never let the bed run dry, and keep the solvent head level while fractions collect."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Retention volume",
+        "tex": "$$V_R = t_R \\, F$$",
+        "note": "$V_R$ is the elution volume, $t_R$ the retention time, and $F$ the volumetric flow rate; fractions are collected as slices of $V_R$."
+      },
+      "figure": { "caption": "A packed column with three separated colored bands eluting into a series of fraction tubes, with retention volume marked on a collection scale." },
+      "example": {
+        "title": "Which tube holds the product?",
+        "problem": "A dye elutes at $t_R = 12.5\\,\\text{min}$ with a flow rate of $F = 2.0\\,\\text{mL/min}$, and fractions of $5.0\\,\\text{mL}$ are collected. Find the retention volume and the fraction tube containing the peak maximum.",
+        "steps": [
+          "Multiply time by flow: $V_R = 12.5 \\times 2.0 = 25.0\\,\\text{mL}$.",
+          "Divide by the fraction size: $25.0/5.0 = 5.0$.",
+          "The peak maximum therefore lands at the boundary ending tube 5.",
+          "Pool tubes 4 through 6 and check each by TLC before combining."
+        ],
+        "result": "$V_R = 25.0\\,\\text{mL}$; peak maximum in tube 5"
+      },
+      "checks": [
+        { "question": "A compound has tR = 9.0 min at F = 1.5 mL/min. What is its retention volume in mL?", "answer": 13.5, "placeholder": "Enter a number" },
+        { "question": "What is elution with increasing solvent strength during the run called?", "answer": ["gradient", "gradient elution"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: band shape down the column",
+        "description": "Adjust peak height and band width to see how loading and diffusion change the elution profile.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Peak height", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "AU" },
+          { "key": "b", "label": "Band width", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "min" }
+        ]
+      }
+    },
+    {
+      "title": "Gas Chromatography",
+      "paragraphs": [
+        "<strong>Gas chromatography</strong> (GC) uses an inert gas, usually helium or hydrogen, to sweep vaporized sample through a long capillary column coated with a liquid stationary phase. Separation follows boiling point and polarity: volatile compounds spend more time in the gas and elute first, while high boilers partition into the film and emerge later. A thirty-meter column with a quarter-millimeter bore routinely resolves hundreds of components in one run.",
+        "Temperature is the master control because vapor pressure rises steeply with heat. <strong>Temperature programming</strong> starts the oven cool to separate the light components, then ramps tens of degrees per minute so heavy analytes elute as sharp peaks instead of flat smears. Split injection vents most of the vaporized sample to avoid overloading the thin film, while splitless mode sends everything onto the column for trace analysis.",
+        "The <strong>flame ionization detector</strong> (FID) burns eluting compounds in hydrogen air and measures the ions released, responding to nearly every organic molecule down to picograms. The <strong>mass spectrometer</strong> (MS) goes further, fragmenting each peak and identifying it from its mass spectrum against libraries of hundreds of thousands of compounds. GC-MS is the gold standard of forensics and environmental testing, but it demands volatile, thermally stable analytes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Adjusted retention time",
+        "tex": "$$t_R' = t_R - t_M$$",
+        "note": "$t_R'$ is the net time interacting with the stationary phase; ratios of $t_R'$ give selectivity and Kovats retention indices."
+      },
+      "figure": { "caption": "A GC instrument schematic with injector, oven column coil, and FID detector, plus a temperature ramp converting broad late peaks into sharp ones." },
+      "example": {
+        "title": "Selectivity from adjusted times",
+        "problem": "Two solvents elute at $t_{R1} = 4.85\\,\\text{min}$ and $t_{R2} = 8.75\\,\\text{min}$ with a methane dead time of $t_M = 0.95\\,\\text{min}$. Find each adjusted retention time and the selectivity $\\alpha$.",
+        "steps": [
+          "Subtract the dead time: $t_{R1}' = 4.85 - 0.95 = 3.90\\,\\text{min}$.",
+          "Likewise $t_{R2}' = 8.75 - 0.95 = 7.80\\,\\text{min}$.",
+          "Selectivity is the ratio: $\\alpha = 7.80/3.90 = 2.00$.",
+          "At 2.00 the pair separates easily; values near 1.00 would need a different phase."
+        ],
+        "result": "$t_{R1}' = 3.90\\,\\text{min}$, $t_{R2}' = 7.80\\,\\text{min}$, $\\alpha = 2.00$"
+      },
+      "checks": [
+        { "question": "A GC peak has tR = 5.45 min and tM = 1.05 min. What is its adjusted retention time in min?", "answer": 4.4, "placeholder": "Enter a number" },
+        { "question": "Which universal GC detector burns compounds in hydrogen air? Give its abbreviation.", "answer": ["fid", "flame ionization detector"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Liquid Chromatography and HPLC",
+      "paragraphs": [
+        "<strong>High-performance liquid chromatography</strong> (HPLC) pumps liquid mobile phase at up to four hundred bar through a steel column packed with five-micron particles. Small particles shorten diffusion distances, so peaks stay narrow at high flow rates, and bonded C18 chains give a rugged reversed-phase surface. Where GC needs volatility, HPLC handles drugs, proteins, and dyes that would decompose in a hot injector.",
+        "Solvent strength in reversed phase runs opposite to intuition: water is the weak solvent and acetonitrile or methanol the strong one. Raising the organic fraction from twenty to eighty percent can cut retention a hundredfold, so <strong>gradient elution</strong> from aqueous to organic separates mixtures spanning huge polarity ranges in a single run. Buffers and pH control the ionization of acids and bases, pinning retention where selectivity is best.",
+        "The workhorse detector is <strong>ultraviolet absorbance</strong>, governed by the Beer-Lambert law, which quantifies any chromophore at its wavelength maximum. Fluorescence adds thousandfold sensitivity for tagged molecules, and <strong>LC-MS</strong> couples the column to a mass spectrometer through electrospray ionization for definitive identification. Ultra-high-pressure UHPLC with sub-two-micron particles now delivers the same resolution in a third of the time."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Retention factor and phase ratio",
+        "tex": "$$k = K\\frac{V_s}{V_m} = \\frac{K}{\\beta}$$",
+        "note": "$\\beta = V_m/V_s$ is the column phase ratio; larger $\\beta$ (thinner films) lowers $k$ for the same partition coefficient $K$."
+      },
+      "figure": { "caption": "An HPLC flow path from pump and injector through a C18 column to a UV detector, with a water-to-acetonitrile gradient eluting three peaks." },
+      "example": {
+        "title": "Retention from the phase ratio",
+        "problem": "A drug has a partition coefficient of $K = 120$ on a C18 column whose phase ratio is $\\beta = V_m/V_s = 24$. Calculate its retention factor and predict whether it elutes in a reasonable time.",
+        "steps": [
+          "Use $k = K/\\beta$ for a partition column.",
+          "Substitute: $k = 120/24 = 5.0$.",
+          "Check the window: 5.0 lies inside $1 < k < 10$.",
+          "The drug is well retained and should elute as a resolved peak in a normal run time."
+        ],
+        "result": "$k = 5.0$; elutes in a reasonable time"
+      },
+      "checks": [
+        { "question": "A solute has K = 90 on a column with phase ratio beta = 15. What is k?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "What nonpolar bonded phase dominates reversed-phase HPLC? Give its short name.", "answer": ["c18", "octadecyl", "ods"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: gradient strength",
+        "description": "Raise the strong-solvent concentration and volume to see stubborn peaks wash off the reversed-phase column.",
+        "config": { "mode": "titration" },
+        "sliders": [
+          { "key": "concentration", "label": "Organic frac.", "min": 0.01, "max": 1, "step": 0.01, "value": 0.4, "unit": "M" },
+          { "key": "volume", "label": "Gradient vol.", "min": 10, "max": 50, "step": 1, "value": 25, "unit": "mL" }
+        ]
+      }
+    },
+    {
+      "title": "Resolution and Plate Theory",
+      "paragraphs": [
+        "<strong>Resolution</strong> $R_s$ scores a separation with one number: the peak spacing divided by their average width, $R_s = 2(t_{R2} - t_{R1})/(W_1 + W_2)$ using baseline widths. A value of 1.0 leaves about two percent overlap, while $R_s = 1.5$ gives baseline separation with only 0.1 percent cross-contamination. Method developers chase 1.5 on the worst pair, then stop: higher resolution costs time and solvent for no practical gain.",
+        "Column efficiency is counted in <strong>theoretical plates</strong> $N = 16(t_R/W)^2$, the number of equilibration steps the column mimics. Narrow peaks mean many plates; doubling column length doubles $N$ but improves resolution only by the square root of two, since $R_s$ grows with $\\sqrt{N}$. Plate height $H = L/N$ allows fair comparison between columns: smaller $H$ packs more plates per meter, and the <strong>van Deemter</strong> curve finds the flow rate where $H$ bottoms out.",
+        "The master equation $R_s = (\\sqrt{N}/4)((\\alpha-1)/\\alpha)(k/(1+k))$ splits resolution into three levers: plates, selectivity, and retention. Raising $N$ helps weakly and slowly, optimizing $k$ into the 2 to 10 range helps once, but improving <strong>selectivity</strong> $\\alpha$ pays most: nudging $\\alpha$ from 1.05 to 1.10 can halve the required plates. Smart method development therefore screens phases and solvents for selectivity first and buys efficiency last."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Resolution between two peaks",
+        "tex": "$$R_s = \\frac{2(t_{R2} - t_{R1})}{W_1 + W_2}$$",
+        "note": "$t_{R1}, t_{R2}$ are the two retention times and $W_1, W_2$ their baseline widths; $R_s \\geq 1.5$ means baseline separation."
+      },
+      "figure": { "caption": "Two Gaussian peaks with baseline widths and spacing marked, showing how resolution Rs = 1.0 overlaps but Rs = 1.5 gives baseline separation." },
+      "example": {
+        "title": "Are these peaks resolved?",
+        "problem": "Two drug peaks elute at $t_{R1} = 4.10\\,\\text{min}$ and $t_{R2} = 4.55\\,\\text{min}$ with baseline widths $W_1 = 0.20\\,\\text{min}$ and $W_2 = 0.22\\,\\text{min}$. Calculate $R_s$ and decide if quantitation is safe.",
+        "steps": [
+          "Find the spacing: $t_{R2} - t_{R1} = 4.55 - 4.10 = 0.45\\,\\text{min}$.",
+          "Sum the widths: $W_1 + W_2 = 0.20 + 0.22 = 0.42\\,\\text{min}$.",
+          "Apply the formula: $R_s = 2 \\times 0.45/0.42 = 0.90/0.42 = 2.14$.",
+          "Since 2.14 exceeds 1.5, the peaks are baseline separated and quantitation is safe."
+        ],
+        "result": "$R_s = 2.14$; baseline separated"
+      },
+      "checks": [
+        { "question": "Two peaks at tR1 = 3.00 and tR2 = 3.30 min both have W = 0.20 min. What is Rs?", "answer": 1.5, "placeholder": "Enter a number" },
+        { "question": "Column efficiency N is counted in what units named after distillation?", "answer": ["plates", "theoretical plates"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Quantitation and Method Selection",
+      "paragraphs": [
+        "Chromatography becomes quantitative through <strong>calibration</strong>: inject standards of known concentration, plot peak area against concentration, and fit $A = mC + b$. The unknown area then converts to concentration through the line, with an <strong>internal standard</strong> added to every vial correcting injection-volume errors. Linear fits with $R^2 > 0.999$ over two orders of magnitude are routine with modern autosamplers and UV detection.",
+        "Every method reports its limits: the <strong>limit of detection</strong> (LOD) is the concentration giving a signal three times the baseline noise, and the <strong>limit of quantitation</strong> (LOQ) needs ten times the noise for reliable numbers. Precision comes from replicate injections, accuracy from spiked recoveries, and both must pass before results leave the lab. A tall peak means nothing without these validations behind it.",
+        "Choosing GC versus LC starts with the analyte: volatile and stable below about 350 C points to GC, while polar, ionic, or fragile molecules point to HPLC. Consider matrix next: headspace GC sniffs volatiles from dirty samples untouched, whereas LC tolerates salts and water directly. Cost closes the decision: GC-MS screens unknowns cheaply per run, but chiral LC or ion chromatography earns its keep where only it can separate the pair."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · External calibration line",
+        "tex": "$$A = mC + b$$",
+        "note": "$A$ is the peak area, $C$ the concentration, $m$ the response slope, and $b$ the intercept; unknowns are read from the fitted line."
+      },
+      "figure": { "caption": "A calibration plot of peak area versus concentration with a fitted line reading an unknown, beside a GC-versus-LC selection flowchart." },
+      "example": {
+        "title": "Reading an unknown",
+        "problem": "Lead standards at 1.0, 2.0, 5.0, and 10.0 ppm give peak areas of 120, 245, 610, and 1215. The fitted line is $A = 121.3\\,C + 2$ and a sample gives area 486. Find the sample concentration.",
+        "steps": [
+          "Write the calibration line: $A = 121.3\\,C + 2$.",
+          "Insert the unknown area: $486 = 121.3\\,C + 2$.",
+          "Solve: $C = (486 - 2)/121.3 = 484/121.3 = 3.99\\,\\text{ppm}$.",
+          "Round to the justified precision: about 4.0 ppm lead."
+        ],
+        "result": "$C = 4.0\\,\\text{ppm}$ lead"
+      },
+      "checks": [
+        { "question": "A line A = 120C + 5 gives area 605 for a sample. What is C in ppm?", "answer": 5.0, "placeholder": "Enter a number" },
+        { "question": "What compound, added to every vial, corrects injection-volume errors?", "answer": ["internal standard"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: calibration scatter",
+        "description": "Change the response slope and noise to see how scatter around the calibration line limits quantitation.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Response slope", "min": 0.2, "max": 3, "step": 0.1, "value": 1.2, "unit": "AU/ppm" },
+          { "key": "noise", "label": "Noise level", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "AU" }
+        ]
+      }
+    }
+  ]
+}

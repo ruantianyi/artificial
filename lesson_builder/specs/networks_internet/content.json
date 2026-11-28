@@ -1,0 +1,293 @@
+{
+  "slug": "networks_internet",
+  "title": "Networks & the Internet",
+  "subtitle": "Follow a packet from your laptop across routers, DNS, and TCP to a distant server, and master addressing, reliability, latency, and the web stack.",
+  "heroLead": "How Data Crosses",
+  "overview": "The Internet routes trillions of packets daily across autonomous networks that cooperate without central control. This lesson explains packet switching, IP addressing, routing, DNS, TCP reliability, congestion control, latency versus bandwidth, and the HTTP and TLS web stack, with interactive simulators, worked numerical examples, and end-of-chapter checks throughout.",
+  "sim": {
+    "type": "probability",
+    "title": "Packet Loss Lab: batches over a lossy link",
+    "description": "Set how many packets each batch carries and how likely each loss is, then watch the distribution of surviving packets shift.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "n", "label": "Packets per batch (n)", "min": 1, "max": 200, "step": 1, "value": 50, "unit": "packets" },
+      { "key": "p", "label": "Loss probability (p)", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "From Circuits to Packets",
+      "paragraphs": [
+        "The Internet is a <strong>network of networks</strong>: tens of thousands of independently operated networks that agree to exchange traffic using shared protocols. The old telephone system reserved an entire circuit for each call, wasting capacity during every silence. Packet switching instead chops every message into small blocks called <strong>packets</strong>, each carrying its destination address, so many conversations can share the same links and each link stays busy.",
+        "Each packet has a <strong>header</strong> with control information, such as source and destination addresses, plus a <strong>payload</strong> carrying a slice of the user data. Routers along the path store each packet briefly, read its header, and forward it toward its destination, a discipline called <strong>store-and-forward</strong>. Because packets from many senders queue together, the network achieves <strong>statistical multiplexing</strong>: bursty demands average out and expensive long-distance links carry far more conversations than reserved circuits ever could.",
+        "The price of sharing is delay and variability: a packet waits whenever the link ahead is busy, and different packets of one message may take different routes and arrive out of order. If a packet of $L$ bits crosses $N$ identical links each of rate $R$ bits per second, every hop adds a transmission delay of $L/R$, so the total is $N$ times that quotient. Later chapters quantify the other delays and show how TCP reassembles the scattered pieces into a reliable stream."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Store-and-forward delay over N hops",
+        "tex": "$$D = N\\,\\frac{L}{R}$$",
+        "note": "$D$ is total transmission delay, $N$ the number of store-and-forward hops, $L$ the packet length in bits, and $R$ the link rate in bits per second, identical on every hop."
+      },
+      "figure": { "caption": "A message split into three packets crossing two routers: each hop adds L/R of transmission delay before the next link can begin." },
+      "example": {
+        "title": "Delay across three hops",
+        "problem": "A $12{,}000$-bit packet crosses $3$ identical links, each rated at $3\\,\\text{Mbps}$. Compute the total store-and-forward transmission delay.",
+        "steps": [
+          "Convert the rate: $R = 3\\,\\text{Mbps} = 3\\times10^6\\,\\text{bits/s}$.",
+          "One hop costs $L/R = 12{,}000/(3\\times10^6) = 0.004\\,\\text{s} = 4\\,\\text{ms}$.",
+          "Three hops triple it: $D = 3\\times4\\,\\text{ms} = 12\\,\\text{ms}$."
+        ],
+        "result": "$D = 12\\,\\text{ms}$ of transmission delay, before queueing and propagation."
+      },
+      "checks": [
+        { "question": "A packet of $8{,}000$ bits crosses $4$ links at $2\\,\\text{Mbps}$ each. What is the total store-and-forward delay in milliseconds?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "What is the control block at the front of a packet, carrying addresses, called?", "answer": ["header"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "IP Addresses and Subnets",
+      "paragraphs": [
+        "Every interface on the Internet needs a numeric address, and the <strong>Internet Protocol</strong> defines the format. Version 4 uses 32-bit addresses written as four decimal bytes, such as $192.168.1.10$, giving $2^{32}$ or about $4.3$ billion possibilities. That space looked infinite in 1981 but ran out at the global registries in the 2010s, forcing sharing tricks such as <strong>NAT</strong> while the world migrates to a longer format.",
+        "Administrators split the 32 bits into a <strong>network prefix</strong> and a <strong>host part</strong> using CIDR notation such as $10.0.0.0/20$, where $20$ counts the network bits. A router finds the network by ANDing the address with the subnet mask, so $10.0.13.7$ masked with $255.255.240.0$ lands in $10.0.0.0/20$. The remaining $32 - n$ host bits address individual interfaces, and two patterns stay reserved: all zeros names the network itself and all ones is the broadcast address.",
+        "Version 6 replaces the 32-bit field with <strong>128-bit addresses</strong> written as eight hexadecimal groups, such as $2001:db8::1$, where $::$ compresses runs of zeros. The space holds $2^{128}$ addresses, enough to assign billions of networks to every person alive, and the standard $/64$ subnet leaves 64 bits for hosts so devices can even configure themselves. IPv4 and IPv6 run side by side today through dual-stack hosts and translators, but every new deployment should speak IPv6 natively."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Usable hosts in an IPv4 prefix",
+        "tex": "$$N = 2^{32-n} - 2$$",
+        "note": "A $/n$ IPv4 prefix holds $2^{32-n}$ addresses, minus $2$ for the reserved network and broadcast patterns; $n$ counts the network-prefix bits."
+      },
+      "figure": { "caption": "A 32-bit IPv4 address split by a /20 mask into a 20-bit network prefix and 12 host bits, with dotted-decimal bytes below." },
+      "example": {
+        "title": "Sizing a /20 campus block",
+        "problem": "A campus receives $10.0.0.0/20$. How many addresses does it hold, and how many can be assigned to hosts?",
+        "steps": [
+          "Host bits: $32 - 20 = 12$ bits are free for host numbers.",
+          "Total patterns: $N_{total} = 2^{12} = 4{,}096$ addresses.",
+          "Reserve network and broadcast: $4{,}096 - 2 = 4{,}094$ usable host addresses."
+        ],
+        "result": "$4{,}096$ addresses total, $4{,}094$ usable for hosts."
+      },
+      "checks": [
+        { "question": "How many total addresses (including reserved) does a $/26$ prefix hold?", "answer": 64, "placeholder": "Enter a number" },
+        { "question": "What address-sharing trick lets many home devices hide behind one public IPv4 address?", "answer": ["nat"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: masking an address byte",
+        "description": "Change the address byte and the mask byte to see which bits the AND keeps as the network part.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Address byte", "min": 0, "max": 255, "step": 1, "value": 172, "unit": "" },
+          { "key": "b", "label": "Mask byte", "min": 0, "max": 255, "step": 1, "value": 240, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Routing: How Packets Find Their Way",
+      "paragraphs": [
+        "A <strong>router</strong> connects several links and forwards each packet toward its destination using a <strong>forwarding table</strong> of prefix-to-next-hop entries. When several entries match, the router applies <strong>longest-prefix match</strong> and uses the most specific one, so a $/24$ route beats a covering $/16$. Tables are built by routing protocols, not typed by hand, and they must converge quickly after failures without looping packets forever.",
+        "Inside one organization, <strong>link-state</strong> protocols such as OSPF flood the full topology so every router can run Dijkstra and compute shortest paths locally. Older <strong>distance-vector</strong> protocols such as RIP instead swap tables with neighbors and iterate the Bellman-Ford update until every estimate equals the true shortest distance. Link-state converges faster and scales to thousands of routers, while distance-vector is simpler but can count slowly to infinity after a link fails.",
+        "Between organizations, the Internet is carved into <strong>autonomous systems</strong>, each with its own routing policy, glued together by the <strong>Border Gateway Protocol</strong>. BGP routers exchange path vectors that list every autonomous system on the route, which both enforces policy and makes loops easy to reject. A single misconfigured announcement can still hijack traffic worldwide, as when a 2008 Pakistani order against YouTube briefly diverted its prefix across the globe."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Bellman-Ford shortest-path update",
+        "tex": "$$D_x(y) = \\min_v\\,\\{\\,c(x,v) + D_v(y)\\,\\}$$",
+        "note": "$D_x(y)$ is the shortest distance from $x$ to $y$, $v$ ranges over the neighbors of $x$, and $c(x,v)$ is the direct cost of the link from $x$ to $v$."
+      },
+      "figure": { "caption": "Four routers A, B, C, D with link costs: the shortest path from A to D costs 5 via B, beating the direct link of cost 9." },
+      "example": {
+        "title": "Shortest path by hand",
+        "problem": "Links cost $A-B=2$, $B-D=3$, $A-C=4$, $C-D=6$, and $A-D=9$. Find the cheapest route from $A$ to $D$.",
+        "steps": [
+          "List candidate paths: direct $A-D$, via $B$, and via $C$.",
+          "Via $B$: $2 + 3 = 5$; via $C$: $4 + 6 = 10$; direct: $9$.",
+          "The minimum is $5$, so the Bellman-Ford update sets $D_A(D) = 5$ with next hop $B$."
+        ],
+        "result": "Cheapest route $A \\to B \\to D$ with total cost $5$."
+      },
+      "checks": [
+        { "question": "Links cost $X-Y=4$, $Y-Z=6$, $X-Z=12$. What is the shortest distance from $X$ to $Z$?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "Which protocol exchanges routes between autonomous systems?", "answer": ["bgp"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "DNS: The Phone Book of the Internet",
+      "paragraphs": [
+        "Humans remember names like $example.com$, but routers forward by number, so the <strong>Domain Name System</strong> translates between them. Names form a hierarchy read right to left: the root, a <strong>top-level domain</strong> such as $.com$, then the registered domain and its subdomains. Each zone is served by <strong>authoritative name servers</strong> that hold its records, so no single machine must know all of the billions of names.",
+        "Your machine asks a <strong>recursive resolver</strong>, usually run by your provider or a public service, which walks down the tree on your behalf. It queries a root server for the $.com$ servers, then a $.com$ server for the $example.com$ servers, and finally the authoritative server for the answer. Each reply includes a <strong>TTL</strong> in seconds telling the resolver how long to cache it, so popular names are usually answered from memory without repeating the walk.",
+        "Records come in types: <strong>A</strong> maps a name to an IPv4 address, <strong>AAAA</strong> to IPv6, <strong>CNAME</strong> aliases one name to another, and <strong>MX</strong> names the mail servers. Short TTLs keep answers fresh for fast failover but multiply query load, while long TTLs cut traffic at the cost of stale copies lingering after changes. Operators balance the two, often using TTLs near $300$ seconds for agility and days for stable infrastructure."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Effective resolution time with caching",
+        "tex": "$$T = h\\,T_{\\text{hit}} + (1-h)\\,T_{\\text{miss}}$$",
+        "note": "$T$ is the average lookup time, $h$ the cache hit rate, $T_{\\text{hit}}$ the fast cached-answer time, and $T_{\\text{miss}}$ the slow full-resolution time."
+      },
+      "figure": { "caption": "A stub resolver asks a recursive server, which queries root, TLD, and authoritative servers in turn; the cached reply short-circuits later lookups." },
+      "example": {
+        "title": "Cache hit rate pays off",
+        "problem": "A resolver answers cache hits in $2\\,\\text{ms}$ and full walks in $122\\,\\text{ms}$, with hit rate $h = 0.9$. Find the average resolution time.",
+        "steps": [
+          "Hit contribution: $0.9\\times2\\,\\text{ms} = 1.8\\,\\text{ms}$.",
+          "Miss contribution: $0.1\\times122\\,\\text{ms} = 12.2\\,\\text{ms}$.",
+          "Add both parts: $1.8 + 12.2 = 14.0\\,\\text{ms}$ average."
+        ],
+        "result": "$T = 14.0\\,\\text{ms}$, nearly nine times faster than walking every query."
+      },
+      "checks": [
+        { "question": "Hits take $5\\,\\text{ms}$, misses $205\\,\\text{ms}$, hit rate $0.8$. What is the average lookup time in milliseconds?", "answer": 45, "placeholder": "Enter a number" },
+        { "question": "Which record type maps a name directly to an IPv4 address?", "answer": ["a", "a record"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: hunting a DNS record",
+        "description": "Grow the record table and change the lookup speed to watch resolution steps climb with table size.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Records in table (n)", "min": 2, "max": 128, "step": 1, "value": 16, "unit": "records" },
+          { "key": "speed", "label": "Lookup speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "steps/s" }
+        ]
+      }
+    },
+    {
+      "title": "TCP: Reliability on an Unreliable Network",
+      "paragraphs": [
+        "IP delivers each packet independently with no promises: packets can be lost, duplicated, or reordered. <strong>TCP</strong> rebuilds a reliable byte stream on top of this best-effort service by numbering every byte with a <strong>sequence number</strong> and requiring the receiver to send back <strong>acknowledgments</strong>. If an acknowledgment fails to arrive before a timeout, the sender retransmits, so from the application view no data ever vanishes.",
+        "Waiting for one acknowledgment per packet would crawl, so TCP pipelines with a <strong>sliding window</strong>: up to $W$ bytes may be in flight before the sender must pause. The receiver advertises a <strong>receive window</strong> that shrinks when its buffers fill, which is <strong>flow control</strong>: a fast sender can never drown a slow receiver. Throughput then obeys a hard ceiling of one window per round trip, no matter how much raw bandwidth the links offer.",
+        "Every connection opens with a <strong>three-way handshake</strong>: SYN, SYN-ACK, ACK, which synchronizes sequence numbers and confirms both directions work. Applications reach TCP through <strong>sockets</strong> addressed by IP plus a 16-bit <strong>port</strong>, so port $80$ conventionally means HTTP and $443$ means HTTPS. Closing is graceful too, with FIN segments flushing the last bytes before either side releases the connection state."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Window-limited TCP throughput",
+        "tex": "$$\\text{Throughput} \\le \\frac{W}{RTT}$$",
+        "note": "$W$ is the effective window in bits (the smaller of congestion and receive windows) and $RTT$ is the round-trip time in seconds."
+      },
+      "figure": { "caption": "Bytes 1 to 4000 sent in a 3000-byte window: ACKs slide the window forward while one lost segment waits out its timeout." },
+      "example": {
+        "title": "Window ceiling on a fast link",
+        "problem": "A link offers $100\\,\\text{Mbps}$ with $RTT = 50\\,\\text{ms}$, but the window is $W = 64\\,\\text{KB}$. What throughput can TCP reach?",
+        "steps": [
+          "Convert the window to bits: $64\\,\\text{KB} = 65{,}536\\times8 = 524{,}288\\,\\text{bits}$.",
+          "Apply the ceiling: $524{,}288/0.05 = 10{,}485{,}760\\,\\text{bits/s}$.",
+          "Compare with capacity: $10.5\\,\\text{Mbps}$ is far below the $100\\,\\text{Mbps}$ link."
+        ],
+        "result": "About $10.5\\,\\text{Mbps}$: the small window, not the link, is the bottleneck."
+      },
+      "checks": [
+        { "question": "A window of $20{,}000$ bits and $RTT = 0.05\\,\\text{s}$ caps throughput at how many bits per second?", "answer": 400000, "placeholder": "Enter a number" },
+        { "question": "What three-letter message confirms received bytes and slides the window?", "answer": ["ack"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Latency vs Bandwidth",
+      "paragraphs": [
+        "A packet suffers four delays at every hop: <strong>processing</strong> in the router, <strong>queueing</strong> behind other packets, <strong>transmission</strong> of $L/R$ seconds to push $L$ bits onto a rate-$R$ link, and <strong>propagation</strong> of $d/s$ seconds for signals to travel distance $d$ at speed $s$. Queueing is the wild card: near an idle link it is zero, but as load approaches capacity, queues grow without bound and delay explodes.",
+        "Latency is how long one bit takes to arrive, while <strong>bandwidth</strong> is how many bits per second the pipe accepts; one is delay, the other is rate. Doubling bandwidth halves the transfer time of a huge file but barely helps a tiny request that spends nearly all its life in propagation delay. Ping measures the round trip directly, which is why gamers on the same continent see $20\\,\\text{ms}$ while intercontinental play rarely drops below $150\\,\\text{ms}$.",
+        "The <strong>bandwidth-delay product</strong> multiplies the two into the number of bits that fit inside the pipe at once. A $100\\,\\text{Mbps}$ link with $40\\,\\text{ms}$ round trip holds $4$ million bits in flight, about $500\\,\\text{KB}$ that must be unacknowledged to keep the pipe full. This is why window size matters: any window smaller than the bandwidth-delay product leaves capacity permanently idle, as the previous chapter ceiling showed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Bandwidth-delay product",
+        "tex": "$$BDP = R \\times RTT$$",
+        "note": "$BDP$ is the bits in flight filling the pipe, $R$ the bottleneck rate in bits per second, and $RTT$ the round-trip time in seconds."
+      },
+      "figure": { "caption": "Four delay components stacked per hop beside a pipe holding BDP bits: a 100 Mbps, 40 ms path keeps 4 million bits in flight." },
+      "example": {
+        "title": "Sizing a window for the pipe",
+        "problem": "A path offers $R = 100\\,\\text{Mbps}$ with $RTT = 40\\,\\text{ms}$. Compute the bandwidth-delay product in bits and kilobytes.",
+        "steps": [
+          "Convert the round trip: $RTT = 0.040\\,\\text{s}$.",
+          "Multiply: $BDP = 10^8\\times0.040 = 4\\times10^6\\,\\text{bits}$.",
+          "Divide by $8$ and $1{,}000$: $4\\times10^6/8{,}000 = 500\\,\\text{KB}$ in flight."
+        ],
+        "result": "$4.0$ million bits, about $500\\,\\text{KB}$; windows below this waste capacity."
+      },
+      "checks": [
+        { "question": "A $10\\,\\text{Mbps}$ link with $RTT = 20\\,\\text{ms}$ has what bandwidth-delay product in bits?", "answer": 200000, "placeholder": "Enter a number" },
+        { "question": "Which delay equals packet size divided by link rate?", "answer": ["transmission", "transmission delay"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: the latency-bandwidth line",
+        "description": "Raise the slope to shrink bandwidth and lift the intercept to add latency, then watch transfer times follow the line.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Seconds per MB (1/bandwidth)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "s/MB" },
+          { "key": "intercept", "label": "Latency intercept", "min": 0, "max": 2, "step": 0.05, "value": 0.2, "unit": "s" }
+        ]
+      }
+    },
+    {
+      "title": "Congestion Control and UDP",
+      "paragraphs": [
+        "When senders collectively exceed capacity, queues overflow, losses trigger retransmissions, and retransmissions add load: the spiral is called <strong>congestive collapse</strong>, and it nearly killed the early Internet in 1986. TCP answers with <strong>congestion control</strong>, probing for spare capacity and backing off at the first sign of loss. Each connection keeps a <strong>congestion window</strong> that caps its flight size independently of the flow-control window.",
+        "The classic controller is <strong>AIMD</strong>: additive increase, multiplicative decrease. Each loss-free round trip adds about one segment to the window, while each detected loss halves it, tracing the famous sawtooth that converges competing flows toward a fair share. Connections begin with <strong>slow start</strong>, doubling the window every round trip until the first loss reveals the ceiling. Steady-state throughput then follows the Mathis relation below, falling with the square root of the loss rate.",
+        "Not every application wants reliability: <strong>UDP</strong> offers bare datagrams with ports and a checksum but no handshake, no windows, and no retransmission. DNS queries, live voice, video calls, and games choose UDP because one late packet is worse than one lost packet, and they retry or interpolate at the application layer. Modern transports such as <strong>QUIC</strong> run over UDP and re-add reliability in user space, powering HTTP/3 with faster handshakes and no head-of-line blocking."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Mathis throughput under random loss",
+        "tex": "$$\\text{Rate} \\approx \\frac{MSS}{RTT}\\,\\sqrt{\\frac{3}{2p}}$$",
+        "note": "$MSS$ is the maximum segment size in bits, $RTT$ the round-trip time in seconds, and $p$ the packet-loss probability with $0 < p < 1$."
+      },
+      "figure": { "caption": "The AIMD sawtooth: the congestion window climbs one segment per round trip and halves at each loss event near 20 and 45 seconds." },
+      "example": {
+        "title": "Loss dictates the rate",
+        "problem": "A flow uses $MSS = 11{,}680\\,\\text{bits}$ ($1{,}460$ bytes) with $RTT = 0.1\\,\\text{s}$ and loss $p = 0.01$. Estimate its Mathis throughput.",
+        "steps": [
+          "Base rate: $MSS/RTT = 11{,}680/0.1 = 116{,}800\\,\\text{bits/s}$.",
+          "Loss factor: $\\sqrt{3/(2\\times0.01)} = \\sqrt{150} \\approx 12.25$.",
+          "Multiply: $116{,}800\\times12.25 \\approx 1.43\\times10^6\\,\\text{bits/s}$."
+        ],
+        "result": "About $1.43\\,\\text{Mbps}$: one percent loss costs nearly all of a fast link."
+      },
+      "checks": [
+        { "question": "$MSS = 10{,}000$ bits, $RTT = 0.05\\,\\text{s}$, loss $p = 0.015$. What is the Mathis rate in bits per second?", "answer": 2000000, "placeholder": "Enter a number" },
+        { "question": "What does TCP halve when it detects a packet loss?", "answer": ["window", "congestion window"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Web Stack: HTTP, TLS, and CDNs",
+      "paragraphs": [
+        "<strong>HTTP</strong> is a simple request-response dialogue on top of TCP: the browser sends a method, a path, and headers, and the server answers with a <strong>status code</strong> and a body. GET retrieves, POST submits, and codes in the $200$s mean success, $300$s redirect, and $404$ famously means not found. Persistent connections reuse one TCP handshake for many objects, and caches at every layer answer repeats without contacting the origin.",
+        "<strong>TLS</strong> wraps HTTP in authenticated encryption, turning it into the HTTPS your browser marks with a lock. A handshake negotiates ciphers, the server presents a <strong>certificate</strong> chaining to a trusted authority, and both sides derive session keys that guarantee secrecy, integrity, and the server identity. TLS 1.3 completes in one round trip and provides <strong>forward secrecy</strong>, so stealing long-term keys later cannot decrypt recorded sessions.",
+        "Because light speed will not negotiate, popular content moves closer to readers through <strong>content delivery networks</strong>. A CDN copies objects to hundreds of edge servers and steers each request to the nearest healthy copy, often via DNS tricks such as <strong>anycast</strong>. HTTP/2 multiplexes many streams over one connection and HTTP/3 runs over QUIC on UDP, cutting the handshake delays that once made every click wait several round trips."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Page fetch time over a persistent connection",
+        "tex": "$$T \\approx 2\\,RTT + \\frac{n\\,S}{R}$$",
+        "note": "$T$ is total fetch time, $2\\,RTT$ covers TCP plus TLS handshakes, and $n$ objects of $S$ bits each transfer over a rate-$R$ link."
+      },
+      "figure": { "caption": "Browser, CDN edge, and origin server: one TCP plus TLS handshake of 2 RTT, then ten 50 KB objects streaming from the nearby edge cache." },
+      "example": {
+        "title": "Fetching a small page",
+        "problem": "A page needs $n = 10$ objects of $S = 400{,}000\\,\\text{bits}$ ($50\\,\\text{KB}$) each, with $RTT = 60\\,\\text{ms}$ and $R = 20\\,\\text{Mbps}$. Estimate the total fetch time.",
+        "steps": [
+          "Handshake cost: $2\\times0.060 = 0.12\\,\\text{s}$.",
+          "Transfer: $(10\\times400{,}000)/(20\\times10^6) = 4\\times10^6/(20\\times10^6) = 0.20\\,\\text{s}$.",
+          "Add both parts: $0.12 + 0.20 = 0.32\\,\\text{s}$."
+        ],
+        "result": "$320\\,\\text{ms}$ total, over a third of it handshake."
+      },
+      "checks": [
+        { "question": "$RTT = 50\\,\\text{ms}$, $n = 4$ objects of $1\\,\\text{Mbit}$ each, $R = 10\\,\\text{Mbps}$. What is the total fetch time in milliseconds?", "answer": 500, "placeholder": "Enter a number" },
+        { "question": "What small server-set token lets a site remember a client across requests?", "answer": ["cookie", "cookies"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "timeline",
+        "title": "Mini Experiment: three decades of the web",
+        "description": "Scrub the timeline from ARPANET to HTTP/3 to see how each layer of the stack arrived.",
+        "config": { "mode": "scrub", "events": [
+          { "y": 1969, "label": "ARPANET first message" },
+          { "y": 1983, "label": "TCP/IP flag day, DNS deployed" },
+          { "y": 1989, "label": "WWW proposal at CERN" },
+          { "y": 1991, "label": "First public website" },
+          { "y": 1994, "label": "Cookies invented" },
+          { "y": 1995, "label": "SSL enables HTTPS" },
+          { "y": 1999, "label": "HTTP/1.1 persistent connections" },
+          { "y": 2015, "label": "HTTP/2 multiplexing" },
+          { "y": 2022, "label": "HTTP/3 over QUIC" }
+        ] },
+        "sliders": [
+          { "key": "year", "label": "Center year", "min": 1969, "max": 2030, "step": 1, "value": 1995, "unit": "" },
+          { "key": "span", "label": "Visible span", "min": 5, "max": 60, "step": 1, "value": 40, "unit": "yr" }
+        ]
+      }
+    }
+  ]
+}

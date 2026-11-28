@@ -1,0 +1,286 @@
+{
+  "slug": "thermoelectrics",
+  "title": "Thermoelectrics: Seebeck and Peltier",
+  "subtitle": "Turn heat into electricity and electricity into cooling: master the Seebeck and Peltier effects, the ZT figure of merit, and the generators that power deep-space probes.",
+  "heroLead": "The Power of",
+  "overview": "A temperature gap across the right sandwich of semiconductors becomes a voltage, and a current through that sandwich pumps heat. This lesson derives the Seebeck and Peltier relations, explains the ZT figure of merit and its efficiency limits, surveys real materials, and applies thermoelectrics to space RTGs, waste-heat recovery, and solid-state cooling.",
+  "sim": {
+    "type": "thermo",
+    "title": "Thermoelectric Generator Lab: Heat In, Power Out",
+    "description": "Set the hot and cold face temperatures and the number of couples, then watch the Carnot ceiling and the Seebeck voltage respond.",
+    "config": { "mode": "carnot" },
+    "sliders": [
+      { "key": "Th", "label": "Hot face (Th)", "min": 350, "max": 1000, "step": 10, "value": 600, "unit": "K" },
+      { "key": "Tc", "label": "Cold face (Tc)", "min": 250, "max": 500, "step": 10, "value": 300, "unit": "K" },
+      { "key": "ratio", "label": "Couples in series", "min": 1, "max": 127, "step": 1, "value": 31, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "When Heat Meets Charge",
+      "paragraphs": [
+        "In 1821 Thomas Seebeck deflected a compass needle with a loop of two joined metals held at different temperatures, and he had found a new way to make electricity with no moving parts. A <strong>thermocouple</strong> is exactly that loop: two dissimilar conductors joined at a hot junction and a cold junction, with the temperature gap driving charge around the circuit. The effect is small in ordinary metals but grows a hundredfold in doped semiconductors, which is why every modern device uses them.",
+        "The reverse trick is just as real: drive a current through the same sandwich and one face turns cold while the other turns hot. Jean Peltier demonstrated this heat pumping in 1834, and today it cools laser diodes, PCR machines, and picnic boxes without any compressor or refrigerant. Generation and cooling are two faces of one physics, so a <strong>thermoelectric module</strong> can harvest power in a furnace exhaust or chill a sensor, depending only on how you wire it.",
+        "What makes the subject rich is the three-way tug of war inside every material: it should conduct electricity well, conduct heat poorly, and produce a large voltage per degree. Metals fail the second and third tests, and insulators fail the first, so the winners are heavily doped semiconductors such as bismuth telluride. This lesson quantifies that tradeoff with the <strong>figure of merit</strong> $ZT$, derives the efficiency limits it sets, and follows the devices from laboratory benches to Voyager and Mars rovers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Thermocouple voltage",
+        "tex": "$$V = S_{AB}\\,\\Delta T$$",
+        "note": "$V$ is the open-circuit voltage, $S_{AB}$ the relative Seebeck coefficient of the conductor pair, and $\\Delta T$ the hot-minus-cold junction temperature difference."
+      },
+      "figure": { "caption": "Seebeck's 1821 loop: an iron leg and a constantan leg join a 350 C hot block to a 0 C cold block, the circulating current deflects a compass needle, and the open terminals read about 17.9 mV." },
+      "example": {
+        "title": "Voltage of an iron-constantan loop",
+        "problem": "An iron-constantan thermocouple has a relative Seebeck coefficient of $S_{AB} = 51\\,\\mu\\text{V/K}$. Its hot junction sits in a furnace at $350\\,^{\\circ}\\text{C}$ and its cold junction at $30\\,^{\\circ}\\text{C}$. What open-circuit voltage appears?",
+        "steps": [
+          "The voltage depends on the temperature difference: $\\Delta T = 350 - 30 = 320\\,\\text{K}$ (a Celsius degree equals a kelvin for differences).",
+          "Apply $V = S_{AB}\\,\\Delta T = (51\\,\\mu\\text{V/K})(320\\,\\text{K})$.",
+          "Multiply: $51 \\times 320 = 16{,}320\\,\\mu\\text{V} = 16.32\\,\\text{mV}$."
+        ],
+        "result": "$V \\approx 16.3\\,\\text{mV}$: a modest but easily measured signal."
+      },
+      "checks": [
+        { "question": "A type K thermocouple with $S_{AB} = 41\\,\\mu\\text{V/K}$ sees a junction difference of $200\\,\\text{K}$. What is the open-circuit voltage in microvolts?", "answer": 8200, "placeholder": "Enter a number" },
+        { "question": "The two junctions of a thermocouple must be at different what for a voltage to appear?", "answer": ["temperature", "temperatures"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Seebeck Effect: Voltage from Heat",
+      "paragraphs": [
+        "Hold the two junctions of a thermocouple at different temperatures and a voltmeter across the open ends reads a steady voltage with no battery anywhere. The <strong>Seebeck effect</strong> states that this open-circuit voltage is proportional to the temperature difference, $V = S\\Delta T$, where the Seebeck coefficient $S$ measures how many volts each degree buys. Typical metals give only $5$ to $50\\,\\mu\\text{V/K}$, while doped semiconductors reach $150$ to $300\\,\\mu\\text{V/K}$ per leg.",
+        "A practical generator stacks many pairs of n-type and p-type legs electrically in series and thermally in parallel, so their voltages add while every leg sees the full temperature drop. With $N$ couples the output is $V = N(S_p - S_n)\\Delta T$, and because $S_n$ is negative the two contributions reinforce instead of cancelling. A module with $127$ couples and $400\\,\\mu\\text{V/K}$ per couple therefore delivers about $5\\,\\text{V}$ from a $100\\,\\text{K}$ drop, enough to run small electronics from a hot pipe.",
+        "Thermocouples also serve as thermometers: measure the voltage against a reference junction held at a known temperature and the temperature follows. A <strong>reference junction</strong>, historically an ice bath at $0\\,^{\\circ}\\text{C}$, fixes one end so that the measured voltage maps to the other end through standard tables. Type K probes in kilns, type J probes in plastics machinery, and calibration rigs for infrared sensors all rely on this chain from voltage back to temperature."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Module output voltage",
+        "tex": "$$V = N\\,(S_p - S_n)\\,\\Delta T$$",
+        "note": "$N$ is the number of couples, $S_p$ and $S_n$ the p-type (positive) and n-type (negative) Seebeck coefficients, and $\\Delta T$ the temperature drop across every leg."
+      },
+      "figure": { "caption": "A generator module of three p-n couples wired in series between a 600 K hot plate and a 300 K cold plate, with copper links, current direction, and the summed output voltage to the load." },
+      "example": {
+        "title": "Output of a 31-couple module",
+        "problem": "A small generator has $N = 31$ couples with $S_p = 210\\,\\mu\\text{V/K}$ and $S_n = -210\\,\\mu\\text{V/K}$. Its hot face is at $180\\,^{\\circ}\\text{C}$ and its cold face at $30\\,^{\\circ}\\text{C}$. Find the open-circuit voltage.",
+        "steps": [
+          "Temperature drop: $\\Delta T = 180 - 30 = 150\\,\\text{K}$.",
+          "Per-couple coefficient: $S_p - S_n = 210 - (-210) = 420\\,\\mu\\text{V/K}$.",
+          "Multiply out: $V = 31 \\times 420\\,\\mu\\text{V/K} \\times 150\\,\\text{K} = 1{,}953{,}000\\,\\mu\\text{V}$."
+        ],
+        "result": "$V \\approx 1.95\\,\\text{V}$: enough to charge a single cell from a hot surface."
+      },
+      "checks": [
+        { "question": "A module has 50 couples at $400\\,\\mu\\text{V/K}$ each across a $80\\,\\text{K}$ drop. What is the open-circuit voltage in volts?", "answer": 1.6, "placeholder": "Enter a number" },
+        { "question": "Is the Seebeck coefficient of an n-type leg positive or negative?", "answer": ["negative"], "placeholder": "Enter positive or negative" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: widening the gap raises the volts",
+        "description": "Raise the hot-face temperature or lower the cold-face temperature and watch the Seebeck voltage and Carnot ceiling grow with the gap.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Hot face (Th)", "min": 350, "max": 800, "step": 10, "value": 500, "unit": "K" },
+          { "key": "Tc", "label": "Cold face (Tc)", "min": 250, "max": 400, "step": 10, "value": 300, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Carriers on the Move: The Microscopic Picture",
+      "paragraphs": [
+        "Microscopically the Seebeck voltage is a traffic jam of charge carriers. In an n-type leg the hot end gives electrons extra thermal energy, so more of them diffuse toward the cold end than drift back, and the cold end piles up negative charge until its electric field stops further net flow. The resulting voltage is therefore negative at the cold end, which is exactly why n-type Seebeck coefficients carry a <strong>negative sign</strong> and p-type holes give a positive one.",
+        "The size of the coefficient reflects how picky the material is about which carriers move. In a metal the Fermi sea is crowded on both sides of the Fermi level, so hot and cold carriers nearly cancel and $S$ stays near a few microvolts per kelvin. In a doped semiconductor the Fermi level sits in the gap, conduction involves only energetic carriers above it, and each carrier transports roughly $k_B T$ of thermal energy, giving $S$ near $k_B/e \\approx 86\\,\\mu\\text{V/K}$ and above.",
+        "Doping tunes this tradeoff continuously: light doping raises $S$ toward millivolts per kelvin but starves the conductivity, while heavy doping boosts conductivity at the cost of a metallic $S$. The power factor $S^2\\sigma$ peaks between the extremes, typically at carrier densities near $10^{19}\\,\\text{cm}^{-3}$, which is why thermoelectric legs are always <strong>degenerate semiconductors</strong> rather than intrinsic silicon. Good design then keeps the lattice thermal conductivity low without scattering those carriers, the theme of chapter 7."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Semiconductor Seebeck estimate",
+        "tex": "$$S \\approx \\frac{k_B}{e}\\left(\\frac{E_c - E_F}{k_BT} + A\\right)$$",
+        "note": "$E_c$ is the conduction-band edge, $E_F$ the Fermi level, $T$ the absolute temperature, $k_B/e \\approx 86.17\\,\\mu\\text{V/K}$, and $A$ a scattering constant of order 1 to 3."
+      },
+      "figure": { "caption": "An n-type bar with electrons diffusing from the hot end to the cold end, negative charge piling up at the cold face, and the built-in electric field pointing back toward the hot end." },
+      "example": {
+        "title": "Seebeck coefficient from band offset",
+        "problem": "An n-type leg has its Fermi level $3\\,k_BT$ below the conduction-band edge, with scattering constant $A = 2$. Estimate its Seebeck coefficient using $k_B/e = 86.17\\,\\mu\\text{V/K}$.",
+        "steps": [
+          "Insert the offset ratio $(E_c - E_F)/k_BT = 3$ and $A = 2$ into the estimate.",
+          "The bracket gives $3 + 2 = 5$.",
+          "Multiply: $S \\approx 86.17 \\times 5 = 430.9\\,\\mu\\text{V/K}$ (and negative for n-type material)."
+        ],
+        "result": "$S \\approx -431\\,\\mu\\text{V/K}$: a large value typical of lightly doped legs."
+      },
+      "checks": [
+        { "question": "A leg has $(E_c - E_F) = 2\\,k_BT$ and $A = 2$. Estimate the magnitude of $S$ in microvolts per kelvin using $k_B/e = 86.17$.", "answer": 345, "placeholder": "Enter a number" },
+        { "question": "Which carrier makes the Seebeck coefficient positive: electrons or holes?", "answer": ["holes", "hole"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Peltier Effect: Current That Pumps Heat",
+      "paragraphs": [
+        "Run current through a thermoelectric couple and heat is absorbed at one junction and released at the other, even with no initial temperature difference. The <strong>Peltier effect</strong> moves heat at a rate $Q = \\Pi I$ strictly proportional to the current $I$, where the Peltier coefficient $\\Pi$ is measured in volts. Reverse the current and the cold and hot faces swap roles, so the same module can heat or cool on command.",
+        "Carrier energy explains the pumping: electrons entering the n-type leg from the copper interconnect must climb to the conduction band, and they pay the admission price by absorbing lattice heat at that junction. At the far junction they drop back down and dump the energy as heat, while holes in the p-type leg perform the mirror image of the same transaction. The two legs therefore cooperate, absorbing heat on one ceramic face and rejecting it on the other, with the <strong>heat current</strong> following the charge current.",
+        "Real coolers fight two internal enemies that grow with current: Joule heating $I^2R$ warming both faces, and conducted heat leaking back from hot to cold. At small currents Peltier pumping wins and the cold face drops, but past an optimum current the quadratic Joule term takes over and cooling degrades. Every Peltier stage therefore has a maximum temperature drop, typically $60$ to $70\\,\\text{K}$ for one bismuth telluride stage, stacked in cascades when deeper cooling is needed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Cold-face heat balance",
+        "tex": "$$Q_c = S\\,I\\,T_c - \\tfrac{1}{2}I^2R - K\\,\\Delta T$$",
+        "note": "$Q_c$ is the net cooling power, $S$ the module Seebeck coefficient, $T_c$ the cold-face temperature, $R$ the electrical resistance, $K$ the thermal conductance, and $\\Delta T$ the face-to-face drop."
+      },
+      "figure": { "caption": "A Peltier cooler driven by a battery at 4 A: heat is absorbed at the cold top face, rejected at the hot bottom face, with n and p legs, current direction, and the 38.4 W net cooling power." },
+      "example": {
+        "title": "Cooling power of a module",
+        "problem": "A cooler has $S = 0.050\\,\\text{V/K}$, $R = 1.2\\,\\Omega$, and $K = 0.40\\,\\text{W/K}$. It runs at $I = 4.0\\,\\text{A}$ with $T_c = 280\\,\\text{K}$ and $\\Delta T = 20\\,\\text{K}$. Find the net cooling power $Q_c$.",
+        "steps": [
+          "Peltier pumping term: $S I T_c = 0.050 \\times 4.0 \\times 280 = 56.0\\,\\text{W}$.",
+          "Joule penalty: $\\tfrac{1}{2}I^2R = 0.5 \\times 16 \\times 1.2 = 9.6\\,\\text{W}$.",
+          "Conduction leak: $K\\Delta T = 0.40 \\times 20 = 8.0\\,\\text{W}$.",
+          "Subtract the losses: $Q_c = 56.0 - 9.6 - 8.0 = 38.4\\,\\text{W}$."
+        ],
+        "result": "$Q_c = 38.4\\,\\text{W}$: the losses already eat nearly a third of the pumped heat."
+      },
+      "checks": [
+        { "question": "Ignoring losses, how much heat in watts does a module with $S = 0.050\\,\\text{V/K}$ pump at $I = 2.0\\,\\text{A}$ with $T_c = 300\\,\\text{K}$?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "Joule heating grows with the square of current, while Peltier pumping grows with which power of current: linear, square, or cubic?", "answer": ["linear", "first", "one"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: current versus cooling",
+        "description": "Raise the drive voltage and resistance to see how current sets both the Peltier pumping and the Joule heating that fights it.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Drive voltage", "min": 0, "max": 12, "step": 0.5, "value": 6, "unit": "V" },
+          { "key": "resistance", "label": "Module resistance", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "ohm" }
+        ]
+      }
+    },
+    {
+      "title": "Thomson Heat and the Kelvin Relations",
+      "paragraphs": [
+        "A third effect completes the family: a current flowing along a temperature gradient inside a single homogeneous conductor absorbs or releases heat continuously along its length. The <strong>Thomson effect</strong> is governed by the Thomson coefficient $\\tau$, with heat per unit volume $q = -\\tau J\\,dT/dx$ changing sign when either the current or the gradient reverses. It is usually the smallest of the three effects, but precision metrology and cryogenic thermometry must account for it.",
+        "William Thomson, later Lord Kelvin, saw in 1854 that the three effects cannot be independent, because a reversible thermoelectric loop must obey the first and second laws of thermodynamics. His <strong>Kelvin relations</strong>, $\\Pi = ST$ and $\\tau = T\\,dS/dT$, bind all three coefficients to the Seebeck coefficient and the absolute temperature. The first relation is the workhorse: it predicts Peltier pumping strength directly from an easy Seebeck measurement, with no calorimeter needed.",
+        "The Kelvin relations also expose thermoelectrics as genuine heat engines and refrigerators subject to Carnot limits. A generator loop converts part of the heat flowing from hot to cold into electrical work, so its efficiency can never exceed $1 - T_c/T_h$, while a cooler pays work to move heat uphill with a bounded coefficient of performance. Real devices fall well short of these bounds because of resistance and thermal conduction, and chapter 6 shows exactly how the <strong>figure of merit</strong> measures that shortfall."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Kelvin relations",
+        "tex": "$$\\Pi = S\\,T, \\qquad \\tau = T\\,\\frac{dS}{dT}$$",
+        "note": "$\\Pi$ is the Peltier coefficient, $S$ the Seebeck coefficient, $\\tau$ the Thomson coefficient, and $T$ the absolute temperature at which all three are evaluated."
+      },
+      "figure": { "caption": "The Kelvin triangle linking the Seebeck, Peltier, and Thomson coefficients through Pi = S T and tau = T dS/dT, with a reversible loop that must respect the Carnot bound." },
+      "example": {
+        "title": "Peltier coefficient from a Seebeck measurement",
+        "problem": "A leg measured at $T = 300\\,\\text{K}$ has $S = 220\\,\\mu\\text{V/K}$. Predict its Peltier coefficient $\\Pi$, then find the heat current pumped by $I = 2.0\\,\\text{A}$ through one junction.",
+        "steps": [
+          "Apply the first Kelvin relation: $\\Pi = ST = (220\\,\\mu\\text{V/K})(300\\,\\text{K}) = 66{,}000\\,\\mu\\text{V}$.",
+          "Convert: $\\Pi = 0.066\\,\\text{V} = 66\\,\\text{mV}$.",
+          "Pumped heat: $Q = \\Pi I = 0.066 \\times 2.0 = 0.132\\,\\text{W}$."
+        ],
+        "result": "$\\Pi = 66\\,\\text{mV}$ and $Q = 0.132\\,\\text{W}$ per junction at 2 A."
+      },
+      "checks": [
+        { "question": "A material has $S = 150\\,\\mu\\text{V/K}$ at $T = 400\\,\\text{K}$. What is its Peltier coefficient in millivolts?", "answer": 60, "placeholder": "Enter a number" },
+        { "question": "The Kelvin relation says Pi equals S times which quantity?", "answer": ["temperature", "absolute temperature", "t"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Figure of Merit ZT and Efficiency Limits",
+      "paragraphs": [
+        "All material properties collapse into one dimensionless number that decides device performance. The <strong>figure of merit</strong> $ZT = S^2\\sigma T/\\kappa$ rewards a large Seebeck coefficient $S$ and electrical conductivity $\\sigma$ while punishing thermal conductivity $\\kappa$, evaluated at absolute temperature $T$. Because raising $\\sigma$ usually raises $\\kappa$ and lowers $S$, the three properties fight each other, and pushing $ZT$ above $1$ took materials scientists most of the twentieth century.",
+        "The payoff of $ZT$ is a hard ceiling on generator efficiency that blends Carnot with materials reality. The maximum efficiency rises monotonically with $ZT$: it tends to the Carnot value as $ZT$ grows but collapses toward zero when $ZT$ is small. With $T_h = 600\\,\\text{K}$, $T_c = 300\\,\\text{K}$, and $ZT = 1$, the Carnot factor allows $50$ percent but the materials factor cuts the result to about $11$ percent overall, so the lesson is quantitative: $ZT$ near $1$ means single-digit efficiency.",
+        "Coolers obey a parallel law in which the maximum coefficient of performance likewise recovers Carnot only as $ZT$ grows large. For $ZT = 1$ across a $30\\,\\text{K}$ drop from room temperature, the $COP$ is barely above $1$, far below the Carnot value of $10$, so each watt of cooling still costs most of a watt of electricity. The message of both formulas is identical: efficiency is a steep function of $ZT$, so materials with $ZT$ of $2$ or $3$ would transform the technology."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Maximum generator efficiency",
+        "tex": "$$\\eta_{max} = \\left(1 - \\frac{T_c}{T_h}\\right)\\frac{\\sqrt{1+ZT} - 1}{\\sqrt{1+ZT} + T_c/T_h}$$",
+        "note": "$\\eta_{max}$ is the best possible heat-to-electricity efficiency at matched load, $T_h$ and $T_c$ the hot and cold face temperatures, and $ZT$ the average dimensionless figure of merit."
+      },
+      "figure": { "caption": "Maximum efficiency versus ZT for Th = 600 K and Tc = 300 K: the curve climbs from zero toward the dashed 50 percent Carnot line, passing 10.8 percent at ZT = 1 and 20 percent at ZT = 3." },
+      "example": {
+        "title": "Efficiency ceiling of an exhaust-heat generator",
+        "problem": "A generator works between $T_h = 800\\,\\text{K}$ and $T_c = 400\\,\\text{K}$ with an average $ZT = 1.5$. Find its maximum possible efficiency.",
+        "steps": [
+          "Carnot factor: $1 - T_c/T_h = 1 - 400/800 = 0.50$.",
+          "Materials factor with $M = \\sqrt{1 + ZT} = \\sqrt{2.5} = 1.581$: $(M-1)/(M + T_c/T_h) = 0.581/2.081 = 0.279$.",
+          "Combine: $\\eta_{max} = 0.50 \\times 0.279 = 0.1396$."
+        ],
+        "result": "$\\eta_{max} \\approx 14.0\\%$: Carnot allows half, but $ZT = 1.5$ keeps only a seventh of the heat."
+      },
+      "checks": [
+        { "question": "A material has $S = 200\\,\\mu\\text{V/K}$, $\\sigma = 10^5\\,\\text{S/m}$, $T = 300\\,\\text{K}$, $\\kappa = 1.5\\,\\text{W/mK}$. Compute $ZT$.", "answer": 0.8, "placeholder": "Enter a number" },
+        { "question": "In the ZT formula, thermal conductivity sits in the numerator or the denominator?", "answer": ["denominator"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: tracing the efficiency curve",
+        "description": "Vary the curve coefficients to explore how steeply the efficiency ceiling climbs with ZT before flattening toward Carnot.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Ceiling scale (a)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Curvature (b)", "min": -1, "max": 1, "step": 0.05, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Real Materials: From Bismuth Telluride to Nanostructures",
+      "paragraphs": [
+        "Near room temperature one compound rules: bismuth telluride alloyed with antimony and selenium, with $ZT$ near $1$ and superb manufacturability. Its secret is a layered crystal of heavy atoms that conducts electricity through covalent sheets while rattling phonons at every weakly bonded gap, giving thermal conductivities between $1$ and $2\\,\\text{W/mK}$. P-type bismuth antimony telluride and n-type bismuth telluride selenide legs pair into the modules inside every commercial cooler and low-grade generator.",
+        "Higher temperatures demand different champions because bismuth telluride melts near $585\\,^{\\circ}\\text{C}$ and its band gap narrows. Lead telluride serves mid-range exhaust heat near $600$ to $900\\,\\text{K}$, silicon-germanium survives beyond $1200\\,\\text{K}$ in space generators, and skutterudites plus half-Heusler alloys now push $ZT$ past $1.5$ in the laboratory. The guiding slogan is <strong>phonon-glass electron-crystal</strong>: rattling cages that scatter heat vibrations while leaving electron highways untouched.",
+        "Nanostructuring sharpened every one of these materials after 2008 by adding grain boundaries and precipitates spaced to block phonons more than electrons. Ball-milled and hot-pressed bismuth telluride with nanoscale grains cut lattice conductivity nearly in half and lifted $ZT$ well past $1$, while superlattice films demonstrated $ZT$ above $2$ in thin layers. The frontier now chases earth-abundant and nontoxic alternatives such as magnesium silicide and tin selenide, whose single crystals set records above $ZT = 2$ along one axis in 2014."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Splitting thermal conductivity",
+        "tex": "$$\\kappa = \\kappa_e + \\kappa_L, \\qquad \\kappa_e = L\\,\\sigma\\,T$$",
+        "note": "$\\kappa_e$ is the electronic part locked to $\\sigma$ by the Wiedemann-Franz law with Lorenz number $L = 2.44\\times 10^{-8}\\,\\text{W}\\Omega/\\text{K}^2$, and $\\kappa_L$ the lattice part that alloying and nanostructuring attack."
+      },
+      "figure": { "caption": "Operating windows of thermoelectric materials versus temperature: bismuth telluride near room temperature, lead telluride and skutterudites at mid range, and silicon-germanium beyond 900 K, each labeled with peak ZT." },
+      "example": {
+        "title": "How halving lattice conductivity lifts ZT",
+        "problem": "A leg has $\\sigma = 1.0\\times 10^5\\,\\text{S/m}$ at $T = 300\\,\\text{K}$ and total $\\kappa = 1.50\\,\\text{W/mK}$ with $ZT = 1.00$. Nanostructuring halves $\\kappa_L$ while $S$ and $\\sigma$ stay fixed. Find the new $ZT$.",
+        "steps": [
+          "Electronic part: $\\kappa_e = L\\sigma T = (2.44\\times 10^{-8})(10^5)(300) = 0.732\\,\\text{W/mK}$.",
+          "Lattice part: $\\kappa_L = 1.50 - 0.732 = 0.768\\,\\text{W/mK}$, halved to $0.384\\,\\text{W/mK}$.",
+          "New total: $\\kappa_{new} = 0.732 + 0.384 = 1.116\\,\\text{W/mK}$.",
+          "Since $ZT$ scales as $1/\\kappa$: $ZT_{new} = 1.00 \\times 1.50/1.116 = 1.34$."
+        ],
+        "result": "$ZT$ rises from $1.00$ to $1.34$: a one-third gain from quieter phonons alone."
+      },
+      "checks": [
+        { "question": "A leg has $\\sigma = 10^5\\,\\text{S/m}$ at $T = 400\\,\\text{K}$. Using $L = 2.44\\times 10^{-8}$, find $\\kappa_e$ in W/mK.", "answer": 0.976, "placeholder": "Enter a number" },
+        { "question": "Which compound dominates room-temperature modules: bismuth telluride, silicon, or copper?", "answer": ["bismuth telluride", "bi2te3"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Power in the Wild: RTGs, Recovery, and Cooling",
+      "paragraphs": [
+        "The most famous thermoelectric generators fly on deep-space missions that sunlight cannot reach. A <strong>radioisotope thermoelectric generator</strong> (RTG) holds plutonium-238 dioxide, whose alpha decay warms one end of silicon-germanium couples to about $1000\\,^{\\circ}\\text{C}$ while the other end radiates to space. Voyager 1 and 2 still run on 1977 RTGs, Cassini toured Saturn on $885\\,\\text{W}$ of them, and the Perseverance rover carries a generator delivering about $110\\,\\text{W}$ on Mars today.",
+        "On Earth the prize is waste heat: roughly two-thirds of primary energy escapes as heat from engines, furnaces, and power plants. Bolt-on thermoelectric generators on steel-mill flues and ship exhausts already recover kilowatts with no maintenance, and prototype automotive units extract several hundred watts from exhaust gas to ease the alternator load. Economics rule here: at $5$ to $8$ percent efficiency the fuel is free, so payback depends only on module cost per watt and the hot hours per year.",
+        "Cooling is the quiet giant of the market, from USB drink chillers to the five-stage cascades that hold infrared detectors at $170\\,\\text{K}$. Wearable Peltier air conditioners, DNA sequencers, and laser packages for fiber optics all pay the efficiency penalty gladly in exchange for silence, size, and reliability. The lesson of thermoelectrics is therefore practical rather than utopian: where heat is free or silence is golden, solid-state heat engines win despite <strong>single-digit efficiency</strong>."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - RTG power over time",
+        "tex": "$$P(t) = \\eta\\,P_{th,0}\\,2^{-t/t_{1/2}}$$",
+        "note": "$P$ is the electrical output, $\\eta$ the conversion efficiency, $P_{th,0}$ the fresh thermal power, and $t_{1/2} = 87.7\\,\\text{yr}$ the plutonium-238 half-life."
+      },
+      "figure": { "caption": "Cutaway of a radioisotope thermoelectric generator: the plutonium-238 core near 1000 C, a ring of silicon-germanium couples, radiator fins rejecting heat to space, and 110 W of electrical output." },
+      "example": {
+        "title": "Mars generator after 14 years",
+        "problem": "A Mars surface generator starts with $P_{th,0} = 2000\\,\\text{W}$ of thermal power at $\\eta = 5.5\\%$. What electrical power does it deliver fresh, and what remains after $t = 14\\,\\text{yr}$ given the $87.7\\,\\text{yr}$ half-life?",
+        "steps": [
+          "Fresh output: $P(0) = 0.055 \\times 2000 = 110\\,\\text{W}$.",
+          "Decay factor: $2^{-14/87.7} = 2^{-0.1596} = 0.895$.",
+          "Aged output: $P = 110 \\times 0.895 = 98.5\\,\\text{W}$."
+        ],
+        "result": "About $99\\,\\text{W}$ after 14 years: decay alone costs a tenth of the power."
+      },
+      "checks": [
+        { "question": "A fresh RTG converts $4000\\,\\text{W}$ of thermal power at $6\\%$ efficiency. What is its electrical output in watts?", "answer": 240, "placeholder": "Enter a number" },
+        { "question": "Which element fuels deep-space RTGs: uranium, plutonium, or thorium?", "answer": ["plutonium", "plutonium-238", "pu-238"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: hotter exhaust, more recovery",
+        "description": "Raise the exhaust temperature feeding the generator and watch the recoverable power and its Carnot ceiling climb together.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Exhaust gas (Th)", "min": 400, "max": 1100, "step": 10, "value": 900, "unit": "K" },
+          { "key": "Tc", "label": "Coolant (Tc)", "min": 200, "max": 400, "step": 10, "value": 300, "unit": "K" }
+        ]
+      }
+    }
+  ]
+}

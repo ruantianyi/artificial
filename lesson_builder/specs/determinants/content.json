@@ -1,0 +1,292 @@
+{
+  "slug": "determinants",
+  "title": "Determinants & Oriented Volume",
+  "subtitle": "Learn to read area scaling, orientation, and invertibility from one number, then use determinants to solve systems and measure volumes in space.",
+  "heroLead": "The Power of",
+  "overview": "The determinant of a matrix is the signed scale factor it applies to area and volume. This lesson builds it from the 2x2 area rule through row operations, cofactor expansion, invertibility, Cramer's rule, and the triple product.",
+  "sim": {
+    "type": "matrix",
+    "title": "Area Lab: Watch a Matrix Rescale the Unit Square",
+    "description": "Change the matrix entries and watch the unit square shear, stretch, and flip while the signed area updates live.",
+    "config": { "mode": "transform" },
+    "sliders": [
+      { "key": "a", "label": "Entry a (top-left)", "min": -2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Entry b (top-right)", "min": -2, "max": 2, "step": 0.1, "value": 0.5, "unit": "" },
+      { "key": "d", "label": "Entry d (bottom-right)", "min": -2, "max": 3, "step": 0.1, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The 2x2 Determinant: A Number for Signed Area",
+      "paragraphs": [
+        "A square matrix hides a single number that summarizes what its transformation does to area. For a $2\\times 2$ matrix $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, that number is the <strong>determinant</strong>, defined as $\\det A=ad-bc$. It is formed by multiplying the entries on the main diagonal and subtracting the product of the off-diagonal entries. Although the recipe looks arbitrary, it measures exactly how much the matrix stretches or shrinks regions of the plane.",
+        "The determinant earns its importance from geometry. The columns of $A$ can be read as two vectors, and applying $A$ to the unit square produces the parallelogram spanned by those columns. The signed area of that parallelogram is exactly $ad-bc$: the absolute value gives the area, while the sign records whether the transformation preserves or reverses orientation. A positive determinant keeps counterclockwise order counterclockwise, and a negative one flips it, like a mirror.",
+        "This single idea, that the determinant is a <strong>signed area scale factor</strong>, explains nearly every algebraic rule that follows. Multiplying all lengths by $k$ scales areas by $k^2$, so $\\det(kA)=k^2\\det A$ for $2\\times 2$ matrices. A matrix that squashes the plane onto a line destroys all area, which is why such matrices have determinant zero. As the lesson builds toward $3\\times 3$ matrices and volumes, keep this picture in mind: the determinant always measures how volume changes, with a sign for orientation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The 2x2 determinant",
+        "tex": "$$\\det A=ad-bc,\\qquad A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$$",
+        "note": "$a$ and $d$ sit on the main diagonal, $b$ and $c$ on the off-diagonal; the value is the signed area of the parallelogram spanned by the columns of $A$."
+      },
+      "figure": { "caption": "The unit square and its image under a 2x2 matrix: the columns become the edges of a parallelogram whose signed area is det A = ad - bc." },
+      "example": {
+        "title": "Area scale of a shear-stretch map",
+        "problem": "The matrix $A=\\begin{pmatrix}3&1\\\\2&4\\end{pmatrix}$ maps the unit square to a parallelogram. Find $\\det A$ and the area of the image.",
+        "steps": [
+          "Multiply the main diagonal: $a\\cdot d=3\\times 4=12$.",
+          "Multiply the off-diagonal: $b\\cdot c=1\\times 2=2$.",
+          "Subtract: $\\det A=12-2=10$.",
+          "The image of the unit square has area $|10|=10$ square units, and the positive sign means orientation is preserved."
+        ],
+        "result": "$\\det A=10$; the unit square maps to a parallelogram of area $10$."
+      },
+      "checks": [
+        { "question": "For $B=\\begin{pmatrix}2&3\\\\1&4\\end{pmatrix}$, what is $\\det B$?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "What geometric quantity does the absolute value of a 2x2 determinant measure?", "answer": ["area", "signed area", "area scale", "area scaling"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Parallelograms, Orientation, and the Unit Square",
+      "paragraphs": [
+        "Every $2\\times 2$ matrix sends the unit square, with corners $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$, to a parallelogram whose edges are the columns of the matrix. If the columns are $\\mathbf{u}=(a,c)$ and $\\mathbf{v}=(b,d)$, the image has vertices $\\mathbf{0}$, $\\mathbf{u}$, $\\mathbf{v}$, and $\\mathbf{u}+\\mathbf{v}$. Computing the area of this parallelogram by cutting it into rectangles and triangles recovers exactly $ad-bc$ up to sign. The algebraic formula is therefore a shortcut for a geometric fact.",
+        "The sign of the determinant records <strong>orientation</strong>, the order in which the edges appear around the parallelogram. Start at the origin, walk along the first column, then to the tip of the sum: if this tour runs counterclockwise, the determinant is positive. A reflection such as $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ reverses the tour to clockwise and has determinant $-1$. Orientation matters because it distinguishes rotations, which preserve handedness, from reflections, which flip it.",
+        "When the two columns point along the same line, the parallelogram collapses to a segment with zero area. Algebraically this happens exactly when one column is a multiple of the other, so that $ad-bc=0$. Such a matrix crushes the whole plane onto a line, and no inverse transformation can undo the damage. The equation $\\det A=0$ is therefore the precise boundary between matrices that preserve two-dimensional information and those that destroy it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Area and orientation from the determinant",
+        "tex": "$$\\text{area}=|\\det A|,\\qquad \\text{sign}(\\det A)=+1\\text{ keeps orientation}, -1\\text{ flips it}$$",
+        "note": "The area is the area of the image of the unit square; the sign is positive for rotations and stretches, and negative for maps involving a reflection."
+      },
+      "figure": { "caption": "Orientation from the sign of the determinant: a positive determinant keeps the counterclockwise tour, while a reflection flips it to clockwise." },
+      "example": {
+        "title": "A reflection followed by a stretch",
+        "problem": "$R=\\begin{pmatrix}2&0\\\\0&-3\\end{pmatrix}$ stretches the plane by $2$ horizontally, then flips and stretches by $3$ vertically. Find $\\det R$ and describe the image of the unit square.",
+        "steps": [
+          "Multiply the diagonal: $2\\times(-3)=-6$.",
+          "The off-diagonal product is $0\\times 0=0$, so $\\det R=-6-0=-6$.",
+          "The image is a $2$-by-$3$ rectangle of area $|-6|=6$.",
+          "The negative sign shows the vertical flip reverses orientation."
+        ],
+        "result": "$\\det R=-6$; area $6$ with flipped orientation."
+      },
+      "checks": [
+        { "question": "A matrix maps the unit square to a parallelogram of area $7.5$. What is the absolute value of its determinant?", "answer": 7.5, "placeholder": "Enter a number" },
+        { "question": "A transformation has negative determinant. Does it preserve or reverse orientation?", "answer": ["reverse", "reverses", "flip", "flips", "reversed"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: shear the square",
+        "description": "Drag the matrix entries to reshape the image of the unit square and watch the signed area change.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Entry a (top-left)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Entry b (top-right)", "min": -2, "max": 2, "step": 0.1, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "What Row Operations Do to the Determinant",
+      "paragraphs": [
+        "Row reduction is the fastest way to compute determinants by hand, provided you track how each operation changes the value. Swapping two rows reverses the orientation of the row parallelogram, so it multiplies the determinant by $-1$. Multiplying a single row by a scalar $k$ stretches one edge of the parallelogram by $k$, so the determinant is multiplied by $k$. These two rules turn elimination steps into bookkeeping for one running number.",
+        "The third operation, adding a multiple of one row to another, is the hero of determinant computation because it leaves the determinant <strong>unchanged</strong>. Geometrically this is a shear: sliding one edge of the parallelogram parallel to itself keeps the base and height fixed, so the area cannot change. Algebra makes the same point, since $a(d+kc)-(b+ka)c=ad-bc$. You may therefore clear out entries below the diagonal freely, as long as you only use shear-type moves.",
+        "Together these rules give a complete strategy: reduce the matrix to upper triangular form with shears, count the row swaps, and multiply the diagonal entries. Every swap contributes a factor of $-1$, every row scaling a factor of $k$, and shears contribute nothing. If a full row of zeros appears during elimination, the determinant is immediately zero. This method scales to any size, which is why computers evaluate large determinants by elimination rather than by enormous explicit formulas."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Row-operation effects",
+        "tex": "$$\\det(\\text{swap})=-\\det A,\\qquad \\det(\\text{scale a row by }k)=k\\det A,\\qquad \\det(\\text{shear})=\\det A$$",
+        "note": "A row swap flips the sign, scaling one row by k multiplies the determinant by k, and adding a multiple of one row to another leaves it unchanged."
+      },
+      "figure": { "caption": "The three row-operation effects: a swap negates the determinant, scaling a row by k multiplies it by k, and a shear leaves it unchanged." },
+      "example": {
+        "title": "Determinant by elimination",
+        "problem": "Compute $\\det M$ for $M=\\begin{pmatrix}2&1\\\\6&5\\end{pmatrix}$ by clearing the lower-left entry with a shear.",
+        "steps": [
+          "Subtract $3$ times row 1 from row 2: $R_2\\to R_2-3R_1$, a shear, so the determinant is unchanged.",
+          "The new matrix is $\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$.",
+          "It is upper triangular, so the determinant is the diagonal product $2\\times 2=4$.",
+          "Check directly: $2\\times 5-1\\times 6=10-6=4$."
+        ],
+        "result": "$\\det M=4$."
+      },
+      "checks": [
+        { "question": "Swapping the two rows of a matrix with determinant $-3$ gives what new determinant?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Which row operation leaves the determinant unchanged: swap, scale, or shear?", "answer": ["shear", "add", "adding", "elimination"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Cofactor Expansion and the 3x3 Rule",
+      "paragraphs": [
+        "For $3\\times 3$ matrices the determinant measures signed volume, and one practical formula extends the $2\\times 2$ rule. Choose any row or column, and for each entry compute its <strong>minor</strong>, the $2\\times 2$ determinant of the matrix left after deleting that entry's row and column. Multiply each minor by its entry and by the checkerboard sign $(-1)^{i+j}$ to get the <strong>cofactor</strong>, then add the three products. Expanding along the row or column with the most zeros saves the most work.",
+        "The checkerboard of signs is easy to memorize: the top-left entry is positive, and the sign alternates like a chessboard across every row and column. The $(1,2)$ and $(2,1)$ positions are negative, the $(1,3)$ and $(3,1)$ positions positive, and the center $(2,2)$ positive. Sign errors are the most common mistake in cofactor expansion, so write the pattern down before substituting numbers. Expanding along two different rows must give the same answer, which is a useful self-check.",
+        "A shortcut called the Rule of Sarrus works only for $3\\times 3$ matrices: copy the first two columns to the right, multiply along the three full diagonals going down-right, then subtract the three products going up-right. It gives the same six terms as cofactor expansion. Never apply Sarrus to $4\\times 4$ or larger matrices, where it fails; use cofactor expansion or row reduction instead. For larger matrices, elimination is usually far less work than expanding the full set of factorial-many terms."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Cofactor expansion along a row",
+        "tex": "$$\\det A=\\sum_{j=1}^{n}(-1)^{i+j}a_{ij}M_{ij}$$",
+        "note": "$a_{ij}$ is the entry in row i and column j, $M_{ij}$ is its minor (the determinant after deleting row i and column j), and $(-1)^{i+j}$ is the checkerboard sign."
+      },
+      "figure": { "caption": "Cofactor expansion of a 3x3 matrix along the first row, with checkerboard signs and the minor left after deleting a row and column." },
+      "example": {
+        "title": "A 3x3 determinant equal to 1",
+        "problem": "Expand $N=\\begin{pmatrix}1&2&3\\\\0&1&4\\\\5&6&0\\end{pmatrix}$ along the first row to find $\\det N$.",
+        "steps": [
+          "First term: $1\\times(-1)^{1+1}\\det\\begin{pmatrix}1&4\\\\6&0\\end{pmatrix}=1\\times(0-24)=-24$.",
+          "Second term: $2\\times(-1)^{1+2}\\det\\begin{pmatrix}0&4\\\\5&0\\end{pmatrix}=-2\\times(0-20)=40$.",
+          "Third term: $3\\times(-1)^{1+3}\\det\\begin{pmatrix}0&1\\\\5&6\\end{pmatrix}=3\\times(0-5)=-15$.",
+          "Add them: $-24+40-15=1$."
+        ],
+        "result": "$\\det N=1$."
+      },
+      "checks": [
+        { "question": "What is the checkerboard sign $(-1)^{i+j}$ for entry $(2,3)$? Enter 1 or -1.", "answer": -1, "placeholder": "Enter a number" },
+        { "question": "What is the 2x2 determinant left after deleting an entry's row and column called?", "answer": ["minor"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: diagonal stretch and area scale",
+        "description": "Change the diagonal entries and watch how the signed area scale responds.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Entry a (top-left)", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "d", "label": "Entry d (bottom-right)", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Invertibility Test: Zero Means No Inverse",
+      "paragraphs": [
+        "A square matrix is <strong>invertible</strong> exactly when its determinant is nonzero, and this single test replaces pages of elimination. If $\\det A\\ne 0$, the transformation preserves full dimension, so every output comes from exactly one input and an inverse map exists. If $\\det A=0$, the transformation collapses space onto something smaller: distinct inputs land on the same output, so no function can reverse the map. Invertible and nonsingular mean the same thing, as do singular and non-invertible.",
+        "For $2\\times 2$ matrices the inverse has a memorable closed form: swap the diagonal entries, negate the off-diagonal entries, and divide everything by the determinant. That is, $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$. The division by $ad-bc$ shows exactly why a zero determinant forbids an inverse. Always verify an inverse by multiplying: $AA^{-1}$ must equal the identity matrix $I$, with ones on the diagonal and zeros elsewhere.",
+        "The determinant test also decides whether a homogeneous system $A\\mathbf{x}=\\mathbf{0}$ has only the trivial solution. When $\\det A\\ne 0$, the unique solution is $\\mathbf{x}=\\mathbf{0}$, because multiplying both sides by $A^{-1}$ pins the answer down. When $\\det A=0$, infinitely many nonzero solutions exist, forming a line or plane through the origin. This fact powers eigenvalue theory: the values $\\lambda$ that make $\\det(A-\\lambda I)=0$ are exactly the eigenvalues of $A$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Invertibility and the 2x2 inverse",
+        "tex": "$$A\\text{ invertible if and only if }\\det A\\ne 0,\\qquad \\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$$",
+        "note": "The swap-and-negate pattern works only for 2x2 matrices; the factor 1/(ad-bc) exists exactly when the determinant is nonzero."
+      },
+      "figure": { "caption": "Invertibility as geometry: a nonzero determinant preserves area and can be undone, while a zero determinant squashes the square onto a line." },
+      "example": {
+        "title": "Inverting a 2x2 matrix",
+        "problem": "Find the inverse of $P=\\begin{pmatrix}4&7\\\\2&6\\end{pmatrix}$ and verify it.",
+        "steps": [
+          "Compute the determinant: $\\det P=4\\times 6-7\\times 2=24-14=10\\ne 0$, so the inverse exists.",
+          "Apply swap-and-negate: $P^{-1}=\\frac{1}{10}\\begin{pmatrix}6&-7\\\\-2&4\\end{pmatrix}$.",
+          "Multiply the first row by the first column: $(4\\times 6+7\\times(-2))/10=(24-14)/10=1$.",
+          "The remaining products give $0$, $0$, and $1$, so $PP^{-1}=I$ as required."
+        ],
+        "result": "$P^{-1}=\\begin{pmatrix}0.6&-0.7\\\\-0.2&0.4\\end{pmatrix}$."
+      },
+      "checks": [
+        { "question": "The matrix $\\begin{pmatrix}5&2\\\\10&4\\end{pmatrix}$ has what determinant?", "answer": 0, "placeholder": "Enter a number" },
+        { "question": "A square matrix with zero determinant is called singular or nonsingular?", "answer": ["singular"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Products, Transposes, and Triangular Shortcuts",
+      "paragraphs": [
+        "Determinants multiply across matrix products: for any two $n\\times n$ matrices, $\\det(AB)=\\det A\\cdot\\det B$. Geometrically this says that applying two area scalings in sequence multiplies their scale factors, which is exactly how composed maps should behave. One immediate consequence is the inverse rule $\\det(A^{-1})=1/\\det A$, found by applying the product rule to $AA^{-1}=I$. Another is that similar matrices $B=P^{-1}AP$ share the same determinant, since the $P$ factors cancel.",
+        "Transposing a matrix leaves its determinant unchanged: $\\det(A^T)=\\det A$. Rows become columns, but the parallelogram or parallelepiped they span keeps the same volume, and every term in the cofactor expansion reappears. A practical payoff is that every row rule in this lesson is also a column rule: column swaps flip the sign, column shears preserve the value. Whenever a column looks easier to work with than any row, expand or eliminate along it.",
+        "Triangular matrices make determinants trivial, because the determinant of an upper or lower <strong>triangular</strong> matrix is just the product of its diagonal entries. Expanding repeatedly along the column with a single nonzero entry peels off one diagonal factor at a time. This is the payoff of elimination: reduce any matrix to triangular form with shears, track the swaps, and read off the answer. Diagonal matrices are the simplest case, with volume scale equal to the product of the axis stretches."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Product, transpose, and triangular rules",
+        "tex": "$$\\det(AB)=\\det A\\det B,\\qquad \\det(A^T)=\\det A,\\qquad \\det(\\text{triangular})=d_1d_2\\cdots d_n$$",
+        "note": "The product rule holds for square matrices of the same size; the triangular rule multiplies the n diagonal entries d_1 through d_n."
+      },
+      "figure": { "caption": "The product rule det(AB) = det A det B and the triangular shortcut: multiply the diagonal entries d1, d2, d3." },
+      "example": {
+        "title": "Determinant of a product and a triangular matrix",
+        "problem": "Given $\\det A=3$ and $\\det B=-2$, find $\\det(AB)$ and $\\det(B^T)$; then compute $\\det T$ for $T=\\begin{pmatrix}2&5&9\\\\0&-1&4\\\\0&0&3\\end{pmatrix}$.",
+        "steps": [
+          "Product rule: $\\det(AB)=3\\times(-2)=-6$.",
+          "Transpose rule: $\\det(B^T)=\\det B=-2$.",
+          "$T$ is upper triangular, so multiply the diagonal: $2\\times(-1)\\times 3=-6$.",
+          "Both composition and triangular structure reduce to multiplying scale factors."
+        ],
+        "result": "$\\det(AB)=-6$, $\\det(B^T)=-2$, $\\det T=-6$."
+      },
+      "checks": [
+        { "question": "If $\\det A=4$ and $\\det B=2.5$, what is $\\det(AB)$?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What single word describes matrices whose determinant is the product of diagonal entries?", "answer": ["triangular"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: shear without changing area",
+        "description": "Move the off-diagonal shear entries and confirm the determinant stays fixed while the shape slants.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "b", "label": "Entry b (top-right)", "min": -2, "max": 2, "step": 0.1, "value": 0.5, "unit": "" },
+          { "key": "c", "label": "Entry c (bottom-left)", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Cramer's Rule: Solving Systems with Determinants",
+      "paragraphs": [
+        "When a square system $A\\mathbf{x}=\\mathbf{b}$ has $\\det A\\ne 0$, each unknown can be written as a ratio of two determinants. To find $x_i$, replace column $i$ of $A$ with the right-hand side $\\mathbf{b}$ to form $A_i$, then compute $x_i=\\det A_i/\\det A$. This recipe is <strong>Cramer's rule</strong>, and it gives an explicit formula for the solution without any elimination steps. It applies only to square systems with a nonzero determinant, where the solution is unique.",
+        "Cramer's rule has a beautiful geometric meaning in the plane. The denominator $\\det A$ is the area of the parallelogram spanned by the columns, and the numerator $\\det A_i$ is the area of the same parallelogram with one edge replaced by $\\mathbf{b}$. Their ratio measures how far along that edge the target vector reaches, which is exactly the coordinate $x_i$. The rule therefore reads each unknown directly off a pair of areas, with no back-substitution needed.",
+        "Despite its elegance, Cramer's rule is a theoretical tool rather than a practical algorithm for large systems. Solving an $n\\times n$ system needs $n+1$ determinants, and each cofactor determinant costs roughly factorial-many operations, while Gaussian elimination needs only about $n^3/3$. For $2\\times 2$ and $3\\times 3$ systems it is quick and insightful, and it proves that solutions depend smoothly on the entries. Reserve it for small systems, proofs, and formulas; let elimination do the heavy lifting."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Cramer's rule",
+        "tex": "$$x_i=\\frac{\\det A_i}{\\det A},\\qquad A_i=A\\text{ with column }i\\text{ replaced by }\\mathbf{b}$$",
+        "note": "The denominator uses the coefficient matrix A and is shared by every unknown; each numerator replaces one column of A with the right-hand side b."
+      },
+      "figure": { "caption": "Cramer's rule in the plane: x is the ratio of the area with b in column 1 to the area spanned by the columns of A." },
+      "example": {
+        "title": "A 2x2 system solved by ratios",
+        "problem": "Solve $2x+3y=8$ and $x-y=1$ with Cramer's rule.",
+        "steps": [
+          "Denominator: $D=\\det\\begin{pmatrix}2&3\\\\1&-1\\end{pmatrix}=2(-1)-3(1)=-5$.",
+          "Replace column 1 with $(8,1)$: $D_x=\\det\\begin{pmatrix}8&3\\\\1&-1\\end{pmatrix}=-8-3=-11$, so $x=(-11)/(-5)=2.2$.",
+          "Replace column 2 with $(8,1)$: $D_y=\\det\\begin{pmatrix}2&8\\\\1&1\\end{pmatrix}=2-8=-6$, so $y=(-6)/(-5)=1.2$.",
+          "Check: $2(2.2)+3(1.2)=8.0$ and $2.2-1.2=1.0$."
+        ],
+        "result": "$x=2.2$, $y=1.2$."
+      },
+      "checks": [
+        { "question": "A system has $D=4$ and $D_y=12$. What is $y$?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "In Cramer's rule, which column of A is replaced by b to find x_2: the first or the second?", "answer": ["second", "2", "column 2"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Scalar Triple Product: Volume in Three Dimensions",
+      "paragraphs": [
+        "Three vectors in space span a <strong>parallelepiped</strong>, a slanted box whose edges meet at one corner. Its signed volume is the scalar triple product $\\mathbf{u}\\cdot(\\mathbf{v}\\times\\mathbf{w})$, which equals the $3\\times 3$ determinant whose rows are the three vectors. Taking the absolute value gives the ordinary volume, while the sign records the handedness of the ordered triple. This identity unites the cross product, the dot product, and the determinant in one geometric statement.",
+        "The triple product is zero exactly when the three vectors lie in a single plane, a condition called <strong>coplanarity</strong>. A flat box has no volume, and the determinant test detects this instantly: $\\det[u;v;w]=0$ means the vectors are linearly dependent. Chemists use this test to check whether four atoms are coplanar by forming three edge vectors from one atom and evaluating the determinant. Volumes that should be nonzero but compute to tiny values also warn of nearly flat, ill-conditioned geometry.",
+        "Beyond geometry, determinants rescale integrals when variables change: the Jacobian determinant converts $dx\\,dy$ into the new coordinates, generalizing the $r$ in polar area $r\\,dr\\,d\\theta$. In statistics, the determinant of a covariance matrix measures the volume of a data cloud, and in dynamics the determinant of a linearization decides stability. Wherever quantities flow through a linear map, the determinant tracks the volume. Mastering this one number pays off across mathematics, physics, and data science."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Scalar triple product as a determinant",
+        "tex": "$$\\mathbf{u}\\cdot(\\mathbf{v}\\times\\mathbf{w})=\\det\\begin{pmatrix}u_1&u_2&u_3\\\\v_1&v_2&v_3\\\\w_1&w_2&w_3\\end{pmatrix},\\qquad V=|\\mathbf{u}\\cdot(\\mathbf{v}\\times\\mathbf{w})|$$",
+        "note": "The rows of the matrix are the components of u, v, and w in order; V is the volume of the parallelepiped they span."
+      },
+      "figure": { "caption": "The scalar triple product as the volume of the parallelepiped spanned by u, v, and w; a flat box has volume zero." },
+      "example": {
+        "title": "Volume of a slanted box",
+        "problem": "Find the volume of the parallelepiped with edges $\\mathbf{u}=(2,0,0)$, $\\mathbf{v}=(0,3,0)$, and $\\mathbf{w}=(1,1,4)$.",
+        "steps": [
+          "Form the determinant with these vectors as rows: $\\det\\begin{pmatrix}2&0&0\\\\0&3&0\\\\1&1&4\\end{pmatrix}$.",
+          "Expand along the first row: $2\\times\\det\\begin{pmatrix}3&0\\\\1&4\\end{pmatrix}=2\\times(12-0)=24$.",
+          "The other first-row entries are zero, so no further terms appear.",
+          "Take the absolute value: $V=|24|=24$ cubic units."
+        ],
+        "result": "$V=24$."
+      },
+      "checks": [
+        { "question": "Vectors $(1,0,0)$, $(0,1,0)$, $(0,0,5)$ span a box of what volume?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Three vectors with zero triple product are called coplanar or skewed?", "answer": ["coplanar"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: collapse the parallelogram",
+        "description": "Shrink one entry toward a dependent column and watch the determinant fall to zero.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "c", "label": "Entry c (bottom-left)", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "" },
+          { "key": "d", "label": "Entry d (bottom-right)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

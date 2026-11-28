@@ -1,0 +1,291 @@
+{
+  "slug": "graph_algorithms",
+  "title": "Graph Algorithms & Shortest Paths",
+  "subtitle": "Master BFS, DFS, Dijkstra, A-star, topological sort, and spanning trees through traces, proofs, and real routing and ranking applications.",
+  "heroLead": "The Algorithms of",
+  "overview": "Networks route packets, rank pages, and schedule tasks using graph algorithms. This lesson builds BFS and DFS from first traces, derives Dijkstra and A-star for weighted shortest paths, orders dependencies with topological sort, wires sites with minimum spanning trees, and closes with PageRank and a full algorithm decision map.",
+  "sim": {
+    "type": "cs",
+    "title": "Pathfinder Lab: Search a Random Network",
+    "description": "Change the node count and edge density, then watch the search order sweep the network outward from the source.",
+    "config": { "mode": "search" },
+    "sliders": [
+      { "key": "n", "label": "Nodes (n)", "min": 4, "max": 24, "step": 1, "value": 10, "unit": "nodes" },
+      { "key": "a", "label": "Edge density", "min": 10, "max": 90, "step": 5, "value": 35, "unit": "%" },
+      { "key": "speed", "label": "Search speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Graphs as Models: Vertices, Edges, and Weights",
+      "paragraphs": [
+        "A <strong>graph</strong> $G = (V, E)$ pairs a set $V$ of <strong>vertices</strong> with a set $E$ of <strong>edges</strong> joining them, and it is the standard model for anything connected: roads between cities, links between web pages, or friendships in a social network. In a <strong>directed graph</strong> each edge has an arrow from a tail to a head, so the road from $A$ to $B$ need not imply a road back. In an <strong>undirected graph</strong> every edge runs both ways, which suits mutual ties like shared borders.",
+        "Edges often carry numbers called <strong>weights</strong>: a road edge stores its length in kilometers, a flight edge its price in dollars, and a network edge its delay in milliseconds. The <strong>weight of a path</strong> is the sum of its edge weights, and the <strong>shortest path</strong> between two vertices is the path of smallest total weight, not fewest edges. Choosing weights carefully is half of applied graph work, because the same cities form a distance graph for drivers and a price graph for bargain hunters.",
+        "Programs store graphs as <strong>adjacency lists</strong> or <strong>adjacency matrices</strong>. A list keeps, per vertex, only its outgoing neighbors, using memory proportional to vertices plus edges, while a matrix keeps an $n \\times n$ table that answers are-they-joined in constant time. Real networks are <strong>sparse</strong>: a social graph with a billion users has trillions of possible pairs but only hundreds of billions of friendships, so lists win. Matrix storage suits small dense graphs and algebraic tricks like counting walks with powers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Storage cost of graph representations",
+        "tex": "$$M_{list} = \\Theta(V + E),\\quad M_{matrix} = \\Theta(V^2)$$",
+        "note": "$V$ is the vertex count and $E$ the edge count; lists scale with actual edges while matrices pay for every possible pair."
+      },
+      "figure": { "caption": "A directed weighted network on five cities with edge weights in km beside the matching adjacency lists." },
+      "example": {
+        "title": "Storing a social graph",
+        "problem": "A social network has $V = 10^6$ users and $E = 2 \\times 10^8$ friendships. Each stored entry costs 8 bytes. Compare adjacency-matrix memory against adjacency-list memory.",
+        "steps": [
+          "A matrix stores all $V^2 = (10^6)^2 = 10^{12}$ entries, costing $8 \\times 10^{12}$ bytes, about 8 terabytes.",
+          "A list stores each friendship twice plus one header per user: $V + 2E = 10^6 + 4 \\times 10^8 = 4.01 \\times 10^8$ entries.",
+          "List memory is $8 \\times 4.01 \\times 10^8$ bytes, about 3.2 gigabytes, roughly 2500 times smaller than the matrix."
+        ],
+        "result": "Lists need about $3.2\\,\\text{GB}$ versus $8\\,\\text{TB}$ for the matrix."
+      },
+      "checks": [
+        { "question": "How many edges does the complete graph $K_{12}$ have?", "answer": 66, "placeholder": "Enter a number" },
+        { "question": "What representation stores, per vertex, only its outgoing neighbors?", "answer": ["adjacency list", "adjacency lists"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Breadth-First Search: Closest First",
+      "paragraphs": [
+        "A <strong>breadth-first search</strong> (BFS) explores a graph in waves of increasing distance from a start vertex $s$. It keeps a <strong>queue</strong>, a first-in first-out line: dequeue the front vertex, enqueue its undiscovered neighbors, and repeat until the line is empty. Every vertex enters and leaves the queue exactly once, so each vertex and edge is processed a constant number of times. The order of discovery is the whole point: vertices surface grouped by their distance from $s$.",
+        "The guarantee that makes BFS famous is that in an <strong>unweighted graph</strong> it finds true shortest paths. The first time BFS reaches a vertex $v$, it has arrived along a path with the fewest possible edges, because every shorter path would have been exhausted in an earlier wave. Recording each vertex's <strong>parent</strong>, the vertex that discovered it, builds a <strong>BFS tree</strong> whose root-to-node paths are all shortest. Tracing parent pointers back from any target reconstructs one shortest route.",
+        "BFS runs in <strong>linear time</strong> $O(V + E)$ with adjacency lists, since each vertex is dequeued once and each edge examined once from each endpoint. Memory is also linear for the queue, the visited marks, and the parent array. Applications include degrees of separation in social networks, fewest-moves puzzles like Rubik's cube states, broadcast layers in sensor networks, and <strong>bipartite testing</strong> by two-coloring alternate waves. Whenever every step costs the same, BFS is the shortest-path tool."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - BFS tree distances",
+        "tex": "$$dist[s] = 0,\\quad dist[v] = dist[parent[v]] + 1$$",
+        "note": "$dist[v]$ is the fewest-edge distance from the start $s$, and $parent[v]$ is the vertex that first discovered $v$."
+      },
+      "figure": { "caption": "Breadth-first search expanding from S in distance rings d = 0 to 3 with the queue order S, A, B, C, D, T." },
+      "example": {
+        "title": "Tracing BFS on six vertices",
+        "problem": "An unweighted graph has edges $S-A$, $S-B$, $A-C$, $B-C$, $C-D$, $C-T$. Run BFS from $S$ with alphabetical neighbor order and find the distance to $D$.",
+        "steps": [
+          "Wave 0 holds $S$ with $dist = 0$; its neighbors $A$ and $B$ form wave 1 with $dist = 1$ and parent $S$.",
+          "From wave 1, the only undiscovered neighbor is $C$, which forms wave 2 with $dist = 2$ and parent $A$.",
+          "From $C$ come $D$ and $T$ in wave 3 with $dist = 3$, so the queue order is $S, A, B, C, D, T$.",
+          "Trace back from $D$: $parent[D] = C$, $parent[C] = A$, $parent[A] = S$, giving $S \\to A \\to C \\to D$."
+        ],
+        "result": "$dist[D] = 3$ via $S \\to A \\to C \\to D$, and the queue order is $S, A, B, C, D, T$."
+      },
+      "checks": [
+        { "question": "A BFS tree spanning 9 vertices has how many edges?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "BFS explores vertices in waves using which first-in first-out structure?", "answer": ["queue", "queues"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: waves from the source",
+        "description": "Grow the network and watch discovery ripple outward from the source in distance layers.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Nodes (n)", "min": 4, "max": 20, "step": 1, "value": 8, "unit": "nodes" },
+          { "key": "speed", "label": "Search speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Depth-First Search: Go Deep, Then Backtrack",
+      "paragraphs": [
+        "A <strong>depth-first search</strong> (DFS) pursues each path as far as it goes before backtracking. From the start it dives to an unvisited neighbor, then to that vertex's unvisited neighbor, retreating only when stuck, exactly like exploring a maze with a ball of string. The algorithm is naturally <strong>recursive</strong>, and its hidden <strong>stack</strong> records the current path from the start. Unlike BFS, DFS makes no promise about shortest routes.",
+        "What DFS offers instead is structure. Stamping each vertex with a <strong>discovery time</strong> $d[v]$ when first reached and a <strong>finish time</strong> $f[v]$ when its neighborhood is exhausted nests active vertices like parentheses: $u$ is an ancestor of $v$ exactly when $d[u] < d[v] < f[v] < f[u]$. Non-tree edges fall into classes: a <strong>back edge</strong> to an ancestor proves a cycle exists. One DFS therefore tests cyclicity, labels <strong>connected components</strong>, and finds bridges in linear time.",
+        "Choosing between the two searches is a matter of matching guarantees to goals. Reach for <strong>BFS</strong> when steps have equal cost and you need shortest paths, distance layers, or fewest moves. Reach for <strong>DFS</strong> when you need to detect cycles, order tasks, explore every corner with little memory, or test connectivity. Both run in $O(V + E)$ time, so the decision never costs asymptotic speed, and many advanced algorithms, including topological sort and strongly connected components, build directly on DFS timestamps."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Parenthesis theorem",
+        "tex": "$$d[u] < d[v] < f[v] < f[u] \\iff u \\text{ is an ancestor of } v$$",
+        "note": "$d[x]$ and $f[x]$ are the discovery and finish times of $x$ in one DFS run; ancestor means on the tree path from the root."
+      },
+      "figure": { "caption": "Depth-first timestamps on four vertices with discovery and finish times nesting like parentheses and one back edge." },
+      "example": {
+        "title": "Stamping a four-vertex search",
+        "problem": "Run DFS from vertex 1 on edges $1-2$, $1-3$, $2-4$ with numeric adjacency order and a clock starting at 1. Find the discovery order and all finish times.",
+        "steps": [
+          "Discover 1 at $d[1] = 1$, dive to 2 at $d[2] = 2$, then dive to 4 at $d[4] = 3$.",
+          "Vertex 4 has no unvisited neighbor, so it finishes at $f[4] = 4$ and control returns to 2.",
+          "Vertex 2 is exhausted and finishes at $f[2] = 5$; back at 1, dive to 3 with $d[3] = 6$ and $f[3] = 7$.",
+          "Vertex 1 finishes last at $f[1] = 8$, and the discovery order is $1, 2, 4, 3$."
+        ],
+        "result": "Discovery order $1, 2, 4, 3$ with $f = (8, 5, 7, 4)$."
+      },
+      "checks": [
+        { "question": "A DFS forest on a graph with 3 connected components has how many trees?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "A DFS edge reaching back to an ancestor, proving a cycle, is called a what?", "answer": ["back edge", "backedge", "back"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Dijkstra's Algorithm: Weighted Shortest Paths",
+      "paragraphs": [
+        "When edges carry different costs, counting hops no longer finds the cheapest route, and <strong>Dijkstra's algorithm</strong> takes over. Published by Edsger Dijkstra in 1959, it grows a <strong>settled set</strong> $S$ of vertices whose final distances are known, starting with $S = \\{s\\}$ at distance zero. At each step it selects the unsettled vertex with the smallest tentative distance and settles it. The greedy choice is safe: no detour through unsettled vertices can beat the smallest tentatively reached one.",
+        "Settling a vertex $u$ triggers <strong>relaxation</strong> of each outgoing edge $u \\to v$: if routing through $u$ improves $v$'s best known distance, update it to $d[u] + w(u, v)$. A <strong>priority queue</strong>, usually a binary heap keyed by tentative distance, delivers the next vertex to settle in logarithmic time. With this structure Dijkstra runs in $O((V + E) \\log V)$ time, near linear on sparse road networks. The algorithm stops early when the target settles, since its distance can never improve afterward.",
+        "Dijkstra demands <strong>non-negative weights</strong>, and negative edges break its greedy promise. A settled vertex could later be reached more cheaply through a negative edge, invalidating the finality claim, so graphs with discounts or debts need <strong>Bellman-Ford</strong> instead, at $O(VE)$ cost. Bellman-Ford also detects <strong>negative cycles</strong>, loops whose total weight is below zero, which signal arbitrage in currency graphs. For everyday maps, flight prices, and latency tables, where weights are never negative, Dijkstra remains the default engine."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Relaxation step",
+        "tex": "$$d[v] = \\min(d[v],\\ d[u] + w(u, v))$$",
+        "note": "$d[x]$ is the best known distance from the source and $w(u,v)$ the edge weight; relaxation never increases a distance."
+      },
+      "figure": { "caption": "Dijkstra settling S, B, A, T in order with final distances 0, 2, 4, 8 and the shortest path S-B-A-T highlighted." },
+      "example": {
+        "title": "Routing past the direct road",
+        "problem": "Edges from $S$: $S \\to A$ costs 5, $S \\to B$ costs 2, $B \\to A$ costs 2, $A \\to T$ costs 4, $B \\to T$ costs 7. Find the shortest $S \\to T$ distance with Dijkstra.",
+        "steps": [
+          "Settle $S$ at 0; relax $A = 5$ and $B = 2$.",
+          "Settle $B$ at 2; relax $A = \\min(5, 2 + 2) = 4$ and $T = 2 + 7 = 9$.",
+          "Settle $A$ at 4; relax $T = \\min(9, 4 + 4) = 8$.",
+          "Settle $T$ at 8: no shorter route can remain."
+        ],
+        "result": "Shortest distance $d[T] = 8$ via $S \\to B \\to A \\to T$."
+      },
+      "checks": [
+        { "question": "Relaxation gives d[T] = min(9, 4 + 4). What is d[T]?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "Dijkstra pulls the smallest tentative distance from which heap-keyed structure?", "answer": ["priority queue", "priorityqueue", "heap"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: settling by distance",
+        "description": "Raise the edge density and watch the closest unsettled vertex settle next in Dijkstra order.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Nodes (n)", "min": 4, "max": 16, "step": 1, "value": 8, "unit": "nodes" },
+          { "key": "a", "label": "Edge density", "min": 10, "max": 90, "step": 5, "value": 40, "unit": "%" }
+        ]
+      }
+    },
+    {
+      "title": "A-Star: Guiding Search with Heuristics",
+      "paragraphs": [
+        "Dijkstra explores in all directions at once, which wastes effort when the target lies one way. An <strong>A-star search</strong> (A*) fixes this by aiming the exploration with a <strong>heuristic</strong> $h(v)$, an estimate of the remaining cost from $v$ to the goal. Each vertex is prioritized by $f(v) = g(v) + h(v)$, where $g(v)$ is the cost already paid from the start. Vertices that look promising, cheap so far plus cheap to go, settle first, so the search leans toward the target.",
+        "The heuristic must be honest: $h(v)$ is <strong>admissible</strong> when it never overestimates the true remaining cost. With an admissible heuristic, the first time A* settles the goal, its path is provably optimal, and Dijkstra is just the special case $h = 0$. A stronger property, <strong>consistency</strong>, requires $h(u) \\le w(u,v) + h(v)$ for every edge, which guarantees each vertex settles at most once. The classic grid heuristic is <strong>Manhattan distance</strong>, the steps along rows plus columns, which never overcounts when moves cost at least one.",
+        "A* dominates game pathfinding, robot motion planning, and puzzle solvers like the 15-puzzle, where Manhattan distance prunes millions of states. Better heuristics expand fewer vertices but cost more to compute, so engineers trade heuristic strength against evaluation speed. An inadmissible heuristic loses the optimality guarantee yet often finds good paths fast, a trade called <strong>weighted A*</strong> when $h$ is deliberately inflated. Whenever you can guess distance cheaply, from straight-line miles to relaxed subproblems, A* turns the guess into speed."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - A-star priority",
+        "tex": "$$f(v) = g(v) + h(v)$$",
+        "note": "$g(v)$ is the cheapest known cost from the start to $v$ and $h(v)$ estimates the remaining cost to the goal; A* always expands the smallest $f$."
+      },
+      "figure": { "caption": "A-star on a grid from start to goal with g, h, and f values in explored cells and the lowest-f cell expanded first." },
+      "example": {
+        "title": "First expansion on a grid",
+        "problem": "On a grid with unit moves, $S = (0,1)$ and $G = (3,1)$. A* uses Manhattan distance as $h$. Compare the neighbors $(1,1)$, $(0,0)$, $(0,2)$ and decide which expands first.",
+        "steps": [
+          "Each neighbor has $g = 1$ after one step from $S$.",
+          "Manhattan gaps to $G$: $h(1,1) = 2 + 0 = 2$, $h(0,0) = 3 + 1 = 4$, $h(0,2) = 3 + 1 = 4$.",
+          "Priorities: $f(1,1) = 3$ versus $f = 5$ for the other two, so $(1,1)$ expands first.",
+          "Continuing straight along row 1 reaches $G$ at total cost 3, which is optimal."
+        ],
+        "result": "Cell $(1,1)$ expands first with $f = 3$, and the optimal path costs 3."
+      },
+      "checks": [
+        { "question": "What is the Manhattan distance from (1, 2) to (4, 6)?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "A heuristic that never overestimates the true remaining cost is called what?", "answer": ["admissible"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Topological Sort: Ordering Dependencies",
+      "paragraphs": [
+        "Some graphs encode prerequisites: course $A$ must precede course $B$, or task $A$ must finish before task $B$ starts. A <strong>topological order</strong> lines up every vertex so that each directed edge $u \\to v$ points forward, from earlier to later. Such an order exists exactly when the graph is a <strong>directed acyclic graph</strong> (DAG), because any directed cycle makes first place impossible to award. Compilers, build tools, and package managers all lean on this idea daily.",
+        "<strong>Kahn's algorithm</strong> builds the order greedily with <strong>indegrees</strong>, the count of incoming edges per vertex. Repeatedly output any vertex of indegree zero, delete it, and decrement the indegrees of its successors. Each vertex and edge is handled once, giving $O(V + E)$ linear time. If the output holds every vertex, it is a valid topological order; if vertices remain with positive indegree, they sit on or behind a directed cycle, so no order exists.",
+        "An alternative reads the order off <strong>DFS finish times</strong>: in a DAG, listing vertices by decreasing finish time is always topological. Topological layers also schedule work: tasks at the same depth run in parallel, and the longest path through the DAG, the <strong>critical path</strong>, sets the fastest possible completion time. Spreadsheet formula evaluation, instruction scheduling in CPUs, and project timelines all reduce to sorting a DAG. The algorithm you choose matters less than recognizing the DAG hiding in your problem."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Topological condition",
+        "tex": "$$u \\to v \\in E \\Rightarrow pos[u] < pos[v]$$",
+        "note": "$pos[x]$ is the position of $x$ in the order; such an order exists exactly when the directed graph has no cycles."
+      },
+      "figure": { "caption": "Kahn's algorithm peeling a five-task DAG in the order A, B, C, D, E as indegrees drop to zero." },
+      "example": {
+        "title": "Scheduling four tasks",
+        "problem": "Tasks have dependencies $A \\to B$, $A \\to C$, $B \\to D$, $C \\to D$. Run Kahn's algorithm with alphabetical ties and give one valid order.",
+        "steps": [
+          "Indegrees: $A = 0$, $B = 1$, $C = 1$, $D = 2$, so output $A$ first.",
+          "Deleting $A$ drops $B$ and $C$ to 0; output $B$ by the alphabetical tie-break.",
+          "Deleting $B$ drops $D$ to 1; output $C$ next, which drops $D$ to 0.",
+          "Output $D$ last: all four tasks placed, so $A, B, C, D$ is valid."
+        ],
+        "result": "One valid order is $A, B, C, D$ (and $A, C, B, D$ works too)."
+      },
+      "checks": [
+        { "question": "A topological order of a DAG with 7 vertices lists how many vertices?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "Kahn's algorithm repeatedly removes a vertex with what count of incoming edges?", "answer": ["indegree", "in-degree", "in degree"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: ordering into a schedule",
+        "description": "Grow the list and watch items settle into sorted order like tasks into a topological schedule.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Items (n)", "min": 4, "max": 32, "step": 1, "value": 12, "unit": "" },
+          { "key": "speed", "label": "Sort speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Minimum Spanning Trees: Cheapest Connections",
+      "paragraphs": [
+        "Connecting every site at minimum cost is the <strong>minimum spanning tree</strong> (MST) problem: given a connected weighted graph, choose edges that join all vertices with the smallest total weight. The result is always a <strong>tree</strong> with exactly $V - 1$ edges, because any cycle wastes money on a removable edge. Phone companies laying cable, clustering algorithms grouping data, and approximation schemes for the traveling salesman all start from an MST.",
+        "Both classic algorithms rest on the <strong>cut property</strong>: for any partition of the vertices into two sets, the lightest edge crossing between them belongs to some MST. <strong>Kruskal's algorithm</strong> sorts all edges by weight and takes each one that joins two different components, tracked with a near-constant-time <strong>union-find</strong> structure. <strong>Prim's algorithm</strong> instead grows one tree outward, always attaching the cheapest edge to the outside. Both run in $O(E \\log V)$ time and return an optimal tree.",
+        "Greedy works here because of <strong>matroid</strong> structure, a deep reason this chapter only names: MST is one of the rare problems where never reconsidering a choice stays optimal. A famous payoff is the traveling salesman <strong>2-approximation</strong>: an MST costs no more than the optimal tour, and walking around it visits every city at most twice the optimum. Single-linkage clustering is Kruskal stopped early. Whenever the goal is cheapest total connection rather than cheapest routes between pairs, think spanning tree, not shortest paths."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Cut property",
+        "tex": "$$e^* = \\arg\\min_{e \\in \\delta(S)} w(e) \\Rightarrow e^* \\in \\text{some MST}$$",
+        "note": "$\\delta(S)$ is the set of edges crossing the cut between $S$ and the rest; the lightest crossing edge is always safe to take."
+      },
+      "figure": { "caption": "Kruskal building a minimum spanning tree of total weight 7 by taking edges of weight 1, 2, 4 and skipping two." },
+      "example": {
+        "title": "Kruskal on four towns",
+        "problem": "Towns $A, B, C, D$ have cable costs $AB = 1$, $BC = 2$, $AC = 3$, $CD = 4$, $BD = 5$. Run Kruskal's algorithm and find the MST weight.",
+        "steps": [
+          "Sort edges by weight: 1, 2, 3, 4, 5.",
+          "Take $AB = 1$ and $BC = 2$: all endpoints sit in different components.",
+          "Skip $AC = 3$: $A$ and $C$ are already connected through $B$, so it would close a cycle.",
+          "Take $CD = 4$: all four towns connect with $4 - 1 = 3$ edges, so stop with total $1 + 2 + 4 = 7$."
+        ],
+        "result": "MST edges $AB, BC, CD$ with total weight 7."
+      },
+      "checks": [
+        { "question": "A minimum spanning tree on 10 vertices has how many edges?", "answer": 9, "placeholder": "Enter a number" },
+        { "question": "Kruskal tracks merging components with which near-constant-time structure?", "answer": ["union-find", "union find", "disjoint set"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Graphs in the Wild: Routing, Ranking, and Choices",
+      "paragraphs": [
+        "Graph algorithms run the modern world behind the scenes. Internet routers exchange link costs with protocols like OSPF and forward each packet along locally computed shortest paths, recomputed in milliseconds when links fail. Map services layer <strong>contraction hierarchies</strong> over Dijkstra to answer continental queries in microseconds. Social networks suggest friends through shared neighbors, fraud teams flag rings through dense subgraphs, and every one of these pipelines starts by choosing the right graph model.",
+        "Search engines rank the web with <strong>PageRank</strong>, which models a surfer who follows random out-links and occasionally teleports to a random page. The long-run fraction of visits to each page solves a stationary equation over the link graph, and pages with many important in-links score highest. Computing it means iterating a simple update until the scores settle, an idea borrowed from <strong>Markov chains</strong>. The same random-walk mathematics powers recommendations, influence scores, and epidemic forecasts on contact networks.",
+        "Choosing an algorithm means matching the problem to guarantees and costs. Unweighted shortest paths call for <strong>BFS</strong> at $O(V + E)$; non-negative weights call for <strong>Dijkstra</strong>; a good heuristic upgrades it to <strong>A*</strong>; dependencies call for <strong>topological sort</strong>; cheapest total wiring calls for an <strong>MST</strong>. All-pairs tables come from running Dijkstra per source or from Floyd-Warshall at $O(V^3)$. Keep this decision map handy: the fastest correct algorithm is the one whose assumptions your graph already satisfies."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - PageRank update",
+        "tex": "$$PR(v) = \\frac{1-d}{N} + d\\sum_{u \\to v} \\frac{PR(u)}{out(u)}$$",
+        "note": "$PR(v)$ is the rank of page $v$, $N$ the page count, $d$ about 0.85 the damping factor, and $out(u)$ the out-degree of linker $u$."
+      },
+      "figure": { "caption": "Running-time bars for five graph algorithms beside a decision list matching each problem to its algorithm." },
+      "example": {
+        "title": "One PageRank iteration",
+        "problem": "Pages $A, B, C$ link as $A \\to B$, $A \\to C$, $B \\to C$, $C \\to A$. With damping $d = 0.85$ and uniform start $PR = 1/3$ each, compute one update round.",
+        "steps": [
+          "Base share per page: $(1 - 0.85)/3 = 0.05$.",
+          "$PR(A) = 0.05 + 0.85 \\times PR(C)/1 = 0.05 + 0.2833 = 0.3333$.",
+          "$PR(B) = 0.05 + 0.85 \\times PR(A)/2 = 0.05 + 0.1417 = 0.1917$.",
+          "$PR(C) = 0.05 + 0.85 \\times (PR(A)/2 + PR(B)/1) = 0.05 + 0.4250 = 0.4750$, and the three sum to 1."
+        ],
+        "result": "$(PR(A), PR(B), PR(C)) = (0.333, 0.192, 0.475)$ with $C$ leading."
+      },
+      "checks": [
+        { "question": "Floyd-Warshall on V = 50 vertices performs on the order of how many operations (V cubed)?", "answer": 125000, "placeholder": "Enter a number" },
+        { "question": "The random-surfer algorithm that ranks web pages by their in-links is called what?", "answer": ["pagerank", "page rank"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: sparser or denser networks",
+        "description": "Tune the edge density and watch the search cover more or fewer vertices per wave.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "a", "label": "Edge density", "min": 10, "max": 100, "step": 5, "value": 50, "unit": "%" },
+          { "key": "speed", "label": "Search speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "slug": "transformers_power_grid",
+  "title": "Transformers and the Power Grid",
+  "subtitle": "Master mutual induction and the turns ratio, then follow electric power from generator to wall outlet through step-up transformers, high-voltage lines, and three-phase distribution.",
+  "heroLead": "Moving Power Efficiently",
+  "overview": "Transformers make the modern power grid possible by trading voltage for current with almost no energy loss. This lesson derives the turns ratio from Faraday's law, explains step-up and step-down substations, quantifies transmission losses, surveys real-transformer efficiency, introduces three-phase power, and tours grid operation from frequency control to smart-grid protection.",
+  "sim": {
+    "type": "circuit",
+    "title": "Transformer Lab: Voltage, Frequency, and Load",
+    "description": "Vary the primary voltage, line frequency, and load resistance to see how the secondary voltage and current respond.",
+    "config": { "mode": "induction" },
+    "sliders": [
+      { "key": "voltage", "label": "Primary voltage", "min": 12, "max": 480, "step": 4, "value": 120, "unit": "V" },
+      { "key": "frequency", "label": "Line frequency", "min": 10, "max": 400, "step": 5, "value": 60, "unit": "Hz" },
+      { "key": "resistance", "label": "Load resistance", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "Ω" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Mutual Induction: Faraday's Law at Work",
+      "paragraphs": [
+        "A transformer moves electrical energy from one circuit to another without any moving parts or direct wire connection. The primary winding carries alternating current, which creates a magnetic flux that rises and falls with the current. An iron core guides nearly all of this flux through the secondary winding, where <strong>Faraday's law</strong> says the changing flux induces an electromotive force. Because only a changing flux induces voltage, transformers work with alternating current and ignore steady direct current.",
+        "The strength of the coupling is captured by <strong>mutual inductance</strong> $M$, measured in henries. A changing primary current $I_p$ induces a secondary EMF $E_s = -M\\,dI_p/dt$, so faster current changes and tighter magnetic coupling both raise the induced voltage. The minus sign is Lenz's law: the induced effects always oppose the change that produced them. Winding both coils on the same closed iron core keeps the coupling coefficient near one, which means almost every line of flux from the primary also threads the secondary.",
+        "Each turn of wire links the same core flux $\\Phi$, so the induced voltage per turn $d\\Phi/dt$ is identical in both windings. This shared volts-per-turn is the whole secret of the transformer: choosing different turn counts scales voltage up or down while frequency stays fixed. Real cores leak a small fraction of flux into the air, and that <strong>leakage flux</strong> slightly weakens the coupling, but laminated iron cores keep the loss to a few percent. Chapter 2 turns this shared flux into the famous turns-ratio rule."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Faraday's law and mutual inductance",
+        "tex": "$$E=-N\\frac{d\\Phi}{dt},\\qquad E_s=-M\\frac{dI_p}{dt}$$",
+        "note": "$E$ is the induced EMF in a coil of $N$ turns, $\\Phi$ the core flux in webers, $M$ the mutual inductance in henries, and $I_p$ the primary current; both forms apply only when the flux or current is changing."
+      },
+      "figure": { "caption": "Two windings on one closed iron core: the primary flux threads the secondary, inducing a voltage proportional to its turn count." },
+      "example": {
+        "title": "EMF from a changing core flux",
+        "problem": "A coil of $N = 200$ turns sits on a transformer core. During a test the core flux rises linearly from $0$ to $4.0\\,\\text{mWb}$ in $5.0\\,\\text{ms}$. What average EMF is induced in the coil?",
+        "steps": [
+          "Flux change: $\\Delta\\Phi = 4.0\\times10^{-3} - 0 = 4.0\\times10^{-3}\\,\\text{Wb}$.",
+          "Rate of change: $\\Delta\\Phi/\\Delta t = (4.0\\times10^{-3})/(5.0\\times10^{-3}) = 0.80\\,\\text{Wb/s}$.",
+          "Faraday's law: $E = N\\,\\Delta\\Phi/\\Delta t = 200 \\times 0.80 = 160\\,\\text{V}$ in magnitude."
+        ],
+        "result": "$E = 160\\,\\text{V}$ average."
+      },
+      "checks": [
+        { "question": "A 500-turn coil links a flux changing at $0.020\\,\\text{Wb/s}$. What EMF in volts is induced?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "A steady DC current flows in the primary. Is the secondary voltage zero or nonzero?", "answer": ["zero"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Ideal Transformer and the Turns Ratio",
+      "paragraphs": [
+        "An <strong>ideal transformer</strong> is a useful fiction: perfect flux coupling, zero winding resistance, zero core loss, and a core that magnetizes with no effort. Under these assumptions every line of flux from the primary threads the secondary, so both windings share the same volts per turn $d\\Phi/dt$. Dividing the primary relation $V_p = N_p\\,d\\Phi/dt$ by the secondary relation $V_s = N_s\\,d\\Phi/dt$ cancels the flux term and leaves the turns-ratio rule $V_s/V_p = N_s/N_p$.",
+        "Because an ideal transformer wastes no power, output power equals input power: $V_s I_s = V_p I_p$. Rearranging with the voltage ratio shows that current transforms in the opposite sense, $I_s/I_p = N_p/N_s$. A step-down transformer that quarters the voltage therefore quadruples the available current, which is why low-voltage secondaries use thick wire. Voltage and current always trade against each other so their product, the power, stays constant.",
+        "The ratio $n = N_s/N_p$ classifies the device at a glance. When $n$ exceeds $1$ the transformer steps voltage up and current down; when $n$ is below $1$ it steps voltage down and current up. A phone charger stepping $120\\,\\text{V}$ down to $5\\,\\text{V}$ uses $n = 1/24$, while a generator step-up unit may use $n = 20$ or more. Try the simulator below: raise the primary voltage or frequency and watch the secondary respond in strict proportion."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Ideal transformer ratios",
+        "tex": "$$\\frac{V_s}{V_p}=\\frac{N_s}{N_p}=n,\\qquad \\frac{I_s}{I_p}=\\frac{N_p}{N_s}=\\frac{1}{n}$$",
+        "note": "$V$ is RMS voltage, $I$ RMS current, $N$ turn count, subscripts $p$ and $s$ mark primary and secondary, and $n$ is the turns ratio; exact only for the lossless ideal model."
+      },
+      "figure": { "caption": "An ideal 1200-turn primary fed with 240 V drives a 150-turn secondary at 30 V, with currents in the inverse ratio." },
+      "example": {
+        "title": "Workshop control transformer",
+        "problem": "A control transformer has $N_p = 1200$ turns and $N_s = 150$ turns. The primary is fed $V_p = 240\\,\\text{V}$ RMS and the secondary supplies a $2.0\\,\\text{A}$ load. Find the secondary voltage and the primary current.",
+        "steps": [
+          "Turns ratio: $n = N_s/N_p = 150/1200 = 0.125$.",
+          "Secondary voltage: $V_s = n V_p = 0.125 \\times 240 = 30\\,\\text{V}$.",
+          "Primary current from power balance: $I_p = n I_s = 0.125 \\times 2.0 = 0.25\\,\\text{A}$.",
+          "Check: $V_p I_p = 240 \\times 0.25 = 60\\,\\text{W}$ equals $V_s I_s = 30 \\times 2.0 = 60\\,\\text{W}$."
+        ],
+        "result": "$V_s = 30\\,\\text{V}$, $I_p = 0.25\\,\\text{A}$."
+      },
+      "checks": [
+        { "question": "A transformer with $N_p = 800$ turns and $N_s = 200$ turns is fed $120\\,\\text{V}$. What is the secondary voltage in volts?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "If the secondary turn count doubles with the primary fixed, the secondary voltage doubles or halves?", "answer": ["doubles", "double"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: primary voltage and the secondary",
+        "description": "Change the primary voltage and frequency to confirm the secondary tracks the turns ratio.",
+        "config": { "mode": "induction" },
+        "sliders": [
+          { "key": "voltage", "label": "Primary voltage", "min": 12, "max": 240, "step": 4, "value": 120, "unit": "V" },
+          { "key": "frequency", "label": "Line frequency", "min": 10, "max": 120, "step": 5, "value": 60, "unit": "Hz" }
+        ]
+      }
+    },
+    {
+      "title": "Step-Up and Step-Down: The Voltage Staircase",
+      "paragraphs": [
+        "Electric power climbs a voltage staircase between the generator and your wall outlet. A typical chain starts near $20\\,\\text{kV}$ at the generator, steps up to $345\\,\\text{kV}$ or $765\\,\\text{kV}$ for long-distance transmission, then steps down through substations to $138\\,\\text{kV}$, $13.8\\,\\text{kV}$ distribution feeders, and finally the $120/240\\,\\text{V}$ used in homes. Each stage uses transformers rated for its step, so no single device spans the whole range.",
+        "Substations do more than change voltage. Circuit breakers, busbars, and protective relays let operators reroute power around faults, while <strong>on-load tap changers</strong> adjust the effective turns ratio to hold the output voltage steady as load varies. The familiar gray cylinder on a utility pole is the last step: a pole transformer that drops $7.2\\,\\text{kV}$ or $13.8\\,\\text{kV}$ to a center-tapped $240\\,\\text{V}$ secondary, giving homes both $120\\,\\text{V}$ circuits and $240\\,\\text{V}$ for heavy appliances.",
+        "Multiple stages exist because insulation, safety, and standardization each favor a different voltage. Ultra-high voltages need tall towers and wide clearances, while utilization voltages must be safe behind a wall plate. Cascaded ratios multiply: two 10 to 1 step-down stages give an overall 100 to 1 reduction. Standards differ by region, with North America using $120/240\\,\\text{V}$ at $60\\,\\text{Hz}$ and much of the world using $230\\,\\text{V}$ at $50\\,\\text{Hz}$, but the staircase idea is universal."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Cascaded stages and split phase",
+        "tex": "$$V_{out}=V_{in}\\,n_1\\,n_2\\cdots n_k,\\qquad V_{L1L2}=2\\,V_{LN}$$",
+        "note": "$n_i$ is the turns ratio $N_s/N_p$ of stage $i$, $V_{L1L2}$ is the line-to-line voltage of a center-tapped secondary, and $V_{LN}$ is either line-to-neutral voltage."
+      },
+      "figure": { "caption": "The voltage staircase from a 345 kV transmission line down through substation and pole transformers to 120/240 V homes." },
+      "example": {
+        "title": "Two-stage step-down",
+        "problem": "A substation steps $345\\,\\text{kV}$ down to $34.5\\,\\text{kV}$, and a later stage steps $34.5\\,\\text{kV}$ down to $690\\,\\text{V}$ for an industrial bus. Find each stage ratio and the overall ratio.",
+        "steps": [
+          "Stage 1: $n_1 = 34.5/345 = 0.10$.",
+          "Stage 2: $n_2 = 0.690/34.5 = 0.020$.",
+          "Overall: $n = n_1 n_2 = 0.10 \\times 0.020 = 0.0020$, so $V_{out} = 0.0020 \\times 345\\,\\text{kV} = 690\\,\\text{V}$."
+        ],
+        "result": "$n_1 = 0.10$, $n_2 = 0.020$, overall $n = 0.0020$."
+      },
+      "checks": [
+        { "question": "A center-tapped $240\\,\\text{V}$ secondary feeds a home. What is each line-to-neutral voltage in volts?", "answer": 120, "placeholder": "Enter a number" },
+        { "question": "What device adjusts a transformer ratio under load to regulate voltage?", "answer": ["tap changer", "on-load tap changer", "oltc"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Power Conservation and Transmission Losses",
+      "paragraphs": [
+        "Transmission economics follow from two relations: delivered power $P = V I$ and resistive loss $P_{loss} = I^2 R$. For a fixed power, raising the voltage lowers the current in exact proportion, and because loss grows with the square of current, doubling the voltage quarters the wasted heat. This square-law reward is the entire reason grids move energy at hundreds of kilovolts: copper stays affordable and losses stay near a few percent.",
+        "Consider $50\\,\\text{MW}$ sent through a $5\\,\\Omega$ line. At $138\\,\\text{kV}$ the current is $362\\,\\text{A}$ and the loss is $656\\,\\text{kW}$, about $1.3$ percent of the cargo. At $345\\,\\text{kV}$ the same power needs only $145\\,\\text{A}$, and the loss falls to $105\\,\\text{kW}$, about $0.2$ percent. The comparison assumes the same conductor; in practice higher voltage also permits thinner wire, compounding the savings in copper and tower strength.",
+        "Alternating current adds two extra loss channels. The <strong>skin effect</strong> crowds current toward the conductor surface, raising the effective resistance above its DC value, and very high fields ionize nearby air in a crackling <strong>corona</strong> discharge that wastes energy and corrodes hardware. Both effects grow with frequency and voltage gradient, which is why long-distance links increasingly use high-voltage DC: with $f = 0$ there is no skin effect and no reactive charging current. Try the simulator to feel the square law directly."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Transmission loss",
+        "tex": "$$P_{loss}=I^2R=\\left(\\frac{P}{V}\\right)^2 R$$",
+        "note": "$P$ is delivered power, $V$ line voltage, $I = P/V$ line current, and $R$ total line resistance; doubling $V$ at fixed $P$ quarters the loss."
+      },
+      "figure": { "caption": "Loss versus line voltage for 50 MW through 5 ohms: the 1/V-squared curve falls from 656 kW at 138 kV to 105 kW at 345 kV." },
+      "example": {
+        "title": "138 kV versus 345 kV",
+        "problem": "A $5.0\\,\\Omega$ line must deliver $P = 50\\,\\text{MW}$. Compare the resistive loss at $138\\,\\text{kV}$ and at $345\\,\\text{kV}$.",
+        "steps": [
+          "At 138 kV: $I = P/V = (50\\times10^6)/(138\\times10^3) = 362\\,\\text{A}$.",
+          "Loss: $P_{loss} = I^2 R = 362^2 \\times 5.0 = 6.56\\times10^5\\,\\text{W} = 656\\,\\text{kW}$.",
+          "At 345 kV: $I = (50\\times10^6)/(345\\times10^3) = 145\\,\\text{A}$.",
+          "Loss: $145^2 \\times 5.0 = 1.05\\times10^5\\,\\text{W} = 105\\,\\text{kW}$, about one-sixth of the 138 kV loss."
+        ],
+        "result": "$656\\,\\text{kW}$ at $138\\,\\text{kV}$ versus $105\\,\\text{kW}$ at $345\\,\\text{kV}$."
+      },
+      "checks": [
+        { "question": "A line delivers $10\\,\\text{MW}$ at $100\\,\\text{kV}$ through $2.0\\,\\Omega$. What is the loss in watts?", "answer": 20000, "placeholder": "Enter a number" },
+        { "question": "Line loss grows with the square of which quantity: voltage, current, or resistance?", "answer": ["current"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: voltage versus line loss",
+        "description": "Raise the transmission voltage to watch the current and the I-squared-R loss collapse.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Line voltage", "min": 69, "max": 765, "step": 1, "value": 138, "unit": "kV" },
+          { "key": "resistance", "label": "Line resistance", "min": 1, "max": 20, "step": 0.5, "value": 5, "unit": "Ω" }
+        ]
+      }
+    },
+    {
+      "title": "Real Transformers: Losses and Efficiency",
+      "paragraphs": [
+        "Real windings have resistance, so load current heats the copper in proportion to $I^2 R_{cu}$. Designers fight this <strong>copper loss</strong> with thick conductors, parallel strands, and oil cooling, but the loss still grows quadratically with loading: a transformer at half load wastes only one quarter of its full-load copper heat. Because the heat must escape through tanks and radiators, copper loss largely sets the maximum continuous rating of the unit.",
+        "The core wastes energy even at no load. <strong>Hysteresis</strong> loss comes from flipping magnetic domains each half cycle, while <strong>eddy currents</strong> are loops of current the changing flux drives inside the iron itself. Laminating the core into thin insulated sheets of silicon steel chokes the eddy loops without blocking the flux, cutting core loss dramatically. Magnetostriction makes the sheets breathe twice per cycle, which is why transformers hum at $120\\,\\text{Hz}$ on a $60\\,\\text{Hz}$ grid.",
+        "Efficiency is output power divided by output plus all losses, and large power transformers exceed $98$ percent, often reaching $99.5$ percent because neither winding nor core loss can be eliminated entirely. Nameplates rate transformers in <strong>kVA</strong> rather than kW because copper loss depends on current and core loss on voltage, while the delivered watts also depend on the load power factor. A related number, voltage <strong>regulation</strong>, measures how much the secondary voltage droops from no load to full load."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Efficiency",
+        "tex": "$$\\eta=\\frac{P_{out}}{P_{out}+P_{cu}+P_{core}}$$",
+        "note": "$\\eta$ is efficiency, $P_{out}$ delivered power, $P_{cu}$ winding copper loss, and $P_{core}$ combined hysteresis and eddy-current loss."
+      },
+      "figure": { "caption": "Where the energy goes in a 500 kVA unit delivering 480 kW: copper loss 4 kW, core loss 2 kW, and the laminated core that tames eddy currents." },
+      "example": {
+        "title": "Nameplate efficiency check",
+        "problem": "A $500\\,\\text{kVA}$ transformer delivers $P_{out} = 480\\,\\text{kW}$ with measured copper loss $P_{cu} = 4.0\\,\\text{kW}$ and core loss $P_{core} = 2.0\\,\\text{kW}$. Find the efficiency.",
+        "steps": [
+          "Total loss: $P_{loss} = 4.0 + 2.0 = 6.0\\,\\text{kW}$.",
+          "Input power: $P_{in} = 480 + 6.0 = 486\\,\\text{kW}$.",
+          "Efficiency: $\\eta = 480/486 = 0.9877$, or $98.8\\%$."
+        ],
+        "result": "$\\eta = 98.8\\%$."
+      },
+      "checks": [
+        { "question": "A transformer delivers $100\\,\\text{kW}$ with $1.5\\,\\text{kW}$ of total loss. What is the efficiency in percent?", "answer": 98.5, "placeholder": "Enter a number" },
+        { "question": "Laminated core sheets mainly suppress which loss: copper, hysteresis, or eddy currents?", "answer": ["eddy currents", "eddy current", "eddy"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Three-Phase Power",
+      "paragraphs": [
+        "A <strong>three-phase</strong> system carries three voltages of equal size whose phases sit $120$ degrees apart. Any single phase pulses like ordinary AC, but the three instantaneous powers add to a rock-steady total, so generators and motors run without torque ripple. Transmission needs only three wires instead of six, since the phases share their return paths, which is why essentially all bulk power worldwide moves as three phase.",
+        "Windings connect in <strong>wye</strong> (Y), with one shared neutral node, or in <strong>delta</strong>, joined tip to tail with no neutral. In a balanced wye, line voltage exceeds phase voltage by $\\sqrt{3}$: $V_L = \\sqrt{3}\\,V_{ph}$, so $277\\,\\text{V}$ phases give the familiar $480\\,\\text{V}$ line. In a balanced delta the line current exceeds the phase current by the same factor, $I_L = \\sqrt{3}\\,I_{ph}$, while line and phase voltages match.",
+        "Three-phase power has its own compact formula: $P = \\sqrt{3}\\,V_L I_L \\cos\\phi$, where $\\cos\\phi$ is the power factor. Three-phase transformers are built as banks of three single-phase units, or as one three-limb core, wired in combinations such as delta-wye that also shift the phase by $30$ degrees. Under balanced conditions each phase can be analyzed alone with the neutral carrying zero current, which reduces most grid math to a single-phase equivalent circuit."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Three-phase voltage, current, and power",
+        "tex": "$$V_L=\\sqrt{3}\\,V_{ph}\\ \\text{(wye)},\\qquad I_L=\\sqrt{3}\\,I_{ph}\\ \\text{(delta)},\\qquad P=\\sqrt{3}\\,V_L I_L\\cos\\phi$$",
+        "note": "$V_L$ and $I_L$ are line quantities, $V_{ph}$ and $I_{ph}$ phase quantities, and $\\cos\\phi$ the power factor; the factors of $\\sqrt{3}$ assume balanced sinusoidal conditions."
+      },
+      "figure": { "caption": "Three 60 Hz phase voltages 120 degrees apart, with the wye line-to-phase root-3 relation marked." },
+      "example": {
+        "title": "Factory service power",
+        "problem": "A factory service measures $V_L = 480\\,\\text{V}$ line voltage and $I_L = 100\\,\\text{A}$ line current at power factor $\\cos\\phi = 0.90$. Find the total three-phase real power.",
+        "steps": [
+          "Recall $P = \\sqrt{3}\\,V_L I_L\\cos\\phi$ with $\\sqrt{3} = 1.732$.",
+          "Substitute: $P = 1.732 \\times 480 \\times 100 \\times 0.90$.",
+          "Multiply: $1.732 \\times 480 = 831.4$, then $831.4 \\times 100 \\times 0.90 = 74\\,820\\,\\text{W}$."
+        ],
+        "result": "$P = 74.8\\,\\text{kW}$."
+      },
+      "checks": [
+        { "question": "A balanced wye load has $277\\,\\text{V}$ per phase. What is the line voltage in volts?", "answer": 480, "placeholder": "Enter a number" },
+        { "question": "In a balanced wye system the neutral carries zero current or full current?", "answer": ["zero", "no current", "none"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: three phases 120 degrees apart",
+        "description": "Shift the phase offset to see why only 120-degree spacing gives smooth balanced power.",
+        "config": { "mode": "em" },
+        "sliders": [
+          { "key": "frequency", "label": "Line frequency", "min": 0.5, "max": 5, "step": 0.5, "value": 1, "unit": "Hz" },
+          { "key": "phase", "label": "Phase offset", "min": 0, "max": 180, "step": 5, "value": 120, "unit": "°" }
+        ]
+      }
+    },
+    {
+      "title": "The Grid: Generation to Outlet",
+      "paragraphs": [
+        "From generators to toasters the grid is one giant synchronized machine. Every connected generator spins in lockstep at the system frequency, $60\\,\\text{Hz}$ in North America and $50\\,\\text{Hz}$ in much of the world, with rotor angles adjusting automatically to share the load. A synchronous machine with $P$ poles must turn at $n_s = 120 f / P$ revolutions per minute: a two-pole unit at $60\\,\\text{Hz}$ spins at $3600\\,\\text{rpm}$, screaming along with the grid.",
+        "Supply must equal demand every second, and frequency is the scoreboard. When load exceeds generation the spinning fleet slows and frequency sags; when generation exceeds load, frequency rises. Operators dispatch plants in merit order, keep <strong>spinning reserve</strong> ready for sudden shortfalls, and rely on automatic governor action that opens steam valves or water gates within seconds. A sustained dip of even $0.5\\,\\text{Hz}$ triggers staged load shedding to protect the system.",
+        "North America runs three loosely linked grids: the Eastern and Western Interconnections plus Texas (ERCOT), joined only by small DC ties. Solar and wind now feed these grids through <strong>inverters</strong> that synthesize AC electronically rather than spinning, which cuts system inertia and makes frequency control faster and trickier. Batteries, demand response, and wider transmission help absorb renewable swings, but the balancing act of matching supply to load never pauses."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Synchronous speed",
+        "tex": "$$n_s=\\frac{120\\,f}{P}$$",
+        "note": "$n_s$ is shaft speed in revolutions per minute, $f$ grid frequency in hertz, and $P$ the number of magnetic poles; synchronous machines hold this speed while connected to the grid."
+      },
+      "figure": { "caption": "Power flow from a 20 kV generator through step-up, 345 kV transmission, and step-down stages to homes, with frequency held at 60 Hz." },
+      "example": {
+        "title": "Four-pole generator speed",
+        "problem": "A four-pole synchronous generator connects to a $60\\,\\text{Hz}$ grid. Find its shaft speed, and find the speed if grid frequency dips to $59.5\\,\\text{Hz}$.",
+        "steps": [
+          "Apply $n_s = 120 f / P = 120 \\times 60 / 4$.",
+          "Compute: $120 \\times 60 = 7200$, divided by $4$ gives $1800\\,\\text{rpm}$.",
+          "At 59.5 Hz: $n_s = 120 \\times 59.5 / 4 = 7140/4 = 1785\\,\\text{rpm}$, a $15\\,\\text{rpm}$ slowdown."
+        ],
+        "result": "$1800\\,\\text{rpm}$ at $60\\,\\text{Hz}$, $1785\\,\\text{rpm}$ at $59.5\\,\\text{Hz}$."
+      },
+      "checks": [
+        { "question": "A two-pole machine runs on a $50\\,\\text{Hz}$ grid. What is its synchronous speed in rpm?", "answer": 3000, "placeholder": "Enter a number" },
+        { "question": "When load exceeds generation, grid frequency rises or falls?", "answer": ["falls", "fall"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Protection, Faults, and the Smart Grid",
+      "paragraphs": [
+        "A short circuit can drive tens of thousands of amps through equipment built for hundreds. Protection starts with instrument transformers that scale current and voltage down for <strong>protective relays</strong>, which detect the fault signature in milliseconds and trip <strong>circuit breakers</strong> to isolate the damaged section. Transformers add their own defenses, including differential relays that compare entering and leaving current and Buchholz relays that sniff gas from internal arcing in the oil.",
+        "When protection fails or operators misjudge, faults cascade: overloaded lines sag into trees, relays trip healthy circuits, and whole regions go dark. The August 2003 Northeast blackout began with untrimmed trees in Ohio and ultimately cut power to about $50$ million people, showing how one weak link can topple a continent-spanning system. Planners therefore enforce the <strong>N-1 criterion</strong>: the grid must survive the sudden loss of any single line, generator, or transformer without further outages.",
+        "The emerging <strong>smart grid</strong> watches itself with phasor measurement units (PMUs) that report voltage angle $30$ to $60$ times per second, revealing oscillations invisible to older meters. Automated switches reroute power around faults, demand response pays customers to shift load off peak, and grid-scale batteries plus HVDC links shuttle energy across time and distance. Transformers remain at the center of all of it, quietly trading voltage for current at every boundary of the network."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Fault current from system impedance",
+        "tex": "$$I_f=\\frac{V_{ph}}{Z_{th}},\\qquad S_{sc}=\\sqrt{3}\\,V_L I_f$$",
+        "note": "$I_f$ is the short-circuit current per phase, $V_{ph}$ the pre-fault phase voltage, $Z_{th}$ the Thevenin impedance seen from the fault, $V_L$ line voltage, and $S_{sc}$ the short-circuit MVA level."
+      },
+      "figure": { "caption": "A faulted feeder: the relay senses 15.9 kA through a current transformer and trips the breaker while a PMU streams phasor data." },
+      "example": {
+        "title": "Substation fault level",
+        "problem": "A $13.8\\,\\text{kV}$ substation bus sees a Thevenin impedance of $Z_{th} = 0.50\\,\\Omega$ per phase during a bolted three-phase fault. Estimate the fault current per phase and the short-circuit MVA.",
+        "steps": [
+          "Phase voltage: $V_{ph} = V_L/\\sqrt{3} = 13800/1.732 = 7968\\,\\text{V}$.",
+          "Fault current: $I_f = V_{ph}/Z_{th} = 7968/0.50 = 15\\,935\\,\\text{A}$.",
+          "Short-circuit MVA: $S_{sc} = \\sqrt{3} V_L I_f = 1.732 \\times 13.8\\,\\text{kV} \\times 15.94\\,\\text{kA} = 381\\,\\text{MVA}$."
+        ],
+        "result": "$I_f = 15.9\\,\\text{kA}$ per phase, $S_{sc} = 381\\,\\text{MVA}$."
+      },
+      "checks": [
+        { "question": "A fault sees $V_{ph} = 7968\\,\\text{V}$ and $Z_{th} = 2.0\\,\\Omega$. What is the fault current in amps?", "answer": 3984, "placeholder": "Enter a number" },
+        { "question": "Which device opens to isolate a faulted section: a breaker or a busbar?", "answer": ["breaker", "circuit breaker"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "econ",
+        "title": "Mini Experiment: peak demand growth",
+        "description": "Raise peak demand and its growth rate to see why planners add capacity years ahead of need.",
+        "config": { "mode": "growth" },
+        "sliders": [
+          { "key": "demand", "label": "Peak demand", "min": 0, "max": 100, "step": 1, "value": 50, "unit": "%" },
+          { "key": "rate", "label": "Growth rate", "min": 0, "max": 10, "step": 0.1, "value": 2, "unit": "%" }
+        ]
+      }
+    }
+  ]
+}

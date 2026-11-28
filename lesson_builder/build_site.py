@@ -128,7 +128,7 @@ def header(current, mobile_keep="lessons"):
     links = [
         ("home", "Home", "about.html"),
         ("lessons", "Lessons", "lessons.html"),
-        ("workspace", "Workspace", "8.0.html"),
+        ("workspace", "Workspace", "8.1.html"),
     ]
     parts = []
     for key, label, href in links:
@@ -138,7 +138,7 @@ def header(current, mobile_keep="lessons"):
     return (
         '<header class="site-header"><div class="header-inner">%s'
         '<nav class="header-nav" aria-label="Primary">%s</nav>'
-        '<span class="version-pill">v8.0</span>'
+        '<span class="version-pill">v8.1</span>'
         '<button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">'
         "%s%s</button></div></header>"
     ) % (brand(), "".join(parts), HEADER_ICON_SUN, HEADER_ICON_MOON)
@@ -158,7 +158,7 @@ def footer(lesson_count):
         '<a href="lessons.html?subject=Mathematics">Mathematics</a></div>'
         '<div class="footer-col"><b>Product</b>'
         '<a href="about.html">Home</a>'
-        '<a href="8.0.html">Workspace 8.0</a>'
+        '<a href="8.1.html">Workspace 8.1</a>'
         '<a href="about.html#versions">What&rsquo;s new</a></div>'
         '<div class="footer-col"><b>Principles</b>'
         '<a href="about.html#inside">How lessons work</a>'
@@ -167,7 +167,7 @@ def footer(lesson_count):
         "</div></div>"
         '<div class="footer-bottom">'
         "<span>&copy; 2026 Anthocyan AI</span>"
-        "<span>%s Made for curious minds &middot; v8.0</span>"
+        "<span>%s Made for curious minds &middot; v8.1</span>"
         "</div></footer>"
     ) % (brand(), lesson_count, icon("logo"))
 
@@ -312,7 +312,7 @@ def build_home(catalog, st):
     hero = (
         '<section class="hero home-hero"><div class="hero-inner">'
         '<div class="home-hero-copy">'
-        '<div class="hero-badges"><span class="badge subject">Version 8.0</span>'
+        '<div class="hero-badges"><span class="badge subject">Version 8.1</span>'
         '<span class="badge category">%d lessons</span>'
         '<span class="badge interactive">Runs offline</span></div>'
         '<h1 class="hero-title"><span class="hero-lead">Anthocyan AI</span>'
@@ -322,7 +322,7 @@ def build_home(catalog, st):
         "the mechanism, not memorise the result.</p>"
         '<div class="hero-actions">'
         '<a class="btn btn-primary" href="lessons.html">%s Explore the library</a>'
-        '<a class="btn btn-ghost" href="8.0.html">%s Open the workspace</a>'
+        '<a class="btn btn-ghost" href="8.1.html">%s Open the workspace</a>'
         "</div>"
         '<div class="home-project-stats">%s</div>'
         "</div>%s</div></section>"
@@ -341,13 +341,13 @@ def build_home(catalog, st):
         "<h3>Simulations that answer back</h3>"
         "<p>Move a slider and the physics changes in front of you: trajectories bend, orbits shift, "
         "currents settle. Four live labs in every lesson, drawn on canvas at your screen&rsquo;s resolution.</p>"
-        '<div class="feature-foot"><span class="feature-tag">4 sims / lesson</span>'
+        '<div class="feature-foot"><span class="feature-tag">4&ndash;5 sims / lesson</span>'
         '<span class="feature-tag">pause &amp; reset</span><span class="feature-tag">no plugins</span></div></article>'
         '<article class="feature-card"><div class="feature-icon">%s</div>'
         "<h3>Worked examples, then your turn</h3>"
         "<p>Every concept is followed by a fully solved example and two checks &mdash; one numeric, "
         "one conceptual. If you are stuck, the hint appears after a real attempt, not before.</p>"
-        '<div class="feature-foot"><span class="feature-tag">6 chapters</span>'
+        '<div class="feature-foot"><span class="feature-tag">6&ndash;8 chapters</span>'
         '<span class="feature-tag">12 checks</span><span class="feature-tag">MathJax typesetting</span></div></article>'
         '<article class="feature-card"><div class="feature-icon">%s</div>'
         "<h3>Practice that remembers</h3>"
@@ -387,9 +387,9 @@ def build_home(catalog, st):
         "<div><b>Plan a topic</b><span>Build a study sequence across the library and keep it beside your notes.</span></div></div>"
         "</div>"
         '<div class="workspace-note">%s<span><strong>Local AI models are coming soon.</strong> '
-        "They are not wired into v8.0 yet, so the local-model controls stay clearly marked as unavailable. "
+        "Local models now run privately in your browser after a one-time download; pick from 41 verified models in Settings. "
         "Cloud AI in the workspace is optional and uses a key you add.</span></div>"
-        '<div class="hero-actions"><a class="btn btn-primary" href="8.0.html">Open workspace 8.0 %s</a></div>'
+        '<div class="hero-actions"><a class="btn btn-primary" href="8.1.html">Open workspace 8.1 %s</a></div>'
         "</div>"
         '<div class="workspace-window" aria-label="Preview of the Anthocyan workspace">'
         '<div class="workspace-window-top"><span class="visual-dot"></span><span class="visual-dot"></span>'
@@ -414,9 +414,13 @@ def build_home(catalog, st):
     )
 
     timeline_items = [
+        ("8.1", "November 2026", "Three hundred lessons and a full AI shelf",
+         "One hundred eighty-six more lessons across all STEM and humanities subjects, longer lessons "
+         "with review questions, eleven cloud providers, forty-one verified local models, sixty-five "
+         "offline chat tools, a rewritten humanizer, and a ten-game arcade.", True),
         ("8.0", "November 2026", "A rebuilt library and a cleaner workspace",
          "One hundred new lessons, a unified light/dark design system, working simulations and quizzes, "
-         "and version 8.0 of the workspace. Local AI is explicitly marked as in development.", True),
+         "and version 8.0 of the workspace. Local AI is explicitly marked as in development.", False),
         ("7.1", "2026", "Local model experiments",
          "Added experimental local-model selectors and the first lesson-library prototype. The local "
          "runtime was unreliable, so those controls are retired in 8.0.", False),
@@ -435,9 +439,9 @@ def build_home(catalog, st):
         '<section class="site-section" id="versions">'
         '<div class="site-section-head"><div>'
         '<div class="site-kicker">%s Version history</div>'
-        "<h2>What changed in 8.0 &mdash; and what is still being built.</h2>"
-        "<p>The honest version: the library, the simulations and the design are finished. Local AI is not. "
-        "That distinction is visible throughout the product rather than buried in a release note.</p>"
+        "<h2>What changed in 8.1 &mdash; the library triples and AI arrives.</h2>"
+        "<p>Three hundred lessons, eleven cloud providers, forty-one local models that run in your "
+        "browser, and dozens of offline tools. Older entries below preserve what each version added.</p>"
         "</div></div>"
         '<div class="timeline">%s</div>'
         "</section>"
@@ -449,7 +453,7 @@ def build_home(catalog, st):
         "<p>Start with a simulation, follow the worked example, then test yourself. No account, no setup, "
         "no waiting for a model to download.</p></div>"
         '<div class="cta-actions"><a class="btn btn-primary" href="lessons.html">%s Open the library</a>'
-        '<a class="btn btn-ghost" href="8.0.html">%s Workspace 8.0</a></div>'
+        '<a class="btn btn-ghost" href="8.1.html">%s Workspace 8.1</a></div>'
         "</div></section>"
     ) % (icon("grid"), icon("play"))
 
@@ -506,7 +510,7 @@ def build_library(catalog, st):
         "<h1 class=\"hero-title\"><span class=\"hero-lead\">The library</span>"
         '<span class="hero-main">%d lessons. One place to get curious.</span></h1>'
         "<p class=\"hero-sub\">Physics and mathematics, written as interactive chapters. Every lesson "
-        "includes six chapters, four live simulations, worked examples and a twenty-five question check. "
+        "includes six or more chapters, four or more live simulations, worked examples and a final check with review questions. "
         "Filter by subject, search the catalogue, or start with whatever you are stuck on.</p>"
         '<div class="library-stats">'
         '<span class="library-stat"><b>%d</b> physics</span>'

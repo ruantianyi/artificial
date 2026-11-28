@@ -1,0 +1,293 @@
+{
+  "slug": "quantitative_analysis",
+  "title": "Quantitative Analysis Lab",
+  "subtitle": "Master significant figures, error analysis, gravimetry, titrations, calibration curves, and quality control while weighing, titrating, and validating like a professional analytical chemist.",
+  "heroLead": "The Chemistry of",
+  "overview": "From honest significant figures to validated methods, this lesson teaches the full quantitative workflow: classifying errors, summarizing replicates with statistics, determining chloride by gravimetry, standardizing titrants, building Beer's-law calibration curves, and proving results with blanks, spikes, and control charts.",
+  "sim": {
+    "type": "chem",
+    "title": "Titration Bench: Finding the Equivalence Point",
+    "description": "Change the titrant concentration, analyte volume, and temperature, then watch the titration curve and end point respond.",
+    "config": { "mode": "titration" },
+    "sliders": [
+      { "key": "concentration", "label": "Titrant conc.", "min": 0.01, "max": 1, "step": 0.01, "value": 0.1, "unit": "M" },
+      { "key": "volume", "label": "Analyte volume", "min": 10, "max": 50, "step": 1, "value": 25, "unit": "mL" },
+      { "key": "temperature", "label": "Temperature", "min": 0, "max": 100, "step": 1, "value": 25, "unit": "C" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Significant Figures: Reporting Only What You Measured",
+      "paragraphs": [
+        "Every measurement carries a limit set by the instrument that made it. A buret marked every 0.1 mL can be read to about 0.02 mL by interpolation, but reporting 24.853 mL claims a precision the glassware cannot deliver. <strong>Significant figures</strong> are the digits that carry real information, including the first uncertain digit. Recording extra digits is not harmless precision; it misleads everyone who uses the number downstream.",
+        "The counting rules follow from how numbers are written. All nonzero digits count, interior zeros count, and trailing zeros count only when a decimal point is shown, so 0.004050 has four significant figures while 4050 without a decimal point is ambiguous. Exact numbers, such as a counted number of drops or a defined conversion factor, have effectively infinite figures and never limit a result. Scientific notation removes ambiguity: $4.050 \\times 10^3$ clearly carries four figures.",
+        "Arithmetic propagates precision through two rules. For multiplication and division, the result carries the same count of significant figures as the least-precise input. For addition and subtraction, the result is limited by decimal places, not counts, because uncertainty adds in absolute terms. Always keep one or two guard digits through intermediate steps and round only the final answer, since rounding early lets bias creep into gravimetric and titrimetric results."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Reporting a result with uncertainty",
+        "tex": "$$x = \\bar{x} \\pm u,\\qquad u_{rel} = u/x$$",
+        "note": "$\\bar{x}$ is the best estimate (often the mean), $u$ is the absolute standard uncertainty sharing the decimal place of the last reported digit, and $u_{rel}$ is the relative uncertainty used to compare precision across magnitudes."
+      },
+      "figure": { "caption": "A buret scale showing how a reading of 24.85 mL carries four significant figures, with the certain digits 24.8 on the scale marks and the final digit 5 estimated between marks." },
+      "example": {
+        "title": "Density limited by the volume",
+        "problem": "A metal sample weighs $12.45\\,\\text{g}$ on a centigram balance, and its volume by water displacement is $3.2\\,\\text{mL}$. Calculate the density with the correct number of significant figures.",
+        "steps": [
+          "Write the quotient: $d = 12.45\\,\\text{g} / 3.2\\,\\text{mL}$.",
+          "Count precision: 12.45 has four figures but 3.2 has only two, so the answer keeps two.",
+          "Divide with guard digits: $12.45 / 3.2 = 3.890625$.",
+          "Round to two figures: $3.9\\,\\text{g/mL}$."
+        ],
+        "result": "$d = 3.9\\,\\text{g/mL}$ (two significant figures)."
+      },
+      "checks": [
+        { "question": "How many significant figures are in the measurement 0.004050 m?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "For a product the figure count follows the weakest input, but one operation instead follows decimal places. Is it addition or multiplication?", "answer": ["addition"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Accuracy, Precision, and the Two Families of Error",
+      "paragraphs": [
+        "Accuracy and precision describe different qualities of a measurement. <strong>Accuracy</strong> is closeness to the true value, while <strong>precision</strong> is closeness of replicates to each other. A set of titers clustered at 24.60 mL when the true equivalence volume is 25.00 mL is precise but inaccurate. Good quantitative analysis needs both: tight replicates centered on the truth.",
+        "<strong>Random error</strong> scatters results symmetrically around the mean and comes from unpredictable fluctuations: meniscus reading, electrical noise, or drop-size variation. It limits precision but averages toward zero over many replicates. <strong>Systematic error</strong> shifts every result in one direction: an uncalibrated balance, a miscalibrated pipet, or a blank that is never subtracted. It destroys accuracy, survives averaging, and must be removed by calibration and blanks.",
+        "Every determination should name and attack both error families. Replicates, reported as mean plus or minus standard deviation, quantify random error. Blanks correct constant bias, calibration against standards corrects proportional bias, and certified reference materials expose hidden offsets. A result quoted without any uncertainty statement tells the reader nothing about either error family and should never leave an analytical laboratory."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Relative error against the true value",
+        "tex": "$$E_{rel} = \\frac{x - x_{true}}{x_{true}} \\times 100\\%$$",
+        "note": "$x$ is the measured value (or mean of replicates) and $x_{true}$ the accepted true value; the sign shows whether the result runs high (+) or low (-)."
+      },
+      "figure": { "caption": "Four target diagrams contrasting accurate versus inaccurate and precise versus imprecise replicate clusters, with the bullseye marking the true value in each case." },
+      "example": {
+        "title": "Precise titers running low",
+        "problem": "The true equivalence volume of a titration is $25.00\\,\\text{mL}$. Five replicate titers average $24.86\\,\\text{mL}$ with a standard deviation of $0.03\\,\\text{mL}$. Compute the percent relative error and diagnose the error type.",
+        "steps": [
+          "Bias of the mean: $24.86 - 25.00 = -0.14\\,\\text{mL}$.",
+          "Divide by the true value: $-0.14 / 25.00 = -0.0056$.",
+          "Convert to percent: $-0.0056 \\times 100\\% = -0.56\\%$.",
+          "The spread is tiny but the mean sits low, so random error is small and a systematic bias is likely."
+        ],
+        "result": "$E_{rel} = -0.56\\%$: precise replicates running low, pointing to systematic error."
+      },
+      "checks": [
+        { "question": "A balance reads 1.0245 g for a certified 1.0000 g mass. What is the percent relative error?", "answer": 2.45, "placeholder": "Enter a number" },
+        { "question": "Which error type survives averaging over many replicates: random or systematic?", "answer": ["systematic"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: bias versus scatter",
+        "description": "Change the titrant concentration and analyte volume to see how a biased setting shifts every end point while random scatter stays behind.",
+        "config": { "mode": "titration" },
+        "sliders": [
+          { "key": "concentration", "label": "Titrant conc.", "min": 0.01, "max": 1, "step": 0.01, "value": 0.1, "unit": "M" },
+          { "key": "volume", "label": "Analyte volume", "min": 10, "max": 50, "step": 1, "value": 25, "unit": "mL" }
+        ]
+      }
+    },
+    {
+      "title": "Statistics of Replicates: Mean, Spread, and Confidence",
+      "paragraphs": [
+        "Replicate measurements turn random error into a number. The sample mean $\\bar{x}$ estimates the true value, and the sample standard deviation $s$ measures the scatter of single results around it. The $n - 1$ denominator, called the degrees of freedom, corrects for using the data's own mean and gives an unbiased estimate of the population spread. Reporting $24.86 \\pm 0.03\\,\\text{mL}$ with $n = 5$ says far more than any single titer could.",
+        "The uncertainty of the mean itself shrinks as replicates accumulate. The <strong>standard error</strong>, $s/\\sqrt{n}$, falls with the square root of the count, so quadrupling the replicates halves the uncertainty of the average. A 95 percent confidence interval, $\\bar{x} \\pm t s/\\sqrt{n}$ with Student $t$ for $n - 1$ degrees of freedom, marks the range expected to contain the true mean in 95 of 100 such experiments. Small data sets pay a steep $t$ penalty.",
+        "Statistics also referee suspicious data. The Q test compares the gap between a suspect value and its neighbor to the full range, flagging outliers only when the gap is a large fraction of the spread. Never discard a point by gut feeling: apply the test at a stated confidence level, report the decision, and keep the original record. Honest data handling keeps every measurement traceable, which is exactly what auditors and reviewers check first."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Sample spread and confidence interval",
+        "tex": "$$s = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n-1}},\\qquad CI = \\bar{x} \\pm \\frac{t s}{\\sqrt{n}}$$",
+        "note": "$x_i$ are the $n$ replicates, $\\bar{x}$ their mean, $s$ the sample standard deviation, and $t$ the two-sided Student factor for $n-1$ degrees of freedom at the chosen confidence."
+      },
+      "figure": { "caption": "A normal distribution of replicate titers with the mean at 24.86 mL, one-standard-deviation bands, and the narrower 95 percent confidence interval of the mean marked." },
+      "example": {
+        "title": "Mean and spread of five titers",
+        "problem": "Five replicate titers read 24.84, 24.88, 24.85, 24.87, and $24.86\\,\\text{mL}$. Compute the mean, the sample standard deviation, and the 95 percent confidence interval using $t = 2.776$.",
+        "steps": [
+          "Mean: $(24.84 + 24.88 + 24.85 + 24.87 + 24.86)/5 = 124.30/5 = 24.86\\,\\text{mL}$.",
+          "Squared deviations: $0.0004 + 0.0004 + 0.0001 + 0.0001 + 0 = 0.0010$.",
+          "Divide by $n - 1 = 4$ and take the root: $s = \\sqrt{0.00025} = 0.0158\\,\\text{mL}$.",
+          "Half-width: $2.776 \\times 0.0158/\\sqrt{5} = 0.0196 \\approx 0.02\\,\\text{mL}$."
+        ],
+        "result": "$\\bar{x} = 24.86\\,\\text{mL}$, $s = 0.016\\,\\text{mL}$, 95 percent CI $24.86 \\pm 0.02\\,\\text{mL}$."
+      },
+      "checks": [
+        { "question": "Four masses read 10.02, 10.04, 10.03, and 10.03 g. What is the mean in g?", "answer": 10.03, "placeholder": "Enter a number" },
+        { "question": "The quantity s divided by the square root of n has a short name. Is it the standard error or the standard blank?", "answer": ["standard error", "standarderror"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Gravimetric Analysis: Weighing the Answer",
+      "paragraphs": [
+        "<strong>Gravimetry</strong> determines an analyte by converting it quantitatively into a pure, weighable solid. Chloride becomes silver chloride, sulfate becomes barium sulfate, and water leaves a hydrate in a drying oven. Because the analytical balance reads to 0.1 mg, gravimetry can reach relative uncertainties near 0.1 percent, which is why it remains a referee method for standardizing other techniques. The price is patience: precipitation, digestion, filtration, washing, and drying to constant mass take hours.",
+        "Success depends on precipitate purity. <strong>Digestion</strong>, warming the slurry in contact with the mother liquor, grows large filterable crystals and expels trapped impurities, while careful washing removes clinging liquor without dissolving product. Every precipitate has a correct finishing temperature: AgCl dries near 130 C, while others must ignite to a stable oxide. Weighing to constant mass, with cooling in a desiccator between weighings, proves volatile residues are gone.",
+        "The calculation uses a <strong>gravimetric factor</strong> that converts grams of precipitate to grams of analyte from the balanced stoichiometry. Multiplying the precipitate mass by this factor gives the analyte mass, which divided by the sample mass yields a percentage. Hygroscopic samples must be dried before weighing, or the denominator inflates and every result runs low. Blank corrections are small here but still required at trace levels."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Gravimetric factor and analyte percentage",
+        "tex": "$$GF = \\frac{a\\,M_{analyte}}{b\\,M_{ppt}},\\qquad \\%A = \\frac{m_{ppt}\\,GF}{m_{sample}} \\times 100\\%$$",
+        "note": "$a$ and $b$ are the stoichiometric coefficients of analyte and precipitate, $M$ their molar masses, $m_{ppt}$ the dried precipitate mass, and $m_{sample}$ the original sample mass."
+      },
+      "figure": { "caption": "Gravimetric workflow for chloride: sample, silver chloride precipitation, digestion, filtration, drying to constant mass, and the factor calculation ending at 35.85 percent Cl." },
+      "example": {
+        "title": "Chloride as silver chloride",
+        "problem": "A $0.5000\\,\\text{g}$ sample yields $0.7246\\,\\text{g}$ of dried AgCl. With $M_{AgCl} = 143.32\\,\\text{g/mol}$ and $M_{Cl} = 35.45\\,\\text{g/mol}$, find the mass percent of chloride.",
+        "steps": [
+          "Gravimetric factor: $GF = 35.45/143.32 = 0.24737$.",
+          "Chloride mass: $0.7246 \\times 0.24737 = 0.17924\\,\\text{g}$.",
+          "Divide by the sample: $0.17924/0.5000 = 0.35849$.",
+          "Convert to percent: $0.35849 \\times 100\\% = 35.85\\%$."
+        ],
+        "result": "$\\%Cl = 35.85\\%$."
+      },
+      "checks": [
+        { "question": "A 0.4000 g sample yields 0.5000 g of precipitate with GF = 0.2000. What is the analyte percentage?", "answer": 25, "placeholder": "Enter a number" },
+        { "question": "Warming the slurry so crystals grow large and pure has a one-word name. Is it digestion or ignition?", "answer": ["digestion"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: digestion temperature versus precipitation rate",
+        "description": "Raise the digestion temperature and slow the precipitation rate to see crystal quality improve as the reaction calms down.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "temperature", "label": "Temperature", "min": 0, "max": 100, "step": 1, "value": 60, "unit": "C" },
+          { "key": "rate", "label": "Addition rate", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "mL/min" }
+        ]
+      }
+    },
+    {
+      "title": "Titrimetry and Standardization",
+      "paragraphs": [
+        "<strong>Titrimetry</strong> finds the analyte amount from the volume of a standard solution needed to complete a reaction. The <strong>equivalence point</strong> is the stoichiometric instant; the <strong>end point</strong> is what the analyst sees, whether an indicator color change or a pH inflection. A sharp, rapid, single-stoichiometry reaction with an observable end point makes a good titration. Acid-base, redox, complexometric, and precipitation titrations all follow the same volumetric logic.",
+        "Few reagents are <strong>primary standards</strong>: pure, stable, and weighable enough to make a solution of known concentration directly. Potassium hydrogen phthalate (KHP) for bases, dried sodium carbonate for acids, and pure metals for EDTA are classic examples. Everything else must be <strong>standardized</strong> by titration against a primary standard to fix its true concentration. Standard solutions drift as they absorb CO2 or water, so restandardization on schedule is mandatory.",
+        "The titration calculation chains three links: standard concentration times titrant volume gives moles delivered, stoichiometry converts to moles of analyte, and the sample size converts to concentration or percentage. Buret readings carry about 0.02 mL uncertainty each, so a 25 mL titration starts near 0.1 percent relative precision. Overshooting the end point wastes that precision entirely, which is why the last milliliters go drop by drop with swirling."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Standardizing a titrant against a primary standard",
+        "tex": "$$M_{std} = \\frac{m_{prim}}{M_{prim}\\,V_{eq}}$$",
+        "note": "$m_{prim}$ is the primary-standard mass, $M_{prim}$ its molar mass, and $V_{eq}$ the titrant volume at the end point in liters; delivered moles equal weighed moles for 1:1 stoichiometry."
+      },
+      "figure": { "caption": "A strong acid-strong base titration curve of pH versus titrant volume with the steep rise centered on the equivalence point at 25.00 mL and pH 7.00." },
+      "example": {
+        "title": "Standardizing NaOH with KHP",
+        "problem": "A $0.5112\\,\\text{g}$ sample of KHP ($M = 204.22\\,\\text{g/mol}$) is titrated with NaOH, reaching the phenolphthalein end point at $24.85\\,\\text{mL}$. The reaction is 1:1. Find the NaOH molarity.",
+        "steps": [
+          "Moles of KHP: $0.5112/204.22 = 0.0025032\\,\\text{mol}$.",
+          "The 1:1 reaction delivers the same moles of NaOH at the end point.",
+          "Convert the volume: $24.85\\,\\text{mL} = 0.02485\\,\\text{L}$.",
+          "Molarity: $0.0025032/0.02485 = 0.1007\\,\\text{M}$."
+        ],
+        "result": "$M_{NaOH} = 0.1007\\,\\text{M}$."
+      },
+      "checks": [
+        { "question": "25.00 mL of 0.1000 M HCl is titrated with 0.1000 M NaOH in a 1:1 reaction. What volume in mL reaches equivalence?", "answer": 25, "placeholder": "Enter a number" },
+        { "question": "A weighed, stable, high-purity reagent used to fix a titrant concentration is called a primary what?", "answer": ["standard"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Calibration Curves and Beer's Law",
+      "paragraphs": [
+        "Instrumental methods rarely read concentration directly; they read a signal proportional to it. A <strong>calibration curve</strong> maps that relationship by measuring standards of known concentration and fitting a line, $y = mc + b$, through the points, then reading unknowns by inverting the fit. The curve must bracket every sample: extrapolating beyond the highest standard assumes linearity the data never demonstrated, and auditors reject it.",
+        "In absorption spectrophotometry the signal obeys <strong>Beer's law</strong>: absorbance equals molar absorptivity times path length times concentration, $A = \\epsilon b c$. The law holds for dilute solutions lit by monochromatic light with no chemical change in the absorber. Stray light, concentrations above about $A = 1.5$, and equilibria that shift the absorbing species all bend the line. A correlation coefficient near 1.000 is necessary but never sufficient; residuals must scatter randomly.",
+        "Good calibration practice protects the whole result. Prepare standards by serial dilution from one stock, include a reagent blank so the intercept absorbs background signal, and re-run a mid-range check standard with every batch. If the check drifts beyond control limits, recalibrate before reporting samples. The curve is part of the measurement, not decoration, and it belongs in the permanent record with slope, intercept, and fit statistics."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Beer's law of absorption",
+        "tex": "$$A = \\epsilon\\, b\\, c$$",
+        "note": "$A$ is the unitless absorbance ($A = -\\log T$), $\\epsilon$ the molar absorptivity, $b$ the path length in cm, and $c$ the concentration; the calibration slope equals $\\epsilon b$."
+      },
+      "figure": { "caption": "A Beer's-law calibration curve with standard points and a fitted line, where an unknown absorbance of 0.546 projects down to 4.91 mg per L on the concentration axis." },
+      "example": {
+        "title": "Iron by visible spectrophotometry",
+        "problem": "Iron standards from 1 to $8\\,\\text{mg/L}$ give the fitted line $A = 0.1105\\,c + 0.004$ with $c$ in mg/L. An unknown sample reads $A = 0.546$. Find its concentration.",
+        "steps": [
+          "Start from the fitted line: $0.546 = 0.1105\\,c + 0.004$.",
+          "Subtract the blank intercept: $0.546 - 0.004 = 0.542$.",
+          "Divide by the slope: $0.542/0.1105 = 4.905\\,\\text{mg/L}$.",
+          "Confirm bracketing: 4.91 lies inside the 1 to 8 mg/L standard range."
+        ],
+        "result": "$c = 4.91\\,\\text{mg/L}$."
+      },
+      "checks": [
+        { "question": "A solution has molar absorptivity 5000 L/mol/cm, path length 1.00 cm, and concentration 2.00e-4 M. What is the absorbance?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Reading a sample beyond the highest standard has a forbidden name. Is it interpolation or extrapolation?", "answer": ["extrapolation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: color development kinetics",
+        "description": "Change the reaction rate and temperature to see how fast the colored complex develops toward its full Beer's-law absorbance.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "rate", "label": "Reaction rate", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "1/min" },
+          { "key": "temperature", "label": "Temperature", "min": 0, "max": 100, "step": 1, "value": 25, "unit": "C" }
+        ]
+      }
+    },
+    {
+      "title": "Quality Control: Blanks, Spikes, Limits, and Charts",
+      "paragraphs": [
+        "<strong>Quality control</strong> proves a reported number is trustworthy. A <strong>method blank</strong> travels the full procedure with no sample and reveals contamination or reagent background. A <strong>spiked sample</strong> adds a known amount of analyte to check recovery: near 100 percent recovery means the matrix neither suppresses nor enhances the signal. Duplicates bound precision, certified reference materials anchor accuracy, and together they form the batch QC set every accredited laboratory runs.",
+        "Detection and quantitation limits define the bottom of the working range. The <strong>limit of detection</strong>, $LOD = 3 s_{blank}/m$, is the concentration giving a signal three blank standard deviations above background: detectable but not precisely measurable. The <strong>limit of quantitation</strong>, $LOQ = 10 s_{blank}/m$, is where numbers become reportable. Results between LOD and LOQ are flagged as estimated; results below LOD are reported as not detected, never as zero.",
+        "<strong>Control charts</strong> watch a process over time. Each batch plots its check-standard recovery or blank signal against warning limits at plus or minus two standard deviations and action limits at three. A point beyond the action limits, or a run of seven points on one side of the center line, stops reporting until the cause is found. This statistical discipline, borrowed from manufacturing, is what separates a validated method from an occasional experiment."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Detection and quantitation limits",
+        "tex": "$$LOD = \\frac{3\\,s_{blank}}{m},\\qquad LOQ = \\frac{10\\,s_{blank}}{m}$$",
+        "note": "$s_{blank}$ is the standard deviation of replicate blank signals and $m$ the calibration slope in signal per concentration unit, so both limits carry concentration units."
+      },
+      "figure": { "caption": "A quality-control chart of batch check recoveries with center, warning, and action limits, showing an in-control run of points and one point breaching the upper action limit." },
+      "example": {
+        "title": "Detection limit of the iron method",
+        "problem": "Ten reagent blanks give a standard deviation of $0.003\\,\\text{AU}$, and the iron calibration slope is $0.1105\\,\\text{AU per mg/L}$. Compute the LOD and LOQ.",
+        "steps": [
+          "LOD numerator: $3 \\times 0.003 = 0.009\\,\\text{AU}$.",
+          "Divide by the slope: $0.009/0.1105 = 0.0814\\,\\text{mg/L}$.",
+          "LOQ numerator: $10 \\times 0.003 = 0.030\\,\\text{AU}$.",
+          "Divide by the slope: $0.030/0.1105 = 0.271\\,\\text{mg/L}$."
+        ],
+        "result": "$LOD = 0.081\\,\\text{mg/L}$, $LOQ = 0.27\\,\\text{mg/L}$."
+      },
+      "checks": [
+        { "question": "A blank standard deviation of 0.006 AU and a slope of 0.200 AU per mg/L give what LOD in mg/L?", "answer": 0.09, "placeholder": "Enter a number" },
+        { "question": "A sample fortified with a known addition to test recovery is called a spike, a blank, or a duplicate?", "answer": ["spike", "spiked sample", "matrix spike"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Method Validation and the Complete Analytical Workflow",
+      "paragraphs": [
+        "A <strong>validated method</strong> states exactly what it can do, backed by data. Validation parameters include selectivity against interferences, working range, linearity, accuracy by spike recovery or reference materials, precision as repeatability and reproducibility, detection limits, and <strong>robustness</strong> to small deliberate changes. Regulatory methods add formal acceptance criteria for each. Validation is the bridge between it worked once and it works every batch, in any trained hands.",
+        "Every analysis follows the same workflow: define the question, sample representatively, preserve and prepare, separate interferences if needed, measure with calibrated instruments, calculate with documented equations, and report with uncertainty. Sampling often dominates the error budget: a perfect titration of a nonrepresentative grab sample answers the wrong question precisely. Chain of custody, bound notebooks, and versioned procedures keep the whole path auditable years later.",
+        "The final report combines the result with its <strong>uncertainty budget</strong>. Individual standard uncertainties from weighing, glassware tolerances, calibration, and repeatability combine by root-sum-of-squares into one combined standard uncertainty, usually expanded by a coverage factor $k = 2$ for about 95 percent confidence. A complete statement reads $35.85 \\pm 0.08\\%$ with $k = 2$: value, uncertainty, and coverage together. Anything less leaves the reader guessing what the digits mean."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Combining relative uncertainties",
+        "tex": "$$\\frac{u_c}{c} = \\sqrt{\\sum_i \\left(\\frac{u_i}{x_i}\\right)^2}$$",
+        "note": "For results computed by multiplication and division, $u_i/x_i$ are the relative standard uncertainties of the inputs and $u_c/c$ the combined relative standard uncertainty of the result $c$."
+      },
+      "figure": { "caption": "The analytical workflow chain from sampling to reporting beside an uncertainty budget bar chart ranking weighing, glassware, calibration, and repeatability contributions." },
+      "example": {
+        "title": "Uncertainty budget for the chloride result",
+        "problem": "The chloride result $35.85\\%$ came from $m_{ppt} = 0.7246\\,\\text{g}$ ($u = 0.0002\\,\\text{g}$) and $m_{sample} = 0.5000\\,\\text{g}$ ($u = 0.0002\\,\\text{g}$), with a repeatability term of $0.001$ relative. Find the combined standard uncertainty and the $k = 2$ expanded uncertainty.",
+        "steps": [
+          "Relative terms: $0.0002/0.7246 = 0.000276$ and $0.0002/0.5000 = 0.000400$.",
+          "Add the repeatability term in quadrature: $u_c/c = \\sqrt{0.000276^2 + 0.000400^2 + 0.001^2} = 0.00111$.",
+          "Absolute standard uncertainty: $35.85 \\times 0.00111 = 0.040\\%$ units.",
+          "Expand with $k = 2$: $2 \\times 0.040 = 0.080\\%$ units."
+        ],
+        "result": "$35.85 \\pm 0.08\\%$ ($k = 2$, about 95 percent confidence)."
+      },
+      "checks": [
+        { "question": "Two relative uncertainties of 0.3 percent and 0.4 percent combine for a product. What is the combined relative uncertainty in percent?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "A coverage factor of k = 2 gives roughly what confidence: 50, 68, or 95 percent?", "answer": ["95", "95 percent"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: final validation titration",
+        "description": "Vary the titrant strength and sample size for a last validation run and confirm the reported concentration holds steady.",
+        "config": { "mode": "titration" },
+        "sliders": [
+          { "key": "concentration", "label": "Titrant conc.", "min": 0.01, "max": 1, "step": 0.01, "value": 0.1, "unit": "M" },
+          { "key": "volume", "label": "Analyte volume", "min": 10, "max": 50, "step": 1, "value": 25, "unit": "mL" }
+        ]
+      }
+    }
+  ]
+}
+

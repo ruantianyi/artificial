@@ -1,0 +1,284 @@
+{
+  "slug": "multiple_integrals",
+  "title": "Double and Triple Integrals",
+  "subtitle": "Master iterated integrals, polar and spherical coordinates, and center-of-mass calculations for regions and solids step by step.",
+  "heroLead": "The Calculus of",
+  "overview": "Accumulate quantities over two- and three-dimensional regions with iterated integrals. Learn Fubini's theorem, area and volume integrals, polar coordinates, triple integrals, cylindrical and spherical changes of variables, and center-of-mass formulas, all with worked examples and interactive simulators.",
+  "sim": {
+    "type": "graph",
+    "title": "Volume Explorer: Rectangles and Riemann Sums",
+    "description": "Adjust the region limits and height coefficient to see how the footprint and estimated volume change.",
+    "config": { "mode": "integral" },
+    "sliders": [
+      { "key": "a", "label": "x upper limit", "min": 1, "max": 4, "step": 0.5, "value": 2, "unit": "units" },
+      { "key": "b", "label": "y upper limit", "min": 1, "max": 4, "step": 0.5, "value": 1, "unit": "units" },
+      { "key": "c", "label": "height coefficient", "min": 0.5, "max": 3, "step": 0.5, "value": 1, "unit": "units" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Riemann Sums Over Rectangles",
+      "paragraphs": [
+        "A single integral adds up thin slices to find area under a curve, and a double integral extends that idea to volume under a surface. For a function $z = f(x, y)$ over a rectangle $R = [a, b] \\times [c, d]$, the symbol $\\iint_R f(x, y) \\, dA$ denotes the signed volume between the surface and the $xy$-plane. Positive values of $f$ contribute volume above the plane, while negative values subtract from the total.",
+        "To define the integral we partition $R$ into $m \\times n$ small subrectangles, each with area $\\Delta A = \\Delta x \\, \\Delta y$. Choosing one sample point $(x_{ij}^*, y_{ij}^*)$ in each cell gives boxes of height $f(x_{ij}^*, y_{ij}^*)$ and the <strong>Riemann sum</strong> $\\sum_{i=1}^{m} \\sum_{j=1}^{n} f(x_{ij}^*, y_{ij}^*) \\, \\Delta A$. Common choices are upper-right corners, midpoints, or centers, and each choice approximates the same volume when the cells are small.",
+        "The double integral is the limit of these sums as every cell diagonal shrinks to zero, written $\\iint_R f \\, dA = \\lim_{m,n \\to \\infty} \\sum_i \\sum_j f(x_{ij}^*, y_{ij}^*) \\, \\Delta A$. Every continuous function on a closed rectangle is integrable, so the limit exists for the surfaces in this lesson. Double integrals are linear, split additively over adjacent regions, and preserve inequalities, which lets us bound unknown integrals between simpler ones."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Double integral as a limit",
+        "tex": "$$\\iint_R f(x, y) \\, dA = \\lim_{m,n \\to \\infty} \\sum_{i=1}^{m} \\sum_{j=1}^{n} f(x_{ij}^*, y_{ij}^*) \\, \\Delta A$$",
+        "note": "R is the rectangle [a,b] by [c,d], dA is each cell area dx times dy, and the limit refines all cells to points for continuous f."
+      },
+      "figure": { "caption": "Rectangle R partitioned into a grid of subrectangles with one sample point and box height shown." },
+      "example": {
+        "title": "Midpoint estimate over a rectangle",
+        "problem": "Estimate $\\iint_R (2x + y) \\, dA$ over $R = [0, 2] \\times [0, 1]$ with the midpoint rule using $m = 2$ and $n = 2$.",
+        "steps": [
+          "Each cell has width 1 and height 0.5, so dA = 0.5, with midpoints x = 0.5, 1.5 and y = 0.25, 0.75.",
+          "The four heights are f = 1.25, 1.75, 3.25, 3.75, which sum to 10.0.",
+          "Multiply by the cell area: 10.0 times 0.5 = 5.0, and the exact integral also equals 5."
+        ],
+        "result": "Approximate value $5.0$, matching the exact integral $5$."
+      },
+      "checks": [
+        { "question": "With m = 4 and n = 3 subintervals, how many subrectangles partition R?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "A double integral of a positive function over R measures ___ under the surface.", "answer": ["volume"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Iterated Integrals and Fubini's Theorem",
+      "paragraphs": [
+        "An <strong>iterated integral</strong> evaluates a double integral one variable at a time, holding the other fixed. In $\\int_a^b \\int_c^d f(x, y) \\, dy \\, dx$ we first integrate with respect to $y$, treating $x$ as a constant, and then integrate the resulting function of $x$ from $a$ to $b$. Reading from the inside out keeps the limits matched to the correct differential at every stage.",
+        "<strong>Fubini's theorem</strong> states that for a continuous function on a rectangle, both orders of integration give the same value, so $\\iint_R f \\, dA$ equals either iterated integral. Concretely, integrating first in $x$ and then in $y$ must agree with integrating first in $y$ and then in $x$. This guarantee is what lets us pick whichever order has easier antiderivatives without changing the answer.",
+        "In practice, scan the integrand before choosing an order, since one direction may need integration by parts while the other is immediate. Polynomials and exponentials usually work in either order, but terms like $x \\sin(xy)$ or $ye^{x^2}$ strongly favor one choice. Always double-check that constant limits stay constant and that each inner antiderivative is fully evaluated before the outer integration begins."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fubini's theorem",
+        "tex": "$$\\iint_R f(x,y) \\, dA = \\int_a^b \\int_c^d f(x,y) \\, dy \\, dx = \\int_c^d \\int_a^b f(x,y) \\, dx \\, dy$$",
+        "note": "Both iterated orders agree when f is continuous on the rectangle R = [a,b] by [c,d]."
+      },
+      "figure": { "caption": "Vertical and horizontal slicing of a rectangle showing the dy dx and dx dy iterated orders." },
+      "example": {
+        "title": "Both orders agree",
+        "problem": "Evaluate $\\int_0^2 \\int_0^3 (x + 2y) \\, dy \\, dx$ and confirm the $dx \\, dy$ order gives the same value.",
+        "steps": [
+          "Inner integral in y: $[xy + y^2]$ from 0 to 3 gives 3x + 9.",
+          "Outer integral in x: $[1.5x^2 + 9x]$ from 0 to 2 gives 6 + 18 = 24.",
+          "Reversing the order gives inner $2 + 4y$ and outer $6 + 18 = 24$, confirming Fubini's theorem."
+        ],
+        "result": "Value $24$ in both orders."
+      },
+      "checks": [
+        { "question": "In the example, the inner integral of (x + 2y) in y from 0 to 3 at x = 1 equals ___?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "The theorem that both iterated orders agree is named for ___.", "answer": ["fubini"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: slicing order",
+        "description": "Change the two upper limits to see both iterated orders accumulate the same total.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "x upper limit", "min": 1, "max": 4, "step": 0.5, "value": 2, "unit": "units" },
+          { "key": "b", "label": "y upper limit", "min": 1, "max": 4, "step": 0.5, "value": 3, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Double Integrals over General Regions",
+      "paragraphs": [
+        "Most regions are bounded by curves rather than straight grid lines, so the inner limits become functions instead of constants. A <strong>Type I region</strong> lies between two curves $y = g_1(x)$ and $y = g_2(x)$ for $x$ from $a$ to $b$, and we integrate first in $y$. A <strong>Type II region</strong> lies between curves $x = h_1(y)$ and $x = h_2(y)$ for $y$ from $c$ to $d$, integrating first in $x$.",
+        "Always sketch the region before writing limits, marking where the boundary curves intersect to find the outer bounds. For a Type I setup, draw a vertical arrow through the region: it enters at the lower curve $g_1$ and exits at the upper curve $g_2$. For Type II, draw a horizontal arrow entering at the left curve $h_1$ and exiting at the right curve $h_2$.",
+        "Some regions are neither purely Type I nor purely Type II, and must be split into pieces along a vertical or horizontal line. Changing the order of integration can also rescue a difficult setup: an integrand like $e^{y^2}$ has no elementary $y$-antiderivative, so a $dy \\, dx$ integral may be impossible while the $dx \\, dy$ version is routine. Mastering both descriptions is the key skill of this chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Type I and Type II integrals",
+        "tex": "$$\\iint_R f \\, dA = \\int_a^b \\int_{g_1(x)}^{g_2(x)} f(x,y) \\, dy \\, dx = \\int_c^d \\int_{h_1(y)}^{h_2(y)} f(x,y) \\, dx \\, dy$$",
+        "note": "Use vertical slices with y-limits g1 and g2 for Type I and horizontal slices with x-limits h1 and h2 for Type II."
+      },
+      "figure": { "caption": "Side-by-side Type I region with a vertical arrow and Type II region with a horizontal arrow." },
+      "example": {
+        "title": "Area between two curves",
+        "problem": "Use a double integral to find the area enclosed by $y = x$ and $y = x^2$.",
+        "steps": [
+          "The curves meet where x = x^2, so x = 0 and x = 1 bound the region, with x^2 below x.",
+          "Area equals the integral from 0 to 1 of the inner integral of 1 from x^2 to x, which is the integral of (x - x^2).",
+          "The antiderivative x^2/2 - x^3/3 from 0 to 1 gives 1/2 - 1/3 = 1/6."
+        ],
+        "result": "Area $1/6$, about $0.1667$."
+      },
+      "checks": [
+        { "question": "Evaluate the integral from 0 to 1 of the integral from 0 to 2 of 3 dy dx.", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Type I regions are sliced with ___ arrows.", "answer": ["vertical"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Area, Volume, and Average Value",
+      "paragraphs": [
+        "Setting $f(x, y) = 1$ turns the double integral into an area machine, since $\\iint_R 1 \\, dA$ adds up the areas of all cells. This reproduces familiar single-integral area formulas but works for regions described in either order. Whenever a problem asks only for area, the integrand is $1$ and all the work lies in finding correct limits.",
+        "For a nonnegative surface $z = f(x, y)$, the same integral measures the <strong>volume</strong> of the solid between the surface and the region $R$ below it. Engineers use this to compute the capacity of a curved reservoir or the material in a molded part. If the surface dips below zero, that portion counts as negative signed volume, just as with areas under the $x$-axis.",
+        "The <strong>average value</strong> of $f$ over $R$ is the total integral divided by the area, $f_{ave} = \\frac{1}{A(R)} \\iint_R f \\, dA$. This generalizes the mean of a list of numbers to a continuum: it is the constant height whose flat box has the same volume as the bumpy solid. Weather maps use this idea when they report the average temperature over a state from a continuous temperature field."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Volume and average value",
+        "tex": "$$V = \\iint_R f(x,y) \\, dA, \\qquad f_{ave} = \\frac{1}{A(R)} \\iint_R f(x,y) \\, dA$$",
+        "note": "V is the volume under z = f(x,y) over R and f_ave is its average value, where A(R) is the area of R."
+      },
+      "figure": { "caption": "A surface over a rectangular base with columns showing volume and a flat average-height box." },
+      "example": {
+        "title": "Volume under a plane",
+        "problem": "Find the volume under $z = 4 - x - y$ over the rectangle $[0, 2] \\times [0, 1]$.",
+        "steps": [
+          "Inner integral in y: $[4y - xy - y^2/2]$ from 0 to 1 gives 3.5 - x.",
+          "Outer integral: the integral from 0 to 2 of (3.5 - x) dx equals $[3.5x - x^2/2]$ from 0 to 2.",
+          "Evaluating gives 7 - 2 = 5 cubic units."
+        ],
+        "result": "Volume $5$ cubic units."
+      },
+      "checks": [
+        { "question": "In the example the area of R is 2, so the average height of the surface is ___?", "answer": 2.5, "placeholder": "Enter a number" },
+        { "question": "The integral of 1 over R gives its ___.", "answer": ["area"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: volume under a plane",
+        "description": "Change the footprint limits to watch the volume and average height update.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "x upper limit", "min": 1, "max": 4, "step": 0.5, "value": 2, "unit": "units" },
+          { "key": "b", "label": "y upper limit", "min": 1, "max": 4, "step": 0.5, "value": 1, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Double Integrals in Polar Coordinates",
+      "paragraphs": [
+        "Regions with circular symmetry, such as disks, rings, and sectors, are awkward in $x$ and $y$ but simple in <strong>polar coordinates</strong> $x = r \\cos\\theta$, $y = r \\sin\\theta$. A disk of radius $a$ becomes the rectangle-like range $0 \\le r \\le a$, $0 \\le \\theta \\le 2\\pi$ in the $r\\theta$-plane. Integrands involving $x^2 + y^2$ also collapse neatly to $r^2$.",
+        "The crucial detail is the area element: a polar cell bounded by $dr$ and $d\\theta$ has sides $dr$ and $r \\, d\\theta$, so $dA = r \\, dr \\, d\\theta$. The extra factor $r$ is the <strong>Jacobian</strong> of the coordinate change, and it stretches cells farther from the origin. Forgetting this factor is the most common error in polar integration, so write it down before doing anything else.",
+        "Polar limits follow the shape: $r$ runs from an inner curve $r = g_1(\\theta)$ to an outer curve $r = g_2(\\theta)$, while $\\theta$ spans the angular sector. A full disk uses $0$ to $2\\pi$, the upper half-disk uses $0$ to $\\pi$, and a cardioid $r = 1 + \\cos\\theta$ is traced over $0$ to $2\\pi$. Sketching the angular sweep first prevents the classic mistake of covering the region twice or missing a lobe."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Polar change of variables",
+        "tex": "$$\\iint_R f(x,y) \\, dA = \\int_{\\alpha}^{\\beta} \\int_{g_1(\\theta)}^{g_2(\\theta)} f(r\\cos\\theta, r\\sin\\theta) \\, r \\, dr \\, d\\theta$$",
+        "note": "The factor r is the polar Jacobian, and theta runs over the angular sector from alpha to beta."
+      },
+      "figure": { "caption": "Polar grid of circles and rays with one shaded cell showing sides dr and r dtheta." },
+      "example": {
+        "title": "Area of a circle",
+        "problem": "Use a polar double integral to find the area of the disk of radius $3$ centered at the origin.",
+        "steps": [
+          "Area is the integral from 0 to 2pi of the inner integral from 0 to 3 of r dr dtheta, with integrand 1 times the Jacobian r.",
+          "Inner integral: $[r^2/2]$ from 0 to 3 gives 9/2.",
+          "Outer integral: (9/2) times 2pi gives 9pi, about 28.27."
+        ],
+        "result": "Area $9\\pi$, about $28.27$."
+      },
+      "checks": [
+        { "question": "At radius r = 4, the polar area factor r equals ___?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "The stretching factor r in dA is called the ___.", "answer": ["jacobian"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Triple Integrals in Rectangular Coordinates",
+      "paragraphs": [
+        "A <strong>triple integral</strong> $\\iiint_E f(x, y, z) \\, dV$ accumulates a function over a solid region $E$ in three dimensions. When $f = 1$ it gives the volume of $E$; with a density function it gives mass, charge, or energy. The definition mirrors the double integral: partition $E$ into small boxes of volume $\\Delta V$, sum sample values times $\\Delta V$, and take the limit.",
+        "Evaluation proceeds inside out through three iterated integrals, and there are six possible orders such as $dz \\, dy \\, dx$ or $dx \\, dz \\, dy$. For a region between two surfaces $z = u_1(x, y)$ and $z = u_2(x, y)$ over a base region $D$, integrate first in $z$ and then over $D$ as a double integral. Fubini's theorem again guarantees that every order agrees for continuous functions.",
+        "Box regions with constant limits are the warm-up: each integral separates and the computation is mechanical. Harder solids, like a tetrahedron bounded by coordinate planes and $x + y + z = 1$, need limits read from a sketch with careful projections onto $D$. A good habit is to describe $E$ in words first, for instance $0 \\le z \\le 1 - x - y$ over the triangle $x \\ge 0$, $y \\ge 0$, $x + y \\le 1$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Triple integral over a z-simple solid",
+        "tex": "$$\\iiint_E f \\, dV = \\iint_D \\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z) \\, dz \\, dA$$",
+        "note": "E lies between the surfaces z = u1 and z = u2 over the projected base region D in the xy-plane."
+      },
+      "figure": { "caption": "A box solid with a vertical dz column over a base rectangle D in the xy-plane." },
+      "example": {
+        "title": "Triple integral over a box",
+        "problem": "Evaluate $\\int_0^1 \\int_0^2 \\int_0^3 (x + y + z) \\, dz \\, dy \\, dx$.",
+        "steps": [
+          "Inner integral in z: $[xz + yz + z^2/2]$ from 0 to 3 gives 3x + 3y + 4.5.",
+          "Middle integral in y from 0 to 2 gives 6x + 6 + 9 = 6x + 15.",
+          "Outer integral in x from 0 to 1 gives 3 + 15 = 18."
+        ],
+        "result": "Value $18$."
+      },
+      "checks": [
+        { "question": "The triple integral in the example equals ___?", "answer": 18, "placeholder": "Enter a number" },
+        { "question": "With three variables there are ___ possible orders of integration.", "answer": ["six"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: building a triple sum",
+        "description": "Grow the box limits to see the accumulated triple total rise layer by layer.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "x upper limit", "min": 1, "max": 3, "step": 0.5, "value": 1, "unit": "units" },
+          { "key": "b", "label": "y upper limit", "min": 1, "max": 3, "step": 0.5, "value": 2, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Cylindrical and Spherical Coordinates",
+      "paragraphs": [
+        "<strong>Cylindrical coordinates</strong> $(r, \\theta, z)$ extend polar coordinates with the unchanged height $z$, using $x = r\\cos\\theta$ and $y = r\\sin\\theta$. The volume element is $dV = r \\, dz \\, dr \\, d\\theta$, carrying the same Jacobian $r$ as the polar area element. Cylinders, cones, and paraboloids become simple constant-limit regions in these coordinates.",
+        "<strong>Spherical coordinates</strong> $(\\rho, \\theta, \\phi)$ measure distance $\\rho$ from the origin, azimuth $\\theta$ in the $xy$-plane, and angle $\\phi$ down from the positive $z$-axis. The volume element is $dV = \\rho^2 \\sin\\phi \\, d\\rho \\, d\\theta \\, d\\phi$, where $\\rho^2$ accounts for radial spreading and $\\sin\\phi$ for shrinking latitude circles. Spheres and cones $\\phi = constant$ are the natural regions here.",
+        "Choose coordinates by symmetry: boxes stay rectangular, pipes and bowls go cylindrical, and balls and ice-cream-cone solids go spherical. Watch the angle conventions, since some texts swap $\\theta$ and $\\phi$ or measure $\\phi$ from the $xy$-plane instead. A quick sanity check is that $\\phi$ must run $0$ to $\\pi$ for a full sphere, not $0$ to $2\\pi$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Spherical volume element",
+        "tex": "$$dV = \\rho^2 \\sin\\phi \\, d\\rho \\, d\\theta \\, d\\phi$$",
+        "note": "Rho is distance from the origin, theta is azimuth from 0 to 2pi, and phi is measured down from the positive z-axis."
+      },
+      "figure": { "caption": "Cylindrical wedge with r, theta, z labels beside a spherical octant with rho, theta, phi labels." },
+      "example": {
+        "title": "Volume of a sphere",
+        "problem": "Use spherical coordinates to find the volume of the ball of radius $2$.",
+        "steps": [
+          "Volume is the triple integral of rho^2 sin(phi) with rho from 0 to 2, phi from 0 to pi, theta from 0 to 2pi.",
+          "The rho integral gives 8/3 and the phi integral gives 2, since [-cos(phi)] from 0 to pi equals 2.",
+          "Multiply: 2pi times 2 times 8/3 = 32pi/3, about 33.51."
+        ],
+        "result": "Volume $32\\pi/3$, about $33.51$."
+      },
+      "checks": [
+        { "question": "The spherical factor (rho^2)(sin phi) at rho = 3, phi = pi/2 equals ___?", "answer": 9, "placeholder": "Enter a number" },
+        { "question": "A solid bounded by a cone and a sphere is easiest in ___ coordinates.", "answer": ["spherical"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Mass, Center of Mass, and Moments",
+      "paragraphs": [
+        "A flat plate with variable density $\\delta(x, y)$ has total <strong>mass</strong> $m = \\iint_R \\delta(x, y) \\, dA$, adding up density times area cell by cell. The same pattern gives charge from charge density or population from population density. For a solid the double integral becomes a triple integral $m = \\iiint_E \\delta(x, y, z) \\, dV$.",
+        "The balance point of the plate is its <strong>center of mass</strong> $(\\bar{x}, \\bar{y})$, found from the first moments $M_y = \\iint_R x\\delta \\, dA$ and $M_x = \\iint_R y\\delta \\, dA$ through $\\bar{x} = M_y/m$ and $\\bar{y} = M_x/m$. Each moment weights position by mass, so denser regions pull the balance point toward themselves. When the density is constant it cancels, and the balance point is the purely geometric <strong>centroid</strong>.",
+        "Second moments measure resistance to rotation: $I_x = \\iint_R y^2\\delta \\, dA$ and $I_y = \\iint_R x^2\\delta \\, dA$ are moments of inertia about the axes. Engineers use them to size beams and flywheels, since mass far from the axis contributes quadratically. The centroid also unlocks the theorems of Pappus, which compute volumes of revolution from area times the distance traveled by the centroid."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Center of mass",
+        "tex": "$$\\bar{x} = \\frac{M_y}{m}, \\qquad \\bar{y} = \\frac{M_x}{m}$$",
+        "note": "My and Mx are first moments about the y-axis and x-axis, m is total mass, and delta is the area density."
+      },
+      "figure": { "caption": "A graded plate with density shading, first-moment arrows, and the center of mass marked." },
+      "example": {
+        "title": "Balance point of a graded plate",
+        "problem": "A square plate $[0, 2] \\times [0, 2]$ has density $\\delta(x, y) = x$. Find its mass and center of mass.",
+        "steps": [
+          "Mass: m is the integral from 0 to 2 of the integral from 0 to 2 of x, which is the integral of 2x, giving 4.",
+          "Moment My is the integral of x^2 over the square, giving 16/3, so x-bar = (16/3)/4 = 4/3.",
+          "Density is uniform in y, so y-bar = 1 by symmetry of the square."
+        ],
+        "result": "Mass $4$ with center of mass $(4/3, 1)$."
+      },
+      "checks": [
+        { "question": "The mass of the plate in the example is ___?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "The center of mass of a uniform plate is called its ___.", "answer": ["centroid"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: balancing a graded plate",
+        "description": "Widen the plate and steepen the density slope to watch the balance point shift.",
+        "config": { "mode": "integral" },
+        "sliders": [
+          { "key": "a", "label": "plate width", "min": 1, "max": 4, "step": 0.5, "value": 2, "unit": "units" },
+          { "key": "b", "label": "density slope", "min": 0.5, "max": 3, "step": 0.5, "value": 1, "unit": "units" }
+        ]
+      }
+    }
+  ]
+}

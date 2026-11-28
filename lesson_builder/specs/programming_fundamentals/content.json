@@ -1,0 +1,292 @@
+{
+  "slug": "programming_fundamentals",
+  "title": "Programming Fundamentals",
+  "subtitle": "From variables to debugging: learn to store data, branch, loop, define functions, and fix errors by writing and tracing real programs.",
+  "heroLead": "The Craft of",
+  "overview": "Programming turns ideas into instructions a computer can execute. This lesson covers variables and types, operators, conditionals, loops, functions, collections, and debugging, with worked traces and eight figures. You will predict outputs, count iterations, and design small programs with confidence.",
+  "sim": {
+    "type": "cs",
+    "title": "Sort Lab: Watch an Algorithm Work",
+    "description": "Change the array size and speed to watch comparisons and swaps sort the bars into order.",
+    "config": { "mode": "sorting" },
+    "sliders": [
+      { "key": "n", "label": "Array size", "min": 4, "max": 32, "step": 1, "value": 16, "unit": "bars" },
+      { "key": "speed", "label": "Sort speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" },
+      { "key": "a", "label": "Pattern", "min": 0, "max": 2, "step": 1, "value": 0, "unit": "mode" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Variables and Data Types",
+      "paragraphs": [
+        "A program remembers things by storing values in named boxes called variables. The statement $x = 7$ does not assert that $x$ equals seven forever; it is a command that puts the value $7$ into the box labelled $x$, replacing whatever was there before. A <strong>variable</strong> is therefore a name bound to a value in memory, and <strong>assignment</strong> with $=$ is the operation that creates or updates that binding.",
+        "Every value belongs to a <strong>data type</strong> that decides what operations make sense. Integers like $-3$ and $42$ count whole things, floats like $7/2$ measure continuous quantities, strings like $\"ada\"$ hold text, and booleans $True$ and $False$ record yes-or-no facts. Python discovers the type from the value itself, so $x = 4$ makes an integer while $x = 11/4$ makes a float, and mixing types carelessly produces a $TypeError$ at run time.",
+        "Types matter because the same symbol can mean different things for different types. The expression $2 + 3$ gives the number $5$, but $\"2\" + \"3\"$ gives the string $\"23\"$ because $+$ on strings means concatenation, or joining end to end. You convert deliberately with $int()$, $float()$, and $str()$, so $int(\"7\") + 1$ is $8$ while $\"7\" + 1$ crashes. Choosing the right type up front prevents a whole class of bugs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Distinct values of an n-bit integer",
+        "tex": "$$V = 2^n$$",
+        "note": "$V$ is the number of distinct values and $n$ is the bit width, so an 8-bit unsigned integer stores 256 values from 0 to 255."
+      },
+      "figure": { "caption": "Memory boxes labelled x, name, and done holding the integer 7, the string ada, and the boolean True, with each type drawn in its own color." },
+      "example": {
+        "title": "Counting values in 8 bits",
+        "problem": "An old game console stores each sprite number as an unsigned 8-bit integer. How many distinct sprite numbers exist, and what is the largest one?",
+        "steps": [
+          "Each of the $n = 8$ bits doubles the possibilities, so $V = 2^8$.",
+          "Compute the power: $2^8 = 256$ distinct values.",
+          "Unsigned numbering starts at $0$, so the largest value is $256 - 1 = 255$.",
+          "Storing sprite $300$ would overflow, since $300 > 255$."
+        ],
+        "result": "$256$ distinct sprite numbers, from $0$ to $255$."
+      },
+      "checks": [
+        { "question": "An unsigned 16-bit integer uses $n = 16$ bits. How many distinct values can it store?", "answer": 65536, "placeholder": "Enter a number" },
+        { "question": "What data type holds the values True and False?", "answer": ["boolean", "bool"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Expressions, Operators, and Input/Output",
+      "paragraphs": [
+        "Programs compute with <strong>expressions</strong> that combine values and operators into new values. Arithmetic operators include $+$, $-$, $*$, $/$, $//$ for floor division, $\\%$ for remainder, and $**$ for powers, and they follow the familiar precedence: powers first, then multiplication and division, then addition and subtraction. Because of precedence, $2 + 3 * 4$ equals $14$ and not $20$, while parentheses override everything, so $(2 + 3) * 4$ equals $20$.",
+        "Comparisons and logic turn values into decisions. The comparison operators $==$, $\ne$ (typed as an exclamation mark plus $=$), $<$, $>$, $<=$, and $>=$ test relationships and return booleans, so $7 > 5$ is $True$ while $7 == 5$ is $False$. <strong>Boolean operators</strong> combine these verdicts: and needs both sides true, or needs at least one, and not flips its input. The test age >= 13 and age < 20 is therefore true exactly for teenagers.",
+        "Real programs talk to people through input and output. The call $input()$ reads a line of text from the keyboard and always returns a string, so $int(input())$ is the standard pattern for reading a whole number. Output goes through $print()$, and f-strings like $f\"total: {total}\"$ splice values into messages. Forgetting that $input()$ returns a string is the classic beginner trap: $\"9\" * 3$ repeats the digit to give $\"999\"$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Division with quotient and remainder",
+        "tex": "$$a = q \\cdot b + r, \\qquad 0 \\le r < b$$",
+        "note": "$a$ is the dividend, $b$ the divisor, $q = a // b$ the floor quotient, and $r = a \\% b$ the remainder, which always lies strictly below $b$."
+      },
+      "figure": { "caption": "An expression tree for (2 + 3) * 4 showing leaves 2, 3, 4 joined by plus and times nodes, with precedence arrows and the final value 20 at the root." },
+      "example": {
+        "title": "Quotient and remainder by hand",
+        "problem": "A bakery packs $17$ cupcakes into boxes of $5$. How many full boxes result, and how many cupcakes are left over?",
+        "steps": [
+          "Floor division gives the full boxes: $q = 17 // 5 = 3$.",
+          "The modulo operator gives the leftover: $r = 17 \\% 5 = 2$.",
+          "Check with the division identity: $3 \\cdot 5 + 2 = 17$, and $0 \\le 2 < 5$.",
+          "So the code prints $3$ full boxes with $2$ cupcakes remaining."
+        ],
+        "result": "$q = 3$ full boxes and $r = 2$ cupcakes left over."
+      },
+      "checks": [
+        { "question": "What is the value of $2 + 3 * 4$?", "answer": 14, "placeholder": "Enter a number" },
+        { "question": "Which boolean operator is true only when both sides are true?", "answer": ["and"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: build truth with gates",
+        "description": "Flip inputs A and B to see how AND, OR, and NOT combine boolean values.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "bit" }
+        ]
+      }
+    },
+    {
+      "title": "Conditionals and Branching Logic",
+      "paragraphs": [
+        "A <strong>conditional</strong> lets a program choose between actions based on data. Python tests an $if$ condition first; when it is true the indented block runs and the rest of the chain is skipped. Otherwise each $elif$ condition is tried in order, and the final $else$ block catches everything left over. Exactly one branch of the chain ever runs, which is what makes the choice exclusive and predictable.",
+        "Conditions can nest and combine to express elaborate rules. Nested $if$ statements test a second question only inside a branch of the first, which suits hierarchical checks like validating a password and then its length. Compound conditions with $and$, $or$, and $not$ flatten the same logic into one line, so $if\\; score >= 90 \\; and \\; bonus$ reads almost like English. Python also treats $0$, empty strings, and empty lists as false, a convention called <strong>truthiness</strong>.",
+        "Branching bugs are subtle because the program runs but chooses wrongly. The classic mistake is writing $=$ instead of $==$, which assigns rather than compares and is a syntax error inside an $if$ in Python. Overlapping ranges are another trap: testing $score > 90$ before $score > 80$ works, but reversing the order makes the second branch unreachable. Ordering conditions from most specific to most general keeps every branch reachable."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Rows of a truth table",
+        "tex": "$$R = 2^n$$",
+        "note": "$R$ is the number of rows needed to cover every combination of $n$ boolean inputs, so 3 inputs need 8 rows."
+      },
+      "figure": { "caption": "A flowchart for grading: start, diamond tests score >= 90 and score >= 80, branches labelled A, B, C, and arrows rejoining at print grade." },
+      "example": {
+        "title": "Grading with elif",
+        "problem": "A course assigns A for scores of at least $90$, B for at least $80$, C for at least $70$, and F otherwise. What grade does a score of $87$ earn, and which conditions are tested?",
+        "steps": [
+          "Test $87 >= 90$: false, so skip the A branch.",
+          "Test $87 >= 80$: true, so the B branch runs.",
+          "The chain stops at the first true condition; $87 >= 70$ is never tested.",
+          "The else is skipped because a branch already matched."
+        ],
+        "result": "Grade B, after testing two conditions."
+      },
+      "checks": [
+        { "question": "A truth table covers $n = 4$ boolean inputs. How many rows does it need?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "Which keyword introduces the fallback branch that runs when all conditions are false?", "answer": ["else"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Loops: while and for",
+      "paragraphs": [
+        "A <strong>while loop</strong> repeats a block as long as its condition stays true, checking before every pass. The pattern has three parts: initialize a counter before the loop, test it in the condition, and update it inside the body. Forgetting the update creates an <strong>infinite loop</strong> that never ends, the rite of passage every programmer survives once. While loops suit repetition where the number of passes is unknown, like reading input until the user types quit.",
+        "A <strong>for loop</strong> iterates over a sequence instead of testing a condition, which removes the update bug entirely. The call $range(n)$ produces the numbers $0$ through $n - 1$, so $for\\; i \\; in \\; range(5)$ visits $0, 1, 2, 3, 4$ exactly once each. Loops also walk directly over strings, lists, and files, binding each element in turn. Whenever you know what to visit, prefer $for$; reserve $while$ for waiting on events.",
+        "Two statements reshape loop flow from inside the body. The $break$ statement exits the loop immediately, which is ideal for search: stop scanning once the target is found. The $continue$ statement skips the rest of the current pass and jumps to the next one, which is ideal for filtering out unwanted items. Loops also nest, so a loop over $m$ rows containing a loop over $n$ columns performs $m \\cdot n$ inner passes in total."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Sum of the first n integers",
+        "tex": "$$S = \\frac{n(n+1)}{2}$$",
+        "note": "$S$ is the total after a loop adds $1 + 2 + ... + n$, so summing to 100 gives 5050 without running the loop."
+      },
+      "figure": { "caption": "A loop trace table for summing 1 to 5: columns for pass number, i, and running total, ending at total 15, beside a flowchart with test, body, and update arrows." },
+      "example": {
+        "title": "Summing 1 to 100 two ways",
+        "problem": "A loop adds the integers from $1$ to $100$. Predict the final total using the formula, then confirm what the loop accumulates.",
+        "steps": [
+          "Apply $S = n(n+1)/2$ with $n = 100$: $S = 100 \\cdot 101 / 2$.",
+          "Compute: $100 \\cdot 101 = 10100$, and $10100 / 2 = 5050$.",
+          "Trace the loop start: after $i = 1$ total is $1$; after $i = 2$ total is $3$; after $i = 3$ total is $6$.",
+          "The loop finishes with total $5050$, matching the formula exactly."
+        ],
+        "result": "Final total $5050$, confirmed both ways."
+      },
+      "checks": [
+        { "question": "How many numbers does $range(0, 10, 2)$ produce?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Which keyword exits a loop immediately?", "answer": ["break"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: loops as searches",
+        "description": "Grow the list and change the speed to watch a loop scan element by element until it finds the target.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "List size", "min": 4, "max": 32, "step": 1, "value": 12, "unit": "items" },
+          { "key": "speed", "label": "Scan speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Functions: Parameters, Returns, and Scope",
+      "paragraphs": [
+        "A <strong>function</strong> packages a computation under a name so it can be reused with different inputs. The definition $def\\; area(w, h)$ names two <strong>parameters</strong>, the named inputs inside the recipe, while the call $area(3, 4)$ supplies two <strong>arguments</strong>, the actual values $3$ and $4$. Parameters are the labelled slots; arguments are what you slide into them. This split lets one definition serve unlimited calls.",
+        "The $return$ statement sends a result back to the caller and ends the function immediately. A function without $return$ still runs its body but hands back the special value $None$, which is why $print()$ displays text yet returns nothing useful. <strong>Scope</strong> decides where names are visible: variables created inside a function are <strong>local</strong> and vanish when it exits, while names defined at the top level are <strong>global</strong> and readable everywhere.",
+        "Good functions are short, named after what they return, and documented with a <strong>docstring</strong> that states the inputs, the output, and one example. Default arguments like $def\\; greet(name=\"friend\")$ make calls flexible, and breaking a big task into helper functions is called <strong>decomposition</strong>. Each helper can be tested alone, so a fifty-line program becomes five ten-line puzzles instead of one tangled knot. Reuse, testing, and clarity are the three payoffs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Mean of n measurements",
+        "tex": "$$\\bar{x} = \\frac{x_1 + x_2 + ... + x_n}{n}$$",
+        "note": "$\\bar{x}$ is the average returned by a mean function, computed from the $n$ inputs $x_1$ through $x_n$."
+      },
+      "figure": { "caption": "A function call diagram: arguments 3 and 4 flow into boxes w and h, the body computes w times h, and return sends 12 back to the caller." },
+      "example": {
+        "title": "Area function from definition to call",
+        "problem": "Define $area(w, h)$ to return $w \\cdot h$, then evaluate the call $area(3, 4)$ step by step.",
+        "steps": [
+          "Write the definition: $def\\; area(w, h): \\; return\\; w * h$.",
+          "Bind arguments to parameters: $w = 3$ and $h = 4$.",
+          "Evaluate the body: $3 * 4 = 12$.",
+          "Return hands $12$ to the caller; the locals $w$ and $h$ then vanish."
+        ],
+        "result": "$area(3, 4) = 12$."
+      },
+      "checks": [
+        { "question": "The function $f(x) = 3x + 1$ is called as $f(5)$. What value is returned?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "Which keyword sends a result back from a function?", "answer": ["return"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Collections: Lists, Strings, and Dictionaries",
+      "paragraphs": [
+        "A <strong>list</strong> stores an ordered sequence of items under one name, written with square brackets like $[10, 20, 30]$. Python numbers positions from zero, so the first item lives at index $0$ and a list of length $n$ ends at index $n - 1$. The call $len(items)$ reports how many items exist, and asking for index $n$ or beyond raises an $IndexError$. Zero-based indexing feels odd for a week and natural forever after.",
+        "Strings behave like read-only lists of characters, so indexing and looping carry straight over. <strong>Slicing</strong> with $items[a:b]$ copies the span from index $a$ up to but excluding index $b$, which means $data[1:3]$ grabs exactly $3 - 1 = 2$ items. Omitting a bound reaches the nearer end, so $data[:2]$ takes the first two items and $data[2:]$ takes the rest. Negative indices count from the end, with $data[-1]$ always the last item.",
+        "A <strong>dictionary</strong> stores pairs of keys and values, like ${\"ada\": 36, \"grace\": 85}$, and looks items up by key instead of position. Keys must be unique and immutable, so strings and numbers qualify while lists do not. The expression $ages[\"ada\"]$ fetches $36$ in one step no matter how many entries exist, while $ages[\"ada\"] = 37$ updates the value in place. Choose lists for order and dictionaries for lookup by name."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Valid indices of length n",
+        "tex": "$$0 \\le i < n, \\qquad i_{last} = n - 1$$",
+        "note": "$i$ is any valid index into a sequence of length $n$, so a list of 4 items uses indices 0, 1, 2, 3."
+      },
+      "figure": { "caption": "A list of four cells with indices 0 to 3 holding 10, 20, 30, 40, a slice bracket over cells 1 to 2, and a dictionary mapping ada to 36 and grace to 85." },
+      "example": {
+        "title": "Index, slice, and look up",
+        "problem": "Given $data = [10, 20, 30, 40]$, find its length, its last index, the slice $data[1:3]$, and use a dictionary $ages = {\"ada\": 36}$ to fetch her age.",
+        "steps": [
+          "Length: $len(data) = 4$ items.",
+          "Last index: $n - 1 = 4 - 1 = 3$, so $data[3] = 40$.",
+          "Slice $data[1:3]$ copies indices $1$ and $2$, giving $[20, 30]$.",
+          "Dictionary lookup $ages[\"ada\"]$ returns $36$ directly by key."
+        ],
+        "result": "Length $4$, last index $3$, slice $[20, 30]$, age $36$."
+      },
+      "checks": [
+        { "question": "A list has length $7$. What is its last valid index?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Which list method adds one item to the end?", "answer": ["append"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: ordering a list",
+        "description": "Change the list size and speed to watch sorting reorder scrambled items into ascending order.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "List size", "min": 4, "max": 32, "step": 1, "value": 16, "unit": "items" },
+          { "key": "speed", "label": "Sort speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Debugging, Testing, and Errors",
+      "paragraphs": [
+        "Every bug belongs to one of three families, and naming the family is half the cure. <strong>Syntax errors</strong> break the grammar rules, like a missing colon, and Python refuses to run at all. <strong>Runtime errors</strong> strike mid-execution, like dividing by zero or indexing past the end of a list. <strong>Logic errors</strong> are the hardest: the program runs cleanly but computes the wrong answer, often from a flipped comparison or an off-by-one loop bound.",
+        "Professionals debug systematically instead of staring. Read the <strong>traceback</strong> bottom-up: the last line names the error type and the lines above show the call path with file names and line numbers. Reproduce the failure with the smallest input that triggers it, then narrow the search by testing halfway points, a strategy called <strong>bisection</strong>. Explaining the code aloud line by line, known as rubber-duck debugging, catches wrong assumptions remarkably often.",
+        "Testing proves code right before users prove it wrong. An $assert$ statement checks one expectation, so $assert\\; area(3, 4) == 12$ passes silently when correct and raises aloud when not. Good test suites probe edges: empty inputs, zero, negative numbers, and the largest allowed values. Each bug you fix deserves a new test that would have caught it, because fixed bugs love to sneak back in later edits."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bisection search steps",
+        "tex": "$$s = \\lceil \\log_2(n) \\rceil$$",
+        "note": "$s$ is the worst-case number of halfway tests needed to isolate one faulty line among $n$ suspects, so 32 lines need at most 5 tests."
+      },
+      "figure": { "caption": "A sample traceback pointing at line 12 with ZeroDivisionError, beside a bisection diagram halving 32 suspect lines to 16, 8, 4, 2, then 1." },
+      "example": {
+        "title": "Reading a traceback",
+        "problem": "Running $average([])$ crashes with $ZeroDivisionError: division\\; by\\; zero$ at the line $return\\; total / len(values)$. Diagnose the fault and write the fix.",
+        "steps": [
+          "Read the last traceback line first: division by zero inside the return.",
+          "Note the divisor: $len(values)$ is $0$ because the input list is empty.",
+          "Guard the edge case: $if\\; len(values) == 0: \\; return\\; 0.0$ before dividing.",
+          "Add a regression test: $assert\\; average([]) == 0.0$."
+        ],
+        "result": "Empty input caused $0/0$; the guard returns $0.0$ instead."
+      },
+      "checks": [
+        { "question": "Bisection isolates one bad line among $n = 64$ suspects. How many halfway tests suffice in the worst case?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "What is the printed call path shown when a Python program crashes called?", "answer": ["traceback", "stack trace", "stacktrace"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Reading, Tracing, and Designing Programs",
+      "paragraphs": [
+        "Experts read code far more than they write it, so <strong>tracing</strong> is a core skill. To trace, walk through the program exactly as the computer would, maintaining a table with one column per variable and one row per step. Update each cell whenever an assignment runs and follow every branch and loop faithfully. A careful trace predicts the output before you press run, turning surprises into confirmations.",
+        "Big programs are designed before they are typed. <strong>Pseudocode</strong> sketches the plan in plain structured English, like repeat until the guess matches, without worrying about semicolons or syntax. <strong>Top-down design</strong> then splits the sketch into helper functions, each solving one subproblem with a clear name and contract. Writing the helpers first as empty shells that return fixed sample values lets you test the overall structure early.",
+        "Style turns working code into readable code. Descriptive names like $total\\_score$ beat $ts$, short comments explain why rather than what, and consistent indentation reveals structure at a glance. Finally, glance ahead to efficiency: a loop that scans $n$ items performs about $a \\cdot n + b$ steps, which computer scientists abbreviate as $O(n)$, or linear time. Clear code that scales linearly will carry you through every later topic."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Linear scan cost",
+        "tex": "$$T(n) = a \\cdot n + b, \\qquad O(n)$$",
+        "note": "$T(n)$ counts the steps of a single loop over $n$ items, with per-item cost $a$ and fixed overhead $b$, which grows linearly as $O(n)$."
+      },
+      "figure": { "caption": "A hand trace table for factorial 4 with columns n, result, and step, rows showing 1, 2, 6, 24, beside pseudocode arrows splitting solve into read, compute, and print helpers." },
+      "example": {
+        "title": "Tracing factorial 5 by hand",
+        "problem": "Trace this loop for $n = 5$: set $result = 1$, then for each $i$ in $1$ through $5$ set $result = result \\cdot i$. What does each pass produce?",
+        "steps": [
+          "Start: $result = 1$ before the loop.",
+          "Passes give $1 \\cdot 1 = 1$, then $1 \\cdot 2 = 2$, then $2 \\cdot 3 = 6$.",
+          "Continue: $6 \\cdot 4 = 24$, then $24 \\cdot 5 = 120$.",
+          "The loop ends after $i = 5$ with $result = 120 = 5!$."
+        ],
+        "result": "Intermediate results $1, 2, 6, 24, 120$; final $120$."
+      },
+      "checks": [
+        { "question": "Trace the factorial loop for $n = 4$ instead. What final value results?", "answer": 24, "placeholder": "Enter a number" },
+        { "question": "What is a plain-English sketch of a program written before coding called?", "answer": ["pseudocode", "pseudo-code"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: trace the scan",
+        "description": "Resize the list and slow the scan to trace each comparison the loop performs before it halts.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "List size", "min": 4, "max": 32, "step": 1, "value": 8, "unit": "items" },
+          { "key": "speed", "label": "Trace speed", "min": 1, "max": 10, "step": 1, "value": 3, "unit": "x" }
+        ]
+      }
+    }
+  ]
+}

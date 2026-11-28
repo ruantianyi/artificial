@@ -1,0 +1,292 @@
+{
+  "slug": "coupled_oscillators",
+  "title": "Coupled Oscillators and Normal Modes",
+  "subtitle": "Link two oscillators with a spring and watch single-frequency motion split into pairs: find the normal modes, predict beats and resonance splitting, and scale the idea to chains, molecules, and waves.",
+  "heroLead": "The Physics of",
+  "overview": "Two linked oscillators hide a beautiful secret: every motion is a blend of two pure normal modes. This lesson builds the two-mass three-spring model, derives both mode frequencies, explains beats and energy exchange, explores driven resonance splitting, and extends the pattern to long chains and lattice waves.",
+  "sim": {
+    "type": "oscillator",
+    "title": "Coupled Spring Lab: Two Masses, One Link",
+    "description": "Change the drive frequency, amplitude, and damping to see how a coupled pair responds near and far from its two normal-mode frequencies.",
+    "config": { "mode": "spring" },
+    "sliders": [
+      { "key": "amplitude", "label": "Drive amplitude (A)", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+      { "key": "frequency", "label": "Drive frequency (f)", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "Hz" },
+      { "key": "damping", "label": "Damping (b)", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Two Masses, Three Springs: The Coupled System",
+      "paragraphs": [
+        "A single mass on a spring oscillates at one natural frequency, but real systems are built from parts that push on each other. The simplest coupled system places two identical masses $m$ on a smooth track, ties each to a wall with a spring of stiffness $k$, and links the masses with a third coupling spring $k_c$. This <strong>two-mass three-spring</strong> system is the workhorse model of this lesson. Nudging one mass stretches the coupling spring, so the motion of each mass drives the other.",
+        "Let $x_1$ and $x_2$ measure the displacements of the left and right masses from equilibrium, with rightward taken as positive. The left mass feels $-kx_1$ from its wall spring plus $k_c(x_2-x_1)$ from the coupling spring, which pulls it rightward when the right mass sits farther right. The right mass feels the mirror image: $-kx_2$ from its wall spring minus $k_c(x_2-x_1)$ from the coupling spring. These two linked equations replace the single equation $m\\ddot{x}=-kx$ of the lone oscillator.",
+        "The coupling strength is set by the ratio $k_c/k$, which runs from zero (two independent oscillators) to large values (a stiff link that locks the masses together). Weak coupling, with $k_c$ much smaller than $k$, produces the most interesting behavior: each mass nearly keeps its own rhythm while slowly trading energy with its partner. Strong coupling instead forces the pair to act almost like one rigid object plus a fast internal vibration. Almost every example in this lesson uses weak coupling, because that is where beats and splitting show up most clearly."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Equations of motion of the coupled pair",
+        "tex": "$$m\\ddot{x}_1=-kx_1+k_c(x_2-x_1),\\qquad m\\ddot{x}_2=-kx_2-k_c(x_2-x_1)$$",
+        "note": "$m$ is each mass, $x_1$ and $x_2$ the displacements from equilibrium, $k$ the wall-spring stiffness, $k_c$ the coupling stiffness, and dots denote time derivatives; the coupling terms have opposite signs by action and reaction."
+      },
+      "figure": { "caption": "Two identical masses on a smooth track, each tied to a wall by a spring k and linked by a coupling spring kc, with displacement arrows x1 and x2." },
+      "example": {
+        "title": "Natural frequency without coupling",
+        "problem": "Two carts of mass $m=0.50\\,\\text{kg}$ ride on an air track. Each is tied to a wall with a spring $k=20\\,\\text{N/m}$, and the coupling spring is $k_c=5.0\\,\\text{N/m}$. First ignore the coupling and find the natural frequency $f_0$ of one cart in hertz.",
+        "steps": [
+          "With $k_c=0$ each cart is a lone oscillator with $\\omega_0=\\sqrt{k/m}$.",
+          "Substitute: $\\omega_0=\\sqrt{20/0.50}=\\sqrt{40}=6.32\\,\\text{rad/s}$.",
+          "Convert to hertz: $f_0=\\omega_0/(2\\pi)=6.32/6.283=1.01\\,\\text{Hz}$.",
+          "This is the baseline the coupling will split into two nearby frequencies in Chapter 3."
+        ],
+        "result": "$f_0\\approx1.0\\,\\text{Hz}$ (more precisely $1.01\\,\\text{Hz}$)."
+      },
+      "checks": [
+        { "question": "One cart of mass $m = 0.50\\,\\text{kg}$ on a spring $k = 32\\,\\text{N/m}$ oscillates alone. What is $\\omega_0$ in rad/s?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "The spring kc joining the two masses is called the what spring?", "answer": ["coupling"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Normal Modes: Moving Together and Moving Apart",
+      "paragraphs": [
+        "Although each mass moves in a complicated way, the pair hides two beautifully simple motions called <strong>normal modes</strong>. In the symmetric mode both masses swing in the same direction with equal amplitude, so the coupling spring never stretches and might as well not exist. In the antisymmetric mode the masses move in opposite directions with equal amplitude, so the coupling spring stretches twice as far and pulls back harder. Each mode oscillates at a single pure frequency, exactly like one lone mass on a spring.",
+        "The magic of normal modes is that any motion of the system, however complicated, is just a sum of these two modes vibrating at the same time. Displace only the left mass and release it, and you have excited equal parts of both modes; their interference produces the wandering motion you observe. Displace both masses equally in the same direction and you excite only the symmetric mode, which then persists alone. Choosing the starting shape therefore chooses the recipe of modes, and the recipe never changes while the motion stays undamped.",
+        "Symmetry explains why these particular shapes are special. The system looks identical after swapping the left and right masses, so any lasting pattern of motion must either stay the same under the swap or flip its sign. The in-phase pattern $(1,1)$ stays the same and the antiphase pattern $(1,-1)$ flips sign, so they are the only candidates, and the equations confirm both. This link between mirror symmetry and mode shapes will return in Chapter 6 as eigenvectors."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The two normal-mode shapes",
+        "tex": "$$\\text{symmetric: }(x_1,x_2)=A(1,1)\\cos(\\omega_1 t),\\qquad \\text{antisymmetric: }(x_1,x_2)=B(1,-1)\\cos(\\omega_2 t)$$",
+        "note": "$A$ and $B$ are the modal amplitudes set by the starting conditions, $(1,1)$ and $(1,-1)$ the mode shapes, and $\\omega_1$, $\\omega_2$ the two normal-mode frequencies derived in Chapter 3."
+      },
+      "figure": { "caption": "The two normal modes side by side: symmetric motion with both masses moving together and a relaxed coupling spring, and antisymmetric motion with opposite arrows and a stretched coupling spring." },
+      "example": {
+        "title": "Decomposing a one-sided pluck",
+        "problem": "Both carts start at rest with $x_1=4.0\\,\\text{cm}$ and $x_2=0$. Write this start as a sum of a symmetric part $(s,s)$ and an antisymmetric part $(d,-d)$, and give $s$ and $d$.",
+        "steps": [
+          "Add the mode shapes: $(s+d,s-d)=(4.0,0)\\,\\text{cm}$.",
+          "Sum of coordinates: $2s=4.0\\,\\text{cm}$, so $s=2.0\\,\\text{cm}$.",
+          "Difference of coordinates: $2d=4.0\\,\\text{cm}$, so $d=2.0\\,\\text{cm}$.",
+          "A one-sided pluck is half symmetric and half antisymmetric mode, which is why both frequencies appear."
+        ],
+        "result": "$s=2.0\\,\\text{cm}$ and $d=2.0\\,\\text{cm}$."
+      },
+      "checks": [
+        { "question": "A start with $x_1 = 6.0\\,\\text{cm}$ and $x_2 = 2.0\\,\\text{cm}$ is written as $(s,s)$ plus $(d,-d)$. What is $s$ in cm?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "In which normal mode does the coupling spring never stretch?", "answer": ["symmetric", "in-phase", "inphase"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Lab: Exciting One Mode at a Time",
+        "description": "Vary the drive amplitude and frequency to isolate the in-phase response from the antiphase response.",
+        "config": { "mode": "spring" },
+        "sliders": [
+          { "key": "amplitude", "label": "Drive amplitude (A)", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+          { "key": "frequency", "label": "Drive frequency (f)", "min": 0.1, "max": 2, "step": 0.05, "value": 1, "unit": "Hz" }
+        ]
+      }
+    },
+    {
+      "title": "The Normal-Mode Frequencies",
+      "paragraphs": [
+        "Guessing the mode shapes is only half the job; each mode also needs its frequency. Insert the symmetric trial motion $x_1=x_2=A\\cos(\\omega t)$ into the equations of Chapter 1 and the coupling terms cancel exactly, leaving $m\\omega^2=k$. The symmetric frequency is therefore $\\omega_1=\\sqrt{k/m}$, identical to one uncoupled mass, because the relaxed coupling spring contributes nothing. Symmetry alone predicts this result, but the substitution proves the mode is exact.",
+        "Insert the antisymmetric trial motion $x_1=-x_2=B\\cos(\\omega t)$ and the coupling spring now stretches by $2B$, adding $2k_c$ of effective stiffness to each mass. The same substitution gives $m\\omega^2=k+2k_c$, so the antisymmetric frequency is $\\omega_2=\\sqrt{(k+2k_c)/m}$, always higher than $\\omega_1$. The gap between the two frequencies grows with the coupling: a stiffer $k_c$ means a harder-pulling link and a faster antiphase vibration. Measuring the two frequencies is therefore a direct way to measure the coupling itself.",
+        "For weak coupling the split is small and a handy approximation appears. Writing $\\omega_0=\\sqrt{k/m}$ for the uncoupled frequency, the upper mode becomes $\\omega_2\\approx\\omega_0+k_c/(m\\omega_0)$, so the frequency gap is $\\Delta\\omega\\approx k_c/(m\\omega_0)$: directly proportional to the coupling stiffness. A coupling of only five percent of $k$ shifts the upper mode by about two and a half percent. This linear relationship turns frequency splitting into a precision tool, from weighing single molecules on vibrating beams to tuning coupled microwave cavities."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Split normal-mode frequencies",
+        "tex": "$$\\omega_1=\\sqrt{\\frac{k}{m}},\\qquad \\omega_2=\\sqrt{\\frac{k+2k_c}{m}},\\qquad \\Delta\\omega\\approx\\frac{k_c}{m\\omega_0}\\ \\text{(weak coupling)}$$",
+        "note": "$\\omega_1$ is the symmetric (lower) frequency, $\\omega_2$ the antisymmetric (upper) frequency, $\\omega_0=\\sqrt{k/m}$ the uncoupled frequency, and $\\Delta\\omega=\\omega_2-\\omega_1$ the split."
+      },
+      "figure": { "caption": "Frequency spectrum of the coupled pair: one uncoupled line at f0 splitting into a lower symmetric peak f1 and an upper antisymmetric peak f2 as coupling increases." },
+      "example": {
+        "title": "Splitting for the air-track carts",
+        "problem": "Take $m=0.50\\,\\text{kg}$, $k=20\\,\\text{N/m}$, and $k_c=5.0\\,\\text{N/m}$ from Chapter 1. Compute both normal-mode frequencies in rad/s and in Hz.",
+        "steps": [
+          "Lower mode: $\\omega_1=\\sqrt{20/0.50}=\\sqrt{40}=6.32\\,\\text{rad/s}$, so $f_1=6.32/(2\\pi)=1.01\\,\\text{Hz}$.",
+          "Upper mode: $\\omega_2=\\sqrt{(20+10)/0.50}=\\sqrt{60}=7.75\\,\\text{rad/s}$, so $f_2=7.75/(2\\pi)=1.23\\,\\text{Hz}$.",
+          "Split: $\\Delta f=1.23-1.01=0.22\\,\\text{Hz}$, about twenty percent of $f_0$.",
+          "Check the weak-coupling estimate: $k_c/(m\\omega_0)=5.0/(0.50\\times6.32)=1.58\\,\\text{rad/s}$ versus the exact $7.75-6.32=1.43\\,\\text{rad/s}$, close since $k_c/k=0.25$ is only moderately small."
+        ],
+        "result": "$\\omega_1=6.32\\,\\text{rad/s}$ ($f_1=1.01\\,\\text{Hz}$), $\\omega_2=7.75\\,\\text{rad/s}$ ($f_2=1.23\\,\\text{Hz}$)."
+      },
+      "checks": [
+        { "question": "With $k = 12\\,\\text{N/m}$, $k_c = 3.0\\,\\text{N/m}$, and $m = 0.50\\,\\text{kg}$, what is $\\omega_2$ in rad/s?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Which normal mode has the higher frequency?", "answer": ["antisymmetric", "antiphase", "anti-symmetric", "antisymmetric mode"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Beats: Energy Sloshing Back and Forth",
+      "paragraphs": [
+        "Pluck one mass of a weakly coupled pair and something remarkable happens: it gradually falls still while the other mass swings up, then the process reverses. Energy sloshes completely from one mass to the other and back again, even though nothing visibly carries it across. This periodic exchange is called <strong>beats</strong>, and it is the same phenomenon heard when two guitar strings are tuned almost but not quite to the same pitch. The coupling spring acts as a hidden pipe through which vibrational energy flows.",
+        "Mathematically, beats are the interference of the two normal modes. A one-sided start excites both modes equally, so each mass moves as the sum of two cosines with slightly different frequencies, $\\cos(\\omega_1 t)+\\cos(\\omega_2 t)$. A trigonometric identity rewrites this as a fast oscillation at the average frequency multiplied by a slow envelope swaying at half the difference. The envelope has period $T_b=2\\pi/(\\omega_2-\\omega_1)$, and each mass goes quiet whenever the envelope crosses zero.",
+        "The energy transfer time is half the beat period, because the first envelope zero marks the moment all energy has crossed to the partner. Weaker coupling narrows the frequency gap and stretches the beat period, so the exchange slows down; in the limit of zero coupling the beat period becomes infinite and no energy ever crosses. Piano tuners exploit exactly this: they listen to the beat rate between a string and a reference fork and tighten the string until the beats fade away. Slow beats mean close frequencies."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Beat envelope and beat period",
+        "tex": "$$x(t)=2A\\cos\\left(\\frac{\\Delta\\omega}{2}t\\right)\\cos(\\bar{\\omega}t),\\qquad T_b=\\frac{2\\pi}{\\omega_2-\\omega_1}=\\frac{1}{f_2-f_1}$$",
+        "note": "$\\bar{\\omega}=(\\omega_1+\\omega_2)/2$ is the fast average frequency, $\\Delta\\omega=\\omega_2-\\omega_1$ the slow difference, $T_b$ the beat period, and full energy transfer takes $T_b/2$."
+      },
+      "figure": { "caption": "Displacement versus time for one mass showing fast oscillations inside a slow beat envelope, with the partner mass curve exactly out of step so the total energy stays constant." },
+      "example": {
+        "title": "Beat period of the air-track pair",
+        "problem": "The carts of Chapter 3 have $f_1=1.01\\,\\text{Hz}$ and $f_2=1.23\\,\\text{Hz}$. The left cart is plucked $4.0\\,\\text{cm}$ while the right cart starts at rest at equilibrium. Find the beat period and the time of first complete energy transfer.",
+        "steps": [
+          "Frequency gap: $\\Delta f=1.23-1.01=0.22\\,\\text{Hz}$.",
+          "Beat period: $T_b=1/\\Delta f=1/0.22=4.5\\,\\text{s}$.",
+          "First full transfer at half a beat: $T_b/2=2.3\\,\\text{s}$.",
+          "At $t=2.3\\,\\text{s}$ the left cart momentarily stops and the right cart swings with nearly the full $4.0\\,\\text{cm}$."
+        ],
+        "result": "$T_b\\approx4.5\\,\\text{s}$; first complete transfer at $t\\approx2.3\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "Two modes at $f_1 = 2.00\\,\\text{Hz}$ and $f_2 = 2.10\\,\\text{Hz}$ beat together. What is the beat period in seconds?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What physical quantity sloshes between the masses during beats?", "answer": ["energy"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Lab: Tuning the Beat Rate",
+        "description": "Change the frequency gap and the phase to watch the beat envelope stretch, shrink, and shift.",
+        "config": { "mode": "beat" },
+        "sliders": [
+          { "key": "frequency", "label": "Frequency gap (df)", "min": 0.5, "max": 3, "step": 0.05, "value": 1, "unit": "Hz" },
+          { "key": "phase", "label": "Phase shift", "min": 0, "max": 180, "step": 5, "value": 0, "unit": "deg" }
+        ]
+      }
+    },
+    {
+      "title": "Driven Response and Resonance Splitting",
+      "paragraphs": [
+        "So far the pair has vibrated freely, but driving it with a sinusoidal force reveals a striking signature. Sweep the drive frequency slowly upward while pushing on one mass: the response swells into a tall peak at $\\omega_1$, collapses almost to nothing between the modes, then swells again at $\\omega_2$. A single oscillator shows one resonance peak, but the coupled pair shows two with a deep valley between them. This doubling is called <strong>resonance splitting</strong>.",
+        "The valley is as informative as the peaks. At a frequency between the modes, the driven mass barely moves at all while the partner swings vigorously, a phenomenon called <strong>antiresonance</strong>. The coupling-spring force cancels the drive force on the pushed mass almost exactly, funneling all the input energy into the hidden partner. Engineers exploit this cancellation in tuned-mass dampers: a secondary mass attached to a skyscraper drinks up the wind-driven shaking so the structure itself barely moves.",
+        "Resonance splitting appears far beyond mechanics. Two coupled microwave cavities, two atoms sharing one excitation, or a photon coupled to a quantum dot all show the same split-peak spectrum, known in quantum optics as vacuum Rabi splitting or an avoided crossing. The size of the split always measures the coupling strength: strong links push the peaks far apart, while weak links leave them nearly merged. Whenever you see one spectral line become two, suspect that two oscillators are secretly coupled."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Split driven resonances",
+        "tex": "$$A(\\omega)\\ \\text{peaks at}\\ \\omega_1=\\sqrt{\\frac{k}{m}}\\ \\text{and}\\ \\omega_2=\\sqrt{\\frac{k+2k_c}{m}},\\qquad \\Delta\\omega\\approx\\frac{k_c}{m\\omega_0}$$",
+        "note": "$A(\\omega)$ is the steady-state response amplitude, the two peaks sit at the normal-mode frequencies, the dip between them is the antiresonance, and the split $\\Delta\\omega$ grows with the coupling $k_c$."
+      },
+      "figure": { "caption": "Driven response amplitude versus drive frequency showing twin resonance peaks at f1 and f2 with an antiresonance dip between them, compared with the single dashed peak of one uncoupled mass." },
+      "example": {
+        "title": "Reading coupling from a split spectrum",
+        "problem": "A driven pair shows response peaks at $f_1=1.01\\,\\text{Hz}$ and $f_2=1.23\\,\\text{Hz}$. Each mass is $m=0.50\\,\\text{kg}$ and each wall spring is $k=20\\,\\text{N/m}$. Use the split to determine the coupling stiffness $k_c$.",
+        "steps": [
+          "Convert to angular frequencies: $\\omega_1=2\\pi(1.01)=6.35\\,\\text{rad/s}$, $\\omega_2=2\\pi(1.23)=7.73\\,\\text{rad/s}$.",
+          "Square and subtract: $\\omega_2^2-\\omega_1^2=59.8-40.3=19.5\\,\\text{s}^{-2}$.",
+          "From $\\omega_2^2-\\omega_1^2=2k_c/m$: $k_c=m(19.5)/2=0.50\\times19.5/2=4.9\\,\\text{N/m}$.",
+          "The spectrum recovers the $5.0\\,\\text{N/m}$ coupling spring within rounding error."
+        ],
+        "result": "$k_c\\approx4.9\\,\\text{N/m}$."
+      },
+      "checks": [
+        { "question": "Response peaks sit at $\\omega_1 = 6.0\\,\\text{rad/s}$ and $\\omega_2 = 8.0\\,\\text{rad/s}$ with $m = 0.50\\,\\text{kg}$. Use $\\omega_2^2-\\omega_1^2=2k_c/m$ to find $k_c$ in N/m.", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "What is the nearly motionless dip between the two driven peaks called?", "answer": ["antiresonance", "anti-resonance"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Symmetry, Matrices, and Eigenvectors",
+      "paragraphs": [
+        "The two-mode pattern is really linear algebra in disguise. Collect the displacements into a vector $\\vec{x}=(x_1,x_2)$ and the equations of motion become $M\\ddot{\\vec{x}}=-K\\vec{x}$, where $M$ is the diagonal mass matrix and $K$ the stiffness matrix holding $k+k_c$ on its diagonal and $-k_c$ off it. Seeking oscillations of the form $\\vec{x}=\\vec{v}\\cos(\\omega t)$ turns the differential equations into the algebraic eigenvalue problem $K\\vec{v}=\\omega^2 M\\vec{v}$. Normal modes are eigenvectors, and squared frequencies are eigenvalues.",
+        "For identical masses the mass matrix is just $m$ times the identity, so the mode shapes are the eigenvectors of $K$ itself. The stiffness matrix with $k+k_c$ on the diagonal and $-k_c$ off the diagonal has eigenvector $(1,1)$ with eigenvalue $k$ and eigenvector $(1,-1)$ with eigenvalue $k+2k_c$, reproducing both modes and both frequencies at once. The swap symmetry of the system forces $K$ to have this mirror form, which guarantees the eigenvectors are perpendicular. Perpendicular mode shapes do not exchange energy without damping, so each mode rings on independently.",
+        "This matrix view scales to systems no one could guess by hand. Three masses give a three-by-three stiffness matrix with three eigenvectors, a molecule with $N$ atoms has $3N-6$ vibrational modes, and a bridge model with thousands of elements yields its mode shapes from one large eigenvalue computation. The recipe never changes: build the mass and stiffness matrices, solve the eigenvalue problem, and read off the frequencies and shapes. Every commercial vibration program is, at heart, solving $K\\vec{v}=\\omega^2 M\\vec{v}$ on a grand scale."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The eigenvalue problem of vibration",
+        "tex": "$$K\\vec{v}=\\omega^2 M\\vec{v},\\qquad \\det(K-\\omega^2 M)=0$$",
+        "note": "$K$ is the stiffness matrix, $M$ the mass matrix, $\\vec{v}$ a modal eigenvector, $\\omega^2$ its eigenvalue, and the determinant condition selects the allowed normal-mode frequencies."
+      },
+      "figure": { "caption": "The stiffness matrix K with k+kc on the diagonal and -kc off it, beside its two perpendicular eigenvectors (1,1) and (1,-1) drawn as arrows in the x1-x2 plane." },
+      "example": {
+        "title": "Eigenvalues of the cart pair",
+        "problem": "For $k=20\\,\\text{N/m}$, $k_c=5.0\\,\\text{N/m}$, and $m=0.50\\,\\text{kg}$, write the stiffness matrix $K$ and verify that $(1,-1)$ is an eigenvector with eigenvalue $m\\omega_2^2$.",
+        "steps": [
+          "Diagonal entries are $k+k_c=25$ and off-diagonals are $-k_c=-5$, all in N/m.",
+          "Multiply: row one gives $25+5=30$ and row two gives $-5-25=-30$, so the result is $30(1,-1)$.",
+          "Eigenvalue $30\\,\\text{N/m}$ gives $\\omega^2=30/0.50=60\\,\\text{s}^{-2}$, so $\\omega=7.75\\,\\text{rad/s}=\\omega_2$.",
+          "The antisymmetric shape is confirmed as an exact eigenvector with the upper frequency."
+        ],
+        "result": "$(1,-1)$ is an eigenvector with eigenvalue $30\\,\\text{N/m}$, giving $\\omega_2=7.75\\,\\text{rad/s}$."
+      },
+      "checks": [
+        { "question": "The stiffness matrix with 25 on the diagonal and -5 off it acts on $(1,1)$. What is the eigenvalue in N/m?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "Normal-mode shapes are the what of the stiffness matrix?", "answer": ["eigenvectors", "eigenvector"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Lab: Shaping the Mode Arrows",
+        "description": "Change the matrix entries to watch the eigenvector arrows rotate and the eigenvalue splitting widen or narrow.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Diagonal stiffness (a)", "min": 0, "max": 2, "step": 0.05, "value": 1, "unit": "" },
+          { "key": "b", "label": "Coupling entry (b)", "min": -1, "max": 1, "step": 0.05, "value": -0.25, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Damping and Real Coupled Systems",
+      "paragraphs": [
+        "Real oscillators lose energy to friction, air drag, and sound, and each normal mode decays with its own lifetime. Adding a small viscous force $-b\\dot{x}$ on each mass multiplies every mode by the envelope $e^{-bt/(2m)}$ while barely shifting its frequency. The sharpness of each resonance is captured by the <strong>quality factor</strong> $Q=m\\omega_0/b$: large $Q$ means many clean oscillations before decay, small $Q$ means the motion dies quickly. Beats stay visible only if several energy exchanges fit inside the decay time.",
+        "Coupled pendulums are the classic demonstration: two swings hung from a shared flexible support trade motion back and forth exactly like the carts. Molecules do the same at the atomic scale, where the symmetric and antisymmetric stretches of carbon dioxide absorb infrared light at different wavenumbers, $1388\\,\\text{cm}^{-1}$ and $2349\\,\\text{cm}^{-1}$. Civil engineers meet the same physics in footbridges, where pedestrian footsteps can pump a sideways mode until the deck sways. Damping links, tuned-mass absorbers, and stiffer decks all push the modes apart or drain their energy.",
+        "Damping also decides whether resonance splitting can be seen at all. If the two peaks sit closer together than their widths, they merge into one broad hump and the coupling hides; resolving the split needs $\\Delta\\omega$ larger than about $\\omega_0/Q$. Clockmakers and sensor designers therefore chase high quality factors, with quartz crystals reaching $Q$ above one million. Whether you want the split visible, as in a sensor, or smeared away, as in a quiet machine mount, the design knob is the same ratio of coupling to damping."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Damped modes and the quality factor",
+        "tex": "$$x(t)=Ae^{-(b/2m)t}\\cos(\\omega' t),\\qquad Q=\\frac{m\\omega_0}{b},\\qquad \\tau=\\frac{2m}{b}$$",
+        "note": "$b$ is the viscous damping coefficient, $\\omega'\\approx\\omega_0$ the slightly lowered frequency, $Q$ the count of radians of oscillation per decay time, and $\\tau$ the amplitude decay time."
+      },
+      "figure": { "caption": "Damped beats: two decaying oscillation curves whose envelopes shrink with time constant tau while energy still exchanges, plus a Q-factor scale from door-closer to quartz crystal." },
+      "example": {
+        "title": "How long do the cart beats last?",
+        "problem": "Each $0.50\\,\\text{kg}$ cart feels viscous damping $b=0.050\\,\\text{kg/s}$. Compute the decay time $\\tau$, the quality factor $Q$ at $\\omega_0=6.32\\,\\text{rad/s}$, and the number of beat periods ($T_b=4.5\\,\\text{s}$) visible before the amplitude falls to one third.",
+        "steps": [
+          "Decay time: $\\tau=2m/b=1.0/0.050=20\\,\\text{s}$.",
+          "Quality factor: $Q=m\\omega_0/b=0.50\\times6.32/0.050=63$.",
+          "Amplitude falls to one third when $e^{-t/\\tau}=1/3$, so $t=\\tau\\ln3=20\\times1.10=22\\,\\text{s}$.",
+          "Visible beats: $22/4.5\\approx4.9$, so about five full energy exchanges show before the motion fades."
+        ],
+        "result": "$\\tau=20\\,\\text{s}$, $Q=63$, and roughly five beat periods remain visible."
+      },
+      "checks": [
+        { "question": "With $m = 0.50\\,\\text{kg}$ and $b = 0.050\\,\\text{kg/s}$, what is the decay time $\\tau$ in seconds?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "The ratio m*omega0/b that measures resonance sharpness is called the quality what?", "answer": ["factor"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Chains, Lattices, and Traveling Waves",
+      "paragraphs": [
+        "Nothing limits the idea to two masses: a chain of $N$ identical masses linked by springs has exactly $N$ normal modes, each with its own frequency and shape. The lowest mode moves the whole chain in one broad hump, higher modes add more nodes, and the highest mode zigzags with neighbors always opposite. Plucking the chain excites a recipe of these modes, and their interference sends pulses traveling down the line. Standing modes and traveling pulses are two views of the same motion.",
+        "As the chain grows long, the mode frequencies crowd into a continuous band described by the <strong>dispersion relation</strong> $\\omega=2\\sqrt{k/m}\\,|\\sin(qa/2)|$, where $a$ is the spacing and $q$ the wavenumber. Long waves with small $q$ travel at speed $v=a\\sqrt{k/m}$, but short waves near the zone edge slow down and stop: the lattice cannot carry wavelengths shorter than twice the spacing. This cutoff sets the highest vibration frequency a crystal can support, which controls its heat capacity at low temperatures through the Debye model.",
+        "Quantized lattice vibrations are called <strong>phonons</strong>, the particles of sound and heat in solids. Heat flows when phonons scatter through a crystal, electric resistance grows as electrons collide with phonons, and some superconductors pair electrons through phonon exchange. The two carts on an air track therefore open a door to all of condensed-matter physics: master two coupled oscillators and you hold the key to crystals, electrical conduction, and the thermal behavior of matter itself."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Dispersion of the mass-spring chain",
+        "tex": "$$\\omega(q)=2\\sqrt{\\frac{k}{m}}\\left|\\sin\\frac{qa}{2}\\right|,\\qquad v=a\\sqrt{\\frac{k}{m}}\\ \\text{(long waves)}$$",
+        "note": "$q$ is the wavenumber, $a$ the mass spacing, $k$ the link stiffness, $m$ each mass, $\\omega(q)$ the allowed frequency band, and $v$ the long-wavelength wave speed."
+      },
+      "figure": { "caption": "A chain of six masses joined by springs with the first three standing mode shapes drawn beneath, plus the sine-shaped dispersion curve flattening at the zone edge." },
+      "example": {
+        "title": "Wave speed on a mass-spring chain",
+        "problem": "A chain has masses $m=0.50\\,\\text{kg}$ spaced $a=0.10\\,\\text{m}$ apart with links $k=20\\,\\text{N/m}$. Find the long-wave speed and the highest frequency the chain can carry.",
+        "steps": [
+          "Long-wave speed: $v=a\\sqrt{k/m}=0.10\\times\\sqrt{40}=0.10\\times6.32=0.632\\,\\text{m/s}$.",
+          "Top of the band at $qa=\\pi$: $\\omega_{max}=2\\sqrt{k/m}=2\\times6.32=12.6\\,\\text{rad/s}$.",
+          "As a frequency: $f_{max}=12.6/(2\\pi)=2.01\\,\\text{Hz}$.",
+          "No wave above $2.0\\,\\text{Hz}$ can propagate; faster shaking just dies out locally."
+        ],
+        "result": "$v\\approx0.63\\,\\text{m/s}$ and $f_{max}\\approx2.0\\,\\text{Hz}$."
+      },
+      "checks": [
+        { "question": "A chain with $a = 0.20\\,\\text{m}$, $k = 25\\,\\text{N/m}$, and $m = 1.0\\,\\text{kg}$ carries long waves. What is $v$ in m/s?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "The quantized vibrations of a crystal lattice are called what?", "answer": ["phonons", "phonon"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Lab: Chain Modes as Standing Waves",
+        "description": "Tune the frequency and wavelength to fit one, two, or three half-waves onto the chain.",
+        "config": { "mode": "standing" },
+        "sliders": [
+          { "key": "frequency", "label": "Frequency (f)", "min": 0.5, "max": 4, "step": 0.1, "value": 1, "unit": "Hz" },
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "m" }
+        ]
+      }
+    }
+  ]
+}

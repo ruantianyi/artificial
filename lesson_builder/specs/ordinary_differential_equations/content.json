@@ -1,0 +1,284 @@
+{
+  "slug": "ordinary_differential_equations",
+  "title": "Ordinary Differential Equations",
+  "subtitle": "Classify, solve, and model with differential equations, from separable and linear first-order methods to second-order oscillations, Laplace transforms, and nonlinear phase-plane analysis.",
+  "heroLead": "The Mathematics of",
+  "overview": "Differential equations turn laws of change into predictions. This lesson classifies equations by order and linearity, solves separable and first-order linear equations, models growth, cooling, and mixing, conquers second-order oscillations and resonance, and introduces phase lines and Laplace transforms, with simulators and fully worked examples throughout.",
+  "sim": {
+    "type": "oscillator",
+    "title": "Oscillation Lab: Springs as Second-Order Equations",
+    "description": "Adjust damping, natural frequency, and starting amplitude to see how the underlying ODE solution changes shape.",
+    "config": { "mode": "spring" },
+    "sliders": [
+      { "key": "damping", "label": "Damping ratio", "min": 0, "max": 1, "step": 0.05, "value": 0.1, "unit": "ratio" },
+      { "key": "frequency", "label": "Natural frequency", "min": 0.2, "max": 2, "step": 0.1, "value": 0.5, "unit": "Hz" },
+      { "key": "amplitude", "label": "Starting amplitude", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "m" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "What Is a Differential Equation? Order, Solutions, and Initial Conditions",
+      "paragraphs": [
+        "A differential equation relates an unknown function to its derivatives, turning a law about rates of change into a problem about finding the function itself. An <strong>ordinary differential equation</strong> (ODE) involves derivatives with respect to a single independent variable, such as $dy/dt = 2y$, while a partial differential equation involves several. The <strong>order</strong> of an equation is the highest derivative it contains, so $y'' + 3y' + 2y = 0$ is second order.",
+        "An equation is <strong>linear</strong> when the unknown function and its derivatives appear only to the first power, multiplied by functions of the independent variable, as in $y' + t^2 y = \\sin t$. Terms like $(y')^2$, $y y'$, or $\\sin y$ make an equation <strong>nonlinear</strong>, and nonlinear equations are usually much harder to solve. Linearity matters because linear equations obey superposition: sums and constant multiples of homogeneous solutions are again solutions, which organizes the whole solution set.",
+        "Solving an ODE means finding every function that satisfies it on some interval, and that answer always contains arbitrary constants, one per unit of order. Fixing those constants requires extra data: an <strong>initial value problem</strong> prescribes $y(t_0)$, and for second-order equations also $y'(t_0)$, which selects one curve from the family. Under mild continuity conditions the solution is unique, so the initial state fully determines the future, exactly as physics demands."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Order and general form",
+        "tex": "$$F(t, y, y', y'', \\dots, y^{(n)}) = 0 \\quad \\text{has order } n$$",
+        "note": "$t$ is the independent variable, $y$ the unknown function, $y^{(n)}$ its $n$th derivative, and the order $n$ is the highest derivative present; the equation is linear if $y$ and its derivatives appear only to the first power."
+      },
+      "figure": { "caption": "Family of exponential solution curves y = C e^{2t} for several values of C, showing how the initial point on the line t = 0 selects one curve." },
+      "example": {
+        "title": "Verifying a solution and applying an initial condition",
+        "problem": "Show that $y = Ce^{2t}$ satisfies $dy/dt = 2y$ for any constant $C$, then find the particular solution with $y(0) = 3$ and evaluate it at $t = 1$.",
+        "steps": [
+          "Differentiate the candidate: $dy/dt = 2Ce^{2t} = 2y$, which matches the right side for every $C$, so the whole family solves the equation.",
+          "Apply the initial condition: $y(0) = Ce^{0} = C = 3$, hence the particular solution is $y = 3e^{2t}$.",
+          "Evaluate at $t = 1$: $y(1) = 3e^{2} = 3(7.389) = 22.167$, or about $22.2$."
+        ],
+        "result": "$y = 3e^{2t}$ with $y(1) \\approx 22.2$."
+      },
+      "checks": [
+        { "question": "The equation $t^2 y''' - 4y' + 6y = e^t$ has order what? Enter the order as an integer.", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Is the equation $y' + t^2 y = \\sin t$ linear or nonlinear?", "answer": ["linear"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Slope Fields and Euler's Method",
+      "paragraphs": [
+        "Even when no formula exists, the equation $y' = f(t, y)$ tells us the slope of the solution at every point, and drawing those short tangent segments produces a <strong>slope field</strong>. Solution curves thread through the field by following the local arrows, so you can sketch their shapes, spot equilibria where $f = 0$, and predict long-term behavior without integrating. This geometric view is the foundation of qualitative theory and of every numerical solver.",
+        "<strong>Euler's method</strong> turns the slope field into arithmetic: from $(t_n, y_n)$, follow the local slope $f(t_n, y_n)$ along its tangent line for one step $h$ to reach $t_{n+1} = t_n + h$. Repeating this builds a polygonal path that approximates the true curve, and halving $h$ roughly halves the global error, which is why the method is called first order. Each step is cheap, but hundreds may be needed where the solution bends sharply.",
+        "Euler's method also reveals its own limits: tangent lines overshoot curving solutions, errors accumulate step after step, and stiff equations with fast and slow scales force impractically tiny steps. Better solvers such as improved Euler and fourth-order Runge-Kutta sample extra slopes per step to cancel leading errors. Still, Euler remains the right first tool because its mistakes are transparent, and understanding them explains what every fancier method is fixing."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Euler step",
+        "tex": "$$y_{n+1} = y_n + h\\,f(t_n, y_n), \\qquad t_{n+1} = t_n + h$$",
+        "note": "$(t_n, y_n)$ is the current point, $h$ the step size, $f$ the slope function from $y' = f(t, y)$, and the global error shrinks roughly in proportion to $h$."
+      },
+      "figure": { "caption": "Slope field of y' = y with short tangent ticks, the red Euler polygon with step h = 0.5, and the dashed exact solution y = e^t for comparison." },
+      "example": {
+        "title": "Two Euler steps on exponential growth",
+        "problem": "Use Euler's method with step $h = 0.5$ to estimate $y(1)$ for $y' = y$ with $y(0) = 1$, then compare with the exact value $e \\approx 2.718$.",
+        "steps": [
+          "First step: $y_1 = y_0 + h y_0 = 1 + 0.5(1) = 1.5$ at $t_1 = 0.5$.",
+          "Second step: $y_2 = y_1 + h y_1 = 1.5 + 0.5(1.5) = 2.25$ at $t_2 = 1.0$, so the Euler estimate is $2.25$.",
+          "Exact value $e^1 \\approx 2.718$, so the error is $2.718 - 2.25 = 0.468$, about $17$ percent low; halving $h$ to $0.25$ cuts the error roughly in half."
+        ],
+        "result": "Euler with $h = 0.5$ gives $y(1) \\approx 2.25$ versus $e \\approx 2.718$."
+      },
+      "checks": [
+        { "question": "One Euler step for $y' = 2t$ with $y(0) = 1$ and $h = 0.5$ gives what value of $y_1$?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "If you halve the Euler step size h, does the global error roughly halve or quarter?", "answer": ["halve", "half", "halves"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: slopes versus solutions",
+        "description": "Change the growth coefficient and initial value to see how the slope function steers the solution curve.",
+        "config": { "mode": "derivative" },
+        "sliders": [
+          { "key": "a", "label": "Growth rate a", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "1/s" },
+          { "key": "x0", "label": "Initial value x0", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Separable Equations",
+      "paragraphs": [
+        "A first-order equation is <strong>separable</strong> when it can be rearranged so that each side involves only one variable, in the form $g(y)\\,dy = f(t)\\,dt$. Many growth, decay, and motion models factor this way, including $dy/dt = ky$, $dy/dt = -2ty$, and $dy/dt = y^2 \\sin t$. The test is algebraic: if $f(t, y)$ splits into a product $p(t)\\,q(y)$, the equation separates, and integration finishes the job.",
+        "The method is to divide by $q(y)$, integrate both sides, and solve for $y$ when possible, absorbing constants into one $C$. The result is often implicit, such as $\\ln|y| = -t^2 + C$, and exponentiating gives the explicit family $y = Ce^{-t^2}$. Always apply the initial condition by substituting $t_0$ and $y_0$ before or after solving; both routes fix $C$ and select the single curve through the given point.",
+        "One trap deserves care: dividing by $q(y)$ silently assumes $q(y)$ is never zero, so any root $y = y_{eq}$ with $q(y_{eq}) = 0$ is an <strong>equilibrium solution</strong> the algebra may discard. Check each constant candidate in the original equation and keep the ones that work, since they are often the most important solutions physically. For $dy/dt = y(1 - y)$, the constants $y = 0$ and $y = 1$ both solve the equation yet vanish from the separated form $dy/(y(1-y)) = dt$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Separation of variables",
+        "tex": "$$\\int \\frac{dy}{q(y)} = \\int p(t)\\,dt + C \\qquad \\text{for } \\frac{dy}{dt} = p(t)\\,q(y)$$",
+        "note": "$p$ depends only on $t$, $q$ only on $y$, $C$ is the arbitrary constant, and constant roots of $q(y) = 0$ must be tested separately as equilibrium solutions."
+      },
+      "figure": { "caption": "Separable decay curve y = 5 e^{-t^2} falling from y(0) = 5 toward the equilibrium line y = 0, with separation arrows from dy/y to -2t dt." },
+      "example": {
+        "title": "Gaussian decay from a separable equation",
+        "problem": "Solve $dy/dt = -2ty$ with $y(0) = 5$ and compute $y(1)$ to three decimal places.",
+        "steps": [
+          "Separate: $dy/y = -2t\\,dt$ for $y \\neq 0$, then integrate: $\\ln|y| = -t^2 + C$.",
+          "Exponentiate: $|y| = e^C e^{-t^2}$, so $y = Ae^{-t^2}$ with $A = \\pm e^C$; the initial condition gives $5 = A e^0$, hence $A = 5$.",
+          "Evaluate: $y(1) = 5e^{-1} = 5(0.367879) = 1.839395$, or $1.839$ to three decimals."
+        ],
+        "result": "$y = 5e^{-t^2}$ with $y(1) \\approx 1.839$."
+      },
+      "checks": [
+        { "question": "Solve $dy/dx = 3x^2$ with $y(0) = 1$. What is $y(2)$?", "answer": 9, "placeholder": "Enter a number" },
+        { "question": "Is $dy/dt = t + y$ separable? Answer yes or no.", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "First-Order Linear Equations and Integrating Factors",
+      "paragraphs": [
+        "A first-order <strong>linear equation</strong> has the standard form $y' + P(t)y = Q(t)$, where $P$ and $Q$ are known functions of $t$ alone. Unlike separable equations, the $y$ term cannot be divided away when $Q$ is nonzero, so a new idea is needed. The strategy is to multiply through by a helper function that collapses the left side into a single derivative, after which one integration ends the problem.",
+        "That helper is the <strong>integrating factor</strong> $\\mu(t) = e^{\\int P(t)\\,dt}$, chosen precisely so that $\\mu y' + \\mu P y = (\\mu y)'$ by the product rule. Multiplying the equation by $\\mu$ gives $(\\mu y)' = \\mu Q$, and integrating yields $y = \\mu^{-1}(\\int \\mu Q\\,dt + C)$. The formula looks heavy, but in practice you compute $\\mu$, multiply, integrate the right side, and divide back, four mechanical steps that never change.",
+        "Two details prevent most errors: always divide the equation into standard form before reading off $P$, and keep the sign of $P$ exactly as it appears. A forcing term $Q$ drives the solution toward a <strong>steady state</strong> while the homogeneous part decays, so long-term predictions often need only the particular piece. This structure explains charging capacitors, warming rooms, and drug concentrations, where transients fade and the forced response remains."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Integrating factor solution",
+        "tex": "$$\\mu(t) = e^{\\int P(t)\\,dt}, \\qquad y = \\frac{1}{\\mu(t)}\\left(\\int \\mu(t)\\,Q(t)\\,dt + C\\right)$$",
+        "note": "For $y' + P(t)y = Q(t)$, $\\mu$ is the integrating factor, $Q$ the forcing term, and $C$ is fixed by the initial condition."
+      },
+      "figure": { "caption": "Linear-equation response y = 3 - 2 e^{-2t} rising from y(0) = 1 toward the dashed steady state y = 3, annotated with the integrating factor mu(t) = e^{2t}." },
+      "example": {
+        "title": "Relaxation toward a steady state",
+        "problem": "Solve $y' + 2y = 6$ with $y(0) = 1$ and evaluate $y(1)$ to three decimal places.",
+        "steps": [
+          "Read $P = 2$, so $\\mu = e^{\\int 2\\,dt} = e^{2t}$; multiply: $(e^{2t} y)' = 6e^{2t}$.",
+          "Integrate: $e^{2t} y = 3e^{2t} + C$, hence $y = 3 + Ce^{-2t}$; the condition $y(0) = 1$ gives $C = -2$.",
+          "So $y = 3 - 2e^{-2t}$ and $y(1) = 3 - 2e^{-2} = 3 - 2(0.135335) = 2.729329$, or $2.729$."
+        ],
+        "result": "$y = 3 - 2e^{-2t}$ with $y(1) \\approx 2.729$."
+      },
+      "checks": [
+        { "question": "For $y' + 4y = 8$, the integrating factor is $e^{kt}$. What is the number k?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "What is mu(t) called: integrating, separating, or characteristic?", "answer": ["integrating"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: reaction rate as a linear equation",
+        "description": "Change the rate constant and reactant concentration to see first-order kinetics relax toward equilibrium.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "rate", "label": "Rate constant", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "1/min" },
+          { "key": "concentration", "label": "Reactant conc.", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "M" }
+        ]
+      }
+    },
+    {
+      "title": "Modeling with First-Order Equations: Growth, Cooling, and Mixing",
+      "paragraphs": [
+        "The equation $y' = ky$ is the simplest model in science: the rate of change is proportional to the current amount, with solution $y = y_0 e^{kt}$. Positive $k$ means <strong>exponential growth</strong>, from bacteria to bank balances, while negative $k$ means <strong>exponential decay</strong>, from radioactive nuclei to drug levels. The constant $k$ is fixed by one measurement, such as a doubling time $T$ with $k = (\\ln 2)/T$ or a half-life with $k = -(\\ln 2)/T$.",
+        "<strong>Newton's law of cooling</strong> states that a body's temperature $T$ approaches its surroundings $T_s$ at a rate proportional to the gap, $dT/dt = -k(T - T_s)$. The solution $T = T_s + (T_0 - T_s)e^{-kt}$ drops steeply at first and then levels off, which is why a hot drink cools fast initially and lingers near room temperature. The same mathematics governs warming, charging toward a supply voltage, and any approach to equilibrium driven by a difference.",
+        "A <strong>mixing problem</strong> tracks the mass $x(t)$ of salt in a tank as brine flows in and out, giving $dx/dt = r_{in}c_{in} - r_{out}(x/V)$. When volume stays constant this is a first-order linear equation whose solution rises or falls toward the inlet concentration. Checking units, signs, and the long-term limit $x \\to Vc_{in}$ catches nearly every setup mistake before any integration begins."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Growth, decay, and cooling",
+        "tex": "$$y(t) = y_0 e^{kt}, \\qquad T(t) = T_s + (T_0 - T_s)e^{-kt}$$",
+        "note": "$y_0$ is the initial amount with growth rate $k$, while $T_s$ is the surrounding temperature, $T_0$ the initial temperature, and $k > 0$ the cooling constant."
+      },
+      "figure": { "caption": "Half-life decay from 800 g with markers at 12 h and 24 h beside a Newton cooling curve falling toward the surrounding temperature T_s." },
+      "example": {
+        "title": "Dating a sample by half-lives",
+        "problem": "A sample of $800\\,\\text{g}$ of a radioisotope has a half-life of $12\\,\\text{h}$. How much remains after $30\\,\\text{h}$?",
+        "steps": [
+          "Write $k$ from the half-life: $k = -(\\ln 2)/12 = -0.057762\\,\\text{h}^{-1}$.",
+          "Amount follows $y = 800e^{kt} = 800e^{-0.057762t}$ grams.",
+          "At $t = 30$: $y = 800e^{-1.732869} = 800(0.176777) = 141.42\\,\\text{g}$, matching $800(1/2)^{2.5}$ since $30/12 = 2.5$ half-lives."
+        ],
+        "result": "About $141\\,\\text{g}$ remains after $30\\,\\text{h}$."
+      },
+      "checks": [
+        { "question": "A culture doubles every 3 hours. Starting from 200 cells, how many cells are present after 9 hours?", "answer": 1600, "placeholder": "Enter a number" },
+        { "question": "In Newton's cooling law, does the temperature gap shrink exponentially or linearly?", "answer": ["exponentially", "exponential"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Second-Order Linear Homogeneous Equations",
+      "paragraphs": [
+        "A second-order linear homogeneous equation $ay'' + by' + cy = 0$ with constant coefficients is solved by guessing exponentials $y = e^{rt}$, because every derivative of an exponential is a multiple of itself. Substitution gives the <strong>characteristic equation</strong> $ar^2 + br + c = 0$, whose roots decide the entire solution family. This reduction from calculus to algebra is the central trick of linear constant-coefficient theory.",
+        "The discriminant $b^2 - 4ac$ sorts every case: distinct real roots give $y = C_1 e^{r_1 t} + C_2 e^{r_2 t}$, a repeated root gives $y = (C_1 + C_2 t)e^{rt}$, and complex roots $\\alpha \\pm i\\beta$ give $y = e^{\\alpha t}(C_1 \\cos \\beta t + C_2 \\sin \\beta t)$. The extra factor of $t$ in the repeated case is essential, since $e^{rt}$ alone spans only one dimension of a two-dimensional solution space. Physically these cases are overdamped, critically damped, and underdamped motion.",
+        "Two initial values $y(t_0)$ and $y'(t_0)$ fix the two constants, matching the physics: a mass-spring state needs both position and velocity. Independence of the two basis solutions is certified by a nonzero <strong>Wronskian</strong> $W = y_1 y_2' - y_2 y_1'$, and Abel's theorem says $W$ either never vanishes or is always zero. Whenever your two pieces are genuinely independent, their combination reaches every possible initial state exactly once."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Characteristic equation and solution forms",
+        "tex": "$$ar^2 + br + c = 0, \\qquad y = C_1 e^{r_1 t} + C_2 e^{r_2 t}$$",
+        "note": "$r_1, r_2$ are the characteristic roots for $ay'' + by' + cy = 0$; a repeated root $r$ gives $(C_1 + C_2 t)e^{rt}$ and complex roots $\\alpha \\pm i\\beta$ give $e^{\\alpha t}(C_1\\cos\\beta t + C_2\\sin\\beta t)$."
+      },
+      "figure": { "caption": "Three free-vibration responses from the same start: smooth overdamped return, fastest critical return, and oscillating underdamped decay." },
+      "example": {
+        "title": "Distinct real roots with initial data",
+        "problem": "Solve $y'' - 5y' + 6y = 0$ with $y(0) = 1$ and $y'(0) = 4$, then evaluate $y(1)$.",
+        "steps": [
+          "Characteristic equation: $r^2 - 5r + 6 = (r-2)(r-3) = 0$, so $r_1 = 2$, $r_2 = 3$ and $y = C_1 e^{2t} + C_2 e^{3t}$.",
+          "Initial data give $C_1 + C_2 = 1$ and $2C_1 + 3C_2 = 4$, hence $C_1 = -1$ and $C_2 = 2$.",
+          "Thus $y = -e^{2t} + 2e^{3t}$, and $y(1) = -e^2 + 2e^3 = -7.389 + 40.171 = 32.782$, about $32.8$."
+        ],
+        "result": "$y = -e^{2t} + 2e^{3t}$ with $y(1) \\approx 32.8$."
+      },
+      "checks": [
+        { "question": "The characteristic equation of $y'' - 4y = 0$ has roots r = 2 and r = -2. What is the larger root?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "For a repeated characteristic root r, the second solution multiplies the exponential by t or by t squared?", "answer": ["t"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: damping regimes of free vibration",
+        "description": "Raise the damping through critical to watch the response change from oscillation to smooth return.",
+        "config": { "mode": "energy" },
+        "sliders": [
+          { "key": "damping", "label": "Damping", "min": 0, "max": 1, "step": 0.05, "value": 0.1, "unit": "ratio" },
+          { "key": "frequency", "label": "Natural freq.", "min": 0.2, "max": 2, "step": 0.1, "value": 0.5, "unit": "Hz" }
+        ]
+      }
+    },
+    {
+      "title": "Nonhomogeneous Equations: Undetermined Coefficients and Resonance",
+      "paragraphs": [
+        "For $ay'' + by' + cy = F(t)$, the full solution is $y = y_h + y_p$: the homogeneous part $y_h$ carries the initial conditions while any single <strong>particular solution</strong> $y_p$ balances the forcing $F$. Superposition guarantees this split works, and $y_h$ always comes from the characteristic equation of chapter 6. The remaining task is to manufacture one $y_p$, and for the forcing terms of practice there is a direct recipe.",
+        "The <strong>method of undetermined coefficients</strong> guesses a $y_p$ of the same family as $F$: a degree-$n$ polynomial for polynomial forcing, $Ae^{kt}$ for exponentials, and $A\\cos\\omega t + B\\sin\\omega t$ for sinusoids. Substitute the guess, match coefficients of like terms, and solve for the unknown letters. If any guess term already solves the homogeneous equation, multiply the whole guess by $t$ (or $t^2$ for a double root) until it is independent.",
+        "When the forcing frequency equals the natural frequency, the response grows without bound in the undamped case, a phenomenon called <strong>resonance</strong>. The correction factor of $t$ is its fingerprint: for $y'' + \\omega_0^2 y = F_0\\cos\\omega_0 t$, the particular solution grows like $t\\sin\\omega_0 t$, so each push lands in phase with the swing. Real damping caps the growth at a large but finite peak, which engineers must still keep far from operating speeds."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Particular plus homogeneous, resonance rule",
+        "tex": "$$y = y_h + y_p, \\qquad y_p = A\\cos\\omega t + B\\sin\\omega t \\ \\ (\\times t \\text{ if resonant})$$",
+        "note": "$y_h$ solves the homogeneous equation, $y_p$ matches the forcing family with unknown coefficients $A, B$, and resonance against a homogeneous solution forces an extra factor of $t$."
+      },
+      "figure": { "caption": "Bounded response to off-resonance forcing beside a resonant response growing inside a linear envelope like t sin(w t), with the drive F(t) shown." },
+      "example": {
+        "title": "Constant forcing with rest initial data",
+        "problem": "Solve $y'' + 3y' + 2y = 24$ with $y(0) = 0$ and $y'(0) = 0$, then evaluate $y(1)$.",
+        "steps": [
+          "Homogeneous roots: $r^2 + 3r + 2 = (r+1)(r+2) = 0$, so $y_h = C_1 e^{-t} + C_2 e^{-2t}$.",
+          "Constant forcing suggests $y_p = A$; then $2A = 24$ gives $A = 12$. Initial data: $C_1 + C_2 + 12 = 0$ and $-C_1 - 2C_2 = 0$, hence $C_1 = -24$, $C_2 = 12$.",
+          "Thus $y = -24e^{-t} + 12e^{-2t} + 12$, and $y(1) = -24(0.367879) + 12(0.135335) + 12 = -8.829 + 1.624 + 12 = 4.795$, about $4.80$."
+        ],
+        "result": "$y = -24e^{-t} + 12e^{-2t} + 12$ with $y(1) \\approx 4.80$."
+      },
+      "checks": [
+        { "question": "For $y'' + 3y' + 2y = 24$, the constant particular solution $y_p = A$ has what value A?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "If a trial guess already solves the homogeneous equation, by what do you multiply it: t, e^t, or 2?", "answer": ["t"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Nonlinear Equations, Phase Lines, and the Laplace Transform",
+      "paragraphs": [
+        "An <strong>autonomous equation</strong> $dy/dt = f(y)$ has no explicit $t$, so its slope field looks identical in every vertical strip and its equilibria sit where $f(y) = 0$. A <strong>phase line</strong> compresses the whole dynamics onto the $y$-axis: arrows point up where $f$ is positive and down where $f$ is negative, marking each equilibrium stable, unstable, or semi-stable. Stability follows from the sign of $f'(y_{eq})$: negative attracts nearby solutions while positive repels them.",
+        "The <strong>logistic equation</strong> $dP/dt = rP(1 - P/K)$ adds a carrying capacity $K$ to exponential growth: $P = 0$ is an unstable equilibrium and $P = K$ is stable, so every positive population approaches $K$. Its explicit solution is an S-curve rising steeply through $K/2$ and flattening at the ceiling, the same shape seen in epidemics, rumor spread, and technology adoption. Separation of variables with partial fractions derives it, but the phase line already predicts the ending.",
+        "The <strong>Laplace transform</strong> $\\mathcal{L}\\{f\\}(s) = \\int_0^\\infty e^{-st} f(t)\\,dt$ converts differentiation into multiplication by $s$, turning a linear initial value problem into algebra. Transform the equation, insert $y(0)$ and $y'(0)$ directly, solve for $Y(s)$, and invert with tables or partial fractions. It handles discontinuous forcing such as steps and impulses cleanly, which is why control engineers use it to design circuits and feedback loops."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Logistic solution",
+        "tex": "$$P(t) = \\frac{K}{1 + A e^{-rt}}, \\qquad A = \\frac{K - P_0}{P_0}$$",
+        "note": "$P$ is the population, $r$ the intrinsic growth rate, $K$ the carrying capacity, $P_0$ the initial population, and $A$ fixed by $P(0) = P_0$; equilibria are $P = 0$ (unstable) and $P = K$ (stable)."
+      },
+      "figure": { "caption": "Logistic phase line with unstable equilibrium at 0 and stable equilibrium at K beside the S-curve P(t) inflecting at K/2 and leveling at K." },
+      "example": {
+        "title": "Logistic growth toward capacity",
+        "problem": "A population obeys $dP/dt = 0.4P(1 - P/1000)$ with $P(0) = 50$. Find $P(t)$ and compute $P(5)$.",
+        "steps": [
+          "Identify $r = 0.4$, $K = 1000$; then $A = (1000 - 50)/50 = 950/50 = 19$, so $P = 1000/(1 + 19e^{-0.4t})$.",
+          "At $t = 5$: $e^{-0.4(5)} = e^{-2} = 0.135335$, so the denominator is $1 + 19(0.135335) = 3.571$.",
+          "Hence $P(5) = 1000/3.571 = 280.0$, about $280$ individuals, still below the inflection level $K/2 = 500$ on the rising branch."
+        ],
+        "result": "$P = 1000/(1 + 19e^{-0.4t})$ with $P(5) \\approx 280$."
+      },
+      "checks": [
+        { "question": "For the logistic model with K = 1000 and P(0) = 50, what is the constant A = (K - P0)/P0?", "answer": 19, "placeholder": "Enter a number" },
+        { "question": "In the logistic model, is the carrying-capacity equilibrium K stable or unstable?", "answer": ["stable"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: carrying capacity and growth",
+        "description": "Change the growth rate and capacity to see S-curves steepen and settle at new ceilings.",
+        "config": { "mode": "logistic" },
+        "sliders": [
+          { "key": "growthRate", "label": "Growth rate", "min": 0.1, "max": 2, "step": 0.1, "value": 0.5, "unit": "1/yr" },
+          { "key": "capacity", "label": "Capacity", "min": 200, "max": 2000, "step": 100, "value": 1000, "unit": "animals" }
+        ]
+      }
+    }
+  ]
+}

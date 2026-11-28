@@ -1,0 +1,287 @@
+{
+  "slug": "markov_chains",
+  "title": "Markov Chains & Random Walks",
+  "subtitle": "Master memoryless random processes, from transition matrices and stationary distributions to gambler's ruin, random walks, and the PageRank algorithm that ranks the web.",
+  "heroLead": "The Mathematics of",
+  "overview": "Markov chains model systems whose future depends only on the present, from weather and games to web search. This lesson builds transition matrices, multi-step probabilities, absorbing states, and stationary distributions, then applies them to gambler's ruin, random walks, and Google's PageRank, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "graph",
+    "title": "Convergence Lab: Racing to the Stationary Distribution",
+    "description": "Change the two transition probabilities and slide the step counter to watch a two-state chain settle to its long-run balance.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Sunny stays sunny P(S|S)", "min": 0.1, "max": 0.95, "step": 0.05, "value": 0.8, "unit": "" },
+      { "key": "b", "label": "Rain turns sunny P(S|R)", "min": 0.05, "max": 0.9, "step": 0.05, "value": 0.4, "unit": "" },
+      { "key": "x0", "label": "Step to inspect (n)", "min": 0, "max": 30, "step": 1, "value": 5, "unit": "steps" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Markov Property: Forgetting the Past",
+      "paragraphs": [
+        "A stochastic process is a sequence of random states $X_0, X_1, X_2, \\ldots$ evolving over time. Examples include daily weather, a stock price ticking up or down, or a token moving around a board game. A <strong>Markov chain</strong> is a process with a short memory: the future depends only on the present state, never on the longer history. Formally, $P(X_{n+1} = j \\mid X_n = i, X_{n-1}, \\ldots) = P(X_{n+1} = j \\mid X_n = i)$.",
+        "This <strong>Markov property</strong> is also called memorylessness: knowing how you arrived at a state gives no extra information about where you go next. A chess position summarizes everything that matters for future play, so a random game of chess is approximately Markov, while a spelling checker that needs the last three letters is not first-order Markov. The distinction matters because memorylessness unlocks matrix methods that would fail for processes with long-range dependence. Whenever the present screens off the past, the chain is Markov.",
+        "We will study chains with a finite <strong>state space</strong> such as $S = \\{\\text{sunny}, \\text{rainy}\\}$ and fixed transition probabilities that do not change with time. Such a chain is called <strong>time-homogeneous</strong>, and it can be drawn as a directed graph whose arrows carry probabilities. Russian mathematician Andrey Markov introduced these chains around 1906 to analyze vowel and consonant patterns in Pushkin's Eugene Onegin. Today the same mathematics powers web search, genetics, speech recognition, and reinforcement learning."
+      ],
+      "formula": {
+        "heading": "KEY PROPERTY - The Markov property",
+        "tex": "$$P(X_{n+1} = j \\mid X_0, \\ldots, X_n = i) = P(X_{n+1} = j \\mid X_n = i) = p_{ij}$$",
+        "note": "$X_n$ is the state at step $n$, $i$ and $j$ are states in the state space $S$, and $p_{ij}$ is the one-step transition probability from $i$ to $j$, constant in time for a homogeneous chain."
+      },
+      "figure": { "caption": "Timeline of a three-day weather history collapsing to today's state under the Markov property." },
+      "example": {
+        "title": "Only today matters",
+        "problem": "A forecast model says tomorrow's weather depends only on today's: $P(\\text{sun} \\mid \\text{sun}) = 0.8$ and $P(\\text{sun} \\mid \\text{rain}) = 0.4$. The last three days were sun, rain, sun. What is the probability that tomorrow is sunny?",
+        "steps": [
+          "Today is the only relevant fact: $X_n = \\text{sun}$, the last of the three days.",
+          "The Markov property discards the earlier history (sun, rain) completely.",
+          "Read off the transition probability for a sunny today: $0.8$."
+        ],
+        "result": "$P(\\text{sun tomorrow}) = 0.8$"
+      },
+      "checks": [
+        { "question": "A Markov chain is in state A today and P(A to B) = 0.35. What is P(X tomorrow = B)?", "answer": 0.35, "placeholder": "Enter a number" },
+        { "question": "The property that the future depends only on the present is called the ___ property.", "answer": ["markov", "markov property", "memorylessness"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Transition Matrices and State Diagrams",
+      "paragraphs": [
+        "All one-step probabilities of a chain with $k$ states fit into a $k \\times k$ <strong>transition matrix</strong> $P$, where entry $p_{ij}$ is the chance of moving from state $i$ to state $j$ in one step. Each row of $P$ is a probability distribution over the next state, so every row sums to $1$ and all entries lie between $0$ and $1$. Such a matrix is called <strong>row-stochastic</strong>, and checking the row sums is the fastest way to catch an error.",
+        "The same information can be drawn as a <strong>state diagram</strong>, a directed graph with one node per state and arrows labelled by transition probabilities. A loop on a node records the chance of staying put, while missing arrows implicitly have probability $0$. Diagrams make structure visible at a glance: a node with no outgoing arrows except its own loop traps the chain forever, and two disconnected blobs mean the chain splits into separate worlds. Matrices compute, but diagrams explain.",
+        "A row vector $\\mu$ holding the current probabilities of each state evolves by right multiplication: $\\mu^{(n+1)} = \\mu^{(n)} P$. If today is certainly sunny, $\\mu^{(0)} = (1, 0)$, then tomorrow's distribution is simply the sunny row of $P$. This update rule is the workhorse of the whole lesson: iterating it walks the distribution forward one day at a time. Because $P$ never changes, the sequence $\\mu^{(0)}, \\mu^{(1)}, \\ldots$ is fully determined by the start."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Distribution update and row sums",
+        "tex": "$$\\mu^{(n+1)} = \\mu^{(n)} P, \\qquad \\sum_j p_{ij} = 1$$",
+        "note": "$\\mu^{(n)}$ is the row vector of state probabilities at step $n$, $P$ is the row-stochastic transition matrix, and every row $i$ of $P$ sums to $1$."
+      },
+      "figure": { "caption": "State diagram and transition probabilities of the two-state sunny-rainy chain." },
+      "example": {
+        "title": "One step from certain rain",
+        "problem": "A two-state weather chain has $P = \\begin{pmatrix} 0.8 & 0.2 \\\\ 0.4 & 0.6 \\end{pmatrix}$ with states (sunny, rainy). Today is certainly rainy, so $\\mu^{(0)} = (0, 1)$. Find the distribution for tomorrow.",
+        "steps": [
+          "Write the update $\\mu^{(1)} = \\mu^{(0)} P = (0, 1) P$.",
+          "Multiplying by $(0, 1)$ picks out the second (rainy) row of $P$.",
+          "That row is $(0.4, 0.6)$, so sun has chance $0.4$ and rain $0.6$."
+        ],
+        "result": "$\\mu^{(1)} = (0.4, 0.6)$"
+      },
+      "checks": [
+        { "question": "A transition matrix row reads [0.55, x]. What value of x makes the row stochastic?", "answer": 0.45, "placeholder": "Enter a number" },
+        { "question": "A matrix whose rows each sum to 1 is called ___.", "answer": ["row-stochastic", "stochastic", "row stochastic"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: reshaping the transition matrix",
+        "description": "Change the two stay-put probabilities to morph the transition map and its push on distributions.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Stay in A, P(A|A)", "min": 0, "max": 1, "step": 0.05, "value": 0.7, "unit": "" },
+          { "key": "b", "label": "Stay in B, P(B|B)", "min": 0, "max": 1, "step": 0.05, "value": 0.6, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Multi-Step Transitions and Chapman-Kolmogorov",
+      "paragraphs": [
+        "One-step probabilities answer what happens tomorrow, but powers of $P$ answer what happens next week. The $n$-step probability $p_{ij}^{(n)}$ is the chance of being in state $j$ exactly $n$ steps after starting in state $i$. To get there, the chain must pass through some intermediate state $k$ after $m$ steps and then travel from $k$ to $j$ in the remaining $n - m$ steps. Summing over every possible middleman $k$ gives the <strong>Chapman-Kolmogorov equation</strong>.",
+        "In matrix language this says $P^{(n)} = P^m P^{n-m}$, and by induction the $n$-step matrix is simply the $n$th power: $P^{(n)} = P^n$. Each entry $(P^n)_{ij}$ already sums the probabilities of all $n$-step paths from $i$ to $j$, so matrix multiplication does the path bookkeeping for us. A distribution $n$ steps out is therefore $\\mu^{(n)} = \\mu^{(0)} P^n$. Powers turn repeated simulation into a single calculation.",
+        "Consider the weather chain with sunny row $(0.8, 0.2)$ and rainy row $(0.4, 0.6)$. Two days after a sunny day, the chance of sun is $0.8 \\times 0.8 + 0.2 \\times 0.4 = 0.72$: either stay sunny twice or dip through rain. That number is exactly entry $(1,1)$ of $P^2$. As $n$ grows, the rows of $P^n$ typically converge toward each other, foreshadowing the stationary distribution where the starting state stops mattering."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Chapman-Kolmogorov equation",
+        "tex": "$$p_{ij}^{(n)} = \\sum_k p_{ik}^{(m)} p_{kj}^{(n-m)}, \\qquad P^{(n)} = P^n$$",
+        "note": "$p_{ij}^{(n)}$ is the $n$-step transition probability from $i$ to $j$, the sum runs over all intermediate states $k$, and $P^n$ is the ordinary $n$th power of the transition matrix."
+      },
+      "figure": { "caption": "Tree of two-step paths from sun summed into the entries of P squared." },
+      "example": {
+        "title": "Rain to sun in two days",
+        "problem": "For the weather matrix $P = \\begin{pmatrix} 0.8 & 0.2 \\\\ 0.4 & 0.6 \\end{pmatrix}$, find the probability that a rainy day is followed by sun two days later, entry $(2,1)$ of $P^2$.",
+        "steps": [
+          "List the two-step paths from rain to sun: rain-sun-sun and rain-rain-sun.",
+          "Multiply along each path: $0.4 \\times 0.8 = 0.32$ and $0.6 \\times 0.4 = 0.24$.",
+          "Add the path probabilities: $0.32 + 0.24 = 0.56$."
+        ],
+        "result": "$(P^2)_{21} = 0.56$"
+      },
+      "checks": [
+        { "question": "For the weather matrix, entry (1,1) of P squared is 0.72. What is entry (1,2)?", "answer": 0.28, "placeholder": "Enter a number" },
+        { "question": "The equation splitting n-step probabilities through an intermediate state is named for Chapman and ___.", "answer": ["kolmogorov"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Random Walks and Gambler's Ruin",
+      "paragraphs": [
+        "A <strong>random walk</strong> is a Markov chain on the integers where each step moves up or down by one. Flip a biased coin with heads probability $p$: heads steps right, tails steps left, and the current position is all that matters for the next move. Symmetric walks with $p = 1/2$ wander with no drift, while $p \\ne 1/2$ produces a steady pull in one direction. Walks model stock prices, diffusing molecules, and gamblers' fortunes with equal ease.",
+        "The <strong>gambler's ruin</strong> problem traps a walk between two absorbing boundaries: a gambler with $i$ dollars bets one dollar per round, stopping at $0$ (ruin) or $N$ (victory). Each boundary is an <strong>absorbing state</strong> with $p_{ii} = 1$: once entered, it is never left. Letting $q = 1 - p$, the ruin probability from fortune $i$ is $((q/p)^i - (q/p)^N)/(1 - (q/p)^N)$ for $p \\ne 1/2$, and $1 - i/N$ for a fair game. Even tiny biases compound into near-certain ruin over long sessions.",
+        "A fair-coin gambler starting with $30$ of a $100$ goal is ruined with probability $1 - 30/100 = 0.7$, since every dollar is equally likely to be the last one standing. With a slightly loaded coin at $p = 0.49$, the same setup with $q/p \\approx 1.0408$ pushes ruin above $0.95$. Casinos need only a whisper of edge: the longer the walk runs, the more surely the absorbing boundary at zero swallows the fortune. Ruin theory is why stop-loss rules exist."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gambler's ruin probability",
+        "tex": "$$P_i(\\text{ruin}) = \\frac{(q/p)^i - (q/p)^N}{1 - (q/p)^N}, \\qquad P_i(\\text{ruin}) = 1 - \\frac{i}{N} \\text{ if } p = \\frac{1}{2}$$",
+        "note": "$i$ is the starting fortune, $N$ the victory goal, $p$ the win chance per round, and $q = 1 - p$; both $0$ and $N$ are absorbing states."
+      },
+      "figure": { "caption": "Random walk between ruin at 0 and victory at N with absorbing boundaries." },
+      "example": {
+        "title": "Fair ruin from twenty dollars",
+        "problem": "A gambler bets $1$ per fair coin flip, starting with $20$ and quitting at $0$ or $50$. What is the probability of ruin?",
+        "steps": [
+          "Identify a fair walk: $p = 1/2$, so use the linear formula $1 - i/N$.",
+          "Substitute $i = 20$ and $N = 50$: $1 - 20/50$.",
+          "Compute: $1 - 0.4 = 0.6$, so victory has chance $0.4$."
+        ],
+        "result": "$P(\\text{ruin}) = 0.6$"
+      },
+      "checks": [
+        { "question": "A fair gambler starts with $10$ and quits at $0$ or $40$. What is the ruin probability?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "A state with p_ii = 1 that is never left is called ___.", "answer": ["absorbing", "absorbing state"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: fair versus loaded random walks",
+        "description": "Change the step bias and walk length to see the walker's spread tilt from symmetric to drifting.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Walk steps (n)", "min": 1, "max": 50, "step": 1, "value": 20, "unit": "steps" },
+          { "key": "p", "label": "Step right (p)", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Recurrence, Transience, and Period",
+      "paragraphs": [
+        "Not all states behave alike, so we classify them by their long-run fate. State $j$ is <strong>accessible</strong> from $i$ if some path of positive probability leads from $i$ to $j$, written $i \\to j$. States that reach each other, $i \\leftrightarrow j$, <strong>communicate</strong> and belong to the same <strong>communicating class</strong>. A chain with a single class where every state reaches every other is called <strong>irreducible</strong>: its diagram is one strongly connected web.",
+        "A state is <strong>recurrent</strong> if the chain returns to it with probability $1$, and <strong>transient</strong> if there is a positive chance of never coming back. In a finite chain, a class is recurrent exactly when no arrow leaves it: the chain enters and can never escape. Absorbing states are the smallest recurrent classes, single nodes with $p_{ii} = 1$. Every finite chain has at least one recurrent class, but it may also have transient states that the chain visits only finitely many times.",
+        "A further split concerns rhythm: state $i$ has <strong>period</strong> $d$ if returns to $i$ are possible only at multiples of $d$ steps, and it is <strong>aperiodic</strong> when $d = 1$. A chain that hops between two nodes every step has period $2$ and never settles, since $P^n$ oscillates instead of converging. Any self-loop with $p_{ii} > 0$ forces aperiodicity by allowing a return after a single step. Irreducible and aperiodic chains are the well-behaved ones whose distributions always converge."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Return test and period",
+        "tex": "$$f_i = P_i(\\text{ever return to } i), \\qquad d(i) = \\gcd\\{n \\ge 1 : p_{ii}^{(n)} > 0\\}$$",
+        "note": "$f_i = 1$ marks state $i$ recurrent and $f_i < 1$ transient, while the period $d(i)$ is the greatest common divisor of all return-step counts with positive probability."
+      },
+      "figure": { "caption": "A chain split into a transient class draining into an absorbing recurrent state." },
+      "example": {
+        "title": "Sorting three states",
+        "problem": "A three-state chain has transitions A to B, B to A and C, and C only to itself. Classify each state as recurrent or transient.",
+        "steps": [
+          "C has a single loop of probability $1$, so it is absorbing and hence recurrent.",
+          "From A and B the chain can reach C (for example A to B to C) but never return.",
+          "States that can be abandoned forever are transient: A and B are transient."
+        ],
+        "result": "C is recurrent (absorbing); A and B are transient."
+      },
+      "checks": [
+        { "question": "A chain flips A to B and B to A with probability 1 each step. What is the period of state A?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "A chain in which every state reaches every other state is called ___.", "answer": ["irreducible"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Stationary Distributions and Convergence",
+      "paragraphs": [
+        "A <strong>stationary distribution</strong> $\\pi$ is a probability row vector unchanged by the transition matrix: $\\pi P = \\pi$. If the chain starts in $\\pi$, it stays in $\\pi$ at every future step, so the distribution is an equilibrium of the dynamics. Every finite chain has at least one stationary distribution by the Brouwer fixed-point theorem, and an irreducible chain has exactly one. Finding it means solving a small linear system, not simulating forever.",
+        "For the weather matrix with rows $(0.8, 0.2)$ and $(0.4, 0.6)$, writing $\\pi = (x, 1-x)$ and solving $\\pi P = \\pi$ gives $x = 0.8x + 0.4(1-x)$, hence $x = 2/3$. In the long run the chain is sunny two days in three, whatever the start. The <strong>convergence theorem</strong> guarantees this for every irreducible aperiodic chain: $\\mu^{(0)} P^n \\to \\pi$ as $n \\to \\infty$ from any start. Periodic or reducible chains may oscillate or remember their class instead.",
+        "Convergence is usually geometric: the distance from $\\pi$ shrinks roughly like $|\\lambda_2|^n$, where $\\lambda_2$ is the second-largest eigenvalue of $P$. For the weather chain $\\lambda_2 = 0.4$, so each day kills $60$ percent of the remaining error and ten days leave only $0.4^{10} \\approx 0.0001$. This <strong>spectral gap</strong> $1 - |\\lambda_2|$ sets the mixing speed: near $1$ means fast forgetting, near $0$ means long memory. Gamblers and page-ranking crawlers alike depend on that gap being wide."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Stationary equations",
+        "tex": "$$\\pi P = \\pi, \\qquad \\sum_i \\pi_i = 1, \\qquad \\pi_i \\ge 0$$",
+        "note": "$\\pi$ is the stationary row vector, $P$ the transition matrix, and the normalization plus nonnegativity conditions pick a genuine probability distribution."
+      },
+      "figure": { "caption": "Distributions from three different starts converging to the stationary line pi." },
+      "example": {
+        "title": "Solving for the weather balance",
+        "problem": "Find the stationary distribution of $P = \\begin{pmatrix} 0.8 & 0.2 \\\\ 0.4 & 0.6 \\end{pmatrix}$.",
+        "steps": [
+          "Write $\\pi = (x, y)$ with $x + y = 1$ and balance equation $x = 0.8x + 0.4y$.",
+          "Simplify: $0.2x = 0.4y$, so $x = 2y$.",
+          "With $x + y = 1$: $3y = 1$, giving $y = 1/3$ and $x = 2/3$.",
+          "Check: $(2/3, 1/3) P = (2/3, 1/3)$."
+        ],
+        "result": "$\\pi = (2/3, 1/3) \\approx (0.667, 0.333)$"
+      },
+      "checks": [
+        { "question": "Long-run fraction of sunny days for the weather chain, to 3 decimal places?", "answer": 0.667, "placeholder": "Enter a number" },
+        { "question": "A distribution satisfying pi P = pi is called ___.", "answer": ["stationary", "stationary distribution", "equilibrium", "invariant"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: geometric decay to balance",
+        "description": "Change the decay rate and step count to see deviations from balance shrink geometrically.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Steps shown (n)", "min": 1, "max": 40, "step": 1, "value": 20, "unit": "steps" },
+          { "key": "r", "label": "Decay rate |L2|", "min": 0, "max": 0.95, "step": 0.05, "value": 0.4, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Hitting Times, Return Times, and Reversibility",
+      "paragraphs": [
+        "Beyond where the chain settles, we ask how long journeys take. The <strong>hitting time</strong> $h_{ij}$ is the expected number of steps to reach $j$ starting from $i$, and the <strong>mean recurrence time</strong> $m_i = h_{ii}$ is the expected return time to $i$. Conditioning on the first step gives linear equations: $h_{ij} = 1 + \\sum_{k \\ne j} p_{ik} h_{kj}$ for $i \\ne j$. These first-step equations turn waiting-time puzzles into routine algebra.",
+        "For an irreducible chain, <strong>Kac's lemma</strong> links return times to the stationary distribution: $m_i = 1/\\pi_i$. A state holding one third of the long-run time is revisited every three steps on average, so rare states have long waits. In the weather chain $\\pi = (2/3, 1/3)$ gives mean sunny return $1.5$ days and mean rainy return $3$ days. This identity lets you read average recurrence straight off the equilibrium without solving anything new.",
+        "Some chains look the same running forward or backward in equilibrium. A chain is <strong>reversible</strong> with respect to $\\pi$ when the <strong>detailed balance</strong> equations $\\pi_i p_{ij} = \\pi_j p_{ji}$ hold for every pair: probability flows match in both directions. Detailed balance implies $\\pi P = \\pi$, so guessing a distribution that balances flows proves stationarity for free. Random walks on graphs and the Metropolis sampler both exploit this shortcut, designing chains whose equilibrium is known in advance."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Kac's lemma and detailed balance",
+        "tex": "$$m_i = \\frac{1}{\\pi_i}, \\qquad \\pi_i p_{ij} = \\pi_j p_{ji}$$",
+        "note": "$m_i$ is the mean recurrence time of state $i$, $\\pi$ the stationary distribution of an irreducible chain, and the balance equations characterize reversibility."
+      },
+      "figure": { "caption": "Balanced probability flows between sun and rain showing detailed balance." },
+      "example": {
+        "title": "Rain returns and balanced flows",
+        "problem": "The weather chain has $\\pi = (2/3, 1/3)$ with $p_{SR} = 0.2$ and $p_{RS} = 0.4$. Find the mean recurrence time of rain and check detailed balance.",
+        "steps": [
+          "Apply Kac's lemma: $m_R = 1/\\pi_R = 1/(1/3) = 3$ days.",
+          "Compute the sunny-to-rainy flow: $(2/3) \\times 0.2 = 0.4/3 \\approx 0.1333$.",
+          "Compute the reverse flow: $(1/3) \\times 0.4 = 0.4/3 \\approx 0.1333$.",
+          "The flows match, so the chain is reversible with respect to $\\pi$."
+        ],
+        "result": "$m_R = 3$ days; detailed balance holds."
+      },
+      "checks": [
+        { "question": "A state has stationary probability 0.25. Its mean recurrence time is how many steps?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "The equations pi_i p_ij = pi_j p_ji express ___ balance.", "answer": ["detailed"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "PageRank and Markov Chains in the Wild",
+      "paragraphs": [
+        "Google's <strong>PageRank</strong> is a Markov chain on the web graph: a random surfer follows a random outgoing link with probability $d$ and teleports to a random page with probability $1 - d$. The transition matrix $G = dP + (1-d)E$ blends the link matrix $P$ with a uniform jump matrix $E$, and the PageRank scores are its stationary distribution $\\pi$. Pages the surfer visits most often rank highest. With damping $d = 0.85$, the surfer follows about six links before each teleport.",
+        "Teleportation fixes two web-size headaches: dangling pages with no links and spider traps that hoard the surfer. Without it the chain would be reducible, with rank pooling in dead ends instead of spreading by genuine endorsement. The $0.15$ teleport chance makes the chain irreducible and aperiodic, so the convergence theorem guarantees a unique PageRank vector. Sergey Brin and Larry Page's 1998 paper turned this eigenvector into a search empire.",
+        "The same stationary-distribution trick powers <strong>Markov chain Monte Carlo</strong> (MCMC), which samples from distributions too complex to touch directly. The Metropolis-Hastings algorithm builds a reversible chain whose equilibrium is the target, then reads samples off a long run. Geneticists reconstruct ancestry, physicists simulate magnets, and Bayesian statisticians fit models with millions of parameters this way. Whenever direct sampling fails, a well-designed chain wanders into the answer."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - PageRank equation",
+        "tex": "$$\\pi = \\pi G, \\qquad G = dP + (1-d)E$$",
+        "note": "$\\pi$ is the PageRank row vector, $G$ the Google matrix, $d$ the damping factor (usually $0.85$), $P$ the link-following matrix, and $E$ the uniform teleport matrix."
+      },
+      "figure": { "caption": "Three-page web with link arrows and the resulting PageRank bars." },
+      "example": {
+        "title": "Ranking a two-page web",
+        "problem": "Pages A and B form a tiny web: A links only to B, while B links to A and B equally. Find the PageRank scores without damping.",
+        "steps": [
+          "Build the link matrix with rows (A, B): $P = \\begin{pmatrix} 0 & 1 \\\\ 0.5 & 0.5 \\end{pmatrix}$.",
+          "Write $\\pi = (x, y)$ with $x + y = 1$: the A-balance gives $x = 0.5y$.",
+          "Substitute: $0.5y + y = 1$, so $y = 2/3$ and $x = 1/3$.",
+          "B earns double the rank of A by collecting all of A's endorsement plus half of its own."
+        ],
+        "result": "$\\pi = (1/3, 2/3)$: B outranks A two to one."
+      },
+      "checks": [
+        { "question": "With damping d = 0.85, what is the teleport probability 1 - d?", "answer": 0.15, "placeholder": "Enter a number" },
+        { "question": "Sampling from complex distributions with designed chains is MCMC, short for Markov chain Monte ___.", "answer": ["carlo", "monte carlo"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: damping the random surfer",
+        "description": "Change the damping factor and the link mix to see how PageRank scores tilt between pages.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Damping factor (d)", "min": 0.5, "max": 0.99, "step": 0.01, "value": 0.85, "unit": "" },
+          { "key": "b", "label": "Link weight to B", "min": 0, "max": 1, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

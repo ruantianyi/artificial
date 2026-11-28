@@ -1,0 +1,291 @@
+{
+  "slug": "gas_exchange",
+  "title": "Gas Exchange & Breathing",
+  "subtitle": "Master how lungs move air, alveoli swap gases, hemoglobin carries oxygen, and the brain tunes breathing from sea level to the summit of Everest.",
+  "heroLead": "The Biology of",
+  "overview": "From the first sniff of air to oxygen unloading in muscle, this lesson explains ventilation mechanics, alveolar diffusion, the sigmoid hemoglobin curve, Bohr and Haldane effects, dead space, V/Q matching, chemoreceptor control, and altitude acclimatization, with real pressures, volumes, and worked clinical calculations throughout.",
+  "sim": {
+    "type": "graph",
+    "title": "Breathing Rhythm Lab: Lung Volume Against Time",
+    "description": "Change tidal depth, breathing rate, and phase to see how the lung-volume waveform responds across the breath cycle.",
+    "config": { "mode": "sin" },
+    "sliders": [
+      { "key": "a", "label": "Tidal depth", "min": 0.2, "max": 1.5, "step": 0.1, "value": 0.5, "unit": "L" },
+      { "key": "b", "label": "Breathing rate", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "rel." },
+      { "key": "c", "label": "Phase shift", "min": 0, "max": 6.28, "step": 0.1, "value": 0, "unit": "rad" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Problem Breathing Solves",
+      "paragraphs": [
+        "Every cell in your body runs on ATP, and making ATP by aerobic respiration consumes oxygen continuously: a resting adult uses about 250 mL of $O_2$ per minute, and a sprinting athlete can exceed 4000 mL per minute. Because cells store almost no oxygen, the blood must deliver it without pause, and the lungs must reload the blood just as steadily. Breathing exists to keep this supply chain unbroken from air to mitochondrion.",
+        "Air travels down a branching airway tree that divides about 23 times from trachea to alveoli, and only the last few generations exchange gas. The nose, trachea, bronchi, and bronchioles form the <strong>conducting zone</strong>, which warms, filters, and humidifies air but contributes no gas exchange. The respiratory bronchioles, alveolar ducts, and roughly 300 million <strong>alveoli</strong> form the <strong>respiratory zone</strong>, where a barrier thinner than 1 micrometer separates air from blood.",
+        "Each gas in a mixture pushes independently, so physiologists track <strong>partial pressures</strong> rather than percentages. Dry air at sea level presses at 760 mmHg, and oxygen's 21 percent share gives it a partial pressure near 160 mmHg before humidification. Humidified tracheal air subtracts 47 mmHg of water vapor first, leaving an inspired $PO_2$ near 150 mmHg. From there, oxygen cascades downhill: alveoli near 100, arterial blood near 100, and hard-working tissues below 40 mmHg."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Dalton's law and inspired oxygen",
+        "tex": "$$P_{total}=\\sum_i P_i,\\qquad PI_{O_2}=FI_{O_2}\\times(P_{atm}-P_{H_2O})$$",
+        "note": "$P_{total}$ is barometric pressure, $PI_{O_2}$ the inspired oxygen partial pressure, $FI_{O_2}$ the inspired oxygen fraction (0.21 in air), $P_{atm}$ ambient pressure, and $P_{H_2O}=47$ mmHg the water vapor pressure at body temperature."
+      },
+      "figure": { "caption": "Oxygen cascade from inspired air (150 mmHg) through alveoli and arterial blood (100) to resting and exercising tissue (40 and 20), with the conducting and respiratory zones marked." },
+      "example": {
+        "title": "Inspired PO2 at sea level",
+        "problem": "Humidified tracheal air at sea level has $P_{atm}=760\\,\\text{mmHg}$ and $P_{H_2O}=47\\,\\text{mmHg}$. Breathing room air with $FI_{O_2}=0.21$, what is the inspired $PO_2$?",
+        "steps": [
+          "Subtract water vapor first: $P_{atm}-P_{H_2O}=760-47=713\\,\\text{mmHg}$ of dry gas.",
+          "Multiply by the oxygen fraction: $PI_{O_2}=0.21\\times713$.",
+          "$PI_{O_2}=149.7\\,\\text{mmHg}$, conventionally rounded to $150\\,\\text{mmHg}$."
+        ],
+        "result": "$PI_{O_2}\\approx150\\,\\text{mmHg}$ at sea level."
+      },
+      "checks": [
+        { "question": "Dry room air at sea level has Patm = 760 mmHg and an oxygen fraction of 0.21. What is the dry oxygen partial pressure in mmHg?", "answer": 159.6, "placeholder": "Enter a number" },
+        { "question": "Which airway zone performs gas exchange, the conducting zone or the respiratory zone?", "answer": ["respiratory zone", "respiratory"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Ventilation Mechanics: The Pressure Pump",
+      "paragraphs": [
+        "Air flows only down a pressure gradient, from higher to lower pressure, so breathing works by rhythmically changing lung volume. During quiet <strong>inspiration</strong>, the diaphragm contracts and flattens while the external intercostals lift the ribs, expanding the thorax and dropping alveolar pressure about 1 mmHg below atmosphere. That tiny gradient pulls roughly 500 mL of air inward. Expiration at rest is passive: muscles relax, elastic lungs recoil, and air flows out.",
+        "The physics is <strong>Boyle's law</strong>: at fixed temperature, pressure times volume stays constant, so expanding the chest must lower airway pressure. The <strong>intrapleural pressure</strong> between lung and chest wall stays about 4 mmHg below atmosphere at rest, a slight vacuum that holds the lungs open against their elastic recoil. If a puncture lets air into that space, the lung collapses in a <strong>pneumothorax</strong>, which shows that resting lung volume is a tug-of-war between chest-wall spring and lung recoil.",
+        "Lung volumes have standard names you must know: <strong>tidal volume</strong> near 500 mL per quiet breath, vital capacity near 4800 mL from fullest to emptiest, and total lung capacity near 6000 mL. <strong>Compliance</strong> measures how easily the lung stretches, while airway resistance, concentrated in the medium bronchi, opposes flow. Emphysema raises compliance but destroys exchange surface; fibrosis lowers compliance so breathing costs more work. The mini-simulation below lets you expand a gas volume and watch pressure fall."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boyle's law of the thorax",
+        "tex": "$$P_1V_1=P_2V_2\\qquad (T\\ \\text{constant})$$",
+        "note": "$P_1$ and $V_1$ are the pressure and volume before a breath movement and $P_2$, $V_2$ after it; at body temperature the product stays fixed, so a larger thorax means lower alveolar pressure."
+      },
+      "figure": { "caption": "Thorax during inspiration and expiration with diaphragm position, rib movement, and alveolar, intrapleural, and atmospheric pressures labeled in mmHg." },
+      "example": {
+        "title": "Pressure drop in a sealed syringe",
+        "problem": "A sealed syringe holds $50.0\\,\\text{mL}$ of air at $760\\,\\text{mmHg}$. The plunger is pulled out to $62.5\\,\\text{mL}$ at constant temperature, modeling chest expansion with a closed airway. Find the new pressure.",
+        "steps": [
+          "Boyle's law: $P_2=P_1V_1/V_2$.",
+          "Substitute: $P_2=760\\times50.0/62.5$.",
+          "$760\\times50.0=38\\,000$; dividing by $62.5$ gives $608\\,\\text{mmHg}$.",
+          "The $152\\,\\text{mmHg}$ drop shows why even small expansions generate flow once the airway opens."
+        ],
+        "result": "$P_2=608\\,\\text{mmHg}$."
+      },
+      "checks": [
+        { "question": "A sealed 100 mL gas sample at 760 mmHg expands to 125 mL at constant temperature. What is the new pressure in mmHg?", "answer": 608, "placeholder": "Enter a number" },
+        { "question": "Which muscle is the primary driver of quiet inspiration?", "answer": ["diaphragm"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: expand the chest, drop the pressure",
+        "description": "Increase thoracic volume at body temperature and watch gas pressure fall as Boyle's law predicts.",
+        "config": { "mode": "kinetic" },
+        "sliders": [
+          { "key": "volume", "label": "Thoracic volume", "min": 2, "max": 6, "step": 0.1, "value": 3, "unit": "L" },
+          { "key": "temperature", "label": "Air temperature", "min": 280, "max": 320, "step": 1, "value": 310, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Alveoli: Thin, Vast, and Wet",
+      "paragraphs": [
+        "Gas exchange needs area, thinness, and moisture, and alveoli deliver all three. About 300 million of these 200-micrometer sacs cluster like grapes, giving roughly 70 square meters of surface, close to half a tennis court, packed inside your chest. Each alveolus is wrapped in capillaries whose red cells pass single file, so no hemoglobin molecule sits more than a micrometer or two from fresh air during the 0.75-second transit.",
+        "The air-blood barrier is astonishingly thin: alveolar epithelium, fused basement membrane, and capillary endothelium total about 0.5 micrometer, fifty times thinner than a sheet of paper. Oxygen dissolves through this sandwich by passive diffusion, always down its partial-pressure gradient, so no ATP is spent on the crossing itself. The tradeoff of thinness is fragility: fluid leaking into alveoli, as in pneumonia or pulmonary edema, lengthens the diffusion path and can sharply cut oxygen uptake.",
+        "Wet walls threaten to collapse because surface tension pulls small bubbles shut, following Laplace's law. <strong>Type II alveolar cells</strong> secrete <strong>surfactant</strong>, a soapy phospholipid mix that lowers surface tension, especially in small alveoli, keeping them open and easing inflation. Premature babies born before surfactant production begins can develop respiratory distress syndrome, now treated with artificial surfactant. A healthy adult makes and recycles this detergent film continuously with every breath."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fick's law of diffusion",
+        "tex": "$$V_{gas}=\\frac{A\\cdot D\\cdot(P_1-P_2)}{T}$$",
+        "note": "$V_{gas}$ is the diffusion rate, $A$ the surface area, $D$ the diffusion coefficient (proportional to solubility over the square root of molecular weight), $(P_1-P_2)$ the partial-pressure gradient, and $T$ the barrier thickness."
+      },
+      "figure": { "caption": "Alveolar sac wrapped in capillaries with the 0.5-micrometer air-blood barrier layers, surfactant film, and oxygen and carbon dioxide diffusion arrows." },
+      "example": {
+        "title": "Edema halves oxygen uptake",
+        "problem": "A healthy lung takes up $250\\,\\text{mL/min}$ of $O_2$ across a $0.5$-micrometer barrier. Pulmonary edema doubles the diffusion distance to $1.0$ micrometer while area and gradient stay fixed. Estimate the new uptake rate.",
+        "steps": [
+          "Fick's law says rate is inversely proportional to thickness: $V_2=V_1\\times(T_1/T_2)$.",
+          "Thickness ratio: $T_1/T_2=0.5/1.0=0.50$.",
+          "New rate: $V_2=250\\times0.50=125\\,\\text{mL/min}$.",
+          "Uptake halves, which is why even thin fluid films cause severe breathlessness."
+        ],
+        "result": "$V_2=125\\,\\text{mL/min}$, half the healthy rate."
+      },
+      "checks": [
+        { "question": "A lung diffusing 300 mL/min of oxygen triples its barrier thickness with area and gradient fixed. What is the new rate in mL/min?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Which alveolar cells secrete surfactant, type I or type II?", "answer": ["type ii", "type 2", "type-ii"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Hemoglobin and the Sigmoid Curve",
+      "paragraphs": [
+        "Plasma alone carries only about 3 mL of dissolved oxygen per liter of blood, far below the 200 mL per liter that active tissues demand. <strong>Hemoglobin</strong>, packed 250 million molecules per red cell, multiplies carriage roughly seventy-fold by binding four $O_2$ molecules per protein: one on each iron-bearing <strong>heme</strong> group. Nearly 98 percent of blood oxygen rides on hemoglobin, with barely 2 percent dissolved, which is why anemia and carbon-monoxide poisoning starve tissues despite normal lung function.",
+        "Hemoglobin loads and unloads oxygen along an S-shaped <strong>oxygen-hemoglobin dissociation curve</strong> that plots saturation against $PO_2$. Binding is <strong>cooperative</strong>: each $O_2$ captured shifts the protein from the tense T state toward the relaxed R state, making the next capture easier, which steepens the middle of the curve. The flat top above 60 mmHg keeps arterial saturation near 97 percent despite small dips in lung oxygen, while the steep segment between 40 and 15 mmHg dumps oxygen generously where tissues need it.",
+        "The curve's position is summarized by <strong>P50</strong>, the $PO_2$ at which hemoglobin is half saturated: about 26.6 mmHg for normal adult hemoglobin. A right-shifted curve with higher P50 grips oxygen loosely and releases it readily, favoring unloading in exercising muscle; a left-shifted curve loads easily but releases stubbornly. Fetal hemoglobin sits left of adult (P50 near 19 mmHg), letting the fetus pull oxygen across the placenta from maternal blood. The mini-simulation below explores how affinity reshapes saturation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Hill equation for saturation",
+        "tex": "$$S=\\frac{P^n}{P_{50}^n+P^n},\\qquad n\\approx2.8$$",
+        "note": "$S$ is fractional saturation (0 to 1), $P$ the oxygen partial pressure, $P_{50}$ the half-saturation pressure, and $n$ the Hill coefficient measuring cooperativity; $n=1$ would give a hyperbola like myoglobin instead of a sigmoid."
+      },
+      "figure": { "caption": "Sigmoid oxygen-hemoglobin dissociation curve with P50 at 26.6 mmHg, arterial and venous points, cooperative T-to-R transition inset, and left-shifted fetal curve." },
+      "example": {
+        "title": "Venous saturation from the Hill equation",
+        "problem": "Resting mixed-venous blood has $P=40\\,\\text{mmHg}$. With $P_{50}=26.6\\,\\text{mmHg}$ and $n=2.8$, estimate hemoglobin saturation.",
+        "steps": [
+          "Form the ratio $r=P/P_{50}=40/26.6=1.5038$.",
+          "Raise to the Hill power: $r^{2.8}=e^{2.8\\ln1.5038}=e^{2.8\\times0.4080}=e^{1.1424}=3.134$.",
+          "Hill form: $S=r^{2.8}/(1+r^{2.8})=3.134/4.134=0.758$.",
+          "About 76 percent, matching the measured venous saturation near 75 percent."
+        ],
+        "result": "$S\\approx0.758$, about 76 percent saturated."
+      },
+      "checks": [
+        { "question": "Adult hemoglobin has P50 = 26.6 mmHg. At a PO2 of 26.6 mmHg, what is its percent saturation?", "answer": 50, "placeholder": "Enter a number" },
+        { "question": "What is the term for binding in which each oxygen captured makes the next capture easier?", "answer": ["cooperative", "cooperativity"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: affinity reshapes saturation",
+        "description": "Raise oxygen affinity and watch saturation climb steeply at low PO2, mimicking a left shift of the curve.",
+        "config": { "mode": "log" },
+        "sliders": [
+          { "key": "a", "label": "Saturation scale", "min": 10, "max": 50, "step": 1, "value": 30, "unit": "rel." },
+          { "key": "b", "label": "Oxygen affinity", "min": 0.05, "max": 0.5, "step": 0.01, "value": 0.15, "unit": "1/mmHg" }
+        ]
+      }
+    },
+    {
+      "title": "The Bohr Effect and Carbon Dioxide Transport",
+      "paragraphs": [
+        "Active tissues are warm, acidic, and rich in $CO_2$, and hemoglobin senses all three. Rising $PCO_2$, falling pH, and climbing temperature shift the dissociation curve rightward, lowering affinity so hemoglobin dumps extra oxygen exactly where metabolism runs hottest. This <strong>Bohr effect</strong> can nearly double oxygen release during heavy exercise. The lungs reverse it: exhaled $CO_2$ and cooler, more alkaline blood restore high affinity for loading.",
+        "Carbon dioxide hitches home by three routes: about 7 percent dissolved in plasma, 23 percent bound to hemoglobin as <strong>carbamino compounds</strong>, and 70 percent as bicarbonate ions after carbonic anhydrase inside red cells converts $CO_2$ plus water into carbonic acid. Bicarbonate exits the cell in exchange for chloride, the <strong>chloride shift</strong>, preserving electrical balance. In the lungs every step reverses: bicarbonate re-enters, reforms $CO_2$, and diffuses out to be exhaled.",
+        "Blood pH is guarded by the bicarbonate buffer system, whose ratio sets pH through the Henderson-Hasselbalch equation near 7.40. Because dissolved $CO_2$ acts as the acid member, doubling ventilation washes out acid and raises pH, while hypoventilation acidifies blood within minutes. The kidneys adjust bicarbonate slowly over days, but breathing corrects pH in minutes, which is why anxiety-driven hyperventilation causes tingling alkalosis and why kidney failure patients breathe deeply to compensate."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Henderson-Hasselbalch for blood pH",
+        "tex": "$$pH=6.1+\\log_{10}\\frac{[HCO_3^-]}{0.03\\times PCO_2}$$",
+        "note": "6.1 is the $pK_a$ of carbonic acid, $[HCO_3^-]$ the bicarbonate concentration in mEq/L, 0.03 the $CO_2$ solubility coefficient in mEq/L per mmHg, and $PCO_2$ the arterial carbon dioxide pressure in mmHg."
+      },
+      "figure": { "caption": "Bohr right-shift of the dissociation curve with pH, PCO2, and temperature arrows, plus the bicarbonate buffer and chloride shift across the red cell membrane." },
+      "example": {
+        "title": "Arterial pH from bicarbonate and PCO2",
+        "problem": "Arterial blood has $[HCO_3^-]=24\\,\\text{mEq/L}$ and $PCO_2=40\\,\\text{mmHg}$. Compute arterial pH.",
+        "steps": [
+          "Acid member: $0.03\\times PCO_2=0.03\\times40=1.2\\,\\text{mEq/L}$.",
+          "Buffer ratio: $24/1.2=20$.",
+          "$\\log_{10}(20)=1.301$.",
+          "$pH=6.1+1.301=7.401$, the normal arterial value."
+        ],
+        "result": "$pH\\approx7.40$."
+      },
+      "checks": [
+        { "question": "Bicarbonate is 24 mEq/L and dissolved CO2 is 1.2 mEq/L, a 20:1 ratio with log10(20) = 1.30. What is arterial pH?", "answer": 7.4, "placeholder": "Enter a number" },
+        { "question": "Does rising carbon dioxide shift the oxygen-hemoglobin curve to the left or to the right?", "answer": ["right", "rightward"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Dead Space and Ventilation-Perfusion Matching",
+      "paragraphs": [
+        "Not every milliliter you inhale reaches alveoli: the conducting airways hold about 150 mL of <strong>anatomic dead space</strong> that simply shuttles back and forth. <strong>Alveolar ventilation</strong>, the fresh air actually available for exchange, equals breathing frequency times tidal volume minus dead space. At rest, 12 breaths per minute of 500 mL move 6.0 L per minute, but only 4.2 L per minute reaches alveoli; rapid shallow panting can move lots of air yet ventilate alveoli poorly.",
+        "Air must also meet blood in the right proportion, measured by the <strong>ventilation-perfusion ratio</strong> $V/Q$. Whole-lung averages sit near 0.8: about 4.2 L per minute of alveolar ventilation divided by 5.0 L per minute of cardiac output. Gravity skews both downward, so upright lung apices are ventilated but under-perfused (high $V/Q$, wasted air) while bases are perfused but under-ventilated (low $V/Q$, shunted blood). Local hypoxia constricts nearby arterioles, automatically diverting blood toward better-ventilated regions.",
+        "The <strong>alveolar gas equation</strong> predicts alveolar $PO_2$ from inspired oxygen minus the oxygen displaced by $CO_2$. At sea level with arterial $PCO_2$ of 40 mmHg and a respiratory quotient of 0.8, alveolar $PO_2$ lands near 100 mmHg. Hyperventilation lowers $PCO_2$ and raises alveolar $PO_2$ toward 120, while hypoventilation does the reverse. The mini-simulation below treats ventilation and perfusion as two flows you can balance like streams joining a pipe."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Alveolar ventilation and alveolar gas equation",
+        "tex": "$$V_A=f\\,(V_T-V_D),\\qquad PA_{O_2}=FI_{O_2}(P_{atm}-P_{H_2O})-\\frac{PaCO_2}{R}$$",
+        "note": "$V_A$ is alveolar ventilation, $f$ breathing frequency, $V_T$ tidal volume, $V_D$ dead space, $PA_{O_2}$ alveolar oxygen pressure, $PaCO_2$ arterial carbon dioxide pressure, and $R\\approx0.8$ the respiratory quotient."
+      },
+      "figure": { "caption": "Lung zones from apex to base with V/Q values, tidal volume split into dead space and alveolar portions, and the alveolar gas equation inputs." },
+      "example": {
+        "title": "Alveolar ventilation during exercise",
+        "problem": "An athlete breathes at $f=30\\,\\text{/min}$ with $V_T=2000\\,\\text{mL}$ and $V_D=150\\,\\text{mL}$. Find alveolar ventilation per minute and compare it with the resting $4.2\\,\\text{L/min}$.",
+        "steps": [
+          "Fresh air per breath: $V_T-V_D=2000-150=1850\\,\\text{mL}$.",
+          "Per minute: $V_A=30\\times1850=55\\,500\\,\\text{mL/min}$.",
+          "Convert: $55\\,500\\,\\text{mL/min}=55.5\\,\\text{L/min}$.",
+          "That is $55.5/4.2\\approx13$ times resting alveolar ventilation."
+        ],
+        "result": "$V_A=55.5\\,\\text{L/min}$, about 13 times resting."
+      },
+      "checks": [
+        { "question": "Breathing frequency is 20/min with tidal volume 600 mL and dead space 150 mL. What is alveolar ventilation in L/min?", "answer": 9, "placeholder": "Enter a number" },
+        { "question": "Do upright lung apices have high or low V/Q ratios?", "answer": ["high"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: balancing air and blood flow",
+        "description": "Adjust perfusion and ventilation openness to hold the V/Q balance near the healthy value of 0.8.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "speed", "label": "Perfusion (blood flow)", "min": 1, "max": 10, "step": 0.5, "value": 5, "unit": "L/min" },
+          { "key": "areaRatio", "label": "Ventilation openness", "min": 0.1, "max": 1, "step": 0.05, "value": 0.8, "unit": "fraction" }
+        ]
+      }
+    },
+    {
+      "title": "Control of Breathing: Sensors and Rhythm",
+      "paragraphs": [
+        "Breathing never needs your attention because brainstem oscillators drive it automatically. The <strong>medullary respiratory center</strong> sets the basic rhythm through dorsal inspiratory and ventral expiratory groups, while the pons smooths transitions between breaths. These neurons fire cyclically even in isolated brain slices, proving the rhythm is built into the circuits. Voluntary cortex pathways can override the pattern for speech or breath-holding, but only until chemical urgency wins.",
+        "The dominant chemical signal is carbon dioxide, sensed as acidity. <strong>Central chemoreceptors</strong> on the medulla surface bathe in cerebrospinal fluid and respond strongly when $CO_2$ diffusing from blood lowers pH; <strong>peripheral chemoreceptors</strong> in the carotid and aortic bodies add fast responses to arterial $PCO_2$, pH, and severe oxygen lack. Ventilation rises about 2 to 3 L per minute for each mmHg that arterial $PCO_2$ climbs. Oxygen matters little until saturation falls steeply, which is why $CO_2$ retention, not oxygen need, normally ends a breath-hold.",
+        "Mechanical feedback trims each breath to fit the lungs. Stretch receptors in airway smooth muscle trigger the <strong>Hering-Breuer reflex</strong>, cutting inspiration short when tidal volumes grow large, which protects against overinflation during exercise. Irritant receptors trigger cough and bronchoconstriction when dust or cold air threatens the airways. Together, chemical drive sets the minute ventilation while reflexes shape each breath, holding arterial $PCO_2$ within 1 to 2 mmHg of 40 across sleep, speech, and sprints."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - CO2 hydration and ventilatory response",
+        "tex": "$$CO_2+H_2O\\rightleftharpoons H^++HCO_3^-,\\qquad V_E=S\\,(PaCO_2-B)$$",
+        "note": "$V_E$ is minute ventilation in L/min, $S\\approx2.5$ L/min per mmHg the chemosensitivity slope, $PaCO_2$ arterial carbon dioxide pressure, and $B\\approx35$ mmHg the apneic threshold below which chemical drive nearly ceases."
+      },
+      "figure": { "caption": "Brainstem control loop with medullary rhythm generator, central and peripheral chemoreceptors, and the ventilation-versus-PCO2 response line." },
+      "example": {
+        "title": "Ventilation surge when PCO2 rises",
+        "problem": "Resting ventilation is $7.5\\,\\text{L/min}$ at $PaCO_2=40\\,\\text{mmHg}$ with chemosensitivity $S=2.5\\,\\text{L/min}$ per mmHg. A rebreathed bag raises $PaCO_2$ to $46\\,\\text{mmHg}$. Estimate the new ventilation.",
+        "steps": [
+          "Change in stimulus: $\\Delta PaCO_2=46-40=6\\,\\text{mmHg}$.",
+          "Change in drive: $\\Delta V_E=S\\times\\Delta PaCO_2=2.5\\times6=15\\,\\text{L/min}$.",
+          "New ventilation: $V_E=7.5+15=22.5\\,\\text{L/min}$.",
+          "A 15 percent rise in $PCO_2$ triples ventilation, showing the tight feedback."
+        ],
+        "result": "$V_E=22.5\\,\\text{L/min}$."
+      },
+      "checks": [
+        { "question": "Ventilation rises 3 L/min per mmHg of PaCO2. If PaCO2 climbs from 40 to 44 mmHg, by how much does ventilation rise in L/min?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "Which gas is the dominant chemical stimulus for breathing, oxygen or carbon dioxide?", "answer": ["carbon dioxide", "co2"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Altitude, Exercise, and Pressure Extremes",
+      "paragraphs": [
+        "Climbing thins the air because barometric pressure falls roughly exponentially, halving near 5500 m. On the summit of Everest at 8849 m, pressure is only 253 mmHg, so inspired $PO_2$ after humidification drops to about 43 mmHg, below the $PCO_2$-displaced floor most lungs need. Without acclimatization, alveolar $PO_2$ cannot sustain consciousness there, which is why climbers spend weeks ascending and most use supplemental oxygen above 8000 m.",
+        "<strong>Acclimatization</strong> rebuilds oxygen delivery over days to weeks: ventilation rises within hours, kidneys excrete bicarbonate to permit deeper breathing, red cells gain <strong>2,3-DPG</strong> that right-shifts the curve for better unloading, and erythropoietin boosts red-cell mass over weeks. Natives of the Andes and Tibet carry genetic adaptations, including hemoglobin variants and efficient nitric-oxide signaling, that hold fetal-like tolerance for thin air. Visitors who ascend too fast risk acute mountain sickness or deadly high-altitude pulmonary edema.",
+        "Exercise and diving test the same equations from opposite ends. Maximal exercise can raise cardiac output five-fold and oxygen uptake twenty-fold, widening the arterial-venous oxygen gap as muscles strip hemoglobin nearly bare. Divers face the reverse hazard: descending raises gas pressures so nitrogen dissolves into blood, and ascending too fast lets bubbles form, causing <strong>decompression sickness</strong>. From summit to seafloor, every adaptation this lesson described serves one goal: matching oxygen supply to demand, which the mini-simulation below explores in thin air."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Arterial oxygen content",
+        "tex": "$$Ca_{O_2}=1.34\\,[Hb]\\,Sa_{O_2}+0.003\\,Pa_{O_2}$$",
+        "note": "$Ca_{O_2}$ is arterial oxygen content in mL per dL of blood, 1.34 the Hufner constant (mL $O_2$ per gram of hemoglobin), $[Hb]$ hemoglobin concentration in g/dL, $Sa_{O_2}$ fractional saturation, and 0.003 the $O_2$ solubility in mL/dL per mmHg."
+      },
+      "figure": { "caption": "Barometric pressure and inspired PO2 versus altitude to Everest, acclimatization timeline, and arterial oxygen content components." },
+      "example": {
+        "title": "Arterial oxygen content and delivery",
+        "problem": "Arterial blood has $[Hb]=15\\,\\text{g/dL}$, $Sa_{O_2}=0.97$, and $Pa_{O_2}=100\\,\\text{mmHg}$. Cardiac output is $5.0\\,\\text{L/min}$. Find arterial $O_2$ content and systemic $O_2$ delivery.",
+        "steps": [
+          "Hemoglobin-bound: $1.34\\times15\\times0.97=19.5\\,\\text{mL/dL}$.",
+          "Dissolved: $0.003\\times100=0.3\\,\\text{mL/dL}$.",
+          "Total content: $Ca_{O_2}=19.5+0.3=19.8\\,\\text{mL/dL}=198\\,\\text{mL/L}$.",
+          "Delivery: $198\\times5.0=990\\,\\text{mL/min}$, about $1000\\,\\text{mL/min}$."
+        ],
+        "result": "$Ca_{O_2}=19.8\\,\\text{mL/dL}$; delivery $\\approx1000\\,\\text{mL/min}$."
+      },
+      "checks": [
+        { "question": "Arterial oxygen content is 20 mL/dL and cardiac output is 5 L/min. What is systemic oxygen delivery in mL/min?", "answer": 1000, "placeholder": "Enter a number" },
+        { "question": "Which red-cell molecule rises at altitude and right-shifts the dissociation curve for better unloading?", "answer": ["2,3-dpg", "dpg", "2,3-bpg", "bpg", "diphosphoglycerate"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: thin cold air at altitude",
+        "description": "Lower air density and temperature as if ascending a mountain and watch molecular bombardment fade.",
+        "config": { "mode": "atmosphere" },
+        "sliders": [
+          { "key": "particles", "label": "Air density", "min": 20, "max": 120, "step": 5, "value": 60, "unit": "rel." },
+          { "key": "temperature", "label": "Air temperature", "min": 220, "max": 310, "step": 5, "value": 260, "unit": "K" }
+        ]
+      }
+    }
+  ]
+}

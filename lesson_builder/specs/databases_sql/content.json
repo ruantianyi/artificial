@@ -1,0 +1,476 @@
+{
+  "slug": "databases_sql",
+  "title": "Databases & SQL",
+  "subtitle": "Master relational tables, keys, SELECT queries, joins, indexes, normalization, and transactions through eight hands-on chapters with real data.",
+  "heroLead": "The Language of Data",
+  "overview": "Relational databases store the world's structured data, and SQL is how you ask it questions. This lesson covers tables and keys, SELECT filtering, aggregation, joins, subqueries, indexes, normalization, and ACID transactions, with interactive simulators, worked examples, and figures throughout.",
+  "sim": {
+    "type": "cs",
+    "title": "Search Lab: Table Scan vs Indexed Lookup",
+    "description": "Grow the table and change the scan speed, then watch a full scan touch every row while an indexed lookup jumps straight to the matches.",
+    "config": {
+      "mode": "search"
+    },
+    "sliders": [
+      {
+        "key": "n",
+        "label": "Table rows (n)",
+        "min": 4,
+        "max": 64,
+        "step": 1,
+        "value": 16,
+        "unit": ""
+      },
+      {
+        "key": "speed",
+        "label": "Scan speed",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "value": 5,
+        "unit": "x"
+      },
+      {
+        "key": "a",
+        "label": "Selectivity matched",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "value": 0.1,
+        "unit": ""
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Tables, Rows, and Keys",
+      "paragraphs": [
+        "A relational database stores data in <strong>tables</strong>, where each table models one kind of thing such as customers, orders, or products. Every row, also called a tuple, records one instance, while every column, also called an attribute, records one property such as a name or a price. The declared structure of columns and their data types is the <strong>schema</strong>, and it acts as a contract that keeps every row consistent.",
+        "Each table needs a <strong>primary key</strong>, which is one column, or a small set of columns, whose values uniquely identify every row. Customer numbers, ISBNs, and auto-incremented IDs make good keys because they are short, stable, and never reused, while names and phone numbers make poor keys because they change and collide. The database enforces the key with a uniqueness constraint and rejects any insert that would duplicate it or leave it empty.",
+        "Tables connect through <strong>foreign keys</strong>, which are columns that store the primary key values of rows in another table. An orders table with a customer_id column links every order to exactly one customer, forming a one-to-many relationship between the two tables. The database guards this link with referential integrity, so you cannot insert an order for a nonexistent customer or delete a customer that still has orders."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Primary key uniqueness",
+        "tex": "$$|\\pi_{PK}(R)| = |R|$$",
+        "note": "$R$ is a table, $PK$ is its primary key, $\\pi$ projects each row onto its key, and $| |$ counts distinct values; equality means no two rows share a key."
+      },
+      "figure": {
+        "caption": "A customers table with customer_id marked as the primary key and an orders table whose customer_id foreign key points at it, showing a one-to-many link."
+      },
+      "example": {
+        "title": "Spotting the key in a students table",
+        "problem": "A students table holds 240 rows with columns student_id, name, email, and dorm. The values of student_id are all different, two students share the name Tom Reed, and 30 rows have an empty dorm. Which column qualifies as the primary key, and how many distinct key values exist?",
+        "steps": [
+          "A primary key needs a distinct non-empty value in every row, so name fails because of the duplicate Tom Reed and dorm fails because of the 30 empty cells.",
+          "student_id has 240 different values for 240 rows, satisfying $|\\pi_{PK}(R)| = |R| = 240$.",
+          "Therefore student_id is the only qualifying single-column key, with 240 distinct values."
+        ],
+        "result": "student_id is the primary key with $240$ distinct values."
+      },
+      "checks": [
+        {
+          "question": "A products table has 1200 rows and its SKU column holds 1200 distinct values. How many distinct values must a valid primary key of this table hold?",
+          "answer": 1200,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "What kind of key in one table stores primary key values from another table?",
+          "answer": ["foreign key", "foreign"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "SELECT: Filtering, Sorting, and Limits",
+      "paragraphs": [
+        "The SELECT statement is how you ask a database a question, and its simplest form names the columns to return and the table to read. Writing SELECT name, price FROM products projects just those two columns from every row, while SELECT * returns all columns but wastes bandwidth on data you never use. Thinking of the column list as a <strong>projection</strong> helps you request exactly what the next step of your analysis needs.",
+        "The WHERE clause filters rows with a <strong>predicate</strong>, keeping only rows where the condition evaluates to true. Comparisons like price > 20, combined with AND, OR, and NOT, select precise subsets, and pattern tools such as LIKE 'Bio%' and ranges such as BETWEEN 10 AND 50 handle text and intervals. Rows where the predicate is false or unknown are dropped, and NULL needs IS NULL because no comparison with NULL is ever true.",
+        "The ORDER BY clause sorts the surviving rows on one or more columns, each ascending by default or descending with DESC. Adding LIMIT 10 keeps only the first ten rows of that order, which answers top-N questions such as the ten most expensive products. Combined with OFFSET, LIMIT pages through large results twenty rows at a time, though deep offsets still make the database count and discard every skipped row."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Filter selectivity",
+        "tex": "$$sel(p) = \\frac{|\\sigma_p(R)|}{|R|}$$",
+        "note": "$R$ is the input table, $p$ is the WHERE predicate, $\\sigma_p$ keeps matching rows, and $sel$ is the fraction kept, from 0 to 1."
+      },
+      "figure": {
+        "caption": "A pipeline diagram where 5000 product rows pass through a WHERE filter to 800 rows, then ORDER BY and LIMIT 10 leave a final top-10 list."
+      },
+      "example": {
+        "title": "Top-rated gadgets under budget",
+        "problem": "A products table holds 5000 rows. The query SELECT name, price FROM products WHERE category = 'gadget' AND price < 50 ORDER BY rating DESC LIMIT 5 runs. Filtering leaves 800 gadget rows under $50. What is the selectivity, and how many rows does the query return?",
+        "steps": [
+          "Count the rows surviving WHERE: $|\\sigma_p(R)| = 800$ out of $|R| = 5000$.",
+          "Selectivity is $sel = 800 / 5000 = 0.16$, so 16 percent of rows pass the filter.",
+          "ORDER BY sorts those 800 rows and LIMIT 5 keeps the first five, so the final answer has 5 rows."
+        ],
+        "result": "Selectivity is $0.16$ and the query returns $5$ rows."
+      },
+      "checks": [
+        {
+          "question": "A WHERE filter keeps 450 of 3000 rows. What is its selectivity as a decimal?",
+          "answer": 0.15,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which clause sorts query results before LIMIT is applied?",
+          "answer": ["order by", "orderby", "order"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "text",
+        "title": "Mini Experiment: keywords in a query log",
+        "description": "Raise the number of top words and the minimum length to see which SQL keywords dominate a real query log.",
+        "config": {
+          "mode": "words",
+          "words": [
+            {"w": "select", "n": 96},
+            {"w": "from", "n": 88},
+            {"w": "where", "n": 74},
+            {"w": "join", "n": 52},
+            {"w": "order", "n": 44},
+            {"w": "group", "n": 38},
+            {"w": "limit", "n": 31},
+            {"w": "having", "n": 18},
+            {"w": "distinct", "n": 15},
+            {"w": "union", "n": 11},
+            {"w": "index", "n": 9},
+            {"w": "transaction", "n": 7}
+          ]
+        },
+        "sliders": [
+          {
+            "key": "topN",
+            "label": "Top words shown",
+            "min": 3,
+            "max": 12,
+            "step": 1,
+            "value": 8,
+            "unit": ""
+          },
+          {
+            "key": "minLen",
+            "label": "Min word length",
+            "min": 2,
+            "max": 8,
+            "step": 1,
+            "value": 4,
+            "unit": "chars"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Aggregation: GROUP BY and HAVING",
+      "paragraphs": [
+        "<strong>Aggregate functions</strong> collapse many rows into one summary value, and the five workhorses are COUNT, SUM, AVG, MIN, and MAX. COUNT(*) tallies every row in a group while COUNT(email) skips the NULLs, a difference that matters whenever data is missing. SUM and AVG ignore NULLs too, so an average divides by the number of known values rather than the number of rows.",
+        "The GROUP BY clause partitions rows into groups that share the same values and then aggregates each group separately. Grouping a sales table by region turns thousands of orders into one summary row per region, each carrying that region's total or average. Every selected column must then be either a grouping key or an aggregate, because a single row cannot show one region alongside thousands of individual order IDs.",
+        "The HAVING clause filters groups after aggregation, keeping only groups whose summary meets a condition such as SUM(amount) > 10000. This runs after GROUP BY, while WHERE filters individual rows before any grouping happens, so the two clauses answer different questions. A useful reading order is FROM, then WHERE, then GROUP BY, then HAVING, then ORDER BY, which matches the logical order the database applies them."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Average of a group",
+        "tex": "$$AVG(x) = \\frac{1}{n}\\sum_{i=1}^{n} x_i$$",
+        "note": "$x_i$ are the $n$ non-NULL values in one group and $AVG$ is their arithmetic mean; NULL entries are excluded from both the sum and $n$."
+      },
+      "figure": {
+        "caption": "A sales table grouped by region into East, West, and North buckets, each bucket labelled with its COUNT and SUM totals."
+      },
+      "example": {
+        "title": "Regional totals above target",
+        "problem": "A sales table has 900 orders across regions East, West, and North with totals $42000, $39000, and $27000. The query groups by region and keeps groups with SUM(amount) > 30000. Which regions survive HAVING, and what is the average order value overall?",
+        "steps": [
+          "East at $42000$ and West at $39000$ both exceed $30000$, while North at $27000$ is dropped, so 2 groups survive.",
+          "Total revenue is $42000 + 39000 + 27000 = 108000$ across all 900 orders.",
+          "The overall average is $108000 / 900 = 120$ dollars per order."
+        ],
+        "result": "$2$ regions survive and the overall average is $120$ dollars."
+      },
+      "checks": [
+        {
+          "question": "Five known order amounts sum to 1500. What is their AVG?",
+          "answer": 300,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which clause filters groups after aggregation has run?",
+          "answer": ["having"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Joins: Combining Tables",
+      "paragraphs": [
+        "Real databases split facts across tables, so queries must reassemble them with <strong>joins</strong> that match rows on shared key values. An INNER JOIN between customers and orders pairs each order with the customer row whose ID equals its customer_id, using an ON condition to state the match. Rows with no partner on either side simply disappear from an inner join, which is why unmatched customers and orphaned orders both vanish.",
+        "An <strong>OUTER JOIN</strong> keeps unmatched rows from one or both sides and fills the missing partner columns with NULL. A LEFT JOIN from customers to orders therefore lists every customer, showing real order data where it exists and NULLs for customers who never ordered. RIGHT JOIN mirrors this from the other side, while FULL OUTER JOIN keeps every row from both tables at once.",
+        "Queries often chain several joins, walking from orders through customers to regions with one ON condition per link. Short table aliases such as C for customers keep these queries readable, and a self-join uses two aliases for the same table to pair rows like employees with their managers. Forgetting the ON condition produces a <strong>CROSS JOIN</strong>, an every-with-every pairing whose size explodes to the product of both table sizes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Join size upper bound",
+        "tex": "$$|R \\bowtie S| \\le |R| \\times |S|$$",
+        "note": "$R$ and $S$ are the joined tables, $\\bowtie$ is the join, and the result can never exceed the Cartesian product, with equality only when every row matches every row."
+      },
+      "figure": {
+        "caption": "Two tables, customers and orders, linked by matching customer_id values into an inner join result, with one unmatched customer excluded."
+      },
+      "example": {
+        "title": "Matching customers to orders",
+        "problem": "A customers table has 200 rows and an orders table has 1500 rows; 60 customers never ordered and every order matches a customer. How many rows does an INNER JOIN return, how many does a LEFT JOIN from customers return, and how many result rows contain NULL order data?",
+        "steps": [
+          "Every order matches exactly one customer, so the INNER JOIN returns one row per order: $1500$ rows.",
+          "The LEFT JOIN keeps all 200 customers and matches the same 1500 orders, giving $1500 + 60 = 1560$ rows.",
+          "The 60 customers with no orders each contribute one row with NULL order columns, so $60$ rows carry NULLs."
+        ],
+        "result": "INNER JOIN returns $1500$ rows, LEFT JOIN returns $1560$ rows, and $60$ rows hold NULLs."
+      },
+      "checks": [
+        {
+          "question": "Tables A and B hold 40 and 25 rows. What is the largest possible row count of A CROSS JOIN B?",
+          "answer": 1000,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which join keeps every row from the left table?",
+          "answer": ["left join", "left", "left outer join"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: sorting before a merge join",
+        "description": "Grow the inputs and change the speed to watch both sides sort themselves before a merge join walks them in order.",
+        "config": {
+          "mode": "sorting"
+        },
+        "sliders": [
+          {
+            "key": "n",
+            "label": "Rows per table",
+            "min": 4,
+            "max": 64,
+            "step": 1,
+            "value": 16,
+            "unit": ""
+          },
+          {
+            "key": "speed",
+            "label": "Animation speed",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 5,
+            "unit": "x"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Subqueries, Views, and Set Operations",
+      "paragraphs": [
+        "A <strong>subquery</strong> is a complete SELECT nested inside another query, letting one question use the answer to another. A scalar subquery returns a single value such as the average price, which the outer query can compare against, while IN tests membership in a whole list of values from the inner query. Correlated subqueries go further by referencing the outer row, so the inner query runs once per candidate row.",
+        "The EXISTS test checks only whether the inner query finds any row, stopping at the first match instead of building a full list. This makes EXISTS efficient for questions like customers with at least one large order, especially when the inner query can use an index. For readability, a <strong>common table expression</strong> defined with WITH names each building block once, so a long query reads as a short pipeline of named steps.",
+        "Set operations combine the results of two compatible queries: UNION stacks them and removes duplicates, UNION ALL keeps every row, INTERSECT keeps only shared rows, and EXCEPT keeps rows found solely on the left. Both queries must return the same number of columns with matching types for the sets to line up. A <strong>view</strong> saves any such query under a name, so applications can SELECT from it like a table while the database reruns its definition each time."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - UNION size after duplicate removal",
+        "tex": "$$|R \\cup S| = |R| + |S| - |R \\cap S|$$",
+        "note": "$R$ and $S$ are compatible result sets, $\\cup$ is UNION with duplicate removal, and shared rows counted twice are subtracted once via the intersection."
+      },
+      "figure": {
+        "caption": "A Venn diagram of two result sets R and S with the overlap shaded, plus a nested-box diagram of a subquery feeding its results to an outer query."
+      },
+      "example": {
+        "title": "Above-average products and combined lists",
+        "problem": "A products table holds 400 rows: 150 gadgets and 250 tools, with 40 rows tagged as both. A subquery finds the average price is $60, and the outer query counts products above it: 130. How many rows does the UNION of gadgets and tools hold, and what fraction of products is above average?",
+        "steps": [
+          "UNION removes the double-counted overlap: $150 + 250 - 40 = 360$ rows.",
+          "Above-average products number 130 out of 400 total rows.",
+          "The fraction is $130 / 400 = 0.325$, so 32.5 percent beat the average."
+        ],
+        "result": "UNION holds $360$ rows and $0.325$ of products top the average."
+      },
+      "checks": [
+        {
+          "question": "Two compatible result sets hold 90 and 70 rows with 30 shared. How many rows are in their UNION?",
+          "answer": 130,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which keyword names a saved query you can SELECT from like a table?",
+          "answer": ["view"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Indexes and Query Speed",
+      "paragraphs": [
+        "Without an index, the database answers a filter by scanning every row, a cost that grows linearly with table size and turns slow past millions of rows. An <strong>index</strong> is a separate lookup structure that maps key values to row locations, so the engine jumps straight to matches instead of reading the whole table. Most indexes use a balanced B-tree, which stays shallow even for huge tables because each node branches to hundreds of children.",
+        "A B-tree of fanout 100 holds about 100 entries per node, so one million rows need only three levels from root to leaf. Finding one row then costs three page reads instead of a million-row scan, which is why point lookups feel instant on indexed columns. Composite indexes stack several columns into one tree, and a <strong>covering index</strong> even answers the query from the tree alone without touching the table.",
+        "Indexes are not free, because every insert, update, and delete must also update each index on the table. A table with six indexes pays six extra writes per change, so heavy-write tables keep only the indexes their reads truly need. The EXPLAIN command shows which indexes a query uses, letting you confirm a seek, spot a missed index, and avoid indexing tiny tables where a scan is already fast."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - B-tree height",
+        "tex": "$$h = \\lceil \\log_f(N) \\rceil$$",
+        "note": "$N$ is the number of indexed entries, $f$ is the fanout or children per node, and $h$ counts the levels read from root to leaf for one lookup."
+      },
+      "figure": {
+        "caption": "A three-level B-tree with fanout 100 over one million rows, showing one lookup path of three page reads versus a full scan of one million rows."
+      },
+      "example": {
+        "title": "Sizing a B-tree for one million rows",
+        "problem": "A customer_id index has fanout 100 and holds 1,000,000 entries. How tall is the B-tree, how many page reads serve one point lookup, and how many rows would a full scan read instead?",
+        "steps": [
+          "Height is $h = \\lceil \\log_{100}(1000000) \\rceil = \\lceil 3 \\rceil = 3$ levels.",
+          "One lookup reads one page per level, so $3$ page reads reach the leaf entry.",
+          "A full scan reads all $1000000$ rows, over 300000 times more data."
+        ],
+        "result": "Height $3$: one lookup costs $3$ reads versus $1000000$ scanned rows."
+      },
+      "checks": [
+        {
+          "question": "A B-tree with fanout 50 holds 125000 entries. What is its height?",
+          "answer": 3,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which command shows the plan and indexes a query uses?",
+          "answer": ["explain"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: scan time grows, seek time stays flat",
+        "description": "Add rows and noise to see full-scan time climb linearly while indexed seeks stay nearly flat.",
+        "config": {
+          "mode": "scatter"
+        },
+        "sliders": [
+          {
+            "key": "slope",
+            "label": "Scan cost per 1000 rows",
+            "min": 0.5,
+            "max": 5,
+            "step": 0.5,
+            "value": 2,
+            "unit": "ms"
+          },
+          {
+            "key": "n",
+            "label": "Sample sizes plotted",
+            "min": 5,
+            "max": 50,
+            "step": 1,
+            "value": 20,
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Schema Design and Normalization",
+      "paragraphs": [
+        "Storing the same fact in many rows invites update, insert, and delete anomalies that corrupt data over time. If every order row repeats the customer address, one move forces hundreds of edits, a customer with no orders has nowhere to live, and deleting the last order erases the address entirely. The cure is to store each fact once and link tables with keys, which is the goal of <strong>normalization</strong>.",
+        "The <strong>normal forms</strong> are a ladder of rules, each removing one kind of redundancy. First normal form demands atomic values with no repeating groups, so a hobbies column holding three hobbies must become separate rows. Second and third normal form then require every non-key column to depend on the whole key and on nothing but the key, pushing customer addresses out of orders into the customers table.",
+        "Boyce-Codd normal form tightens the rule further by demanding that every determinant be a candidate key, which cleans up rare overlapping-key designs. In practice most schemas stop at third normal form and then selectively <strong>denormalize</strong> for speed, keeping a cached total beside its source rows. Each cache trades faster reads for careful writes, so it earns its place only when measurements prove the join it avoids is truly slow."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Functional dependency",
+        "tex": "$$X \\to Y$$",
+        "note": "$X$ and $Y$ are sets of columns, and the arrow means any two rows agreeing on $X$ must agree on $Y$; third normal form bans dependencies where a non-key $X$ decides another column."
+      },
+      "figure": {
+        "caption": "An orders table repeating customer addresses beside its normalized form: a slim orders table joined to a customers table holding each address once."
+      },
+      "example": {
+        "title": "Removing a repeated address",
+        "problem": "An orders table holds 10000 rows, each repeating a 60-byte customer address, and there are 800 distinct customers. How many bytes do the repeated addresses use, how many would the normalized customers table use, and how much is saved?",
+        "steps": [
+          "Repeated storage uses $10000 \\times 60 = 600000$ bytes for addresses.",
+          "Normalized storage keeps 800 addresses once: $800 \\times 60 = 48000$ bytes, plus a small foreign key per order.",
+          "Address bytes saved are $600000 - 48000 = 552000$ bytes, over 90 percent."
+        ],
+        "result": "Repeated addresses use $600000$ bytes versus $48000$ normalized, saving $552000$ bytes."
+      },
+      "checks": [
+        {
+          "question": "An unnormalized table repeats a 40-byte city name in 2500 rows. How many bytes do the repeats use?",
+          "answer": 100000,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which normal form demands atomic values with no repeating groups?",
+          "answer": ["first", "1nf", "first normal form"],
+          "placeholder": "Enter a keyword"
+        }
+      ]
+    },
+    {
+      "title": "Transactions, ACID, and Concurrency",
+      "paragraphs": [
+        "A <strong>transaction</strong> bundles several statements into one atomic unit that either commits together or rolls back together, with no visible halfway state. A money transfer debits one account and credits another inside a single BEGIN and COMMIT, so a crash between the two cannot destroy money. If anything fails, ROLLBACK undoes the partial work and the database looks as if the transfer never started.",
+        "Reliable transactions keep four promises known as <strong>ACID</strong>: atomicity commits everything or nothing, consistency moves the database from one valid state to another, isolation hides concurrent transactions from each other, and durability makes committed work survive crashes. Consistency covers rules like non-negative balances, which the transfer preserves by moving rather than creating money. Together the four properties let programmers reason about one transaction at a time even on busy servers.",
+        "When transactions overlap, weak isolation allows lost updates, dirty reads, and phantom rows that can silently corrupt results. Stronger <strong>isolation levels</strong> trade throughput for correctness, with serializable execution behaving as if transactions ran one after another. Databases implement this with locks or multiversion control, and deadlocks are broken by aborting one transaction so the other can finish."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Little's law for concurrent transactions",
+        "tex": "$$L = \\lambda W$$",
+        "note": "$L$ is the average number of transactions in the system, $\\lambda$ is the arrival rate per second, and $W$ is the average seconds each transaction spends in the system."
+      },
+      "figure": {
+        "caption": "Two transfer timelines overlapping safely under isolation, with lock bars, a commit point, and a rolled-back deadlock branch marked."
+      },
+      "example": {
+        "title": "A transfer that cannot lose money",
+        "problem": "Accounts A and B hold $800 and $200. A transaction debits $150 from A and credits $150 to B, then commits. A second overlapping withdrawal of $100 from B also commits. What are the final balances and the conserved total?",
+        "steps": [
+          "After the transfer, A holds $800 - 150 = 650$ and B holds $200 + 150 = 350$, with total $1000$ unchanged.",
+          "The withdrawal subtracts $100$ from B, leaving $350 - 100 = 250$ with an audit row recording it.",
+          "Final balances are $650$ and $250$, and $650 + 250 = 900$ equals $1000 - 100$ withdrawn."
+        ],
+        "result": "Final balances are $650$ and $250$, conserving $900$ after the $100$ withdrawal."
+      },
+      "checks": [
+        {
+          "question": "Transactions arrive at 40 per second and each spends 0.25 s in the system. What is the average number present?",
+          "answer": 10,
+          "placeholder": "Enter a number"
+        },
+        {
+          "question": "Which ACID property makes committed work survive crashes?",
+          "answer": ["durability"],
+          "placeholder": "Enter a keyword"
+        }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: conflicts under concurrency",
+        "description": "Raise the number of overlapping transactions and the conflict chance to see how often retries pile up.",
+        "config": {
+          "mode": "binomial"
+        },
+        "sliders": [
+          {
+            "key": "n",
+            "label": "Overlapping transactions",
+            "min": 2,
+            "max": 50,
+            "step": 1,
+            "value": 10,
+            "unit": ""
+          },
+          {
+            "key": "p",
+            "label": "Conflict probability",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "value": 0.1,
+            "unit": ""
+          }
+        ]
+      }
+    }
+  ]
+}

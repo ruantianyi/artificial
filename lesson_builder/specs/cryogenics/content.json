@@ -1,0 +1,292 @@
+{
+  "slug": "cryogenics",
+  "title": "Cryogenics and Low-Temperature Physics",
+  "subtitle": "Liquefy gases, chill magnets into superconductivity, and reach millikelvin cold for quantum machines, from nitrogen dewars to dilution refrigerators.",
+  "heroLead": "The Science of",
+  "overview": "From liquid nitrogen to millikelvin quantum chips, this lesson tours gas liquefaction cycles, superconductors, superfluid helium, and dilution refrigerators. Worked examples, five simulators, and cryostat design rules show how cold is made, measured, and kept.",
+  "sim": {
+    "type": "gas",
+    "title": "Cryogen Lab: Molecular Motion Toward Absolute Zero",
+    "description": "Lower the temperature and change the particle count to watch molecular motion slow from room temperature toward the frozen limit.",
+    "config": { "mode": "kinetic" },
+    "sliders": [
+      { "key": "temperature", "label": "Temperature", "min": 4, "max": 300, "step": 2, "value": 77, "unit": "K" },
+      { "key": "volume", "label": "Volume", "min": 1, "max": 20, "step": 1, "value": 10, "unit": "L" },
+      { "key": "particles", "label": "Particle count", "min": 10, "max": 300, "step": 10, "value": 120, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Cold Frontier: Absolute Zero and the Kelvin Scale",
+      "paragraphs": [
+        "Cryogenics is the science of producing and studying matter at very low temperatures, conventionally below about $120\\,\\text{K}$ ($-153^\\circ\\text{C}$). The natural scale is the <strong>kelvin scale</strong>, defined so that $0\\,\\text{K}$ is <strong>absolute zero</strong>, the lowest temperature permitted by thermodynamics. The conversion is $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$. Reaching toward absolute zero is not merely making things cold; it is stripping away thermal disorder until quantum behavior dominates.",
+        "Cooling transforms materials in three broad ways: first, thermal motion and electrical noise fall with temperature, so detectors and amplifiers become exquisitely sensitive. Second, many gases condense into dense liquids: nitrogen boils at $77\\,\\text{K}$, hydrogen at $20\\,\\text{K}$, and helium at $4.2\\,\\text{K}$. Third, entirely new phases of matter appear, including <strong>superconductors</strong> with zero electrical resistance and <strong>superfluids</strong> that flow without viscosity. Each transition opens technologies impossible at room temperature.",
+        "A useful mental map is the cryogenic ladder, whose first rung is cheap liquid nitrogen at $77\\,\\text{K}$ handling the first stage of most cooling chains. Liquid helium at $4.2\\,\\text{K}$ reaches the realm of superconductivity. Pumping on helium crosses the <strong>lambda point</strong> at $2.17\\,\\text{K}$ into superfluid territory. Finally, <strong>dilution refrigerators</strong> and adiabatic demagnetization push below $1\\,\\text{K}$ to millikelvin records, where superconducting quantum processors operate."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Kelvin scale and thermal motion",
+        "tex": "$$T(\\text{K}) = T(^\\circ\\text{C}) + 273.15,\\qquad \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}k_BT$$",
+        "note": "$T$ is the thermodynamic temperature, $m$ the molecular mass, $\\overline{v^2}$ the mean square molecular speed, and $k_B$ the Boltzmann constant; the equipartition result applies to ideal gases far from condensation."
+      },
+      "figure": { "caption": "The cryogenic ladder from room temperature (300 K) down to dilution-refrigerator cold (10 mK), with the boiling points of nitrogen, hydrogen, and helium and the lambda point marked." },
+      "example": {
+        "title": "How much do molecules slow down in liquid nitrogen?",
+        "problem": "Nitrogen gas ($M = 28.0\\,\\text{g/mol}$) sits at room temperature ($300\\,\\text{K}$) and is then cooled to $77\\,\\text{K}$. Compute the rms molecular speed at each temperature with $v_{rms} = \\sqrt{3RT/M}$.",
+        "steps": [
+          "Convert the molar mass: $M = 0.0280\\,\\text{kg/mol}$, with $R = 8.314\\,\\text{J/(mol K)}$.",
+          "At $300\\,\\text{K}$: $v_{rms} = \\sqrt{3(8.314)(300)/0.0280} = \\sqrt{2.67\\times 10^5} = 517\\,\\text{m/s}$.",
+          "At $77\\,\\text{K}$: $v_{rms} = \\sqrt{3(8.314)(77)/0.0280} = \\sqrt{6.86\\times 10^4} = 262\\,\\text{m/s}$.",
+          "Check the ratio: $262/517 = 0.507 = \\sqrt{77/300}$, as expected since $v_{rms} \\propto \\sqrt{T}$."
+        ],
+        "result": "$v_{rms} = 517\\,\\text{m/s}$ at $300\\,\\text{K}$ and $262\\,\\text{m/s}$ at $77\\,\\text{K}$."
+      },
+      "checks": [
+        { "question": "Liquid nitrogen boils at $-196^\\circ\\text{C}$. What is this temperature in kelvin?", "answer": 77.15, "placeholder": "Enter a number" },
+        { "question": "What is the SI unit of thermodynamic temperature?", "answer": ["kelvin", "kelvins"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Joule-Thomson Cooling and the Linde-Hampson Cycle",
+      "paragraphs": [
+        "Most gases cool when forced through a restriction, an effect found by Joule and Thomson in 1852. In <strong>throttling</strong>, gas flows through a valve or porous plug from high to low pressure with no heat exchange and no moving parts, so its <strong>enthalpy</strong> stays constant. For a real gas, expanding at constant enthalpy usually lowers the temperature because molecules climbing out of their mutual attraction convert kinetic energy into potential energy.",
+        "The strength of the effect is the <strong>Joule-Thomson coefficient</strong>, $\\mu_{JT} = (\\partial T/\\partial P)_H$. A positive coefficient means cooling on expansion; a negative one means warming. Every gas has an <strong>inversion temperature</strong> above which $\\mu_{JT}$ turns negative. Nitrogen inverts near $621\\,\\text{K}$ so it cools from room temperature, but hydrogen ($205\\,\\text{K}$) and helium ($45\\,\\text{K}$) must be precooled before throttling can liquefy them.",
+        "The <strong>Linde-Hampson cycle</strong> exploits this effect with regenerative cooling. Compressed gas is precooled, sent through a counterflow heat exchanger, throttled in a Joule-Thomson valve, and partially liquefied; the cold vapor returning through the exchanger chills the next batch of incoming gas. Each pass drops the temperature further until liquid collects. Patented in 1895, this cycle made industrial oxygen, nitrogen, and LNG production practical."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Joule-Thomson cooling per pass",
+        "tex": "$$\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial P}\\right)_H,\\qquad \\Delta T \\approx \\mu_{JT}\\,\\Delta P$$",
+        "note": "$\\mu_{JT}$ is the Joule-Thomson coefficient and $\\Delta P$ the (negative) pressure drop across the valve; net cooling requires $\\mu_{JT} > 0$, so the gas must enter below its inversion temperature."
+      },
+      "figure": { "caption": "The Linde-Hampson cycle: compressed nitrogen is precooled, chilled in a counterflow heat exchanger, throttled through a Joule-Thomson valve, and partially liquefied while cold vapor returns to cool the next pass." },
+      "example": {
+        "title": "Single-pass cooling of throttled nitrogen",
+        "problem": "A Linde-Hampson stage throttles nitrogen from $200\\,\\text{bar}$ to $1\\,\\text{bar}$ with an average $\\mu_{JT} = 0.25\\,\\text{K/bar}$. Estimate the single-pass temperature drop if the gas enters the valve at $300\\,\\text{K}$.",
+        "steps": [
+          "Pressure change across the valve: $\\Delta P = 1 - 200 = -199\\,\\text{bar}$.",
+          "Temperature change: $\\Delta T \\approx (0.25)(-199) = -49.75\\,\\text{K} \\approx -50\\,\\text{K}$.",
+          "Outlet temperature: $T_{out} \\approx 300 - 50 = 250\\,\\text{K}$ after one pass.",
+          "Regeneration repeats this drop on every circuit until part of the stream reaches $77\\,\\text{K}$ and liquefies."
+        ],
+        "result": "About $50\\,\\text{K}$ of cooling per pass, exiting near $250\\,\\text{K}$."
+      },
+      "checks": [
+        { "question": "A valve throttles gas through a $150\\,\\text{bar}$ drop with $\\mu_{JT} = 0.20\\,\\text{K/bar}$. What is the temperature drop in K?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "What thermodynamic quantity stays constant when gas is throttled through a Joule-Thomson valve?", "answer": ["enthalpy"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: cool the gas toward liquefaction",
+        "description": "Drop the temperature at fixed volume and watch particle speeds fall toward condensation.",
+        "config": { "mode": "kinetic" },
+        "sliders": [
+          { "key": "temperature", "label": "Temperature", "min": 10, "max": 300, "step": 2, "value": 77, "unit": "K" },
+          { "key": "particles", "label": "Particle count", "min": 10, "max": 300, "step": 10, "value": 120, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Claude Cycle and Liquefying Helium",
+      "paragraphs": [
+        "Throttling alone is inefficient because it extracts no work. The <strong>Claude cycle</strong>, demonstrated by Georges Claude in 1902 for air liquefaction, diverts part of the compressed gas through an <strong>expansion engine</strong> (a turbine or reciprocating expander) that does external work. Expanding gas that pushes a piston or spins a turbine must surrender internal energy, so it cools far more per stage than Joule-Thomson throttling alone.",
+        "Modern helium liquefiers combine both tricks: turbines provide efficient bulk cooling while a final Joule-Thomson stage crosses into the liquid region. Helium's <strong>critical point</strong> sits at just $5.2\\,\\text{K}$ and $2.27\\,\\text{bar}$, so the gas must be precooled with liquid nitrogen and successive turbine stages before the final expansion. Large plants liquefy thousands of liters per hour yet reach barely $30$-$40\\%$ of the Carnot ideal.",
+        "The cost of cold rises steeply as temperature falls. A refrigerator's ideal <strong>coefficient of performance</strong> is $COP = T_c/(T_h - T_c)$, which collapses toward zero when the cold temperature $T_c$ is tiny. Removing one watt at $4.2\\,\\text{K}$ demands at least $70\\,\\text{W}$ of work even ideally, and several kilowatts in practice. This brutal scaling explains why every milliwatt of heat leak matters in cryostat design."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Carnot limit of refrigerators",
+        "tex": "$$COP_{max} = \\frac{Q_c}{W_{min}} = \\frac{T_c}{T_h - T_c}$$",
+        "note": "$Q_c$ is the heat removed from the cold reservoir, $W_{min}$ the minimum work required, and $T_c$ and $T_h$ the absolute temperatures of the cold and hot reservoirs."
+      },
+      "figure": { "caption": "The Claude cycle adds an expansion turbine that extracts work for stronger cooling, and the Carnot COP curve shows why refrigeration below 10 K costs hundreds of watts per watt removed." },
+      "example": {
+        "title": "Minimum power of a helium refrigerator",
+        "problem": "A helium refrigerator removes $10\\,\\text{W}$ at $4.2\\,\\text{K}$ while rejecting heat at $300\\,\\text{K}$. Find the Carnot COP and the minimum input power.",
+        "steps": [
+          "Ideal COP: $COP_{max} = 4.2/(300 - 4.2) = 4.2/295.8 = 0.0142$.",
+          "Minimum work: $W_{min} = Q_c/COP_{max} = 10/0.0142 = 704\\,\\text{W}$.",
+          "Real plants reach only $10$-$20\\%$ of Carnot, so several kilowatts of compressor power are needed.",
+          "Compare nitrogen service: at $77\\,\\text{K}$ the COP is $0.345$, needing just $29\\,\\text{W}$ ideally."
+        ],
+        "result": "$COP_{max} = 0.0142$; $W_{min} = 704\\,\\text{W}$ ideally and several kW in practice."
+      },
+      "checks": [
+        { "question": "A nitrogen refrigerator works between $T_c = 77\\,\\text{K}$ and $T_h = 300\\,\\text{K}$. What is its Carnot COP? (3 decimals)", "answer": 0.345, "placeholder": "Enter a number" },
+        { "question": "What moving machine in the Claude cycle extracts work from the expanding gas?", "answer": ["turbine", "expander"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Superconductors: Zero Resistance at Low Temperature",
+      "paragraphs": [
+        "In 1911, Heike Kamerlingh Onnes cooled mercury with freshly liquefied helium and watched its resistance vanish at $4.2\\,\\text{K}$. Below a material's <strong>critical temperature</strong> $T_c$, a <strong>superconductor</strong> carries direct current with exactly zero resistance: persistent currents in superconducting rings have been observed for years without measurable decay. Common magnet alloys include NbTi ($T_c = 9.5\\,\\text{K}$) and Nb3Sn ($T_c = 18\\,\\text{K}$), while cuprate ceramics such as YBCO ($92\\,\\text{K}$) work in liquid nitrogen.",
+        "Superconductors also expel magnetic flux, the <strong>Meissner effect</strong> found in 1933: a magnet levitates above a chilled superconductor because the field cannot penetrate. Superconductivity survives only inside a three-dimensional boundary of temperature, magnetic field, and current density. Exceeding the <strong>critical field</strong> $B_c(T)$ or the critical current quenches the material back to a normal resistive state.",
+        "The cryogenics link is direct: every superconducting magnet needs a cryostat holding it below $T_c$ under full field and current. Hospital MRI scanners use NbTi coils bathed in liquid helium at $4.2\\,\\text{K}$ to sustain $1.5$-$3\\,\\text{T}$ fields for years. Particle accelerators, fusion experiments, and maglev trains scale up the same idea, and high-temperature superconductors now promise similar magnets cooled by cheaper cryocoolers instead of liquid helium."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Critical field versus temperature",
+        "tex": "$$B_c(T) = B_{c0}\\left[1 - \\left(\\frac{T}{T_c}\\right)^2\\right]$$",
+        "note": "$B_{c0}$ is the critical field extrapolated to absolute zero and $T_c$ the zero-field critical temperature; this parabolic form is exact for many type-I superconductors and a useful estimate otherwise."
+      },
+      "figure": { "caption": "Electrical resistance vanishes below the critical temperature Tc, and the critical magnetic field falls parabolically from Bc0 at absolute zero to zero at Tc." },
+      "example": {
+        "title": "Critical field of lead at liquid-helium temperature",
+        "problem": "Lead has $T_c = 7.2\\,\\text{K}$ and $B_{c0} = 80\\,\\text{mT}$. Estimate its critical field when cooled by liquid helium to $4.2\\,\\text{K}$.",
+        "steps": [
+          "Form the temperature ratio: $T/T_c = 4.2/7.2 = 0.583$.",
+          "Square it: $(0.583)^2 = 0.340$.",
+          "Apply the parabola: $B_c = 80(1 - 0.340) = 80(0.660) = 52.8\\,\\text{mT}$.",
+          "Above about $53\\,\\text{mT}$ at this temperature, lead returns to the normal state."
+        ],
+        "result": "$B_c(4.2\\,\\text{K}) \\approx 53\\,\\text{mT}$."
+      },
+      "checks": [
+        { "question": "A superconductor has $T_c = 9.5\\,\\text{K}$ and $B_{c0} = 12\\,\\text{T}$. Estimate $B_c$ at $T = 4.75\\,\\text{K}$ in tesla.", "answer": 9, "placeholder": "Enter a number" },
+        { "question": "What effect expels magnetic flux from the interior of a superconductor?", "answer": ["meissner", "meissner effect"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: resistance vanishes below Tc",
+        "description": "Lower the resistance toward zero at fixed voltage and watch the current climb without limit.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "resistance", "label": "Resistance", "min": 0, "max": 100, "step": 1, "value": 10, "unit": "ohm" },
+          { "key": "voltage", "label": "Voltage", "min": 1, "max": 24, "step": 1, "value": 12, "unit": "V" }
+        ]
+      }
+    },
+    {
+      "title": "Superfluid Helium: The Lambda Transition",
+      "paragraphs": [
+        "Cool liquid helium-4 below $4.2\\,\\text{K}$ and at $2.17\\,\\text{K}$ it changes discontinuously: the specific heat spikes in a curve shaped like the Greek letter lambda, marking the <strong>lambda point</strong>. Below it lies <strong>helium II</strong>, a <strong>superfluid</strong> found in 1938 by Kapitza, Allen, and Misener. It climbs walls as a thin Rollin film, flows through submicron pores with no measurable viscosity, and conducts heat so well that boiling stops entirely.",
+        "The standard picture is the <strong>two-fluid model</strong>: helium II behaves as a mixture of a normal viscous fluid and a superfluid component with zero viscosity and zero entropy. Raising the temperature converts superfluid into normal fluid until only normal liquid remains at $T_\\lambda$. The superfluid fraction follows approximately $\\rho_s/\\rho = 1 - (T/T_\\lambda)^{5.6}$. Heat is carried by a counterflow of the two components, which appears as a temperature wave called <strong>second sound</strong>.",
+        "The famous <strong>fountain effect</strong> demonstrates the model: warming superfluid on one side of a fine powder plug drives superfluid toward the heat, building a pressure head that jets liquid upward. Microscopically, helium-4 atoms are bosons, and superfluidity is a cousin of <strong>Bose-Einstein condensation</strong>. Helium-3, a fermion, must first pair its atoms like electrons in a superconductor, so it turns superfluid only below about $2.5\\,\\text{mK}$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Superfluid fraction of helium II",
+        "tex": "$$\\frac{\\rho_s}{\\rho} = 1 - \\left(\\frac{T}{T_\\lambda}\\right)^{5.6},\\qquad T_\\lambda = 2.17\\,\\text{K}$$",
+        "note": "$\\rho_s/\\rho$ is the fraction of the liquid density in the zero-viscosity superfluid component at saturated vapor pressure; it runs from 1 at absolute zero to 0 at the lambda point."
+      },
+      "figure": { "caption": "The specific heat of helium-4 spikes at the lambda point (2.17 K) while the superfluid fraction grows from zero there toward 100 percent at absolute zero." },
+      "example": {
+        "title": "How superfluid is helium at 1.5 K?",
+        "problem": "Use the empirical fraction $\\rho_s/\\rho = 1 - (T/T_\\lambda)^{5.6}$ with $T_\\lambda = 2.17\\,\\text{K}$ to find the superfluid fraction at $T = 1.5\\,\\text{K}$.",
+        "steps": [
+          "Form the ratio: $T/T_\\lambda = 1.5/2.17 = 0.691$.",
+          "Raise to the 5.6 power: $(0.691)^{5.6} = e^{5.6 \\ln 0.691} = e^{-2.07} = 0.126$.",
+          "Subtract from one: $\\rho_s/\\rho = 1 - 0.126 = 0.874$.",
+          "Only about $13\\%$ of the liquid still behaves as normal viscous fluid."
+        ],
+        "result": "About $87\\%$ superfluid at $1.5\\,\\text{K}$."
+      },
+      "checks": [
+        { "question": "At what temperature in K does helium-4 cross the lambda point at saturated vapor pressure?", "answer": 2.17, "placeholder": "Enter a number" },
+        { "question": "What jetting phenomenon occurs when superfluid helium is warmed on one side of a porous plug?", "answer": ["fountain effect", "fountain"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Dilution Refrigerators: Reaching Millikelvin",
+      "paragraphs": [
+        "Below about $1\\,\\text{K}$, even pumped helium-3 stalls near $0.3\\,\\text{K}$, so reaching millikelvin needs a different trick. A mixture of helium-3 and helium-4 spontaneously separates below $0.87\\,\\text{K}$ into a concentrated He-3 phase floating on a dilute phase. Forcing He-3 atoms across that boundary absorbs heat, exactly as evaporation cools a liquid. This <strong>phase-separation cooling</strong> runs continuously and has no fundamental floor near $10\\,\\text{mK}$.",
+        "The machine is the <strong>dilution refrigerator</strong>, proposed by London, Clarke, and Mendoza in 1962. He-3 is pumped away from the still (near $0.7\\,\\text{K}$), condensed, and returned through heat exchangers to the <strong>mixing chamber</strong>, the coldest stage at roughly $10\\,\\text{mK}$. There it crosses into the dilute phase and absorbs heat from the experiment. Modern dry systems precool with a pulse-tube cryocooler instead of a liquid-helium bath, so they run indefinitely on electricity alone.",
+        "Cooling power scales as the square of the mixing-chamber temperature: $\\dot{Q} \\approx 84\\,\\dot{n}_3 (T_{mc}^2 - T_{in}^2)$. A typical flow of $10^{-4}\\,\\text{mol/s}$ delivers about $1\\,\\mu\\text{W}$ at $10\\,\\text{mK}$, enough for superconducting qubit chips whose every attenuator and amplifier must be thermalized stage by stage. This $T^2$ scaling is why the last millikelvin is the most expensive: halving the temperature quadruples the difficulty."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Dilution refrigerator cooling power",
+        "tex": "$$\\dot{Q} = 84\\,\\dot{n}_3\\left(T_{mc}^2 - T_{in}^2\\right)$$",
+        "note": "$\\dot{Q}$ is the cooling power in watts, $\\dot{n}_3$ the circulating He-3 molar flow in mol/s, $T_{mc}$ the mixing-chamber temperature, and $T_{in}$ the temperature of the returning He-3 stream."
+      },
+      "figure": { "caption": "A dilution refrigerator circulates helium-3 from the still through heat exchangers into the mixing chamber near 10 mK, where crossing into the dilute phase absorbs heat from the experiment." },
+      "example": {
+        "title": "Cooling power of a typical dilution unit",
+        "problem": "A dilution refrigerator circulates $\\dot{n}_3 = 1.0\\times 10^{-4}\\,\\text{mol/s}$ of He-3 with the mixing chamber at $10\\,\\text{mK}$ and negligible inlet temperature. Estimate its cooling power.",
+        "steps": [
+          "Convert the temperature: $T_{mc} = 10\\,\\text{mK} = 0.010\\,\\text{K}$.",
+          "Square it: $T_{mc}^2 = (0.010)^2 = 1.0\\times 10^{-4}\\,\\text{K}^2$.",
+          "Multiply out: $\\dot{Q} = 84(1.0\\times 10^{-4})(1.0\\times 10^{-4}) = 8.4\\times 10^{-7}\\,\\text{W}$.",
+          "Convert to microwatts: $8.4\\times 10^{-7}\\,\\text{W} = 0.84\\,\\mu\\text{W}$."
+        ],
+        "result": "$\\dot{Q} \\approx 0.84\\,\\mu\\text{W}$ at $10\\,\\text{mK}$."
+      },
+      "checks": [
+        { "question": "A dilution unit runs $\\dot{n}_3 = 2.0\\times 10^{-4}\\,\\text{mol/s}$ at $T_{mc} = 10\\,\\text{mK}$ with negligible inlet temperature. What is the cooling power in microwatts? (2 decimals)", "answer": 1.68, "placeholder": "Enter a number" },
+        { "question": "What is the coldest stage of a dilution refrigerator called?", "answer": ["mixing chamber", "mixing-chamber"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: the price of millikelvin",
+        "description": "Lower the cold reservoir temperature and watch the Carnot COP collapse toward zero.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Hot reservoir (Th)", "min": 200, "max": 400, "step": 5, "value": 300, "unit": "K" },
+          { "key": "Tc", "label": "Cold reservoir (Tc)", "min": 1, "max": 150, "step": 1, "value": 77, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Cryogenic Thermometry and Keeping the Cold In",
+      "paragraphs": [
+        "Measuring temperature near absolute zero needs sensors matched to each decade. Platinum resistance thermometers serve from about $30\\,\\text{K}$ upward; silicon diodes cover roughly $1.5$-$300\\,\\text{K}$; ruthenium-oxide and Cernox resistors read into the millikelvin range. Below $50\\,\\text{mK}$, laboratories turn to primary standards such as helium-3 vapor pressure, noise thermometry, or <strong>Coulomb blockade thermometers</strong> that need no calibration curve.",
+        "Keeping the cold in means defeating three heat paths: conduction through solids, convection in gas, and thermal radiation. A vacuum jacket near $10^{-4}\\,\\text{Pa}$ removes convection and gas conduction, leaving radiation, which obeys the Stefan-Boltzmann law. Wrapping the cold mass in <strong>multilayer insulation</strong> (MLI, or superinsulation), dozens of aluminized films separated by spacers, drops the effective emissivity from about $0.3$ for bare steel to near $0.01$.",
+        "The vessel itself is a <strong>cryostat</strong> (or Dewar): nested cans separated by vacuum, with cold shields anchored at intermediate temperatures to intercept heat in stages. Supports use low-conductivity alloys such as thin-walled stainless steel or G10 fiberglass to starve conduction. Transfer lines are vacuum-jacketed, cooldowns are paced to limit thermal stress, and every wire entering the cryostat is heat-sunk at each stage so it cannot pipe room-temperature heat to the sample."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Radiative and conductive heat leaks",
+        "tex": "$$Q_{rad} = \\varepsilon\\sigma A\\left(T_h^4 - T_c^4\\right),\\qquad Q_{cond} = kA\\frac{\\Delta T}{L}$$",
+        "note": "$\\varepsilon$ is the surface emissivity, $\\sigma$ the Stefan-Boltzmann constant, $A$ the area, $T_h$ and $T_c$ the hot and cold temperatures, $k$ the thermal conductivity, and $L$ the conduction length."
+      },
+      "figure": { "caption": "Multilayer insulation cuts the radiative heat load from 137 W to about 9 W per square meter, and each thermometer family covers its own cryogenic decade." },
+      "example": {
+        "title": "Radiative load with and without superinsulation",
+        "problem": "A $1.0\\,\\text{m}^2$ cold surface at $77\\,\\text{K}$ faces $300\\,\\text{K}$ surroundings. Compare the radiative load for MLI ($\\varepsilon = 0.02$) against bare steel ($\\varepsilon = 0.30$) using $\\sigma = 5.67\\times 10^{-8}\\,\\text{W/(m}^2\\text{K}^4)$.",
+        "steps": [
+          "Fourth powers: $300^4 = 8.10\\times 10^9$ and $77^4 = 3.52\\times 10^7$, so the difference is $8.065\\times 10^9\\,\\text{K}^4$.",
+          "Blackbody flux: $\\sigma(\\Delta T^4) = (5.67\\times 10^{-8})(8.065\\times 10^9) = 457\\,\\text{W/m}^2$.",
+          "With MLI: $Q = 0.02(457)(1.0) = 9.15\\,\\text{W}$.",
+          "Bare steel: $Q = 0.30(457)(1.0) = 137\\,\\text{W}$, fifteen times worse."
+        ],
+        "result": "$9.2\\,\\text{W}$ with MLI versus $137\\,\\text{W}$ bare, per square meter."
+      },
+      "checks": [
+        { "question": "A stainless support ($k = 10\\,\\text{W/(m K)}$) has cross-section $1.0\\times 10^{-4}\\,\\text{m}^2$ and length $0.50\\,\\text{m}$ across a $223\\,\\text{K}$ drop. What is the conducted heat in W? (3 decimals)", "answer": 0.446, "placeholder": "Enter a number" },
+        { "question": "What insulation of stacked aluminized films cuts the radiative heat load?", "answer": ["multilayer insulation", "mli", "superinsulation"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Applications, Quantum Machines, and Cryogenic Safety",
+      "paragraphs": [
+        "The most widespread cryogenic machine is the hospital MRI scanner: niobium-titanium coils in liquid helium at $4.2\\,\\text{K}$ hold $1.5$-$3\\,\\text{T}$ steady for years while imaging soft tissue. If the coil warms past its critical surface it <strong>quenches</strong>, dumping megajoules of stored magnetic energy into boiling helium within seconds. Scanners therefore vent through large-diameter quench pipes, and a single quench costs tens of thousands of dollars in helium and downtime.",
+        "Quantum processors push colder still: superconducting qubits operate near $10\\,\\text{mK}$ inside dilution refrigerators, where the thermal energy $k_BT$ sits far below the qubit level spacing of a $5\\,\\text{GHz}$ transition ($hf/k_B \\approx 0.24\\,\\text{K}$). Cryogenics also moves energy at scale as <strong>LNG</strong>, methane liquefied at $111\\,\\text{K}$ and shipped across oceans, and chills infrared observatories such as JWST, whose MIRI instrument rides at $7\\,\\text{K}$ on a mechanical cryocooler.",
+        "Cold fluids demand respect. One liter of liquid nitrogen expands into about $696\\,\\text{L}$ of gas, so a spill in a sealed room can silently displace oxygen and cause <strong>asphyxiation</strong>. Sealed vessels can overpressure and burst, cold surfaces inflict instant burns, and liquid oxygen can condense on uninsulated liquid-helium lines, creating a fire hazard near organics. Oxygen monitors, pressure reliefs, ventilation, and face shields are mandatory companions of every cryostat."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Cryogen expansion and sealed-vessel pressure",
+        "tex": "$$V_{gas} \\approx 696\\,V_{liq},\\qquad P = \\frac{nRT}{V}$$",
+        "note": "One volume of liquid nitrogen makes about 696 volumes of gas at STP; the ideal gas law then gives the burst pressure $P$ when $n$ moles evaporate inside a sealed volume $V$ at temperature $T$."
+      },
+      "figure": { "caption": "A hospital MRI magnet holds niobium-titanium coils in liquid helium for a steady 1.5-3 T field, while one liter of spilled liquid nitrogen expands into 696 liters of asphyxiating gas." },
+      "example": {
+        "title": "Burst pressure from trapped liquid nitrogen",
+        "problem": "One liter of LN2 (density $0.808\\,\\text{kg/L}$) evaporates inside a sealed $100\\,\\text{L}$ vessel that warms to $300\\,\\text{K}$. Estimate the final pressure ($M_{N2} = 28.0\\,\\text{g/mol}$).",
+        "steps": [
+          "Mass of liquid: $m = 0.808\\,\\text{kg} = 808\\,\\text{g}$.",
+          "Moles of gas: $n = 808/28.0 = 28.86\\,\\text{mol}$.",
+          "Ideal gas law: $P = nRT/V = (28.86)(8.314)(300)/0.100 = 7.20\\times 10^5\\,\\text{Pa}$.",
+          "Convert: $7.20\\times 10^5\\,\\text{Pa} \\approx 7.2\\,\\text{bar}$, far above what a thin vessel tolerates."
+        ],
+        "result": "$P \\approx 7.2\\,\\text{bar}$: enough to rupture an unrelieved vessel."
+      },
+      "checks": [
+        { "question": "One liter of liquid nitrogen makes about how many liters of nitrogen gas at STP?", "answer": 696, "placeholder": "Enter a number" },
+        { "question": "What sudden loss of superconductivity boils off a magnet's helium in seconds?", "answer": ["quench", "quenching"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: sealed-vessel boiloff pressure",
+        "description": "Raise the temperature and the moles of evaporated cryogen to see sealed-vessel pressure climb.",
+        "config": { "mode": "atmosphere" },
+        "sliders": [
+          { "key": "temperature", "label": "Temperature", "min": 77, "max": 300, "step": 1, "value": 300, "unit": "K" },
+          { "key": "moles", "label": "Gas amount", "min": 1, "max": 30, "step": 1, "value": 10, "unit": "mol" }
+        ]
+      }
+    }
+  ]
+}

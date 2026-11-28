@@ -1,0 +1,292 @@
+{
+  "slug": "machine_learning_basics",
+  "title": "Machine Learning Basics",
+  "subtitle": "Learn how models turn data into predictions: fit lines, split train from test, descend the loss, draw boundaries, tame overfitting, and evaluate like a professional.",
+  "heroLead": "The Science of",
+  "overview": "From features and labels to cross-validation, this lesson builds the complete supervised learning pipeline. Fit regression lines, train and test honestly, minimize loss with gradient descent, classify with logistic models, control overfitting, and report precision, recall, and F1 with interactive simulators throughout.",
+  "sim": {
+    "type": "stats",
+    "title": "Fit-a-Line Lab: Regression on Noisy Data",
+    "description": "Change the true slope, the noise level, and the sample size, then watch the least-squares line chase the cloud of points.",
+    "config": { "mode": "scatter" },
+    "sliders": [
+      { "key": "slope", "label": "True slope", "min": 0, "max": 3, "step": 0.1, "value": 1.2, "unit": "" },
+      { "key": "noise", "label": "Noise level", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" },
+      { "key": "n", "label": "Sample size", "min": 10, "max": 100, "step": 5, "value": 40, "unit": "pts" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Learning from Data: Features and Labels",
+      "paragraphs": [
+        "Machine learning is the science of writing programs that improve with experience instead of following hand-coded rules. A spam filter is never taught an explicit rule for every trick spammers invent; it is shown thousands of labeled emails and learns which patterns predict spam. The input description of each example is called its <strong>features</strong>, written as a vector $x$, such as word counts, sender reputation, and message length. The correct answer attached to each example is its <strong>label</strong>, written $y$, such as spam or not spam.",
+        "Learning comes in three classic flavors. In <strong>supervised learning</strong> every training example carries a label, and the goal is a function $h(x)$ that predicts labels for new inputs, as in house-price prediction or digit recognition. In <strong>unsupervised learning</strong> there are no labels, and the goal is structure, such as grouping customers into segments or compressing images. <strong>Reinforcement learning</strong> sits between: an agent takes actions, receives rewards, and learns a policy that maximizes long-run reward, as in game playing or robotics.",
+        "Whatever the flavor, every project follows the same pipeline: collect a dataset, choose a model family, fit its parameters on training data, and evaluate on fresh data the model has never seen. The fitted function is called a <strong>model</strong>, and its adjustable numbers are <strong>parameters</strong>, often written $w$ and $b$. Choices the engineer sets before training, such as which features to use or how flexible the model may be, are called <strong>hyperparameters</strong>. The rest of this lesson walks through that pipeline one stage at a time, starting with the simplest model of all: the straight line."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Linear hypothesis",
+        "tex": "$$h_w(x) = w_1 x_1 + w_2 x_2 + \\cdots + w_d x_d + b$$",
+        "note": "Each $x_i$ is one feature of the input, each $w_i$ is the learned weight on that feature, $b$ is the bias (intercept) term, and $d$ is the number of features; the model outputs a prediction for the label $y$."
+      },
+      "figure": { "caption": "A training dataset as a table: each row is one house with features x1 (size) and x2 (age) plus label y (price), feeding into a model box that learns weights and outputs predictions." },
+      "example": {
+        "title": "Predicting a house price",
+        "problem": "A fitted model predicts price in thousands of dollars as $h = 50 + 120 x_1 - 2 x_2$, where $x_1$ is size in thousands of square feet and $x_2$ is age in years. Predict the price of a $1{,}800$ sq ft house that is $10$ years old.",
+        "steps": [
+          "Substitute the features: $x_1 = 1.8$ and $x_2 = 10$, giving $h = 50 + 120(1.8) - 2(10)$.",
+          "Compute each term: the size term is $120 \\times 1.8 = 216$ and the age penalty is $2 \\times 10 = 20$.",
+          "Add and subtract: $h = 50 + 216 - 20 = 246$ in thousands of dollars.",
+          "Convert back to dollars: $246 \\times 1000 = 246{,}000$."
+        ],
+        "result": "The model predicts about $\\$246{,}000$."
+      },
+      "checks": [
+        { "question": "Using $h = 50 + 120 x_1 - 2 x_2$ (thousands of dollars), predict the price for a 2.0 thousand sq ft house that is 5 years old. Give the answer in thousands of dollars.", "answer": 280, "placeholder": "Enter a number" },
+        { "question": "What is the name for the correct answer attached to a training example?", "answer": ["label", "labels"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Linear Regression and Least Squares",
+      "paragraphs": [
+        "Regression means predicting a number rather than a category: tomorrow's temperature, a car's stopping distance, or a crop yield. The simplest regression model draws a straight line through the data, $h(x) = w x + b$, where $w$ is the <strong>slope</strong> and $b$ the <strong>intercept</strong>. Geometrically, $b$ is where the line crosses the vertical axis and $w$ is how much the prediction rises for each unit of $x$. The learning problem is to choose the pair $(w, b)$ that makes the line pass as close as possible to the training points.",
+        "Closeness is measured with a <strong>loss function</strong>. The standard choice is the mean squared error, the average of the squared vertical gaps between the line and the points. Squaring penalizes large misses far more than small ones and makes the loss smooth, so calculus can find its minimum. <strong>Least squares</strong> fitting minimizes this loss exactly: the optimal slope is the covariance of $x$ and $y$ divided by the variance of $x$, and the intercept then forces the line through the mean point $(\\bar{x}, \\bar{y})$. No iteration is needed for one feature; the formula gives the answer directly.",
+        "Least squares is more than a classroom exercise: it is the workhorse behind trend lines in spreadsheets, sensor calibration, and the first baseline of almost every applied project. Its weakness is that one wild outlier can drag the whole line, because squaring magnifies its influence. With many features the same idea extends to the <strong>normal equation</strong>, which solves for all weights at once with matrix algebra. But even a perfect fit on training data can fail in the wild, which is why the next chapter splits data into train and test sets before trusting any model."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Least-squares slope, intercept, and MSE",
+        "tex": "$$b_1 = \\frac{\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_i (x_i - \\bar{x})^2}, \\qquad b_0 = \\bar{y} - b_1 \\bar{x}, \\qquad \\mathrm{MSE} = \\frac{1}{n}\\sum_i (y_i - h(x_i))^2$$",
+        "note": "$\\bar{x}$ and $\\bar{y}$ are the sample means, $b_1$ is the fitted slope, $b_0$ the fitted intercept, $h(x_i) = b_1 x_i + b_0$ the prediction, and MSE the minimized mean squared error."
+      },
+      "figure": { "caption": "A scatter of four points with its least-squares line h(x) = 0.6x + 0.5: dashed residuals show the vertical gaps, and the line passes through the mean point (2.5, 2.0)." },
+      "example": {
+        "title": "Fitting four points by hand",
+        "problem": "Fit a least-squares line to the points $(1,1)$, $(2,2)$, $(3,2)$, $(4,3)$, then predict $y$ at $x = 5$.",
+        "steps": [
+          "Compute the means: $\\bar{x} = (1+2+3+4)/4 = 2.5$ and $\\bar{y} = (1+2+2+3)/4 = 2.0$.",
+          "Numerator: $(-1.5)(-1.0) + (-0.5)(0) + (0.5)(0) + (1.5)(1.0) = 1.5 + 0 + 0 + 1.5 = 3.0$. Denominator: $2.25 + 0.25 + 0.25 + 2.25 = 5.0$. Slope $b_1 = 3.0/5.0 = 0.6$.",
+          "Intercept: $b_0 = 2.0 - 0.6 \\times 2.5 = 2.0 - 1.5 = 0.5$.",
+          "Predict: $h(5) = 0.6 \\times 5 + 0.5 = 3.5$."
+        ],
+        "result": "$h(x) = 0.6x + 0.5$, so $h(5) = 3.5$."
+      },
+      "checks": [
+        { "question": "A least-squares line has slope 0.6 and intercept 0.5. What does it predict for x = 10?", "answer": 6.5, "placeholder": "Enter a number" },
+        { "question": "Least-squares regression minimizes the mean squared error. What three-letter abbreviation names this loss?", "answer": ["mse"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: slope versus noise",
+        "description": "Raise the noise and watch the fitted line wobble away from the true slope even though the fitting method never changes.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "True slope", "min": 0, "max": 3, "step": 0.1, "value": 1.2, "unit": "" },
+          { "key": "noise", "label": "Noise level", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Training Error, Test Error, and Generalization",
+      "paragraphs": [
+        "A model that memorizes its training data can score perfectly in the lab and fail everywhere else. A lookup table of one million past loan applications answers every memorized case correctly yet says nothing about the next applicant. <strong>Training error</strong> measures mistakes on the data used for fitting, while <strong>test error</strong> measures mistakes on fresh, held-out examples the model never saw. Only test error estimates real-world performance, so the standard practice is to split the dataset randomly, often 80 percent for training and 20 percent for testing, before fitting anything.",
+        "The gap between the two errors tells a story. When test error sits far above training error, the model has <strong>overfit</strong>: it learned quirks of the training sample, such as noise and outliers, that do not repeat in new data. When both errors are high, the model has <strong>underfit</strong>: it is too rigid to capture even the training pattern, like fitting a straight line to a curve. The sweet spot is low test error, which usually means accepting slightly higher training error in exchange for a simpler, more stable model.",
+        "A subtle trap is tuning on the test set: every decision guided by test scores leaks information, and the test set quietly becomes a second training set. The defense is a three-way split into <strong>train, validation, and test</strong> sets, or the repeated splits of cross-validation covered in Chapter 8. Fit parameters on train, choose settings on validation, and report the final number on test exactly once. Teams that skip this discipline routinely ship models whose advertised accuracy evaporates within weeks of deployment."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Train error, test error, and the gap",
+        "tex": "$$E_{train} = \\frac{1}{n_{tr}}\\sum_{i \\in train} L_i, \\qquad E_{test} = \\frac{1}{n_{te}}\\sum_{j \\in test} L_j, \\qquad gap = E_{test} - E_{train}$$",
+        "note": "$L_i$ is the loss on one example, $n_{tr}$ and $n_{te}$ are the train and test set sizes, and the gap measures how much worse the model does on fresh data than on the data it was fitted on."
+      },
+      "figure": { "caption": "An 80/20 train-test split bar above grouped error bars: model A has train 4% and test 6% (gap 2), model B has train 1% and test 12% (gap 11), so model A wins." },
+      "example": {
+        "title": "Choosing between two models",
+        "problem": "Model A has train error $4\\%$ and test error $6\\%$. Model B has train error $1\\%$ and test error $12\\%$. Compute both generalization gaps and decide which model to ship.",
+        "steps": [
+          "Gap of A: $6\\% - 4\\% = 2$ percentage points.",
+          "Gap of B: $12\\% - 1\\% = 11$ percentage points, far larger.",
+          "Model B fits the training data better but its test error is double that of A, the signature of overfitting.",
+          "Ship the model with the lower test error, since test error is what future users will experience."
+        ],
+        "result": "Ship model A: test error $6\\%$ beats $12\\%$, and its small gap of $2$ points signals honest generalization."
+      },
+      "checks": [
+        { "question": "A model has train error 3.0% and test error 9.5%. What is the generalization gap in percentage points?", "answer": 6.5, "placeholder": "Enter a number" },
+        { "question": "High training error together with high test error indicates overfitting or underfitting?", "answer": ["underfitting", "underfit"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Loss Functions and Gradient Descent",
+      "paragraphs": [
+        "Fitting a model means minimizing a single number: the average <strong>loss</strong> over the training set. For regression the usual loss is squared error, while classification uses alternatives such as log loss that punish confident wrong answers. Picture the loss as a landscape over parameter space, with one valley for a simple model and a whole mountain range for a neural network. Training is the search for the lowest accessible point in that landscape, and the workhorse search strategy is to walk downhill.",
+        "Gradient descent implements that walk with calculus. At the current parameters $w$, compute the <strong>gradient</strong> $\\nabla L$, the vector of partial derivatives that points in the direction of steepest increase, then step the opposite way: $w := w - \\alpha \\nabla L$. The <strong>learning rate</strong> $\\alpha$ controls the stride. Too small, and training crawls; too large, and the steps overshoot the valley and diverge. Because the gradient is averaged over the data, each step for least squares costs one pass over the training set, which is why large problems use the noisy single-batch steps of <strong>stochastic gradient descent</strong>.",
+        "For convex losses like least squares, gradient descent with a sensible rate converges to the global minimum from any start. For neural networks the landscape is non-convex, full of saddle points and local valleys, yet gradient methods still find solutions that generalize remarkably well. Practical training adds twists covered in advanced courses: momentum that smooths the path, adaptive rates per parameter, and early stopping that halts when validation error bottoms out. The next chapter applies these ideas to classification, where the prediction is a category instead of a number."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gradient descent update and MSE loss",
+        "tex": "$$w := w - \\alpha \\nabla_w L, \\qquad L_{MSE} = \\frac{1}{n}\\sum_i (h_w(x_i) - y_i)^2$$",
+        "note": "$w$ is the parameter vector, $\\alpha$ the learning rate, $\\nabla_w L$ the gradient of the loss with respect to the parameters, and $L_{MSE}$ the mean squared error being minimized."
+      },
+      "figure": { "caption": "The loss bowl L = (w-3)^2 with three gradient descent steps from w = 0 at learning rate 0.1: the iterates 0.6, 1.08, and 1.464 march downhill toward the minimum at w = 3." },
+      "example": {
+        "title": "Three steps down a parabola",
+        "problem": "Minimize $L(w) = (w-3)^2$ by gradient descent starting from $w_0 = 0$ with learning rate $\\alpha = 0.1$. Compute $w_1$, $w_2$, $w_3$ and the loss at each point.",
+        "steps": [
+          "The derivative is $dL/dw = 2(w-3)$. At $w_0 = 0$ it equals $-6$, so $w_1 = 0 - 0.1(-6) = 0.6$ with loss $(0.6-3)^2 = 5.76$.",
+          "At $w_1 = 0.6$ the derivative is $2(-2.4) = -4.8$, so $w_2 = 0.6 + 0.48 = 1.08$ with loss $(-1.92)^2 = 3.6864$.",
+          "At $w_2 = 1.08$ the derivative is $2(-1.92) = -3.84$, so $w_3 = 1.08 + 0.384 = 1.464$ with loss $(-1.536)^2 \\approx 2.359$.",
+          "Each step cuts the distance to $w = 3$ by a factor of $0.8$, since $w_{k+1} - 3 = 0.8(w_k - 3)$."
+        ],
+        "result": "$w_3 = 1.464$ and the loss fell from $9$ to about $2.36$ in three steps."
+      },
+      "checks": [
+        { "question": "One gradient descent step on L(w) = (w-5)^2 starts at w = 1 with learning rate 0.25. What is the new value of w?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Gradient descent steps in the direction of the gradient or opposite to it?", "answer": ["opposite", "against"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: walking down the loss bowl",
+        "description": "Change the bowl steepness and the starting point, then watch the descent path adapt to the new landscape.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Bowl steepness (a)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "x0", "label": "Start position", "min": -4, "max": 4, "step": 0.5, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Classification: Logistic Regression and Boundaries",
+      "paragraphs": [
+        "Classification predicts a category: spam or not, benign or malignant, cat or dog. The classic two-class model is <strong>logistic regression</strong>, which first computes a linear score $z = w \\cdot x + b$ and then squeezes it through the sigmoid function $\\sigma(z) = 1/(1+e^{-z})$ into a probability between 0 and 1. Scores far above zero map near 1, scores far below zero map near 0, and $z = 0$ maps exactly to one half. The model predicts the positive class whenever the probability exceeds one half.",
+        "The set of points where the model is exactly undecided, $w \\cdot x + b = 0$, is called the <strong>decision boundary</strong>. For two features this boundary is a straight line; the model labels everything on one side positive and everything on the other negative. Training chooses $w$ and $b$ by minimizing <strong>log loss</strong>, which grows steeply when the model assigns tiny probability to the true class. Unlike squared error, log loss keeps punishing confident mistakes without bound, which forces the optimizer to take every training example seriously.",
+        "Linear boundaries fail when the true separator curves, as with two interleaved rings of points. The historical fixes were hand-designed features, such as adding $x_1^2$ and $x_2^2$ so a circle becomes linearly separable, and later kernel methods that add such features implicitly. Modern neural networks learn the features themselves, stacking layers that bend the boundary into shape. Whatever the machinery, every classifier inherits the train-test discipline of Chapter 3, and the next chapter explains what happens when the boundary bends too far."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Sigmoid, score, and log loss",
+        "tex": "$$\\sigma(z) = \\frac{1}{1+e^{-z}}, \\qquad z = w\\cdot x + b, \\qquad L_{log} = -\\frac{1}{n}\\sum_i \\left[y_i \\log p_i + (1-y_i)\\log(1-p_i)\\right]$$",
+        "note": "$z$ is the linear score, $\\sigma(z)$ the predicted probability $p_i$ of the positive class, $y_i$ the true 0/1 label, and $L_{log}$ the average log loss minimized during training."
+      },
+      "figure": { "caption": "The sigmoid curve mapping scores to probabilities, with the email score z = -1 marked at p = 0.27, beside a two-feature plot where the line z = 0 splits the spam region from the ham region." },
+      "example": {
+        "title": "Is this email spam?",
+        "problem": "A spam model scores emails as $z = -2 + 3x_1 - x_2$, where $x_1 = 1$ if the subject contains \\\"free\\\" and $x_2$ counts exclamation marks. An email has \\\"free\\\" in the subject ($x_1 = 1$) and $2$ exclamation marks. Compute its spam probability and classify it.",
+        "steps": [
+          "Substitute: $z = -2 + 3(1) - 1(2) = -2 + 3 - 2 = -1$.",
+          "Apply the sigmoid: $\\sigma(-1) = 1/(1+e^{1}) = 1/(1+2.71828) = 1/3.71828 \\approx 0.269$.",
+          "Compare against the threshold: $0.269 < 0.5$, so the model votes for the negative class.",
+          "Interpretation: despite the suspicious word, the score says ham, and the low probability means the model is fairly confident."
+        ],
+        "result": "$p \\approx 0.269$, so the email is classified as not spam."
+      },
+      "checks": [
+        { "question": "A logistic model outputs score z = 0. What probability does the sigmoid give?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "For two features, the decision boundary of logistic regression is a line or a circle?", "answer": ["line", "straight line", "linear"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Overfitting, Bias-Variance, and Regularization",
+      "paragraphs": [
+        "A degree-nine polynomial can thread all ten points of a tiny dataset exactly, yet wave wildly between them and miss every new point by a mile. That is <strong>overfitting</strong> in one picture: training error near zero, test error enormous. A straight line on curved data shows the opposite failure, <strong>high bias</strong>: it cannot bend enough to capture the pattern, so both errors stay high. The wiggly polynomial has low bias but <strong>high variance</strong>, because refitting on a slightly different sample swings its predictions wildly.",
+        "The <strong>bias-variance tradeoff</strong> makes this precise: expected test error splits into squared bias, variance, and irreducible noise. Simple models sit on the high-bias side, complex models on the high-variance side, and the best test error lies between them. Adding training data shrinks variance without raising bias, which is why data collection is often the highest-return investment in a project. But data alone cannot save a model family that is either far too rigid or absurdly flexible for the task.",
+        "Regularization tames variance by penalizing complexity during training. <strong>Ridge regression</strong> adds $\\lambda \\|w\\|^2$ to the loss, shrinking every weight toward zero; the strength $\\lambda$ is a hyperparameter chosen on validation data. Larger $\\lambda$ means a smoother, stiffer model, and $\\lambda = 0$ recovers unpenalized least squares. The same idea appears everywhere: weight decay in neural networks, depth limits on trees, and early stopping that freezes training before the weights grow wild. Complexity is a budget to spend where validation says it pays."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bias-variance decomposition and ridge loss",
+        "tex": "$$E_{test} = \\mathrm{bias}^2 + \\mathrm{variance} + \\sigma^2, \\qquad L_{ridge} = \\frac{1}{n}\\sum_i (h_w(x_i)-y_i)^2 + \\lambda \\|w\\|^2$$",
+        "note": "Expected test error splits into squared bias, variance over training samples, and irreducible noise $\\sigma^2$; ridge adds a penalty $\\lambda$ times the squared weight norm to trade a little bias for much less variance."
+      },
+      "figure": { "caption": "A stiff line that underfits beside a degree-9 curve that wiggles through every noisy point, with train error falling and test error forming a U whose bottom at degree 3 marks the best tradeoff." },
+      "example": {
+        "title": "Picking the polynomial degree",
+        "problem": "Three polynomial fits report (train MSE, test MSE): degree 1 gives $(8.1, 8.4)$, degree 3 gives $(3.2, 4.1)$, and degree 9 gives $(0.4, 22.6)$. Diagnose each fit and pick the winner.",
+        "steps": [
+          "Degree 1: both errors are high and the gap is only $0.3$, so it underfits with high bias.",
+          "Degree 9: train error $0.4$ but test error $22.6$, a gap of $22.2$, so it overfits with high variance.",
+          "Degree 3: train $3.2$ and test $4.1$ with a modest gap of $0.9$, balancing both failures.",
+          "Select by lowest test error: $4.1$ beats $8.4$ and $22.6$."
+        ],
+        "result": "Choose degree 3, with test MSE $4.1$."
+      },
+      "checks": [
+        { "question": "Bias is 2.0, variance is 3.0, and irreducible noise is 1.0. What is the expected test error?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "Increasing the ridge penalty lambda makes the fitted weights grow or shrink?", "answer": ["shrink", "smaller", "decrease"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: flexibility versus wobble",
+        "description": "Raise the curve coefficients and watch a stiff fit turn into a wobbling one that chases every bump.",
+        "config": { "mode": "cubic" },
+        "sliders": [
+          { "key": "a", "label": "Cubic coefficient (a)", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" },
+          { "key": "b", "label": "Quadratic coefficient (b)", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Evaluation: Beyond Accuracy",
+      "paragraphs": [
+        "Accuracy, the fraction of correct predictions, misleads whenever classes are imbalanced. A fraud detector that labels every transaction legitimate is 99.9 percent accurate on typical traffic yet catches zero fraud. The fix is the <strong>confusion matrix</strong>, the two-by-two table of true positives, false positives, true negatives, and false negatives. Every serious classification metric is a ratio drawn from those four cells, so learning to read the table is learning to evaluate classifiers honestly.",
+        "Precision and recall split the errors by whose standpoint matters. <strong>Precision</strong>, $TP/(TP+FP)$, asks: of all items flagged positive, how many truly were? <strong>Recall</strong>, $TP/(TP+FN)$, asks: of all truly positive items, how many did we catch? A spam filter tuned for precision rarely hides a real email but lets some spam through; a cancer screen tuned for recall catches nearly every case at the price of false alarms. The <strong>F1 score</strong>, the harmonic mean of the two, summarizes the tradeoff in a single number when neither error type dominates.",
+        "Thresholds turn probabilities into decisions, and sweeping the threshold traces the <strong>ROC curve</strong> of true-positive rate against false-positive rate. A perfect classifier hugs the top-left corner, while random guessing follows the diagonal; the area under the curve, <strong>AUC</strong>, compresses the plot to one number between 0.5 and 1.0. Report metrics on the held-out test set only, with the threshold chosen on validation data. The final chapter assembles everything into a repeatable pipeline, from raw data to an honestly evaluated model."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Accuracy, precision, recall, F1",
+        "tex": "$$acc = \\frac{TP+TN}{n}, \\quad prec = \\frac{TP}{TP+FP}, \\quad rec = \\frac{TP}{TP+FN}, \\quad F_1 = \\frac{2\\cdot prec \\cdot rec}{prec+rec}$$",
+        "note": "$TP$, $FP$, $FN$, $TN$ are the four confusion-matrix cells, $n$ is the total number of test examples, and $F_1$ is the harmonic mean of precision and recall."
+      },
+      "figure": { "caption": "A confusion matrix with TP = 80, FP = 10, FN = 20, TN = 90, reading out accuracy 0.85, precision 0.889, recall 0.80, and F1 0.842." },
+      "example": {
+        "title": "Scoring a classifier",
+        "problem": "A test set of $200$ emails yields $TP = 80$, $FN = 20$, $FP = 10$, $TN = 90$. Compute accuracy, precision, recall, and F1.",
+        "steps": [
+          "Accuracy: $(TP+TN)/n = (80+90)/200 = 170/200 = 0.85$.",
+          "Precision: $TP/(TP+FP) = 80/(80+10) = 80/90 \\approx 0.889$.",
+          "Recall: $TP/(TP+FN) = 80/(80+20) = 80/100 = 0.80$.",
+          "F1: $2(0.8889)(0.80)/(0.8889+0.80) = 1.4222/1.6889 \\approx 0.842$."
+        ],
+        "result": "$acc = 0.85$, $prec \\approx 0.889$, $rec = 0.80$, $F_1 \\approx 0.842$."
+      },
+      "checks": [
+        { "question": "A classifier has TP = 40 and FP = 10. What is its precision?", "answer": 0.8, "placeholder": "Enter a number" },
+        { "question": "Which metric asks 'of all truly positive items, how many did we catch': precision or recall?", "answer": ["recall"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Full Pipeline: Selection, Validation, and Beyond",
+      "paragraphs": [
+        "A complete project runs a disciplined pipeline: split the data, preprocess features, train candidate models, select settings on validation scores, and evaluate the winner on the test set exactly once. Preprocessing matters as much as modeling: standardizing features to comparable scales, encoding categories as numbers, and imputing missing values prevent whole classes of silent failure. Every preprocessing statistic, from means to category lists, must be computed on the training split only, then applied unchanged to validation and test.",
+        "When data is scarce, <strong>k-fold cross-validation</strong> replaces a single validation split with $k$ of them. The training data is divided into $k$ folds; each fold takes one turn as the validation set while the other $k-1$ folds train the model, and the $k$ scores are averaged. With $k = 5$ or $k = 10$, every example validates exactly once, which stabilizes the estimate of test performance. Cross-validation costs $k$ training runs, so it is used for final selection among a few finalists rather than for every experiment.",
+        "Beyond these basics lies the modern zoo: decision trees and forests, support vector machines, gradient boosting, and deep neural networks that learn their own features from raw pixels, text, and sound. All of them obey the laws of this lesson: error decomposes into bias, variance, and noise; complexity must be validated, not assumed; and the test set is spent exactly once. Master features and labels, train-test discipline, gradient descent, and honest evaluation, and every advanced method becomes a new chapter rather than a new mystery."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - K-fold cross-validation error",
+        "tex": "$$E_{CV} = \\frac{1}{k}\\sum_{j=1}^{k} E_j$$",
+        "note": "$E_j$ is the validation error on fold $j$, $k$ is the number of folds (usually 5 or 10), and $E_{CV}$ is their average, the honest estimate of test performance used for model selection."
+      },
+      "figure": { "caption": "Five-fold cross-validation: each of 5 runs validates on a different fifth of the data with errors 6.1, 5.8, 6.4, 5.9, 6.3 averaging to 6.1%, beside the five-step pipeline from split to a single final test." },
+      "example": {
+        "title": "Selecting with 5-fold CV",
+        "problem": "Model A scores 5-fold validation errors of $6.1\\%$, $5.8\\%$, $6.4\\%$, $5.9\\%$, $6.3\\%$. Model B averages $5.2\\%$. Compute the CV error of A and decide the next step.",
+        "steps": [
+          "Sum the five fold errors: $6.1 + 5.8 + 6.4 + 5.9 + 6.3 = 30.5$.",
+          "Divide by $k = 5$: $E_{CV} = 30.5/5 = 6.1\\%$.",
+          "Compare: B at $5.2\\%$ beats A at $6.1\\%$, so B is the selected model.",
+          "Next step: retrain B on all training data and evaluate it on the held-out test set exactly once."
+        ],
+        "result": "$E_{CV} = 6.1\\%$ for A; select model B and spend the test set once."
+      },
+      "checks": [
+        { "question": "Four fold validation errors are 5.0, 7.0, 6.0, 6.0. What is the cross-validation error?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Preprocessing statistics like feature means must be computed on which split: train, validation, or test?", "answer": ["train", "training", "training set"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: spread of validation scores",
+        "description": "Shift the mean and spread of the score distribution to see how noisy single-split estimates can be.",
+        "config": { "mode": "normal" },
+        "sliders": [
+          { "key": "mean", "label": "Mean score", "min": 0, "max": 100, "step": 1, "value": 85, "unit": "%" },
+          { "key": "sd", "label": "Std deviation", "min": 1, "max": 20, "step": 1, "value": 5, "unit": "%" }
+        ]
+      }
+    }
+  ]
+}

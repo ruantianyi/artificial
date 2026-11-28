@@ -1,0 +1,292 @@
+{
+  "slug": "taylor_series",
+  "title": "Taylor Series & Approximation",
+  "subtitle": "Approximate exponentials, sines, and logarithms with polynomials, bound the error with remainders, and find where each series converges.",
+  "heroLead": "The Power of",
+  "overview": "Taylor series turn calculus into arithmetic: every smooth function becomes a polynomial you can evaluate by hand. This lesson builds Taylor polynomials from derivatives, bounds their error with Lagrange and alternating-series remainders, maps radius and interval of convergence, and applies the standard series to limits, approximations, and real computation.",
+  "sim": {
+    "type": "series",
+    "title": "Taylor Lab: More Terms, Better Fit",
+    "description": "Raise the number of terms and move the evaluation point to watch the Taylor polynomial lock onto its function.",
+    "config": { "mode": "taylor" },
+    "sliders": [
+      { "key": "n", "label": "Number of terms", "min": 1, "max": 30, "step": 1, "value": 8, "unit": "" },
+      { "key": "x", "label": "Evaluation point", "min": -3, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "r", "label": "Center a", "min": -2, "max": 2, "step": 0.5, "value": 0, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "From Tangent Lines to Taylor Polynomials",
+      "paragraphs": [
+        "Near any point where a function is differentiable, zooming in far enough makes its graph look like a straight line. The tangent line at $x = a$ captures that local picture, and its equation $L(x) = f(a) + f'(a)(x - a)$ is called the <strong>linearization</strong> of $f$ at $a$. Replacing a complicated function by its linearization turns square roots, sines, and exponentials into arithmetic you can do mentally.",
+        "Linearization works because the error shrinks faster than the distance from $a$: for small $h$, the gap $f(a + h) - L(a + h)$ is much smaller than $h$ itself. Engineers exploit this daily, treating $\\sin x$ as $x$ for small pendulum swings or $\\sqrt{1 + x}$ as $1 + x/2$ for small strains. The approximation is a bargain of accuracy against distance, excellent nearby and useless far away.",
+        "The tangent line only matches the function's value and slope at $a$, so it cannot follow bends. Adding a quadratic term that matches the second derivative $f''(a)$ produces a parabola hugging the curve more tightly, and each further derivative matched adds one more degree of fidelity. This ladder of ever-closer polynomials, built purely from derivatives at a single point, is the Taylor construction."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Linearization at a point",
+        "tex": "$$L(x) = f(a) + f'(a)(x - a)$$",
+        "note": "$f(a)$ is the function value at the center $a$, $f'(a)$ is the slope of the tangent line there, and $L(x)$ approximates $f(x)$ for $x$ near $a$."
+      },
+      "figure": { "caption": "A curve with its tangent line at a = 4: the line L(x) = 2 + (x - 4)/4 matches the square-root curve at the center, and the shaded gap shows the error growing as x moves away." },
+      "example": {
+        "title": "Estimating a square root by hand",
+        "problem": "Use linearization of $f(x) = \\sqrt{x}$ at $a = 4$ to estimate $\\sqrt{4.1}$.",
+        "steps": [
+          "Center value: $f(4) = \\sqrt{4} = 2$.",
+          "Derivative: $f'(x) = 1/(2\\sqrt{x})$, so $f'(4) = 1/(2 \\cdot 2) = 1/4$.",
+          "Linearization: $L(x) = 2 + (x - 4)/4$.",
+          "Evaluate: $L(4.1) = 2 + 0.1/4 = 2 + 0.025 = 2.025$."
+        ],
+        "result": "$\\sqrt{4.1} \\approx 2.025$ (true value $2.0248$, error about $0.0002$)."
+      },
+      "checks": [
+        { "question": "The linearization of f(x) = x^2 at a = 3 is L(x) = 9 + 6(x - 3). What is L(3.1)?", "answer": 9.6, "placeholder": "Enter a number" },
+        { "question": "What is the degree-1 Taylor polynomial of a function called?", "answer": ["linearization", "tangent line", "linear approximation"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Building Taylor Polynomials from Derivatives",
+      "paragraphs": [
+        "A degree-$n$ polynomial has $n + 1$ coefficients, so it can satisfy $n + 1$ conditions. Taylor's idea is to spend them all at one point: demand that the polynomial and its first $n$ derivatives agree with $f$ and its derivatives at $x = a$. The resulting <strong>Taylor polynomial</strong> $T_n$ matches the function's value, slope, curvature, and every higher rate of change at $a$ simultaneously.",
+        "Writing $T_n(x) = c_0 + c_1(x - a) + c_2(x - a)^2 + \\cdots$ and differentiating term by term shows that each coefficient is forced: $c_k = f^{(k)}(a)/k!$, where $f^{(k)}$ is the $k$-th derivative and $k!$ is the factorial. The factorials in the denominators are essential, because differentiating $(x - a)^k$ exactly $k$ times produces $k!$. No other polynomial of the same degree fits $f$ as closely near $a$.",
+        "When the center is $a = 0$, the Taylor polynomial is called a <strong>Maclaurin polynomial</strong>, and its form $T_n(x) = f(0) + f'(0)x + f''(0)x^2/2 + \\cdots$ is particularly clean. Sines, cosines, and exponentials have beautifully simple derivatives at zero, which is why their Maclaurin polynomials appear in every physics and engineering course. Choosing a center near the evaluation point keeps $(x - a)$ small and makes even low-degree polynomials accurate."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Taylor polynomial of degree n",
+        "tex": "$$T_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(a)}{k!}(x - a)^k$$",
+        "note": "$f^{(k)}(a)$ is the $k$-th derivative of $f$ evaluated at the center $a$, $k!$ is the factorial, and the sum runs from the constant term $k = 0$ through degree $n$."
+      },
+      "figure": { "caption": "Sine curve with its Maclaurin polynomials T1, T3, and T5: each higher-degree polynomial hugs sin x over a wider interval around the center a = 0." },
+      "example": {
+        "title": "A cubic approximation of sine",
+        "problem": "Build the degree-3 Maclaurin polynomial of $f(x) = \\sin x$ and use it to estimate $\\sin(0.3)$.",
+        "steps": [
+          "Derivatives at zero cycle $0, 1, 0, -1$: $f(0) = 0$, $f'(0) = 1$, $f''(0) = 0$, $f'''(0) = -1$.",
+          "Coefficients: $c_0 = 0$, $c_1 = 1$, $c_2 = 0/2 = 0$, $c_3 = -1/6$, so $T_3(x) = x - x^3/6$.",
+          "Evaluate: $T_3(0.3) = 0.3 - 0.027/6 = 0.3 - 0.0045 = 0.2955$.",
+          "The true value is $\\sin(0.3) = 0.29552$, so two nonzero terms already give four correct digits."
+        ],
+        "result": "$T_3(x) = x - x^3/6$ and $\\sin(0.3) \\approx 0.2955$."
+      },
+      "checks": [
+        { "question": "The Maclaurin series of e^x is 1 + x + x^2/2 + ... What is the coefficient of x^2?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "What is a Taylor series centered at zero called?", "answer": ["maclaurin", "maclaurin series"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: watching terms pile on",
+        "description": "Add terms one at a time and move the evaluation point to see where the polynomial matches and where it breaks away.",
+        "config": { "mode": "taylor" },
+        "sliders": [
+          { "key": "n", "label": "Number of terms", "min": 1, "max": 20, "step": 1, "value": 3, "unit": "" },
+          { "key": "x", "label": "Evaluation point", "min": -3, "max": 3, "step": 0.1, "value": 0.3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Remainder and Error Bounds",
+      "paragraphs": [
+        "An approximation without an error estimate is only a guess, so Taylor's theorem packages the polynomial together with its <strong>remainder</strong> $R_n(x) = f(x) - T_n(x)$. The polynomial carries the known part of the function and the remainder carries everything left over. Understanding how fast the remainder shrinks as $n$ grows, or as $x$ approaches $a$, is what turns Taylor polynomials from hopeful guesses into guaranteed approximations.",
+        "The <strong>Lagrange remainder</strong> bounds the error using the next derivative: if $|f^{(n+1)}|$ never exceeds $M$ between $a$ and $x$, then $|R_n(x)| \\le M|x - a|^{n+1}/(n + 1)!$. The factorial in the denominator eventually overwhelms any fixed power in the numerator, which is why adding terms usually drives the error down spectacularly. Computing or estimating $M$ is the only hard step, and for sines, cosines, and bounded exponentials it is easy.",
+        "When the terms alternate in sign and shrink steadily toward zero, a far simpler rule applies: the error after stopping is smaller than the first neglected term. This <strong>alternating series bound</strong> needs no derivatives at all, just the next term's size. It explains why a few terms of the alternating harmonic series already pin down $\\ln 2$, and it gives instant error bars for sine and cosine approximations at small inputs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lagrange error bound",
+        "tex": "$$|R_n(x)| \\le \\frac{M|x - a|^{n+1}}{(n+1)!}$$",
+        "note": "$R_n(x)$ is the error of the degree-$n$ Taylor polynomial at $x$, $a$ is the center, and $M$ is any upper bound on $|f^{(n+1)}|$ between $a$ and $x$."
+      },
+      "figure": { "caption": "Actual error of T3 for sin x against the Lagrange bound curve: the true error stays below the bound 0.3^5/120 = 0.0000203 at x = 0.3, with the next neglected term marked." },
+      "example": {
+        "title": "Certifying the sine estimate",
+        "problem": "Bound the error of the estimate $\\sin(0.3) \\approx 0.2955$ from $T_3(x) = x - x^3/6$ using the Lagrange remainder.",
+        "steps": [
+          "The next nonzero term after $T_3$ has degree 5, because the degree-4 derivative of sine at zero is $0$, so use the bound with $n = 4$.",
+          "Every derivative of sine is bounded by $1$, so take $M = 1$.",
+          "Bound: $|R_4(0.3)| \\le 1 \\cdot 0.3^5/5! = 0.00243/120 = 0.00002025$.",
+          "The actual error is $|0.29552 - 0.2955| = 0.00002$, just inside the guaranteed bound."
+        ],
+        "result": "Error at most $2.03 \\times 10^{-5}$, confirming four correct digits."
+      },
+      "checks": [
+        { "question": "For e^x with T_2 at x = 0.5 and M = e^0.5 = 1.6487, the Lagrange bound is 1.6487 x 0.5^3/6. What is it, to 4 decimals?", "answer": 0.0343, "placeholder": "Enter a number" },
+        { "question": "The error bound M|x - a|^(n+1)/(n+1)! is named after which mathematician?", "answer": ["lagrange"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Radius and Interval of Convergence",
+      "paragraphs": [
+        "Letting the degree grow without bound turns the Taylor polynomial into an infinite <strong>power series</strong>, but infinite sums need not behave: they may converge to the function, converge to something else, or diverge entirely. For each Taylor series there is a <strong>radius of convergence</strong> $R$ such that the series converges for $|x - a| < R$ and diverges for $|x - a| > R$. Inside that window the series is trustworthy; outside it is meaningless.",
+        "The practical tool for finding $R$ is the <strong>ratio test</strong>, which compares consecutive terms: compute $L = \\lim |a_{n+1}/a_n|$, and the series converges absolutely when $L < 1$ and diverges when $L > 1$. Applied to $\\sum c_n(x - a)^n$, the powers of $(x - a)$ factor out and leave a condition of the form $|x - a| < R$. Factorials in the coefficients typically force $R = \\infty$, while bare powers give a finite radius.",
+        "The ratio test says nothing about the boundary points where $|x - a| = R$, so each endpoint must be tested individually by substituting it into the series. One endpoint may converge while the other diverges, as happens with the series for $\\ln(1 + x)$, or both may behave the same way. The full answer, radius plus endpoint verdicts, is called the <strong>interval of convergence</strong>, and reporting it completely is part of every convergence problem."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Ratio test and radius of convergence",
+        "tex": "$$L = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|, \\qquad R = \\frac{1}{L}$$",
+        "note": "$a_n$ is the $n$-th term of the series, $L < 1$ means absolute convergence, $L > 1$ means divergence, and $R$ is the radius with the conventions $R = \\infty$ when $L = 0$ and $R = 0$ when $L = \\infty$."
+      },
+      "figure": { "caption": "Interval of convergence for the series of x^n/n: radius R = 1 around center 0, solid dot at x = -1 where it converges, open dot at x = 1 where it diverges, shading outside fading to divergence." },
+      "example": {
+        "title": "Radius and interval of a log-type series",
+        "problem": "Find the radius and interval of convergence of $\\sum_{n=1}^{\\infty} x^n/n$.",
+        "steps": [
+          "Ratio of consecutive terms: $|a_{n+1}/a_n| = |x|^{n+1}/(n+1) \\cdot n/|x|^n = |x| \\cdot n/(n+1)$.",
+          "Limit: $L = |x| \\cdot 1 = |x|$, so the series converges for $|x| < 1$ and diverges for $|x| > 1$: radius $R = 1$.",
+          "At $x = 1$ the series is $\\sum 1/n$, the divergent harmonic series. At $x = -1$ it is $\\sum (-1)^n/n$, which converges by the alternating series test.",
+          "Combine center, radius, and endpoint verdicts into one interval."
+        ],
+        "result": "$R = 1$ and the interval of convergence is $[-1, 1)$."
+      },
+      "checks": [
+        { "question": "The geometric series 1 + x + x^2 + ... converges for |x| < 1. What is its radius of convergence?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Which convergence test compares the limit of |a(n+1)/a(n)| against 1?", "answer": ["ratio", "ratio test", "the ratio test"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: inside versus outside the radius",
+        "description": "Push the ratio r past 1 and watch partial sums settle down inside the radius but explode outside it.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Number of terms", "min": 1, "max": 30, "step": 1, "value": 12, "unit": "" },
+          { "key": "r", "label": "Ratio r", "min": -1.5, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Standard Maclaurin Series",
+      "paragraphs": [
+        "A small collection of Maclaurin series does most of the work in science. The exponential $e^x = \\sum x^n/n!$ converges for every $x$, and its term-by-term differentiation reproduces itself, mirroring $(e^x)' = e^x$. The sine and cosine series contain only odd and even powers respectively, a direct reflection of sine being an odd function and cosine an even one.",
+        "The <strong>geometric series</strong> $1/(1 - x) = 1 + x + x^2 + \\cdots$ for $|x| < 1$ is the seed from which many other series grow. Replacing $x$ by $-x$ gives $1/(1 + x)$, and integrating term by term produces the series for $\\ln(1 + x)$ and $\\arctan x$. These logarithmic and inverse-trigonometric series converge on $(-1, 1]$, with the endpoint $x = 1$ yielding gems like $1 - 1/2 + 1/3 - \\cdots = \\ln 2$.",
+        "The <strong>binomial series</strong> extends $(1 + x)^k$ to any real exponent $k$, converging for $|x| < 1$. With $k = 1/2$ it generates square-root approximations, with $k = -1/2$ it expands relativistic factors, and with integer $k$ it collapses back to the familiar finite binomial theorem. Memorizing these five series, exponential, sine, cosine, geometric, and binomial, covers the vast majority of applications."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Maclaurin series of the exponential",
+        "tex": "$$e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots$$",
+        "note": "$n!$ is the factorial, the series converges for all real $x$ (radius $R = \\infty$), and differentiating term by term returns the same series."
+      },
+      "figure": { "caption": "Exponential curve e^x with partial sums T1, T2, and T4: higher partial sums track the curve further from x = 0, with values at x = 0.5 marked for each approximant." },
+      "example": {
+        "title": "Computing e^0.5 from four terms",
+        "problem": "Approximate $e^{0.5}$ using the first four terms of its Maclaurin series and compare with the true value.",
+        "steps": [
+          "Four terms: $T_3(0.5) = 1 + 0.5 + 0.5^2/2 + 0.5^3/6$.",
+          "Evaluate: $0.5^2/2 = 0.25/2 = 0.125$ and $0.5^3/6 = 0.125/6 = 0.020833$.",
+          "Add: $1 + 0.5 + 0.125 + 0.020833 = 1.645833$.",
+          "True value $e^{0.5} = 1.648721$, so the error is $0.0029$, under $0.2$ percent."
+        ],
+        "result": "$e^{0.5} \\approx 1.6458$ from four terms, within $0.003$ of the truth."
+      },
+      "checks": [
+        { "question": "The series for 1/(1-x) at x = 0.5 starts 1 + 0.5 + 0.25 + 0.125. What is this four-term partial sum?", "answer": 1.875, "placeholder": "Enter a number" },
+        { "question": "The series 1 + x + x^2 + ... for 1/(1-x) is called which kind of series?", "answer": ["geometric"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Building New Series by Substitution and Calculus",
+      "paragraphs": [
+        "Once the standard series are known, new ones are manufactured by <strong>substitution</strong>: replace $x$ by another expression everywhere it appears. Putting $u = -x^2$ into the exponential series instantly yields $e^{-x^2} = 1 - x^2 + x^4/2 - \\cdots$, the bell curve at the heart of statistics and quantum mechanics. The radius of convergence transforms along with the variable, so the new series inherits its parent's domain.",
+        "Power series can also be differentiated and integrated <strong>termwise</strong>, one term at a time, without changing the radius of convergence. Differentiating the sine series produces the cosine series, and integrating the geometric series produces the logarithm series, exactly as if the infinite sum were a finite polynomial. Only the endpoints may change status under calculus operations, gaining or losing convergence where the boundary behavior shifts.",
+        "Series can be added, subtracted, and multiplied like polynomials by collecting powers of $x$, which builds series for products such as $e^x \\sin x$ or $x \\cos(x^2)$ directly. Division is possible too but usually avoided in favor of substitution tricks. Mastering these few operations means rarely computing a Taylor series from the derivative formula again: nearly every series in practice is assembled from the standard five."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Logarithm series from the geometric series",
+        "tex": "$$-\\ln(1 - x) = \\sum_{n=1}^{\\infty} \\frac{x^n}{n}, \\qquad |x| < 1$$",
+        "note": "Integrating $1/(1-x) = \\sum x^n$ term by term gives the logarithm series, valid for $|x| < 1$ and also at $x = -1$ by the alternating series test."
+      },
+      "figure": { "caption": "Substitution pipeline from e^u into e^(-x^2): the parent series maps term by term through u = -x^2, with the first three image terms and the bell-shaped graph shown." },
+      "example": {
+        "title": "A bell-curve series by substitution",
+        "problem": "Find the first three nonzero terms of the Maclaurin series of $e^{-x^2}$ and estimate $e^{-0.25}$.",
+        "steps": [
+          "Start from $e^u = 1 + u + u^2/2 + \\cdots$.",
+          "Substitute $u = -x^2$: $e^{-x^2} = 1 - x^2 + (-x^2)^2/2 - \\cdots = 1 - x^2 + x^4/2 - \\cdots$.",
+          "At $x = 0.5$: $1 - 0.25 + 0.0625/2 = 1 - 0.25 + 0.03125 = 0.78125$.",
+          "True value $e^{-0.25} = 0.77880$, so three terms give an error under $0.0025$."
+        ],
+        "result": "$e^{-x^2} \\approx 1 - x^2 + x^4/2$ and $e^{-0.25} \\approx 0.7813$."
+      },
+      "checks": [
+        { "question": "Using cos x = 1 - x^2/2, what is the approximation of cos(0.2)?", "answer": 0.98, "placeholder": "Enter a number" },
+        { "question": "Differentiating or integrating a power series one term at a time is called which kind of operation?", "answer": ["termwise", "term-by-term", "term by term"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: scaling the exponential",
+        "description": "Change the amplitude and growth rate to see how transformed exponentials keep their shape while the series coefficients rescale.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Amplitude a", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Growth rate b", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Series for Limits and Fast Approximation",
+      "paragraphs": [
+        "Limits of the form $0/0$ surrender quickly when the functions are replaced by their first few series terms. Writing $\\sin x = x - x^3/6 + \\cdots$ immediately shows that $(\\sin x)/x$ approaches $1$, and writing $e^x = 1 + x + x^2/2 + \\cdots$ shows that $(e^x - 1)/x$ also approaches $1$. The series exposes exactly which powers cancel and which survive, removing the mystery from indeterminate forms.",
+        "The key skill is keeping enough terms: retain terms until the lowest surviving power is visible in both numerator and denominator. Dropping the $x^2/2$ term from $e^x$ would wrongly suggest that $(e^x - 1 - x)/x^2$ tends to $0$ instead of $1/2$. Thinking in terms of the <strong>order</strong> of each term, the exponent of its lowest power, keeps the bookkeeping clean and prevents exactly this kind of silent error.",
+        "The same idea powers fast mental estimates across science. The small-angle rules $\\sin x \\approx x$ and $\\cos x \\approx 1 - x^2/2$ design pendulums and camera lenses, the approximation $\\sqrt{1 + x} \\approx 1 + x/2$ simplifies error analysis, and $e^x \\approx 1 + x$ linearizes population and investment growth. Each rule is simply a Taylor polynomial of degree one or two, promoted by usefulness into a formula of its own."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Two fundamental series limits",
+        "tex": "$$\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1, \\qquad \\lim_{x \\to 0}\\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$",
+        "note": "Both follow from the sine and cosine Maclaurin series: the lowest surviving powers are $x$ over $x$ in the first limit and $x^2/2$ over $x^2$ in the second."
+      },
+      "figure": { "caption": "Graph of (sin x)/x near zero approaching 1: the curve flattens to the dashed line y = 1, with sampled values at x = 1, 0.5, and 0.1 converging upward to the limit." },
+      "example": {
+        "title": "A limit without repeated differentiation",
+        "problem": "Evaluate $\\lim_{x \\to 0} (e^x - 1 - x)/x^2$ using series.",
+        "steps": [
+          "Expand: $e^x = 1 + x + x^2/2 + x^3/6 + \\cdots$.",
+          "Subtract: $e^x - 1 - x = x^2/2 + x^3/6 + \\cdots$.",
+          "Divide by $x^2$: $1/2 + x/6 + \\cdots$.",
+          "As $x \\to 0$ every term except $1/2$ vanishes."
+        ],
+        "result": "The limit equals $1/2$."
+      },
+      "checks": [
+        { "question": "Using e^x = 1 + x, estimate e^0.1 to one decimal place.", "answer": 1.1, "placeholder": "Enter a number" },
+        { "question": "Series expansions replace repeated differentiation for 0/0 limits. Name that differentiation rule.", "answer": ["lhopital", "lhopitals rule"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Computing with Taylor Series",
+      "paragraphs": [
+        "Calculators and computer chips evaluate sines, exponentials, and logarithms using polynomials, because silicon adds and multiplies far faster than it can sum infinite processes. Each library function first shrinks its input by <strong>argument reduction</strong>, using identities like $\\sin(x + 2\\pi) = \\sin x$ to land near zero, then evaluates a short minimax or Taylor-like polynomial. Your calculator's sine button is a polynomial in disguise.",
+        "Serious computation begins by choosing the degree from the tolerance: given a target error such as $10^{-4}$, the Lagrange or alternating-series bound is solved for the smallest $n$ that guarantees it. Because factorials grow so fast, modest degrees go a long way, and the fourth nonzero sine term already pins down $\\sin(1)$ within $0.0001$. This error-first workflow, bound first and evaluate second, is the professional habit this lesson teaches.",
+        "Two warnings close the story. First, Taylor polynomials can be poor far from their center, so always recenter near the evaluation point rather than adding hundreds of terms. Second, not every smooth function equals its Taylor series: the classic $e^{-1/x^2}$ has all derivatives zero at the origin, so its Maclaurin series is $0$ while the function is positive everywhere else. Functions that do match their series are called <strong>analytic</strong>, and most functions in physics qualify."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Alternating series error bound",
+        "tex": "$$|R_n| \\le |a_{n+1}|$$",
+        "note": "For a series whose terms alternate in sign and decrease steadily to zero, the error $|R_n|$ after $n$ terms is at most the magnitude $|a_{n+1}|$ of the first neglected term."
+      },
+      "figure": { "caption": "Log-error against degree for sin(1): bars for degrees 1, 3, 5, and 7 drop past the 0.0001 tolerance line at degree 7, with the bound 1/8! marked on the final bar." },
+      "example": {
+        "title": "How many terms for four digits of sin(1)?",
+        "problem": "Find the smallest Taylor degree $n$ guaranteeing $\\sin(1)$ within $10^{-4}$ of the truth.",
+        "steps": [
+          "Lagrange bound at $x = 1$ with $M = 1$: $|R_n| \\le 1^{n+1}/(n+1)! = 1/(n+1)!$.",
+          "Require $1/(n+1)! < 10^{-4}$, so $(n+1)! > 10000$.",
+          "Check: $7! = 5040$ is too small but $8! = 40320$ works, so $n + 1 = 8$ and $n = 7$.",
+          "Bound achieved: $1/40320 = 2.48 \\times 10^{-5}$, under the tolerance; only the four terms $x, x^3, x^5, x^7$ are nonzero."
+        ],
+        "result": "Degree $n = 7$ (four nonzero terms) guarantees error below $10^{-4}$."
+      },
+      "checks": [
+        { "question": "The sum 1 - 1/2 + 1/3 approximates ln 2. By the alternating bound, the error is at most 1/4. What is that bound as a decimal?", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "A series whose consecutive terms flip sign is called which kind of series?", "answer": ["alternating", "alternating series"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: buying digits with terms",
+        "description": "Raise the term count at a fixed evaluation point and watch the approximation error fall by orders of magnitude.",
+        "config": { "mode": "taylor" },
+        "sliders": [
+          { "key": "n", "label": "Number of terms", "min": 1, "max": 30, "step": 1, "value": 4, "unit": "" },
+          { "key": "x", "label": "Evaluation point", "min": 0, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

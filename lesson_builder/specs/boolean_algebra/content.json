@@ -1,0 +1,292 @@
+{
+  "slug": "boolean_algebra",
+  "title": "Boolean Algebra and Digital Logic",
+  "subtitle": "Master TRUE and FALSE as a complete algebra: prove its laws, minimize circuits with Karnaugh maps, and build adders from logic gates.",
+  "heroLead": "The Logic of",
+  "overview": "Boolean algebra turns logic into calculation. This lesson defines AND, OR, and NOT, proves the laws they obey including De Morgan, converts truth tables to minimal gate circuits with Karnaugh maps, and builds working adders, ending with NAND universality and the path from truth tables to silicon chips.",
+  "sim": {
+    "type": "cs",
+    "title": "Gate Lab: Live AND, OR, and NOT",
+    "description": "Flip inputs A and B to watch every basic gate output respond and match each result against its truth table row.",
+    "config": { "mode": "gates" },
+    "sliders": [
+      { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" },
+      { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "bit" },
+      { "key": "speed", "label": "Probe speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "True, False, and the Three Basic Gates",
+      "paragraphs": [
+        "Every digital device, from a pocket calculator to a supercomputer, works with a single distinction: TRUE versus FALSE, written as 1 versus 0. In 1854 George Boole showed that these two values obey an algebra with its own addition and multiplication, and in 1937 Claude Shannon proved that relay circuits can evaluate it. A <strong>bit</strong> is one such binary digit, and a <strong>Boolean variable</strong> is a symbol such as $A$ that stands for a bit whose value may be unknown.",
+        "Three operations generate all of Boolean algebra. The <strong>AND</strong> operation, written $A \\cdot B$ or $AB$, outputs 1 only when both inputs are 1. The <strong>OR</strong> operation, written $A + B$, outputs 1 when at least one input is 1. The <strong>NOT</strong> operation flips its single input, turning 1 into 0 and 0 into 1, and is written $\\bar{A}$ or $A'$, while each operation is completely defined by its <strong>truth table</strong>, the list of outputs for every input combination.",
+        "Physically, each gate is a small circuit of transistors etched into silicon, switching between a low voltage for 0 and a high voltage for 1. Binary signaling survives electrical noise because the receiver only asks which half of the voltage range arrived, not an exact value. With just these three operations you can already express any decision rule as a formula, and the rest of this lesson shows how to prove such formulas correct, shrink them, and assemble them into arithmetic."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - AND, OR, and NOT definitions",
+        "tex": "$$A \\cdot B = 1 \\text{ iff } A = B = 1;\\quad A + B = 1 \\text{ iff } A = 1 \\text{ or } B = 1;\\quad \\bar{A} = 1 - A$$",
+        "note": "$A$ and $B$ are bits (0 or 1); AND is 1 only when both inputs are 1, OR is 1 when at least one input is 1, and NOT flips its input."
+      },
+      "figure": { "caption": "The three basic gates with their symbols, Boolean expressions, and complete truth tables: AND outputs 1 only for input 11, OR outputs 0 only for 00, and NOT flips its input." },
+      "example": {
+        "title": "Reading a truth table row",
+        "problem": "Inputs are $A = 1$, $B = 0$, $C = 1$. Evaluate $F = (A \\cdot B) + \\bar{C}$.",
+        "steps": [
+          "Compute the AND first: $A \\cdot B = 1 \\cdot 0 = 0$, since AND needs both inputs at 1.",
+          "Negate $C$: $\\bar{C} = \\bar{1} = 0$.",
+          "OR the results: $F = 0 + 0 = 0$, since OR needs at least one 1."
+        ],
+        "result": "$F = 0$."
+      },
+      "checks": [
+        { "question": "A truth table for 4 Boolean variables has how many rows?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "Which gate outputs 1 only when every input is 1?", "answer": ["and"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Laws of Boolean Algebra",
+      "paragraphs": [
+        "Boolean operations obey a short list of laws that mirror ordinary arithmetic, with surprises. The <strong>identity</strong> laws state $A + 0 = A$ and $A \\cdot 1 = A$: adding false or multiplying by true changes nothing. The <strong>complement</strong> laws state $A + \\bar{A} = 1$ and $A \\cdot \\bar{A} = 0$: a variable ORed with its negation is always true, ANDed always false. <strong>Idempotent</strong> laws $A + A = A$ and $AA = A$ plus domination $A + 1 = 1$ and $A \\cdot 0 = 0$ round out the one-variable toolkit.",
+        "With two or three variables, AND and OR are <strong>commutative</strong> ($A + B = B + A$) and <strong>associative</strong>, so the order and grouping of a pure AND or pure OR chain never matter. <strong>Distributivity</strong> goes further than in arithmetic: AND distributes over OR as $A(B + C) = AB + AC$, but OR also distributes over AND as $A + BC = (A + B)(A + C)$. The second form has no counterpart with numbers, and it is the workhorse for converting between sum-of-products and product-of-sums forms later.",
+        "The <strong>absorption</strong> laws $A + AB = A$ and $A(A + B) = A$ delete redundant terms: once $A$ is true the whole expression is decided, so the longer term adds nothing. Every law has a <strong>dual</strong> obtained by swapping AND with OR and 0 with 1, which doubles the toolkit for free. Used step by step like algebra homework, these laws turn tangled gate networks into short formulas before a single wire is soldered."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Identity, complement, and distributive laws",
+        "tex": "$$A + 0 = A,\\quad A \\cdot 1 = A,\\quad A + \\bar{A} = 1,\\quad A \\cdot \\bar{A} = 0,\\quad A(B + C) = AB + AC,\\quad A + BC = (A + B)(A + C)$$",
+        "note": "Identity and complement laws govern one variable; AND distributes over OR and, unlike arithmetic, OR also distributes over AND."
+      },
+      "figure": { "caption": "Two equivalent circuits for the distributive law: A AND (B OR C) on the left and (A AND B) OR (A AND C) on the right, with identical outputs on all 8 input rows." },
+      "example": {
+        "title": "Absorption in three steps",
+        "problem": "Simplify $F = A + AB$ using the laws, showing each rule applied.",
+        "steps": [
+          "Factor out $A$ by distributivity: $F = A(1 + B)$.",
+          "Apply domination inside the parentheses: $1 + B = 1$.",
+          "Apply identity: $F = A \\cdot 1 = A$. The term $AB$ was redundant all along."
+        ],
+        "result": "$F = A$."
+      },
+      "checks": [
+        { "question": "The expression $A + A + A + A$ simplifies to a single literal. How many literals remain?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "The law $A(B + C) = AB + AC$ is the ... law.", "answer": ["distributive"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: prove a law with live inputs",
+        "description": "Toggle A and B to confirm that A + AB always equals A, exactly as the absorption steps predict.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "bit" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" }
+        ]
+      }
+    },
+    {
+      "title": "De Morgan and the Duality Principle",
+      "paragraphs": [
+        "The two <strong>De Morgan laws</strong>, published by Augustus De Morgan around 1847, say that negating a combination flips the operation: $\\overline{A \\cdot B} = \\bar{A} + \\bar{B}$ and $\\overline{A + B} = \\bar{A} \\cdot \\bar{B}$. In words, NOT-AND becomes OR-of-NOTs and NOT-OR becomes AND-of-NOTs. They are the most-used identities in digital design because every NAND or NOR gate is a negated AND or OR waiting to be rewritten.",
+        "Both laws are proved by <strong>perfect induction</strong>: check all four input rows and confirm both sides agree everywhere, which settles the matter since only four rows exist. Deeper still is the <strong>duality principle</strong>: swapping AND with OR and 0 with 1 throughout any valid identity yields another valid identity. Each De Morgan law is the dual of the other, so proving one and invoking duality proves both.",
+        "On schematics, engineers apply De Morgan visually as <strong>bubble pushing</strong>: a bubble (inversion) sliding through a gate flips the gate between AND and OR. This trick converts any AND-OR circuit into an equivalent NAND-only or NOR-only version to match available chips. Combined with double negation $\\bar{\\bar{A}} = A$, bubble pushing lets you transform whole diagrams without writing a single equation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - De Morgan laws",
+        "tex": "$$\\overline{A \\cdot B} = \\bar{A} + \\bar{B},\\qquad \\overline{A + B} = \\bar{A} \\cdot \\bar{B}$$",
+        "note": "Negating an AND gives the OR of the negations and negating an OR gives the AND of the negations; each law is the dual of the other."
+      },
+      "figure": { "caption": "De Morgan equivalence in gates: a NAND gate on the left performs the same function as an OR gate with inverted inputs on the right, converting NOT (A AND B) into (NOT A) OR (NOT B)." },
+      "example": {
+        "title": "Breaking a negated product",
+        "problem": "Simplify $F = \\overline{(A + B) \\cdot C}$ and verify it with $A = 0$, $B = 1$, $C = 1$.",
+        "steps": [
+          "Apply De Morgan to the outer negation: $F = \\overline{A + B} + \\bar{C}$.",
+          "Apply De Morgan again: $\\overline{A + B} = \\bar{A}\\bar{B}$, so $F = \\bar{A}\\bar{B} + \\bar{C}$.",
+          "Check the original: $(0 + 1) \\cdot 1 = 1$, negated to $F = 0$.",
+          "Check the simplified form: $\\bar{0}\\bar{1} + \\bar{1} = 1 \\cdot 0 + 0 = 0$. Both agree."
+        ],
+        "result": "$F = \\bar{A}\\bar{B} + \\bar{C}$."
+      },
+      "checks": [
+        { "question": "Proving a two-variable identity by perfect induction needs how many truth-table rows?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "The dual of AND is ...", "answer": ["or"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Minterms, Maxterms, and Canonical Forms",
+      "paragraphs": [
+        "A <strong>minterm</strong> is an AND of every variable, each appearing once plain or complemented, so it equals 1 on exactly one truth-table row. For variables $A, B, C$ the minterm $\\bar{A}B\\bar{C}$ is 1 only on row 010, and $n$ variables produce $2^n$ minterms. The mirror image is the <strong>maxterm</strong>, an OR of every literal that equals 0 on exactly one row.",
+        "ORing together the minterms of every row whose output is 1 gives the <strong>canonical sum of products</strong> (SOP): a formula that reproduces the table row by row. Dually, ANDing the maxterms of every row whose output is 0 gives the canonical <strong>product of sums</strong> (POS). Canonical forms are unique, so two circuits with the same table share the same canonical SOP even when their simplified forms look nothing alike.",
+        "To convert any specification into gates, list the rows with output 1, write each minterm, and OR them. The 3-input <strong>majority</strong> function, which outputs 1 when at least two inputs are 1, has ones on rows 011, 101, 110, and 111, giving $F = \\bar{A}BC + A\\bar{B}C + AB\\bar{C} + ABC$. Canonical SOP always works, but it is usually bloated, which is why the next chapters minimize it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Canonical sum of products",
+        "tex": "$$F(A, B, C) = \\sum m(1, 2, 4, 7) = \\bar{A}\\bar{B}C + \\bar{A}B\\bar{C} + A\\bar{B}\\bar{C} + ABC$$",
+        "note": "$\\sum m$ lists the minterm numbers (row indices) whose output is 1; each minterm ANDs every variable, complemented wherever that row holds 0."
+      },
+      "figure": { "caption": "Sum-of-products construction for XOR: the truth-table rows 01 and 10 feed two AND gates for A'B and AB', whose outputs an OR gate collects into F." },
+      "example": {
+        "title": "XOR as a sum of products",
+        "problem": "Write $F = A \\oplus B$ (1 exactly when the inputs differ) in canonical sum of products.",
+        "steps": [
+          "Build the table: rows 00, 01, 10, 11 give outputs 0, 1, 1, 0.",
+          "Select the rows with output 1: row 01 and row 10.",
+          "Write their minterms: row 01 gives $\\bar{A}B$ and row 10 gives $A\\bar{B}$.",
+          "OR them: $F = \\bar{A}B + A\\bar{B} = \\sum m(1, 2)$."
+        ],
+        "result": "$F = \\bar{A}B + A\\bar{B}$."
+      },
+      "checks": [
+        { "question": "How many distinct minterms exist for 5 variables?", "answer": 32, "placeholder": "Enter a number" },
+        { "question": "The canonical OR-of-ANDs form is called sum of ...", "answer": ["products"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: build a sum of products live",
+        "description": "Flip A and B and watch each minterm gate fire on exactly one input combination while the OR collects them.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "bit" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" }
+        ]
+      }
+    },
+    {
+      "title": "Karnaugh Maps: Seeing Simplification",
+      "paragraphs": [
+        "A <strong>Karnaugh map</strong>, introduced by Maurice Karnaugh in 1953, rearranges a truth table so that neighboring cells differ in exactly one variable, using <strong>Gray code</strong> order such as 00, 01, 11, 10 along each axis. Ones that sit side by side therefore share a product term with one variable eliminated. Minimization becomes a visual game: cover every 1 with the fewest, largest legal groups.",
+        "Groups must be rectangles of $2^k$ cells: 1, 2, 4, or 8, never 3 or 6. They may overlap, wrap around the map edges (top meets bottom, left meets right), and must cover every 1 at least once. Always pick the largest possible groups first, because each doubling of group size deletes one more literal. A group of 8 in a 4-variable map leaves a single literal standing.",
+        "To read a group, keep the variables that stay fixed across all its cells and drop the ones that change. In a 3-variable map, the four cells with $B = 0$ form a legal wrapped group regardless of $A$ and $C$, so the whole function collapses to $F = \\bar{B}$. Four-variable maps work the same way with a 4 by 4 grid, and the worked example below walks through a wrapped group step by step."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The combining theorem behind every group",
+        "tex": "$$AB + A\\bar{B} = A(B + \\bar{B}) = A \\cdot 1 = A$$",
+        "note": "Adjacent minterms differing only in $B$ merge into one term without $B$; every Karnaugh group applies this step repeatedly."
+      },
+      "figure": { "caption": "Three-variable Karnaugh map for F = sum m(0,1,4,5) with Gray-code axes, where a wrapped group of four cells (top and bottom rows) collapses the function to F = B'." },
+      "example": {
+        "title": "A wrapped group of four",
+        "problem": "Minimize $F(A, B, C) = \\sum m(0, 1, 4, 5)$ with a Karnaugh map.",
+        "steps": [
+          "Plot ones at rows AB = 00 and 10 in both columns C = 0 and 1; all other cells are 0.",
+          "Rows 00 and 10 are adjacent by wraparound (top meets bottom), so the four ones form one legal group.",
+          "$A$ changes across the group (0 to 1) and $C$ changes (0 to 1), but $B = 0$ everywhere inside.",
+          "Drop the changing variables: $F = \\bar{B}$.",
+          "Spot check: minterm $m(5) = 101$ has $B = 0$, so $\\bar{B} = 1$, matching the table."
+        ],
+        "result": "$F = \\bar{B}$."
+      },
+      "checks": [
+        { "question": "How many cells does a 4-variable Karnaugh map contain?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "K-map rows and columns use ... code so neighbors differ in one bit.", "answer": ["gray"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Minimization: Cost, Primes, and Don't Cares",
+      "paragraphs": [
+        "Minimization has a scoreboard: the <strong>literal count</strong> (total variable appearances) drives gate inputs, while the term count drives gates. Fewer literals mean less chip area, less power, and shorter paths for signals. The canonical SOP of the majority function uses 12 literals, but its minimal form $AB + AC + BC$ uses only 6, literally half the hardware.",
+        "A <strong>prime implicant</strong> is a product term implied by the function that cannot be made any shorter, and an <strong>essential</strong> prime implicant covers a minterm that no other prime covers, so every minimal solution must include it. The <strong>consensus theorem</strong> $AB + \\bar{A}C + BC = AB + \\bar{A}C$ shows the middle-style term $BC$ vanishing because the other two already cover its ones. Spotting redundancy is the heart of minimization.",
+        "Real specifications add <strong>don't cares</strong>: input combinations that never occur, such as 1010 through 1111 in BCD digits, marked X on the map. Since the output there is unconstrained, groupers may include or skip each X freely, whichever yields bigger groups. Beyond about 5 variables, maps give way to the tabular <strong>Quine-McCluskey</strong> algorithm and its CAD descendants, which apply the same merging idea systematically."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The consensus theorem",
+        "tex": "$$AB + \\bar{A}C + BC = AB + \\bar{A}C$$",
+        "note": "$BC$ is the consensus of $AB$ and $\\bar{A}C$: every 1 it covers is already covered, so dropping it never changes the function."
+      },
+      "figure": { "caption": "Cost comparison bars showing the consensus term removal: AB + A'C + BC at 6 literals shrinks to AB + A'C at 4 literals with identical truth tables." },
+      "example": {
+        "title": "Killing the consensus term",
+        "problem": "Minimize $F = AB + \\bar{A}C + BC$ and verify with $A = 1$, $B = 1$, $C = 0$.",
+        "steps": [
+          "Note the pattern $XB + \\bar{X}Y + BY$ with $X = A$: the term $BC$ is the consensus of $AB$ and $\\bar{A}C$.",
+          "Expand it to check: $BC = ABC + \\bar{A}BC$, and $AB$ absorbs $ABC$ while $\\bar{A}C$ absorbs $\\bar{A}BC$.",
+          "Drop $BC$: $F = AB + \\bar{A}C$, cutting the literal count from 6 to 4.",
+          "Verify: original gives $1 + 0 + 0 = 1$ and minimized gives $1 + 0 = 1$."
+        ],
+        "result": "$F = AB + \\bar{A}C$."
+      },
+      "checks": [
+        { "question": "How many literals does the minimized form $AB + \\bar{A}C$ contain?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "A prime implicant covering a minterm no other prime covers is ...", "answer": ["essential"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: original versus minimized",
+        "description": "Toggle A and B to confirm the minimized form AB + A'C matches the original on every input combination.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" }
+        ]
+      }
+    },
+    {
+      "title": "Adder Circuits: Arithmetic from Logic",
+      "paragraphs": [
+        "Addition starts with the <strong>half adder</strong>, which adds two bits $A$ and $B$. Its sum is $S = A \\oplus B$ (1 when the inputs differ) and its carry is $C = AB$ (1 only for 1 + 1). The name is honest: it handles half the job, because real addition also receives a carry from the previous column.",
+        "The <strong>full adder</strong> adds three bits: $A$, $B$, and a carry-in $C_{in}$. Its sum $S = A \\oplus B \\oplus C_{in}$ is 1 for an odd number of ones, and its carry-out $C_{out} = AB + AC_{in} + BC_{in}$ is the 2-of-3 <strong>majority</strong> function, 1 whenever at least two inputs are 1. Five gates (two XOR, two AND, one OR) therefore add any single column completely.",
+        "Chaining full adders so each carry-out feeds the next carry-in builds a <strong>ripple-carry adder</strong> for whole words. A 4-bit unit adds numbers 0 through 15 with four identical stages, but the top carry waits for every lower stage, so delay grows with word length. Fast processors replace the chain with <strong>carry-lookahead</strong> logic that computes all carries in parallel from generate and propagate signals."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Full adder sum and carry",
+        "tex": "$$S = A \\oplus B \\oplus C_{in},\\qquad C_{out} = AB + AC_{in} + BC_{in}$$",
+        "note": "$S$ is the column sum (odd parity of the three inputs) and $C_{out}$ is the carry (majority of the three inputs)."
+      },
+      "figure": { "caption": "Full-adder gate diagram with inputs A, B, and carry-in feeding two XOR, two AND, and one OR gate to produce the sum S and carry-out Cout." },
+      "example": {
+        "title": "Five plus three in binary",
+        "problem": "Add $5 = 0101$ and $3 = 0011$ with a 4-bit ripple-carry adder.",
+        "steps": [
+          "Bit 0: $1 + 1 + 0$ gives $S_0 = 0$, carry 1.",
+          "Bit 1: $0 + 1 + 1$ gives $S_1 = 0$, carry 1.",
+          "Bit 2: $1 + 0 + 1$ gives $S_2 = 0$, carry 1.",
+          "Bit 3: $0 + 0 + 1$ gives $S_3 = 1$, carry 0.",
+          "Read the sums top-down: $1000_2 = 8$. Five plus three is eight, with carries rippling the whole way."
+        ],
+        "result": "$0101 + 0011 = 1000_2 = 8$."
+      },
+      "checks": [
+        { "question": "A full adder with $A = 1$, $B = 1$, $C_{in} = 1$ produces carry-out ...", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "A chained multi-bit adder where each carry feeds the next stage is called ...", "answer": ["ripple", "ripple-carry", "ripple carry"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "From Truth Tables to Silicon",
+      "paragraphs": [
+        "A complete design flow runs from specification to silicon: write the truth table, choose SOP or POS, minimize with maps or CAD, map to available gates, then lay out transistors. Designers also reuse medium-scale blocks such as <strong>multiplexers</strong>, which steer one of many inputs to the output, and <strong>decoders</strong>, which activate one of $2^n$ outputs. Every block is still just minimized Boolean formulas wired together.",
+        "Remarkably, a single gate type suffices: <strong>NAND is universal</strong>. Tie both NAND inputs together for NOT, follow a NAND with a NAND-NOT for AND, and NAND two inverted inputs for OR. NOR is universal by duality. Chip makers exploit this by building entire libraries from tuned NAND gates, since one well-made cell repeated millions of times beats a zoo of mediocre ones.",
+        "Shannon's 1937 MIT master's thesis started it all by mapping relay circuits to Boolean algebra. Relays gave way to TTL chips, then CMOS transistors, then <strong>FPGAs</strong> that rewire their own logic on demand. Today a single processor packs billions of gates, yet every one of them still computes AND, OR, and NOT exactly as this lesson taught."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - NAND universality",
+        "tex": "$$\\bar{A} = A \\uparrow A,\\quad A \\cdot B = (A \\uparrow B) \\uparrow (A \\uparrow B),\\quad A + B = (A \\uparrow A) \\uparrow (B \\uparrow B)$$",
+        "note": "$\\uparrow$ denotes NAND (NOT-AND); NOT needs one NAND, AND needs two, and OR needs three, so every formula reduces to NANDs alone."
+      },
+      "figure": { "caption": "NAND universality in three mini circuits: NOT from one NAND with tied inputs, AND from two NANDs, and OR from three NANDs." },
+      "example": {
+        "title": "XOR from four NANDs",
+        "problem": "Build $A \\oplus B$ using only 2-input NAND gates and verify it with $A = 1$, $B = 0$.",
+        "steps": [
+          "Compute $D = A$ NAND $B$, the shared inner term.",
+          "Compute $E = A$ NAND $D$ and $F = B$ NAND $D$.",
+          "The output is $E$ NAND $F$, using 4 NAND gates total.",
+          "Verify: $D = $ NOT($1 \\cdot 0$) $= 1$; $E = $ NOT($1 \\cdot 1$) $= 0$; $F = $ NOT($0 \\cdot 1$) $= 1$; output $= $ NOT($0 \\cdot 1$) $= 1$, and indeed $1 \\oplus 0 = 1$."
+        ],
+        "result": "XOR from 4 NAND gates; check passes with output 1."
+      },
+      "checks": [
+        { "question": "How many 2-input NAND gates does the worked XOR construction use?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "A gate type that can build any Boolean function alone is called ...", "answer": ["universal"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: everything from NAND",
+        "description": "Toggle A and B to verify that NAND-only assemblies reproduce NOT, AND, and OR on every row.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "bit" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-/* Spec quality audit v2: counts, visuals-vs-text, SVG shape, placeholders, quiz shape.
-   Real schema: quiz.json = {"quiz":[{t,d,q,o?,a}]}\n   Render (render.py) remains the authority for engine/slider-key validity. */
+/* Spec quality audit v3: spec-version aware (8.0 and 8.1 long lessons).
+   8.0: 6 chapters, minisims ch 2/4/6, 6 figures, 25 quiz (5/d), no review.
+   8.1: 8 chapters, minisims ch 2/4/6/8, 8 figures, 40 quiz (8/d), 10 review. */
 const fs = require('fs');
 const path = require('path');
 const SPECS = 'lesson_builder/specs';
@@ -7,11 +8,23 @@ const SPECS = 'lesson_builder/specs';
 const words = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
+const topics = {};
+try {
+  for (const t of JSON.parse(fs.readFileSync('lesson_builder/topics.json', 'utf8'))) topics[t.slug] = t;
+} catch (e) { console.log('topics.json unreadable: ' + e.message); }
+const exp = (slug) => {
+  const v81 = topics[slug] && topics[slug].specVersion === '8.1';
+  return v81
+    ? { ch: 8, minis: [1, 3, 5, 7], figs: 8, quiz: 40, perD: 8, review: 10, sims: 5 }
+    : { ch: 6, minis: [1, 3, 5], figs: 6, quiz: 25, perD: 5, review: 0, sims: 4 };
+};
+
 const slugs = fs.readdirSync(SPECS).filter((s) => fs.statSync(path.join(SPECS, s)).isDirectory());
 const report = { lessons: [], violations: [], summary: {} };
-let agg = { lessons: 0, words: 0, paragraphs: 0, figures: 0, sims: 0, quiz: 0, checks: 0, examples: 0, formulas: 0 };
+let agg = { lessons: 0, words: 0, paragraphs: 0, figures: 0, sims: 0, quiz: 0, review: 0, checks: 0, examples: 0, formulas: 0 };
 
 for (const slug of slugs) {
+  const E = exp(slug);
   const dir = path.join(SPECS, slug);
   const need = ['content.json', 'figures.json', 'quiz.json'];
   const missing = need.filter((f) => !fs.existsSync(path.join(dir, f)));
@@ -24,7 +37,7 @@ for (const slug of slugs) {
   } catch (e) { report.violations.push({ slug, issue: 'unreadable JSON (possibly mid-write): ' + e.message }); continue; }
   const v = [];
   const chapters = content.chapters || [];
-  if (chapters.length !== 6) v.push(`chapters=${chapters.length} (want 6)`);
+  if (chapters.length !== E.ch) v.push(`chapters=${chapters.length} (want ${E.ch})`);
   let w = 0, paras = 0, sims = 0, checks = 0, examples = 0, formulas = 0;
   chapters.forEach((ch, i) => {
     const ps = ch.paragraphs || [];
@@ -40,7 +53,7 @@ for (const slug of slugs) {
     const chChecks = ch.checks || [];
     checks += chChecks.length;
     if (chChecks.length !== 2) v.push(`ch${i + 1}.checks=${chChecks.length} (want 2)`);
-    const wantMini = (i === 1 || i === 3 || i === 5);
+    const wantMini = E.minis.includes(i);
     if (!!ch.miniSim !== wantMini) v.push(`ch${i + 1}.miniSim=${!!ch.miniSim} (want ${wantMini})`);
     if (ch.miniSim) {
       sims++;
@@ -53,9 +66,8 @@ for (const slug of slugs) {
     const sl = (content.sim.sliders || []).length;
     if (sl < 2 || sl > 3) v.push(`mainSim.sliders=${sl} (want 2-3)`);
   } else v.push('missing main sim');
-  // Figures
   const figs = Array.isArray(figures) ? figures : (figures.figures || []);
-  if (figs.length !== 6) v.push(`figures=${figs.length} (want 6)`);
+  if (figs.length !== E.figs) v.push(`figures=${figs.length} (want ${E.figs})`);
   const captions = new Set();
   figs.forEach((f, i) => {
     const svg = f.svg || '';
@@ -68,9 +80,8 @@ for (const slug of slugs) {
     if (f.caption) captions.add(f.caption.trim().toLowerCase());
   });
   if (captions.size < figs.length) v.push(`duplicate figure captions (${captions.size}/${figs.length} unique)`);
-  // Quiz: {t,d,q,o?,a}
   const qs = Array.isArray(quiz) ? quiz : (quiz.quiz || quiz.questions || []);
-  if (qs.length !== 25) v.push(`quiz=${qs.length} (want 25)`);
+  if (qs.length !== E.quiz) v.push(`quiz=${qs.length} (want ${E.quiz})`);
   const byD = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   qs.forEach((q, i) => {
     const t = q.t || q.type, d = q.d !== undefined ? q.d : parseInt(String(q.difficulty || '').replace('d', ''), 10);
@@ -83,20 +94,30 @@ for (const slug of slugs) {
       if (!Number.isInteger(q.a) || q.a < 0 || q.a > 3) v.push(`q${i + 1} mc answer index bad`);
     } else if (t !== 'sa') v.push(`q${i + 1} bad type ${JSON.stringify(t)}`);
   });
-  Object.entries(byD).forEach(([d, n]) => { if (n !== 5) v.push(`quiz.d${d}=${n} (want 5)`); });
-  // Placeholders / mojibake ("fill in the blank" is legitimate, excluded)
+  Object.entries(byD).forEach(([d, n]) => { if (n !== E.perD) v.push(`quiz.d${d}=${n} (want ${E.perD})`); });
+  let reviewCount = 0;
+  if (E.review) {
+    const rv = (quiz && quiz.review) || [];
+    reviewCount = Array.isArray(rv) ? rv.length : 0;
+    if (reviewCount !== E.review) v.push(`review=${reviewCount} (want ${E.review})`);
+    (Array.isArray(rv) ? rv : []).forEach((q, i) => {
+      if ((q.t || 'sa') !== 'sa') v.push(`review${i + 1} must be short-answer`);
+      if (!q.q || q.a === undefined) v.push(`review${i + 1} missing q/a`);
+    });
+  }
   const blob = JSON.stringify(content) + JSON.stringify(quiz);
-  if (/\blorem\b|\btodo\b|\btbd\b|\bxxx\b/i.test(blob)) v.push('placeholder text detected');
+  const blobNoMath = blob.replace(/\$[^$]*\$/g, '');
+  if (/\blorem\b|\btodo\b|\btbd\b|\bxxx\b/i.test(blobNoMath)) v.push('placeholder text detected');
   if (blob.includes('\uFFFD')) v.push('mojibake U+FFFD detected');
   agg.lessons++; agg.words += w; agg.paragraphs += paras; agg.figures += figs.length;
-  agg.sims += sims; agg.quiz += qs.length; agg.checks += checks;
+  agg.sims += sims; agg.quiz += qs.length; agg.review += reviewCount; agg.checks += checks;
   agg.examples += examples; agg.formulas += formulas;
-  const visuals = figs.length + sims + qs.length + checks + examples + formulas;
-  report.lessons.push({ slug, words: w, paragraphs: paras, figures: figs.length, sims, quiz: qs.length, visuals, wordsPerVisual: +(w / Math.max(1, visuals)).toFixed(1) });
+  const visuals = figs.length + sims + qs.length + reviewCount + checks + examples + formulas;
+  report.lessons.push({ slug, words: w, paragraphs: paras, figures: figs.length, sims, quiz: qs.length, review: reviewCount, visuals, wordsPerVisual: +(w / Math.max(1, visuals)).toFixed(1) });
   v.forEach((issue) => report.violations.push({ slug, issue }));
 }
 
-const viz = agg.figures + agg.sims + agg.quiz + agg.checks + agg.examples + agg.formulas;
+const viz = agg.figures + agg.sims + agg.quiz + agg.review + agg.checks + agg.examples + agg.formulas;
 report.summary = {
   specDirs: slugs.length, audited: agg.lessons,
   totals: { ...agg, visuals: viz },

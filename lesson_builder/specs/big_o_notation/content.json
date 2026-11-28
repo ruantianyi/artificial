@@ -1,0 +1,292 @@
+{
+  "slug": "big_o_notation",
+  "title": "Big-O Notation & Growth Rates",
+  "subtitle": "Learn to rank algorithms from constant to exponential time, master the formal definition of Big-O, and predict which code survives when input sizes grow.",
+  "heroLead": "The Science of",
+  "overview": "Big-O notation is the universal language for describing how algorithm running time grows with input size. This lesson tours the growth-rate hierarchy from constant to exponential, defines Big-O formally, analyzes best, average, and worst cases, simplifies with dominant terms, reads complexity from nested loops, compares algorithms head to head, and explains why exponential problems resist brute force.",
+  "sim": {
+    "type": "graph",
+    "title": "Growth Lab: Racing the Complexity Curves",
+    "description": "Change the leading coefficient and growth factor, then move the input-size marker to watch higher growth rates overtake lower ones.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Leading coefficient (a)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Growth factor (b)", "min": 1, "max": 3, "step": 0.1, "value": 2, "unit": "" },
+      { "key": "x0", "label": "Input size marker (n)", "min": 1, "max": 50, "step": 1, "value": 8, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Counting Operations: Why Input Size Rules",
+      "paragraphs": [
+        "Every program pays for its input in elementary operations such as comparisons, additions, and memory accesses. When an input of size $n$ doubles from one thousand to two thousand items, a single left-to-right scan performs roughly twice the work, while a scan that compares every pair of items performs roughly four times the work. Wall-clock seconds depend on the machine, but this scaling behavior depends only on the algorithm, which is why computer scientists count operations as a function $T(n)$ instead of timing code with a stopwatch.",
+        "The input size $n$ must be defined before any analysis begins, and its meaning changes with the problem. For searching or sorting an array, $n$ is the number of elements; for multiplying two matrices, $n$ is usually the side length; for a graph, both the vertex count $V$ and the edge count $E$ matter, giving running times like $O(V + E)$. Choosing a <strong>size parameter</strong> that captures the work fairly is the first step of every complexity argument, because a bound stated in the wrong parameter can hide the true cost.",
+        "Operations that take bounded time regardless of $n$ are called <strong>constant-time steps</strong>, and they are the atoms from which running-time formulas are built. Reading one array element, comparing two numbers, or following one pointer each cost $O(1)$. An analysis then adds up how many such steps an algorithm performs in the worst case, producing an exact count like $T(n) = 3n^2 + 5n + 2$. Big-O notation later compresses that polynomial to its essence, $O(n^2)$, but the counting discipline underneath stays the same."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Running time as a function of input size",
+        "tex": "$$T(n) = \\text{number of constant-time steps on an input of size } n$$",
+        "note": "$T(n)$ is the exact operation count, $n$ is the chosen size parameter such as array length or matrix side, and a constant-time step is any operation whose cost stays bounded as $n$ grows."
+      },
+      "figure": { "caption": "Two curves racing as input size n grows: a single scan climbs as a straight line while an all-pairs scan climbs as a parabola, showing why scaling beats stopwatch timing." },
+      "example": {
+        "title": "Counting steps in a double loop",
+        "problem": "A program runs two nested loops over an array of $n$ items: the outer loop runs $n$ times, and for each outer iteration the inner loop runs $n$ times, performing $3$ constant-time operations per inner iteration, plus $5n$ setup operations and $2$ final operations. Write $T(n)$ and evaluate it for $n = 100$.",
+        "steps": [
+          "Inner body cost: each of the $n^2$ inner iterations costs $3$, giving $3n^2$.",
+          "Add setup and final work: $T(n) = 3n^2 + 5n + 2$.",
+          "Substitute $n = 100$: $T(100) = 3(10\\,000) + 500 + 2 = 30\\,000 + 502$.",
+          "$T(100) = 30\\,502$ operations, of which the $n^2$ term already supplies $30\\,000$."
+        ],
+        "result": "$T(n) = 3n^2 + 5n + 2$, so $T(100) = 30\\,502$ operations."
+      },
+      "checks": [
+        { "question": "A single scan performs $4n + 10$ operations. How many operations does it perform when $n = 50$?", "answer": 210, "placeholder": "Enter a number" },
+        { "question": "What symbol denotes the input size in running-time analysis?", "answer": ["n"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Growth Zoo: From Constant to Exponential",
+      "paragraphs": [
+        "Complexity classes form a ladder, and every rung dwarfs the ones below it once $n$ is large. <strong>Constant time</strong> $O(1)$ never grows: indexing an array costs the same for ten items or ten billion. <strong>Logarithmic time</strong> $O(\\log n)$ grows so slowly that doubling the input adds just one more step, which is why binary search on a billion sorted items needs only about thirty probes. <strong>Linear time</strong> $O(n)$ touches each item once, the price of simply reading the input.",
+        "The middle rungs punish careless designs. <strong>Linearithmic time</strong> $O(n \\log n)$ is the cost of the best comparison sorts such as mergesort, and it stays practical into the billions. <strong>Quadratic time</strong> $O(n^2)$ compares every pair, so doubling the input quadruples the work: selection sort on one hundred thousand items needs about ten billion steps. <strong>Cubic time</strong> $O(n^3)$ already hurts at modest sizes, since naive matrix multiplication on $500 \\times 500$ matrices performs $125$ million multiply-adds.",
+        "The top rung is a wall, not a ladder step. <strong>Exponential time</strong> $O(2^n)$ doubles the work with every added item, so an algorithm needing one nanosecond per step finishes $n = 30$ in about a second but needs about thirty-six years for $n = 60$. Trying every subset, every permutation, or every coloring of a graph all grow this way. The table every student should memorize is $1 < \\log n < n < n \\log n < n^2 < n^3 < 2^n$, because recognizing where an algorithm sits on it predicts whether larger inputs stay feasible."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The growth hierarchy",
+        "tex": "$$O(1) \\subset O(\\log n) \\subset O(n) \\subset O(n \\log n) \\subset O(n^2) \\subset O(n^3) \\subset O(2^n)$$",
+        "note": "Each class contains all functions growing no faster than its name, every class strictly outranks the ones to its left for large $n$, and $\\log n$ means $\\log_2 n$ unless stated otherwise."
+      },
+      "figure": { "caption": "Seven growth curves from flat O(1) to skyrocketing O(2^n) compared at n = 16, with operation counts 1, 4, 16, 64, 256, 4096, and 65536 showing the ladder." },
+      "example": {
+        "title": "How many steps at one million items?",
+        "problem": "Compare the operation counts of four algorithms on $n = 10^6$ items: binary search at $\\log_2 n$, linear scan at $n$, mergesort at $n \\log_2 n$, and bubble sort at $n^2$. Use $\\log_2 10^6 \\approx 20$.",
+        "steps": [
+          "Binary search: $\\log_2 10^6 \\approx 20$ probes.",
+          "Linear scan: $n = 1\\,000\\,000$ steps, fifty thousand times more than binary search.",
+          "Mergesort: $n \\log_2 n \\approx 10^6 \\times 20 = 2 \\times 10^7$ comparisons.",
+          "Bubble sort: $n^2 = 10^{12}$ comparisons, fifty thousand times more than mergesort."
+        ],
+        "result": "About $20$, $10^6$, $2 \\times 10^7$, and $10^{12}$ operations: each rung costs orders of magnitude more."
+      },
+      "checks": [
+        { "question": "Binary search needs about $\\log_2 n$ probes. About how many probes does it need when $n = 2^{30}$?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "Which grows faster for large n: n log n or n squared?", "answer": ["n^2", "n squared", "quadratic"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: watch quadratic sorting slow down",
+        "description": "Raise the array size n and compare how a quadratic sort falls behind a linearithmic one.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Array size (n)", "min": 4, "max": 64, "step": 4, "value": 16, "unit": "" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Formal Definition: c and n0",
+      "paragraphs": [
+        "Big-O is a precise mathematical claim, not a vague feeling of speed. We say $f(n)$ is $O(g(n))$ when there exist positive constants $c$ and $n_0$ such that $f(n) \\le c \\cdot g(n)$ for every $n \\ge n_0$. In words, past some threshold $n_0$, the true cost $f(n)$ stays forever underneath a scaled copy of $g(n)$. The constant $c$ absorbs machine speed and hidden factors, while $n_0$ says we only care about large inputs, where scaling behavior dominates.",
+        "A concrete proof makes the definition click. To show $f(n) = 3n^2 + 5n + 2$ is $O(n^2)$, note that for $n \\ge 1$ both $5n \\le 5n^2$ and $2 \\le 2n^2$, so $f(n) \\le 3n^2 + 5n^2 + 2n^2 = 10n^2$. Choosing $c = 10$ and $n_0 = 1$ satisfies the definition exactly. The pair is not unique: $c = 4$ with $n_0 = 8$ also works, since $5n + 2 \\le n^2$ once $n \\ge 8$. Any valid pair proves the bound; finding the tightest one is optional.",
+        "Big-O is only an upper bound, so it comes with two siblings. <strong>Big-Omega</strong> $\\Omega(g(n))$ means the cost grows at least as fast as $g(n)$, giving a lower bound, while <strong>Big-Theta</strong> $\\Theta(g(n))$ means both bounds hold and $g(n)$ describes the growth exactly. Saying selection sort is $O(n^2)$ is true but loose, since it is also $O(n^3)$; saying it is $\\Theta(n^2)$ pins it down. In practice people write $O$ when they mean $\\Theta$, but the distinction matters in proofs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Formal definition of Big-O",
+        "tex": "$$f(n) = O(g(n)) \\iff \\exists\\, c > 0,\\, n_0 \\ge 0 : f(n) \\le c\\,g(n)\\ \\forall\\, n \\ge n_0$$",
+        "note": "$f(n)$ is the true cost, $g(n)$ the bounding function, $c$ the constant absorbing machine factors, and $n_0$ the threshold beyond which the bound must hold."
+      },
+      "figure": { "caption": "The formal definition drawn: f(n) = 3n^2 + 5n + 2 stays below the scaled bound 10n^2 from n0 = 1 onward, touching it exactly at n = 1." },
+      "example": {
+        "title": "Proving 100n + 500 is O(n)",
+        "problem": "Prove that $f(n) = 100n + 500$ is $O(n)$ by finding explicit constants $c$ and $n_0$ that satisfy the definition.",
+        "steps": [
+          "Need $100n + 500 \\le c\\,n$ for all $n \\ge n_0$.",
+          "For $n \\ge 5$, the constant term obeys $500 \\le 100n$, since $100 \\times 5 = 500$.",
+          "Hence $f(n) \\le 100n + 100n = 200n$ for all $n \\ge 5$.",
+          "Take $c = 200$ and $n_0 = 5$; the definition is satisfied."
+        ],
+        "result": "$100n + 500 = O(n)$ with witnesses $c = 200$, $n_0 = 5$."
+      },
+      "checks": [
+        { "question": "The proof that $3n^2 + 5n + 2 \\le 4n^2$ needs $5n + 2 \\le n^2$. What is the smallest positive integer $n$ satisfying $5n + 2 \\le n^2$?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "Which notation gives a matching lower and upper bound: O, Omega, or Theta?", "answer": ["theta"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Best, Average, and Worst Cases",
+      "paragraphs": [
+        "One algorithm can have three different stories depending on the input it receives. Linear search for a target in an unsorted array finds it at the first position in the <strong>best case</strong>, costing $O(1)$, but scans all $n$ positions when the target is last or absent, the <strong>worst case</strong> of $O(n)$. The <strong>average case</strong> assumes a distribution over inputs: if the target sits at a uniformly random position, the search inspects about $n/2$ elements, which is still $\\Theta(n)$.",
+        "Quicksort is the famous case where the three analyses diverge wildly. Its worst case is $\\Theta(n^2)$, reached when the pivot is always the smallest or largest element, as happens with already-sorted input and a naive first-element pivot. Yet its average case over random permutations is $\\Theta(n \\log n)$ with small constants, which is why quicksort anchors real standard libraries. Randomized pivot choice turns the bad behavior from a predictable trap into a freak event with negligible probability.",
+        "Engineers usually design against the worst case and hope for the average. A web server that answers most queries in milliseconds but hangs for minutes on adversarial input has a denial-of-service vulnerability, even if its average case looks fine. That is why guarantees matter: mergesort promises $\\Theta(n \\log n)$ in all three cases, and balanced search trees promise $O(\\log n)$ per operation no matter what arrives. When someone quotes a complexity without naming a case, assume they mean the worst case."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Average-case linear search",
+        "tex": "$$E[\\text{probes}] = \\frac{1 + 2 + \\cdots + n}{n} = \\frac{n+1}{2} = \\Theta(n)$$",
+        "note": "The target is equally likely to sit at any of the $n$ positions, so the expected probe count is the mean of $1$ through $n$, growing linearly."
+      },
+      "figure": { "caption": "Best, average, and worst case curves for linear search: the flat 1 probe best case, the (n+1)/2 average line, and the n worst-case diagonal, meeting at n = 0 and spreading apart." },
+      "example": {
+        "title": "Average probes in a name list",
+        "problem": "Linear search scans a list of $n = 1\\,000$ unsorted names for a target equally likely to be anywhere. How many name comparisons does it make in the best case, the worst case, and on average?",
+        "steps": [
+          "Best case: the target is first, so $1$ comparison.",
+          "Worst case: the target is last or missing, so $1\\,000$ comparisons.",
+          "Average: $(1 + 2 + \\cdots + 1000)/1000 = (1000 \\times 1001 / 2)/1000 = 500.5$.",
+          "The average $500.5 = (n+1)/2$ is linear in $n$, just like the worst case."
+        ],
+        "result": "Best $1$, worst $1\\,000$, average $500.5$ comparisons."
+      },
+      "checks": [
+        { "question": "Linear search on $n = 200$ items with a uniformly random target position makes how many comparisons on average?", "answer": 100.5, "placeholder": "Enter a number" },
+        { "question": "If a complexity is quoted without naming a case, which case is assumed?", "answer": ["worst", "worst case"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: linear versus binary search",
+        "description": "Grow the sorted array and count how binary search barely notices while linear scan slows proportionally.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Array size (n)", "min": 8, "max": 256, "step": 8, "value": 64, "unit": "" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Dominant Terms: Simplifying Like a Pro",
+      "paragraphs": [
+        "Real operation counts are messy polynomials, but only the fastest-growing term matters for large $n$. In $T(n) = 5n^3 + 200n^2 + 30n + 1000$, the cubic term already supplies $5$ billion of the roughly $5.2$ billion operations at $n = 1000$, over $96$ percent of the total, and its share only grows. Dropping every slower term is therefore not sloppiness but honesty: Big-O reports the term that decides feasibility, $O(n^3)$ here, and discards decoration that vanishes in comparison.",
+        "Two rules perform every simplification. First, keep only the <strong>dominant term</strong>, the one highest in the growth hierarchy: $n^2 + n \\log n + 50n$ becomes $O(n^2)$, and $2^n + n^{100}$ becomes $O(2^n)$ because exponentials eventually beat every polynomial. Second, drop <strong>constant factors</strong>: $7n \\log n$ becomes $O(n \\log n)$ since the definition lets $c$ absorb the $7$. Together they compress $T(n) = 4n^2 + 9n + 6$ to $O(n^2)$ in one glance.",
+        "Constants still matter in engineering even though the notation erases them. An $O(n)$ scan with a cache-friendly inner loop can beat an $O(n \\log n)$ sort by a factor of fifty at $n = 10^6$, and a hash table with $O(1)$ average lookup loses to binary search for tiny tables where setup costs dominate. The professional habit is to rank candidates by Big-O first, then measure the survivors: let asymptotics eliminate the hopeless, and let benchmarks pick the winner. Never confuse a simpler bound with a faster program."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Simplification rules",
+        "tex": "$$O(c \\cdot f(n)) = O(f(n)),\\qquad O(f(n) + g(n)) = O(\\max(f(n), g(n)))$$",
+        "note": "Constant factors vanish into $c$, sums keep only the dominant term, and $\\max$ picks whichever of $f$ and $g$ grows faster for large $n$."
+      },
+      "figure": { "caption": "A bar chart of the cubic share of 5n^3 + 200n^2 + 30n + 1000 at n = 10, 100, and 1000, rising from 19 percent to 71 percent to 96 percent." },
+      "example": {
+        "title": "Simplifying a gnarly count",
+        "problem": "An algorithm performs $T(n) = 2n^2 + 40n\\log_2 n + 6n + 500$ operations. Simplify to Big-O and compute each term's value at $n = 1024$ to confirm the dominant term.",
+        "steps": [
+          "Rank the terms: $n^2$ beats $n \\log n$, which beats $n$, which beats constants.",
+          "Keep $2n^2$ and drop the rest: $T(n) = O(n^2)$.",
+          "At $n = 1024$: $2n^2 = 2\\,097\\,152$; $40n\\log_2 n = 40 \\times 1024 \\times 10 = 409\\,600$; $6n = 6\\,144$; plus $500$.",
+          "The quadratic term is $2\\,097\\,152 / 2\\,513\\,396 \\approx 83$ percent of the total."
+        ],
+        "result": "$T(n) = O(n^2)$, with the $n^2$ term already contributing about $83$ percent at $n = 1024$."
+      },
+      "checks": [
+        { "question": "Simplify $T(n) = 6n^3 + 10^6 n$: what exponent of $n$ appears in the Big-O bound?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "What do we call the fastest-growing term that survives simplification?", "answer": ["dominant term", "dominant"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Reading Complexity From Code",
+      "paragraphs": [
+        "Loop structure reveals complexity at a glance once you know the patterns. A single loop running $n$ times with $O(1)$ work inside costs $O(n)$, and two such loops in sequence still cost $O(n)$ because $n + n = 2n$ and constants vanish. <strong>Nested loops</strong> multiply: a loop of $n$ iterations containing a loop of $n$ iterations performs $n^2$ inner steps. Three levels of nesting over $n$ mean $O(n^3)$, the signature of naive matrix multiplication.",
+        "Halving loops produce logarithms, the quietest pattern in the book. Binary search sets $lo = 0$ and $hi = n$, then repeatedly replaces the interval with its half, so the interval size follows $n, n/2, n/4, \\ldots, 1$ and reaches $1$ after $\\log_2 n$ rounds. Any loop whose progress variable doubles or halves each iteration costs $O(\\log n)$: exponentiation by squaring, building a heap bottom-up, and finding the height of a balanced tree all share this shape. When you see division by two, think logarithm.",
+        "Triangular loops are the classic trap for beginners. Consider an outer index $i$ running from $1$ to $n$ with an inner loop running $j$ from $i$ to $n$: the inner loop runs $n, n-1, \\ldots, 1$ times, and the total is the triangular number $n(n+1)/2 = \\Theta(n^2)$. Selection sort and bubble sort both hide this triangle, which is why they stay quadratic despite touching fewer pairs than a full $n \\times n$ square. Summing the inner counts with the arithmetic-series formula exposes the true order."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Loop rules and the triangular sum",
+        "tex": "$$\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2} = \\Theta(n^2),\\qquad O(n^k) \\times O(n^m) = O(n^{k+m})$$",
+        "note": "Sequential loops add their costs while nested loops multiply them, and the triangular sum shows why inner loops shrinking from $n$ to $1$ still cost $\\Theta(n^2)$."
+      },
+      "figure": { "caption": "Three loop patterns drawn as iteration grids: a single row of 8 cells for O(n), a full 8-by-8 square of 64 cells for O(n^2), and a shaded triangle of 36 cells for triangular loops." },
+      "example": {
+        "title": "Analyzing bubble sort comparisons",
+        "problem": "Bubble sort compares adjacent pairs with an outer pass $i$ from $1$ to $n-1$ and an inner scan of $n - i$ pairs. Count the total comparisons for $n = 50$.",
+        "steps": [
+          "Inner counts: $(n-1) + (n-2) + \\cdots + 1$, a triangular sum.",
+          "Closed form: $n(n-1)/2$ comparisons.",
+          "Substitute $n = 50$: $50 \\times 49 / 2 = 1\\,225$.",
+          "Since $n(n-1)/2 = \\Theta(n^2)$, bubble sort is quadratic."
+        ],
+        "result": "$1\\,225$ comparisons for $n = 50$, and $\\Theta(n^2)$ in general."
+      },
+      "checks": [
+        { "question": "A triple-nested loop runs $n$ times at each of 3 levels with $n = 20$. How many inner steps execute?", "answer": 8000, "placeholder": "Enter a number" },
+        { "question": "A loop halves its interval each round. What complexity class is that: linear, logarithmic, or quadratic?", "answer": ["logarithmic", "log"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: coefficients versus exponents",
+        "description": "Raise the quadratic and linear coefficients to see the parabola always win eventually.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Quadratic coefficient (a)", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Linear coefficient (b)", "min": 0, "max": 50, "step": 1, "value": 10, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Head-to-Head: Comparing Algorithms",
+      "paragraphs": [
+        "Asymptotics predict the eventual winner, but the <strong>crossover point</strong> says when the lead changes hands. Suppose insertion sort costs $2n^2$ microsecond-equivalents while mergesort costs $64n \\log_2 n$. At $n = 100$ the scores are $20\\,000$ versus about $42\\,500$, so insertion sort still leads; at $n = 10\\,000$ they are $2 \\times 10^8$ versus about $8.5 \\times 10^6$, and mergesort wins by more than twentyfold. Solving $2n^2 = 64n \\log_2 n$ puts the crossover at exactly $n = 256$, which is why libraries sort small runs with insertion sort inside mergesort.",
+        "Input size limits flip the ranking in practice. With only $n = 20$ items, even an $O(n!)$ brute force checking all $2.4 \\times 10^{18}$ permutations is hopeless, while $O(n^3)$ dynamic programming finishes instantly; with $n = 10^9$ streaming records, only $O(n)$ or $O(n \\log n)$ survive, and anything quadratic is dead on arrival. A useful rule of thumb is that a modern CPU performs roughly $10^8$ to $10^9$ simple operations per second, so $n^2 \\le 10^9$ caps quadratic algorithms near $n \\approx 30\\,000$ per second of budget.",
+        "Memory traffic and constant factors break ties that Big-O calls equal. Two $O(n \\log n)$ sorts can differ by a factor of three because one scans memory sequentially, riding the cache, while the other chases pointers across the heap. Similarly, hash tables promise $O(1)$ average lookup but hash each key and probe through collisions, so for tiny dictionaries a sorted array with $O(\\log n)$ binary search often wins. The complete comparison therefore runs in layers: Big-O first, then constants and cache behavior, then a benchmark on realistic data."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Crossover equation",
+        "tex": "$$c_1\\,n^2 = c_2\\,n\\log_2 n \\quad\\Longrightarrow\\quad n = \\frac{c_2}{c_1}\\,\\log_2 n$$",
+        "note": "The crossover size $n$ is where a quadratic algorithm costing $c_1 n^2$ ties a linearithmic one costing $c_2 n \\log_2 n$; above it the lower order always wins."
+      },
+      "figure": { "caption": "The crossover race: 2n^2 starts below 64n log2 n, ties it exactly at n = 256, then falls behind badly by n = 600, with the tie point marked." },
+      "example": {
+        "title": "Finding the crossover",
+        "problem": "Algorithm A costs $2n^2$ operations and algorithm B costs $64n\\log_2 n$. Verify the crossover at $n = 256$ and decide the winner at $n = 10\\,000$.",
+        "steps": [
+          "At $n = 256$: A costs $2 \\times 65\\,536 = 131\\,072$.",
+          "B costs $64 \\times 256 \\times 8 = 131\\,072$, since $\\log_2 256 = 8$: an exact tie.",
+          "At $n = 10\\,000$: A costs $2 \\times 10^8 = 200\\,000\\,000$.",
+          "B costs $64 \\times 10\\,000 \\times 13.29 \\approx 8.5 \\times 10^6$, over $23$ times fewer."
+        ],
+        "result": "Tie at $n = 256$; B wins decisively above it, costing about $8.5$ million versus $200$ million operations at $n = 10\\,000$."
+      },
+      "checks": [
+        { "question": "Algorithm A costs $n^2$ operations and B costs $100n$. At what $n$ do they tie?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "What is the input size where two cost curves trade the lead called?", "answer": ["crossover", "crossover point"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Tractability: The Exponential Wall",
+      "paragraphs": [
+        "Problems solvable in polynomial time, $O(n^k)$ for some fixed $k$, are called <strong>tractable</strong>: doubling the hardware roughly doubles the solvable size, so they stay friendly as computers improve. Sorting, shortest paths, and linear programming all live here. Problems with only exponential algorithms known, like trying all $2^n$ subsets or all $n!$ tours, are called <strong>intractable</strong> in practice: each extra item doubles the work, so no hardware upgrade ever catches up. This polynomial-versus-exponential line is the most important boundary in computer science.",
+        "The traveling salesperson problem shows the wall concretely. Checking every tour of $n$ cities costs $\\Theta(n!)$, and $20! \\approx 2.4 \\times 10^{18}$ tours at one billion tours per second need about $77$ years. Clever dynamic programming cuts this to $\\Theta(n^2 2^n)$, which solves $n = 25$ in seconds, but $n = 100$ still needs about $4 \\times 10^{17}$ years. Whether any polynomial algorithm exists for such problems is the $P$ versus $NP$ question, a Clay Millennium Prize problem worth one million dollars since 2000.",
+        "Hitting the wall does not end the story; it redirects it. <strong>Approximation algorithms</strong> trade optimality for speed, like a tour within $50$ percent of optimal in $O(n^2)$ time. <strong>Parameterized algorithms</strong> isolate the explosion in a small parameter, fast when that parameter stays tiny. <strong>Heuristics</strong> and local search solve million-city tours near-optimally without guarantees. And recognizing tractable structure, such as a graph that is secretly a tree, can collapse an exponential problem to linear time. Big-O tells you where the wall is so you can plan around it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Tractable versus intractable",
+        "tex": "$$\\text{tractable: } O(n^k)\\text{ for fixed } k,\\qquad \\text{intractable: } \\Omega(c^n)\\text{ for some } c > 1$$",
+        "note": "Polynomial growth stays feasible as $n$ grows, while exponential growth with any base $c > 1$ defeats every machine past modest sizes."
+      },
+      "figure": { "caption": "The exponential wall: time to check all 2^n subsets at one billion checks per second, from microseconds at n = 10 to millions of years at n = 80, against the nearly flat n^3 curve." },
+      "example": {
+        "title": "Subset search hits the wall",
+        "problem": "A brute-force search checks all $2^n$ subsets of $n$ numbers at $10^9$ checks per second. How long does $n = 50$ take, and what happens at $n = 60$?",
+        "steps": [
+          "Subsets at $n = 50$: $2^{50} \\approx 1.13 \\times 10^{15}$.",
+          "Time: $1.13 \\times 10^{15} / 10^9 \\approx 1.13 \\times 10^6$ seconds, about $13$ days.",
+          "At $n = 60$: $2^{60} \\approx 1.15 \\times 10^{18}$, taking $1.15 \\times 10^9$ seconds, about $36$ years.",
+          "Ten more items multiply the wait by $2^{10} = 1024$, from days to decades."
+        ],
+        "result": "About $13$ days at $n = 50$ and about $36$ years at $n = 60$: each item doubles the bill."
+      },
+      "checks": [
+        { "question": "A $2^n$ algorithm takes $1$ second at $n = 30$. About how many seconds does it take at $n = 40$?", "answer": 1024, "placeholder": "Enter a number" },
+        { "question": "Problems solvable in polynomial time are called what?", "answer": ["tractable"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: the doubling trap",
+        "description": "Raise the ratio r and term count n to watch geometric sums explode past every polynomial.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Terms (n)", "min": 2, "max": 30, "step": 1, "value": 10, "unit": "" },
+          { "key": "r", "label": "Ratio (r)", "min": 1, "max": 3, "step": 0.1, "value": 2, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "slug": "tides",
+  "title": "Tides: Moon, Sun and Shorelines",
+  "subtitle": "Predict high and low water from lunar and solar gravity, then follow tides from spring-neap cycles and roaring bores to tidal locking and clean coastal power.",
+  "heroLead": "The Rhythm of",
+  "overview": "The Moon and Sun stretch Earth's oceans into twin bulges that sweep around the planet each day. This lesson derives the tide-raising force, explains spring and neap tides, bores and tidal locking, and shows how engineers harvest predictable power from the rise and fall of the sea.",
+  "sim": {
+    "type": "orbit",
+    "title": "Tide Lab: the Moon's Orbit and the Ocean Bulges",
+    "description": "Change the Moon's distance, orbit shape, and Earth's mass to see how the tide-raising pull on the oceans responds.",
+    "config": { "mode": "orbit" },
+    "sliders": [
+      { "key": "altitude", "label": "Moon distance", "min": 200000, "max": 600000, "step": 5000, "value": 384400, "unit": "km" },
+      { "key": "eccentricity", "label": "Orbit eccentricity", "min": 0, "max": 0.3, "step": 0.005, "value": 0.055, "unit": "" },
+      { "key": "centralMass", "label": "Earth mass", "min": 0.5, "max": 2, "step": 0.05, "value": 1, "unit": "Earth masses" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Gravity Pulls Harder on the Near Side",
+      "paragraphs": [
+        "The Moon pulls on every part of Earth, but not equally. The ocean facing the Moon is about 6,371 km closer than Earth's center, so it feels a stronger pull, while the far-side ocean is farther and feels a weaker one. This difference across the planet, not the total pull, is what raises tides. Oceanographers call it the <strong>tide-raising force</strong>: the local imbalance between lunar gravity and the orbital motion Earth shares with the Moon.",
+        "Because gravity weakens with the square of distance, the pull changes fastest close to the Moon and the change itself sets the tide. Subtracting the pull at Earth's center from the pull at each ocean surface leaves a residual field that points toward the Moon on the near side and away from it on the far side. Water flows toward these two high spots, piling into a <strong>tidal bulge</strong> on each face while sea level dips in between. That is why most coasts see two high tides per day, not one.",
+        "The size of the imbalance follows from the gradient of $g = GM/d^2$, which steepens as $2GM/d^3$. Multiplying that gradient by Earth's radius gives the near-to-far difference of about $1.1 \\times 10^{-6}\\,\\text{m/s}^2$, roughly one ten-millionth of surface gravity. That sounds negligible, yet spread across whole ocean basins it can heap water half a metre high in the open sea and several metres at the coast. Tides are small forces with an enormous lever arm."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · tide-raising acceleration",
+        "tex": "$$\\Delta a \\approx \\frac{2GMR}{d^3}$$",
+        "note": "Here $G = 6.674 \\times 10^{-11}\\,\\text{N}\\cdot\\text{m}^2/\\text{kg}^2$ is the gravitational constant, $M$ the tide-raising mass, $R$ Earth's radius, and $d$ the center-to-center distance, with the approximation valid when $R \\ll d$."
+      },
+      "figure": {
+        "caption": "The Moon at 384,400 km pulls the near ocean harder and the far ocean weaker than Earth's center, and the residual stretch of 1.1e-6 m/s^2 piles the sea into two opposite bulges with low water between."
+      },
+      "example": {
+        "title": "Tide-raising pull across Earth",
+        "problem": "The Moon ($M = 7.35 \\times 10^{22}\\,\\text{kg}$) orbits $d = 3.844 \\times 10^8\\,\\text{m}$ from Earth's center, and Earth has radius $R = 6.371 \\times 10^6\\,\\text{m}$. Estimate the tide-raising acceleration between the two ocean faces.",
+        "steps": [
+          "Cube the distance: $d^3 = (3.844 \\times 10^8)^3 = 5.68 \\times 10^{25}\\,\\text{m}^3$.",
+          "Form the gradient: $2GM/d^3 = 2(6.674 \\times 10^{-11})(7.35 \\times 10^{22})/(5.68 \\times 10^{25}) = 1.73 \\times 10^{-13}\\,\\text{s}^{-2}$.",
+          "Multiply by Earth's radius: $\\Delta a = (1.73 \\times 10^{-13})(6.371 \\times 10^6) = 1.10 \\times 10^{-6}\\,\\text{m/s}^2$."
+        ],
+        "result": "$\\Delta a \\approx 1.1 \\times 10^{-6}\\,\\text{m/s}^2$, about $10^{-7}\\,g$."
+      },
+      "checks": [
+        { "question": "At perigee the Moon is $3.63 \\times 10^8\\,\\text{m}$ away. By what factor does the tide-raising force grow relative to the mean distance $3.844 \\times 10^8\\,\\text{m}$? (Hint: it scales as $1/d^3$.)", "answer": 1.19, "placeholder": "Enter a number" },
+        { "question": "How many tidal bulges does the Moon raise on opposite faces of Earth?", "answer": ["two", "2"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Moon Wins, the Sun Helps",
+      "paragraphs": [
+        "The Sun also raises tides, and comparing the two bodies is a classic trap. The Sun's total gravitational pull on Earth is about 180 times the Moon's, yet its tide is less than half as strong. The tide depends on the difference of pull across Earth, which scales as $M/d^3$, not on the pull $M/d^2$ itself. Because the Sun is 390 times farther away, cubing the distance wipes out nearly all of its 27-million-fold mass advantage.",
+        "Working the ratio $(M_m/d_m^3)/(M_s/d_s^3)$ gives about 2.2 in the Moon's favour: lunar tides are a little more than twice solar tides. In the open ocean the equilibrium lunar tide is roughly 0.36 m high and the solar tide about 0.16 m, so the Sun modulates the Moon's signal by nearly fifty percent either way. No other planet matters: Venus at closest approach raises a tide ten thousand times smaller than the Moon's, far below detection.",
+        "The two tide waves have different periods, so they drift in and out of step over the month. When their bulges align they add, and when they sit at right angles they partly cancel, which is the engine behind the spring-neap cycle of the next chapter. Tide tables therefore blend at least two sine waves, and professional forecasts combine dozens of <strong>tidal constituents</strong> named M2, S2, K1, and O1. The M2 lunar constituent alone sets most of the timing of high water."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · lunar-to-solar tide ratio",
+        "tex": "$$\\frac{\\Delta a_{Moon}}{\\Delta a_{Sun}} = \\frac{M_m/d_m^3}{M_s/d_s^3} \\approx 2.2$$",
+        "note": "Lunar mass $M_m = 7.35 \\times 10^{22}\\,\\text{kg}$ at $d_m = 3.844 \\times 10^8\\,\\text{m}$ beats solar mass $M_s = 1.99 \\times 10^{30}\\,\\text{kg}$ at $d_s = 1.496 \\times 10^{11}\\,\\text{m}$ because distance is cubed."
+      },
+      "figure": {
+        "caption": "Side-by-side bars show the Moon's tide-raising strength M/d^3 is 2.2 times the Sun's, giving equilibrium amplitudes of 0.36 m and 0.16 m, while Venus and Jupiter are thousands of times smaller."
+      },
+      "example": {
+        "title": "Moon versus Sun, by the numbers",
+        "problem": "Use $M_m = 7.35 \\times 10^{22}\\,\\text{kg}$, $d_m = 3.844 \\times 10^8\\,\\text{m}$, $M_s = 1.99 \\times 10^{30}\\,\\text{kg}$, and $d_s = 1.496 \\times 10^{11}\\,\\text{m}$ to compare the lunar and solar tide-raising strengths.",
+        "steps": [
+          "Lunar term: $M_m/d_m^3 = 7.35 \\times 10^{22}/5.68 \\times 10^{25} = 1.29 \\times 10^{-3}\\,\\text{kg/m}^3$.",
+          "Solar term: $M_s/d_s^3 = 1.99 \\times 10^{30}/3.348 \\times 10^{33} = 5.94 \\times 10^{-4}\\,\\text{kg/m}^3$.",
+          "Divide: $1.29 \\times 10^{-3}/5.94 \\times 10^{-4} = 2.17$."
+        ],
+        "result": "The Moon raises tides about $2.2$ times stronger than the Sun."
+      },
+      "checks": [
+        { "question": "If the Moon were moved twice as far away, by what factor would its tide-raising strength fall?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "Which body raises the larger ocean tide on Earth?", "answer": ["moon", "the moon", "luna"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini: lunar and solar tides beat together",
+        "description": "Shift the solar period and amplitude to watch the spring-neap modulation of the combined tide grow and shrink.",
+        "config": { "mode": "beat" },
+        "sliders": [
+          { "key": "frequency", "label": "Solar period", "min": 0.5, "max": 2, "step": 0.05, "value": 1, "unit": "Hz" },
+          { "key": "amplitude", "label": "Solar amplitude", "min": 0, "max": 1, "step": 0.05, "value": 0.45, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Springs and Neaps: the Fortnightly Cycle",
+      "paragraphs": [
+        "Twice each lunar month the Sun, Earth, and Moon fall into line, at new moon and at full moon. Their tidal bulges then point the same way and add crest on crest, producing the largest ranges of the month: <strong>spring tides</strong>, where spring means welling up, not the season. A week later the Moon is at first or last quarter, the solar bulges lie at right angles to the lunar ones, and the two systems partly cancel into the smallest ranges, called <strong>neap tides</strong>.",
+        "The cycle from one spring tide to the next spans half a synodic month, about 14.8 days, because the Moon must lap the Sun-Earth line twice per orbit. With equilibrium amplitudes of 0.36 m for the Moon and 0.16 m for the Sun, the spring range reaches $2(0.36 + 0.16) = 1.04\\,\\text{m}$ while the neap range shrinks to $2(0.36 - 0.16) = 0.40\\,\\text{m}$. Real coasts multiply both numbers by local amplification, yet the spring-to-neap ratio near 2.6 survives almost everywhere.",
+        "Spring tides arrive a day or two after the astronomical alignment because water needs time to respond, a lag sailors call the <strong>age of the tide</strong>. The year's highest tides, the perigean springs or king tides, occur when a spring tide coincides with the Moon at perigee, adding up to twenty percent extra height. Coastal flood warnings therefore track the lunar calendar as closely as the weather: a storm surge landing on a king tide can overtop defences that would otherwise hold."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · spring and neap ranges",
+        "tex": "$$R_{spring} = 2(h_m + h_s), \\qquad R_{neap} = 2(h_m - h_s)$$",
+        "note": "With lunar amplitude $h_m = 0.36\\,\\text{m}$ and solar amplitude $h_s = 0.16\\,\\text{m}$, the equilibrium spring range is $1.04\\,\\text{m}$ and the neap range is $0.40\\,\\text{m}$."
+      },
+      "figure": {
+        "caption": "At new and full moon the solar and lunar bulges align into 1.04 m spring tides, while at the quarters they cross into 0.40 m neap tides, cycling every 14.8 days."
+      },
+      "example": {
+        "title": "Spring and neap range at one harbour",
+        "problem": "A harbour amplifies equilibrium tides by a factor of 6. Using $h_m = 0.36\\,\\text{m}$ and $h_s = 0.16\\,\\text{m}$, find its spring and neap tidal ranges.",
+        "steps": [
+          "Spring equilibrium range: $R = 2(0.36 + 0.16) = 1.04\\,\\text{m}$.",
+          "Neap equilibrium range: $R = 2(0.36 - 0.16) = 0.40\\,\\text{m}$.",
+          "Multiply by 6: spring $6.24\\,\\text{m}$ and neap $2.40\\,\\text{m}$."
+        ],
+        "result": "Spring range $\\approx 6.2\\,\\text{m}$ and neap range $\\approx 2.4\\,\\text{m}$, a ratio near 2.6."
+      },
+      "checks": [
+        { "question": "How many days pass between consecutive spring tides?", "answer": 14.8, "placeholder": "Enter a number" },
+        { "question": "What is the name for the smallest-range tides at the Moon's quarters?", "answer": ["neap", "neap tides"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "A Day of Two High Waters",
+      "paragraphs": [
+        "Earth spins inside the twin bulges, so a fixed harbour rotates through two crests and two troughs per lunar day. The lunar day lasts 24 h 50 min, fifty minutes longer than a solar day, because the Moon advances about thirteen degrees along its orbit while Earth turns. Successive high waters therefore arrive about 12 h 25 min apart, and tomorrow's high tide falls roughly fifty minutes later than today's.",
+        "Most Atlantic and Indian Ocean coasts show this <strong>semidiurnal</strong> pattern of two nearly equal tides a day. Parts of the Gulf of Mexico and Southeast Asia instead see one high and one low per day, a <strong>diurnal</strong> tide, while the US Pacific coast mixes both into an uneven <strong>mixed</strong> tide with consecutive highs of different heights. The pattern at any port follows from how the M2, S2, K1, and O1 constituents interfere inside its ocean basin.",
+        "The bulges cannot simply circle the globe because continents block the way. Instead each ocean basin sloshes around central no-tide points called <strong>amphidromic points</strong>, with the high-water crest sweeping around them like a clock hand once per tidal cycle. Cotidal charts join places that share the same high-water time, and their lines crowd together where the tide races through narrow seas. Reading such a chart explains why high water at Dover precedes high water at London by several hours."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · the lunar day",
+        "tex": "$$T_{lunar} = \\frac{24\\,\\text{h}}{1 - 1/29.53} \\approx 24.84\\,\\text{h}$$",
+        "note": "Earth must turn an extra $360/29.53 \\approx 12.2$ degrees to catch the Moon after one synodic month of $29.53$ days, stretching the tidal day to $24$ h $50$ min, so highs repeat every $12.42$ h."
+      },
+      "figure": {
+        "caption": "A 48-hour tide curve shows semidiurnal highs spaced 12 h 25 min apart with each day's high arriving 50 min later, beside diurnal and mixed patterns for contrast."
+      },
+      "example": {
+        "title": "Predicting the next high waters",
+        "problem": "High water at a semidiurnal port occurs at 06:00 on Monday. The mean high-water interval is $12.42\\,\\text{h}$. When are the next two high waters?",
+        "steps": [
+          "Add one interval: $6.00 + 12.42 = 18.42\\,\\text{h}$, which is 18:25 on Monday.",
+          "Add a second interval: $18.42 + 12.42 = 30.84\\,\\text{h}$.",
+          "Subtract 24 h: $30.84 - 24 = 6.84\\,\\text{h}$, which is 06:50 on Tuesday."
+        ],
+        "result": "High waters at 18:25 Monday and 06:50 Tuesday, about 50 min later each day."
+      },
+      "checks": [
+        { "question": "A semidiurnal port records consecutive high waters 12.42 h apart. How many high waters occur in 4 lunar days (99.36 h)?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "What is the two-high-tides-per-day pattern called?", "answer": ["semidiurnal"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini: fit the tide curve",
+        "description": "Adjust amplitude and phase to fit the modelled 12.42-hour sine curve to the harbour gauge readings.",
+        "config": { "mode": "sin" },
+        "sliders": [
+          { "key": "a", "label": "Tidal amplitude", "min": 0, "max": 3, "step": 0.1, "value": 1.5, "unit": "m" },
+          { "key": "b", "label": "Phase shift", "min": 0, "max": 6.28, "step": 0.1, "value": 0, "unit": "rad" }
+        ]
+      }
+    },
+    {
+      "title": "Bores, Fundy, and Extreme Tides",
+      "paragraphs": [
+        "Where an incoming tide is funneled into a narrowing, shallowing estuary, its leading edge can steepen into a wall of water called a <strong>tidal bore</strong>. The Qiantang River in China carries the world's most famous bore, a crest up to 9 m tall racing upstream near 40 km/h during autumn spring tides, while the Severn bore in England draws surfers onto a 2 m wave. Bores travel because shallow water slows the trough behind the crest, letting the front pile up.",
+        "A bore is a shallow-water wave, and its speed depends only on depth: $c = \\sqrt{gh}$. In 5 m of estuary water the crest advances near 7 m/s, fast enough to outrun a swimmer but slow enough to surf. The same rule governs the tide itself as it crosses shallow continental shelves, which is why tides arrive hours later at the head of a gulf than at its mouth. Funneling then trades width for height, multiplying a modest ocean tide into a spectacular estuary range.",
+        "The Bay of Fundy in Canada holds the world record range of 16.3 m, measured at Burntcoat Head, because the bay's natural sloshing period of about 13 h sits close to the 12.42 h tidal forcing. This near-<strong>resonance</strong> pumps each tide higher, like pushing a swing at its own rhythm. Similar resonance lifts ranges past 10 m at Mont-Saint-Michel, in the Severn Estuary, and along Patagonia, turning gentle ocean swells into twice-daily floods that reshape ecosystems."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · shallow-water wave speed",
+        "tex": "$$c = \\sqrt{gh}$$",
+        "note": "A bore or tide in water of depth $h$ advances at $c = \\sqrt{gh}$ with $g = 9.81\\,\\text{m/s}^2$, so shallower water means a slower, steeper wave."
+      },
+      "figure": {
+        "caption": "A funnel estuary cross-section shows a bore front advancing at c = sqrt(gh) with depths and speeds marked, beside a bar chart led by Fundy's 16.3 m record range."
+      },
+      "example": {
+        "title": "How fast does the Severn bore run",
+        "problem": "The Severn bore travels up an estuary of mean depth $h = 5.0\\,\\text{m}$. Estimate its speed in m/s and in km/h.",
+        "steps": [
+          "Apply $c = \\sqrt{gh} = \\sqrt{9.81 \\times 5.0} = \\sqrt{49.05}$.",
+          "Take the root: $c \\approx 7.00\\,\\text{m/s}$.",
+          "Convert: $7.00 \\times 3.6 = 25.2\\,\\text{km/h}$."
+        ],
+        "result": "$c \\approx 7.0\\,\\text{m/s} \\approx 25\\,\\text{km/h}$, matching observed bore speeds."
+      },
+      "checks": [
+        { "question": "A bore crosses a 2.0 m deep flat. What is its shallow-water wave speed in m/s?", "answer": 4.43, "placeholder": "Enter a number" },
+        { "question": "What is the name of the upstream-travelling tidal wave in an estuary?", "answer": ["bore", "tidal bore"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Tides Are Slowing Earth Down",
+      "paragraphs": [
+        "Tides do not just move water; friction between the moving water and the seabed steals energy from Earth's spin. Shallow seas such as the Bering Sea and the European shelf dissipate about 3.7 TW of tidal power, more than humanity's total electricity use. Because the tidal bulge is dragged slightly ahead of the Moon by Earth's faster rotation, the Moon's gravity tugs back on the bulge, and that steady torque brakes the planet like a soft brake pad.",
+        "The slowdown is tiny but measurable: the day lengthens by about 2.3 milliseconds per century, a rate confirmed by ancient eclipse records from Babylon and China. Laser ranging to reflectors left by the Apollo astronauts shows the matching effect on the Moon, which recedes from Earth at 3.8 cm per year. The Moon was much closer in the distant past, when tides were stronger, days were shorter, and a year held more than four hundred sunrises.",
+        "Both changes are one story told by <strong>angular momentum</strong>: what Earth's spin loses, the Moon's orbit gains. As the Moon gains orbital angular momentum it climbs to a higher, slower orbit, exactly as a satellite given extra energy spirals outward. Growth rings in 400-million-year-old corals confirm the picture, recording years of about 410 days when Earth spun faster. Tidal friction is therefore a clock, a brake, and a fossil record in one."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · angular-momentum exchange",
+        "tex": "$$L_{spin} + L_{orbit} = I\\omega + m\\sqrt{GMr} = \\text{constant}$$",
+        "note": "Earth's spin term $I\\omega$ shrinks as the day lengthens while the Moon's orbital term $m\\sqrt{GMr}$ grows as its distance $r$ increases, keeping total $L$ fixed."
+      },
+      "figure": {
+        "caption": "Friction drags the tidal bulge ahead of the Moon, whose pull-back torque brakes Earth's spin (plus 2.3 ms per century) and pushes the Moon out 3.8 cm per year."
+      },
+      "example": {
+        "title": "How far the Moon has drifted",
+        "problem": "The Moon recedes at $3.8\\,\\text{cm/yr}$. How far has it moved in the $100\\,\\text{million years}$ since the mid-Cretaceous, and how does that compare with its $384{,}400\\,\\text{km}$ distance?",
+        "steps": [
+          "Convert the rate: $3.8\\,\\text{cm/yr} = 3.8 \\times 10^{-5}\\,\\text{km/yr}$.",
+          "Multiply by time: $3.8 \\times 10^{-5} \\times 10^8 = 3{,}800\\,\\text{km}$.",
+          "Compare: $3{,}800/384{,}400 \\approx 0.0099$, about one percent."
+        ],
+        "result": "About $3{,}800\\,\\text{km}$, roughly $1\\%$ of the Earth-Moon distance."
+      },
+      "checks": [
+        { "question": "At 3.8 cm/yr, how many centimetres does the Moon recede in 50 years?", "answer": 190, "placeholder": "Enter a number" },
+        { "question": "What quantity is transferred from Earth's spin to the Moon's orbit?", "answer": ["angular momentum"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini: tidal torque brakes the planet",
+        "description": "Increase the tidal torque on the offset bulge and watch Earth's spin slow as the Moon's orbit gains the motion.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "torque", "label": "Tidal torque", "min": 0, "max": 10, "step": 0.1, "value": 2, "unit": "N m" },
+          { "key": "inertia", "label": "Earth inertia", "min": 0.5, "max": 5, "step": 0.1, "value": 1, "unit": "kg m2" }
+        ]
+      }
+    },
+    {
+      "title": "Locked Worlds: the End State of Tides",
+      "paragraphs": [
+        "The Moon already shows where tidal friction ends: it always keeps the same face toward Earth. Long ago the Moon spun faster, but Earth's tides flexed its rocky body until the spin slowed to match the orbital period of 27.3 days, a state called <strong>synchronous rotation</strong> or tidal locking. The Moon still rocks gently side to side, a wobble called libration that lets patient observers peek around 59 percent of its surface over time.",
+        "Locking is mutual whenever both bodies raise strong tides on each other. Pluto and its giant moon Charon are locked face to face, each showing the same hemisphere to its partner forever, and many close binary stars share the embrace. Mercury settled into a stranger rhythm: its spin and orbit lock in a 3:2 resonance, turning three times for every two trips around the Sun because its eccentric orbit makes exact synchrony unstable.",
+        "Earth itself is slowly being locked to the Moon: in about 50 billion years our day would stretch to 47 current days and match the lengthened lunar month. The Sun will die long before that appointment arrives, so the locking will never complete. Around other stars, though, the story is urgent: rocky planets in close habitable zones are expected to be tidally locked, with one hemisphere in permanent daylight and the other in endless night."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · synchronous rotation",
+        "tex": "$$T_{spin} = T_{orbit}, \\qquad \\omega = n = \\frac{2\\pi}{T}$$",
+        "note": "A locked body spins once per orbit ($T_{spin} = T_{orbit}$), so its spin rate $\\omega$ equals its mean orbital motion $n$; Mercury instead holds $T_{orbit}/T_{spin} = 3/2$."
+      },
+      "figure": {
+        "caption": "The Moon spins once per 27.3-day orbit so the same face points at Earth, beside face-to-face Pluto-Charon and Mercury's 3:2 spin-orbit resonance for contrast."
+      },
+      "example": {
+        "title": "Mercury's strange day",
+        "problem": "Mercury orbits the Sun in $87.97\\,\\text{days}$ and holds a 3:2 spin-orbit resonance. What is its rotation period in days?",
+        "steps": [
+          "Resonance means 3 spins per 2 orbits, so $T_{spin} = (2/3)\\,T_{orbit}$.",
+          "Substitute: $T_{spin} = (2/3) \\times 87.97 = 58.65\\,\\text{days}$.",
+          "Cross-check: $3 \\times 58.65 = 175.9$ and $2 \\times 87.97 = 175.9$ days match."
+        ],
+        "result": "$T_{spin} \\approx 58.6\\,\\text{days}$, confirmed by radar timing."
+      },
+      "checks": [
+        { "question": "A tidally locked moon orbits its planet in 16 days. What is its spin period in days?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "What is the state called when a moon always shows the same face to its planet?", "answer": ["tidal locking", "synchronous rotation", "locked"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Power from the Turning Tide",
+      "paragraphs": [
+        "Tides are the most predictable energy source on Earth: the Moon's schedule never slips, unlike wind or sunshine. Engineers harvest them two ways. A tidal <strong>barrage</strong> dams an estuary, traps the high tide behind gates, then releases it through turbines at low water, while underwater <strong>tidal-stream</strong> turbines work like wind turbines bolted to the seabed in fast tidal races. Both designs turn the gravitational clockwork of chapters past into electricity.",
+        "The energy in one trapped tide follows from lifting a basin of area $A$ through range $R$: $E = \\frac{1}{2}\\rho g A R^2$. France's La Rance barrage, running since 1966 with a $22.5\\,\\text{km}^2$ basin and tides near 8 m, stores about 7 terajoules per tide and delivers up to 240 MW. South Korea's Sihwa plant, the world's largest at 254 MW, tops that output using a seawall first built for land reclamation. Dividing the stored energy by the 6.2-hour generating window sets the average power.",
+        "Tidal power is clean and certain but geographically picky: only estuaries with ranges above about 5 m pay for a barrage, and only a handful of sites worldwide qualify. Barrages also reshape mudflats and nursery grounds, so newer projects favour arrays of seabed turbines that leave the estuary open. The lesson's arc closes neatly: the same $M/d^3$ force that heaps water half a metre high in mid-ocean can light a city where geography concentrates it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · energy per trapped tide",
+        "tex": "$$E = \\tfrac{1}{2}\\rho g A R^2, \\qquad P = E/T$$",
+        "note": "One tide stores $E$ from basin area $A$, range $R$, seawater $\\rho = 1025\\,\\text{kg/m}^3$ and $g = 9.81\\,\\text{m/s}^2$; average power $P$ divides by the generating window $T \\approx 6.2\\,\\text{h}$."
+      },
+      "figure": {
+        "caption": "A barrage traps the 8 m tide over a 22.5 km2 basin, storing 7.2 TJ released through turbines at low water for up to 240 MW, beside a seabed stream-turbine array."
+      },
+      "example": {
+        "title": "Energy behind the La Rance barrage",
+        "problem": "La Rance traps $A = 22.5\\,\\text{km}^2$ with a range of $R = 8.0\\,\\text{m}$. Using $\\rho = 1025\\,\\text{kg/m}^3$, find the stored energy per tide and the average power over a $6.2\\,\\text{h}$ ebb.",
+        "steps": [
+          "Convert area: $A = 22.5 \\times 10^6 = 2.25 \\times 10^7\\,\\text{m}^2$.",
+          "Store: $E = 0.5 \\times 1025 \\times 9.81 \\times 2.25 \\times 10^7 \\times 64 = 7.24 \\times 10^{12}\\,\\text{J}$.",
+          "Window: $T = 6.2 \\times 3600 = 22{,}320\\,\\text{s}$; $P = 7.24 \\times 10^{12}/22{,}320 = 3.24 \\times 10^8\\,\\text{W}$."
+        ],
+        "result": "$E \\approx 7.2\\,\\text{TJ}$ per tide, or $P \\approx 320\\,\\text{MW}$ before turbine and timing losses (rated 240 MW)."
+      },
+      "checks": [
+        { "question": "A lagoon of area 10 km2 traps a 6 m tide. What energy does it store per tide in TJ? (Use rho = 1025 kg/m3, g = 9.81 m/s2.)", "answer": 1.81, "placeholder": "Enter a number" },
+        { "question": "What structure dams an estuary to trap the high tide for power?", "answer": ["barrage", "tidal barrage"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "energy",
+        "title": "Mini: size a tidal lagoon",
+        "description": "Grow the trapped water mass and tidal range to see the stored energy and average power climb.",
+        "config": { "mode": "power" },
+        "sliders": [
+          { "key": "mass", "label": "Trapped water", "min": 1, "max": 100, "step": 1, "value": 20, "unit": "Mt" },
+          { "key": "height", "label": "Tidal range", "min": 1, "max": 16, "step": 0.5, "value": 8, "unit": "m" }
+        ]
+      }
+    }
+  ]
+}

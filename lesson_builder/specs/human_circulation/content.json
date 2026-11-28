@@ -1,0 +1,284 @@
+{
+  "slug": "human_circulation",
+  "title": "Human Circulation & the Heart",
+  "subtitle": "Master the heart, vessels, and blood: trace every beat from pacemaker to pulse, compute pressures and flows, and predict how the body meets the demands of exercise.",
+  "heroLead": "The Pulse of",
+  "overview": "How does a fist-sized pump move five liters of blood through sixty thousand miles of vessels? This lesson tours heart anatomy, the cardiac cycle, ECG conduction, vessel design, blood pressure control, capillary exchange, blood cells and clotting, and the circulation of athletes at full effort.",
+  "sim": {
+    "type": "fluid",
+    "title": "Circulation Lab: Flow, Narrowing, and Pressure",
+    "description": "Change the flow speed, the vessel narrowing, and the blood density to see how velocity and pressure respond inside a vessel.",
+    "config": { "mode": "pipe" },
+    "sliders": [
+      { "key": "speed", "label": "Blood velocity", "min": 5, "max": 100, "step": 1, "value": 20, "unit": "cm/s" },
+      { "key": "areaRatio", "label": "Vessel openness", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "fraction" },
+      { "key": "density", "label": "Blood density", "min": 1000, "max": 1120, "step": 5, "value": 1060, "unit": "kg/m^3" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Heart as a Double Pump",
+      "paragraphs": [
+        "Your heart is actually two pumps fused into one muscular organ about the size of your fist. The right side collects oxygen-poor blood from the body and drives it through the lungs, while the left side collects oxygen-rich blood from the lungs and drives it through the rest of the body. These two circuits, pulmonary and systemic, run in series, so every drop of blood visits the lungs before touring the body again.",
+        "Each side has an upper receiving chamber, an <strong>atrium</strong>, and a lower pumping chamber, a <strong>ventricle</strong>. One-way <strong>valves</strong> keep flow moving forward: the tricuspid and mitral valves guard the entrances to the ventricles, while the pulmonary and aortic valves guard their exits. The muscular wall of the left ventricle is two to three times thicker than the right, because the systemic circuit resists flow far more strongly than the short pulmonary loop.",
+        "Follow one red blood cell: vena cava, right atrium, right ventricle, pulmonary artery, lungs, pulmonary veins, left atrium, left ventricle, aorta, body, and back again. The heart muscle itself is fed by the <strong>coronary arteries</strong>, the first branches off the aorta, and a blockage there causes a heart attack. At rest the whole five-liter blood volume completes this grand tour roughly once per minute, and faster during exercise."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - cardiac output",
+        "tex": "$$CO = HR \\times SV$$",
+        "note": "$CO$ is cardiac output in liters per minute, $HR$ is heart rate in beats per minute, and $SV$ is stroke volume in liters per beat, at rest about $5\\,\\text{L/min}$."
+      },
+      "figure": { "caption": "Four-chamber heart with the path of blood: vena cava to right heart, pulmonary loop to the lungs, left heart to the aorta, and coronary arteries feeding the muscle." },
+      "example": {
+        "title": "Resting cardiac output",
+        "problem": "A resting adult has a heart rate of $70\\,\\text{bpm}$ and ejects $70\\,\\text{mL}$ per beat. What is the cardiac output, and how long does one full circulation of $5\\,\\text{L}$ of blood take?",
+        "steps": [
+          "Convert stroke volume: $SV = 70\\,\\text{mL} = 0.070\\,\\text{L}$ per beat.",
+          "Cardiac output: $CO = HR \\times SV = 70 \\times 0.070 = 4.9\\,\\text{L/min}$.",
+          "Circuit time: $t = 5 / 4.9 = 1.02\\,\\text{min}$, about $61\\,\\text{s}$ per full tour."
+        ],
+        "result": "$CO = 4.9\\,\\text{L/min}$, so the blood completes one circuit in about $61\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "An athlete at rest has HR 50 bpm and SV 100 mL. What is cardiac output in L/min?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Which ventricle has the thicker muscular wall?", "answer": ["left", "left ventricle"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Cardiac Cycle",
+      "paragraphs": [
+        "One heartbeat is a choreographed sequence called the <strong>cardiac cycle</strong>, lasting about $0.8\\,\\text{s}$ at $75\\,\\text{bpm}$. It begins with ventricular systole: the ventricles contract, pressure rises, the atrioventricular valves slam shut, and blood is ejected into the aorta and pulmonary trunk. Then comes diastole: the ventricles relax, the semilunar valves close, and the chambers refill for the next beat.",
+        "Pressure is the director of this play, because valves open and close in response to pressure differences alone. When ventricular pressure exceeds atrial pressure, the AV valves shut and produce the first heart sound, the lub; when arterial pressure exceeds ventricular pressure, the semilunar valves shut and produce the second sound, the dub. Doctors listen for extra whooshes called <strong>murmurs</strong>, which signal turbulent flow through narrowed or leaky valves.",
+        "Volumes tell the same story in milliliters. The ventricle holds about $120\\,\\text{mL}$ just before contraction, the end-diastolic volume, and ejects about $70\\,\\text{mL}$, the <strong>stroke volume</strong>, leaving $50\\,\\text{mL}$ behind. Atrial contraction, the atrial kick, tops up filling by twenty to thirty percent. As heart rate rises, diastole shortens far more than systole, which ultimately limits how much filling and output can grow."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - ejection fraction",
+        "tex": "$$EF = \\frac{SV}{EDV}$$",
+        "note": "$EF$ is the ejection fraction (normal $0.55$ to $0.70$), $SV$ is stroke volume, and $EDV$ is end-diastolic volume, with $SV = EDV - ESV$."
+      },
+      "figure": { "caption": "One 0.8 s cardiac cycle at 75 bpm: ventricular pressure rises in systole, falls in diastole, while volume drops during ejection and refills during filling." },
+      "example": {
+        "title": "Ejection fraction from volumes",
+        "problem": "An echocardiogram reports $EDV = 130\\,\\text{mL}$ and $ESV = 60\\,\\text{mL}$. Find the stroke volume and the ejection fraction.",
+        "steps": [
+          "Stroke volume: $SV = EDV - ESV = 130 - 60 = 70\\,\\text{mL}$.",
+          "Ejection fraction: $EF = SV / EDV = 70 / 130 = 0.538$.",
+          "As a percent this is $53.8\\%$, just below the normal $55\\%$ to $70\\%$ range."
+        ],
+        "result": "$SV = 70\\,\\text{mL}$ and $EF = 0.54$, about $54\\%$."
+      },
+      "checks": [
+        { "question": "A ventricle has EDV 140 mL and ESV 70 mL. What is the ejection fraction as a decimal?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "The first heart sound (lub) is the closure of which valves?", "answer": ["atrioventricular", "av"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: stenosis speeds the stream",
+        "description": "Narrow the vessel and raise the flow speed to see velocity climb where the channel tightens, as blood does through a stiff valve.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "areaRatio", "label": "Valve openness", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "fraction" },
+          { "key": "speed", "label": "Flow speed", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "m/s" }
+        ]
+      }
+    },
+    {
+      "title": "Electrical Conduction and the ECG",
+      "paragraphs": [
+        "Each beat is triggered by electricity, not by nerves from the brain. The <strong>sinoatrial node</strong> in the right atrium fires spontaneously about one hundred times per minute, and the vagus nerve slows this intrinsic rhythm to the resting rate near seventy. The signal spreads across both atria, then pauses at the <strong>atrioventricular node</strong> for about a tenth of a second so the ventricles can finish filling.",
+        "From the AV node the impulse races down the bundle of His and the <strong>Purkinje fibers</strong>, reaching the ventricular apex first so contraction squeezes blood upward toward the exits. This wave of depolarization is recorded by the <strong>electrocardiogram</strong>: the P wave marks atrial depolarization, the sharp QRS complex marks ventricular depolarization, and the T wave marks ventricular repolarization. Willem Einthoven won the 1924 Nobel Prize for inventing this string-galvanometer record.",
+        "When conduction fails, rhythm fails with it. A resting rate below $60\\,\\text{bpm}$ is <strong>bradycardia</strong> and above $100\\,\\text{bpm}$ is tachycardia, while chaotic quivering called fibrillation pumps no blood at all. A damaged AV node blocks atrial signals from reaching the ventricles, a condition fixed with an artificial pacemaker. A defibrillator works by shocking the whole heart at once, letting the SA node restart an orderly rhythm."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - heart rate from ECG",
+        "tex": "$$HR = \\frac{60}{RR}$$",
+        "note": "$HR$ is heart rate in beats per minute and $RR$ is the time in seconds between successive R peaks of the QRS complex."
+      },
+      "figure": { "caption": "A normal ECG beat with labelled P wave, QRS complex, and T wave, plus the SA node, AV node delay, and Purkinje path of the triggering impulse." },
+      "example": {
+        "title": "Reading heart rate from an ECG",
+        "problem": "On a resting ECG strip, successive R peaks are $0.75\\,\\text{s}$ apart. What is the heart rate, and is it normal?",
+        "steps": [
+          "Identify the RR interval between two adjacent tall R peaks: $RR = 0.75\\,\\text{s}$.",
+          "Apply the rate formula: $HR = 60 / RR = 60 / 0.75 = 80\\,\\text{bpm}$.",
+          "Compare with the normal resting range of $60$ to $100\\,\\text{bpm}$: the rhythm is normal."
+        ],
+        "result": "$HR = 80\\,\\text{bpm}$, a normal resting rate."
+      },
+      "checks": [
+        { "question": "An ECG shows an RR interval of 1.2 s. What is the heart rate in bpm?", "answer": 50, "placeholder": "Enter a number" },
+        { "question": "What is the heart's natural pacemaker called?", "answer": ["sa node", "sinoatrial", "sinoatrial node"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Blood Vessels: Arteries to Veins",
+      "paragraphs": [
+        "Arteries, capillaries, and veins share a three-layer blueprint of <strong>tunics</strong>: a smooth inner intima, a middle media of smooth muscle and elastin, and a tough outer externa. Large arteries stretch with each pulse and recoil between beats, smoothing flow; muscular arterioles act as adjustable taps. Capillaries drop the media and externa entirely, leaving a single endothelial cell layer barely one micron thick for exchange.",
+        "Branching changes total cross-sectional area dramatically: the aorta offers about $4\\,\\text{cm}^2$, while the billions of capillaries together offer roughly $4000\\,\\text{cm}^2$. Because flow rate equals area times velocity, blood slows from about $20\\,\\text{cm/s}$ in the aorta to barely $0.03\\,\\text{cm/s}$ in the capillaries. That thousand-fold slowdown buys transit time of one to two seconds, exactly what diffusion needs to deliver oxygen and collect carbon dioxide.",
+        "The <strong>arterioles</strong> are the main resistance vessels: tiny changes in their radius redirect blood between organs and set overall pressure. Veins, with thin walls and one-way valves, work as capacitance vessels that hold about sixty percent of the blood volume and return it with help from skeletal-muscle squeezes. When vessel walls fail, disease follows: atherosclerotic plaques narrow arteries, and weak venous valves let blood pool into varicose veins."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Poiseuille flow",
+        "tex": "$$Q = \\frac{\\pi r^4 \\Delta P}{8 \\eta L}$$",
+        "note": "$Q$ is volume flow rate, $r$ is vessel radius, $\\Delta P$ is the pressure drop, $\\eta$ is blood viscosity, and $L$ is vessel length, for steady laminar flow."
+      },
+      "figure": { "caption": "Cross-sections of an artery, arteriole, capillary, and vein showing wall thickness, relative radius, and total cross-sectional area from 4 to 4000 cm2." },
+      "example": {
+        "title": "A small constriction, a large flow drop",
+        "problem": "An arteriole constricts so its radius falls by $10\\%$ while pressure and viscosity stay fixed. By what fraction does flow fall?",
+        "steps": [
+          "Poiseuille says flow scales with $r^4$, so $Q_2 / Q_1 = (r_2 / r_1)^4$.",
+          "Insert the new radius: $(0.90)^4 = 0.656$.",
+          "Flow is $65.6\\%$ of its old value, a drop of about $34\\%$ from a $10\\%$ narrowing."
+        ],
+        "result": "Flow falls to $0.66$ of its original value, a $34\\%$ drop."
+      },
+      "checks": [
+        { "question": "If a vessel radius is halved at fixed pressure, flow becomes what fraction of the original?", "answer": 0.0625, "placeholder": "Enter a number" },
+        { "question": "Which vessels are the main resistance vessels?", "answer": ["arterioles", "arteriole"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: radius rules resistance",
+        "description": "Shrink the vessel openness and thicken the blood to watch flow collapse far faster than pressure rises.",
+        "config": { "mode": "viscous" },
+        "sliders": [
+          { "key": "areaRatio", "label": "Vessel openness", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "fraction" },
+          { "key": "density", "label": "Blood density", "min": 1000, "max": 1120, "step": 5, "value": 1060, "unit": "kg/m^3" }
+        ]
+      }
+    },
+    {
+      "title": "Blood Pressure and Its Regulation",
+      "paragraphs": [
+        "Blood pressure is read as systolic over diastolic, with $120/80\\,\\text{mmHg}$ the classic healthy adult value. The systolic peak reflects the bolus of ejected stroke volume stretching the arteries, while the diastolic floor reflects how much pressure remains as blood drains through peripheral resistance. Their difference, the <strong>pulse pressure</strong>, is normally about $40\\,\\text{mmHg}$ and widens when arteries stiffen with age.",
+        "Clinicians measure pressure with a cuff and stethoscope, listening for <strong>Korotkoff sounds</strong> that appear when cuff pressure falls between systolic and diastolic values. Mean arterial pressure, the time-averaged driving force for organs, sits near $93\\,\\text{mmHg}$ because diastole lasts twice as long as systole. Since 2017 the American Heart Association has defined hypertension as readings at or above $130/80\\,\\text{mmHg}$.",
+        "Pressure is guarded on two timescales. Within seconds, <strong>baroreceptors</strong> in the carotid sinus and aortic arch sense stretch and tune heart rate and vessel tone through the autonomic nervous system, which is why you do not faint every time you stand. Over hours and days, the kidneys adjust blood volume through the renin-angiotensin-aldosterone system, holding onto salt and water when pressure runs low."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - mean arterial pressure",
+        "tex": "$$MAP = DBP + \\frac{SBP - DBP}{3}$$",
+        "note": "$MAP$ is mean arterial pressure in mmHg, $SBP$ is systolic and $DBP$ is diastolic pressure, since diastole occupies about two thirds of the cycle."
+      },
+      "figure": { "caption": "Mean blood pressure falling along the circulation from 100 mmHg in the aorta to near zero in the vena cava, with the steepest drop across the arterioles." },
+      "example": {
+        "title": "Mean pressure from a cuff reading",
+        "problem": "A cuff reading gives $SBP = 120\\,\\text{mmHg}$ and $DBP = 80\\,\\text{mmHg}$. Find the pulse pressure and the mean arterial pressure.",
+        "steps": [
+          "Pulse pressure: $PP = SBP - DBP = 120 - 80 = 40\\,\\text{mmHg}$.",
+          "One third of the pulse pressure: $40 / 3 = 13.3\\,\\text{mmHg}$.",
+          "Add to diastolic: $MAP = 80 + 13.3 = 93.3\\,\\text{mmHg}$."
+        ],
+        "result": "$PP = 40\\,\\text{mmHg}$ and $MAP = 93.3\\,\\text{mmHg}$."
+      },
+      "checks": [
+        { "question": "A patient reads 140/90 mmHg. What is the MAP in mmHg (one decimal)?", "answer": 106.7, "placeholder": "Enter a number" },
+        { "question": "What stretch sensors in the carotid sinus guard blood pressure?", "answer": ["baroreceptors", "baroreceptor"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Capillary Exchange and the Lymphatics",
+      "paragraphs": [
+        "Capillary walls are exchange membranes governed by <strong>Starling forces</strong>: hydrostatic pressure pushes fluid out while osmotic pressure pulls it back in. At the arterial end, capillary hydrostatic pressure near $35\\,\\text{mmHg}$ overwhelms the $25\\,\\text{mmHg}$ osmotic pull of plasma proteins, so water and small solutes filter into the tissue. Proteins themselves stay behind, which is exactly what maintains the osmotic gradient.",
+        "By the venous end, hydrostatic pressure has fallen to about $12\\,\\text{mmHg}$ while the protein gradient persists, so fluid is reabsorbed into the blood. Across the whole body roughly $20\\,\\text{L}$ filter out each day, about $17\\,\\text{L}$ return directly, and the remaining $3\\,\\text{L}$ travel home through the lymphatics. When this balance tips, through high venous pressure, low plasma protein, or leaky walls, excess fluid swells the tissue as <strong>edema</strong>.",
+        "The <strong>lymphatic system</strong> is the one-way drainage network that recovers the leftover fluid, absorbs dietary fats through intestinal lacteals, and filters everything through lymph nodes packed with immune cells. Lymph moves only with the help of muscle contractions and one-way valves, like venous blood but slower. Blocked lymphatics, whether from surgery, parasites, or tumors, cause persistent swelling called lymphedema."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Starling filtration",
+        "tex": "$$J_v = K_f[(P_c - P_i) - \\sigma(\\pi_c - \\pi_i)]$$",
+        "note": "$J_v$ is net fluid movement (positive means filtration out), $K_f$ the filtration coefficient, $P$ hydrostatic and $\\pi$ oncotic pressures in capillary (c) and interstitium (i), and $\\sigma$ the reflection coefficient."
+      },
+      "figure": { "caption": "Starling forces along a capillary: 35 mmHg hydrostatic pressure filters fluid at the arterial end while 25 mmHg oncotic pressure reabsorbs it at the venous end." },
+      "example": {
+        "title": "Net pressure at the arterial end",
+        "problem": "At a capillary arterial end, $P_c = 35$, $P_i = 0$, $\\pi_c = 25$, and $\\pi_i = 1\\,\\text{mmHg}$ with $\\sigma = 1$. Find the net filtration pressure.",
+        "steps": [
+          "Hydrostatic gradient: $P_c - P_i = 35 - 0 = 35\\,\\text{mmHg}$ outward.",
+          "Oncotic gradient: $\\sigma(\\pi_c - \\pi_i) = 1 \\times (25 - 1) = 24\\,\\text{mmHg}$ inward.",
+          "Net pressure: $35 - 24 = +11\\,\\text{mmHg}$, so fluid filters out."
+        ],
+        "result": "Net pressure $+11\\,\\text{mmHg}$: filtration into the tissue."
+      },
+      "checks": [
+        { "question": "At the venous end Pc=15, Pi=1, pic=25, pii=2 mmHg with s=1. Net pressure in mmHg?", "answer": -9, "placeholder": "Enter a number" },
+        { "question": "What is swelling from excess tissue fluid called?", "answer": ["edema"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: pressure pushes, proteins pull",
+        "description": "Raise the driving pressure and thin the protein gradient to see filtration win over reabsorption across the wall.",
+        "config": { "mode": "bernoulli" },
+        "sliders": [
+          { "key": "depth", "label": "Driving pressure head", "min": 0, "max": 10, "step": 0.5, "value": 4, "unit": "m" },
+          { "key": "density", "label": "Protein gradient", "min": 1000, "max": 1120, "step": 5, "value": 1060, "unit": "kg/m^3" }
+        ]
+      }
+    },
+    {
+      "title": "Blood: Cells, Hemoglobin, and Clotting",
+      "paragraphs": [
+        "Blood is a tissue: about fifty-five percent plasma and forty-five percent cells by volume, a cell fraction called the <strong>hematocrit</strong>. Red blood cells, five million per microliter, expel their nuclei to pack in hemoglobin and survive about $120$ days before the spleen recycles them. White blood cells defend against infection, and platelets, cell fragments without nuclei, plug leaks.",
+        "Each <strong>hemoglobin</strong> molecule carries four oxygen molecules bound to iron-containing heme groups, and binding is cooperative: each oxygen loaded makes the next easier to catch. Blood with $15\\,\\text{g/dL}$ of hemoglobin can carry about $20\\,\\text{mL}$ of oxygen per deciliter, roughly seventy times what plasma alone could dissolve. Carbon monoxide is dangerous because it locks onto the same sites about two hundred times more tightly than oxygen.",
+        "Bleeding is stopped by <strong>hemostasis</strong> in three stages: the vessel spasms shut, platelets stick into a plug, and the coagulation cascade weaves fibrin threads that cement the plug into a clot. Missing clotting factors cause hemophilia, while unwanted clots cause heart attacks and strokes, so anticoagulants walk a careful middle line. Transfusions must also match ABO and Rh blood types, or antibodies will attack the donated cells."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - arterial oxygen content",
+        "tex": "$$C_{aO_2} = 1.34 \\times Hb \\times S_{aO_2}$$",
+        "note": "$C_{aO_2}$ is arterial oxygen content in mL per dL, $Hb$ is hemoglobin in grams per dL, and $S_{aO_2}$ is fractional saturation, ignoring the small dissolved term."
+      },
+      "figure": { "caption": "Blood composition by volume: 55 percent plasma and 45 percent cells, with red cells, white cells, platelets, and the oxygen carried per deciliter." },
+      "example": {
+        "title": "Oxygen content of arterial blood",
+        "problem": "Arterial blood has $Hb = 15\\,\\text{g/dL}$ and saturation $S_{aO_2} = 0.97$. Estimate the arterial oxygen content.",
+        "steps": [
+          "Oxygen per gram of hemoglobin: $1.34\\,\\text{mL/g}$ times $15\\,\\text{g/dL} = 20.1\\,\\text{mL/dL}$ at full saturation.",
+          "Correct for saturation: $20.1 \\times 0.97 = 19.5\\,\\text{mL/dL}$.",
+          "The dissolved term ($0.003 \\times P_{aO_2}$) adds only about $0.3\\,\\text{mL/dL}$, so $19.5$ is a fine estimate."
+        ],
+        "result": "$C_{aO_2} = 19.5\\,\\text{mL/dL}$."
+      },
+      "checks": [
+        { "question": "Blood with Hb 12 g/dL at SaO2 0.95 carries how many mL O2 per dL (one decimal)?", "answer": 15.3, "placeholder": "Enter a number" },
+        { "question": "What mesh protein cements the platelet plug into a clot?", "answer": ["fibrin"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Exercise, Altitude, and Cardiac Output",
+      "paragraphs": [
+        "Exercise transforms circulation within seconds: cardiac output climbs from $5\\,\\text{L/min}$ toward $20$ or $25\\,\\text{L/min}$ in fit adults, and even $35\\,\\text{L/min}$ in elite endurance athletes. Heart rate rises toward its age-predicted maximum near $220 - \\text{age}$, while stroke volume grows through stronger filling and harder contraction. Blood is redistributed too, with the share flowing to muscles rising from twenty percent at rest to about eighty percent at full effort.",
+        "Two mechanisms raise stroke volume. The <strong>Frank-Starling law</strong> states that a fuller ventricle contracts more forcefully, so extra venous return automatically boosts the next ejection. Sympathetic nerves and epinephrine add contractility on top, squeezing more blood from each filled chamber. Oxygen delivery follows the <strong>Fick principle</strong>: oxygen uptake equals cardiac output times the arterial-venous oxygen difference, which widens as muscles extract more.",
+        "Training remodels the system: stroke volume grows, resting heart rate falls, capillaries multiply, and blood volume expands. Altitude triggers a different adaptation, as the kidneys release <strong>erythropoietin</strong> to build more red blood cells over two to three weeks. These gains reverse with detraining within weeks, and anyone starting intense exercise after years of rest should be screened, since hidden heart disease makes sudden exertion risky."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fick principle",
+        "tex": "$$VO_2 = CO \\times (C_{aO_2} - C_{vO_2})$$",
+        "note": "$VO_2$ is oxygen uptake per minute, $CO$ is cardiac output, and $C_{aO_2} - C_{vO_2}$ is the arterial-venous oxygen difference, widening from $5$ to $15\\,\\text{mL/dL}$ in exercise."
+      },
+      "figure": { "caption": "Rest versus maximal exercise: heart rate, stroke volume, cardiac output, and muscle blood share all rise to meet oxygen demand." },
+      "example": {
+        "title": "Oxygen uptake at full effort",
+        "problem": "An athlete at maximum effort has $CO = 20\\,\\text{L/min}$, $C_{aO_2} = 20\\,\\text{mL/dL}$, and $C_{vO_2} = 6\\,\\text{mL/dL}$. Find the oxygen uptake.",
+        "steps": [
+          "Arterial-venous difference: $20 - 6 = 14\\,\\text{mL/dL} = 140\\,\\text{mL/L}$.",
+          "Fick principle: $VO_2 = CO \\times 140 = 20 \\times 140 = 2800\\,\\text{mL/min}$.",
+          "Convert: $2800\\,\\text{mL/min} = 2.8\\,\\text{L/min}$ of oxygen."
+        ],
+        "result": "$VO_2 = 2.8\\,\\text{L/min}$ at maximum effort."
+      },
+      "checks": [
+        { "question": "With CO 15 L/min and an a-vO2 difference of 12 mL/dL, what is VO2 in mL/min?", "answer": 1800, "placeholder": "Enter a number" },
+        { "question": "Which law says a fuller ventricle contracts more forcefully?", "answer": ["frank-starling", "starling"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: the exercise surge",
+        "description": "Crank up flow speed and blood thickness to mimic the surge of cardiac output and red cells during hard exercise.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "m/s" },
+          { "key": "density", "label": "Blood density", "min": 1000, "max": 1120, "step": 5, "value": 1060, "unit": "kg/m^3" }
+        ]
+      }
+    }
+  ]
+}

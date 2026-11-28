@@ -1,0 +1,292 @@
+{
+  "slug": "microfluidics",
+  "title": "Microfluidics and Lab-on-a-Chip",
+  "subtitle": "Master flow at the micrometer scale, from Stokes flow and diffusion-limited mixing to droplet generators, electrokinetics, and point-of-care diagnostics.",
+  "heroLead": "The Physics of",
+  "overview": "Microfluidics shrinks entire laboratories onto chips that move microliters through hair-thin channels. This lesson explains low-Reynolds-number flow, hydraulic resistance, laminar mixing, droplet generation, electrokinetics, soft-lithography fabrication, on-chip assays, and point-of-care diagnostics, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "fluid",
+    "title": "Microchannel Flow Lab: Speed, Constriction, and Density",
+    "description": "Change the flow speed, channel constriction, and fluid density to see how the pressure drop and laminar profile respond in a viscous microchannel.",
+    "config": { "mode": "viscous" },
+    "sliders": [
+      { "key": "speed", "label": "Flow speed (v)", "min": 0.1, "max": 10, "step": 0.1, "value": 1, "unit": "mm/s" },
+      { "key": "areaRatio", "label": "Open fraction (A/A0)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" },
+      { "key": "density", "label": "Fluid density", "min": 800, "max": 1200, "step": 10, "value": 1000, "unit": "kg/m3" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Low-Reynolds-Number World",
+      "paragraphs": [
+        "Microfluidics is the science of moving tiny liquid volumes, typically microliters or less, through channels about as wide as a human hair. A <strong>lab-on-a-chip</strong> device shrinks an entire benchtop protocol, such as mixing, separating, and detecting molecules, onto a plastic or glass chip a few centimeters across. The behavior of flow at this scale is governed by the <strong>Reynolds number</strong>, $Re=\\rho v L/\\mu$, the ratio of inertial to viscous forces.",
+        "In a water channel $100\\,\\mu\\text{m}$ wide with flow at $1\\,\\text{mm/s}$, the Reynolds number is about $0.1$, deep in the <strong>Stokes flow</strong> regime where viscosity dominates and inertia is negligible. There is no turbulence: streams slide past each other in smooth sheets, and the flow is perfectly <strong>laminar</strong>. Remarkably, Stokes flow is reversible in time, so reversing the pressure exactly undoes the convective motion, a fact behind the famous scallop theorem of microscale swimming.",
+        "Predictability is the great payoff of low Reynolds numbers. Because streamlines never cross, two fluids injected side by side stay side by side, mixing only where molecules wander across the boundary by diffusion. Engineers exploit this control to position cells one by one, build stable chemical gradients, and time reactions by distance along a channel. The same physics explains why mixing is hard on a chip, which motivates the mixers, droplets, and electric tricks in later chapters."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Reynolds number",
+        "tex": "$$Re=\\frac{\\rho v L}{\\mu}$$",
+        "note": "$\\rho$ is the fluid density, $v$ the mean flow speed, $L$ the channel width or diameter, and $\\mu$ the dynamic viscosity; $Re\\ll 1$ means viscous Stokes flow with no turbulence."
+      },
+      "figure": { "caption": "Reynolds-number ladder from Stokes flow to turbulence, with a 100-micrometer channel cross-section showing smooth laminar streamlines at Re = 0.1." },
+      "example": {
+        "title": "Reynolds number of a water microchannel",
+        "problem": "A water channel $100\\,\\mu\\text{m}$ wide carries flow at $1.0\\,\\text{mm/s}$. Water has density $1000\\,\\text{kg/m}^3$ and viscosity $1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$. Compute the Reynolds number and state the flow regime.",
+        "steps": [
+          "Convert to SI units: $L=100\\,\\mu\\text{m}=1.0\\times10^{-4}\\,\\text{m}$ and $v=1.0\\,\\text{mm/s}=1.0\\times10^{-3}\\,\\text{m/s}$.",
+          "Substitute into the definition: $Re=\\rho v L/\\mu=(1000)(1.0\\times10^{-3})(1.0\\times10^{-4})/(1.0\\times10^{-3})=0.10$.",
+          "Since $Re=0.10\\ll 1$, viscous forces dominate inertia by about a factor of ten.",
+          "The flow is therefore laminar Stokes flow: smooth, predictable, and free of turbulence."
+        ],
+        "result": "$Re=0.10$, so the channel operates in the laminar Stokes regime."
+      },
+      "checks": [
+        { "question": "Water flows at $2.0\\,\\text{mm/s}$ through a channel $50\\,\\mu\\text{m}$ wide. What is the Reynolds number?", "answer": 0.1, "placeholder": "Enter a number" },
+        { "question": "What flow regime, with Re far below 1, has smooth non-crossing streamlines and no turbulence?", "answer": ["stokes", "stokes flow", "laminar"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Pressure-Driven Flow and Hydraulic Resistance",
+      "paragraphs": [
+        "Most chips move liquid with pressure: a syringe pump or a raised reservoir pushes fluid through the channel while viscosity resists. For steady flow in a long straight channel the velocity profile is <strong>parabolic</strong>, fastest at the center and zero at the walls, where the <strong>no-slip condition</strong> holds the fluid still. This shape, called <strong>Poiseuille flow</strong>, follows directly from balancing the pressure force against viscous shear in the Stokes equations.",
+        "Engineers rarely solve the full equations; they use the compact law $\\Delta P=Q R_h$, where $Q$ is the volume flow rate and $R_h$ the <strong>hydraulic resistance</strong>. For a circular tube of radius $R$ and length $L$, theory gives $R_h=8\\mu L/(\\pi R^4)$, so resistance explodes as channels shrink: halving the radius multiplies it by sixteen. A wide shallow rectangle of width $w$ and height $h$ obeys $R_h\\approx 12\\mu L/(w h^3)$ when $w$ far exceeds $h$.",
+        "The pressure-flow-resistance relation mirrors voltage, current, and resistance in circuits, so channels in series add like series resistors and parallel branches split flow by conductance. Designers use this analogy to route precise flow ratios, for example sending one part sample to nine parts sheath buffer in a focusing junction. The analogy breaks down only when channels deform under pressure, as soft PDMS walls can bulge and change their own resistance."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hydraulic resistance",
+        "tex": "$$\\Delta P=Q R_h,\\qquad R_h=\\frac{8\\mu L}{\\pi R^4}$$",
+        "note": "$\\Delta P$ is the pressure drop, $Q$ the volume flow rate, and $R_h$ the hydraulic resistance of a circular tube of radius $R$ and length $L$ carrying fluid of viscosity $\\mu$."
+      },
+      "figure": { "caption": "Parabolic Poiseuille velocity profile across a straight channel with no-slip walls and the pressure drop driving the flow." },
+      "example": {
+        "title": "Pressure needed to pump one microliter per minute",
+        "problem": "A circular channel of radius $25\\,\\mu\\text{m}$ and length $1.0\\,\\text{cm}$ must carry water at $1.0\\,\\mu\\text{L/min}$. Water viscosity is $1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$. Find the required pressure drop.",
+        "steps": [
+          "Convert the flow rate: $Q=1.0\\,\\mu\\text{L/min}=10^{-9}\\,\\text{m}^3/60\\,\\text{s}=1.67\\times10^{-11}\\,\\text{m}^3/\\text{s}$.",
+          "Compute the resistance: $R_h=8(10^{-3})(0.010)/(\\pi(25\\times10^{-6})^4)=8.0\\times10^{-5}/1.23\\times10^{-18}=6.52\\times10^{13}\\,\\text{Pa}\\cdot\\text{s/m}^3$.",
+          "Multiply: $\\Delta P=Q R_h=(1.67\\times10^{-11})(6.52\\times10^{13})=1.09\\times10^3\\,\\text{Pa}$.",
+          "About $1.1\\,\\text{kPa}$, roughly one percent of atmospheric pressure, drives this typical chip flow."
+        ],
+        "result": "$\\Delta P\\approx1.1\\,\\text{kPa}$."
+      },
+      "checks": [
+        { "question": "By what factor does the hydraulic resistance of a circular tube rise when its radius is halved at fixed length?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "What is the shape of the velocity profile for steady pressure-driven flow between no-slip walls?", "answer": ["parabolic", "parabola"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: constriction raises resistance",
+        "description": "Narrow the open fraction of the channel and raise the flow speed to feel how fast the driving pressure must climb.",
+        "config": { "mode": "viscous" },
+        "sliders": [
+          { "key": "areaRatio", "label": "Open fraction (A/A0)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" },
+          { "key": "speed", "label": "Flow speed (v)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "mm/s" }
+        ]
+      }
+    },
+    {
+      "title": "Laminar Mixing and Diffusion",
+      "paragraphs": [
+        "When two streams meet in a microchannel they flow side by side without swirling, forming a sharp boundary that blurs only by molecular wandering. This makes a simple Y-junction a quantitative tool: the <strong>T-sensor</strong> measures an unknown diffusion coefficient from how far dye spreads across the interface after a known travel time. Because the flow is steady and laminar, position downstream maps exactly onto elapsed diffusion time.",
+        "The race between downstream transport and sideways spreading is captured by the <strong>Peclet number</strong>, $Pe=v w/D$, where $v$ is the mean speed, $w$ the channel width, and $D$ the diffusion coefficient. A small protein with $D=10^{-10}\\,\\text{m}^2/\\text{s}$ in a $100\\,\\mu\\text{m}$ channel at $1\\,\\text{mm/s}$ gives $Pe=1000$, so diffusion needs about a thousand channel widths to finish. The diffusion time itself scales as $t_D=w^2/(2D)$.",
+        "Waiting for diffusion is often too slow, so chips fold, stretch, or stir the interface to shrink the distance molecules must cross. The <strong>staggered herringbone mixer</strong> etches chevron grooves that roll the fluid into chaotic swirls, mixing in millimeters what diffusion alone would need centimeters to do. Curved channels use <strong>Dean vortices</strong>, gentle secondary rolls from inertia in the bend, to speed mixing with no moving parts."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Peclet number and diffusion time",
+        "tex": "$$Pe=\\frac{v w}{D},\\qquad t_D=\\frac{w^2}{2D}$$",
+        "note": "$Pe$ compares downstream advection at speed $v$ across width $w$ with diffusion of coefficient $D$, and $t_D$ is the time for molecules to diffuse across the channel."
+      },
+      "figure": { "caption": "Y-junction T-sensor with two side-by-side streams blurring by diffusion downstream and the mixing length marked." },
+      "example": {
+        "title": "How long a channel mixes a protein stream",
+        "problem": "A protein with $D=1.0\\times10^{-10}\\,\\text{m}^2/\\text{s}$ enters a $100\\,\\mu\\text{m}$ wide channel at $1.0\\,\\text{mm/s}$ beside a buffer stream. Estimate the diffusion time, the Peclet number, and the channel length needed for full mixing.",
+        "steps": [
+          "Diffusion time across the width: $t_D=w^2/(2D)=(10^{-4})^2/(2\\times10^{-10})=10^{-8}/(2\\times10^{-10})=50\\,\\text{s}$.",
+          "Peclet number: $Pe=v w/D=(10^{-3})(10^{-4})/10^{-10}=1000$, so advection strongly outruns diffusion.",
+          "Mixing length: $L_{mix}=v t_D=(10^{-3})(50)=0.050\\,\\text{m}=50\\,\\text{mm}$.",
+          "A straight channel must therefore be about $5\\,\\text{cm}$ long, which is why real chips add herringbone or Dean mixers."
+        ],
+        "result": "$t_D=50\\,\\text{s}$, $Pe=1000$, and $L_{mix}\\approx5\\,\\text{cm}$."
+      },
+      "checks": [
+        { "question": "A small molecule with $D=1.0\\times10^{-9}\\,\\text{m}^2/\\text{s}$ diffuses across a $50\\,\\mu\\text{m}$ channel. What is the diffusion time in seconds?", "answer": 1.25, "placeholder": "Enter a number" },
+        { "question": "What dimensionless number compares downstream advection with sideways diffusion in a microchannel?", "answer": ["peclet", "peclet number"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Droplet Microfluidics",
+      "paragraphs": [
+        "Some of the most powerful chips never let the sample touch the walls: they chop the aqueous stream into picoliter droplets carried by an immiscible oil. A <strong>T-junction</strong> grows each droplet at a side inlet until oil shear pinches it off, while <strong>flow focusing</strong> squeezes both fluids through a narrow orifice for smaller, faster droplets. Each droplet becomes an isolated microreactor with identical volume and no cross-contamination.",
+        "Whether droplets form cleanly depends on the <strong>capillary number</strong>, $Ca=\\mu v/\\gamma$, the ratio of viscous shear trying to deform the interface to surface tension holding it together. Below about $Ca=0.01$ the junction works in the <strong>dripping</strong> regime, releasing uniform droplets one by one, while much higher values stretch the stream into a jet that breaks up messily downstream. Surfactants tune the interfacial tension $\\gamma$ to stabilize droplets against merging.",
+        "Uniform droplets unlock single-cell and single-molecule biology at staggering throughput: chips routinely generate thousands of droplets per second, each a separate experiment. In <strong>digital PCR</strong>, the sample is diluted so each droplet holds zero or one DNA template, and counting the fluorescent positives gives an absolute molecule count with no calibration curve. Drug screens, directed evolution, and nanoparticle synthesis all exploit the same massive parallelism."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Capillary number",
+        "tex": "$$Ca=\\frac{\\mu v}{\\gamma}$$",
+        "note": "$\\mu$ is the continuous-phase viscosity, $v$ its speed past the junction, and $\\gamma$ the interfacial tension; $Ca$ near or below $0.01$ gives uniform dripping droplets."
+      },
+      "figure": { "caption": "T-junction droplet generator with the water neck pinching off into uniform droplets in oil and the dripping regime labeled." },
+      "example": {
+        "title": "Checking the dripping regime and droplet rate",
+        "problem": "Oil with $\\mu=0.010\\,\\text{Pa}\\cdot\\text{s}$ flows past a T-junction at $10\\,\\text{mm/s}$ with interfacial tension $\\gamma=0.0050\\,\\text{N/m}$. Water enters at $0.20\\,\\mu\\text{L/min}$ and forms $200\\,\\text{pL}$ droplets. Find the capillary number, the regime, and the generation rate.",
+        "steps": [
+          "Convert the oil speed: $v=10\\,\\text{mm/s}=0.010\\,\\text{m/s}$.",
+          "Capillary number: $Ca=\\mu v/\\gamma=(0.010)(0.010)/0.0050=0.020$, of order $0.01$, so the junction drips uniform droplets.",
+          "Water rate in SI: $Q=0.20\\,\\mu\\text{L/min}=0.20\\times10^{-9}/60=3.33\\times10^{-12}\\,\\text{m}^3/\\text{s}$.",
+          "Droplet volume $V=200\\,\\text{pL}=2.0\\times10^{-13}\\,\\text{m}^3$, so the rate is $Q/V=3.33\\times10^{-12}/2.0\\times10^{-13}\\approx17\\,\\text{s}^{-1}$."
+        ],
+        "result": "$Ca=0.020$ (dripping) with about $17$ droplets per second."
+      },
+      "checks": [
+        { "question": "Oil with viscosity $0.0050\\,\\text{Pa}\\cdot\\text{s}$ flows at $0.020\\,\\text{m/s}$ past a junction with interfacial tension $0.010\\,\\text{N/m}$. What is the capillary number?", "answer": 0.01, "placeholder": "Enter a number" },
+        { "question": "What breakup regime releases uniform droplets one by one at low capillary number?", "answer": ["dripping"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: flow speed sets droplet shear",
+        "description": "Raise the oil speed and density to see shear climb and push the junction from dripping toward jetting.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "speed", "label": "Oil speed (v)", "min": 0.1, "max": 10, "step": 0.1, "value": 2, "unit": "mm/s" },
+          { "key": "density", "label": "Oil density", "min": 800, "max": 1200, "step": 10, "value": 900, "unit": "kg/m3" }
+        ]
+      }
+    },
+    {
+      "title": "Electrokinetics: Electrophoresis and Electroosmosis",
+      "paragraphs": [
+        "Glass and oxidized PDMS walls carry negative surface charge in water, attracting a thin cloud of positive counter-ions called the <strong>electric double layer</strong>, typically only nanometers thick. Applying voltage along the channel drags this charged layer toward the cathode, and viscosity pulls the rest of the liquid with it. The resulting <strong>electroosmotic flow</strong> moves as a flat plug rather than a parabola, so sample bands stay sharp instead of smearing.",
+        "Charged molecules also migrate on their own through the liquid, a motion called <strong>electrophoresis</strong>. Balancing the electric force $qE$ against Stokes drag $6\\pi\\mu r v$ gives the drift speed $v=\\mu_{ep}E$ with mobility $\\mu_{ep}=q/(6\\pi\\mu r)$. Small, highly charged ions therefore outrun large, weakly charged ones, and a short voltage pulse separates a mixture into bands ordered by charge-to-size ratio along the channel.",
+        "Capillary electrophoresis on a chip exploits both effects at once: electroosmosis pumps every species toward the detector while electrophoresis spreads them into separate peaks. A cross-shaped injector meters a picoliter plug, fields near $100\\,\\text{V/cm}$ drive the separation over a few centimeters, and fluorescence detects attomoles of labeled DNA. The whole analysis finishes in minutes on a device that fits in a shoebox."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Electrophoretic mobility",
+        "tex": "$$v=\\mu_{ep}E,\\qquad \\mu_{ep}=\\frac{q}{6\\pi\\mu r}$$",
+        "note": "A particle of charge $q$ and radius $r$ in fluid of viscosity $\\mu$ drifts at speed $v$ in field $E$, with mobility $\\mu_{ep}$ set by the balance of electric force and Stokes drag."
+      },
+      "figure": { "caption": "Electric double layer at a charged wall driving flat electroosmotic plug flow beside separating electrophoretic ion bands." },
+      "example": {
+        "title": "Drift speed of a small ion on a chip",
+        "problem": "A singly charged ion with $q=1.6\\times10^{-19}\\,\\text{C}$ and radius $0.30\\,\\text{nm}$ moves in water ($\\mu=1.0\\times10^{-3}\\,\\text{Pa}\\cdot\\text{s}$) under a field $E=100\\,\\text{V/cm}$. Find its mobility, drift speed, and travel time over $5.0\\,\\text{cm}$.",
+        "steps": [
+          "Mobility: $\\mu_{ep}=q/(6\\pi\\mu r)=1.6\\times10^{-19}/(6\\pi\\times10^{-3}\\times3.0\\times10^{-10})=1.6\\times10^{-19}/5.65\\times10^{-12}=2.83\\times10^{-8}\\,\\text{m}^2/(\\text{V}\\cdot\\text{s})$.",
+          "Field in SI: $E=100\\,\\text{V/cm}=1.0\\times10^4\\,\\text{V/m}$.",
+          "Drift speed: $v=\\mu_{ep}E=(2.83\\times10^{-8})(10^4)=2.83\\times10^{-4}\\,\\text{m/s}\\approx0.28\\,\\text{mm/s}$.",
+          "Travel time: $t=0.050/2.83\\times10^{-4}=177\\,\\text{s}$, about three minutes to cross the chip."
+        ],
+        "result": "$v\\approx0.28\\,\\text{mm/s}$, crossing $5\\,\\text{cm}$ in about $3\\,\\text{min}$."
+      },
+      "checks": [
+        { "question": "An ion with mobility $3.0\\times10^{-8}\\,\\text{m}^2/(\\text{V}\\cdot\\text{s})$ sits in a field of $2.0\\times10^4\\,\\text{V/m}$. What is its drift speed in m/s?", "answer": 0.0006, "placeholder": "Enter a number" },
+        { "question": "What voltage-driven bulk flow moves as a flat plug because it starts in the charged double layer?", "answer": ["electroosmosis", "electroosmotic", "eof"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Fabrication: Soft Lithography and PDMS Chips",
+      "paragraphs": [
+        "The classic way to build a chip starts with <strong>photolithography</strong>: ultraviolet light shines through a mask onto a silicon wafer coated with SU-8 photoresist, and developing leaves raised ridges that form the channel mold. A typical exposure delivers a dose $D=I t$ of order $150\\,\\text{mJ/cm}^2$, and features as small as a few micrometers resolve routinely. One master mold can stamp hundreds of identical chips.",
+        "Liquid silicone prepolymer mixed about ten parts base to one part curing agent is poured over the master, degassed, and baked near $70^\\circ\\text{C}$ until it sets into rubbery <strong>PDMS</strong>. Peeling the slab off reveals the channels embossed in its surface, and a brief oxygen-plasma treatment lets it bond irreversibly to a glass slide, sealing the channels shut. Punched holes accept tubing, and the chip is ready to flow within a day of the design.",
+        "PDMS dominates research because it is transparent, biocompatible, and fast to prototype, but it absorbs small hydrophobic drugs and breathes water vapor. Commercial devices therefore move to <strong>hot embossing</strong> or <strong>injection molding</strong> in thermoplastics such as cyclic olefin copolymer, which scale to millions of parts. Resolution, material compatibility, and cost per chip trade against each other in every fabrication choice."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Exposure dose",
+        "tex": "$$D=I\\,t$$",
+        "note": "$D$ is the ultraviolet energy per area delivered to the photoresist, equal to lamp intensity $I$ times exposure time $t$; SU-8 needs of order $150\\,\\text{mJ/cm}^2$."
+      },
+      "figure": { "caption": "Four-step soft lithography sequence from SU-8 master molding to PDMS casting, peeling, and plasma bonding to glass." },
+      "example": {
+        "title": "Timing an SU-8 exposure",
+        "problem": "A mask aligner delivers $10\\,\\text{mW/cm}^2$ at the wafer plane. The SU-8 data sheet calls for a dose of $150\\,\\text{mJ/cm}^2$ for a $50\\,\\mu\\text{m}$ layer. How long should the exposure last, and what happens if it runs twice as long?",
+        "steps": [
+          "Convert intensity to matching units: $I=10\\,\\text{mW/cm}^2=10\\,\\text{mJ/(s}\\cdot\\text{cm}^2)$.",
+          "Solve $D=I t$ for time: $t=D/I=150/10=15\\,\\text{s}$.",
+          "A double dose of $300\\,\\text{mJ/cm}^2$ overexposes the resist, widening features as scattered light cross-links the nominally dark regions.",
+          "Underexposure has the opposite fault: narrow ridges wash away in the developer and the mold fails."
+        ],
+        "result": "$t=15\\,\\text{s}$; double that overexposes and blurs fine features."
+      },
+      "checks": [
+        { "question": "A lamp gives $20\\,\\text{mW/cm}^2$ and the resist needs $200\\,\\text{mJ/cm}^2$. What is the exposure time in seconds?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What transparent silicone elastomer is cast from a mold and plasma-bonded to glass in soft lithography?", "answer": ["pdms"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: cure conditions for PDMS",
+        "description": "Adjust the curing temperature and curing-agent fraction to see how the PDMS cross-linking rate responds.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "temperature", "label": "Cure temperature", "min": 20, "max": 100, "step": 1, "value": 70, "unit": "C" },
+          { "key": "concentration", "label": "Curing-agent fraction", "min": 0.05, "max": 0.2, "step": 0.01, "value": 0.09, "unit": "fraction" }
+        ]
+      }
+    },
+    {
+      "title": "On-Chip Separations and Assays",
+      "paragraphs": [
+        "Separating similar molecules is the heart of analytical microfluidics. In chip electrophoresis, two species with mobilities differing by $\\Delta\\mu$ pull apart along the channel while diffusion widens each band, and the <strong>resolution</strong> $R_s$ measures whether the peaks stand clear of each other. Values above $1.5$ count as baseline separation, and high plate numbers let centimeter-long chips rival benchtop columns.",
+        "Immunoassays bring the same miniaturization to protein detection. A capture antibody coats the channel wall, sample flows past so the target binds, and a labeled second antibody produces fluorescence proportional to concentration. Because diffusion distances are micrometers, binding that needs hours in a microplate well reaches equilibrium in minutes on a chip, while consuming a hundred times less reagent.",
+        "Nucleic acid tests go further by amplifying the target on the chip itself. Miniature heaters cycle droplets or chambers through denaturing, annealing, and extension temperatures for <strong>PCR</strong>, and digital formats count positive partitions to report absolute copy number through <strong>Poisson statistics</strong>. Isothermal methods such as LAMP skip the cycling entirely, amplifying at one temperature for simpler field instruments."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Electrophoretic resolution",
+        "tex": "$$R_s=\\frac{\\sqrt{N}}{4}\\,\\frac{\\Delta\\mu}{\\bar{\\mu}}$$",
+        "note": "$R_s$ is the separation resolution, $N$ the number of theoretical plates, $\\Delta\\mu$ the mobility difference of two species, and $\\bar{\\mu}$ their mean mobility; $R_s>1.5$ means baseline separation."
+      },
+      "figure": { "caption": "Chip electropherogram with two resolved fluorescence peaks and the resolution between them marked." },
+      "example": {
+        "title": "Are two fragments baseline resolved",
+        "problem": "A chip separation gives $N=10{,}000$ theoretical plates for two DNA fragments whose mobilities differ by $10\\%$ of their mean. Compute the resolution and judge whether the peaks are baseline separated.",
+        "steps": [
+          "Take the square root of the plate number: $\\sqrt{N}=\\sqrt{10{,}000}=100$.",
+          "Form the mobility contrast: $\\Delta\\mu/\\bar{\\mu}=0.10$.",
+          "Substitute: $R_s=(100/4)(0.10)=25\\times0.10=2.5$.",
+          "Since $2.5>1.5$, the peaks are fully baseline resolved with margin to spare."
+        ],
+        "result": "$R_s=2.5$, so the fragments are baseline separated."
+      },
+      "checks": [
+        { "question": "A separation has $N=40{,}000$ plates and mobility contrast $\\Delta\\mu/\\bar{\\mu}=0.020$. What is the resolution?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "What statistics convert the fraction of positive droplets into an absolute molecule count in digital PCR?", "answer": ["poisson"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Point-of-Care Diagnostics and Beyond",
+      "paragraphs": [
+        "A <strong>point-of-care test</strong> delivers a clinical answer during the patient visit, with no central laboratory in the loop. The glucose meter proved the model decades ago, and lateral-flow strips for pregnancy and infections showed how capillary paper can pump and time an assay for pennies. Microfluidic cartridges extend this logic, adding sample preparation, calibration, and quantitative readout inside one disposable.",
+        "The World Health Organization grades field diagnostics against the <strong>ASSURED</strong> criteria: affordable, sensitive, specific, user-friendly, rapid and robust, equipment-free, and deliverable to those who need them. Chip designers answer with capillary-driven channels that need no pump, dried reagents stored on board, and phone-camera or single-LED readers that quantify color or fluorescence. Optical readout follows the <strong>Beer-Lambert law</strong>, $A=\\varepsilon c l$, linking absorbance to concentration.",
+        "The frontier now moves beyond single tests toward living microsystems. <strong>Organ-on-a-chip</strong> devices culture human cells under flowing nutrients and rhythmic stretch, reproducing lung breathing or gut peristalsis well enough to test drugs without animals. Wearable microfluidic patches wick sweat to electrochemical sensors that report electrolytes and metabolites continuously, turning the chip from a one-shot test into a health monitor."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Beer-Lambert law",
+        "tex": "$$A=\\varepsilon\\, c\\, l$$",
+        "note": "Absorbance $A$ equals molar absorptivity $\\varepsilon$ times concentration $c$ times optical path length $l$, the basis of quantitative colorimetric readout in chip readers."
+      },
+      "figure": { "caption": "Point-of-care cartridge with sample inlet, capillary channels, dried-reagent pads, and an optical readout window." },
+      "example": {
+        "title": "Absorbance in a chip readout window",
+        "problem": "A colorimetric assay produces a dye with $\\varepsilon=1.0\\times10^4\\,\\text{M}^{-1}\\text{cm}^{-1}$ at $50\\,\\mu\\text{M}$ concentration. The chip readout window gives a $1.0\\,\\text{mm}$ optical path. Predict the absorbance the reader measures.",
+        "steps": [
+          "Convert concentration: $c=50\\,\\mu\\text{M}=5.0\\times10^{-5}\\,\\text{M}$.",
+          "Convert path length: $l=1.0\\,\\text{mm}=0.10\\,\\text{cm}$.",
+          "Apply the Beer-Lambert law: $A=\\varepsilon c l=(10^4)(5.0\\times10^{-5})(0.10)=0.050$.",
+          "An absorbance of $0.05$ sits comfortably above a good LED reader noise floor near $0.001$."
+        ],
+        "result": "$A=0.050$, easily readable by a single-LED detector."
+      },
+      "checks": [
+        { "question": "A dye with $\\varepsilon=2.0\\times10^4\\,\\text{M}^{-1}\\text{cm}^{-1}$ at $1.0\\times10^{-4}\\,\\text{M}$ is read through a $0.050\\,\\text{cm}$ path. What is the absorbance?", "answer": 0.1, "placeholder": "Enter a number" },
+        { "question": "What WHO acronym lists the criteria for field diagnostics: affordable, sensitive, specific, and the rest?", "answer": ["assured"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: calibration curve noise",
+        "description": "Change the assay sensitivity slope and the measurement noise to see how readout scatter limits quantitation.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Assay slope", "min": 0.5, "max": 2, "step": 0.1, "value": 1, "unit": "AU/M" },
+          { "key": "noise", "label": "Readout noise", "min": 0, "max": 1, "step": 0.05, "value": 0.2, "unit": "AU" }
+        ]
+      }
+    }
+  ]
+}

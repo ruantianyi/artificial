@@ -1,0 +1,292 @@
+{
+  "slug": "mathematical_logic",
+  "title": "Mathematical Logic and Proofs",
+  "subtitle": "Master propositions, truth tables, and quantifiers, then wield direct proof, contradiction, and induction to prove theorems with total confidence.",
+  "heroLead": "The Logic of",
+  "overview": "From truth tables to Euclid's infinite primes, this lesson builds rigorous reasoning from the ground up. You will translate English into symbols, test arguments with tables, master conditionals and quantifiers, and prove real theorems by direct proof, contradiction, and weak and strong induction.",
+  "sim": {
+    "type": "cs",
+    "title": "Logic Gate Lab: From Inputs to Truth Tables",
+    "description": "Flip the input bits and add inputs to watch every gate output and truth-table row update instantly.",
+    "config": { "mode": "gates" },
+    "sliders": [
+      { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "" },
+      { "key": "n", "label": "Number of inputs", "min": 1, "max": 4, "step": 1, "value": 2, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Propositions and Connectives",
+      "paragraphs": [
+        "A <strong>proposition</strong> is a declarative sentence that is either true or false, but not both. The sentence $7$ is prime is a true proposition, while $8$ is prime is a false one, and $x + 3 = 10$ becomes a proposition only once a value is assigned to $x$. Questions, commands, and exclamations such as Is it raining? are not propositions because they claim nothing. This course builds all of logic from such sentences and the connectives that combine them.",
+        "Propositions combine through <strong>logical connectives</strong>: negation $\\lnot p$ flips the truth value, conjunction $p \\land q$ is true exactly when both parts hold, and disjunction $p \\lor q$ is true when at least one part holds. Thus if $p$ states that $12$ is even and $q$ states that $12$ is prime, then $\\lnot q$ is true, $p \\land q$ is false, and $p \\lor q$ is true. Negation binds tightest, then conjunction, then disjunction, so $\\lnot p \\lor q$ means $(\\lnot p) \\lor q$.",
+        "Translating English into symbols demands care because everyday or usually means exactly one choice, while logical $\\lor$ is <strong>inclusive</strong> and permits both. The menu phrase soup or salad for $5$ intends an exclusive choice, but the mathematical claim $n$ is even or $n$ is prime welcomes $n = 2$, which satisfies both parts. Parentheses resolve every ambiguity: $p \\land (q \\lor r)$ differs from $(p \\land q) \\lor r$, just as $2 + 3 \\times 4$ differs from $(2 + 3) \\times 4$. Precision here prevents errors in every later chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The three basic connectives",
+        "tex": "$$v(\\lnot p) = 1 - v(p), \\qquad v(p \\land q) = \\min(v(p), v(q)), \\qquad v(p \\lor q) = \\max(v(p), v(q))$$",
+        "note": "The valuation $v$ assigns $1$ to true and $0$ to false, so min computes conjunction and max computes disjunction for any pair of propositions."
+      },
+      "figure": { "caption": "The three basic connectives with live values: NOT flips T to F, AND needs both inputs true, and inclusive OR needs at least one." },
+      "example": {
+        "title": "Evaluating a compound statement",
+        "problem": "Let $p$ be the true statement $7$ is prime and $q$ be the false statement $7$ is even. Determine the truth value of $(p \\lor q) \\land \\lnot q$.",
+        "steps": [
+          "$p \\lor q$ is $T \\lor F$, which is true because at least one part holds.",
+          "$\\lnot q$ is $\\lnot F$, which is true.",
+          "The full formula is $T \\land T$, which is true since both parts hold."
+        ],
+        "result": "The compound statement is $true$."
+      },
+      "checks": [
+        { "question": "If $p$ is true and $q$ is false, how many of these four are true: $p \\land q$, $p \\lor q$, $\\lnot p$, $\\lnot q$?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Which connective is true exactly when both of its parts are true?", "answer": ["conjunction", "and"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Truth Tables and Logical Equivalence",
+      "paragraphs": [
+        "A <strong>truth table</strong> lists every possible assignment of truth values to the variables and computes the formula step by step. With $n$ distinct variables there are $2^n$ rows, so a two-variable table has $4$ rows and a three-variable table has $8$. Each column under a connective is filled using the rules from Chapter 1, working from the innermost parentheses outward. The finished table is a complete verdict on the formula: it shows exactly when the statement holds and when it fails.",
+        "Tables reveal three kinds of formulas. A <strong>tautology</strong> such as $p \\lor \\lnot p$ is true in every row, a <strong>contradiction</strong> such as $p \\land \\lnot p$ is false in every row, and a <strong>contingency</strong> such as $p \\lor q$ is true in some rows and false in others. Tautologies are the laws of logic: every valid argument form rests on one. Spotting them matters because asserting a tautology says nothing about the world, while accidentally relying on a contradiction collapses an entire proof.",
+        "Two formulas are <strong>logically equivalent</strong>, written $\\equiv$, when their tables agree in every row. The most useful equivalences are the De Morgan laws, which distribute negation by flipping the connective: negating a conjunction yields a disjunction of negations and vice versa. To verify one, build a four-row table for each side and compare columns; identical columns prove the equivalence for all propositions. Programmers meet the same laws whenever they simplify a negated condition such as not (x greater than 0 and y greater than 0)."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · De Morgan laws",
+        "tex": "$$\\lnot(p \\land q) \\equiv \\lnot p \\lor \\lnot q, \\qquad \\lnot(p \\lor q) \\equiv \\lnot p \\land \\lnot q$$",
+        "note": "Here $p$ and $q$ are any propositions; each law turns a negated connective into the opposite connective applied to the negations."
+      },
+      "figure": { "caption": "A four-row truth table verifying the first De Morgan law: both sides agree in every row, proving the equivalence." },
+      "example": {
+        "title": "Verifying De Morgan by table",
+        "problem": "Verify $\\lnot(p \\land q) \\equiv \\lnot p \\lor \\lnot q$ by computing both sides in all four rows.",
+        "steps": [
+          "Row $T, T$: the left side is $\\lnot(T \\land T) = F$ and the right side is $F \\lor F = F$. They match.",
+          "Row $T, F$: the left side is $\\lnot(T \\land F) = T$ and the right side is $F \\lor T = T$. They match.",
+          "Row $F, T$: the left side is $\\lnot(F \\land T) = T$ and the right side is $T \\lor F = T$. They match.",
+          "Row $F, F$: the left side is $\\lnot(F \\land F) = T$ and the right side is $T \\lor T = T$. They match."
+        ],
+        "result": "Both sides agree in all $4$ rows, so the equivalence holds for all $p$ and $q$."
+      },
+      "checks": [
+        { "question": "How many rows does a truth table with $4$ distinct variables have?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "What is a formula that is true in every row of its truth table called?", "answer": ["tautology"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: gates agree with tables",
+        "description": "Flip inputs A and B to watch each gate output match its truth-table column.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Conditionals and Biconditionals",
+      "paragraphs": [
+        "The <strong>conditional</strong> $p \\to q$ promises that whenever the hypothesis $p$ holds, the conclusion $q$ follows. Its table has a single false row: $T \\to F$ is false, while $T \\to T$, $F \\to T$, and $F \\to F$ are all true. A false hypothesis therefore makes the implication vacuously true, as in the claim if $5$ is even then $5$ is prime, which logic counts as true. This convention keeps reasoning uniform: an implication is refuted only by a true hypothesis paired with a false conclusion.",
+        "Every conditional spawns three relatives: the <strong>converse</strong> $q \\to p$, the <strong>inverse</strong> $\\lnot p \\to \\lnot q$, and the <strong>contrapositive</strong> $\\lnot q \\to \\lnot p$. Only the contrapositive is equivalent to the original; the converse and inverse are equivalent to each other but not to $p \\to q$. Confusing an implication with its converse is the fallacy of affirming the consequent: from if it rains the ground is wet and the ground is wet, concluding that it rained ignores sprinklers, hoses, and morning dew.",
+        "Mathematicians also read $p \\to q$ as $p$ is <strong>sufficient</strong> for $q$ and $q$ is <strong>necessary</strong> for $p$. Being divisible by $4$ is sufficient for being even, since $4 \\mid n$ forces $n$ even, while being even is necessary for divisibility by $4$. When both directions hold we write the <strong>biconditional</strong> $p \\leftrightarrow q$, read $p$ if and only if $q$, which is true exactly when $p$ and $q$ agree. Theorems of the form $n$ is odd iff $n^2$ is odd therefore demand two proofs, one per direction."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Implication and contrapositive",
+        "tex": "$$p \\to q \\equiv \\lnot p \\lor q, \\qquad p \\to q \\equiv \\lnot q \\to \\lnot p$$",
+        "note": "The first equivalence rewrites any implication with or; the second says every conditional is equivalent to its contrapositive."
+      },
+      "figure": { "caption": "The four truth-value cases of the conditional p to q: only the true-to-false row is false, highlighted in red." },
+      "example": {
+        "title": "Sorting out the relatives",
+        "problem": "Consider the true statement: if $x > 5$ then $x > 3$. With $x = 4$, evaluate the original, its converse, its inverse, and its contrapositive.",
+        "steps": [
+          "Original $x > 5 \\to x > 3$: this is $F \\to T$, which is true.",
+          "Converse $x > 3 \\to x > 5$: this is $T \\to F$, which is false.",
+          "Inverse $x \\le 5 \\to x \\le 3$: this is $T \\to F$, which is false.",
+          "Contrapositive $x \\le 3 \\to x \\le 5$: this is $F \\to F$, which is true."
+        ],
+        "result": "Only the original and its contrapositive are true; the converse and inverse agree with each other instead."
+      },
+      "checks": [
+        { "question": "In how many rows of its $4$-row truth table is the conditional $p \\to q$ true?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "What is $q \\to p$ called in relation to $p \\to q$?", "answer": ["converse"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Quantifiers and Nested Statements",
+      "paragraphs": [
+        "A <strong>predicate</strong> such as $P(x)$: $x$ is even becomes a proposition once $x$ is fixed, and <strong>quantifiers</strong> bind every value at once. The universal statement $\\forall x \\in D, P(x)$ claims $P$ holds for each member of the domain $D$, while the existential statement $\\exists x \\in D, P(x)$ claims $P$ holds for at least one member. Thus $\\forall n \\in \\mathbb{Z}, n^2 \\ge 0$ is true, $\\exists n \\in \\mathbb{Z}, n^2 = 2$ is false, and changing the domain can flip either verdict.",
+        "Negating a quantified statement flips the quantifier and negates the predicate. The denial of every student passed is not every student failed but at least one student failed: $\\lnot \\forall x\\, P(x) \\equiv \\exists x\\, \\lnot P(x)$. Symmetrically, denying that some prime is even means every prime is odd, which happens to be false because of $2$. These two rules extend the De Morgan laws from finite connectives to whole domains, with $\\forall$ behaving like a grand conjunction and $\\exists$ like a grand disjunction.",
+        "<strong>Nested quantifiers</strong> stack, and their order is decisive. The true claim $\\forall x \\in \\mathbb{Z}, \\exists y \\in \\mathbb{Z}, y = x + 1$ lets $y$ depend on $x$, while the reversed $\\exists y \\in \\mathbb{Z}, \\forall x \\in \\mathbb{Z}, y = x + 1$ demands one integer larger than every integer, which is impossible. Limits, continuity, and convergence in calculus are all nested-quantifier statements, so reading them inside out is a survival skill. Always ask which variable may depend on which before judging truth."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Negating quantifiers",
+        "tex": "$$\\lnot \\forall x\\, P(x) \\equiv \\exists x\\, \\lnot P(x), \\qquad \\lnot \\exists x\\, P(x) \\equiv \\forall x\\, \\lnot P(x)$$",
+        "note": "Negation flips each quantifier over the same domain: not-all becomes some-not, and not-any becomes all-not."
+      },
+      "figure": { "caption": "Quantifiers over a five-element domain: the universal claim needs every dot shaded while the existential claim needs just one witness." },
+      "example": {
+        "title": "Counting witnesses in a small domain",
+        "problem": "Let the domain be $D = \\{1, 2, 3\\}$. Determine whether $\\forall x \\in D, \\exists y \\in D, x < y$ holds, and count the ordered pairs $(x, y)$ with $x < y$.",
+        "steps": [
+          "List the pairs with $x < y$: $(1,2)$, $(1,3)$, and $(2,3)$, a total of $3$ pairs.",
+          "For $x = 1$ choose $y = 2$, and for $x = 2$ choose $y = 3$, so both have witnesses.",
+          "For $x = 3$ no $y$ in $D$ exceeds $3$, so the universal claim fails.",
+          "The negation holds instead: $\\exists x \\in D, \\forall y \\in D, x \\ge y$, witnessed by $x = 3$."
+        ],
+        "result": "There are $3$ satisfying pairs, but the statement is $false$ because $x = 3$ has no witness."
+      },
+      "checks": [
+        { "question": "How many ordered pairs $(x, y)$ with entries in $\\{1, 2, 3, 4\\}$ satisfy $x < y$?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "What is the quantifier $\\exists$ (there exists) called?", "answer": ["existential"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: how universals break",
+        "description": "Grow the domain and lower the satisfaction chance to see universal claims fail while existential claims survive.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Domain size", "min": 1, "max": 30, "step": 1, "value": 10, "unit": "" },
+          { "key": "p", "label": "Chance P(x) holds", "min": 0, "max": 1, "step": 0.05, "value": 0.8, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Direct Proof and Divisibility",
+      "paragraphs": [
+        "A <strong>proof</strong> is a chain of valid steps from accepted definitions and hypotheses to the claimed conclusion. In a <strong>direct proof</strong> of $p \\to q$ we assume $p$, unfold definitions, and derive $q$ with no detours. Definitions do the heavy lifting: to prove claims about even numbers we use $n$ is even iff $n = 2k$ for some integer $k$, and similarly $n = 2k + 1$ for odd $n$. Every step must follow from earlier ones by algebra or logic, never by example alone.",
+        "Parity arguments are the classic first proofs. To show the sum of two even integers is even, write them as $2r$ and $2s$, add to get $2r + 2s = 2(r + s)$, and note that $r + s$ is an integer, so the sum has the required form. The same template shows odd plus odd is even: $(2r+1) + (2s+1) = 2(r+s+1)$. Notice the structure: introduce names for the unknowns, compute, then match the definition. Checking $14 + 22 = 36$ illustrates the claim but proves nothing about all pairs.",
+        "Direct proof also handles divisibility: $a \\mid b$ means $b = ac$ for some integer $c$. To prove that divisibility is transitive, assume $a \\mid b$ and $b \\mid c$, write $b = ar$ and $c = bs$, then substitute to get $c = a(rs)$, which exhibits $a \\mid c$. Concrete instances such as $3 \\mid 12$ and $12 \\mid 36$ giving $3 \\mid 36$ follow the same pattern with $r = 4$ and $s = 3$. Whenever the hypothesis supplies equations, substitution usually carries the proof home."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Parity and divisibility definitions",
+        "tex": "$$n \\text{ even} \\iff n = 2k, \\qquad n \\text{ odd} \\iff n = 2k+1, \\qquad a \\mid b \\iff b = ac \\quad (k, c \\in \\mathbb{Z})$$",
+        "note": "The integers $k$ and $c$ range over all of $\\mathbb{Z}$; each proof step rewrites a word such as even into its defining equation and back."
+      },
+      "figure": { "caption": "Direct proof as a staircase: assume the hypothesis, unfold definitions, compute, and land on the conclusion 14 + 22 = 36." },
+      "example": {
+        "title": "Even plus even is even",
+        "problem": "Prove that the sum of any two even integers is even, and check the pattern on $14$ and $22$.",
+        "steps": [
+          "Let the evens be $m = 2r$ and $n = 2s$ for integers $r$ and $s$; here $r = 7$ and $s = 11$.",
+          "Add and factor: $m + n = 2r + 2s = 2(r + s)$.",
+          "Since $r + s$ is an integer ($18$ here), $m + n$ has the form $2k$.",
+          "Hence $m + n$ is even; indeed $14 + 22 = 36 = 2 \\times 18$."
+        ],
+        "result": "The sum $m + n = 2(r+s)$ is even for all integers $r$ and $s$."
+      },
+      "checks": [
+        { "question": "If $n = 2k + 1$ with $k = 6$, what is $n$?", "answer": 13, "placeholder": "Enter a number" },
+        { "question": "What proof method assumes the hypothesis and derives the conclusion step by step?", "answer": ["direct", "direct proof"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Proof by Contradiction",
+      "paragraphs": [
+        "A <strong>proof by contradiction</strong> starts by assuming the desired conclusion is false and derives an impossibility, often written $Q \\land \\lnot Q$. Since a contradiction cannot occur in valid reasoning, the assumption must be wrong and the original claim stands. Euclid used this strategy around $300$ BCE to prove that infinitely many primes exist. The method shines when direct attack stalls: assuming the opposite hands you an extra equation or object to work with.",
+        "The most famous example proves that $\\sqrt{2}$ is <strong>irrational</strong>. Suppose instead that $\\sqrt{2} = a/b$ in lowest terms, so $a$ and $b$ share no common factor. Squaring gives $a^2 = 2b^2$, so $a^2$ is even and hence $a$ is even, say $a = 2c$. Substituting back yields $4c^2 = 2b^2$, so $b^2 = 2c^2$ and $b$ is even too. Both $a$ and $b$ are even, contradicting lowest terms, so no such fraction exists.",
+        "Euclid's proof that primes never end follows the same arc. Assume finitely many primes $p_1, \\dots, p_n$, form $N = p_1 p_2 \\cdots p_n + 1$, and note that $N$ exceeds $1$ yet leaves remainder $1$ upon division by every listed prime. Hence no listed prime divides $N$, but $N$ must have some prime divisor, a contradiction. For the first four primes, $N = 2 \\cdot 3 \\cdot 5 \\cdot 7 + 1 = 211$, which is itself prime. The argument manufactures a new prime outside any finite list."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Contradiction schema",
+        "tex": "$$(\\lnot P \\to (Q \\land \\lnot Q)) \\to P$$",
+        "note": "If assuming not-$P$ produces both $Q$ and not-$Q$, the assumption is impossible and $P$ is proved."
+      },
+      "figure": { "caption": "Proof by contradiction: assuming not-P leads down two paths to Q and not-Q, which collide in a red contradiction cross." },
+      "example": {
+        "title": "No integer is both even and odd",
+        "problem": "Prove by contradiction that no integer can be both even and odd.",
+        "steps": [
+          "Assume some integer $n$ is both: $n = 2r$ and $n = 2s + 1$ for integers $r$ and $s$.",
+          "Equate the two forms: $2r = 2s + 1$, so $2(r - s) = 1$.",
+          "Thus $1$ is twice the integer $r - s$, making $1$ even, yet $1 = 2 \\cdot 0 + 1$ is odd.",
+          "The assumption yields $1$ both even and odd, a contradiction, so it is false."
+        ],
+        "result": "No integer is both even and odd."
+      },
+      "checks": [
+        { "question": "What is $2 \\cdot 3 \\cdot 5 \\cdot 7 + 1$ (Euclid's number for the first four primes)?", "answer": 211, "placeholder": "Enter a number" },
+        { "question": "What proof method assumes the negation of the claim and derives an impossibility?", "answer": ["contradiction", "indirect"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: hunting the new prime",
+        "description": "Grow the list of assumed primes and slow the search to watch a fresh prime factor of N = product + 1 appear.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Primes in list", "min": 2, "max": 16, "step": 1, "value": 4, "unit": "" },
+          { "key": "speed", "label": "Search speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Mathematical Induction",
+      "paragraphs": [
+        "Many theorems claim that $P(n)$ holds for every positive integer $n$, and checking cases one by one never ends. <strong>Mathematical induction</strong> topples them all like dominoes: prove the base case $P(1)$, then prove the inductive step that $P(k)$ implies $P(k+1)$ for arbitrary $k$. The base case knocks over the first domino and the step guarantees each domino fells the next, so all fall. This two-part pattern proves summation formulas, divisibility claims, and algorithm correctness.",
+        "The classic illustration sums the first $n$ positive integers: $1 + 2 + \\cdots + n = n(n+1)/2$. The base case $n = 1$ checks as $1 = 1 \\cdot 2/2$. For the step, assume the formula for $k$ and add $k + 1$ to both sides: $k(k+1)/2 + (k+1) = (k+1)(k+2)/2$, exactly the formula at $k + 1$. Gauss reportedly summed $1$ to $100$ as a schoolboy by pairing terms to get $50$ pairs of $101$, confirming $100 \\cdot 101/2 = 5050$.",
+        "Both parts are essential, and dropping either invites famous frauds. Without a base case, the step alone proves nothing: from all horses in a set of $k$ are one color one cannot conclude anything about $k + 1$ when the overlap argument collapses at $k = 1$. A faulty step is equally fatal, as in bogus proofs that all numbers equal zero. Always verify the base explicitly, state the inductive hypothesis word for word, and show the algebra that reaches $P(k+1)$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Principle of induction",
+        "tex": "$$(P(1) \\land \\forall k \\ge 1\\, (P(k) \\to P(k+1))) \\to \\forall n \\ge 1\\, P(n)$$",
+        "note": "Here $P(n)$ is any statement about $n$: establish the base $P(1)$ and the step $P(k) \\to P(k+1)$ to conclude $P(n)$ for all $n \\ge 1$."
+      },
+      "figure": { "caption": "Induction as falling dominoes: the base case topples P(1) and the inductive step carries the fall through P(5) and beyond." },
+      "example": {
+        "title": "Sum of the first n integers",
+        "problem": "Prove by induction that $1 + 2 + \\cdots + n = n(n+1)/2$ for all $n \\ge 1$, and evaluate the sum to $20$.",
+        "steps": [
+          "Base $n = 1$: the left side is $1$ and the right side is $1 \\cdot 2/2 = 1$. True.",
+          "Assume $1 + \\cdots + k = k(k+1)/2$ for some $k \\ge 1$ (the inductive hypothesis).",
+          "Add $k + 1$: the sum to $k + 1$ equals $k(k+1)/2 + (k+1) = (k+1)(k+2)/2$.",
+          "This is exactly the formula at $k + 1$, completing the step, so it holds for all $n$.",
+          "For $n = 20$: $20 \\cdot 21/2 = 210$."
+        ],
+        "result": "The formula holds for all $n \\ge 1$, and $1 + \\cdots + 20 = 210$."
+      },
+      "checks": [
+        { "question": "What is $1 + 2 + \\cdots + 20$?", "answer": 210, "placeholder": "Enter a number" },
+        { "question": "What is the step proving $P(k) \\to P(k+1)$ called?", "answer": ["inductive step", "inductive", "induction step"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Strong Induction and Recursion",
+      "paragraphs": [
+        "Some claims need more than the previous case: to prove $P(k+1)$ you may need $P(1)$ through $P(k)$ all at once. <strong>Strong induction</strong> grants exactly that stronger hypothesis, assuming every earlier case to reach the next. The base case still anchors the chain, but the step may reach arbitrarily far back. Proving that every integer beyond $1$ has a prime divisor uses this power: either $k+1$ is prime, or it splits into smaller factors that already have prime divisors by hypothesis.",
+        "<strong>Recursive definitions</strong> build sequences from earlier terms, and strong induction is their natural partner. The Fibonacci sequence sets $F_1 = F_2 = 1$ and $F_n = F_{n-1} + F_{n-2}$ for $n \\ge 3$, generating $1, 1, 2, 3, 5, 8, 13, 21, 34, 55$. Because each term needs two predecessors, ordinary induction stalls while strong induction glides. Such recurrences model rabbit populations, staircase climbs, and the running time of naive recursive algorithms.",
+        "The same idea scales to <strong>structural induction</strong> over formulas, trees, and lists: prove the claim for atoms and show each construction rule preserves it. A compiler correctness proof verifies literal expressions directly, then shows that combining correct subexpressions keeps the whole correct. Whether the ladder is numbers, sequences, or syntax trees, the moral is identical: anchor the smallest cases and let each construction step inherit the property. Mastering these patterns turns formidable theorems into routine climbs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Fibonacci recurrence",
+        "tex": "$$F_1 = F_2 = 1, \\qquad F_n = F_{n-1} + F_{n-2} \\quad (n \\ge 3)$$",
+        "note": "The recurrence defines each term from the two before it; strong induction proves properties of all $F_n$ at once."
+      },
+      "figure": { "caption": "The Fibonacci recursion tree for F(5): each call splits into two smaller calls until reaching the base leaves F(1) and F(2)." },
+      "example": {
+        "title": "Computing Fibonacci numbers",
+        "problem": "Use the recurrence $F_1 = F_2 = 1$, $F_n = F_{n-1} + F_{n-2}$ to compute $F_{10}$, showing every intermediate term.",
+        "steps": [
+          "$F_3 = 1 + 1 = 2$ and $F_4 = 2 + 1 = 3$.",
+          "$F_5 = 3 + 2 = 5$ and $F_6 = 5 + 3 = 8$.",
+          "$F_7 = 8 + 5 = 13$ and $F_8 = 13 + 8 = 21$.",
+          "$F_9 = 21 + 13 = 34$ and $F_{10} = 34 + 21 = 55$."
+        ],
+        "result": "$F_{10} = 55$."
+      },
+      "checks": [
+        { "question": "With $F_1 = F_2 = 1$ and $F_n = F_{n-1} + F_{n-2}$, what is $F_{10}$?", "answer": 55, "placeholder": "Enter a number" },
+        { "question": "What is it called when an object is defined in terms of smaller instances of itself?", "answer": ["recursion", "recursive definition"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: sums grow term by term",
+        "description": "Add terms one by one to watch partial sums climb toward the closed form that induction proves.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Number of terms", "min": 1, "max": 30, "step": 1, "value": 10, "unit": "" },
+          { "key": "r", "label": "Common ratio", "min": 0.1, "max": 0.9, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

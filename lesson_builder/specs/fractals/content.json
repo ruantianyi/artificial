@@ -1,0 +1,292 @@
+{
+  "slug": "fractals",
+  "title": "Fractals & Self-Similarity",
+  "subtitle": "Iterate tiny rules into infinite coastlines, snowflakes, and galaxies of complex dynamics, and measure their roughness with fractional dimension.",
+  "heroLead": "The Geometry of",
+  "overview": "Fractals pack infinite detail into finite space through iteration and self-similarity. This lesson builds the Cantor set, Koch snowflake, and Sierpinski triangle, defines Hausdorff dimension, escapes into the Mandelbrot and Julia sets, links fractals to chaos, and measures the roughness of nature from coastlines to clouds.",
+  "sim": {
+    "type": "series",
+    "title": "Iteration Lab: Growing a Fractal Stage by Stage",
+    "description": "Raise the number of stages and the growth ratio to watch piece counts explode geometrically while scaled lengths shrink toward a fractal limit.",
+    "config": { "mode": "geometric" },
+    "sliders": [
+      { "key": "n", "label": "Iteration stages (n)", "min": 0, "max": 12, "step": 1, "value": 5, "unit": "stages" },
+      { "key": "r", "label": "Growth ratio (r)", "min": 0.1, "max": 4, "step": 0.1, "value": 1.333, "unit": "x" },
+      { "key": "x", "label": "Initial length (L0)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "units" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Iteration: One Rule, Infinite Structure",
+      "paragraphs": [
+        "A fractal is a shape that looks equally complex no matter how far you zoom in. A smooth curve eventually looks like a straight line under magnification, but a fractal keeps revealing new detail at every scale, from mountain ranges seen from orbit down to the jagged edge of a single rock. The key idea behind this endless structure is <strong>iteration</strong>: applying one simple rule again and again, with each output becoming the next input. Few concepts repay study as richly, because one short rule can generate infinite complexity.",
+        "The second key idea is <strong>self-similarity</strong>: parts of the object resemble the whole. A fern leaf is made of leaflets that look like miniature ferns, and each leaflet is made of still smaller copies. Exact self-similarity means the copies are perfect scaled replicas, as in the mathematical fractals of this lesson, while nature usually shows statistical self-similarity, where the resemblance is rough rather than exact. Coastlines, clouds, lightning bolts, and blood vessels all show this statistical scaling over several orders of magnitude.",
+        "Iteration plus scaling explains the famous coastline paradox noticed by Lewis Richardson: the measured length of a coastline grows as the measuring ruler shrinks. A $100\\,\\text{km}$ ruler skips over bays that a $10\\,\\text{km}$ ruler follows, so the shorter ruler records a larger total. For an ordinary curve the measurements converge, but for a fractal coast they follow a power law with no finite limit. This lesson turns that puzzle into a number, the fractal dimension, and into pictures, the great escape-time sets."
+      ],
+      "formula": {
+        "heading": "KEY ITERATION · a fixed rule applied repeatedly",
+        "tex": "$$x_{n+1} = f(x_n), \\qquad x_0 \\text{ given}$$",
+        "note": "$f$ is the fixed rule, $x_n$ the state after $n$ steps, and $x_0$ the starting value; the orbit is the sequence $x_0, x_1, x_2, \\ldots$."
+      },
+      "figure": { "caption": "A function machine feeding its output back into its input three times, beside nested squares showing exact self-similarity at scales 1, 1/2, and 1/4." },
+      "example": {
+        "title": "Iterating a quadratic rule",
+        "problem": "Start from $x_0 = 1.1$ and apply the rule $f(x) = x^2$ three times to find $x_1$, $x_2$, and $x_3$.",
+        "steps": [
+          "First pass: $x_1 = (1.1)^2 = 1.21$.",
+          "Feed it back in: $x_2 = (1.21)^2 = 1.4641$.",
+          "Feed it back again: $x_3 = (1.4641)^2 = 2.1436$.",
+          "Three short steps more than doubled the value, showing how fast iteration amplifies."
+        ],
+        "result": "$x_3 \\approx 2.144$."
+      },
+      "checks": [
+        { "question": "Start from $x_0 = 0$ and iterate $x_{n+1} = x_n/2 + 1$ twice. What is $x_2$?", "answer": 1.5, "placeholder": "Enter a number" },
+        { "question": "What property means parts of a shape resemble the whole at smaller scales?", "answer": ["self-similarity", "self similarity", "selfsimilarity"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Cantor Set: Dust from Deletion",
+      "paragraphs": [
+        "The <strong>Cantor set</strong>, published by Georg Cantor in 1883, is the simplest exactly self-similar fractal. Begin with the unit interval $[0,1]$, delete the open middle third $(1/3, 2/3)$, and keep the two closed pieces $[0,1/3]$ and $[2/3,1]$. Repeat the surgery on every surviving piece forever: at stage $n$ there are $N_n = 2^n$ segments, each of length $(1/3)^n$. The Cantor set is whatever survives all infinitely many deletions, a dust of points scattered across the original interval.",
+        "The total length removed tells a startling story. Stage $1$ deletes $1/3$, stage $2$ deletes $2/9$, stage $3$ deletes $4/27$, and the removed lengths form a geometric series summing to exactly $1$. The Cantor set therefore has length zero, yet it is far from empty: endpoints such as $0$, $1$, $1/3$, and $2/3$ are never deleted. In base $3$, the survivors are precisely the numbers writable using only the digits $0$ and $2$, which proves the set is as numerous as all real numbers.",
+        "Exact self-similarity is visible at every stage: magnify either half of the construction by a factor of $3$ and you recover the whole pattern. Each piece is a perfect copy scaled by $r = 1/3$, and there are $N = 2$ such copies, the two numbers that will determine the fractal dimension in Chapter 3. The Cantor set also previews a paradox found throughout fractal geometry: an object can be huge in one sense, uncountably infinite, yet negligibly small in another, with zero length. Dimension will reconcile the two views."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Cantor piece count and surviving length",
+        "tex": "$$N_n = 2^n, \\qquad L_n = \\left(\\frac{2}{3}\\right)^n L_0$$",
+        "note": "$N_n$ counts the surviving segments after $n$ stages and $L_n$ their total length starting from initial length $L_0$."
+      },
+      "figure": { "caption": "Stages 0 through 4 of the Cantor set as stacked bars, with surviving segments doubling each row while total ink fades toward dust." },
+      "example": {
+        "title": "How much survives four stages?",
+        "problem": "Start with $L_0 = 1$. Find the number of segments and the total surviving length after $n = 4$ stages of middle-third deletion.",
+        "steps": [
+          "Segment count doubles each stage: $N_4 = 2^4 = 16$.",
+          "Each segment has length $(1/3)^4 = 1/81 \\approx 0.01235$.",
+          "Total surviving length: $L_4 = 16/81 \\approx 0.1975$.",
+          "Removed so far: $1 - 16/81 = 65/81 \\approx 0.802$, already four-fifths gone."
+        ],
+        "result": "$N_4 = 16$ segments with total length $L_4 = 16/81 \\approx 0.198$."
+      },
+      "checks": [
+        { "question": "How many segments survive after $n = 5$ stages of the Cantor construction?", "answer": 32, "placeholder": "Enter a number" },
+        { "question": "The Cantor set is built by deleting the middle ___ of each surviving interval.", "answer": ["third", "thirds"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: deleting toward dust",
+        "description": "Increase the stage count to watch the piece count double while the surviving total length decays geometrically toward zero.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Stages (n)", "min": 0, "max": 10, "step": 1, "value": 4, "unit": "stages" },
+          { "key": "r", "label": "Kept fraction (r)", "min": 0.1, "max": 0.9, "step": 0.05, "value": 0.65, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Fractal Dimension: Measuring Roughness",
+      "paragraphs": [
+        "Ordinary dimension counts the directions you can move: a line is $1$-dimensional, a square $2$-dimensional, a cube $3$-dimensional. But how should we describe the Cantor dust, which is more than a scattering of isolated points yet less than a continuous curve? The answer is the <strong>similarity dimension</strong>: if an object splits into $N$ copies of itself scaled by $1/s$, its dimension is $D = \\log N / \\log s$. A segment split into $3$ copies scaled by $1/3$ gives $D = 1$, and a square split into $9$ copies gives $D = 2$, exactly as expected.",
+        "Fractals earn fractional values from the same formula. The Cantor set has $N = 2$ copies at scale $1/3$, so $D = \\log 2 / \\log 3 \\approx 0.6309$, between a point and a line. The Koch curve of Chapter 4 gives $D = \\log 4 / \\log 3 \\approx 1.2619$, rougher than a line but thinner than a surface. Any logarithm base works because the base cancels in the ratio; base $10$, base $e$, and base $2$ all give identical answers.",
+        "The similarity formula applies to exactly self-similar sets, while the deeper <strong>Hausdorff dimension</strong>, defined by Felix Hausdorff in 1918, extends the idea to every set through efficient coverings by tiny balls. For the classic fractals in this lesson the two definitions agree, so we use the simple ratio freely. Dimension now becomes a dial rather than a ladder: it quantifies roughness, with coastlines near $1.25$, clouds near $2.35$, and a crumpled ball of paper near $2.5$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · similarity (Hausdorff) dimension",
+        "tex": "$$D = \\frac{\\log N}{\\log s}, \\qquad N = s^D$$",
+        "note": "$N$ is the number of self-similar copies, $s$ the magnification factor mapping one copy back to the whole, and $D$ the resulting (possibly fractional) dimension."
+      },
+      "figure": { "caption": "A log-log plot of copy count versus magnification for a segment, square, Cantor set, and Koch curve, with each slope labelled as its dimension." },
+      "example": {
+        "title": "Dimension of the Koch curve",
+        "problem": "Each Koch iteration replaces $1$ segment with $N = 4$ copies, each scaled by $1/3$ so $s = 3$. Compute the similarity dimension.",
+        "steps": [
+          "Insert into the formula: $D = \\log 4 / \\log 3$.",
+          "Use common logs: $\\log_{10} 4 = 0.60206$ and $\\log_{10} 3 = 0.47712$.",
+          "Divide: $D = 0.60206 / 0.47712 = 1.26186$.",
+          "Check with natural logs: $\\ln 4 / \\ln 3 = 1.38629 / 1.09861 = 1.26186$."
+        ],
+        "result": "$D = \\log 4 / \\log 3 \\approx 1.2619$."
+      },
+      "checks": [
+        { "question": "The Cantor set has N = 2 copies at magnification s = 3. What is its dimension log 2 / log 3, to 4 decimals?", "answer": 0.6309, "placeholder": "Enter a number" },
+        { "question": "What single word names the fractional exponent D that quantifies a fractal's roughness?", "answer": ["dimension"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Koch Curve and Snowflake",
+      "paragraphs": [
+        "In 1904 Helge von Koch answered a puzzle: can a continuous curve be jagged at every point, with no tangent anywhere? His construction starts with a segment, removes the middle third, and replaces it with the two sides of an outward equilateral triangle. Each iteration turns every segment into $N = 4$ pieces scaled by $1/3$, so after $n$ stages there are $4^n$ segments of length $(1/3)^n$. The limit is the <strong>Koch curve</strong>, continuous everywhere yet differentiable nowhere.",
+        "Lengths grow without bound even as the curve stays in a small region. Because each stage multiplies total length by $4/3$, a curve starting at $L_0 = 1$ reaches $(4/3)^{10} \\approx 17.76$ after ten stages and diverges to infinity in the limit. Glue three Koch curves into a triangle and you get the <strong>Koch snowflake</strong>, first sketched by Koch in 1904: a finite, snowflake-shaped flake with an infinitely long perimeter. Infinity has been fenced inside a postcard.",
+        "The enclosed area, surprisingly, stays finite and is easy to compute. The initial equilateral triangle of area $A_0$ gains $3 \\cdot 4^{n-1}$ new triangles of area $A_0 / 9^n$ at stage $n$, a geometric series with ratio $4/9$ that sums to $A = (8/5)A_0$. Each extra stage adds less than half of what the previous one added. Infinite perimeter with finite area is the signature paradox of fractals, and it foreshadows the coastline measurements of Chapter 8."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Koch length growth and snowflake area",
+        "tex": "$$L_n = \\left(\\frac{4}{3}\\right)^n L_0, \\qquad A = \\frac{8}{5} A_0$$",
+        "note": "$L_n$ is the curve length after $n$ stages from $L_0$, and $A$ is the limiting snowflake area from the starting triangle area $A_0$."
+      },
+      "figure": { "caption": "Koch curve stages 0, 1, and 2 drawn as polylines with segment counts 1, 4, 16, beside the closed snowflake with its 8/5 area limit noted." },
+      "example": {
+        "title": "Length after three stages",
+        "problem": "A Koch curve starts with $L_0 = 1$. Find the number of segments and the total length after $n = 3$ stages.",
+        "steps": [
+          "Segment count: $N_3 = 4^3 = 64$.",
+          "Each segment has length $(1/3)^3 = 1/27$.",
+          "Total length: $L_3 = 64/27 \\approx 2.3704$.",
+          "Equivalently $L_3 = (4/3)^3 = 64/27$, already more than double the start."
+        ],
+        "result": "$N_3 = 64$ segments with $L_3 = 64/27 \\approx 2.370$."
+      },
+      "checks": [
+        { "question": "A Koch curve with L0 = 1 reaches what total length after n = 2 stages? Give 16/9 as a decimal.", "answer": 1.7778, "placeholder": "Enter a number" },
+        { "question": "The Koch snowflake encloses finite area but has what kind of perimeter?", "answer": ["infinite"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: length that never stops",
+        "description": "Step through Koch stages to see the segment count quadruple while total length grows by a factor of 4/3 every stage.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Stages (n)", "min": 0, "max": 8, "step": 1, "value": 3, "unit": "stages" },
+          { "key": "r", "label": "Length ratio (r)", "min": 1, "max": 2, "step": 0.05, "value": 1.35, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Sierpinski Triangle and Carpet",
+      "paragraphs": [
+        "Waclaw Sierpinski described his triangle in 1915: start with a filled equilateral triangle, remove the open central triangle joining the edge midpoints, and repeat inside each of the three surviving upright triangles. At stage $n$ there are $3^n$ filled triangles, each scaled by $(1/2)^n$, and the survivors form a lacy <strong>gasket</strong> of ever-finer holes. Like the Cantor set it is exactly self-similar, with $N = 3$ copies at magnification $s = 2$, giving dimension $D = \\log 3 / \\log 2 \\approx 1.585$.",
+        "Area drains away geometrically while the boundary explodes. Each stage keeps $3/4$ of the previous area, so $A_n = (3/4)^n A_0$ tends to zero: after ten stages only about $5.6\\%$ remains. Yet every removed triangle contributes fresh edges, and the total perimeter diverges to infinity. The limit has zero area but contains the complete boundary of every hole punched along the way, another variation on the finite-area, infinite-perimeter theme of the snowflake.",
+        "The same idea works in other shapes. The <strong>Sierpinski carpet</strong> deletes the center square of a $3 \\times 3$ grid, keeping $N = 8$ copies at $s = 3$ for dimension $\\log 8 / \\log 3 \\approx 1.8928$, and its 3D cousin the Menger sponge keeps $N = 20$ cubes for dimension $\\log 20 / \\log 3 \\approx 2.7268$. Even Pascal's triangle hides a Sierpinski gasket: color the odd entries black and the even entries white, and the triangle emerges. Arithmetic modulo $2$ draws the same fractal."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Sierpinski triangle area decay",
+        "tex": "$$A_n = \\left(\\frac{3}{4}\\right)^n A_0, \\qquad D = \\frac{\\log 3}{\\log 2} \\approx 1.585$$",
+        "note": "$A_n$ is the surviving filled area after $n$ stages from $A_0$, and $D$ is the similarity dimension from $N = 3$ copies at magnification $s = 2$."
+      },
+      "figure": { "caption": "Sierpinski triangle stages 0 to 3 with filled counts 1, 3, 9, 27, beside the stage-2 carpet with its 8 kept squares per block." },
+      "example": {
+        "title": "Area after three stages",
+        "problem": "A Sierpinski triangle starts with area $A_0 = 1$. Find the surviving filled area and the number of filled triangles after $n = 3$ stages.",
+        "steps": [
+          "Filled count triples each stage: $3^3 = 27$ triangles.",
+          "Each has area $(1/4)^3 = 1/64$ of the original.",
+          "Total: $A_3 = 27/64 = (3/4)^3 \\approx 0.4219$.",
+          "Removed so far: $1 - 27/64 = 37/64 \\approx 0.578$."
+        ],
+        "result": "$27$ filled triangles with total area $A_3 = 27/64 \\approx 0.422$."
+      },
+      "checks": [
+        { "question": "A Sierpinski triangle with A0 = 1 keeps what filled area after n = 2 stages? Give 9/16 as a decimal.", "answer": 0.5625, "placeholder": "Enter a number" },
+        { "question": "The Sierpinski triangle is also called the Sierpinski ...?", "answer": ["gasket"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Mandelbrot Set",
+      "paragraphs": [
+        "The most famous fractal lives in the complex plane. Pick a complex number $c$, start from $z_0 = 0$, and iterate $z_{n+1} = z_n^2 + c$. If the orbit stays bounded forever, $c$ belongs to the <strong>Mandelbrot set</strong>; if it escapes to infinity, it does not. The test is practical because of the escape radius: once $|z_n| > 2$ (and exceeds $|c|$), the orbit must diverge. Try $c = 1$: the orbit $0, 1, 2, 5, 26, \\ldots$ escapes at once, while $c = -1$ cycles $0, -1, 0, -1, \\ldots$ forever.",
+        "Plotting the set means testing millions of $c$ values on a grid and coloring each pixel by how fast its orbit escapes, with black for points that never escape. Benoit Mandelbrot published the first detailed images in 1980, and the picture is astonishing: a heart-shaped cardioid studded with circular bulbs, filaments, and miniature copies of the whole set buried at every magnification. Zooming into the boundary reveals spirals, seahorses, and endless decoration, yet the entire infinite picture comes from one line of arithmetic.",
+        "The boundary of the Mandelbrot set is itself a fractal of dimension $2$, proved by Mitsuhiro Shishikura in 1998: it is so crinkled that it fills area in the dimensional sense. Each bulb has dynamical meaning: parameters $c$ inside a bulb produce attractive cycles of a fixed period, and the bulbs attach to the cardioid in an order governed by number theory. The set is also connected, proved by Adrien Douady and John Hubbard in 1982, so every black island you see is joined to the mainland by an invisibly thin filament."
+      ],
+      "formula": {
+        "heading": "KEY ITERATION · the Mandelbrot rule and escape test",
+        "tex": "$$z_{n+1} = z_n^2 + c, \\qquad z_0 = 0, \\qquad |z_n| > 2 \\Rightarrow \\text{escapes}$$",
+        "note": "$c$ is the tested parameter, $z_n$ its orbit from $0$, and escape past radius $2$ proves $c$ lies outside the set."
+      },
+      "figure": { "caption": "The complex plane with the cardioid-and-bulb body of the Mandelbrot set, the escape circle of radius 2, and the escaping orbit of c = 1 versus the trapped 2-cycle of c = -1." },
+      "example": {
+        "title": "Testing c = 1 and c = -1",
+        "problem": "Iterate $z_{n+1} = z_n^2 + c$ from $z_0 = 0$ for $c = 1$ and for $c = -1$, and decide which parameter belongs to the Mandelbrot set.",
+        "steps": [
+          "For $c = 1$: $z_1 = 1$, $z_2 = 2$, $z_3 = 5$, $z_4 = 26$.",
+          "Since $|z_3| = 5 > 2$, the orbit escapes, so $c = 1$ is outside the set.",
+          "For $c = -1$: $z_1 = -1$, $z_2 = 0$, $z_3 = -1$, cycling $0, -1$ forever.",
+          "The orbit is bounded with $|z| \\le 1$, so $c = -1$ belongs to the set."
+        ],
+        "result": "$c = 1$ escapes (outside); $c = -1$ is trapped in a 2-cycle (inside)."
+      },
+      "checks": [
+        { "question": "For c = 1 with z0 = 0, the orbit is 0, 1, 2, 5, ... What is z_3?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Orbits that never exceed the escape radius stay ...?", "answer": ["bounded"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: escape or trap on the real line",
+        "description": "Vary the parameter c in x -> x^2 + c to see real orbits settle into a cycle or explode past the escape radius.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Parameter c", "min": -2, "max": 1, "step": 0.05, "value": -0.5, "unit": "" },
+          { "key": "b", "label": "Starting x0", "min": -1, "max": 1, "step": 0.1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Julia Sets, Chaos, and the Logistic Map",
+      "paragraphs": [
+        "Fix the parameter $c$ and vary the starting point instead, and the Mandelbrot rule produces a <strong>Julia set</strong>: the boundary between starting values whose orbits escape and those that stay trapped. Gaston Julia analyzed these sets in 1918, long before computers could draw them. The two families are linked by a beautiful dictionary: the Julia set for $c$ is connected exactly when $c$ itself lies in the Mandelbrot set, and shatters into Cantor dust otherwise. One atlas classifies infinitely many fractals.",
+        "The same iteration idea drives <strong>chaos</strong> on the real line through the logistic map $x_{n+1} = r x_n (1 - x_n)$, a model of population growth studied by Robert May in 1976. As the growth rate $r$ rises from $1$ to $4$, the long-term behavior bifurcates: fixed point, 2-cycle, 4-cycle, 8-cycle, doubling faster and faster until chaos begins near $r \\approx 3.57$. The bifurcation ratios converge to the Feigenbaum constant $\\delta \\approx 4.669$, the same number for every smooth unimodal map.",
+        "Chaos means sensitive dependence on initial conditions: two orbits starting $10^{-6}$ apart diverge exponentially, so prediction needs impossibly precise data. Yet chaotic attractors have fractal geometry, with non-integer dimension and self-similar band structure visible in the bifurcation diagram. The circle closes: iteration generates fractals, fractals bound chaotic motion, and the period-doubling cascade is itself a fractal scaling law. Deterministic rules, run repeatedly, produce effective randomness with geometric order underneath."
+      ],
+      "formula": {
+        "heading": "KEY ITERATION · the logistic map",
+        "tex": "$$x_{n+1} = r\\,x_n(1 - x_n), \\qquad x^* = 1 - \\frac{1}{r}$$",
+        "note": "$r$ is the growth rate between $0$ and $4$, $x_n$ the population fraction in $[0,1]$, and $x^*$ the nonzero fixed point where the orbit can settle."
+      },
+      "figure": { "caption": "The logistic bifurcation diagram from r = 2.5 to 4 with the period-doubling cascade, the chaos onset near 3.57, and the chaotic band shaded beyond it." },
+      "example": {
+        "title": "Two steps of the logistic map",
+        "problem": "Take $r = 2$ and $x_0 = 0.3$. Compute $x_1$ and $x_2$, and find the fixed point $x^*$.",
+        "steps": [
+          "First step: $x_1 = 2(0.3)(0.7) = 0.42$.",
+          "Second step: $x_2 = 2(0.42)(0.58) = 0.4872$.",
+          "Fixed point: $x^* = 1 - 1/2 = 0.5$.",
+          "The orbit $0.3, 0.42, 0.4872, \\ldots$ is already closing in on $0.5$."
+        ],
+        "result": "$x_1 = 0.42$, $x_2 = 0.4872$, converging to $x^* = 0.5$."
+      },
+      "checks": [
+        { "question": "For the logistic map with r = 2, what is the nonzero fixed point x* = 1 - 1/r?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "Exponential divergence of nearby orbits is the signature of ...?", "answer": ["chaos", "chaotic"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Fractals in Nature: Coastlines and Beyond",
+      "paragraphs": [
+        "Real coastlines behave like mathematical fractals over an impressive range of scales. Richardson found that the measured length $L$ grows with shrinking ruler $\\epsilon$ as a power law $L(\\epsilon) \\sim \\epsilon^{1-D}$, so plotting $\\log L$ against $\\log \\epsilon$ gives a straight line whose slope is $1 - D$. The west coast of Britain yields $D \\approx 1.25$, Norway's fjords reach $D \\approx 1.52$, and each value quantifies wiggliness as precisely as the Koch dimension $1.2619$ quantifies its idealized cousin.",
+        "When no exact copies exist, dimension is measured by <strong>box counting</strong>: cover the object with boxes of side $\\epsilon$, count the occupied boxes $N(\\epsilon)$, and read the slope $D = \\log N / \\log(1/\\epsilon)$ from a log-log plot. Pollock's drip paintings score $D \\approx 1.7$, human lungs branch with $D \\approx 2.97$ to pack a tennis court of surface into the chest, and galaxy surveys find $D \\approx 2$ out to hundreds of megaparsecs. One method spans art, anatomy, and cosmology.",
+        "Engineers now design with fractals deliberately. Fractal antennas coil a long electrical length into a phone-sized patch, giving multiband reception from a self-similar trace. Computer graphics grows mountains, clouds, and alien terrain from midpoint-displacement fractals, the technique behind the CGI in countless films. And materials scientists build fractal electrodes and aerogels whose huge internal surfaces, like the Sierpinski sponges of Chapter 5, store charge and insulate heat. Roughness, once a nuisance, is now a specification."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · ruler scaling and box counting",
+        "tex": "$$L(\\epsilon) \\sim \\epsilon^{1-D}, \\qquad D = \\frac{\\log N(\\epsilon)}{\\log(1/\\epsilon)}$$",
+        "note": "$L(\\epsilon)$ is the length measured with ruler $\\epsilon$, $N(\\epsilon)$ the occupied box count at box size $\\epsilon$, and $D$ the estimated fractal dimension."
+      },
+      "figure": { "caption": "A jagged coastline measured with long and short rulers giving larger totals for smaller rulers, beside a box-counting grid with the log-log slope labelled as D." },
+      "example": {
+        "title": "Dimension from two ruler readings",
+        "problem": "A coast measures $2000\\,\\text{km}$ with a $100\\,\\text{km}$ ruler and $2400\\,\\text{km}$ with a $50\\,\\text{km}$ ruler. Estimate its fractal dimension.",
+        "steps": [
+          "Halving the ruler multiplies length by $2400/2000 = 1.2$.",
+          "Scaling law: $1.2 = 2^{D-1}$, since $\\epsilon$ shrank by $2$.",
+          "Take logs: $D - 1 = \\log 1.2 / \\log 2 = 0.07918 / 0.30103 = 0.26303$.",
+          "Hence $D = 1.26303$, strikingly close to the Koch curve value."
+        ],
+        "result": "$D \\approx 1.263$."
+      },
+      "checks": [
+        { "question": "If a coast has D = 1.5, halving the ruler multiplies the measured length by 2^0.5. Give that factor to 4 decimals.", "answer": 1.4142, "placeholder": "Enter a number" },
+        { "question": "Whose coastline measurements revealed the ruler-size paradox: Lewis ...?", "answer": ["richardson"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: fitting a fractal dimension",
+        "description": "Add noise to a log-log ruler plot and watch the fitted slope, and hence the estimated dimension, wobble around its true value.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "True slope (1-D)", "min": -1, "max": 0, "step": 0.05, "value": -0.25, "unit": "" },
+          { "key": "noise", "label": "Measurement noise", "min": 0, "max": 1, "step": 0.05, "value": 0.2, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

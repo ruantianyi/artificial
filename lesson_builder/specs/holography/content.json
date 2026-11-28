@@ -1,0 +1,284 @@
+{
+  "slug": "holography",
+  "title": "Holography and 3D Imaging",
+  "subtitle": "Split a laser into reference and object beams, freeze their interference fringes in film, and replay a window onto the scene with true depth, parallax, and color.",
+  "heroLead": "Recording Light Itself",
+  "overview": "Holograms store the full light field, not just brightness. This lesson traces two-beam interference from fringe recording to off-axis replay, explains viewing angle and coherence, compares transmission, reflection, and rainbow types, and ends with digital holography, interferometry, and holographic storage.",
+  "sim": {
+    "type": "wave",
+    "title": "Interference Lab: Two Beams Write a Hologram",
+    "description": "Tune the wavelength, strength, and relative phase of two laser beams and watch the interference fringes they would freeze into film.",
+    "config": { "mode": "beat" },
+    "sliders": [
+      { "key": "wavelength", "label": "Laser wavelength", "min": 400, "max": 700, "step": 5, "value": 633, "unit": "nm" },
+      { "key": "amplitude", "label": "Beam amplitude", "min": 0, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "phase", "label": "Relative phase", "min": 0, "max": 360, "step": 5, "value": 0, "unit": "deg" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "A Photograph Forgets the Phase",
+      "paragraphs": [
+        "An ordinary photograph records only the brightness arriving at each point of the sensor, throwing away almost everything about the light wave itself. A light wave carries both an amplitude, which sets brightness, and a phase, which records how far along its oscillation cycle the wave is when it arrives. Because film and silicon respond only to deposited energy, they measure the time-averaged intensity $I$, proportional to the squared field, and all phase information vanishes. Two waves with the same brightness but different phases expose exactly the same gray value.",
+        "Phase matters because it encodes direction, distance, and the three-dimensional shape of the scene. Light scattered from a near cheek and a distant ear reaches the camera with different phases, and that difference is what separates your two eyes when you look at the real face. A lens refocuses some of this geometric information by bending rays back into an image, but the recorded picture is flat: moving your head reveals no new detail around occlusions. The <strong>light field</strong>, the full set of rays with their phases, has collapsed into a two-dimensional table of intensities.",
+        "A hologram solves this loss by recording the interference pattern between the light scattered from the object and a clean, known <strong>reference beam</strong> from the same laser. Where the two waves arrive in step they reinforce, and where they arrive out of step they cancel, so the phase of the object wave is converted into a pattern of bright and dark fringes that film can store. Hungarian physicist Dennis Gabor invented the principle in 1947 while improving electron microscopes, earning the 1971 Nobel Prize in Physics. Practical holography waited for the laser, whose coherent light finally made crisp, stable fringes possible."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Light wave and recorded intensity",
+        "tex": "$$E = E_0\\cos(kx - \\omega t + \\phi),\\qquad I = \\langle E^2\\rangle = \\frac{E_0^2}{2}$$",
+        "note": "$E_0$ is the wave amplitude, $k = 2\\pi/\\lambda$ the wavenumber, $\\omega$ the angular frequency, $\\phi$ the phase that a photograph discards, and $I$ the time-averaged intensity the sensor records."
+      },
+      "figure": { "caption": "Light as a travelling wave with amplitude and phase, beside a camera sensor that keeps only brightness while the phase drains away." },
+      "example": {
+        "title": "Photon flood from a helium-neon laser",
+        "problem": "A $1.0\\,\\text{mW}$ helium-neon laser emits red light at $\\lambda = 633\\,\\text{nm}$. How many photons does it deliver per second, and what is the frequency of the light?",
+        "steps": [
+          "Photon energy: $E = hc/\\lambda = (6.626\\times10^{-34})(3.00\\times10^8)/(633\\times10^{-9}) = 3.14\\times10^{-19}\\,\\text{J}$.",
+          "Photon rate: $N = P/E = 1.0\\times10^{-3}/3.14\\times10^{-19} = 3.18\\times10^{15}$ photons per second.",
+          "Frequency: $f = c/\\lambda = 3.00\\times10^8/633\\times10^{-9} = 4.74\\times10^{14}\\,\\text{Hz}$."
+        ],
+        "result": "About $3.2\\times10^{15}$ photons per second at $f = 4.74\\times10^{14}\\,\\text{Hz}$: an enormous stream whose shared phase makes interference possible."
+      },
+      "checks": [
+        { "question": "Green light has wavelength $500\\,\\text{nm}$. What is its frequency in Hz? Use $c = 3.00\\times10^8\\,\\text{m/s}$.", "answer": 6e14, "placeholder": "Enter a number" },
+        { "question": "A photograph records brightness but discards which wave property?", "answer": ["phase"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Two Beams That Remember: Reference and Object",
+      "paragraphs": [
+        "A hologram starts with one laser beam split into two partners with a fixed phase relationship. The <strong>object beam</strong> illuminates the scene and scatters toward the recording plate, carrying a complicated wavefront stamped with the shape of the object. The <strong>reference beam</strong> travels directly to the plate along a clean, known path, usually expanded into a smooth spherical or plane wave. Because both beams descend from the same laser, their relative phase stays locked, and they interfere stably instead of washing out into uniform gray.",
+        "On the plate the two fields add before the film squares them, and the cross term is the treasure. Writing the intensities as $I_1$ and $I_2$ with phase difference $\\delta$, the total is $I=I_1+I_2+2\\sqrt{I_1I_2}\\cos\\delta$. The first two terms are smooth background fog, while the cosine term oscillates between reinforcement and cancellation as $\\delta$ varies across the plate. Crucially, this fringe pattern contains both the amplitude and the phase of the object wave, encoded as the local contrast and position of the fringes, so nothing about the object wave is lost except overall brightness scaling.",
+        "The strength of the fringes is measured by the <strong>fringe visibility</strong>, defined as $V=(I_{max}-I_{min})/(I_{max}+I_{min})$, which reaches 1 when the two beams have equal intensity and drops toward 0 when one beam dominates. Holographers therefore balance the beam ratio, often near 1:1 for maximum contrast, using beam splitters and neutral-density filters. Vibration isolation matters just as much: a drift of half a wavelength during exposure slides bright fringes onto dark ones and erases the pattern. That is why holography tables float on air legs inside quiet, temperature-stable rooms."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Two-beam interference",
+        "tex": "$$I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\delta,\\qquad V = \\frac{I_{max}-I_{min}}{I_{max}+I_{min}}$$",
+        "note": "$I_1$ and $I_2$ are the reference and object beam intensities, $\\delta$ their local phase difference, and $V$ the fringe visibility, equal to 1 for perfectly balanced coherent beams."
+      },
+      "figure": { "caption": "Reference and object beams from one laser overlapping on a plate, with their phase difference drawing bright and dark interference fringes." },
+      "example": {
+        "title": "Peak and null of balanced beams",
+        "problem": "A reference beam and an object beam each deliver $1.0\\,\\text{mW/cm}^2$ to a holographic plate. What are the maximum and minimum recorded intensities, and what is the fringe visibility?",
+        "steps": [
+          "Maximum where $\\cos\\delta = 1$: $I_{max} = 1.0 + 1.0 + 2\\sqrt{1.0\\times1.0} = 4.0\\,\\text{mW/cm}^2$.",
+          "Minimum where $\\cos\\delta = -1$: $I_{min} = 1.0 + 1.0 - 2.0 = 0$, complete cancellation.",
+          "Visibility: $V = (4.0 - 0)/(4.0 + 0) = 1.0$, the highest possible contrast."
+        ],
+        "result": "$I_{max} = 4.0\\,\\text{mW/cm}^2$, $I_{min} = 0$, and $V = 1.0$."
+      },
+      "checks": [
+        { "question": "Two balanced beams each carry $2.5\\,\\text{mW/cm}^2$. What is the peak intensity in mW/cm^2 where they interfere constructively?", "answer": 10.0, "placeholder": "Enter a number" },
+        { "question": "What is the oscillating bright-dark pattern recorded on the plate called?", "answer": ["fringes", "fringe", "interference fringes"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: balancing two beams",
+        "description": "Vary the wavelength and relative phase to watch the interference fringes shift and change spacing.",
+        "config": { "mode": "beat" },
+        "sliders": [
+          { "key": "wavelength", "label": "Laser wavelength", "min": 400, "max": 700, "step": 5, "value": 532, "unit": "nm" },
+          { "key": "phase", "label": "Relative phase", "min": 0, "max": 360, "step": 5, "value": 0, "unit": "deg" }
+        ]
+      }
+    },
+    {
+      "title": "Recording: Freezing Fringes in Silver",
+      "paragraphs": [
+        "The fringe pattern landing on the plate is astonishingly fine, far beyond what ordinary camera film can resolve. When the reference and object beams meet at an angle $\\theta$, bright fringes repeat every $\\Lambda=\\lambda/(2\\sin(\\theta/2))$, which shrinks toward half a wavelength as the beams become counter-propagating. For a helium-neon laser at $633\\,\\text{nm}$ and a typical $60^\\circ$ geometry this gives about $630\\,\\text{nm}$ between fringes, or roughly 1600 lines per millimeter. Holographic emulsions therefore use ultra-fine silver-halide grains only tens of nanometers across.",
+        "Exposure converts this optical pattern into a physical grating inside the emulsion. In bleached silver-halide holograms the developed silver is converted into transparent silver salts with a different refractive index, producing a <strong>phase hologram</strong> that modulates the wavefront rather than absorbing light. Phase holograms can diffract more than 30 percent of the replay beam into the image, while simple dark-and-clear amplitude holograms rarely exceed 6 percent efficiency. Photopolymer plates work similarly: bright fringes polymerize monomers and harden the material, freezing a permanent index pattern with no wet chemistry.",
+        "Resolution sets the ultimate limit on which geometries a material can record. An emulsion resolving 2000 lines per millimeter captures fringe spacings down to $500\\,\\text{nm}$, enough for most transmission holograms made with red light. Finer counter-propagating geometries demand 3000 to 5000 lines per millimeter, the domain of specialized plates from manufacturers such as Slavich and Geola. If the fringes are finer than the grains, contrast collapses and the hologram replays dim or not at all, so choosing film speed against resolution is the central material tradeoff."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fringe spacing of two beams",
+        "tex": "$$\\Lambda = \\frac{\\lambda}{2\\sin(\\theta/2)},\\qquad f = \\frac{1}{\\Lambda}$$",
+        "note": "$\\Lambda$ is the fringe spacing, $\\lambda$ the laser wavelength, $\\theta$ the angle between the beams, and $f$ the spatial frequency in lines per unit length that the emulsion must resolve."
+      },
+      "figure": { "caption": "Two beams meeting at an angle inside a silver-halide emulsion, writing fine fringes whose spacing sets the required lines per millimeter." },
+      "example": {
+        "title": "Fringe spacing at 60 degrees",
+        "problem": "A hologram is recorded with a $633\\,\\text{nm}$ laser whose reference and object beams meet at $\\theta = 60^\\circ$. Find the fringe spacing and the spatial frequency the emulsion must resolve.",
+        "steps": [
+          "Half-angle: $\\theta/2 = 30^\\circ$, so $\\sin(\\theta/2) = 0.50$.",
+          "Spacing: $\\Lambda = 633\\,\\text{nm}/(2\\times0.50) = 633\\,\\text{nm}$.",
+          "Spatial frequency: $f = 1/\\Lambda = 1/(633\\times10^{-6}\\,\\text{mm}) \\approx 1580$ lines per millimeter."
+        ],
+        "result": "$\\Lambda = 633\\,\\text{nm}$, requiring about $1580$ lines/mm of emulsion resolution."
+      },
+      "checks": [
+        { "question": "A $532\\,\\text{nm}$ laser records a counter-propagating geometry ($\\theta = 180^\\circ$). What is the fringe spacing in nm?", "answer": 266, "placeholder": "Enter a number" },
+        { "question": "A hologram that modulates refractive index instead of absorption is called what kind of hologram?", "answer": ["phase", "phase hologram"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Reconstruction: Shining Light Through Memory",
+      "paragraphs": [
+        "Reconstruction is recording played backward: illuminate the developed plate with the original reference beam and the fringe grating diffracts the light into several beams. The undiffracted portion passes straight through as the <strong>zero order</strong>, while the first diffracted orders rebuild two images of the object. One is the virtual image, appearing behind the plate exactly where the object sat, complete with depth and parallax. The other is the real or conjugate image, projected in front of the plate as a mirrored, inside-out copy called the pseudoscopic image.",
+        "Dennis Gabor's original 1947 in-line arrangement put both images on the same axis as the replay beam, so they overlapped and blurred each other in what became known as the <strong>twin-image problem</strong>. In 1962 Emmett Leith and Juris Upatnieks solved it by moving the reference beam off to one side, borrowing the side-looking geometry of radar. The off-axis grating then sends the virtual and real images to opposite sides of the zero order, cleanly separated in angle. Nearly every display hologram since, from credit-card doves to museum pieces, uses this off-axis layout for a clear view.",
+        "The replay directions obey the grating equation $d\\sin\\theta_m=m\\lambda$, where $d$ is the local fringe spacing and $m$ the diffraction order. Because the object wave scattered in many directions, each patch of the hologram carries its own spacing and orientation, steering its rays back along the exact paths they travelled during recording. If the replay wavelength differs from the recording wavelength, the image shifts position and changes scale: red light replaying a green-recorded hologram magnifies and displaces the scene. This chromatic sensitivity is both a nuisance for display and a tool for holographic interferometry."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Grating equation for replay",
+        "tex": "$$d\\sin\\theta_m = m\\lambda$$",
+        "note": "$d$ is the local fringe spacing acting as a grating period, $\\theta_m$ the diffraction angle of order $m$, and $\\lambda$ the replay wavelength; $m = +1$ forms the virtual image and $m = -1$ the conjugate real image."
+      },
+      "figure": { "caption": "Replay beam striking the developed grating and splitting into zero, virtual (+1), and real (-1) orders at angles given by the grating equation." },
+      "example": {
+        "title": "First-order angle of one grating patch",
+        "problem": "One patch of a hologram has fringe spacing $d = 1.00\\,\\mu\\text{m}$ and is replayed with $\\lambda = 532\\,\\text{nm}$ light. At what angle does the first-order virtual image appear?",
+        "steps": [
+          "First order means $m = 1$: $\\sin\\theta_1 = \\lambda/d = 532\\,\\text{nm}/1000\\,\\text{nm} = 0.532$.",
+          "Take the inverse sine: $\\theta_1 = \\sin^{-1}(0.532)$.",
+          "Evaluate: $\\theta_1 \\approx 32.1^\\circ$ from the zero-order beam."
+        ],
+        "result": "$\\theta_1 \\approx 32^\\circ$: the virtual image floats well clear of the straight-through beam."
+      },
+      "checks": [
+        { "question": "A grating patch with $d = 2.00\\,\\mu\\text{m}$ is replayed at $\\lambda = 500\\,\\text{nm}$. What is $\\sin\\theta_1$ for the first order?", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "The image that appears behind the plate where the object sat is called the real image or the what image?", "answer": ["virtual"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: steering light with fringes",
+        "description": "Change the fringe spacing and emulsion index to bend the first-order beam to a new angle.",
+        "config": { "mode": "grating" },
+        "sliders": [
+          { "key": "slitSpacing", "label": "Fringe spacing", "min": 0.5, "max": 3.0, "step": 0.1, "value": 1.0, "unit": "µm" },
+          { "key": "index", "label": "Emulsion index", "min": 1.0, "max": 1.6, "step": 0.02, "value": 1.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "How Wide Is the Window: Viewing Angle and Parallax",
+      "paragraphs": [
+        "A hologram behaves like a window onto the recorded scene: your eye collects rays through the plate, and moving your head gathers different rays that reveal hidden sides of objects. This <strong>parallax</strong> is the signature thrill of holography, impossible for any flat photograph. The total range of viewpoints, the viewing angle, grows with the size of the hologram relative to the object distance: a plate of width $D$ at distance $z$ from the object subtends roughly $D/z$ radians. Bigger plates and closer objects therefore give more dramatic look-around.",
+        "Aperture size also controls sharpness through diffraction: the smallest resolvable detail is about $\\delta=\\lambda z/D$, the same rule that limits telescopes and cameras. Doubling the hologram width halves the blur spot, which is why small embossed holograms look soft while large glass plates look startlingly crisp. Cutting a hologram in half does not cut the image in half, unlike a photograph: each surviving piece still shows the whole scene, just through a smaller window with a narrower viewing angle and slightly softer focus. Every fragment remembers the entire object wave.",
+        "Horizontal parallax matters far more than vertical parallax for human viewers, because our eyes sit side by side and we mostly move sideways. Benton rainbow holograms exploit this by throwing away vertical parallax while keeping the horizontal kind, trading a lost dimension for the ability to replay in ordinary white light. Designers also balance depth against comfort: objects reconstructed far in front of the plate look spectacular but strain the eyes, so most display holograms keep the scene within a few tens of centimeters of the surface. Depth beyond that range blurs as the eye fails to fuse extreme perspectives."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Hologram resolution and viewing angle",
+        "tex": "$$\\delta = \\frac{\\lambda z}{D},\\qquad \\Omega \\approx \\frac{D}{z}$$",
+        "note": "$\\delta$ is the diffraction-limited detail size, $\\lambda$ the replay wavelength, $z$ the object-to-plate distance, $D$ the hologram width, and $\\Omega$ the viewing angle in radians."
+      },
+      "figure": { "caption": "Hologram as a window: plate width D at distance z sets the viewing angle and the diffraction-limited detail size." },
+      "example": {
+        "title": "Detail and angle of a 10 cm plate",
+        "problem": "A $10\\,\\text{cm}$-wide hologram of an object $0.50\\,\\text{m}$ away is viewed in $\\lambda = 550\\,\\text{nm}$ light. Estimate the finest visible detail and the viewing angle.",
+        "steps": [
+          "Detail size: $\\delta = \\lambda z/D = (550\\times10^{-9})(0.50)/0.10 = 2.75\\times10^{-6}\\,\\text{m}$.",
+          "So features finer than about $2.8\\,\\mu\\text{m}$ blur together.",
+          "Viewing angle: $\\Omega \\approx D/z = 0.10/0.50 = 0.20$ radians, about $11^\\circ$."
+        ],
+        "result": "$\\delta \\approx 2.8\\,\\mu\\text{m}$ with a viewing angle of about $0.20\\,\\text{rad}$ ($11^\\circ$)."
+      },
+      "checks": [
+        { "question": "A hologram with $D = 0.20\\,\\text{m}$ records an object $1.0\\,\\text{m}$ away at $\\lambda = 600\\,\\text{nm}$. What is the detail size in micrometers?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "The change in view when you move your head side to side is called what?", "answer": ["parallax"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "A Family of Holograms: Transmission, Reflection, Rainbow",
+      "paragraphs": [
+        "In a <strong>transmission hologram</strong> the reference and object beams strike the plate from the same side, and the fringes stand roughly perpendicular to the surface like pages in a book. Replay light passes through the plate and diffracts toward the viewer on the far side, so the lamp sits behind the hologram. Transmission holograms offer bright images and wide viewing angles, but they demand nearly monochromatic replay light, because each wavelength diffracts to a different angle and white light smears the image into a rainbow blur.",
+        "Yuri Denisyuk's 1962 <strong>reflection hologram</strong> flips the geometry: the beams meet from opposite sides, writing fringe planes nearly parallel to the surface like the layers of a cake. These planes act as a Bragg mirror that reflects only the wavelength satisfying $2\\Lambda\\sin\\theta_B=\\lambda$, so a reflection hologram filters white light itself and replays in a single glowing color. Museums favor this type because a simple spotlight reveals the image with no laser in sight. Shrinkage of the emulsion during processing shifts the color toward the blue, which artists sometimes exploit deliberately.",
+        "Stephen Benton's 1969 <strong>rainbow hologram</strong> takes a different bargain: it sacrifices vertical parallax to gain white-light replay in transmission. A narrow horizontal slit is imaged onto the viewer's eyes, so each eye sees a bright monochromatic slice whose color shifts from red to blue as the viewer moves up and down. Embossed rainbow holograms, stamped by the billion into plastic, secure credit cards, banknotes, and product seals worldwide. Their surface-relief fringes, only about a micrometer deep, are mass-produced from a single nickel master shim."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bragg condition for reflection holograms",
+        "tex": "$$2\\Lambda\\sin\\theta_B = \\lambda$$",
+        "note": "$\\Lambda$ is the spacing between fringe planes, $\\theta_B$ the glancing angle of the replay light measured from the planes, and $\\lambda$ the single wavelength the hologram reflects."
+      },
+      "figure": { "caption": "Transmission, reflection, and rainbow hologram geometries side by side with their fringe orientations and replay colors." },
+      "example": {
+        "title": "Green glow of a reflection hologram",
+        "problem": "A reflection hologram has fringe planes spaced $\\Lambda = 260\\,\\text{nm}$ apart. Which wavelength replays brightest at normal incidence ($\\theta_B = 90^\\circ$)?",
+        "steps": [
+          "At normal incidence the rays graze the planes at $\\theta_B = 90^\\circ$, so $\\sin\\theta_B = 1$.",
+          "Bragg condition: $\\lambda = 2\\Lambda\\sin\\theta_B = 2(260\\,\\text{nm})(1)$.",
+          "$\\lambda = 520\\,\\text{nm}$, in the green band."
+        ],
+        "result": "$\\lambda = 520\\,\\text{nm}$: the hologram glows green under white light."
+      },
+      "checks": [
+        { "question": "Fringe planes are spaced $300\\,\\text{nm}$ apart. What wavelength in nm replays brightest at normal incidence?", "answer": 600, "placeholder": "Enter a number" },
+        { "question": "Which hologram type sacrifices vertical parallax for white-light viewing: reflection or rainbow?", "answer": ["rainbow"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: standing waves write Bragg planes",
+        "description": "Tune the wavelength and amplitude to stack standing-wave planes like those inside a reflection hologram.",
+        "config": { "mode": "standing" },
+        "sliders": [
+          { "key": "wavelength", "label": "Laser wavelength", "min": 400, "max": 700, "step": 5, "value": 532, "unit": "nm" },
+          { "key": "amplitude", "label": "Beam amplitude", "min": 0, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Why You Need a Laser: Coherence",
+      "paragraphs": [
+        "Interference fringes stay put only while the two beams hold a steady phase relationship, a property called <strong>temporal coherence</strong>. Real light sources emit finite wave trains: each lasts a coherence time $\\tau_c$ before a random phase jump starts a fresh train. If the reference and object paths differ by more than the <strong>coherence length</strong> $L_c=c\\tau_c$, the overlapping trains carry unrelated phases and their fringes jitter into uniform fog. Deep scenes and unequal beam paths therefore demand long coherence lengths.",
+        "Coherence length follows directly from spectral purity through $L_c=\\lambda^2/\\Delta\\lambda$, where $\\Delta\\lambda$ is the linewidth of the source. A stabilized helium-neon laser with a $2\\times10^{-3}\\,\\text{nm}$ linewidth reaches about $20\\,\\text{cm}$, enough for tabletop holograms with carefully matched paths. Cheap red laser diodes have linewidths near $1\\,\\text{nm}$ and coherence lengths under a millimeter, so only nearly equal paths record at all. White light, with its hundreds of nanometers of bandwidth, coheres over barely a micrometer, which is exactly why Lippmann and Denisyuk reflection geometries were invented to exploit it.",
+        "Spatial coherence matters too: the beam must march in step across its own width, not just along its length. A laser oscillating in a single transverse mode (TEM00) provides a clean Gaussian wavefront whose phase varies smoothly, while a multimode or extended source scrambles phases across the beam and blurs fine fringes. Holographers enforce spatial coherence with a <strong>spatial filter</strong>, a microscope objective that focuses the beam through a pinhole a few micrometers wide. The pinhole strips away dirt, hotspots, and higher-order modes, leaving an expanding spherical wave of textbook purity."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Coherence length from linewidth",
+        "tex": "$$L_c = c\\tau_c = \\frac{\\lambda^2}{\\Delta\\lambda}$$",
+        "note": "$L_c$ is the coherence length, $\\tau_c$ the coherence time, $c$ the speed of light, $\\lambda$ the center wavelength, and $\\Delta\\lambda$ the source linewidth; path differences must stay well below $L_c$."
+      },
+      "figure": { "caption": "Long coherent wave trains from a narrow-linewidth laser versus short choppy trains from a broad source, compared against mismatched beam paths." },
+      "example": {
+        "title": "Coherence length of a helium-neon laser",
+        "problem": "A stabilized helium-neon laser emits at $\\lambda = 633\\,\\text{nm}$ with linewidth $\\Delta\\lambda = 0.002\\,\\text{nm}$. What is its coherence length?",
+        "steps": [
+          "Convert to meters: $\\lambda = 6.33\\times10^{-7}\\,\\text{m}$, $\\Delta\\lambda = 2.0\\times10^{-12}\\,\\text{m}$.",
+          "Square the wavelength: $\\lambda^2 = (6.33\\times10^{-7})^2 = 4.01\\times10^{-13}\\,\\text{m}^2$.",
+          "Divide: $L_c = 4.01\\times10^{-13}/2.0\\times10^{-12} = 0.20\\,\\text{m}$."
+        ],
+        "result": "$L_c \\approx 20\\,\\text{cm}$: reference and object paths must match within a few centimeters."
+      },
+      "checks": [
+        { "question": "A green laser at $\\lambda = 500\\,\\text{nm}$ has linewidth $\\Delta\\lambda = 0.001\\,\\text{nm}$. What is its coherence length in meters?", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "The property of holding a steady phase relationship over time is called temporal what?", "answer": ["coherence"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Digital Holography and the Holographic Future",
+      "paragraphs": [
+        "In <strong>digital holography</strong> a CCD or CMOS sensor replaces film, and a computer replaces the replay beam. The sensor samples the fringe pattern directly, but its pixels are giants compared with silver grains: a typical pitch of $p=5\\,\\mu\\text{m}$ can only resolve fringes wider than $2p$ by the Nyquist rule. This forces nearly in-line geometries with inter-beam angles of just a few degrees, because wider angles write finer fringes than the pixels can see. The reward is instant capture and numerical replay: software propagates the recorded field to any depth with a Fresnel transform, focusing after the fact.",
+        "Holographic interferometry turns tiny motions into countable fringes: each fringe shift corresponds to a surface displacement of half a wavelength. Engineers record a hologram of a turbine blade or a bridge joint, stress the part, and read deformations down to tens of nanometers from the resulting moire pattern. Conservators map hidden delamination in paintings the same way, and ophthalmologists measure corneal shape with holographic topographers. Because the technique compares an object against its own earlier wavefront, it needs no external reference standard at all.",
+        "The future points toward true holographic video and ultradense storage. Phase-only spatial light modulators with millions of pixels now replay computer-generated holograms at video rates, bending light into floating 3D scenes for head-up displays and surgical planning. Holographic data storage writes whole pages of bits as interference patterns inside a crystal, promising terabytes in a sugar cube with parallel readout. Metasurface holograms compress the entire apparatus into nanostructured films thinner than a wavelength, steering light with pillars smaller than the colors they shape."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Digital sampling and interferometric displacement",
+        "tex": "$$p \\le \\frac{\\Lambda}{2},\\qquad d = \\frac{N\\lambda}{2}$$",
+        "note": "$p$ is the sensor pixel pitch, $\\Lambda$ the fringe spacing it must sample, $d$ the surface displacement measured by holographic interferometry, and $N$ the counted fringe shifts."
+      },
+      "figure": { "caption": "Coarse sensor pixels sampling wide in-line fringes, with a computer numerically refocusing the recorded field to multiple depths." },
+      "example": {
+        "title": "Widest angle a 5-micron sensor can record",
+        "problem": "A digital holography camera has pixel pitch $p = 5.0\\,\\mu\\text{m}$ and uses $\\lambda = 532\\,\\text{nm}$ light. What is the widest inter-beam angle it can record?",
+        "steps": [
+          "Nyquist demands $\\Lambda \\ge 2p = 10\\,\\mu\\text{m} = 10\\,000\\,\\text{nm}$.",
+          "From the fringe formula, $\\sin(\\theta/2) = \\lambda/\\Lambda = 532/10\\,000 = 0.0532$.",
+          "$\\theta/2 = \\sin^{-1}(0.0532) \\approx 3.05^\\circ$, so $\\theta \\approx 6.1^\\circ$."
+        ],
+        "result": "$\\theta \\approx 6^\\circ$: digital holography works nearly in-line."
+      },
+      "checks": [
+        { "question": "A holographic interferogram shows $N = 10$ fringe shifts at $\\lambda = 600\\,\\text{nm}$. What surface displacement in micrometers does that indicate?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "In digital holography, what device replaces photographic film?", "answer": ["sensor", "camera", "ccd", "cmos", "detector"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: sampling fringes with pixels",
+        "description": "Change the light frequency and strength to see which fringes coarse sensor pixels can still capture.",
+        "config": { "mode": "em" },
+        "sliders": [
+          { "key": "frequency", "label": "Light frequency", "min": 400, "max": 750, "step": 5, "value": 565, "unit": "THz" },
+          { "key": "amplitude", "label": "Beam amplitude", "min": 0, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

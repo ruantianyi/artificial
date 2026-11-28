@@ -1,0 +1,292 @@
+{
+  "slug": "earthquakes",
+  "title": "Earthquakes & Seismology",
+  "subtitle": "Master seismic waves, magnitude, and early warning, from locating quakes with P and S arrivals to engineering cities that survive the shaking.",
+  "heroLead": "The Science of",
+  "overview": "Earthquakes release centuries of stored tectonic strain in seconds. This lesson traces elastic rebound, P, S, and surface waves, shadow zones, and magnitude scales, then turns to shaking, early warning, and seismic design, with interactive simulators and worked examples throughout.",
+  "sim": {
+    "type": "wave",
+    "title": "Seismic Wave Lab: P vs S Arrivals",
+    "description": "Change the frequency and wavelength to set wave speed, then watch the fast P pulse outrun the slower S pulse to distant stations.",
+    "config": { "mode": "travel" },
+    "sliders": [
+      { "key": "frequency", "label": "Wave frequency (f)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "Hz" },
+      { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "km" },
+      { "key": "amplitude", "label": "Amplitude", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "x" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Faults and the Elastic Rebound Cycle",
+      "paragraphs": [
+        "Most earthquakes begin on faults, fractures where blocks of crust slide past each other under tectonic stress. As plates creep a few centimeters per year, friction locks the fault shut while the surrounding rock bends elastically and stores strain energy like a stretched spring. When the stress finally exceeds friction, the fault ruptures in seconds, the bent rock snaps back, and the released energy radiates as seismic waves. Harry Reid framed this <strong>elastic rebound theory</strong> after mapping ground offsets from the 1906 San Francisco earthquake.",
+        "Geologists classify faults by the direction of slip. In a <strong>strike-slip fault</strong> the blocks slide horizontally past each other, as along the San Andreas; in a <strong>normal fault</strong> the hanging wall drops down under extension, common at mid-ocean ridges; in a <strong>reverse fault</strong> it rides up over the footwall under compression, steep versions of which build mountain ranges. The 2011 Tohoku earthquake ruptured a shallow-dipping reverse fault called a megathrust, where the Pacific plate dives beneath Japan and had been stuck for centuries.",
+        "Between ruptures a locked fault accumulates a slip deficit equal to the plate rate multiplied by the elapsed time, $s = v t$. A segment slipping at $35\\,\\text{mm/yr}$ that last broke 170 years ago therefore owes about $6\\,\\text{m}$ of motion, which sets the size of the next event. Long-quiet segments near populated coasts are called <strong>seismic gaps</strong> and are watched closely, although gaps sometimes creep harmlessly instead of rupturing. Paleoseismologists extend the record by trenching across faults and dating offset sediment layers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Slip deficit on a locked fault",
+        "tex": "$$s = v t$$",
+        "note": "$s$ is the accumulated slip deficit, $v$ the long-term plate slip rate, and $t$ the time since the last rupture; the product estimates how much motion the next earthquake must release."
+      },
+      "figure": { "caption": "The elastic rebound cycle: tectonic plates bend locked rock for decades, the fault ruptures and offsets the ground by meters, then the rock rebounds and the cycle restarts." },
+      "example": {
+        "title": "Slip deficit on the southern San Andreas",
+        "problem": "The southern San Andreas fault is fully locked while the plates move at $35\\,\\text{mm/yr}$. The last great rupture there was the Fort Tejon earthquake of 1857. Estimate the slip deficit accumulated by 2026.",
+        "steps": [
+          "Elapsed time: $t = 2026 - 1857 = 169\\,\\text{yr}$.",
+          "Convert the rate: $v = 35\\,\\text{mm/yr} = 0.035\\,\\text{m/yr}$.",
+          "Multiply: $s = v t = (0.035)(169) = 5.92\\,\\text{m}$.",
+          "A future rupture must release roughly this much slip, consistent with a magnitude 7.5 to 8 event."
+        ],
+        "result": "$s \\approx 5.9\\,\\text{m}$ of accumulated slip deficit."
+      },
+      "checks": [
+        { "question": "A locked fault slips at $40\\,\\text{mm/yr}$ between earthquakes and last ruptured 250 years ago. What is its slip deficit in meters?", "answer": 10.0, "placeholder": "Enter a number" },
+        { "question": "What fault type moves mostly horizontally, like the San Andreas?", "answer": ["strike-slip", "strike slip"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Body Waves: P, S, and How They Travel",
+      "paragraphs": [
+        "The fastest seismic waves are <strong>P waves</strong>, compressional pulses in which rock particles oscillate back and forth along the direction of travel, like sound moving through air. Because compression resists squeezing in any material, P waves travel through solids, liquids, and gases, reaching about $6\\,\\text{km/s}$ in continental crust and $11\\,\\text{km/s}$ deep in the mantle. They arrive first at every seismometer, and their sudden onset marks the earthquake's earliest detectable signal.",
+        "Close behind come <strong>S waves</strong>, shear pulses in which particles vibrate perpendicular to the travel direction, like a shaken rope. Shear requires a material that resists shape change, so S waves propagate only through solids and vanish in liquids such as the outer core or the ocean. Typical crustal speeds near $3.5\\,\\text{km/s}$ make them roughly 1.7 times slower than P waves, and their stronger side-to-side shaking causes far more structural damage.",
+        "Both speeds grow out of elasticity theory, with $v_P$ set by the bulk and shear moduli together and $v_S$ by the shear modulus alone. Because stiffness rises faster with pressure than density does, waves speed up with depth and their ray paths bend upward in graceful curves. Seismologists exploit this bending, together with sharp jumps at boundaries like the Moho, to image layer after layer of the planetary interior."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Body-wave speeds",
+        "tex": "$$v_P = \\sqrt{\\frac{K + 4\\mu/3}{\\rho}},\\qquad v_S = \\sqrt{\\frac{\\mu}{\\rho}}$$",
+        "note": "$v_P$ and $v_S$ are the P- and S-wave speeds, $K$ the bulk modulus, $\\mu$ the shear modulus, and $\\rho$ the density; S waves vanish where $\\mu = 0$, as in liquids."
+      },
+      "figure": { "caption": "Particle motion in body waves: P waves compress and stretch rock along the travel direction while S waves shear it side to side, with typical crustal speeds of 6.0 and 3.5 km/s." },
+      "example": {
+        "title": "Wave speeds in granite",
+        "problem": "A granite sample has bulk modulus $K = 50\\,\\text{GPa}$, shear modulus $\\mu = 30\\,\\text{GPa}$, and density $\\rho = 2700\\,\\text{kg/m}^3$. Compute $v_P$ and $v_S$.",
+        "steps": [
+          "$v_P = \\sqrt{(50\\times10^9 + 4(30\\times10^9)/3)/2700} = \\sqrt{9.0\\times10^{10}/2700}$.",
+          "$v_P = \\sqrt{3.33\\times10^7} = 5770\\,\\text{m/s} \\approx 5.8\\,\\text{km/s}$.",
+          "$v_S = \\sqrt{30\\times10^9/2700} = \\sqrt{1.11\\times10^7} = 3330\\,\\text{m/s} \\approx 3.3\\,\\text{km/s}$.",
+          "Ratio $v_P/v_S = 5770/3330 = 1.73$, the classic value for a Poisson solid."
+        ],
+        "result": "$v_P \\approx 5.8\\,\\text{km/s}$ and $v_S \\approx 3.3\\,\\text{km/s}$."
+      },
+      "checks": [
+        { "question": "A P wave crosses 600 km of crust at $6.0\\,\\text{km/s}$. How many seconds does the trip take?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Which body wave always arrives first at a seismometer?", "answer": ["p", "p-wave", "p wave"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: fast P, slow S",
+        "description": "Raise the frequency and stretch the wavelength to see how wave speed controls the growing gap between P and S arrivals.",
+        "config": { "mode": "travel" },
+        "sliders": [
+          { "key": "frequency", "label": "Wave frequency (f)", "min": 0.2, "max": 5, "step": 0.1, "value": 1, "unit": "Hz" },
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 10, "step": 0.5, "value": 3, "unit": "km" }
+        ]
+      }
+    },
+    {
+      "title": "Surface Waves and Seismometers",
+      "paragraphs": [
+        "After the body waves pass, large rolling motions arrive: the <strong>surface waves</strong> trapped near Earth's skin. <strong>Love waves</strong> whip the ground side to side horizontally, while <strong>Rayleigh waves</strong> roll it in vertical ellipses, like ocean swell frozen into soil. Because they spread in two dimensions instead of three, their amplitudes decay slowly with distance, so they dominate damage at regional ranges despite traveling slowest at roughly $3\\,\\text{km/s}$.",
+        "Recording all of this is the <strong>seismometer</strong>, essentially a heavy mass suspended on springs inside a frame bolted to bedrock. When the ground jerks, inertia holds the mass nearly still while the frame moves, and electronics record the relative motion thousands of times per second. Modern broadband stations detect displacements smaller than an atom's diameter, and dense arrays of them now blanket plate boundaries in California, Japan, Chile, and Italy.",
+        "Analysts locate a quake by reading the S-minus-P time at each station, converting it to distance with known wave speeds, and intersecting circles from three or more sites. Depth comes from extra phases such as pP, the P wave that bounces off the surface above a deep focus. The 1960 Chile earthquake was pinned down this way to a rupture nearly $1000\\,\\text{km}$ long, far too extended for any single point location."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Distance from the S-P time",
+        "tex": "$$d = \\frac{\\Delta t_{S-P}}{1/v_S - 1/v_P}$$",
+        "note": "$d$ is the epicentral distance, $\\Delta t_{S-P}$ the measured S-minus-P arrival interval, and $v_S$ and $v_P$ the average wave speeds along the path."
+      },
+      "figure": { "caption": "A seismogram showing the small P onset, the larger S arrival 36 s later, and the big surface-wave train, with the S-P interval marked and converted to 300 km distance." },
+      "example": {
+        "title": "Ranging a quake with S-P",
+        "problem": "A station records P at 14:02:10 and S at 14:02:46. Take $v_P = 6.0\\,\\text{km/s}$ and $v_S = 3.5\\,\\text{km/s}$. How far away is the earthquake?",
+        "steps": [
+          "$\\Delta t_{S-P} = 46 - 10 = 36\\,\\text{s}$.",
+          "Slowness difference: $1/3.5 - 1/6.0 = 0.2857 - 0.1667 = 0.1190\\,\\text{s/km}$.",
+          "$d = 36/0.1190 = 302\\,\\text{km}$.",
+          "Each extra second of S-P adds about $8.4\\,\\text{km}$ of distance."
+        ],
+        "result": "$d \\approx 300\\,\\text{km}$ from the station."
+      },
+      "checks": [
+        { "question": "An S-P interval of 50 s with $8.4\\,\\text{km}$ per second gives what epicentral distance in km?", "answer": 420, "placeholder": "Enter a number" },
+        { "question": "Which surface wave moves the ground side to side horizontally?", "answer": ["love", "love wave", "love waves"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Seeing Inside Earth: Shadow Zones",
+      "paragraphs": [
+        "Seismic rays bend wherever speed changes, following the same Snell refraction as light, so waves dive deep and resurface far from the source. At the core-mantle boundary $2890\\,\\text{km}$ down, P-wave speed plunges from $13.7$ to $8.0\\,\\text{km/s}$, and rays refract so sharply that no direct P wave reaches stations between $104^\\circ$ and $140^\\circ$ of epicentral distance. This doughnut-shaped gap is the <strong>P-wave shadow zone</strong>, and mapping its edges in the 1910s revealed the core itself.",
+        "S waves tell an even sharper story: because liquids have zero shear modulus, they cannot enter the outer core at all. Stations beyond about $104^\\circ$ record no direct S phase, an <strong>S-wave shadow zone</strong> covering more than a third of the planet that proves the outer core is liquid iron. Richard Oldham spotted the missing S waves in 1906, and Gutenberg fixed the core radius near $3480\\,\\text{km}$ from the shadow geometry.",
+        "The story continues deeper: faint PKIKP waves that thread the inner core arrive inside the P shadow, leading Inge Lehmann in 1936 to propose a solid inner heart. Modern <strong>seismic tomography</strong> inverts millions of travel times into 3D speed maps, imaging subducting slabs plunging to the lower mantle and hot plumes rising beneath Hawaii and Iceland. Earthquakes are thus both hazard and flashlight, illuminating structure no drill will ever reach."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Ray parameter (seismic Snell law)",
+        "tex": "$$p = \\frac{r \\sin i}{v} = \\text{constant along a ray}$$",
+        "note": "$p$ is the ray parameter, $r$ the radius from Earth's center, $i$ the angle between the ray and the vertical, and $v$ the local wave speed; bending follows from $p$ staying constant."
+      },
+      "figure": { "caption": "Cross-section of Earth showing P rays bending through the mantle, refracting at the core, and missing the surface between 104 and 140 degrees in the shadow zone." },
+      "example": {
+        "title": "How much of Earth lies in P shadow?",
+        "problem": "For any earthquake, direct P waves miss the epicentral-distance band from $104^\\circ$ to $140^\\circ$. What fraction of Earth's surface area receives no direct P wave from a given quake?",
+        "steps": [
+          "Band width: $140 - 104 = 36^\\circ$ of epicentral distance.",
+          "The shadowed area fraction is the sine-weighted integral $\\int_{104}^{140} \\sin\\theta\\,d\\theta / 2$.",
+          "Integral: $(\\cos 104^\\circ - \\cos 140^\\circ)/2 = (-0.2419 + 0.7660)/2 = 0.262$.",
+          "About one quarter of the surface sees no direct P from that event."
+        ],
+        "result": "Roughly $26\\%$ of Earth's surface lies in the P-wave shadow of any one earthquake."
+      },
+      "checks": [
+        { "question": "The P-wave shadow zone spans 104 to 140 degrees. How many degrees wide is it?", "answer": 36, "placeholder": "Enter a number" },
+        { "question": "The S-wave shadow zone proves the outer core is in what state?", "answer": ["liquid"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: bending rays at the core",
+        "description": "Adjust wavelength and phase to mimic rays refracting at the core-mantle boundary and leaving a shadow band with no direct arrivals.",
+        "config": { "mode": "travel" },
+        "sliders": [
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 10, "step": 0.5, "value": 4, "unit": "km" },
+          { "key": "phase", "label": "Phase offset", "min": 0, "max": 360, "step": 5, "value": 60, "unit": "°" }
+        ]
+      }
+    },
+    {
+      "title": "Magnitude: From Richter to Moment",
+      "paragraphs": [
+        "Charles Richter's 1935 scale defined <strong>local magnitude</strong> $M_L$ as the logarithm of the largest wiggles on a standard seismograph, corrected for distance. Logarithmic means brutal compression: each whole unit multiplies ground motion tenfold, so a magnitude 6 shakes a hundred times harder than a magnitude 4. The scale worked well for moderate California quakes but saturates near magnitude 7, because the fixed instrument period misses the long swells of giant ruptures.",
+        "Modern seismology instead measures the rupture itself through the <strong>seismic moment</strong> $M_0 = \\mu A D$, where $\\mu$ is rock rigidity, $A$ the fault area, and $D$ the average slip. Moment magnitude $M_W$ rescales $M_0$ to Richter-like numbers without any saturation ceiling, which is why every giant quake since 1979 is quoted in $M_W$. The 1960 Chile earthquake reached $M_W$ 9.5 with $M_0$ near $2.7\\times10^{23}\\,\\text{N}\\cdot\\text{m}$, the largest ever instrumentally recorded.",
+        "Energy grows even faster than shaking: radiated energy scales as $10^{1.5M}$, so one unit releases about 32 times more energy and two units a thousand times more. A magnitude 9.1 like Tohoku radiates roughly $3\\times10^{18}\\,\\text{J}$, comparable to 700 megatons of TNT. Do not confuse magnitude with <strong>intensity</strong>: magnitude rates the source, while the Modified Mercalli scale grades felt shaking from I to XII at each place."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Moment magnitude and radiated energy",
+        "tex": "$$M_W = \\frac{2}{3}(\\log_{10} M_0 - 9.1),\\qquad \\log_{10} E = 1.5 M + 4.8$$",
+        "note": "$M_W$ is moment magnitude, $M_0$ seismic moment in newton-meters, $M$ magnitude, and $E$ radiated energy in joules."
+      },
+      "figure": { "caption": "Logarithmic magnitude ladder from M5 to M9.5 showing tenfold shaking steps, thirty-twofold energy steps, and example earthquakes including Chile 1960 and Tohoku 2011." },
+      "example": {
+        "title": "Tohoku energy versus a moderate quake",
+        "problem": "The 2011 Tohoku earthquake had $M_W$ 9.1. Compute its radiated energy and compare it with a magnitude 7.1 event.",
+        "steps": [
+          "$\\log_{10} E = 1.5(9.1) + 4.8 = 13.65 + 4.8 = 18.45$.",
+          "$E = 10^{18.45} = 2.8\\times10^{18}\\,\\text{J}$.",
+          "Magnitude difference $9.1 - 7.1 = 2.0$, so the energy ratio is $10^{1.5\\times2} = 10^3 = 1000$.",
+          "One Tohoku equals a thousand magnitude 7.1 quakes, or about 670 megatons of TNT."
+        ],
+        "result": "$E \\approx 2.8\\times10^{18}\\,\\text{J}$, one thousand times a magnitude 7.1."
+      },
+      "checks": [
+        { "question": "How many times more energy does a magnitude 8 release than a magnitude 6?", "answer": 1000, "placeholder": "Enter a number" },
+        { "question": "Which magnitude scale measures the rupture without saturating for giant quakes?", "answer": ["moment", "moment magnitude", "mw"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Shaking, Soil, and Resonance",
+      "paragraphs": [
+        "What topples buildings is not magnitude but local shaking, measured as <strong>peak ground acceleration</strong> (PGA) in fractions of $g$. Shaking decays with distance as waves spread and lose energy, yet the pattern is patchy: the 1989 Loma Prieta quake devastated the Marina district 100 km from the epicenter while nearer bedrock neighborhoods barely cracked. Engineers therefore map hazard as the shaking with a 2 percent chance of exceedance in 50 years, roughly the 2500-year event.",
+        "Soil decides who suffers. Soft mud and landfill amplify shaking severalfold and can <strong>liquefy</strong> when saturated sand briefly behaves as a fluid, swallowing cars and tilting apartment blocks as in Niigata 1964 and Christchurch 2011. Mexico City's ancient lakebed amplifies 2-second-period waves up to 50 times, which is why the 1985 magnitude 8.0 quake arriving from 400 km away still collapsed 400 buildings downtown.",
+        "The killer mechanism is <strong>resonance</strong>: when the ground shakes near a building's natural frequency, each sway adds to the last like pushes on a swing. A rule of thumb sets the natural period at $T \\approx 0.1 N$ seconds for $N$ stories, so 10- to 20-story towers near $1$-$2\\,\\text{s}$ matched the Mexico City lakebed and failed catastrophically. Designers fight back with shear walls, tuned dampers, and base isolators that decouple the building from the ground."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Natural frequency and building period",
+        "tex": "$$f_n = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}},\\qquad T = \\frac{1}{f_n} \\approx 0.1 N$$",
+        "note": "$f_n$ is natural frequency, $k$ lateral stiffness, $m$ mass, $T$ natural period in seconds, and $N$ the number of stories in the empirical building rule."
+      },
+      "figure": { "caption": "Resonance curve showing shaking amplification peaking when ground period matches building period, with 10- and 20-story markers near the dangerous 1 to 2 second band." },
+      "example": {
+        "title": "Which tower resonates with the lakebed?",
+        "problem": "Mexico City lakebed shakes hardest near period $2.0\\,\\text{s}$. A developer proposes a 15-story tower with $T \\approx 0.1 N$ and a 4-story block. Which is closer to resonance, and by how much?",
+        "steps": [
+          "Tower: $T = 0.1\\times15 = 1.5\\,\\text{s}$; block: $T = 0.1\\times4 = 0.4\\,\\text{s}$.",
+          "Tower mismatch: $|2.0 - 1.5| = 0.5\\,\\text{s}$; block mismatch: $1.6\\,\\text{s}$.",
+          "The 15-story tower sits near the amplified band and risks resonance.",
+          "Mitigation: stiffen it to shorten $T$, or base-isolate it to lengthen $T$ beyond $2.5\\,\\text{s}$."
+        ],
+        "result": "The 15-story tower at $T = 1.5\\,\\text{s}$ is the resonant risk; the 4-story block is safe."
+      },
+      "checks": [
+        { "question": "Using $T \\approx 0.1 N$, what is the natural period in seconds of a 20-story building?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "What is it called when saturated soil temporarily behaves like a fluid?", "answer": ["liquefaction"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: when buildings resonate",
+        "description": "Sweep the shaking frequency toward the building's natural frequency and lower the damping to watch resonance amplify the sway.",
+        "config": { "mode": "spring" },
+        "sliders": [
+          { "key": "frequency", "label": "Shaking frequency", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "Hz" },
+          { "key": "damping", "label": "Damping ratio", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "ratio" }
+        ]
+      }
+    },
+    {
+      "title": "Early Warning and Forecasting",
+      "paragraphs": [
+        "Earthquake early warning buys seconds by outrunning the waves. A dense sensor network detects the fast but weak P wave, estimates location and magnitude in a few seconds, and broadcasts alerts ahead of the slower destructive S and surface waves. Japan's system stopped bullet trains before the 2011 Tohoku shaking arrived, Mexico City gets up to a minute of warning from coastal sensors, and the US ShakeAlert now covers the West Coast.",
+        "Warning time is pure race arithmetic: the city feels S at $D/v_S$ while detection plus processing consumes $d/v_P + t_{proc}$. Places close to the epicenter sit in the <strong>blind zone</strong> where shaking arrives before any alert, typically within 20 to 30 km. Farther out, every extra kilometer of distance adds roughly $0.12\\,\\text{s}$ of warning, enough to halt surgery, open elevator doors, or duck under a desk.",
+        "Warning is not prediction: no method reliably forecasts the day and size of the next big one, despite the famous failed Parkfield experiment. What works is <strong>forecasting</strong>, stating decades-long probabilities from slip rates and the Gutenberg-Richter law, plus aftershock decay following Omori's law. After a large mainshock, the advice is statistical but firm: expect the largest aftershock about one magnitude unit smaller within days."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Early-warning time budget",
+        "tex": "$$t_{warn} = \\frac{D}{v_S} - \\frac{d}{v_P} - t_{proc}$$",
+        "note": "$t_{warn}$ is seconds of warning, $D$ epicenter-to-city distance, $d$ epicenter-to-sensor distance, $v_S$ and $v_P$ wave speeds, and $t_{proc}$ detection and broadcast delay."
+      },
+      "figure": { "caption": "Early-warning timeline from rupture through P detection and phone alert to S arrival, showing 26 s of warning for a city 120 km away and the blind zone near the fault." },
+      "example": {
+        "title": "Warning time for a coastal city",
+        "problem": "A sensor 30 km from the epicenter detects P at $v_P = 6.0\\,\\text{km/s}$; processing takes $3\\,\\text{s}$. A city 120 km away will feel S at $v_S = 3.5\\,\\text{km/s}$. How much warning does it get?",
+        "steps": [
+          "Detection: $30/6.0 = 5.0\\,\\text{s}$ after origin, plus $3\\,\\text{s}$ processing gives $8.0\\,\\text{s}$.",
+          "S arrival at city: $120/3.5 = 34.3\\,\\text{s}$.",
+          "$t_{warn} = 34.3 - 8.0 = 26.3\\,\\text{s}$.",
+          "Enough for automated shutdowns and Drop, Cover, and Hold On."
+        ],
+        "result": "About $26\\,\\text{s}$ of warning before strong shaking."
+      },
+      "checks": [
+        { "question": "S waves reach a city 20 s after origin and the alert arrives 5 s after origin. How many seconds of warning?", "answer": 15, "placeholder": "Enter a number" },
+        { "question": "What law describes how aftershock frequency decays with time?", "answer": ["omori", "omori's law", "omoris law"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Engineering Against Earthquakes",
+      "paragraphs": [
+        "Modern codes do not promise undamaged buildings; they promise no collapse. Designers apply a lateral force $V = C_s W$ at each floor, where the seismic coefficient $C_s$ encodes zone hazard, soil, and building period, and $W$ is the weight. The 1994 Northridge earthquake then taught a harder lesson when welded steel joints cracked, forcing new connection details, while Kobe 1995 showed soft ground floors pancaking under apartments.",
+        "The deeper philosophy is <strong>ductility</strong>: detailing columns and beams so they bend, crack, and absorb energy without losing gravity support, like a willow instead of a dry twig. <strong>Base isolation</strong> goes further, floating hospitals and museums on rubber-steel bearings that stretch the period beyond the shaking band, and viscous dampers act as giant shock absorbers. Retrofitting old masonry and concrete frames remains the deadliest unfinished business worldwide.",
+        "Hazard maps behind the codes rest on the <strong>Gutenberg-Richter law</strong>, $\\log_{10} N = a - bM$: each magnitude unit is about ten times rarer than the last, with $b$ near 1.0 globally. A region averaging ten magnitude 4 quakes a year should expect one magnitude 5 yearly and one magnitude 7 per century. Combine that rate with exposure, drills, and emergency kits, and communities turn inevitable earthquakes into survivable ones."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Seismic base shear for design",
+        "tex": "$$V = C_s W$$",
+        "note": "$V$ is the total lateral design force, $C_s$ the seismic response coefficient set by hazard zone, soil class, and building period, and $W$ the seismic weight of the building."
+      },
+      "figure": { "caption": "A ductile frame building with base isolators, lateral design force V = Cs W applied at each floor, and the Gutenberg-Richter line showing tenfold fewer quakes per magnitude unit." },
+      "example": {
+        "title": "Sizing the design force for a hospital",
+        "problem": "A hospital weighs $W = 40\\,000\\,\\text{kN}$ and sits on soft soil in a high-hazard zone with $C_s = 0.15$. Compute the design base shear and express it as a fraction of the building weight.",
+        "steps": [
+          "$V = C_s W = (0.15)(40\\,000) = 6000\\,\\text{kN}$.",
+          "In meganewtons: $V = 6.0\\,\\text{MN}$ of lateral force.",
+          "As a fraction of weight: $0.15$, or 15 percent of gravity acting sideways.",
+          "Detailing must let the frame carry this load through large ductile drifts."
+        ],
+        "result": "$V = 6000\\,\\text{kN} = 6.0\\,\\text{MN}$, fifteen percent of the building weight."
+      },
+      "checks": [
+        { "question": "A building weighs $10\\,000\\,\\text{kN}$ with $C_s = 0.20$. What is its design base shear in kN?", "answer": 2000, "placeholder": "Enter a number" },
+        { "question": "What property lets a frame bend and absorb energy without collapsing?", "answer": ["ductility", "ductile"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: the Gutenberg-Richter line",
+        "description": "Change the a-value and b-value to see how the tenfold-per-magnitude rule forecasts big-quake recurrence from small-quake counts.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "b-value (slope)", "min": -1.5, "max": -0.5, "step": 0.05, "value": -1, "unit": "per M" },
+          { "key": "intercept", "label": "a-value (intercept)", "min": 2, "max": 8, "step": 0.5, "value": 5, "unit": "log N" }
+        ]
+      }
+    }
+  ]
+}

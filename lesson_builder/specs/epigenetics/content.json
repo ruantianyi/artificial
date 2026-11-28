@@ -1,0 +1,292 @@
+{
+  "slug": "epigenetics",
+  "title": "Epigenetics and Gene Expression",
+  "subtitle": "Master how cells switch genes on and off without changing DNA, from methylation and histone marks to imprinting, X inactivation, and epigenetic medicine.",
+  "heroLead": "Beyond the DNA Sequence",
+  "overview": "Every cell in your body carries the same genome, yet a neuron is not a liver cell. This lesson explains the epigenetic marks that control gene expression: DNA methylation, histone modifications, chromatin remodeling, X inactivation, and imprinting, plus how environment shapes the epigenome and how epigenetic drugs and clocks are changing medicine.",
+  "sim": {
+    "type": "graph",
+    "title": "Expression Lab: Methylation Silences Genes",
+    "description": "Adjust maximum expression, silencing strength, and basal leak to see how promoter methylation shuts a gene down exponentially.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Max expression (a)", "min": 0, "max": 100, "step": 1, "value": 100, "unit": "a.u." },
+      { "key": "b", "label": "Silencing strength (b)", "min": -10, "max": 0, "step": 0.5, "value": -4, "unit": "" },
+      { "key": "c", "label": "Basal leak (c)", "min": 0, "max": 20, "step": 1, "value": 5, "unit": "a.u." }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Epigenome: Same Genome, Many Cell Types",
+      "paragraphs": [
+        "Your body contains about 30 trillion cells, and nearly all of them carry the same 3 billion base pairs of DNA. Yet a retinal cell that senses light and a muscle cell that contracts could hardly be more different. The explanation is <strong>epigenetics</strong>, the study of heritable changes in gene activity that do not alter the DNA sequence itself. Conrad Waddington coined the term in 1942 to describe how identical genotypes produce different phenotypes during development.",
+        "Waddington pictured development as a marble rolling down a sloped landscape of branching valleys, where each valley is a different cell fate. Once a cell commits to a valley, molecular marks lock in that choice so daughter cells remember it through thousands of divisions. These marks form the <strong>epigenome</strong>, the full set of chemical tags on DNA and histones in a given cell. Humans have roughly 200 distinct cell types sharing one genome, which means the epigenome carries most of the information that makes each tissue unique.",
+        "Three mechanisms do most of this regulatory work. <strong>DNA methylation</strong> attaches methyl groups to cytosine bases and typically silences nearby genes. <strong>Histone modification</strong> adds acetyl, methyl, and other groups to the proteins DNA wraps around, loosening or tightening the spools. Remodeling machines and noncoding RNAs then reposition nucleosomes and recruit these enzymes to exact addresses. Crucially, epigenetic marks are reversible, which is why diet, stress, toxins, and drugs can reshape them, and why faulty marks are promising targets for therapy."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Combinatorial power of gene switches",
+        "tex": "$$N = 2^n$$",
+        "note": "$N$ is the number of distinct ON/OFF expression patterns available from $n$ independently regulated binary genes, showing how a small set of switches encodes hundreds of cell types."
+      },
+      "figure": { "caption": "Waddington's epigenetic landscape: a marble-like cell rolls down branching valleys toward distinct fates, while identical DNA in each valley carries different methylation and histone marks." },
+      "example": {
+        "title": "How many switches make 200 cell types?",
+        "problem": "A developing embryo must specify at least 200 distinct cell types using genes that are either ON or OFF. What is the smallest number of independently controlled binary switches that can encode that many identities, and how many patterns does it provide?",
+        "steps": [
+          "Each switch doubles the number of patterns, so $n$ switches give $N = 2^n$ distinct ON/OFF combinations.",
+          "Try $n = 7$: $2^7 = 128$, which is fewer than the 200 required identities.",
+          "Try $n = 8$: $2^8 = 256$, which exceeds 200, so 8 switches suffice.",
+          "The extra $256 - 200 = 56$ patterns leave room for substates such as activated versus resting immune cells."
+        ],
+        "result": "$n = 8$ switches encoding $N = 256$ patterns."
+      },
+      "checks": [
+        { "question": "A circuit of 10 independently controlled binary gene switches can encode how many distinct ON/OFF expression patterns?", "answer": 1024, "placeholder": "Enter a number" },
+        { "question": "What is the full set of epigenetic marks in a cell called?", "answer": ["epigenome"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "DNA Methylation: Writing on Cytosine",
+      "paragraphs": [
+        "The best understood epigenetic mark is <strong>DNA methylation</strong>, the addition of a methyl group to the fifth carbon of cytosine to form 5-methylcytosine, sometimes called the fifth base. In mammals it occurs almost entirely at <strong>CpG</strong> dinucleotides, where a cytosine is followed by a guanine. About 28 million CpG sites exist in the human genome, and 60 to 80 percent of them are methylated in any given cell. The donor of each methyl group is S-adenosylmethionine, linking methylation directly to folate and one-carbon metabolism.",
+        "Two enzyme families divide the labor. <strong>DNMT3A and DNMT3B</strong> establish new marks during development, while <strong>DNMT1</strong> maintains them by copying the methylation pattern onto the new strand each time DNA replicates. Because CpG is symmetric, the parent strand guides restoration of the daughter strand, preserving the pattern with over 95 percent fidelity per division. Promoters often sit near dense CpG clusters called <strong>CpG islands</strong>, which stay unmethylated when the gene is active and gain methylation as the gene is silenced.",
+        "Methylation silences genes by two routes. Bulky methyl groups can directly block transcription factors from binding their target sequences, and they also recruit <strong>methyl-binding proteins</strong> that bring histone deacetylases to compact the surrounding chromatin. The mark is reversible through the <strong>TET enzymes</strong>, which oxidize 5-methylcytosine stepwise to 5-hydroxymethylcytosine and beyond until base repair restores plain cytosine. This active demethylation pathway lets neurons and early embryos erase marks within hours, while most tissues rely on slower passive loss across divisions."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Methylation fraction and maintenance",
+        "tex": "$$f = \\frac{N_{5mC}}{N_{CpG}},\\qquad M_{k+1} = p\\,M_k$$",
+        "note": "$f$ is the fraction of CpG sites carrying 5-methylcytosine, $M_k$ the number of methylated sites after $k$ cell divisions, and $p$ the per-division maintenance fidelity of DNMT1."
+      },
+      "figure": { "caption": "A CpG island promoter switching from unmethylated and active to methylated and silent, with DNMT1 copying parent-strand marks to the daughter strand after replication." },
+      "example": {
+        "title": "Passive loss at a silenced promoter",
+        "problem": "A silenced promoter has a CpG island with 60 CpG sites, of which 45 carry 5-methylcytosine. DNMT1 maintains each mark with 97 percent fidelity per division and no new methylation occurs. Compute the initial methylation fraction and the expected number of methylated sites after 5 divisions.",
+        "steps": [
+          "Initial fraction: $f = 45/60 = 0.75$, so the island is 75 percent methylated.",
+          "After $k$ divisions the expected count is $M_k = M_0 p^k = 45(0.97)^5$.",
+          "$0.97^5 = 0.8587$, so $M_5 = 45 \\times 0.8587 = 38.6$.",
+          "About 39 sites stay methylated, giving $f = 39/60 = 0.65$, a slow passive loss."
+        ],
+        "result": "$f_0 = 0.75$ initially, falling to about $M_5 = 39$ sites ($f = 0.65$)."
+      },
+      "checks": [
+        { "question": "A region has 200 CpG sites and 150 are methylated. What is the methylation fraction f?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "Which enzyme maintains methylation patterns across DNA replication?", "answer": ["dnmt1"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: methylation rate versus donor supply",
+        "description": "Raise the methyl-donor concentration and DNMT activity to watch the methylation reaction speed up toward saturation.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "concentration", "label": "SAM donor conc.", "min": 0.01, "max": 1, "step": 0.01, "value": 0.2, "unit": "mM" },
+          { "key": "rate", "label": "DNMT activity", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "/min" }
+        ]
+      }
+    },
+    {
+      "title": "The Histone Code: Writers, Readers, Erasers",
+      "paragraphs": [
+        "Human DNA would stretch about 2 meters if unwound, yet it fits inside a nucleus only 6 micrometers wide because it spools around histone proteins. The repeating unit is the <strong>nucleosome</strong>: 147 base pairs wrapped around an octamer of two copies each of histones H2A, H2B, H3, and H4. Flexible tails protrude from each histone, exposing lysine and arginine residues that enzymes decorate with acetyl, methyl, and phosphate groups. With roughly 30 million nucleosomes per cell, these tails form an enormous writable surface for regulatory information.",
+        "Histone marks are installed by <strong>writers</strong>, interpreted by <strong>readers</strong>, and removed by <strong>erasers</strong>. Acetyltransferases add acetyl groups that neutralize the positive charge of lysine, loosening DNA and favoring transcription, while deacetylases erase them. Methylation is subtler because its meaning depends on position: <strong>H3K4me3</strong> at promoters marks active genes, whereas <strong>H3K27me3</strong> and <strong>H3K9me3</strong> mark repressed genes and dense heterochromatin. Reader domains such as bromodomains and chromodomains dock onto these marks and recruit the machines that open or close genes.",
+        "Embryonic stem cells solve the commitment problem with <strong>bivalent domains</strong>, promoters carrying both activating H3K4me3 and repressive H3K27me3 at once. These genes sit poised like a car with the engine running and the brake on: they transcribe at low levels but can switch fully on or off within one division. Genome projects such as ENCODE read these combinations as <strong>chromatin states</strong>, segmenting the genome into active promoters, enhancers, transcribed bodies, and silent regions. A single lysine can be unmodified, acetylated, or mono-, di-, or trimethylated, so a handful of residues encodes thousands of regulatory words."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Combinatorial histone code",
+        "tex": "$$S = m^n$$",
+        "note": "$S$ is the number of distinct modification patterns when $n$ histone-tail residues can each adopt $m$ states (unmodified, acetylated, mono-, di-, or trimethylated), which is why the histone code has such a vast vocabulary."
+      },
+      "figure": { "caption": "A nucleosome with histone tails carrying acetyl and methyl marks, showing how H3K4me3 opens promoters while H3K27me3 and H3K9me3 compact chromatin." },
+      "example": {
+        "title": "Counting patterns on an H3 tail",
+        "problem": "Three key lysines on a histone H3 tail can each be unmodified, acetylated, or mono-, di-, or trimethylated. How many distinct modification patterns can the three residues display, and how many remain if one lysine is fixed as trimethylated?",
+        "steps": [
+          "Each lysine has $m = 5$ possible states and there are $n = 3$ independent residues.",
+          "Total patterns: $S = m^n = 5^3 = 125$.",
+          "Fixing one lysine leaves 2 free residues: $5^2 = 25$ patterns.",
+          "Even a short tail segment encodes over a hundred regulatory words."
+        ],
+        "result": "$S = 125$ patterns total, reduced to $25$ when one residue is fixed."
+      },
+      "checks": [
+        { "question": "Two histone residues each switch between unmodified, acetylated, and methylated (3 states). How many combined patterns exist?", "answer": 9, "placeholder": "Enter a number" },
+        { "question": "Which histone mark at promoters is associated with actively transcribed genes?", "answer": ["h3k4me3", "h3k4 trimethylation"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Chromatin Remodeling: Opening and Closing Genes",
+      "paragraphs": [
+        "Marks mean nothing unless the transcription machinery can reach the DNA, and that access is governed by <strong>chromatin</strong> packaging. Loosely packed <strong>euchromatin</strong> is gene-rich and transcribed, while densely packed <strong>heterochromatin</strong> stays silent and stains dark under the microscope. The 10-nanometer beads-on-a-string fiber coils into 30-nanometer fibers and, during mitosis, into metaphase chromosomes compacted about 10,000-fold. Every regulatory decision therefore plays out as a physical contest between opening forces that expose DNA and closing forces that bury it.",
+        "ATP-dependent <strong>chromatin remodelers</strong> of the SWI/SNF, ISWI, and CHD families slide, eject, or swap nucleosomes to expose binding sites on demand. A single remodeling event burns ATP to push DNA around the octamer in steps of about 10 base pairs. <strong>Pioneer transcription factors</strong> such as FOXA and OCT4 can bind even closed chromatin and recruit remodelers to pry it open, which is how master regulators reprogram one cell type into another. Researchers map the outcome with ATAC-seq, where a transposase tags only open DNA, revealing about 100,000 accessible peaks per cell type.",
+        "Not all silent chromatin is equal. <strong>Constitutive heterochromatin</strong> at centromeres and telomeres stays locked in every cell, glued by H3K9me3 marks and HP1 proteins that spread the silent state outward. <strong>Facultative heterochromatin</strong> instead opens and closes by tissue, letting the same gene be active in liver and silent in brain. Boundary elements bound by the <strong>CTCF</strong> protein stop silent domains from creeping into active ones and fold chromosomes into topologically associating domains of about 1 megabase. Deleting one CTCF site can fuse neighboring domains and misfire developmental genes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Chromatin accessibility fraction",
+        "tex": "$$A = \\frac{N_{open}}{N_{open} + N_{closed}}$$",
+        "note": "$A$ is the fraction of regulatory sites in the open state, where $N_{open}$ counts ATAC-seq accessible peaks and $N_{closed}$ counts inaccessible ones, so active cell types show higher $A$ at their signature genes."
+      },
+      "figure": { "caption": "A chromatin fiber remodeled from closed 30-nanometer packing to open beads-on-a-string, with a remodeler sliding nucleosomes and ATAC-seq signal rising over the exposed promoter." },
+      "example": {
+        "title": "Accessibility before and after remodeling",
+        "problem": "ATAC-seq on a liver sample detects 120,000 accessible peaks among 1,000,000 candidate regulatory sites. A remodeling stimulus then opens 30,000 additional sites. Compute the accessibility fraction before and after, and the percentage-point change.",
+        "steps": [
+          "Before: $A = 120{,}000/1{,}000{,}000 = 0.12$, so 12 percent of sites are open.",
+          "After opening more sites: $N_{open} = 150{,}000$.",
+          "After: $A = 150{,}000/1{,}000{,}000 = 0.15$, or 15 percent.",
+          "Change: $0.15 - 0.12 = 0.03$, a 3 percentage-point rise in accessibility."
+        ],
+        "result": "$A = 0.12$ before and $A = 0.15$ after, a gain of 3 percentage points."
+      },
+      "checks": [
+        { "question": "Of 500,000 candidate sites, 75,000 are ATAC-seq open. What is the accessibility fraction A?", "answer": 0.15, "placeholder": "Enter a number" },
+        { "question": "What protein defines boundaries that block silent chromatin from spreading?", "answer": ["ctcf"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: open chromatin spreading in a population",
+        "description": "Tune the remodeling rate and carrying capacity to watch the open-chromatin state sweep through a cell population.",
+        "config": { "mode": "logistic" },
+        "sliders": [
+          { "key": "growthRate", "label": "Remodeling rate", "min": 0.05, "max": 2, "step": 0.05, "value": 0.5, "unit": "/hr" },
+          { "key": "capacity", "label": "Max open cells", "min": 100, "max": 5000, "step": 100, "value": 1000, "unit": "cells" }
+        ]
+      }
+    },
+    {
+      "title": "X-Chromosome Inactivation: One X Stays Awake",
+      "paragraphs": [
+        "Females carry two X chromosomes while males carry one, so without correction females would produce double doses of over 800 X-linked gene products. Nature solves this <strong>dosage</strong> problem by shutting down one X in every female cell, a process proposed by Mary Lyon in 1961. The silenced chromosome condenses into a dark <strong>Barr body</strong> visible at the nuclear edge, first spotted by Murray Barr in 1949. Inactivation happens early in embryogenesis, around the 100-cell stage in humans, and all descendants of each cell keep the same choice.",
+        "The master switch is <strong>Xist</strong>, a 17-kilobase noncoding RNA produced from the X-inactivation center. On the future silent X, Xist molecules coat the entire chromosome and recruit the Polycomb complex PRC2, which lays down repressive H3K27me3 marks, followed by DNA methylation that locks the state in. The antisense RNA <strong>Tsix</strong> protects the future active X by blocking Xist there. Silencing is widespread but incomplete: about 15 percent of X-linked genes escape inactivation, mostly in the pseudoautosomal regions shared with the Y chromosome.",
+        "Because each cell chooses independently, every female is a <strong>mosaic</strong> of two cell populations expressing either the maternal or paternal X. The calico cat makes this visible: orange and black fur patches mark clones where different X chromosomes stayed active. Usually the split is near 50/50, but <strong>skewed inactivation</strong> favoring one X occurs with age or selection and can unmask X-linked diseases such as hemophilia or Rett syndrome in carrier females. Monozygotic twin girls can even differ in disease severity when their inactivation patterns skew in opposite directions."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Dosage balance after X inactivation",
+        "tex": "$$D = \\frac{X_a}{A} = 1$$",
+        "note": "$D$ is the dosage ratio of active X chromosomes $X_a$ to autosome sets $A$, equal to 1 in both XX females (one active X) and XY males after inactivation equalizes the dose."
+      },
+      "figure": { "caption": "One X chromosome coated by Xist RNA and compacted into a Barr body while the other X stays active, producing a 50/50 mosaic of maternal-X and paternal-X cell clones." },
+      "example": {
+        "title": "Probability of a balanced mosaic",
+        "problem": "Suppose X inactivation occurs when an embryo has 16 cells, each independently keeping the paternal X active with probability 1/2. What is the probability of a perfectly balanced 8-and-8 mosaic?",
+        "steps": [
+          "The count follows a binomial distribution: $P(k) = \\binom{16}{k}(1/2)^{16}$.",
+          "$\\binom{16}{8} = 12{,}870$ favorable outcomes.",
+          "Total outcomes: $2^{16} = 65{,}536$.",
+          "$P = 12{,}870/65{,}536 = 0.196$, so only about 1 in 5 embryos splits exactly evenly."
+        ],
+        "result": "$P = 0.196$, about a 20 percent chance of perfect balance."
+      },
+      "checks": [
+        { "question": "About 15 percent of 800 X-linked genes escape inactivation. How many genes is that?", "answer": 120, "placeholder": "Enter a number" },
+        { "question": "What noncoding RNA coats the future inactive X chromosome?", "answer": ["xist"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Imprinting: Genes That Remember Their Parent",
+      "paragraphs": [
+        "Most genes express both parental copies equally, but <strong>imprinted genes</strong> remember which parent they came from and express only one copy. Roughly 100 to 150 human genes are imprinted, many clustered together and controlling fetal growth and behavior. The classic cluster on chromosome 11 holds <strong>Igf2</strong>, a growth factor expressed only from the paternal copy, beside <strong>H19</strong>, a noncoding RNA expressed only from the maternal copy. A single control region methylated on just one parental chromosome orchestrates the whole cluster like a railway switch.",
+        "Imprints are written as methylation at <strong>differentially methylated regions</strong> in the sperm or egg and survive the wave of demethylation that resets the early embryo. At the Igf2/H19 cluster the unmethylated maternal control region binds the insulator protein <strong>CTCF</strong>, which blocks downstream enhancers from reaching Igf2 and redirects them to H19. On the methylated paternal copy CTCF cannot bind, so the enhancers drive Igf2 instead. Each generation erases these marks in primordial germ cells and rewrites them according to the individual's own sex, keeping the parental memory current.",
+        "The same chromosome region can cause two different diseases depending on the affected parent. Losing the paternal copies at 15q11-13 causes <strong>Prader-Willi syndrome</strong> with insatiable appetite and obesity, while losing the maternal copy of UBE3A in the same region causes <strong>Angelman syndrome</strong> with severe intellectual disability and happy-puppet movements. Both arise in about 1 in 15,000 births through deletions or <strong>uniparental disomy</strong>, inheriting two copies from one parent. Faulty imprinting also explains why cloned mammals frequently show oversized placentas and perinatal death: their donor nuclei carry the wrong parental program."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Imprinted gene dosage",
+        "tex": "$$E_{total} = E_{pat} + E_{mat},\\qquad E_{mat} = 0\\ \\text{(paternally expressed)}$$",
+        "note": "$E_{total}$ is total expression from paternal ($E_{pat}$) and maternal ($E_{mat}$) alleles; for a paternally expressed imprinted gene $E_{mat} = 0$, so losing the paternal copy removes all expression."
+      },
+      "figure": { "caption": "The Igf2/H19 imprinted cluster: CTCF binds the unmethylated maternal control region to activate H19, while methylation blocks CTCF on the paternal copy so enhancers drive Igf2." },
+      "example": {
+        "title": "Why imprinted deletions hit harder",
+        "problem": "A paternally expressed imprinted gene produces 100 units of protein from the paternal allele and 0 from the maternal allele. A child inherits a deletion removing the paternal copy. Compute total expression as a percentage of normal, and compare with a non-imprinted gene under the same deletion.",
+        "steps": [
+          "Normal total: $E = 100 + 0 = 100$ units.",
+          "After paternal deletion: $E = 0 + 0 = 0$ units, which is 0 percent of normal.",
+          "A non-imprinted gene gives $50 + 50 = 100$ normally.",
+          "The same deletion leaves $0 + 50 = 50$ units, or 50 percent, which is often tolerated."
+        ],
+        "result": "Imprinted: 0 percent of normal (complete loss); non-imprinted: 50 percent (usually viable)."
+      },
+      "checks": [
+        { "question": "About 1 in 15,000 births shows an imprinting disorder. In 150,000 births, how many cases are expected?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "Which syndrome results from loss of the maternal UBE3A copy?", "answer": ["angelman", "angelman syndrome"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: sampling parental inheritance",
+        "description": "Change the family size and inheritance probability to see how often a deleted paternal copy is passed to children.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Children sampled", "min": 4, "max": 200, "step": 4, "value": 40, "unit": "children" },
+          { "key": "p", "label": "P(inherit deletion)", "min": 0, "max": 1, "step": 0.01, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Epigenetics Meets Environment: Food, Toxins, Stress",
+      "paragraphs": [
+        "The yellow agouti mouse proved that a mother's diet can rewrite her pups' epigenome. Pups carrying the <strong>viable yellow allele</strong> range from yellow and obese to brown and lean depending on methylation of a retrotransposon upstream of the agouti gene. When pregnant mothers eat chow rich in methyl donors such as folate, choline, and betaine, more pups are born brown and healthy because the extra donors methylate and silence the allele. These <strong>metastable epialleles</strong> flip probabilistically in early development, so genetically identical pups emerge visibly different.",
+        "The Dutch Hunger Winter of 1944 to 1945 turned a tragedy into a landmark cohort. Babies conceived during the famine, when rations fell below 1,000 calories per day, grew up with higher rates of obesity, diabetes, and schizophrenia than siblings conceived before or after. Six decades later their blood still showed reduced methylation at the <strong>IGF2</strong> imprinted locus compared with unexposed siblings. This lasting signature supports the <strong>developmental origins</strong> hypothesis: brief exposures during the embryo's epigenetic reprogramming window echo across a lifetime.",
+        "Many everyday exposures leave smaller but measurable marks. Cigarette smoking demethylates the <strong>AHRR</strong> gene in a dose-dependent way that partly reverses after quitting, and prenatal exposure to bisphenol A shifts methylation at developmental genes in rodents. Childhood stress alters methylation of the glucocorticoid receptor gene <strong>NR3C1</strong>, tuning stress responses for years. Even monozygotic twins, epigenetically near-identical at birth, diverge in methylation patterns by age 50 as their environments differ. Because these marks are chemical rather than structural, they remain editable, which motivates interventions from folate supplementation to exercise programs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Relative risk of an exposure",
+        "tex": "$$RR = \\frac{I_{exposed}}{I_{unexposed}}$$",
+        "note": "$RR$ compares disease incidence $I$ in an exposed group with an unexposed group, so $RR = 2$ means the exposure doubles risk, the statistic behind famine and smoking epigenetic studies."
+      },
+      "figure": { "caption": "Agouti mouse pups ranging from yellow to brown as maternal methyl-donor diet increases methylation of the viable yellow allele, beside famine-exposure risk bars for exposed and unexposed siblings." },
+      "example": {
+        "title": "Relative risk in a famine cohort",
+        "problem": "In a famine cohort study, schizophrenia developed in 40 of 2,000 adults exposed in utero and in 20 of 2,000 unexposed siblings. Compute the incidence in each group and the relative risk of exposure.",
+        "steps": [
+          "Exposed incidence: $I_e = 40/2{,}000 = 0.020$, or 2.0 percent.",
+          "Unexposed incidence: $I_u = 20/2{,}000 = 0.010$, or 1.0 percent.",
+          "$RR = I_e/I_u = 0.020/0.010 = 2.0$.",
+          "In-utero famine exposure doubled schizophrenia risk in this cohort."
+        ],
+        "result": "$I_e = 2.0\\%$, $I_u = 1.0\\%$, $RR = 2.0$."
+      },
+      "checks": [
+        { "question": "A disease occurs in 30 of 1,000 exposed and 15 of 1,000 unexposed people. What is the relative risk?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Which gene is demethylated by cigarette smoking in a dose-dependent way?", "answer": ["ahrr"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Epigenetic Medicine: Clocks, Cancer, and Reprogramming",
+      "paragraphs": [
+        "In 2013 Steve Horvath showed that methylation at just 353 CpG sites predicts a person's age within about 3 years, creating the first pan-tissue <strong>epigenetic clock</strong>. Later clocks such as GrimAge predict mortality and disease risk better than chronological age itself. People whose epigenetic age runs ahead of their calendar age face higher risks of cancer and heart disease, while healthy habits correlate with a younger clock. The clock therefore doubles as a speedometer for aging interventions, measuring in months whether a treatment truly rejuvenates cells.",
+        "Cancer is as much an epigenetic disease as a genetic one. Tumors typically lose methylation genome-wide, awakening transposons and oncogenes, while gaining methylation at the promoters of <strong>tumor suppressor genes</strong> such as p16 and BRCA1 that would otherwise restrain growth. Because these changes are reversible, they can be drugged: <strong>azacitidine</strong> inhibits DNMT enzymes and reactivates silenced suppressors in myelodysplastic syndromes, while <strong>vorinostat</strong> inhibits histone deacetylases in cutaneous T-cell lymphoma. Both drugs earned FDA approval by treating the epigenome rather than the genome.",
+        "In 2006 Shinya Yamanaka reset cell identity itself by forcing expression of four factors, Oct4, Sox2, Klf4, and c-Myc, converting adult skin cells into pluripotent <strong>induced stem cells</strong>. Reprogramming works by erasing the epigenetic marks of the old identity and writing those of an embryo, though the process succeeds in fewer than 1 percent of cells. Newer <strong>partial reprogramming</strong> pulses the factors briefly to rewind the epigenetic clock without erasing cell type, restoring youthful vision in glaucoma mice. Programmable editors fusing dead Cas9 to DNMT or TET domains now promise to rewrite single marks at chosen genes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Epigenetic clock model",
+        "tex": "$$Age_{epi} = \\beta_0 + \\sum_i \\beta_i M_i$$",
+        "note": "$Age_{epi}$ is the predicted biological age from methylation fractions $M_i$ at clock CpG sites, each weighted by a fitted coefficient $\\beta_i$ plus intercept $\\beta_0$."
+      },
+      "figure": { "caption": "An epigenetic clock calibration line of predicted versus chronological age, with tumor suppressor promoters hypermethylated in cancer and reactivated by DNMT inhibitor drugs." },
+      "example": {
+        "title": "Reading a toy epigenetic clock",
+        "problem": "A toy 3-site clock predicts age as $Age = 20 + 60M_1 - 30M_2 + 40M_3$ in years. A blood sample shows methylation fractions $M_1 = 0.50$, $M_2 = 0.30$, $M_3 = 0.30$. Compute the predicted epigenetic age.",
+        "steps": [
+          "Substitute: $Age = 20 + 60(0.50) - 30(0.30) + 40(0.30)$.",
+          "$60(0.50) = 30$ and $40(0.30) = 12$ add $42$ years of weighted signal.",
+          "$-30(0.30) = -9$ subtracts 9 years.",
+          "$Age = 20 + 30 - 9 + 12 = 53$ years."
+        ],
+        "result": "$Age_{epi} = 53$ years."
+      },
+      "checks": [
+        { "question": "A 2-site clock predicts Age = 10 + 50M where M = 0.6. What is the predicted age in years?", "answer": 40, "placeholder": "Enter a number" },
+        { "question": "Which DNMT-inhibiting drug reactivates silenced tumor suppressors?", "answer": ["azacitidine"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: calibrating an epigenetic clock",
+        "description": "Adjust the clock slope and measurement noise to see how tightly predicted age tracks chronological age.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Clock slope", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "noise", "label": "Measurement noise", "min": 0, "max": 5, "step": 0.25, "value": 1, "unit": "yr" }
+        ]
+      }
+    }
+  ]
+}

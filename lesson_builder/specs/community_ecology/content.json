@@ -1,0 +1,285 @@
+{
+  "slug": "community_ecology",
+  "title": "Community Ecology and Interactions",
+  "subtitle": "Uncover how niches, competition, predation, symbiosis, and succession build ecological communities, and learn to model their dynamics, diversity, and stability like a working ecologist.",
+  "heroLead": "The Web of",
+  "overview": "From Hutchinsonian niches to keystone predators, island biogeography, and regime shifts, this lesson builds the quantitative toolkit of community ecology. You will fit niche overlaps, solve Lotka-Volterra models, map food webs, and predict diversity from disturbance and area, all through interactive simulations and worked field examples.",
+  "sim": {
+    "type": "bio",
+    "title": "Predator-Prey Lab: Cycles, Control, and Collapse",
+    "description": "Change prey growth, predation pressure, and carrying capacity to watch predator-prey cycles rise, stabilize, or collapse.",
+    "config": { "mode": "predator" },
+    "sliders": [
+      { "key": "growthRate", "label": "Prey growth rate (r)", "min": 0.1, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "per yr" },
+      { "key": "predation", "label": "Predation rate (a)", "min": 0.005, "max": 0.1, "step": 0.005, "value": 0.02, "unit": "per prey" },
+      { "key": "capacity", "label": "Prey carrying capacity (K)", "min": 200, "max": 2000, "step": 50, "value": 1000, "unit": "prey" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Communities, Niches, and the Hutchinsonian Hypervolume",
+      "paragraphs": [
+        "A biological <strong>community</strong> is the set of populations of different species living and interacting in one place at one time, from microbes in a gram of soil to trees, herbivores, and predators in a forest. Community ecology asks how these species coexist, how their abundances change, and how interactions shape diversity. The central tool for answering these questions is the <strong>ecological niche</strong>, the full set of conditions and resources a species needs. Understanding niches lets us predict who lives where and who wins when species meet.",
+        "G. Evelyn Hutchinson defined the niche as an $n$-dimensional hypervolume, with each axis a condition such as temperature, pH, or prey size within which a population can persist. The <strong>fundamental niche</strong> is the full hypervolume a species could occupy without competitors or predators, while the <strong>realized niche</strong> is the smaller volume it actually holds once interactions exclude it from some conditions. Joseph Connell's famous barnacle removals on the Scottish coast showed this directly: Chthamalus could survive low on the shore but was bulldozed off the rock by the dominant Balanus wherever the two overlapped.",
+        "Niches can be measured as utilization curves along resource axes, for example seed sizes eaten by different finch species on the Galapagos island of Daphne Major. When two curves overlap heavily, the species compete strongly; when natural selection pushes them apart, the result is called <strong>character displacement</strong>, as in the deeper beaks of Geospiza fortis where it coexists with Geospiza magnirostris. Modern niche models map these requirements onto landscapes to predict ranges under climate change. Everything that follows in this lesson, from exclusion to coexistence, is a consequence of how niches overlap and diverge."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Pianka niche overlap index",
+        "tex": "$$O_{jk} = \\frac{\\sum_i p_{ij} p_{ik}}{\\sqrt{\\sum_i p_{ij}^2 \\sum_i p_{ik}^2}}$$",
+        "note": "$p_{ij}$ is the proportion of resource $i$ used by species $j$; $O = 0$ means no overlap and $O = 1$ means identical resource use."
+      },
+      "figure": { "caption": "Two warbler utilization curves overlapping along a seed-size axis, with the shared area shaded and Pianka overlap O = 0.97 labeled." },
+      "example": {
+        "title": "Niche overlap of two warblers",
+        "problem": "Two warbler species eat caterpillars, beetles, and flies in proportions $A = (0.5, 0.3, 0.2)$ and $B = (0.4, 0.4, 0.2)$. Compute Pianka's overlap index $O$.",
+        "steps": [
+          "Numerator: $(0.5)(0.4) + (0.3)(0.4) + (0.2)(0.2) = 0.20 + 0.12 + 0.04 = 0.36$.",
+          "Denominator: species A sum of squares is $0.25 + 0.09 + 0.04 = 0.38$; species B is $0.16 + 0.16 + 0.04 = 0.36$; $\\sqrt{0.38 \\times 0.36} = \\sqrt{0.1368} = 0.370$.",
+          "Divide: $O = 0.36 / 0.370 = 0.973$."
+        ],
+        "result": "$O \\approx 0.97$, nearly complete overlap, so competition between these warblers should be intense."
+      },
+      "checks": [
+        { "question": "A lizard eats three prey types in proportions 0.5, 0.3, and 0.2. Compute Levins niche breadth $B = 1/\\sum p_i^2$.", "answer": 2.63, "placeholder": "Enter a number" },
+        { "question": "What is the smaller niche a species actually occupies once competitors and predators take their share?", "answer": ["realized niche", "realized"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Competition and the Competitive Exclusion Principle",
+      "paragraphs": [
+        "When two species use the same limiting resource, each individual faces not only members of its own species but also heterospecific rivals, and the interaction is called <strong>interspecific competition</strong>. G. F. Gause demonstrated its outcome in the 1930s by growing two Paramecium species together: P. aurelia always drove P. caudatum extinct, though each thrived alone. This led to the <strong>competitive exclusion principle</strong>, which states that two species competing for exactly the same limiting resource cannot coexist indefinitely. One will always have even a slight edge and will eventually replace the other.",
+        "The Lotka-Volterra competition model makes this idea quantitative by adding a competition coefficient to logistic growth, so each species grows toward a carrying capacity reduced by the presence of the other. Species 1 obeys $dN_1/dt = r_1 N_1 (1 - (N_1 + \\alpha N_2)/K_1)$, where $\\alpha$ converts individuals of species 2 into equivalents of species 1. The two zero-growth isoclines divide the phase plane into regions whose arrows point toward exclusion of one species, exclusion of the other, or stable coexistence. Coexistence requires each species to inhibit itself more than it inhibits its rival, which in symbols is $\\alpha < K_1/K_2$ and $\\beta < K_2/K_1$.",
+        "In nature, exclusion is often avoided because species partition resources along axes such as food size, feeding time, or microhabitat, the classic example being MacArthur's five warbler species foraging in different zones of a spruce tree. Tilman's $R^*$ theory refines the principle for a single resource: the species that can persist on the lowest resource level, the smallest $R^*$, displaces all others at equilibrium. Experiments with diatoms competing for silicate confirmed that the winner is exactly the species with the lowest measured $R^*$. Apparent exceptions to exclusion, such as dozens of phytoplankton in one bay, usually reveal hidden niche axes or fluctuating conditions, the paradox of the plankton."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Lotka-Volterra competition equations",
+        "tex": "$$\\frac{dN_1}{dt} = r_1 N_1 \\left(1 - \\frac{N_1 + \\alpha N_2}{K_1}\\right), \\quad \\frac{dN_2}{dt} = r_2 N_2 \\left(1 - \\frac{N_2 + \\beta N_1}{K_2}\\right)$$",
+        "note": "$N_i$ is the density of species $i$, $r_i$ its growth rate, $K_i$ its carrying capacity, and $\\alpha$, $\\beta$ the competition coefficients; coexistence needs $\\alpha < K_1/K_2$ and $\\beta < K_2/K_1$."
+      },
+      "figure": { "caption": "Lotka-Volterra competition phase plane with crossing isoclines for K1 = 1000 and K2 = 800, with arrows converging on stable coexistence." },
+      "example": {
+        "title": "Testing coexistence of two beetles",
+        "problem": "Two flour beetles have $K_1 = 1000$, $K_2 = 800$, $\\alpha = 0.6$, and $\\beta = 0.5$. Can they coexist, and at what equilibrium densities?",
+        "steps": [
+          "Check species 1: $K_1/K_2 = 1000/800 = 1.25$, and $\\alpha = 0.6 < 1.25$, so species 1 can invade.",
+          "Check species 2: $K_2/K_1 = 800/1000 = 0.8$, and $\\beta = 0.5 < 0.8$, so species 2 can invade.",
+          "Both invade, so the isoclines cross in stable coexistence with $1 - \\alpha\\beta = 0.70$.",
+          "$N_1^* = (1000 - 0.6 \\times 800)/0.70 = 520/0.70 = 743$ and $N_2^* = (800 - 0.5 \\times 1000)/0.70 = 300/0.70 = 429$."
+        ],
+        "result": "Stable coexistence at $N_1^* = 743$ and $N_2^* = 429$ beetles."
+      },
+      "checks": [
+        { "question": "Species 1 has carrying capacity 600 and faces 200 competitors with competition coefficient 0.5. What effective density of species-1 equivalents does species 2 add?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Name the principle stating that two species competing for exactly the same limiting resource cannot coexist.", "answer": ["competitive exclusion", "competitive exclusion principle", "exclusion principle"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: crowding toward carrying capacity",
+        "description": "Raise the growth rate or lower the carrying capacity to see how fast a crowded population levels off.",
+        "config": { "mode": "logistic" },
+        "sliders": [
+          { "key": "growthRate", "label": "Growth rate (r)", "min": 0.1, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "per yr" },
+          { "key": "capacity", "label": "Carrying capacity (K)", "min": 200, "max": 2000, "step": 50, "value": 1000, "unit": "prey" }
+        ]
+      }
+    },
+    {
+      "title": "Predator-Prey Cycles and Functional Responses",
+      "paragraphs": [
+        "Predation links two populations in a feedback loop: more prey let predators reproduce, and more predators then depress the prey, which in turn starves the predators. The <strong>Lotka-Volterra predator-prey model</strong> captures this loop with coupled equations in which prey grow exponentially but are eaten at a rate proportional to encounters, while predators convert eaten prey into new predators with some efficiency. Its solutions are neutral cycles whose amplitude depends on starting conditions, with predators lagging about a quarter period behind prey. The famous Hudson Bay lynx and snowshoe hare pelts oscillate roughly every ten years in exactly this phase pattern.",
+        "Real predators do not eat in strict proportion to prey density, and Holling's <strong>functional responses</strong> describe how intake rate saturates as handling each catch consumes time. The Type II response, $f(N) = aN/(1 + ahN)$, rises steeply at low density and flattens toward $1/h$ as handling time $h$ dominates, which is why a single ladybird cannot control an aphid outbreak. Type III responses add an S-shape because predators learn, switch, or ignore rare prey, giving low-density prey a partial refuge. Adding logistic prey growth and these saturating responses turns neutral cycles into stable limit cycles or a stable equilibrium, matching laboratory mite and plankton systems.",
+        "Predators also shape prey behavior and evolution, producing inducible defenses such as the helmets water fleas grow when they smell fish, and the spectacular cycles of lemmings driven partly by specialist stoats. When predators are removed, prey can explode and overgraze vegetation, a cascade seen when wolves left Yellowstone and elk stripped streamside willows. Reintroducing wolves in 1995 reversed part of that cascade, showing that the equations describe forces strong enough to reshape whole valleys. Forecasting these dynamics matters whenever fisheries, pest control, or rewilding projects manipulate predator numbers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Lotka-Volterra predator-prey equations",
+        "tex": "$$\\frac{dV}{dt} = rV - aVP, \\quad \\frac{dP}{dt} = eaVP - mP$$",
+        "note": "$V$ is prey density, $P$ predator density, $r$ prey growth, $a$ attack rate, $e$ conversion efficiency, and $m$ predator mortality; equilibria are $V^* = m/(ea)$ and $P^* = r/a$."
+      },
+      "figure": { "caption": "Ten-year predator-prey cycles of snowshoe hare and lynx, with the predator peak lagging a quarter period behind the prey peak." },
+      "example": {
+        "title": "Equilibrium of voles and owls",
+        "problem": "Voles grow at $r = 0.5$ per year, owls attack at $a = 0.02$, convert with $e = 0.1$, and die at $m = 0.2$ per year. Find the equilibrium densities.",
+        "steps": [
+          "Prey equilibrium: $V^* = m/(ea) = 0.2/(0.1 \\times 0.02) = 0.2/0.002 = 100$ voles.",
+          "Predator equilibrium: $P^* = r/a = 0.5/0.02 = 25$ owls.",
+          "A census finding 140 voles and 10 owls sits off equilibrium, so owls will multiply while voles fall back toward the cycle."
+        ],
+        "result": "$V^* = 100$ prey and $P^* = 25$ predators at equilibrium."
+      },
+      "checks": [
+        { "question": "With prey growth 0.8 per year and attack rate 0.04, find the predator equilibrium density P* = r/a.", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "In a classic cycle, predators peak about what fraction of a period after the prey peak?", "answer": ["quarter", "one quarter", "1/4"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Food Webs, Keystone Species, and Trophic Cascades",
+      "paragraphs": [
+        "Feeding relationships in a community form a <strong>food web</strong>, a network in which nodes are species and links record who eats whom. Ecologists summarize webs with metrics such as <strong>connectance</strong>, the fraction of possible links that actually occur, and average chain length, which rarely exceeds four or five transfers because each step loses roughly 90 percent of its energy. Robert May's stability analysis showed that large, highly connected webs built at random should collapse, yet real webs persist because their links are structured by body size, refuges, and weak interactions. Mapping a web is therefore the first step toward predicting how a disturbance will propagate.",
+        "Some nodes matter far out of proportion to their biomass, and Robert Paine named these <strong>keystone species</strong> after removing the starfish Pisaster from a rocky shore in 1963. Without Pisaster, mussels monopolized the rock and the community crashed from fifteen species to eight, proving one predator had maintained the diversity of the whole shore. Sea otters play the same role in kelp forests by eating urchins, and wolves do it in Yellowstone by limiting elk. Losing a keystone triggers a <strong>trophic cascade</strong>, a chain of indirect effects alternating down the web: fewer predators, more herbivores, less vegetation.",
+        "Bottom-up forces such as nutrients and primary production set the ceiling of a web, while top-down forces such as predation determine how much of that ceiling is actually reached. Hairston, Smith, and Slobodkin argued in 1960 that the world stays green because predators hold herbivores in check, a top-down claim tested ever since by exclosure fences and lake biomanipulation. In practice both forces act at once: fertilizing a lake grows more algae, but adding piscivores can still clear the water by restructuring the middle. Managers who ignore either direction, stocking fish without watching nutrients or vice versa, are regularly surprised by the web's response."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Food-web connectance",
+        "tex": "$$C = \\frac{L}{S^2}$$",
+        "note": "$L$ is the number of realized feeding links and $S$ the number of species, so $C$ is the fraction of possible directed links that actually occur."
+      },
+      "figure": { "caption": "A six-species rocky-shore food web centered on the Pisaster keystone, with arrows running from prey to predator and the cascade path highlighted." },
+      "example": {
+        "title": "Connectance of a shore web",
+        "problem": "A rocky-shore web has $S = 20$ species and $L = 60$ feeding links. Compute its connectance $C$.",
+        "steps": [
+          "Count nodes and links: $S = 20$, $L = 60$.",
+          "Square the nodes: $S^2 = 400$ possible directed links.",
+          "Divide: $C = 60/400 = 0.15$."
+        ],
+        "result": "$C = 0.15$: 15 percent of possible feeding links are realized."
+      },
+      "checks": [
+        { "question": "A web has 10 species and 25 feeding links. Compute connectance C = L/S^2.", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "What do you call a species whose removal collapses diversity far beyond its own biomass?", "answer": ["keystone", "keystone species"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: stocking predators into a food web",
+        "description": "Change the starting prey and predation pressure to see when predators control prey and when they starve.",
+        "config": { "mode": "predator" },
+        "sliders": [
+          { "key": "initial", "label": "Initial prey (N0)", "min": 10, "max": 500, "step": 10, "value": 50, "unit": "prey" },
+          { "key": "predation", "label": "Predation rate (a)", "min": 0.005, "max": 0.1, "step": 0.005, "value": 0.02, "unit": "per prey" }
+        ]
+      }
+    },
+    {
+      "title": "Symbiosis: Mutualism, Commensalism, and Parasitism",
+      "paragraphs": [
+        "Not all interactions are antagonistic, and <strong>symbiosis</strong> describes the persistent living together of unlike organisms, whether helpful, neutral, or harmful. <strong>Mutualism</strong> benefits both partners, as when mycorrhizal fungi trade soil phosphorus for plant sugars, a partnership involving roughly 90 percent of land plants. <strong>Commensalism</strong> benefits one partner while leaving the other effectively unaffected, like epiphytic orchids perched on rainforest branches. <strong>Parasitism</strong> benefits one partner at the other's expense, from tapeworms absorbing nutrients in a gut to parasitoid wasps consuming a caterpillar alive.",
+        "Mutualisms are best understood as biological markets in which each partner pays a cost and must be protected against cheaters that take rewards without reciprocating. Yucca moths illustrate the enforcement: a moth that lays too many eggs in one flower causes the plant to abort that flower, killing her own offspring along with the cheater's gain. Legumes similarly cut off oxygen to root nodules whose rhizobia fix too little nitrogen, sanctioning lazy symbionts within days. Game theory predicts exactly this pattern, because cooperation persists only when cheating is detected and punished or when partners interact repeatedly enough to reward loyalty.",
+        "Parasites, though unpopular, may make up more than half of all species and can regulate communities as strongly as any predator. The myxoma virus released in Australia in 1950 killed over 99 percent of infected rabbits at first, then both host and virus evolved toward milder outcomes within a decade, a textbook case of virulence management by natural selection. Parasitoids control so many crop pests that farmers buy them by the thousand as biological control agents. Surveying a community therefore means counting its hidden parasites too, since removing them can release hosts into damaging outbreaks."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Parasite basic reproductive ratio",
+        "tex": "$$R_0 = \\frac{\\beta N}{m + \\alpha + \\gamma}$$",
+        "note": "$\\beta$ is the transmission rate, $N$ host density, $m$ natural mortality, $\\alpha$ parasite virulence, and $\\gamma$ recovery; the parasite invades only if $R_0 > 1$."
+      },
+      "figure": { "caption": "The symbiosis spectrum from mutualism through commensalism to parasitism, with fitness effects and one named example for each type." },
+      "example": {
+        "title": "Will a mite invade a bee colony?",
+        "problem": "A mite transmits at $\\beta = 0.002$ per bee per day in a colony of $N = 500$ bees, with $m = 0.01$, $\\alpha = 0.05$, and $\\gamma = 0.04$ per day. Compute $R_0$.",
+        "steps": [
+          "Numerator: $\\beta N = 0.002 \\times 500 = 1.0$ new infections per day.",
+          "Denominator: $m + \\alpha + \\gamma = 0.01 + 0.05 + 0.04 = 0.10$ per day.",
+          "Divide: $R_0 = 1.0/0.10 = 10$."
+        ],
+        "result": "$R_0 = 10 > 1$, so the mite invades and spreads through the colony."
+      },
+      "checks": [
+        { "question": "With transmission 0.001, host density 400, and combined loss rate 0.2 per day, compute R0.", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "What is a symbiont that takes rewards without reciprocating called?", "answer": ["cheater"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Disturbance, Succession, and the Intermediate Disturbance Hypothesis",
+      "paragraphs": [
+        "Communities are rarely left alone, and <strong>disturbance</strong> is any event that damages biomass and frees resources, from a treefall gap of ten meters to a volcanic eruption that buries a mountainside. <strong>Primary succession</strong> colonizes surfaces with no biological legacy, as on the fresh lava of Surtsey, the Icelandic island born in 1963 and settled first by mosses and seabirds. <strong>Secondary succession</strong> restarts from soil and seed banks after fire, farming, or storms, running from weeds to shrubs to forest in decades. The sequence is predictable enough that ecologists read a field's history from its current plants.",
+        "Early ecologists debated whether succession was a deterministic march to one climax community, as Clements argued, or an individualistic reshuffling of species with different dispersal and tolerance, as Gleason countered. Modern evidence favors Gleason's individualism overlaid with three mechanisms Connell and Slatyer named: <strong>facilitation</strong>, where pioneers improve conditions for successors, as alders fixing nitrogen for spruce; tolerance, where late species simply endure shade and wait; and inhibition, where early arrivals hold space until damaged. Glacier Bay in Alaska shows facilitation clearly, with Dryas mats and alder thickets enriching bare till before spruce can invade a century later.",
+        "Joseph Connell proposed in 1978 that diversity peaks at intermediate levels of disturbance, because rare disturbances let dominant competitors exclude everyone while constant chaos lets only fugitive pioneers persist. His intertidal boulders and coral transects both showed the hump of the <strong>intermediate disturbance hypothesis</strong>: middling disturbance held the most species. The hypothesis remains debated, since reviews find humps in only a minority of studies, but its core logic survives in modern coexistence theory, where fluctuation-dependent mechanisms such as the storage effect let species profit from good years. Managers apply the lesson by burning prairies and flooding wetlands on rotation rather than locking them into stasis."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Markov succession dynamics",
+        "tex": "$$p(t+1) = M p(t)$$",
+        "note": "$p(t)$ is the vector of patch-state fractions (gap, shrub, forest) at time $t$ and $M$ the transition matrix whose columns sum to 1."
+      },
+      "figure": { "caption": "Succession from bare lava to spruce forest across 200 years beside the intermediate disturbance hump peaking at middling disturbance." },
+      "example": {
+        "title": "Forest advance in a Markov model",
+        "problem": "Patches are gap or forest. Each decade, forest stays forest with probability 0.95 and gap becomes forest with probability 0.2. Starting from all gap, find the forest fraction after two decades.",
+        "steps": [
+          "After one decade: forest fraction $0.2$, gap fraction $0.8$.",
+          "After two decades: $0.2(0.95) + 0.8(0.2) = 0.19 + 0.16 = 0.35$.",
+          "The gap fraction falls to $0.65$; forest advances with every step."
+        ],
+        "result": "35 percent forest after two decades."
+      },
+      "checks": [
+        { "question": "A gap patch becomes forest with probability 0.2 per decade. Starting from 1000 gap patches, how many become forest after one decade?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "Is succession on brand-new lava with no soil primary or secondary?", "answer": ["primary"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: recolonizing after disturbance",
+        "description": "Vary colonist growth and the surviving founders to watch a cleared patch recover toward its carrying capacity.",
+        "config": { "mode": "logistic" },
+        "sliders": [
+          { "key": "growthRate", "label": "Colonist growth rate (r)", "min": 0.1, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "per yr" },
+          { "key": "initial", "label": "Surviving founders (N0)", "min": 10, "max": 500, "step": 10, "value": 50, "unit": "plants" }
+        ]
+      }
+    },
+    {
+      "title": "Island Biogeography and Species-Area Relationships",
+      "paragraphs": [
+        "Larger areas hold more species, and the <strong>species-area relationship</strong> $S = cA^z$ describes the pattern with remarkable consistency across islands, lakes, and habitat fragments. The exponent $z$ typically falls between 0.15 and 0.35, so a tenfold increase in area roughly doubles species richness when $z$ is near 0.3. Conservationists use the curve backward to predict extinctions from habitat loss: clearing 90 percent of a forest should eventually remove about half its species. The relationship holds because big areas contain more habitats, bigger populations, and lower extinction rates.",
+        "MacArthur and Wilson's <strong>theory of island biogeography</strong> explains richness as a dynamic equilibrium between immigration, which falls as the island fills, and extinction, which rises with crowding. The model predicts fewer species on small and remote islands and a continual turnover of identities even when the total count stays fixed. Simberloff and Wilson tested it by fumigating Florida mangrove islets in 1967 and watching arthropod richness recover toward pre-defaunation levels within a year. The same logic now guides reserve design, where parks are treated as islands in a sea of farmland and roads.",
+        "Habitat fragmentation creates islands on land, and its effects reach beyond raw area through edge effects, isolation, and the loss of wide-ranging species. The Biological Dynamics of Forest Fragments Project near Manaus has tracked Amazon plots since 1979, finding that fragments under 10 hectares lose peccaries, large predators, and many understory birds within years. Corridors that reconnect fragments raise immigration rates and measurably restore richness, confirming the equilibrium logic. Protecting biodiversity therefore means thinking like an island biogeographer: big reserves, close together, joined by habitat bridges."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Species-area power law",
+        "tex": "$$S = cA^z$$",
+        "note": "$S$ is species richness, $A$ area, $c$ a fitted constant for the taxon and region, and $z$ the exponent, usually 0.15 to 0.35."
+      },
+      "figure": { "caption": "A species-area curve with z = 0.3 beside immigration and extinction curves crossing at equilibrium richness S-star." },
+      "example": {
+        "title": "Extinction debt of a cleared forest",
+        "problem": "A forest with $c = 10$ and $z = 0.3$ shrinks from $A = 100$ to $A = 10$ square km. How many species are eventually lost?",
+        "steps": [
+          "Before clearing: $100^{0.3} = 3.98$, so $S = 10 \\times 3.98 = 39.8$.",
+          "After clearing: $10^{0.3} = 2.00$, so $S = 10 \\times 2.00 = 20.0$.",
+          "Loss: $39.8 - 20.0 = 19.8$ species, almost exactly half."
+        ],
+        "result": "Richness falls from about 40 to about 20 species."
+      },
+      "checks": [
+        { "question": "With c = 8, z = 0.25, and A = 16, compute richness S = cA^z.", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "Island richness balances immigration against what second process?", "answer": ["extinction"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Stability, Resilience, and Regime Shifts",
+      "paragraphs": [
+        "A community is stable if it returns to its former state after a small perturbation, a property ecologists separate into <strong>resistance</strong>, the ability to stay unchanged, and <strong>resilience</strong>, the speed of recovery once displaced. Mathematical stability analysis linearizes the dynamics near equilibrium and checks the eigenvalues of the community matrix: if every eigenvalue has a negative real part, disturbances decay and the equilibrium holds. Robert May famously showed that large random networks almost always fail this test, which forced ecologists to discover the stabilizing structures of real webs. Stability is therefore not a default but an achievement of particular architectures.",
+        "Some systems harbor more than one stable state, and a strong enough push flips them across a threshold into an alternative regime that persists after the push ends. Shallow lakes illustrate the switch: clear water with rooted plants absorbs extra phosphorus up to a point, then flips to turbid water dominated by algae, and cutting phosphorus back to the old level does not restore clarity. Coral reefs, kelp forests, and the Sahara's ancient greening show the same <strong>hysteresis</strong>, where the return path differs from the collapse path. Early warning signals such as rising variance and slower recovery, called critical slowing down, can betray an approaching flip before it happens.",
+        "These ideas converge in restoration ecology, where managers try to push degraded communities back across thresholds into self-sustaining states. Removing invasive rats from seabird islands, replanting seagrass to stabilize clear-water states, and reintroducing apex predators all aim to restart the feedbacks that hold the desired regime in place. Success is judged not by a single census but by recovery of processes: nutrient cycling, natural recruitment, and resilience to the next drought or storm. Community ecology thus ends where management begins, turning equations about niches and networks into living landscapes that can hold together on their own."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Return time from the dominant eigenvalue",
+        "tex": "$$T_R = -\\frac{1}{\\text{Re}(\\lambda_{max})}$$",
+        "note": "$T_R$ is the return time after a small pulse, and $\\lambda_{max}$ the dominant eigenvalue of the community matrix; the equilibrium is stable only if every eigenvalue has negative real part."
+      },
+      "figure": { "caption": "A ball-and-cup stability landscape with clear and turbid lake basins, plus a hysteresis loop whose return path resists the trip back." },
+      "example": {
+        "title": "Recovery time of a kelp bed",
+        "problem": "A kelp community matrix has dominant eigenvalue $-0.25$ per year, and a storm removes half its biomass. Estimate the return time and the time to 95 percent recovery.",
+        "steps": [
+          "Return time: $T_R = -1/(-0.25) = 4.0$ years.",
+          "Recovery follows $e^{-t/T_R}$; for 95 percent recovery set $e^{-t/4} = 0.05$.",
+          "Solve: $t = 4 \\ln 20 = 4(3.00) = 12.0$ years."
+        ],
+        "result": "$T_R = 4$ yr; about 12 yr to 95 percent recovery."
+      },
+      "checks": [
+        { "question": "A community matrix has dominant eigenvalue -0.5 per year. Compute the return time in years.", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "What is it called when the return path differs from the collapse path because the state depends on history?", "answer": ["hysteresis"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: disease spreading in a dense community",
+        "description": "Raise host growth or the initial infected founders to see when a parasite fizzles and when it sweeps the community.",
+        "config": { "mode": "epidemic" },
+        "sliders": [
+          { "key": "growthRate", "label": "Host growth rate (r)", "min": 0.1, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "per yr" },
+          { "key": "initial", "label": "Initial infected (I0)", "min": 10, "max": 500, "step": 10, "value": 50, "unit": "hosts" }
+        ]
+      }
+    }
+  ]
+}

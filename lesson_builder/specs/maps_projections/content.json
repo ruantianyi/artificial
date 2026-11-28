@@ -1,0 +1,303 @@
+{
+  "slug": "maps_projections",
+  "title": "Maps, Projections and GIS",
+  "subtitle": "Read any map with confidence, compare projections honestly, and analyze the world with layered spatial data.",
+  "heroLead": "The Science of",
+  "overview": "From scale bars to satellite GIS, this lesson teaches how maps flatten the Earth, why every projection distorts something, and how layered data reveals patterns no single map could show alone.",
+  "sim": {
+    "type": "matrix",
+    "title": "Projection Lab: Stretching the Globe Flat",
+    "description": "Change the horizontal stretch, vertical stretch, and shear to see how every flat map distorts the graticule it is drawn on.",
+    "config": { "mode": "transform" },
+    "sliders": [
+      { "key": "a", "label": "Horizontal stretch", "min": 0.5, "max": 2, "step": 0.05, "value": 1, "unit": "x" },
+      { "key": "d", "label": "Vertical stretch", "min": 0.5, "max": 2, "step": 0.05, "value": 1, "unit": "x" },
+      { "key": "b", "label": "Shear", "min": -1, "max": 1, "step": 0.05, "value": 0, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Reading a Map: Scale and Legend",
+      "paragraphs": [
+        "Every map is a scaled model of the ground, and the <strong>representative fraction</strong> tells you exactly how much the world has shrunk. A scale of $1:24{,}000$ means one unit on the map equals $24{,}000$ identical units on the ground, so one centimeter stands for $240$ meters. Large-scale maps such as $1:24{,}000$ show small areas in fine detail, while small-scale maps such as $1:10{,}000{,}000$ show whole countries with little detail.",
+        "A graphic <strong>scale bar</strong> shows the same ratio as printed segments, and it keeps working even when a map is photocopied or resized, unlike the written ratio. The <strong>legend</strong> is the map's dictionary: it decodes every symbol, color, line weight, and pattern into real features such as roads, rivers, boundaries, and land use. Without the legend, even an accurate map is unreadable, because symbols are arbitrary conventions, not pictures.",
+        "Consider the classic United States Geological Survey $7.5$-minute quadrangle at $1:24{,}000$, where one inch on paper equals $2{,}000$ feet on the ground. A hiker measuring $3$ inches along a trail on that map has really walked $6{,}000$ feet, or about $1.14$ miles. Professional map readers always check the scale, the legend, the date, and the orientation arrow before trusting any measurement, because each of those four controls what the map can honestly claim."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · Representative fraction",
+        "tex": "$$\\text{ground distance} = \\text{map distance} \\times \\text{scale denominator}$$",
+        "note": "Map distance and ground distance use the same units; the scale denominator (24,000 in 1:24,000) is the multiplier from paper to reality."
+      },
+      "figure": { "caption": "A 1:24,000 scale bar with map-to-ground conversions and a sample legend decoding roads, rivers, contours, and boundaries." },
+      "example": {
+        "title": "Measuring distance on a 1:24,000 quad",
+        "problem": "On a USGS map at $1:24{,}000$, the trail between two shelters measures $5.0\\,\\text{cm}$. How far apart are the shelters on the ground, in meters and kilometers?",
+        "steps": [
+          "Write the scale relation: ground distance $= 5.0\\,\\text{cm} \\times 24{,}000 = 120{,}000\\,\\text{cm}$.",
+          "Convert centimeters to meters: $120{,}000\\,\\text{cm} \\div 100 = 1{,}200\\,\\text{m}$.",
+          "Convert to kilometers: $1{,}200\\,\\text{m} \\div 1{,}000 = 1.2\\,\\text{km}$.",
+          "Sanity check with the inch rule: $5.0\\,\\text{cm} \\approx 2\\,\\text{in}$, and $2 \\times 2{,}000\\,\\text{ft} = 4{,}000\\,\\text{ft} \\approx 1.2\\,\\text{km}$, which agrees."
+        ],
+        "result": "The shelters are $1{,}200\\,\\text{m}$ apart, or $1.2\\,\\text{km}$."
+      },
+      "checks": [
+        { "question": "On a 1:50,000 map, two towns are 4.0 cm apart. What is the ground distance in meters?", "answer": 2000, "placeholder": "Enter a number" },
+        { "question": "What map element decodes the meaning of symbols and colors?", "answer": ["legend", "key", "map key"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Graticule: Latitude, Longitude, and Position",
+      "paragraphs": [
+        "The <strong>graticule</strong> is the grid of latitude and longitude lines that gives every point on Earth an address. <strong>Latitude</strong> ($\\phi$) measures angular distance north or south of the equator from $0^{\\circ}$ to $90^{\\circ}$, so each degree of latitude spans about $111\\,\\text{km}$ everywhere. <strong>Longitude</strong> ($\\lambda$) measures angular distance east or west of the Greenwich prime meridian from $0^{\\circ}$ to $180^{\\circ}$, but its ground length shrinks with the cosine of latitude.",
+        "Because Earth turns $360^{\\circ}$ in $24$ hours, longitude doubles as a clock: every $15^{\\circ}$ of longitude equals one hour of solar time. Chicago at about $87.5^{\\circ}$W sees solar noon roughly $54$ minutes after New York at $74^{\\circ}$W, since the $13.5^{\\circ}$ gap divided by $15^{\\circ}$ per hour gives $0.9$ hours. Modern time zones quantize this smooth relationship into political one-hour steps with many local exceptions.",
+        "Lines of latitude run parallel and are sometimes called <strong>parallels</strong>, while lines of longitude converge at the poles and are called <strong>meridians</strong>. At $60^{\\circ}$N, one degree of longitude spans only about $55.5\\,\\text{km}$, exactly half its equatorial length, because $\\cos 60^{\\circ} = 0.5$. GPS receivers solve for latitude, longitude, and altitude by timing signals from at least four satellites, routinely fixing positions within a few meters."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · Ground length of one degree",
+        "tex": "$$1^{\\circ}\\text{ latitude} \\approx 111\\,\\text{km},\\qquad 1^{\\circ}\\text{ longitude} \\approx 111 \\cos\\phi\\,\\text{km}$$",
+        "note": "Latitude degrees have nearly constant length; longitude degrees shrink with latitude phi, vanishing to zero at the poles."
+      },
+      "figure": { "caption": "The graticule on a globe: equator, prime meridian, parallels, meridians, and the shrinking length of one degree of longitude." },
+      "example": {
+        "title": "Solar time between two cities",
+        "problem": "New York is near $74^{\\circ}$W and Chicago near $87.5^{\\circ}$W. How many minutes later does solar noon occur in Chicago than in New York?",
+        "steps": [
+          "Find the longitude gap: $87.5^{\\circ} - 74^{\\circ} = 13.5^{\\circ}$.",
+          "Convert with $15^{\\circ}$ per hour: $13.5 \\div 15 = 0.9\\,\\text{hours}$.",
+          "Convert hours to minutes: $0.9 \\times 60 = 54\\,\\text{minutes}$.",
+          "Chicago is farther west, so the sun reaches its meridian later, confirming the sign."
+        ],
+        "result": "Solar noon in Chicago lags New York by $54$ minutes."
+      },
+      "checks": [
+        { "question": "Two cities differ by 7.5 degrees of longitude. How many minutes apart is their solar noon?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "What is the name for lines of constant longitude that converge at the poles?", "answer": ["meridians", "meridian"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "earth",
+        "title": "Mini Lab: Latitude and the Seasons",
+        "description": "Move the latitude slider to feel how day length and sun angle change from equator to pole.",
+        "config": { "mode": "seasons" },
+        "sliders": [
+          { "key": "latitude", "label": "Latitude", "min": -66.5, "max": 66.5, "step": 0.5, "value": 40, "unit": "deg" },
+          { "key": "tilt", "label": "Axial tilt", "min": 0, "max": 45, "step": 0.1, "value": 23.4, "unit": "deg" }
+        ]
+      }
+    },
+    {
+      "title": "Why Every Flat Map Lies: Developable Surfaces",
+      "paragraphs": [
+        "A globe is curved in two directions at once, and Gauss proved that such a surface cannot be flattened without stretching, tearing, or compressing somewhere. Cartographers therefore project the globe onto a <strong>developable surface</strong>, a cylinder, cone, or plane that can be unrolled without further distortion. Where the surface touches the globe, along a tangent line or circle, the map is nearly exact; distortion grows with distance from that contact.",
+        "Every projection must sacrifice at least one of four properties: true <strong>area</strong>, true local <strong>shape</strong> (conformality), true <strong>distance</strong>, or true <strong>direction</strong>. Cylindrical projections wrap the equator well but stretch the poles; conic projections suit mid-latitude countries such as the United States; planar (azimuthal) projections center on one point, which is why the United Nations emblem uses a north-polar azimuthal view. No choice preserves all four properties at once.",
+        "The <strong>Tissot indicatrix</strong> makes distortion visible by drawing equal circles on the globe and showing how each projection warps them into ellipses. On a conformal map the circles stay circular but change size, revealing area distortion; on an equal-area map every ellipse keeps the same area but stretches into a different shape. Comparing Greenland ($2.17$ million $\\text{km}^2$) with Africa ($30.37$ million $\\text{km}^2$) exposes the stakes: Africa is about $14$ times larger, yet many wall maps draw them nearly equal."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · The four unpreservables",
+        "tex": "$$\\text{No projection preserves area AND shape AND distance AND direction together.}$$",
+        "note": "Every flat map keeps at most three of the four properties, so the honest question is always which distortion the map chose and why."
+      },
+      "figure": { "caption": "Cylinder, cone, and plane developable surfaces beside Tissot ellipses showing how each family distorts equal circles." },
+      "example": {
+        "title": "Greenland versus Africa: the area lie",
+        "problem": "Greenland covers $2.17$ million $\\text{km}^2$ and Africa $30.37$ million $\\text{km}^2$. How many Greenlands fit inside Africa, and what does this say about maps that draw them the same size?",
+        "steps": [
+          "Divide the areas: $30.37 \\div 2.17 \\approx 14.0$.",
+          "About fourteen Greenlands fit inside Africa by true area.",
+          "A map drawing them equal therefore inflates high latitudes by roughly an order of magnitude.",
+          "This is the signature of cylindrical conformal projections such as Mercator, which trade area truth for direction truth."
+        ],
+        "result": "Africa is about $14$ times the area of Greenland, so equal-sized depictions are grossly distorted."
+      },
+      "checks": [
+        { "question": "Africa (30.37 million sq km) divided by Greenland (2.17 million sq km) is about what whole number?", "answer": 14, "placeholder": "Enter a number" },
+        { "question": "What diagram of warped circles reveals a projection's distortion pattern?", "answer": ["tissot", "tissot indicatrix", "indicatrix"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Mercator Versus Equal-Area: Picking Your Truth",
+      "paragraphs": [
+        "Gerardus Mercator published his famous projection in $1569$ to solve one problem: drawing a constant compass bearing as a straight line. His cylindrical, <strong>conformal</strong> design stretches parallels apart toward the poles by $\\sec\\phi$, preserving local angles and shapes exactly. A navigator can plot a <strong>rhumb line</strong> with a ruler and sail it with an unchanging compass heading, which is why Mercator ruled marine charts for four centuries.",
+        "The price of that convenience is runaway area inflation: because both dimensions stretch by $\\sec\\phi$, areas inflate by $\\sec^2\\phi$. At $60^{\\circ}$ latitude the secant is $2$, so regions there appear $4$ times too large relative to the equator. <strong>Equal-area</strong> projections such as the Mollweide, Eckert IV, and Gall-Peters make the opposite bargain, squeezing shapes so that every region keeps its true relative size, which is essential for comparing deforestation, population, or disease.",
+        "Neither family is universally better; the task picks the projection. Use Mercator or another conformal map for navigation, weather fronts, and local engineering where angles matter. Use equal-area maps for choropleths, resource inventories, and any graphic whose message depends on size. Web maps complicate the picture: virtually all tiled web maps use <strong>Web Mercator</strong> (EPSG:3857), trading polar honesty for fast square tiles and smooth zooming."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · Mercator stretching",
+        "tex": "$$\\text{linear stretch} = \\sec\\phi,\\qquad \\text{area inflation} = \\sec^2\\phi$$",
+        "note": "Phi is latitude; at 60 degrees the secant is 2, so Mercator quadruples apparent area there relative to the equator."
+      },
+      "figure": { "caption": "Side-by-side Mercator and Mollweide world maps with Tissot ellipses and the sec-squared area inflation curve to 80 degrees." },
+      "example": {
+        "title": "How big is the Mercator lie at 60 degrees?",
+        "problem": "Scandinavia sits near $60^{\\circ}$N. By what factor does the Mercator projection inflate areas there compared with identical regions on the equator?",
+        "steps": [
+          "Recall the area inflation factor $\\sec^2\\phi$ with $\\phi = 60^{\\circ}$.",
+          "Evaluate $\\cos 60^{\\circ} = 0.5$, so $\\sec 60^{\\circ} = 1 \\div 0.5 = 2$.",
+          "Square the linear stretch: $2^2 = 4$.",
+          "Scandinavian areas appear four times larger than equal equatorial areas on Mercator."
+        ],
+        "result": "Mercator inflates areas at $60^{\\circ}$N by a factor of $4$."
+      },
+      "checks": [
+        { "question": "Mercator area inflation at latitude phi is sec^2(phi). At 60 degrees N this equals what number?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "What straight plotted line on Mercator represents a constant compass bearing?", "answer": ["rhumb line", "rhumb", "rhumbline", "loxodrome"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Lab: Conformal Stretch vs Equal Area",
+        "description": "Stretch one axis at a time and watch circles become ellipses, mimicking what Mercator does to the poles.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "East-west stretch", "min": 0.5, "max": 3, "step": 0.05, "value": 1, "unit": "x" },
+          { "key": "d", "label": "North-south stretch", "min": 0.5, "max": 3, "step": 0.05, "value": 1, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Terrain on Paper: Contours and Profiles",
+      "paragraphs": [
+        "A <strong>contour line</strong> joins all points of equal elevation, turning three-dimensional terrain into readable two-dimensional curves. The <strong>contour interval</strong>, the vertical step between adjacent lines, is printed in the legend; USGS $7.5$-minute maps commonly use $20$-foot or $10$-meter intervals. Because each line is one interval above its neighbor, counting lines between two points gives their elevation difference directly, and every fifth <strong>index contour</strong> is bolded and labeled to speed the count.",
+        "Spacing is the language of slope: tightly packed contours mark cliffs and steep faces, while widely spaced contours mark gentle plains and valley floors. Contours bend into V shapes where they cross streams, with the V pointing upstream toward higher ground, and closed loops with hachure ticks mark depressions such as sinkholes or craters. A skilled reader can picture ridges, spurs, saddles, and valleys from these patterns alone, a skill every backcountry navigator practices before trusting a GPS unit.",
+        "The average <strong>gradient</strong> between two points follows from counting contours: multiply the interval by the number of lines crossed to get the rise, then divide by the horizontal map distance converted to ground units. Crossing five $20$-meter contours over $400$ meters of ground means a $100$-meter rise, or a $25$ percent grade. Engineers use the same arithmetic at larger scales when routing roads, pipelines, and trails within maximum-grade limits."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · Slope from contours",
+        "tex": "$$\\text{gradient} = \\frac{\\text{interval} \\times \\text{lines crossed}}{\\text{horizontal distance}}$$",
+        "note": "Interval and distance must share units; multiply by 100 to state the gradient as a percent grade."
+      },
+      "figure": { "caption": "A hill drawn as contour rings with a labeled interval, V-shaped stream crossings, and a matching elevation profile section." },
+      "example": {
+        "title": "Grade of a proposed trail",
+        "problem": "A trail route crosses $5$ contour lines on a map with a $20\\,\\text{m}$ interval, over a horizontal ground distance of $400\\,\\text{m}$. What is the average gradient as a decimal and as a percent grade?",
+        "steps": [
+          "Compute the rise: $5 \\times 20\\,\\text{m} = 100\\,\\text{m}$.",
+          "Divide by the run: $100 \\div 400 = 0.25$.",
+          "Convert to percent: $0.25 \\times 100 = 25\\%$ grade.",
+          "A $25\\%$ grade is steep for a trail, so the route would need switchbacks or rerouting."
+        ],
+        "result": "The average gradient is $0.25$, or a $25\\%$ grade."
+      },
+      "checks": [
+        { "question": "A route crosses 4 contours of 10 m interval over 200 m horizontal. What is the percent grade?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "Contours form V shapes pointing upstream where they cross what feature?", "answer": ["streams", "stream", "rivers", "river", "creek", "water"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "GIS: Layers, Queries, and Overlay",
+      "paragraphs": [
+        "A <strong>geographic information system</strong> (GIS) stores the world as stacked, georeferenced <strong>layers</strong>, each holding one theme such as roads, soils, parcels, elevation, or satellite imagery. Layers come in two data models: <strong>vector</strong> data records discrete points, lines, and polygons with attribute tables, while <strong>raster</strong> data tiles continuous surfaces into grid cells, each cell holding one value such as temperature or reflectance. Every layer shares a coordinate system so that features from different sources align exactly.",
+        "The analytic power of GIS comes from <strong>overlay</strong> and spatial queries: intersecting layers to find places satisfying several conditions at once. A planner seeking a new clinic site might intersect a layer of bus routes buffered by $500$ meters with a layer of census blocks where median age exceeds $65$, then rank candidates by flood-zone exclusion. Each operation is a database query with geometry, and chaining them turns raw layers into a defensible site recommendation.",
+        "In $1854$ John Snow mapped cholera deaths around London's Broad Street pump, an early overlay analysis that indicted one contaminated well. Modern GIS scales that insight to millions of features: emergency managers overlay hurricane tracks on hospital capacity, ecologists overlay migration corridors on proposed highways, and retailers overlay foot traffic on competitor locations. Because every answer depends on layer quality and projection choices, metadata and equal-area discipline from earlier chapters remain essential."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · Weighted overlay score",
+        "tex": "$$S = w_1 L_1 + w_2 L_2 + \\cdots + w_n L_n,\\qquad \\sum w_i = 1$$",
+        "note": "Each layer score L is normalized to the same scale, each weight w states that layer's importance, and S ranks every candidate site."
+      },
+      "figure": { "caption": "Three GIS layers (roads buffer, census age, flood zones) stacked and overlaid to highlight the best clinic site polygon." },
+      "example": {
+        "title": "Scoring two clinic sites",
+        "problem": "Two candidate sites are scored $0$ to $10$ on transit access ($L_1$) and senior population ($L_2$), with weights $w_1 = 0.6$ and $w_2 = 0.4$. Site A scores $L_1 = 8$, $L_2 = 5$; site B scores $L_1 = 4$, $L_2 = 9$. Which site wins the weighted overlay?",
+        "steps": [
+          "Score site A: $S_A = 0.6 \\times 8 + 0.4 \\times 5 = 4.8 + 2.0 = 6.8$.",
+          "Score site B: $S_B = 0.6 \\times 4 + 0.4 \\times 9 = 2.4 + 3.6 = 6.0$.",
+          "Compare: $6.8 > 6.0$, so site A wins under these weights.",
+          "Note the judgment call: raising the senior-population weight above $0.5$ would flip the winner to B."
+        ],
+        "result": "Site A wins with $S_A = 6.8$ against $S_B = 6.0$ under the stated weights."
+      },
+      "checks": [
+        { "question": "With weights 0.6/0.4 and scores 8 and 5, the weighted overlay score S equals what (one decimal)?", "answer": 6.8, "placeholder": "Enter a number" },
+        { "question": "What GIS data model stores discrete points, lines, and polygons with attribute tables?", "answer": ["vector"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Lab: Correlation Across Layers",
+        "description": "Adjust the slope and noise to see how strongly two GIS layer variables move together on a scatter plot.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Layer relationship", "min": -2, "max": 2, "step": 0.1, "value": 1.2, "unit": "" },
+          { "key": "noise", "label": "Data noise", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Mental Maps and Maps That Persuade",
+      "paragraphs": [
+        "Everyone carries a <strong>mental map</strong>, an internal, distorted model of space built from experience, habit, and media. Studies since the $1960$s show these inner maps exaggerate familiar neighborhoods, straighten curved routes, and misjudge distances to feared or beloved places. Kevin Lynch's 1960 book The Image of the City named five elements, paths, edges, districts, nodes, and landmarks, that make some cities legible and leave others confusing even to long-time residents.",
+        "Published maps persuade as much as they describe, because every cartographic choice frames the message. A <strong>choropleth</strong> map shades regions by value, but its story swings wildly with the class breaks: the same county election data looks like a landslide or a toss-up depending on where the color bins split. Mapmakers also choose what to omit, and those silences can mislead: a famous $2016$ United States county map painted most land red while the blue counties held most people.",
+        "The most consequential persuasion cases are deliberate. In the $1930$s the Home Owners' Loan Corporation graded American neighborhoods A through D and shaded Black districts red, maps that steered mortgages away from those areas for decades. Darrell Huff's How to Lie with Statistics ($1954$) and Mark Monmonier's How to Lie with Maps ($1991$) catalog the tricks: truncated legends, cherry-picked projections, and area symbols that scale by diameter instead of area. Critical readers interrogate every map's source, date, projection, and classification before believing it."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · Classification changes the story",
+        "tex": "$$\\text{Same data} + \\text{different class breaks} = \\text{different map message.}$$",
+        "note": "Equal-interval, quantile, and natural-breaks schemes each tell a different truth, so honest maps always print their break values."
+      },
+      "figure": { "caption": "The same county data shown with two different choropleth class breaks, plus a Lynch-style sketch of paths, nodes, and landmarks." },
+      "example": {
+        "title": "Reading the redlined map of Chicago",
+        "problem": "A $1930$s HOLC map grades a Chicago district D and shades it red, citing its Black population. A bank then denies mortgages there. Identify the cartographic mechanism and its measurable consequence.",
+        "steps": [
+          "Mechanism: the map converts a racial judgment into a technical grade (A-D) with an authoritative color code.",
+          "The grade travels: lenders treat the map as risk data, so the shading directs capital away from D zones.",
+          "Consequence: redlined districts nationwide received far less mortgage credit for decades, depressing home values.",
+          "Lesson: classification plus institutional trust makes maps performative; they do not merely describe the city, they remake it."
+        ],
+        "result": "The D grade weaponized a biased classification, measurably starving redlined districts of credit for a generation."
+      },
+      "checks": [
+        { "question": "What thematic map type shades whole regions by data value using color bins?", "answer": ["choropleth"], "placeholder": "Enter a keyword" },
+        { "question": "Lynch named five city elements; which one is a focal point like a square or station?", "answer": ["node", "nodes"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Choosing the Right Map for the Job",
+      "paragraphs": [
+        "A professional map choice is a small engineering decision with four inputs: the <strong>purpose</strong>, the <strong>audience</strong>, the <strong>region</strong>, and the <strong>data</strong>. Navigating the Atlantic demands a conformal projection with straight rhumb lines; comparing Amazon and Congo deforestation demands an equal-area projection so hectares compare honestly; mapping a city marathon demands a large-scale plan with meter-level detail. Writing these requirements down before opening any software prevents the most common failure, which is answering the wrong question beautifully.",
+        "The region constrains the projection family through distortion geometry. Mid-latitude countries fit conic projections with two standard parallels, equatorial regions suit cylindrical projections centered on the equator, and polar research wants an azimuthal projection centered on the pole. The data constrains the symbology: counts per area belong in choropleths on equal-area bases, flows belong in graduated arrows, and point events belong in dot or heat maps. Mismatches, such as raw totals shaded by county without normalizing for population, manufacture patterns that live only in the legend.",
+        "Finally, document and critique the finished map the way you would cite a paper: name the projection, datum, scale, source, and date so others can reproduce the result. Ask who benefits from each choice and who disappears: whose neighborhood falls inside one coarse polygon, whose language labels the places, whose data was too sparse to map at all. A map that survives that audit earns its authority; one that cannot is decoration, however polished it looks."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK · The map-choice checklist",
+        "tex": "$$\\text{Purpose} \\to \\text{Region} \\to \\text{Projection} \\to \\text{Symbology} \\to \\text{Citation.}$$",
+        "note": "Decide in this order and every later choice inherits a justification; skip a step and the map quietly answers a different question."
+      },
+      "figure": { "caption": "A decision flowchart from purpose to projection to symbology, with a checklist box for projection, datum, scale, source, and date." },
+      "example": {
+        "title": "Three jobs, three projections",
+        "problem": "Assign the right projection family to each job: (a) sailing a constant bearing across the Atlantic, (b) comparing deforestation area in Brazil and Indonesia, (c) routing snowplows in Oslo with true local angles.",
+        "steps": [
+          "Job (a) needs straight rhumb lines, so choose conformal cylindrical Mercator, the $1569$ navigator's solution.",
+          "Job (b) compares areas across the tropics, so choose an equal-area projection such as Mollweide or Eckert IV.",
+          "Job (c) needs local angles at $60^{\\circ}$N with modest area error, so choose a conformal conic or transverse Mercator zone.",
+          "Each choice follows the checklist: purpose first, then region, then the projection that preserves what the job needs."
+        ],
+        "result": "Atlantic sailing takes Mercator, deforestation takes equal-area, and Oslo plowing takes a conformal conic or zone."
+      },
+      "checks": [
+        { "question": "Comparing forest loss by area between two countries requires which projection family?", "answer": ["equal-area", "equal area", "equivalent"], "placeholder": "Enter a keyword" },
+        { "question": "What five-item map citation names projection, datum, scale, source, and date?", "answer": ["metadata", "citation", "map citation", "credits"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "timeline",
+        "title": "Mini Lab: Five Centuries of Projections",
+        "description": "Scrub through projection history from Ptolemy to web maps and watch the ideas stack up.",
+        "config": {
+          "mode": "scrub",
+          "events": [
+            { "y": 150, "label": "Ptolemy Geographia" },
+            { "y": 1569, "label": "Mercator projection" },
+            { "y": 1772, "label": "Lambert conics" },
+            { "y": 1805, "label": "Mollweide equal-area" },
+            { "y": 1973, "label": "Peters debate" },
+            { "y": 1991, "label": "How to Lie with Maps" },
+            { "y": 2005, "label": "Web Mercator tiles" }
+          ]
+        },
+        "sliders": [
+          { "key": "year", "label": "Year", "min": 100, "max": 2020, "step": 1, "value": 1569, "unit": "" },
+          { "key": "span", "label": "Time span", "min": 50, "max": 500, "step": 10, "value": 200, "unit": "yr" }
+        ]
+      }
+    }
+  ]
+}

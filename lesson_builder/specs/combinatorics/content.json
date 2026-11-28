@@ -1,0 +1,291 @@
+{
+  "slug": "combinatorics",
+  "title": "Combinatorics and Counting",
+  "subtitle": "Master the multiplication principle, permutations, combinations, the binomial theorem, and the pigeonhole principle through exact counts and worked examples.",
+  "heroLead": "The Art of",
+  "overview": "Combinatorics turns fuzzy counting questions into exact numbers. This lesson builds the multiplication and addition principles, permutations, combinations, the binomial theorem, stars and bars, inclusion-exclusion, the pigeonhole principle, and recurrence relations, with interactive simulators and worked examples throughout.",
+  "sim": {
+    "type": "probability",
+    "title": "Binomial Lab: Counting Paths to Each Outcome",
+    "description": "Change the number of trials n and the success probability p, then watch how the binomial counts C(n,k) distribute outcomes across k.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "n", "label": "Trials (n)", "min": 2, "max": 30, "step": 1, "value": 10, "unit": "" },
+      { "key": "p", "label": "Success probability (p)", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.5, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Multiplication and Addition Principles",
+      "paragraphs": [
+        "Suppose you are getting dressed and own 4 shirts and 3 pairs of pants. Every shirt can pair with every pair of pants, so there are $4 \\times 3 = 12$ possible outfits. This is the <strong>multiplication principle</strong>: if one task can be done in $m$ ways and a second independent task in $n$ ways, the pair can be done in $m \\times n$ ways. The key word is independent: the number of options at each stage must not depend on earlier choices.",
+        "When alternatives exclude each other instead of chaining together, you add rather than multiply. This is the <strong>addition principle</strong>: if an event can occur in $m$ ways or, disjointly, in $n$ ways, then it can occur in $m + n$ ways. Ordering soup or salad with 3 soups and 4 salads gives $3 + 4 = 7$ lunches. Before computing anything, always ask whether the cases overlap, because the addition principle only applies to disjoint cases.",
+        "A <strong>tree diagram</strong> makes both principles visible at once: each level of branches multiplies the running total, while separate top-level branches add. Sketching even a partial tree is the best defense against the two classic errors, multiplying when cases overlap and adding when stages chain. Professional counters also check that every outcome is generated exactly once, since a count is only correct when nothing is missed and nothing is double-counted."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Multiplication and addition principles",
+        "tex": "$$|A \\times B| = |A| \\cdot |B|, \\qquad |A \\cup B| = |A| + |B| \\ \\text{(disjoint)}$$",
+        "note": "$|A|$ counts the elements of set $A$, the product $|A| \\cdot |B|$ counts ordered pairs of independent choices, and the sum applies only when $A$ and $B$ share no outcomes."
+      },
+      "figure": { "caption": "A tree diagram for 2 shirts and 3 pairs of pants: each shirt branches into 3 outfits, giving 2 × 3 = 6 total outfits." },
+      "example": {
+        "title": "Counting license plates",
+        "problem": "A license plate has 3 letters (A-Z) followed by 3 digits (0-9), with repetition allowed. How many distinct plates exist?",
+        "steps": [
+          "Each letter position has 26 options and each digit position has 10 options, independently.",
+          "By the multiplication principle, the letter block gives $26^3 = 17\\,576$ combinations.",
+          "The digit block gives $10^3 = 1\\,000$ combinations.",
+          "Multiply the independent blocks: $17\\,576 \\times 1\\,000 = 17\\,576\\,000$."
+        ],
+        "result": "$17\\,576\\,000$ distinct plates."
+      },
+      "checks": [
+        { "question": "A uniform has 4 shirt colors, 3 pant colors, and 2 hat colors. How many distinct uniforms are possible?", "answer": 24, "placeholder": "Enter a number" },
+        { "question": "Which principle counts sequential independent choices: multiplication or addition?", "answer": ["multiplication", "multiplication principle", "product rule"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Permutations: Ordered Arrangements",
+      "paragraphs": [
+        "When order matters, you are counting <strong>permutations</strong>. Awarding gold, silver, and bronze medals to 8 runners gives $8$ choices for gold, then $7$ remaining runners for silver, then $6$ for bronze, for $8 \\times 7 \\times 6 = 336$ outcomes. In general, the number of ordered selections of $k$ objects from $n$ distinct objects is $P(n,k) = n(n-1)\\cdots(n-k+1)$. Every position filled removes one option from the pool.",
+        "Products of consecutive descending integers appear so often that they earned their own notation: the <strong>factorial</strong> $n! = n(n-1)\\cdots 2 \\cdot 1$, with the convention $0! = 1$. Factorials grow explosively, since $10! = 3\\,628\\,800$ while $15!$ already exceeds one trillion. Using factorials, the permutation formula becomes $P(n,k) = n!/(n-k)!$, because dividing strips away the $(n-k)!$ tail of unchosen orderings.",
+        "The most common permutation mistake is using this formula when order is irrelevant, which overcounts badly. Ranking the top 3 finishers is a permutation, but choosing a 3-person committee is not, because the same trio can be listed in $3! = 6$ orders. Always test with a tiny case: if swapping two selected items produces a genuinely different outcome, order matters. Otherwise you need combinations, the subject of the next chapter."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Permutations of k from n",
+        "tex": "$$P(n,k) = n(n-1)\\cdots(n-k+1) = \\frac{n!}{(n-k)!}, \\qquad n! = n(n-1)\\cdots 2 \\cdot 1$$",
+        "note": "$P(n,k)$ counts ordered selections of $k$ distinct objects from $n$, where $n! $ is the factorial and $0! = 1$ by convention."
+      },
+      "figure": { "caption": "Three medal slots filled from 8 runners: 8 choices for gold, 7 for silver, 6 for bronze, giving 8 × 7 × 6 = 336 ordered outcomes." },
+      "example": {
+        "title": "Medals for eight runners",
+        "problem": "Eight runners finish a race with no ties. In how many ways can gold, silver, and bronze medals be awarded?",
+        "steps": [
+          "Gold can go to any of the 8 runners, so there are 8 choices for first place.",
+          "After gold is fixed, 7 runners remain eligible for silver.",
+          "After gold and silver are fixed, 6 runners remain for bronze.",
+          "Multiply the sequential choices: $8 \\times 7 \\times 6 = 336$."
+        ],
+        "result": "$336$ possible medal assignments."
+      },
+      "checks": [
+        { "question": "Evaluate P(6,2), the number of ordered pairs from 6 distinct objects.", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "Does order matter in a permutation? Answer yes or no.", "answer": ["yes"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Lab: ordering n items",
+        "description": "Raise n and watch the number of possible orderings n! explode far faster than any sorting effort.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Items (n)", "min": 2, "max": 50, "step": 1, "value": 8, "unit": "" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Combinations: Choosing Without Order",
+      "paragraphs": [
+        "When only membership matters and order does not, you are counting <strong>combinations</strong>. A committee of Alice, Ben, and Cara is the same committee no matter the order in which the names are read, so counting ordered triples overcounts by a factor of $3! = 6$. Dividing out the irrelevant order gives $C(n,k) = P(n,k)/k!$, the number of $k$-element subsets of an $n$-element set. This division step is the heart of combination reasoning.",
+        "Substituting the permutation formula produces the famous closed form $C(n,k) = n!/(k!(n-k)!)$, read as n choose k. The formula is symmetric, since choosing which $k$ objects to keep is the same act as choosing which $n-k$ to leave out, so $C(n,k) = C(n,n-k)$. This symmetry halves your work: $C(100,98) = C(100,2) = 4\\,950$, computed directly as $100 \\times 99/2$.",
+        "Combinations count subsets, teams, hands, and samples throughout science and games. A 5-card poker hand is one of $C(52,5) = 2\\,598\\,960$ possibilities, and a quality inspector testing 4 of 200 parts faces $C(200,4)$ possible samples. The decision rule is simple: if reshuffling the selected items changes the outcome, use permutations, and if the same group relabeled is the same outcome, use combinations."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Combinations (n choose k)",
+        "tex": "$$C(n,k) = \\binom{n}{k} = \\frac{n!}{k!(n-k)!}, \\qquad \\binom{n}{k} = \\binom{n}{n-k}$$",
+        "note": "$\\binom{n}{k}$ counts $k$-element subsets of an $n$-element set, where $k!$ removes the irrelevant orderings and the symmetry lets you replace $k$ with $n-k$."
+      },
+      "figure": { "caption": "Choosing a 3-person committee from 6 people: 3 figures highlighted out of 6, with C(6,3) = 20 possible committees." },
+      "example": {
+        "title": "Forming a project team",
+        "problem": "A manager must choose a 3-person team from 10 engineers. How many distinct teams are possible?",
+        "steps": [
+          "Order within the team does not matter, so use combinations with $n = 10$ and $k = 3$.",
+          "Write the formula: $C(10,3) = 10!/(3! \\cdot 7!)$.",
+          "Cancel $7!$ and expand: $(10 \\times 9 \\times 8)/(3 \\times 2 \\times 1) = 720/6$.",
+          "Simplify to get $120$ distinct teams."
+        ],
+        "result": "$120$ possible teams."
+      },
+      "checks": [
+        { "question": "Evaluate C(8,2), the number of 2-element subsets of an 8-element set.", "answer": 28, "placeholder": "Enter a number" },
+        { "question": "A club elects an unordered 3-person committee. Should it count combinations or permutations?", "answer": ["combinations", "combination"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Binomial Theorem and Pascal's Triangle",
+      "paragraphs": [
+        "The numbers $C(n,k)$ reappear as the coefficients of the expanded power $(x+y)^n$, a fact called the <strong>binomial theorem</strong>. Each term of the expansion picks $x$ from some factors and $y$ from the rest, so the coefficient of $x^{n-k}y^k$ is exactly the number of ways to choose which $k$ factors supply $y$. For example, $(x+y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4$, with coefficients $1, 4, 6, 4, 1$.",
+        "Arranging the coefficients row by row produces <strong>Pascal's triangle</strong>, where each interior entry is the sum of the two entries above it. This recurrence, $C(n,k) = C(n-1,k-1) + C(n-1,k)$, has a direct story: either a distinguished object joins the chosen group or it does not. The triangle lets you read off any small row by addition alone, turning algebra into arithmetic.",
+        "Setting $x = y = 1$ shows that row $n$ sums to $2^n$, which counts all subsets of an $n$-element set, since each element is independently in or out. Setting $x = 1$ and $y = -1$ shows the alternating row sum is zero. These substitutions turn one theorem into many identities, and they explain why powers of 2 haunt counting: every yes-or-no decision doubles the number of possible outcomes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Binomial theorem",
+        "tex": "$$(x+y)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^{n-k} y^k, \\qquad \\sum_{k=0}^{n}\\binom{n}{k} = 2^n$$",
+        "note": "The coefficient $\\binom{n}{k}$ counts the ways to choose $k$ factors contributing $y$, and the row sum $2^n$ counts all subsets of an $n$-element set."
+      },
+      "figure": { "caption": "Pascal's triangle through row 5, with row 5 (1 5 10 10 5 1) highlighted and summing to 32 = 2^5." },
+      "example": {
+        "title": "Extracting one coefficient",
+        "problem": "Find the coefficient of $x^2 y^3$ in the expansion of $(x+y)^5$.",
+        "steps": [
+          "The term $x^2 y^3$ uses $y$ from exactly 3 of the 5 factors, so $n = 5$ and $k = 3$.",
+          "By the binomial theorem the coefficient is $C(5,3)$.",
+          "Compute $C(5,3) = 5!/(3! \\cdot 2!) = (5 \\times 4)/2 = 10$.",
+          "Hence the term is $10x^2y^3$."
+        ],
+        "result": "The coefficient is $10$."
+      },
+      "checks": [
+        { "question": "The entries in row n = 6 of Pascal's triangle sum to what value?", "answer": 64, "placeholder": "Enter a number" },
+        { "question": "What is the triangular array of binomial coefficients called?", "answer": ["pascal", "pascals triangle", "pascal's triangle"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Lab: binomial rows as distributions",
+        "description": "Vary n to see Pascal's row n reshape itself into a binomial distribution over k successes.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Row / trials (n)", "min": 2, "max": 30, "step": 1, "value": 5, "unit": "" },
+          { "key": "p", "label": "Success probability (p)", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Stars and Bars: Distributing Identical Objects",
+      "paragraphs": [
+        "Some distributions involve identical objects, such as scoops of the same ice cream or votes for one candidate. Putting $n$ identical stars into $k$ distinct boxes is equivalent to arranging $n$ stars and $k-1$ dividing bars in a row: everything before the first bar lands in box 1, everything between bars lands in the middle boxes, and the rest lands in box $k$. This picture is called <strong>stars and bars</strong>, and it converts a distribution problem into a single choice of bar positions.",
+        "Since the row has $n + k - 1$ slots and you choose $k - 1$ of them for bars, the count is $C(n+k-1, k-1)$, equivalently $C(n+k-1, n)$. The same formula counts nonnegative integer solutions of $x_1 + x_2 + \\cdots + x_k = n$, because $x_i$ records the stars in box $i$. When each box must be nonempty, pre-place one star per box and distribute the remaining $n - k$ stars, giving $C(n-1, k-1)$.",
+        "Stars and bars also counts multisets and repeated selections with replacement. Choosing 4 donuts from 6 flavors with repeats allowed is $C(4+6-1, 5) = C(9,5) = 126$ outcomes, because each outcome is a distribution of 4 identical picks across 6 flavor boxes. The technique fails when the objects are distinct, since swapping two distinct objects then creates a new outcome; that case needs $k^n$ instead, one box choice per object."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Stars and bars distributions",
+        "tex": "$$N(n,k) = \\binom{n+k-1}{k-1} = \\binom{n+k-1}{n}$$",
+        "note": "$N(n,k)$ counts ways to place $n$ identical objects into $k$ distinct boxes, equivalently the nonnegative integer solutions of $x_1 + \\cdots + x_k = n$."
+      },
+      "figure": { "caption": "Stars and bars for 10 identical candies into 4 boxes: dot groups of 2, 3, 1, 4 separated by 3 bars, giving C(13,3) = 286." },
+      "example": {
+        "title": "Sharing identical candies",
+        "problem": "Ten identical candies are distributed to 4 children, where a child may receive none. How many distributions are possible?",
+        "steps": [
+          "The candies are identical and the children are distinct, so use stars and bars with $n = 10$ and $k = 4$.",
+          "The count is $C(10+4-1, 4-1) = C(13,3)$.",
+          "Expand: $C(13,3) = (13 \\times 12 \\times 11)/(3 \\times 2 \\times 1) = 1\\,716/6$.",
+          "Simplify to get $286$ distributions."
+        ],
+        "result": "$286$ possible distributions."
+      },
+      "checks": [
+        { "question": "How many nonnegative integer solutions does x1 + x2 + x3 = 5 have?", "answer": 21, "placeholder": "Enter a number" },
+        { "question": "Stars and bars applies when the distributed objects are identical or distinct?", "answer": ["identical"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Inclusion-Exclusion: Correcting Overcounts",
+      "paragraphs": [
+        "The addition principle fails when cases overlap, because shared outcomes get counted twice. The fix is the <strong>inclusion-exclusion principle</strong>: add the set sizes, then subtract the overlap once, so $|A \\cup B| = |A| + |B| - |A \\cap B|$. In a class where 60 students take math, 45 take physics, and 20 take both, the number taking at least one subject is $60 + 45 - 20 = 85$. The subtraction repairs exactly the double count.",
+        "With three sets the correction alternates: add singles, subtract pairwise intersections, then add back the triple intersection. The formula $|A \\cup B \\cup C| = |A| + |B| + |C| - |A\\cap B| - |A\\cap C| - |B\\cap C| + |A\\cap B\\cap C|$ guarantees every region of the Venn diagram is counted exactly once. Each region shared by $r$ sets is added and subtracted until its net contribution is one, which is why the signs alternate with intersection size.",
+        "Inclusion-exclusion shines in forbidden-position problems, usually paired with complementary counting. To count integers from 1 to 100 divisible by 2 or 3, compute $50 + 33 - 16 = 67$, subtracting the multiples of 6 counted twice. The same machinery counts derangements, permutations where no object keeps its place, and surjective functions. Whenever the phrase at least one appears, consider counting the complement or correcting the overlap."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Inclusion-exclusion for two and three sets",
+        "tex": "$$|A \\cup B| = |A| + |B| - |A \\cap B|$$",
+        "note": "$|A \\cup B|$ counts elements in either set, $|A| + |B|$ counts the overlap twice, and subtracting $|A \\cap B|$ corrects it; for three sets continue alternating signs through the triple intersection."
+      },
+      "figure": { "caption": "Venn diagram with |A| = 60, |B| = 45, overlap 20: only-A 40 and only-B 25, giving union 85." },
+      "example": {
+        "title": "Students taking at least one subject",
+        "problem": "Of 100 students, 60 take math, 45 take physics, and 20 take both. How many take math or physics?",
+        "steps": [
+          "Let A be the math students and B the physics students, so $|A| = 60$ and $|B| = 45$.",
+          "The overlap is $|A \\cap B| = 20$ students taking both subjects.",
+          "Apply inclusion-exclusion: $|A \\cup B| = 60 + 45 - 20$.",
+          "Simplify to get $85$ students taking at least one subject."
+        ],
+        "result": "$85$ students take math or physics."
+      },
+      "checks": [
+        { "question": "Sets A and B have |A| = 30, |B| = 25, and overlap 12. What is |A union B|?", "answer": 43, "placeholder": "Enter a number" },
+        { "question": "What shared region must you subtract to fix the double count: the intersection, union, or complement?", "answer": ["intersection", "overlap", "both"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Lab: at least one success",
+        "description": "Vary n and p to see how complement counting gives the chance of at least one success in n trials.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Trials (n)", "min": 1, "max": 30, "step": 1, "value": 5, "unit": "" },
+          { "key": "p", "label": "Success probability (p)", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Pigeonhole Principle",
+      "paragraphs": [
+        "If you place $n+1$ objects into $n$ boxes, some box must contain at least two objects. This obvious statement is the <strong>pigeonhole principle</strong>, named for pigeons roosting in holes, and credited to Dirichlet. Its power lies in guaranteeing existence without constructing anything: among 367 people, two must share a birthday, because there are only 366 possible birthdays including February 29. No seating chart is needed to prove the collision.",
+        "The generalized form says that placing $n$ objects into $m$ boxes forces some box to hold at least $\\lceil n/m \\rceil$ objects, where the ceiling rounds up. Among 25 people, at least $\\lceil 25/7 \\rceil = 4$ share a birth weekday. The reasoning is by contradiction: if every box held fewer than the claimed number, the total would fall short of $n$. This upgrade turns a qualitative guarantee into an exact minimum.",
+        "Pigeonhole arguments appear in number theory, geometry, and computer science. Compressing files is lossy somewhere, because $2^n + 1$ files cannot map injectively into $2^n$ shorter codes. In any group of 6 people, either 3 mutually know each other or 3 are mutual strangers, a Ramsey-theory classic proved by pigeonholing 5 acquaintances into know and stranger boxes. Whenever objects outnumber categories, look for the forced repeat."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Generalized pigeonhole principle",
+        "tex": "$$\\text{max load} \\ge \\left\\lceil \\frac{n}{m} \\right\\rceil \\qquad (n \\text{ objects into } m \\text{ boxes})$$",
+        "note": "$n$ is the number of objects, $m$ the number of boxes, and $\\lceil n/m \\rceil$ rounds $n/m$ up to the guaranteed minimum in the fullest box."
+      },
+      "figure": { "caption": "Eleven pigeons in ten holes: nine holes hold one bird and one highlighted hole holds two, forcing a repeat." },
+      "example": {
+        "title": "Sharing a birth weekday",
+        "problem": "A club has 25 members. Prove that at least 4 of them were born on the same day of the week.",
+        "steps": [
+          "Treat the 25 members as objects and the 7 weekdays as boxes.",
+          "Apply the generalized pigeonhole principle with $n = 25$ and $m = 7$.",
+          "Compute $\\lceil 25/7 \\rceil = \\lceil 3.57\\ldots \\rceil = 4$.",
+          "Therefore some weekday box holds at least 4 members."
+        ],
+        "result": "At least $4$ members share a birth weekday."
+      },
+      "checks": [
+        { "question": "How many people guarantee that two share a birth month?", "answer": 13, "placeholder": "Enter a number" },
+        { "question": "Name the principle that forces a repeat when objects outnumber boxes.", "answer": ["pigeonhole", "pigeonhole principle", "dirichlet"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Recurrence Relations and Counting Growth",
+      "paragraphs": [
+        "Many counts are easiest to define in terms of smaller cases. A <strong>recurrence relation</strong> expresses $a_n$ using earlier terms, such as the Fibonacci rule $F_n = F_{n-1} + F_{n-2}$ with $F_1 = F_2 = 1$. It counts tilings of a $2 \\times n$ board by dominoes: the rightmost column is either one vertical domino, leaving $F_{n-1}$ completions, or two horizontal dominoes, leaving $F_{n-2}$. Recurrences turn structural insight into computable sequences.",
+        "The Tower of Hanoi puzzle shows how recurrences yield closed forms. Moving $n$ disks needs $a_n = 2a_{n-1} + 1$ moves: shift the top $n-1$ disks aside, move the largest disk, then rebuild the tower. Unrolling gives $a_n = 2^n - 1$, so 6 disks need 63 moves while 64 disks would need about $1.8 \\times 10^{19}$ moves. Linear recurrences like these are solved by unrolling, guessing exponential forms, or characteristic equations.",
+        "Counting sequences grow at wildly different rates, and recognizing the rate matters for algorithms. Quadratic growth $n^2$ stays tame, exponential $2^n$ explodes, and factorial $n!$ outruns every fixed exponential, which is why brute-force route searches collapse beyond tiny inputs. Stirling's approximation $n! \\approx \\sqrt{2\\pi n}(n/e)^n$ quantifies the explosion: $52!$ is about $8 \\times 10^{67}$, so every shuffle of a deck is almost surely a first in history."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Tower of Hanoi recurrence and closed form",
+        "tex": "$$a_n = 2a_{n-1} + 1, \\quad a_1 = 1 \\ \\ \\Longrightarrow \\ \\ a_n = 2^n - 1$$",
+        "note": "$a_n$ is the minimum moves for $n$ disks, the recurrence moves the top stack twice plus one move of the largest disk, and unrolling gives the closed form $2^n - 1$."
+      },
+      "figure": { "caption": "Growth race for n = 1 to 6: Hanoi moves (2^n - 1) outrun Fibonacci numbers and n^2, reaching 63 at n = 6." },
+      "example": {
+        "title": "Minimum Hanoi moves for six disks",
+        "problem": "How many moves are needed to transfer a 6-disk Tower of Hanoi stack, moving one disk at a time with no larger disk on a smaller one?",
+        "steps": [
+          "Let $a_n$ be the minimum moves for $n$ disks, with $a_1 = 1$.",
+          "The recurrence is $a_n = 2a_{n-1} + 1$: move the top stack, move the big disk, rebuild.",
+          "The closed form is $a_n = 2^n - 1$.",
+          "Substitute $n = 6$: $2^6 - 1 = 64 - 1 = 63$."
+        ],
+        "result": "$63$ moves are necessary and sufficient."
+      },
+      "checks": [
+        { "question": "A sequence has a1 = 1, a2 = 2, and an = a(n-1) + a(n-2). What is a6?", "answer": 13, "placeholder": "Enter a number" },
+        { "question": "An equation defining each term from earlier terms is called a what?", "answer": ["recurrence", "recurrence relation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Lab: watching counts explode",
+        "description": "Change the growth ratio r and term count n to feel how fast exponential counting sequences take off.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "r", "label": "Growth ratio (r)", "min": 0.5, "max": 3, "step": 0.1, "value": 2, "unit": "" },
+          { "key": "n", "label": "Terms (n)", "min": 2, "max": 30, "step": 1, "value": 6, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

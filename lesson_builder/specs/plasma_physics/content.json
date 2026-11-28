@@ -1,0 +1,292 @@
+{
+  "slug": "plasma_physics",
+  "title": "Plasmas and Magnetohydrodynamics",
+  "subtitle": "From Debye shielding to tokamaks, master how ionized gases conduct, oscillate, and confine, and see how magnetic fields aim to bottle a star for fusion energy.",
+  "heroLead": "The Physics of",
+  "overview": "Plasmas fill stars, lightning, and fusion reactors. This lesson builds the physics of the fourth state from screening and oscillations to gyromotion, magnetohydrodynamics, Alfven waves, and toroidal confinement, ending with the Lawson criterion and the race toward net fusion energy, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "field",
+    "title": "Magnetic Bottle: Steering Plasma With Fields",
+    "description": "Change the particle charge, chamber width, and speed to watch gyro-orbits tighten, widen, and mirror inside the magnetic bottle.",
+    "config": { "mode": "magnetic" },
+    "sliders": [
+      { "key": "q1", "label": "Particle charge (q)", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "nC" },
+      { "key": "distance", "label": "Chamber width", "min": 0.5, "max": 6, "step": 0.5, "value": 2, "unit": "m" },
+      { "key": "speed", "label": "Particle speed (v)", "min": 50000, "max": 500000, "step": 10000, "value": 200000, "unit": "m/s" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Fourth State of Matter",
+      "paragraphs": [
+        "Heat a gas hot enough and collisions knock electrons off atoms, leaving a soup of free electrons and positive ions: a plasma, often called the fourth state of matter. A plasma is defined by collective behavior rather than by temperature alone, because the long-range electric and magnetic forces between charged particles dominate over short-range collisions. Familiar examples include lightning channels, fluorescent lamps, the solar wind, and the glowing gas inside a neon sign.",
+        "A plasma stays electrically neutral on large scales, a property called <strong>quasi-neutrality</strong>, written $n_i \\approx n_e$ for the ion and electron number densities. Local charge imbalances still arise on small scales, and the electric fields they create drive the rich wave and instability phenomena that make plasma physics distinct from ordinary gas dynamics. Because its charges move freely, a plasma conducts electricity, responds strongly to magnetic fields, and can carry currents that reshape the very fields threading it.",
+        "Ionization requires energies comparable to atomic binding energies, so ordinary flames are only weakly ionized while stellar interiors are fully ionized. The Sun's core, at about $1.5 \\times 10^7\\,\\text{K}$, has a thermal energy $k_B T \\approx 1.3\\,\\text{keV}$ that far exceeds the $13.6\\,\\text{eV}$ binding energy of hydrogen, so every atom there is stripped bare. More than 99 percent of the visible matter in the universe exists as plasma, from interstellar clouds to the accretion disks feeding black holes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Quasi-neutrality and thermal ionization",
+        "tex": "$$n_i \\approx n_e,\\qquad k_B T = (1.38\\times10^{-23}\\,\\text{J/K})\\,T$$",
+        "note": "$n_i$ and $n_e$ are the ion and electron number densities, $k_B$ is Boltzmann's constant, and $T$ is the temperature; when $k_B T$ approaches atomic binding energies such as $13.6\\,\\text{eV}$ for hydrogen, collisions ionize the gas into a plasma."
+      },
+      "figure": { "caption": "From cold gas to plasma: as temperature climbs past the ionization energy, bound atoms shed electrons to form a quasi-neutral mix of ions and electrons, with stellar interiors fully ionized." },
+      "example": {
+        "title": "Thermal energy in the solar core",
+        "problem": "The solar core has temperature $T = 1.5\\times10^7\\,\\text{K}$. Compute the mean thermal energy $k_B T$ in electron-volts and compare it with the $13.6\\,\\text{eV}$ needed to ionize hydrogen.",
+        "steps": [
+          "$k_B = 1.38\\times10^{-23}\\,\\text{J/K}$, so $k_B T = (1.38\\times10^{-23})(1.5\\times10^7) = 2.07\\times10^{-16}\\,\\text{J}$.",
+          "One electron-volt is $1.60\\times10^{-19}\\,\\text{J}$, so $k_B T = 2.07\\times10^{-16}/1.60\\times10^{-19} \\approx 1290\\,\\text{eV} \\approx 1.3\\,\\text{keV}$.",
+          "The ratio to the hydrogen binding energy is $1290/13.6 \\approx 95$, so typical particle energies exceed the binding energy by nearly a hundredfold.",
+          "Hence essentially every hydrogen atom in the core is ionized and the gas is a fully ionized plasma."
+        ],
+        "result": "$k_B T \\approx 1.3\\,\\text{keV}$, about 95 times the ionization energy, so the core is fully ionized plasma."
+      },
+      "checks": [
+        { "question": "A laboratory plasma has electron temperature $T_e = 2.0\\times10^4\\,\\text{K}$. What is $k_B T_e$ in eV? (Use $k_B = 8.62\\times10^{-5}\\,\\text{eV/K}$.)", "answer": 1.72, "placeholder": "Enter a number" },
+        { "question": "What property of a plasma states that ion and electron densities are nearly equal on large scales?", "answer": ["quasi-neutrality", "quasineutrality", "neutrality"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Debye Shielding",
+      "paragraphs": [
+        "Place a charged object inside a plasma and nearby electrons rearrange to cancel its electric field, a process called <strong>Debye shielding</strong>. Electrons are drawn toward a positive test charge and repelled by a negative one, forming a cloud whose own field opposes the intruder's field. Beyond a characteristic distance known as the Debye length $\\lambda_D$, the test charge is almost invisible to the rest of the plasma.",
+        "The Debye length follows from balancing thermal motion against electrostatic attraction, giving $\\lambda_D = \\sqrt{\\epsilon_0 k_B T_e/(n_e e^2)}$, where $T_e$ is the electron temperature and $n_e$ the electron density. Hot, sparse plasmas screen poorly and have long Debye lengths, while cold, dense plasmas screen within microscopic distances. A useful rule is that an ionized gas counts as a plasma only when $\\lambda_D$ is much smaller than the system size, so that quasi-neutrality holds over most of the volume.",
+        "Inside a Debye sphere of radius $\\lambda_D$ there must be many particles for shielding to work smoothly; this requirement is written $N_D = n_e \\lambda_D^3 \\gg 1$ and called the plasma parameter condition. When $N_D$ is large, individual particle collisions fade into the background and collective electric fields run the show. The shielded potential of a test charge falls off as $\\phi(r) \\propto (1/r)\\exp(-r/\\lambda_D)$, which is the familiar Coulomb potential choked by an exponential cutoff."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Debye length",
+        "tex": "$$\\lambda_D = \\sqrt{\\frac{\\epsilon_0 k_B T_e}{n_e e^2}} \\approx 69\\,\\text{m}\\,\\sqrt{\\frac{T_e\\,[\\text{K}]}{n_e\\,[\\text{m}^{-3}]}}$$",
+        "note": "$\\epsilon_0$ is the vacuum permittivity, $k_B$ Boltzmann's constant, $T_e$ the electron temperature, $n_e$ the electron density, and $e$ the elementary charge; the handy form takes $T_e$ in kelvin and $n_e$ per cubic meter."
+      },
+      "figure": { "caption": "Debye shielding around a positive test charge: attracted electrons form a screening cloud, and the potential falls as (1/r)exp(-r/λD) instead of 1/r, with λD marked where the field has decayed." },
+      "example": {
+        "title": "Debye length in the solar wind",
+        "problem": "Near Earth the solar wind has electron density $n_e = 5.0\\times10^6\\,\\text{m}^{-3}$ (5 per cubic centimeter) and temperature $T_e = 1.0\\times10^5\\,\\text{K}$. Compute the Debye length.",
+        "steps": [
+          "Use the handy form $\\lambda_D \\approx 69\\sqrt{T_e/n_e}$ with $T_e$ in kelvin and $n_e$ in m$^{-3}$.",
+          "Ratio: $T_e/n_e = 1.0\\times10^5/5.0\\times10^6 = 0.020$, and $\\sqrt{0.020} = 0.141$.",
+          "Multiply: $\\lambda_D = 69 \\times 0.141 = 9.8\\,\\text{m}$.",
+          "This is tiny beside interplanetary scales, so the solar wind is safely a plasma with $\\lambda_D$ far below the system size."
+        ],
+        "result": "$\\lambda_D \\approx 9.8\\,\\text{m}$."
+      },
+      "checks": [
+        { "question": "A plasma has $T_e = 10^6\\,\\text{K}$ and $n_e = 10^{14}\\,\\text{m}^{-3}$. Using $\\lambda_D \\approx 69\\sqrt{T_e/n_e}$, what is $\\lambda_D$ in meters?", "answer": 0.0069, "placeholder": "Enter a number" },
+        { "question": "If the electron density doubles at fixed temperature, does the Debye length increase or decrease?", "answer": ["decrease", "decreases"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "field",
+        "title": "Mini Experiment: screening a test charge",
+        "description": "Change the test charge and probe distance to see how the shielded potential collapses beyond the Debye length.",
+        "config": { "mode": "electric" },
+        "sliders": [
+          { "key": "q1", "label": "Test charge (q)", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "nC" },
+          { "key": "distance", "label": "Probe distance", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Plasma Frequency and Collective Oscillations",
+      "paragraphs": [
+        "Displace the electrons of a plasma slightly relative to the ions and the charge separation creates an electric field that pulls them back, so the whole electron gas oscillates at one natural rate. This sloshing is the plasma oscillation, and its angular frequency $\\omega_{pe} = \\sqrt{n_e e^2/(\\epsilon_0 m_e)}$ is called the electron <strong>plasma frequency</strong>. Because every electron moves together, the oscillation is a collective mode rather than the motion of any single particle.",
+        "The plasma frequency depends only on the electron density, so it grows as the square root of $n_e$ and typically ranges from kilohertz in space plasmas to hundreds of gigahertz in fusion devices. Electromagnetic waves with frequencies below $\\omega_{pe}$ cannot propagate and are reflected instead, which is why the ionosphere bounces shortwave radio signals back to Earth. A handy form is $f_{pe} = \\omega_{pe}/2\\pi \\approx 8.98\\sqrt{n_e}\\,\\text{Hz}$ with $n_e$ in m$^{-3}$, linking a measured cutoff directly to density.",
+        "Ions oscillate too, but their larger mass makes the ion plasma frequency lower by the square root of the mass ratio, about 43 times lower for protons. The requirement that plasma oscillations complete many cycles between collisions, $\\omega_{pe} \\tau \\gg 1$, is another way of stating that collective effects beat collisions. Together with Debye shielding, the plasma frequency sets the fundamental length and time scales on which every plasma lives and breathes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Electron plasma frequency",
+        "tex": "$$\\omega_{pe} = \\sqrt{\\frac{n_e e^2}{\\epsilon_0 m_e}},\\qquad f_{pe} = \\frac{\\omega_{pe}}{2\\pi} \\approx 8.98\\,\\sqrt{n_e\\,[\\text{m}^{-3}]}\\,\\text{Hz}$$",
+        "note": "$n_e$ is the electron density, $e$ the elementary charge, $\\epsilon_0$ the vacuum permittivity, and $m_e$ the electron mass; waves below $f_{pe}$ reflect instead of propagating."
+      },
+      "figure": { "caption": "Electron slab oscillation: displaced electrons feel a restoring field E = n e x / ε0 and slosh at ωpe, while radio waves below fpe reflect off the ionosphere layer." },
+      "example": {
+        "title": "Ionospheric cutoff frequency",
+        "problem": "The peak electron density of the ionosphere is about $n_e = 1.0\\times10^{12}\\,\\text{m}^{-3}$. Compute the plasma frequency $f_{pe}$ and state whether a $5\\,\\text{MHz}$ shortwave signal reflects.",
+        "steps": [
+          "Use $f_{pe} \\approx 8.98\\sqrt{n_e}$ with $n_e$ in m$^{-3}$: $\\sqrt{1.0\\times10^{12}} = 1.0\\times10^6$.",
+          "Multiply: $f_{pe} = 8.98 \\times 10^6\\,\\text{Hz} \\approx 9.0\\,\\text{MHz}$.",
+          "The $5\\,\\text{MHz}$ signal lies below $f_{pe}$, so it cannot propagate through the layer.",
+          "It reflects back to the ground, which is how shortwave broadcasts reach beyond the horizon."
+        ],
+        "result": "$f_{pe} \\approx 9.0\\,\\text{MHz}$, so the $5\\,\\text{MHz}$ signal reflects."
+      },
+      "checks": [
+        { "question": "A fusion plasma has $n_e = 10^{20}\\,\\text{m}^{-3}$. Using $f_{pe} \\approx 8.98\\sqrt{n_e}$, what is $f_{pe}$ in Hz?", "answer": 89800000000, "placeholder": "Enter a number" },
+        { "question": "Do electromagnetic waves with frequency below the plasma frequency propagate through or reflect off the plasma?", "answer": ["reflect", "reflect off", "reflection"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Charged Particles in Magnetic Fields",
+      "paragraphs": [
+        "A charged particle moving across a magnetic field feels the Lorentz force $\\vec{F} = q\\vec{v}\\times\\vec{B}$, which bends its path into a circle without changing its speed. The resulting <strong>gyromotion</strong> circles at the cyclotron frequency $\\Omega_c = |q|B/m$ with a Larmor radius $r_L = v_\\perp/\\Omega_c = mv_\\perp/(|q|B)$ set by the velocity across the field. Electrons and ions gyrate in opposite senses, and the far heavier ions trace far wider circles.",
+        "Motion along the field is unaffected, so a particle with both parallel and perpendicular velocity follows a helix that winds around its guiding field line. This is the basis of magnetic confinement: as long as the Larmor radius is small beside the device, particles stay glued to field lines instead of escaping to the walls. Raising the field strength or lowering the particle energy tightens the helix, which is why fusion magnets push toward ever higher fields.",
+        "Where the field strengthens along its length, the helix squeezes and part of the parallel motion converts into gyration, an effect that can reflect particles entirely. A <strong>magnetic mirror</strong> traps particles between two strong-field regions, bouncing them back and forth like light between mirrors. Particles aimed too closely along the axis still escape through the loss cone, which is why simple mirrors alone never achieved fusion-grade confinement."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Cyclotron frequency and Larmor radius",
+        "tex": "$$\\Omega_c = \\frac{|q|B}{m},\\qquad r_L = \\frac{v_\\perp}{\\Omega_c} = \\frac{m v_\\perp}{|q| B}$$",
+        "note": "$|q|$ is the particle charge magnitude, $B$ the field strength, $m$ the mass, and $v_\\perp$ the velocity component across the field; $\\Omega_c$ is in rad/s and $r_L$ in meters."
+      },
+      "figure": { "caption": "Gyromotion in a uniform field: an ion spirals around B with Larmor radius rL = mv/qB while an electron winds a far tighter helix in the opposite sense, plus a magnetic mirror bouncing a particle between strong-field coils." },
+      "example": {
+        "title": "Fusion proton Larmor radius",
+        "problem": "A proton with kinetic energy $10\\,\\text{keV}$ moves across a $B = 5.0\\,\\text{T}$ tokamak field. Compute its speed and Larmor radius. (Proton mass $m_p = 1.67\\times10^{-27}\\,\\text{kg}$, charge $e = 1.60\\times10^{-19}\\,\\text{C}$.)",
+        "steps": [
+          "Energy in joules: $E = 10^4 \\times 1.60\\times10^{-19} = 1.60\\times10^{-15}\\,\\text{J}$.",
+          "Speed: $v = \\sqrt{2E/m} = \\sqrt{2(1.60\\times10^{-15})/1.67\\times10^{-27}} = \\sqrt{1.92\\times10^{12}} = 1.38\\times10^6\\,\\text{m/s}$.",
+          "Larmor radius: $r_L = mv/(eB) = (1.67\\times10^{-27})(1.38\\times10^6)/(1.60\\times10^{-19} \\times 5.0) = 2.31\\times10^{-21}/8.0\\times10^{-19}$.",
+          "$r_L = 2.9\\times10^{-3}\\,\\text{m} \\approx 2.9\\,\\text{mm}$, far smaller than the meter-scale plasma, so the proton is well confined across the field."
+        ],
+        "result": "$v \\approx 1.38\\times10^6\\,\\text{m/s}$ and $r_L \\approx 2.9\\,\\text{mm}$."
+      },
+      "checks": [
+        { "question": "An electron with speed $1.76\\times10^6\\,\\text{m/s}$ moves across a $B = 0.010\\,\\text{T}$ field. What is its Larmor radius in meters? (Use $m_e = 9.11\\times10^{-31}\\,\\text{kg}$, $e = 1.60\\times10^{-19}\\,\\text{C}$.)", "answer": 0.001, "placeholder": "Enter a number" },
+        { "question": "A charged particle moves exactly parallel to a uniform magnetic field. Does the field bend its path? Answer yes or no.", "answer": ["no"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "field",
+        "title": "Mini Experiment: tightening the helix",
+        "description": "Raise the particle speed or charge to see the gyro-orbit widen or tighten inside the magnetic field.",
+        "config": { "mode": "magnetic" },
+        "sliders": [
+          { "key": "speed", "label": "Particle speed (v)", "min": 50000, "max": 500000, "step": 10000, "value": 200000, "unit": "m/s" },
+          { "key": "q1", "label": "Particle charge (q)", "min": 1, "max": 10, "step": 0.5, "value": 4, "unit": "nC" }
+        ]
+      }
+    },
+    {
+      "title": "Magnetohydrodynamics: Plasma as a Conducting Fluid",
+      "paragraphs": [
+        "On large scales a collisional plasma behaves like a single electrically conducting fluid, the viewpoint of <strong>magnetohydrodynamics</strong> or MHD. The plasma carries a bulk velocity, pressure, and density, while currents flowing through it feel $\\vec{J}\\times\\vec{B}$ forces that couple the fluid motion to Maxwell's equations. This single-fluid picture successfully describes solar flares, accretion disks, and the global stability of fusion plasmas.",
+        "A perfectly conducting plasma cannot let magnetic flux slip through it, so field lines are frozen into the fluid and move wherever the plasma moves. Stretching or compressing the plasma drags the field along, which is how the Sun winds its field into sunspot pairs and how galaxies amplify weak seed fields into galactic-scale order. This frozen-in law, expressed as $\\partial\\vec{B}/\\partial t = \\nabla\\times(\\vec{v}\\times\\vec{B})$, breaks down only where resistivity or kinetic effects let field lines slip and reconnect.",
+        "Magnetic fields push back on the plasma with a magnetic pressure $p_B = B^2/(2\\mu_0)$ that adds to the ordinary gas pressure in force balance. The ratio of gas pressure to magnetic pressure, $\\beta = 2\\mu_0 p/B^2$, measures who wins: low-beta plasmas are magnetically ruled while high-beta plasmas shove fields around. Tokamaks run at a few percent beta, so their multi-tesla magnets dominate the plasma pressure by a wide margin."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Magnetic pressure and plasma beta",
+        "tex": "$$p_B = \\frac{B^2}{2\\mu_0},\\qquad \\beta = \\frac{p}{p_B} = \\frac{2\\mu_0 p}{B^2}$$",
+        "note": "$B$ is the field strength, $\\mu_0 = 4\\pi\\times10^{-7}\\,\\text{H/m}$ the vacuum permeability, $p$ the plasma gas pressure, and $p_B$ the magnetic pressure in the same units."
+      },
+      "figure": { "caption": "Frozen-in flux: a plasma slab carries its field lines as it stretches, while magnetic pressure B²/2μ0 balances gas pressure p across the boundary, with beta = 0.10 marked." },
+      "example": {
+        "title": "Magnetic pressure in a tokamak",
+        "problem": "A tokamak confines a plasma with gas pressure $p = 1.0\\times10^6\\,\\text{Pa}$ using a toroidal field $B = 5.0\\,\\text{T}$. Compute the magnetic pressure and plasma beta. (Use $\\mu_0 = 4\\pi\\times10^{-7}\\,\\text{H/m}$.)",
+        "steps": [
+          "$2\\mu_0 = 2(4\\pi\\times10^{-7}) = 2.51\\times10^{-6}\\,\\text{H/m}$.",
+          "Magnetic pressure: $p_B = B^2/(2\\mu_0) = 25/2.51\\times10^{-6} = 9.95\\times10^6\\,\\text{Pa} \\approx 10\\,\\text{MPa}$.",
+          "Beta: $\\beta = p/p_B = 1.0\\times10^6/9.95\\times10^6 = 0.10$, about 10 percent.",
+          "The field dominates force balance, as required for stable low-beta confinement."
+        ],
+        "result": "$p_B \\approx 10\\,\\text{MPa}$ and $\\beta \\approx 0.10$."
+      },
+      "checks": [
+        { "question": "A tokamak plasma has gas pressure $0.50\\,\\text{MPa}$ in a $5.0\\,\\text{T}$ field whose magnetic pressure is about $10\\,\\text{MPa}$. What is the plasma beta?", "answer": 0.05, "placeholder": "Enter a number" },
+        { "question": "In ideal MHD, are magnetic field lines frozen into the plasma or slipping through it?", "answer": ["frozen", "frozen-in", "frozen in"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Alfven Waves",
+      "paragraphs": [
+        "Pluck a magnetic field line threading a plasma and the disturbance runs along the field as an <strong>Alfven wave</strong>, the magnetic analogue of a wave on a stretched string. The field tension $B^2/\\mu_0$ provides the restoring force while the plasma mass density $\\rho$ provides the inertia, so the wave speed is $v_A = B/\\sqrt{\\mu_0\\rho}$. Hannes Alfven predicted these waves in 1942, and their detection in liquid mercury and space plasmas earned him the 1970 Nobel Prize in Physics.",
+        "In an Alfven wave the plasma and the field sway together sideways, with velocity and magnetic perturbations locked in step and no compression of the gas. The wave carries energy strictly along the field at $v_A$, which in fusion plasmas reaches millions of meters per second but stays well below the speed of light. Because the disturbance is transverse and incompressible, it is also called the shear Alfven wave to distinguish it from its compressional cousins.",
+        "Alfven waves heat the solar corona, buffet Earth's magnetosphere during geomagnetic storms, and diagnose fusion plasmas through Alfven spectroscopy. Fast ions from fusion reactions can resonate with these waves and be ejected before they heat the plasma, so controlling Alfven eigenmodes is a live research frontier. Measuring an Alfven wave's speed reveals the otherwise hidden product of field strength and density deep inside remote plasmas."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Alfven speed",
+        "tex": "$$v_A = \\frac{B}{\\sqrt{\\mu_0 \\rho}}$$",
+        "note": "$B$ is the magnetic field strength, $\\mu_0$ the vacuum permeability, and $\\rho$ the plasma mass density in kg/m$^3$; the wave travels along the field at $v_A$ in m/s."
+      },
+      "figure": { "caption": "A shear Alfven wave: field lines bow sideways as plasma flows with them, carrying energy along B at vA = 7.7×10^6 m/s for the tokamak parameters shown." },
+      "example": {
+        "title": "Alfven speed in a tokamak",
+        "problem": "A deuterium plasma has number density $n = 1.0\\times10^{20}\\,\\text{m}^{-3}$ in a $B = 5.0\\,\\text{T}$ field. Compute the mass density and the Alfven speed. (Deuteron mass $m_d = 3.34\\times10^{-27}\\,\\text{kg}$.)",
+        "steps": [
+          "Mass density: $\\rho = n m_d = (1.0\\times10^{20})(3.34\\times10^{-27}) = 3.34\\times10^{-7}\\,\\text{kg/m}^3$.",
+          "$\\mu_0\\rho = (4\\pi\\times10^{-7})(3.34\\times10^{-7}) = 4.20\\times10^{-13}$.",
+          "$\\sqrt{\\mu_0\\rho} = \\sqrt{4.20\\times10^{-13}} = 6.48\\times10^{-7}$.",
+          "$v_A = B/\\sqrt{\\mu_0\\rho} = 5.0/6.48\\times10^{-7} = 7.7\\times10^6\\,\\text{m/s}$, about 2.6 percent of light speed."
+        ],
+        "result": "$\\rho = 3.34\\times10^{-7}\\,\\text{kg/m}^3$ and $v_A \\approx 7.7\\times10^6\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "If the magnetic field doubles at fixed plasma density, by what factor does the Alfven speed change?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Does a shear Alfven wave travel along the magnetic field or across it?", "answer": ["along", "along the field"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: riding the Alfven wave",
+        "description": "Tune the frequency and wavelength to see how transverse disturbances carry energy along the magnetic field.",
+        "config": { "mode": "travel" },
+        "sliders": [
+          { "key": "frequency", "label": "Wave frequency", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "Hz" },
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 10, "step": 0.5, "value": 2, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Tokamaks and Stellarators",
+      "paragraphs": [
+        "Bending a magnetic bottle into a donut removes the end losses of a linear mirror, but a purely toroidal field lets particles drift out because the field is stronger on the inside of the curve. Both tokamaks and stellarators fix this by twisting the field lines into helices that wind around the torus, so a particle samples inside and outside equally and the drifts cancel. The helical winding is quantified by the rotational transform, or equivalently the safety factor $q$, which counts toroidal turns per poloidal turn.",
+        "A tokamak drives a huge toroidal plasma current, typically millions of amperes, whose poloidal field provides the twist. The safety factor $q = rB_T/(RB_p)$ must stay above 1 everywhere to avoid the kink instability that ends in a disruption, and practical designs run with edge $q$ between 3 and 4. Tokamaks hold every record for fusion temperature and confinement time, with JET reaching 150 million kelvin and JT-60U setting the confinement benchmark.",
+        "A stellarator creates the same twist with intricately shaped external coils and needs no plasma current at all, so it runs steady-state and never disrupts. The price is fiendish three-dimensional engineering: the Wendelstein 7-X coils were optimized by supercomputer and positioned to fractions of a millimeter. Stellarators promise the reliability of a power plant, while tokamaks promise the proven performance, and both races are now accelerating with high-temperature superconducting magnets."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Tokamak safety factor",
+        "tex": "$$q = \\frac{r B_T}{R B_p} > 1$$",
+        "note": "$r$ is the minor radius, $R$ the major radius, $B_T$ the toroidal field, and $B_p$ the poloidal field; stability against the kink mode requires $q$ above 1, and designs target edge $q$ near 3."
+      },
+      "figure": { "caption": "Tokamak versus stellarator: nested toroidal flux surfaces with helical field lines, showing how plasma current (tokamak) or twisted coils (stellarator) wind the field with q near 3." },
+      "example": {
+        "title": "Edge safety factor",
+        "problem": "A tokamak has major radius $R = 1.7\\,\\text{m}$, minor radius $a = 0.50\\,\\text{m}$, toroidal field $B_T = 5.0\\,\\text{T}$, and edge poloidal field $B_p = 0.50\\,\\text{T}$. Compute the edge safety factor.",
+        "steps": [
+          "Numerator: $a B_T = (0.50)(5.0) = 2.5\\,\\text{T}\\cdot\\text{m}$.",
+          "Denominator: $R B_p = (1.7)(0.50) = 0.85\\,\\text{T}\\cdot\\text{m}$.",
+          "Divide: $q = 2.5/0.85 = 2.9$.",
+          "Since $q > 1$, the plasma clears the Kruskal-Shafranov kink limit with a comfortable margin."
+        ],
+        "result": "$q \\approx 2.9$, safely above the kink limit."
+      },
+      "checks": [
+        { "question": "A tokamak has $r = 0.40\\,\\text{m}$, $R = 1.6\\,\\text{m}$, $B_T = 4.0\\,\\text{T}$, and $B_p = 0.40\\,\\text{T}$. What is the safety factor $q$?", "answer": 2.5, "placeholder": "Enter a number" },
+        { "question": "Which device needs no plasma current: tokamak or stellarator?", "answer": ["stellarator"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Fusion Energy and the Road Ahead",
+      "paragraphs": [
+        "Fusion power demands that a hot plasma hold its energy long enough for reactions to outrun losses, a requirement captured by the <strong>Lawson criterion</strong>. For deuterium-tritium fuel near $15\\,\\text{keV}$ (about 170 million kelvin), the triple product must satisfy $nT\\tau_E > 3\\times10^{21}\\,\\text{keV}\\cdot\\text{s}/\\text{m}^3$, where $n$ is the density and $\\tau_E$ the energy confinement time. Reaching this threshold means the fusion alpha particles alone can sustain the temperature, a milestone called ignition.",
+        "Two routes chase the Lawson target: magnetic confinement holds a thin plasma for seconds, while inertial confinement crushes a dense pellet for a fraction of a nanosecond. In December 2022 the National Ignition Facility fired 2.05 megajoules of laser energy at a fuel capsule and released 3.15 megajoules of fusion energy, the first laboratory demonstration of scientific breakeven. Magnetic devices counter with duration: superconducting tokamaks now hold high-performance plasmas for many seconds and aim for steady state.",
+        "The hurdles that remain are plasma instabilities, heat exhaust, and materials that survive years of neutron bombardment. Edge eruptions called ELMs can dump megawatts onto the walls in milliseconds, and divertors must spread that exhaust over replaceable armor. ITER, the 35-nation tokamak under assembly in France, targets a tenfold energy gain, while private ventures bet that compact high-field designs will reach net electricity first."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lawson triple-product criterion",
+        "tex": "$$n T \\tau_E > 3\\times10^{21}\\,\\text{keV}\\cdot\\text{s}/\\text{m}^3\\quad\\text{(D-T near 15 keV)}$$",
+        "note": "$n$ is the fuel ion density in m$^{-3}$, $T$ the temperature in keV, and $\\tau_E$ the energy confinement time in seconds; above this product the alpha-particle heating sustains the burn."
+      },
+      "figure": { "caption": "The Lawson race: triple product versus temperature for magnetic and inertial milestones, with the NIF 2022 breakeven point and the ITER target plotted against the ignition threshold curve." },
+      "example": {
+        "title": "Triple product check",
+        "problem": "A tokamak scenario reaches density $n = 1.0\\times10^{20}\\,\\text{m}^{-3}$, temperature $T = 15\\,\\text{keV}$, and confinement time $\\tau_E = 3.0\\,\\text{s}$. Compute the triple product and compare it with the Lawson threshold of $3\\times10^{21}\\,\\text{keV}\\cdot\\text{s}/\\text{m}^3$.",
+        "steps": [
+          "Multiply density and temperature: $nT = (1.0\\times10^{20})(15) = 1.5\\times10^{21}$.",
+          "Multiply by confinement time: $nT\\tau_E = (1.5\\times10^{21})(3.0) = 4.5\\times10^{21}$ in keV s/m$^3$.",
+          "Compare: $4.5\\times10^{21} > 3\\times10^{21}$, clearing the threshold by a factor of 1.5.",
+          "This scenario sits in ignited territory, where alpha heating can sustain the plasma temperature."
+        ],
+        "result": "$nT\\tau_E = 4.5\\times10^{21}\\,\\text{keV}\\cdot\\text{s}/\\text{m}^3$, above the Lawson threshold."
+      },
+      "checks": [
+        { "question": "A plasma has $n = 2.0\\times10^{20}\\,\\text{m}^{-3}$, $T = 10\\,\\text{keV}$, and $\\tau_E = 1.0\\,\\text{s}$. What is the triple product in units of $10^{21}\\,\\text{keV}\\cdot\\text{s}/\\text{m}^3$?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "What is the name of the milestone where fusion alpha particles alone sustain the plasma temperature?", "answer": ["ignition"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gas",
+        "title": "Mini Experiment: heating toward ignition",
+        "description": "Raise the temperature and particle count to see how hotter, denser fuel climbs toward the Lawson triple product.",
+        "config": { "mode": "kinetic" },
+        "sliders": [
+          { "key": "temperature", "label": "Fuel temperature", "min": 100, "max": 2000, "step": 50, "value": 300, "unit": "K" },
+          { "key": "particles", "label": "Particle count", "min": 20, "max": 300, "step": 10, "value": 120, "unit": "particles" }
+        ]
+      }
+    }
+  ]
+}

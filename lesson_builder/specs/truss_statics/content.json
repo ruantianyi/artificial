@@ -1,0 +1,292 @@
+{
+  "slug": "truss_statics",
+  "title": "Statics of Trusses and Structures",
+  "subtitle": "Master trusses from reactions to bridge design: solve every member by joints and sections, spot zero-force members instantly, and size real steel with confidence.",
+  "heroLead": "The Statics of",
+  "overview": "This lesson builds complete truss literacy: support reactions, the method of joints, zero-force rules, the method of sections, determinacy and stability, bridge patterns from Pratt to Warren, Euler buckling, and member sizing with factors of safety, all through worked examples and interactive simulators.",
+  "sim": {
+    "type": "forces",
+    "title": "Truss Lab: Joint Load and Diagonal Angle",
+    "description": "Change the joint load, the diagonal angle, and the deck mass to watch reactions and member forces respond.",
+    "config": { "mode": "elastic" },
+    "sliders": [
+      { "key": "applied", "label": "Joint load", "min": 0, "max": 100, "step": 1, "value": 20, "unit": "kN" },
+      { "key": "angle", "label": "Diagonal angle", "min": 20, "max": 70, "step": 1, "value": 45, "unit": "deg" },
+      { "key": "mass", "label": "Deck mass per joint", "min": 100, "max": 2000, "step": 50, "value": 500, "unit": "kg" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Trusses and the Two-Force-Member Ideal",
+      "paragraphs": [
+        "A truss is a rigid framework of slender members joined at their ends by smooth pins, carrying loads applied only at the joints. Because each member connects to exactly two pins and carries no transverse load along its length, it can only push or pull along its own axis, which makes every member a <strong>two-force member</strong> transmitting a single axial force $F$. Engineers idealize real bolted or welded connections as frictionless pins, so moments at the joints vanish. This idealization turns a complex structure into a clean system of concurrent forces at every joint.",
+        "The sign convention is simple but must be applied consistently throughout a solution. A member in tension pulls away from the joint, so its force arrow points away from the pin, while a member in compression pushes into the joint with its arrow pointing toward the pin. When you assume a direction and the algebra returns a negative value, the true sense is opposite to your guess: a negative tension is really compression. Recording each result as a magnitude plus the letter T or C, for example 8.5 kN (T), keeps the physical meaning visible at every step.",
+        "Real trusses surround you: roof frames spanning warehouses, transmission towers marching across hills, crane booms lifting steel, and the bridge trusses this lesson designs in Chapter 7. A Fink roof truss spanning 12 m may carry a total snow and dead load of 24 kN spread over its top-chord joints, yet each slender timber or steel member carries only axial force. That efficiency is the point of triangulation: every panel is a triangle, and triangles cannot change shape without stretching a side, which gives the truss its rigidity with minimum material."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Two-force member",
+        "tex": "$$\\vec{F}_A = -\\vec{F}_B \\text{ along the member axis}$$",
+        "note": "$F_A$ and $F_B$ are the forces the member exerts on its two pins: equal in magnitude, opposite in sense, and collinear with the line joining the pins."
+      },
+      "figure": { "caption": "A two-force member between pins A and B: in tension it pulls on both pins, in compression it pushes on both pins, always along the member axis." },
+      "example": {
+        "title": "Force pair on a two-force member",
+        "problem": "A two-force member connects pin A at $(0, 0)$ to pin B at $(3.0, 4.0)$ meters. The force the member exerts on pin A is $10\\,\\text{kN}$ directed from A toward B. Determine the force on pin B and state whether the member is in tension or compression.",
+        "steps": [
+          "Member length: $L = \\sqrt{3.0^2 + 4.0^2} = 5.0\\,\\text{m}$, so the axis direction from A to B is the unit vector $(0.60, 0.80)$.",
+          "Force on pin A: $F_A = 10(0.60, 0.80) = (6.0, 8.0)\\,\\text{kN}$, pointing from A toward B.",
+          "Two-force equilibrium requires $F_B = -F_A = (-6.0, -8.0)\\,\\text{kN}$: equal, opposite, and collinear.",
+          "The member pushes on both pins, since each force points toward the far pin, so it is in compression."
+        ],
+        "result": "$F_B = 10\\,\\text{kN}$ directed from B toward A; the member is in compression."
+      },
+      "checks": [
+        { "question": "You assume tension and compute F = -6.0 kN for a member. What is the compressive magnitude in kN?", "answer": 6.0, "placeholder": "Enter a number" },
+        { "question": "A member that pulls away from its pins is in tension or compression?", "answer": ["tension"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Equilibrium and Support Reactions",
+      "paragraphs": [
+        "Before analyzing a single member, you must find the external reactions that hold the whole truss in equilibrium. A <strong>pin support</strong> supplies two reaction components ($A_x$ and $A_y$), because it prevents translation in both directions, while a <strong>roller support</strong> supplies one force normal to its rolling surface, usually vertical. Together with the applied joint loads, these reactions must satisfy the three planar equilibrium equations: the sums of horizontal and vertical forces vanish, and the sum of moments about any point vanishes. Reactions are always computed first, since every later step depends on them.",
+        "The standard procedure draws one free-body diagram of the entire truss, treating it as a single rigid body. Choose a moment center where two unknowns intersect, typically the pin support, so the moment equation contains only one unknown and solves immediately. Then use force equilibrium in each direction to find the remaining reactions. As a final guard against arithmetic slips, check moments about a second point: if the numbers are right, that sum is also zero. This three-equation routine handles every simply supported truss in this lesson.",
+        "Consider a highway truss spanning 12 m with a single 20 kN truck load acting 4 m from the left pin. Intuition says the nearer support carries more, and equilibrium agrees: the left reaction is 13.3 kN and the right roller carries 6.7 kN, splitting the load in inverse proportion to the distances. The same idea scales to real bridges: a 60 m span with a 300 kN vehicle train distributes hundreds of kilonewtons between its abutments by the identical three equations. Master reactions here and the rest of the lesson becomes joint and section bookkeeping."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Planar equilibrium",
+        "tex": "$$\\sum F_x = 0,\\qquad \\sum F_y = 0,\\qquad \\sum M_O = 0$$",
+        "note": "$F_x$ and $F_y$ are force components and $M_O$ is the moment about any point $O$; all three sums must vanish for a truss at rest."
+      },
+      "figure": { "caption": "A 12 m truss with a 20 kN load 4 m from the pin: reactions of 13.3 kN at the pin and 6.7 kN at the roller balance force and moment." },
+      "example": {
+        "title": "Reactions of a loaded truss",
+        "problem": "A simply supported truss spans $12\\,\\text{m}$. A vertical load of $20\\,\\text{kN}$ acts on the bottom chord $4\\,\\text{m}$ from the left pin support A; the right support B is a roller. Find the reactions at A and B.",
+        "steps": [
+          "Draw the whole-truss free body: pin components $A_x$ and $A_y$ at the left, vertical roller reaction $B_y$ at the right, and the $20\\,\\text{kN}$ load downward at $4\\,\\text{m}$.",
+          "Moment about A: $\\sum M_A = B_y(12) - 20(4) = 0$, so $B_y = 80/12 = 6.67\\,\\text{kN}$ upward.",
+          "Vertical equilibrium: $A_y + B_y - 20 = 0$ gives $A_y = 20 - 6.67 = 13.33\\,\\text{kN}$ upward.",
+          "Horizontal equilibrium: $A_x = 0$ since no horizontal loads act. Check with moments about B: $13.33(12) - 20(8) = 160 - 160 = 0$."
+        ],
+        "result": "$A_x = 0$, $A_y = 13.3\\,\\text{kN}$ up, $B_y = 6.67\\,\\text{kN}$ up."
+      },
+      "checks": [
+        { "question": "For the 12 m truss with a 20 kN load 4 m from the pin, what is the roller reaction in kN?", "answer": 6.67, "placeholder": "Enter a number" },
+        { "question": "A support that supplies two reaction components is a pin or a roller?", "answer": ["pin"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "vector",
+        "title": "Mini Experiment: balancing a joint with two vectors",
+        "description": "Change the joint load components and see the two member-force vectors adjust to keep the pin in equilibrium.",
+        "config": { "mode": "vectors" },
+        "sliders": [
+          { "key": "ax", "label": "Horizontal load (Fx)", "min": -20, "max": 20, "step": 0.5, "value": 8.7, "unit": "kN" },
+          { "key": "ay", "label": "Vertical load (Fy)", "min": -20, "max": 20, "step": 0.5, "value": 15, "unit": "kN" }
+        ]
+      }
+    },
+    {
+      "title": "The Method of Joints",
+      "paragraphs": [
+        "The <strong>method of joints</strong> isolates one pin at a time and enforces equilibrium of the concurrent forces meeting there. Because all forces act through the pin, moments are automatically satisfied, leaving exactly two scalar equations per joint: the horizontal and vertical force sums equal zero. You begin at a joint with at most two unknown member forces, usually a support where the reaction is already known, solve for those members, then move to an adjacent joint with new knowns. Each solved member becomes data for the next joint, so the solution marches across the truss.",
+        "Geometry drives every joint solution, so resolve each member force with its direction cosines. A member rising 3 m over a 4 m run has length 5 m, and a force $F$ in it contributes $(4/5)F$ horizontally and $(3/5)F$ vertically. Always assume unknown members pull away from the joint, which means tension is positive; a negative answer then unambiguously means compression. Sketching the assumed arrows on the joint diagram before writing equations prevents most sign errors, because the diagram records your convention where you can see it.",
+        "A tiny example shows the rhythm. At the left support of a Warren panel the reaction is 15 kN upward, the bottom chord runs horizontally, and a diagonal rises toward the interior at 60 degrees. Vertical equilibrium solves the diagonal at once: it must push down on the pin to balance the reaction, giving 17.3 kN in compression. Horizontal equilibrium then demands that the bottom chord pull right with 8.7 kN in tension to balance the diagonal inward push. Two equations, two members, done: that is one joint, and a full truss is just this step repeated."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Joint equilibrium",
+        "tex": "$$\\sum F_x = 0,\\qquad \\sum F_y = 0 \\text{ at each joint, tension positive}$$",
+        "note": "At each pin the horizontal and vertical force sums vanish; assume unknown members pull away (tension) and read negative answers as compression."
+      },
+      "figure": { "caption": "Joint analysis at a Warren support: a 15 kN reaction balanced by a 17.3 kN compression diagonal at 60 degrees and an 8.7 kN tension chord, with the closed force triangle." },
+      "example": {
+        "title": "Solving a Warren support joint",
+        "problem": "At the left pin support of a Warren truss, the vertical reaction is $15\\,\\text{kN}$ upward. The bottom chord AB runs horizontally and diagonal AD rises toward the interior at $60$ degrees above the horizontal. Find the forces in AD and AB.",
+        "steps": [
+          "Isolate the support joint; assume both members in tension, so $F_{AD}$ pulls up and right at $60$ degrees while $F_{AB}$ pulls horizontally right.",
+          "Vertical equilibrium: $15 + F_{AD}\\sin 60 = 0$, so $F_{AD} = -15/0.8660 = -17.32\\,\\text{kN}$.",
+          "The negative sign reverses the assumption: AD pushes on the joint, so AD carries $17.3\\,\\text{kN}$ in compression.",
+          "Horizontal equilibrium: $F_{AB} + F_{AD}\\cos 60 = 0$ gives $F_{AB} = -(-17.32)(0.50) = 8.66\\,\\text{kN}$, positive and hence tensile."
+        ],
+        "result": "$F_{AD} = 17.3\\,\\text{kN}$ (C), $F_{AB} = 8.66\\,\\text{kN}$ (T)."
+      },
+      "checks": [
+        { "question": "At the worked Warren joint (15 kN reaction, 60 deg diagonal), what is the diagonal force magnitude in kN?", "answer": 17.3, "placeholder": "Enter a number" },
+        { "question": "When starting a joint analysis, unknown members are assumed to act in tension or compression?", "answer": ["tension"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Zero-Force Members",
+      "paragraphs": [
+        "Some members carry no force at all under a given loading, and spotting them before you compute saves entire joints of algebra. A <strong>zero-force member</strong> still matters physically: it holds the joint geometry, braces long compression chords against buckling, and may carry load when the loading pattern changes, as moving traffic does. But in the current load case its axial force is exactly zero, so it drops out of the equilibrium equations. Learning the two visual rules below lets you mark these members with a zero at a glance.",
+        "Rule one: if only two non-collinear members meet at an unloaded joint, both carry zero force, because two non-parallel vectors cannot sum to zero unless each is zero. Rule two: if three members meet at an unloaded joint and two of them are collinear, the third (non-collinear) member carries zero force, since nothing else can balance its transverse component. Both rules require no external load or reaction at the joint; a 10 kN load at the pin invalidates them immediately. Apply the rules iteratively, because each zero found can create a new rule-two joint beside it.",
+        "Consider a Fink roof truss under symmetric snow load where an interior top joint connects two collinear chord segments plus a single web diagonal, with no external load applied there. Rule two marks that diagonal as zero-force at once, no equations needed. Deleting it from the analysis (mentally, not physically) may then expose a neighboring joint with only two remaining members, which rule one zeroes in turn. On a ten-panel bridge truss, cascading the rules first can eliminate six or eight members before you write a single equilibrium equation."
+      ],
+      "formula": {
+        "heading": "KEY RULES - Zero-force members",
+        "tex": "$$F_1 = F_2 = 0 \\text{ (two non-collinear, unloaded joint)};\\quad F_3 = 0 \\text{ (third non-collinear of three)}$$",
+        "note": "$F_1$ and $F_2$ are the two member forces at an unloaded two-member joint and $F_3$ is the odd member out of three; both rules fail if a load or reaction acts at the joint."
+      },
+      "figure": { "caption": "The two zero-force rules: two non-collinear members at an unloaded joint both read zero, and the odd member out of three with two collinear reads zero." },
+      "example": {
+        "title": "Zero-force vertical in a Pratt panel",
+        "problem": "An interior bottom joint D of a Pratt truss connects collinear horizontal chord members CD and DE plus a vertical member DV. No external load acts at D, and analysis of the previous joint gave $F_{CD} = 25\\,\\text{kN}$ (T). Find $F_{DV}$ and $F_{DE}$.",
+        "steps": [
+          "Rule two applies: three members, two collinear, joint unloaded, so the non-collinear vertical DV is a zero-force member.",
+          "Confirm from equilibrium: $\\sum F_y = F_{DV} = 0$, since the horizontal chords contribute nothing vertically.",
+          "Horizontal equilibrium with tension positive: $-F_{CD} + F_{DE} = 0$, so $F_{DE} = F_{CD} = 25\\,\\text{kN}$ (T).",
+          "DV still braces the joint and would carry load if a load were later applied at D, so it stays in the structure."
+        ],
+        "result": "$F_{DV} = 0$, $F_{DE} = 25\\,\\text{kN}$ (T)."
+      },
+      "checks": [
+        { "question": "An unloaded joint connects exactly two members at right angles. What force in kN does each member carry?", "answer": 0, "placeholder": "Enter a number" },
+        { "question": "Do zero-force members still serve a structural purpose such as bracing? Answer yes or no.", "answer": ["yes"], "placeholder": "Enter yes or no" }
+      ],
+      "miniSim": {
+        "type": "forces",
+        "title": "Mini Experiment: making a member go slack",
+        "description": "Vary the joint load and member angle to find the alignment where the transverse member force vanishes to zero.",
+        "config": { "mode": "elastic" },
+        "sliders": [
+          { "key": "applied", "label": "Joint load", "min": 0, "max": 50, "step": 1, "value": 10, "unit": "kN" },
+          { "key": "angle", "label": "Member angle", "min": 0, "max": 90, "step": 1, "value": 30, "unit": "deg" }
+        ]
+      }
+    },
+    {
+      "title": "The Method of Sections",
+      "paragraphs": [
+        "The method of joints grinds through every pin in sequence, but the <strong>method of sections</strong> cuts straight to the members you care about. Imagine slicing the truss with a single straight cut through at most three unknown members, discarding one side, and enforcing all three equilibrium equations on the remaining free body. Because a general planar free body supplies three equations, three unknowns solve at once, even deep inside a long truss. Sections are the tool of choice when only chord or diagonal forces at midspan are needed.",
+        "Moment equations do the heavy lifting in a section analysis. Choose the moment center where two unknown member lines of action intersect, so both drop out and the third solves directly; for a cut through a bridge panel, taking moments about the top joint kills the top chord and diagonal unknowns and yields the bottom chord force alone. Follow with moments about a second intersection and then one force equation to finish the remaining two members. As with joints, assume tension, pulling away from the section, and let negative answers flag compression.",
+        "A midspan section makes the power concrete. Cutting a Pratt panel 8 m from the left support, where the reaction is 40 kN and two 20 kN loads act at 4 m and 8 m, the free-body moment about the top joint is 240 kN m, balanced by the bottom chord times the 3 m depth: 80 kN in tension. One equation replaced the half-dozen joint analyses needed to march there member by member. Designers checking a long-span bridge therefore section first for the critical chords, then use joints only where sections cannot reach."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Section equilibrium",
+        "tex": "$$\\sum F_x = 0,\\qquad \\sum F_y = 0,\\qquad \\sum M_O = 0 \\text{ on either side of the cut}$$",
+        "note": "A cut through at most three unknown members leaves a free body governed by the three planar equations; moment centers at member intersections isolate one unknown each."
+      },
+      "figure": { "caption": "A section cut through a Pratt panel: moments about the top joint isolate the bottom chord at 80 kN tension from the 240 kN m free-body moment." },
+      "example": {
+        "title": "Midspan chord by one moment equation",
+        "problem": "A Pratt truss carries $20\\,\\text{kN}$ loads at top-chord joints $4\\,\\text{m}$ and $8\\,\\text{m}$ from the left pin A, whose reaction is $40\\,\\text{kN}$ upward. The truss depth is $3\\,\\text{m}$. A section cuts the panel at $8\\,\\text{m}$ through the top chord, diagonal, and bottom chord. Find the bottom chord force.",
+        "steps": [
+          "Keep the left segment: $40\\,\\text{kN}$ up at A, $20\\,\\text{kN}$ down at $4\\,\\text{m}$, $20\\,\\text{kN}$ down at $8\\,\\text{m}$, plus three cut-member forces assumed tensile.",
+          "Take moments about the top joint at $8\\,\\text{m}$: the top chord, diagonal, and $8\\,\\text{m}$ load all pass through the center and drop out.",
+          "The applied loads give a net moment of $M = 40(8) - 20(4) = 240\\,\\text{kN m}$ about the top joint.",
+          "The bottom chord balances it through the $3\\,\\text{m}$ depth: $F_{bottom} = 240/3 = 80\\,\\text{kN}$, positive and hence tensile, exactly $M/d$."
+        ],
+        "result": "$F_{bottom} = 80\\,\\text{kN}$ (T)."
+      },
+      "checks": [
+        { "question": "In the worked section (M = 240 kN m, depth 3 m), what is the bottom chord force in kN?", "answer": 80, "placeholder": "Enter a number" },
+        { "question": "Which equilibrium equation is usually most useful in a section analysis: force or moment?", "answer": ["moment"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Determinacy and Stability",
+      "paragraphs": [
+        "Not every assembly of bars and pins is a working truss: some collapse, and some carry load in ways statics alone cannot resolve. Counting unknowns against equations predicts both cases. A planar truss with $j$ joints supplies $2j$ joint equations, while its unknowns are the $m$ member forces plus 3 support reactions, giving the determinacy test $m + 3 = 2j$ for a simply supported truss. When the equality holds, the truss is <strong>statically determinate</strong>: every force follows from equilibrium alone, as in every example so far.",
+        "If $m + 3$ exceeds $2j$, the truss is indeterminate: more unknowns than equations, so the extra members share load according to their relative stiffness, and solving requires compatibility of deformations beyond this lesson. If $m + 3$ is less than $2j$, members are missing and the frame is usually a mechanism that collapses under load, though the count alone is not foolproof, because even a truss with enough members can hide a local mechanism, such as an unbraced quadrilateral panel, that folds like a four-bar linkage. Counting is therefore necessary but not sufficient: the arrangement must triangulate every panel.",
+        "A quick test: a Fink roof truss with 7 joints and 11 members gives $m + 3 = 14 = 2j$, determinate, while adding one extra diagonal makes 15 greater than 14, indeterminate to the first degree. Compound trusses built by joining two simple trusses with three non-parallel, non-concurrent links stay determinate, but three links meeting at a single point form an instant center the structure can rotate about, an unstable arrangement called critical form. Always count first, then inspect the geometry: a passing count plus full triangulation means the analysis can proceed."
+      ],
+      "formula": {
+        "heading": "KEY TEST - Determinacy count",
+        "tex": "$$m + r = 2j \\text{ (determinate)};\\quad m + r > 2j \\text{ (indeterminate)};\\quad m + r < 2j \\text{ (mechanism)}$$",
+        "note": "$m$ is the member count, $r$ the reaction components (3 for a pin plus roller), and $j$ the joint count; the count must be confirmed by checking that every panel is triangulated."
+      },
+      "figure": { "caption": "Determinacy counting with m + r = 2j: a fully triangulated truss is stable while an unbraced quadrilateral panel folds as a mechanism." },
+      "example": {
+        "title": "Counting a Pratt bridge truss",
+        "problem": "A Pratt bridge truss has $8$ joints and $13$ members with a pin and a roller support ($3$ reaction components). Is it statically determinate? What happens if one diagonal is removed?",
+        "steps": [
+          "Count equations: $2j = 2(8) = 16$ joint equations.",
+          "Count unknowns: $m + r = 13 + 3 = 16$.",
+          "Since $16 = 16$, the truss is statically determinate, provided every panel is triangulated with no local mechanism.",
+          "Removing one diagonal gives $m + r = 15 < 16$: one equation too many, so the frame becomes a mechanism that collapses under load."
+        ],
+        "result": "Determinate with 13 members; a mechanism with 12."
+      },
+      "checks": [
+        { "question": "A truss has 10 joints and 17 members with 3 reaction components. Compute m + r - 2j.", "answer": 0, "placeholder": "Enter a number" },
+        { "question": "A truss with m + r greater than 2j is called determinate or indeterminate?", "answer": ["indeterminate"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: stable curve versus mechanism",
+        "description": "Change the load and bracing coefficients to compare a stable bounded response curve with a mechanism-like runaway.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Applied load scale", "min": 0, "max": 5, "step": 0.1, "value": 1, "unit": "kN" },
+          { "key": "b", "label": "Bracing stiffness", "min": 0, "max": 5, "step": 0.1, "value": 2, "unit": "kN/m" }
+        ]
+      }
+    },
+    {
+      "title": "Bridge Trusses in Practice",
+      "paragraphs": [
+        "Bridge designers choose truss patterns the way composers choose keys, since each pattern has a structural character. In a <strong>Pratt truss</strong> the diagonals slope toward midspan and carry tension under gravity loads, while the verticals take compression; the <strong>Howe truss</strong> reverses this, putting the long diagonals in compression, which suited timber construction where short compression blocks were easy to fashion. The <strong>Warren truss</strong> uses equilateral triangles with alternating diagonals and no verticals, halving the joint count. Knowing which members pull and which push lets the designer assign slender bars to tension and stocky tubes to compression.",
+        "Real loads move, so members must survive the worst case rather than the typical one. A truck crossing a 40 m span stresses each diagonal twice, once in tension and once in compression, as the vehicle travels from one abutment to the other; influence lines map these reversals so every member is sized for its own maximum. Compression members face a second enemy, buckling: a 6 m chord carrying 500 kN can snap sideways long before the material yields unless lateral bracing shortens its effective length $KL$. That is why bridge cross-frames and portal struts exist.",
+        "The numbers are impressive. The Forth Bridge in Scotland, a cantilever truss completed in 1890, carries rail loads across 521 m spans with members sized by exactly the joint and section methods in this lesson. A modern 60 m Warren highway truss might use 40 kN panel loads, top chords near 900 kN in compression, and bottom chords near 900 kN in tension, with steel areas chosen so working stresses stay near 150 MPa. From Victorian rivets to modern high-strength bolts, the statics has not changed: equilibrium sizes the steel."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Euler buckling load",
+        "tex": "$$P_{cr} = \\frac{\\pi^2 EI}{(KL)^2}$$",
+        "note": "$P_{cr}$ is the critical axial load, $E$ the elastic modulus, $I$ the second moment of area, $L$ the member length, and $K$ the end-condition factor (1.0 for pinned ends)."
+      },
+      "figure": { "caption": "Pratt, Howe, and Warren bridge patterns with tension and compression members marked under gravity loads." },
+      "example": {
+        "title": "Buckling check on a top chord",
+        "problem": "A steel top-chord segment is $6.0\\,\\text{m}$ long between brace points, with $E = 200\\,\\text{GPa}$ and second moment of area $I = 8.0 \\times 10^{-6}\\,\\text{m}^4$. Take $K = 1.0$ (pinned ends). Find the critical buckling load and judge whether it can carry $500\\,\\text{kN}$ in compression.",
+        "steps": [
+          "Euler load: $P_{cr} = \\pi^2 EI/(KL)^2$.",
+          "Substitute: $P_{cr} = (9.8696)(200 \\times 10^9)(8.0 \\times 10^{-6})/(6.0)^2 = 15.79 \\times 10^6/36 = 4.386 \\times 10^5\\,\\text{N}$.",
+          "$P_{cr} = 439\\,\\text{kN}$, which is less than the $500\\,\\text{kN}$ demand, so the unbraced strut would buckle.",
+          "Adding a midspan brace halves the effective length, quadrupling $P_{cr}$ to $1\\,755\\,\\text{kN}$, which safely exceeds the demand."
+        ],
+        "result": "$P_{cr} = 439\\,\\text{kN}$ unbraced (unsafe); $1\\,755\\,\\text{kN}$ with midspan bracing (safe)."
+      },
+      "checks": [
+        { "question": "Halving the effective length of a strut multiplies its Euler buckling load by what factor?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "In a Pratt truss under gravity loads, the diagonals are in tension or compression?", "answer": ["tension"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Design: Sizing Members and Safety",
+      "paragraphs": [
+        "Analysis finds the forces, but design turns forces into steel. The <strong>axial stress</strong> in a member is the force divided by its cross-sectional area, $\\sigma = F/A$, and it must stay below the allowable stress, which is the material yield strength divided by a <strong>factor of safety</strong>. Structural steel with 250 MPa yield strength and a factor of safety of 1.67 allows about 150 MPa in service. Sizing is then division: a bottom chord carrying 900 kN in tension needs 900,000 divided by 150, which is 6,000 square millimeters of steel, perhaps two channels or a compact box section.",
+        "Compression design adds buckling to the check, because a long slender member fails sideways below its squash load. The slenderness ratio $KL/r$, effective length over radius of gyration, decides the failure mode: stocky members below about 40 crush at yield, while slender ones above 100 buckle elastically at the Euler load from Chapter 7. Between those limits, column curves blend the two failures, and design codes prescribe the exact curve to use. Selecting a section therefore iterates: guess a size, compute $KL/r$, check the allowable load, and resize until demand and capacity match.",
+        "Serviceability closes the loop: the bridge must not only stand but feel solid. A 60 m span deflecting more than span over 360, about 167 mm, alarms drivers even when stresses are safe, so designers estimate joint deflections by virtual work or software and stiffen the chords until the profile flattens. Connections get the same care, with gusset plates and bolt groups checked for shear, bearing, and block shear. When every member, joint, and deflection passes, the truss graduates from analysis exercise to a structure the public can trust."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Axial stress and allowable",
+        "tex": "$$\\sigma = \\frac{F}{A} \\le \\sigma_{allow} = \\frac{\\sigma_y}{FS}$$",
+        "note": "$\\sigma$ is axial stress, $F$ the member force, $A$ the cross-sectional area, $\\sigma_y$ the yield strength, and $FS$ the factor of safety."
+      },
+      "figure": { "caption": "Member sizing at a glance: working stress 145 MPa below the 150 MPa allowable, and the Euler buckling check for compression members." },
+      "example": {
+        "title": "Sizing a bottom chord in tension",
+        "problem": "Size a steel bottom-chord member carrying $900\\,\\text{kN}$ in tension. The steel yields at $250\\,\\text{MPa}$ and the design uses a factor of safety of $1.67$.",
+        "steps": [
+          "Allowable stress: $\\sigma_{allow} = 250/1.67 = 149.7\\,\\text{MPa}$, use $150\\,\\text{MPa}$.",
+          "Required area: $A = F/\\sigma = 900\\,000\\,\\text{N} / 150\\,\\text{N/mm}^2 = 6\\,000\\,\\text{mm}^2$.",
+          "Select a box section providing $6\\,200\\,\\text{mm}^2$, slightly above the minimum.",
+          "Verify: $\\sigma = 900\\,000/6\\,200 = 145\\,\\text{MPa} < 150\\,\\text{MPa}$, so the section is adequate."
+        ],
+        "result": "Use $6\\,200\\,\\text{mm}^2$ of steel; working stress $145\\,\\text{MPa}$."
+      },
+      "checks": [
+        { "question": "A 500 kN tension member with allowable stress 150 MPa needs what cross-sectional area in mm2?", "answer": 3333.3, "placeholder": "Enter a number" },
+        { "question": "Axial stress equals force divided by area or by length?", "answer": ["area"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "energy",
+        "title": "Mini Experiment: stiffness versus deflection",
+        "description": "Increase the service load or soften the truss stiffness to see serviceability deflection grow toward its limit.",
+        "config": { "mode": "spring" },
+        "sliders": [
+          { "key": "mass", "label": "Service load mass", "min": 100, "max": 5000, "step": 100, "value": 2000, "unit": "kg" },
+          { "key": "springK", "label": "Truss stiffness", "min": 50, "max": 2000, "step": 10, "value": 500, "unit": "kN/m" }
+        ]
+      }
+    }
+  ]
+}

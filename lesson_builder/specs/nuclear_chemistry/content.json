@@ -1,0 +1,304 @@
+{
+  "slug": "nuclear_chemistry",
+  "title": "Nuclear Chemistry and Decay",
+  "subtitle": "Balance nuclear equations, compute half-lives and binding energies, and see how fission, fusion, and radiocarbon dating reveal the power hidden in the atomic nucleus.",
+  "heroLead": "The Power of",
+  "overview": "The nucleus stores a million times more energy per atom than chemistry. This lesson teaches nuclide notation, decay modes, half-life mathematics, binding energy, fission, fusion, radiometric dating, and radiation dose, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "graph",
+    "title": "Decay Lab: Watching Nuclei Vanish Exponentially",
+    "description": "Change the starting population and decay constant, then move the time marker to read survivors and decay rate off the curve.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Initial nuclei (N0)", "min": 100, "max": 2000, "step": 100, "value": 1000, "unit": "nuclei" },
+      { "key": "b", "label": "Decay constant (-k)", "min": -1, "max": -0.05, "step": 0.05, "value": -0.3, "unit": "1/s" },
+      { "key": "x0", "label": "Elapsed time (t)", "min": 0, "max": 10, "step": 0.5, "value": 2, "unit": "s" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Nucleus: Isotopes and Nuclide Notation",
+      "paragraphs": [
+        "Every atom is identified by two integers: the <strong>atomic number</strong> $Z$, which counts protons and fixes the element, and the <strong>mass number</strong> $A$, which counts protons plus neutrons. A specific nuclear species, called a <strong>nuclide</strong>, is written $^{A}_{Z}X$, where $X$ is the element symbol. Carbon-14 is $^{14}_{6}C$, so it carries 6 protons and $14 - 6 = 8$ neutrons.",
+        "Atoms with the same $Z$ but different neutron counts are <strong>isotopes</strong> of one element. Hydrogen has three famous isotopes: protium with no neutron, deuterium with one, and radioactive tritium with two. Light stable nuclei carry roughly equal protons and neutrons, but heavy stable nuclei need extra neutrons, up to about 1.5 per proton, because neutrons supply attraction without adding Coulomb repulsion.",
+        "Nuclear chemistry differs from ordinary chemistry in energy scale and in what changes. Chemical reactions rearrange electrons and release a few electron-volts per atom, while nuclear reactions rearrange the nucleus itself and release millions of electron-volts per event. That million-fold gap is why grams of uranium can power cities, and why nuclear equations must balance nucleons and charge rather than atoms and molecules."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Nuclide notation and nucleon count",
+        "tex": "$$^{A}_{Z}X,\\qquad A = Z + N$$",
+        "note": "$A$ is the mass number (total nucleons), $Z$ is the atomic number (protons, fixing the element $X$), and $N = A - Z$ is the neutron number."
+      },
+      "figure": { "caption": "Three hydrogen isotopes as proton-neutron clusters: protium (Z=1, N=0), deuterium (Z=1, N=1), and tritium (Z=1, N=2), with the nuclide notation A = Z + N." },
+      "example": {
+        "title": "Reading a nuclide symbol",
+        "problem": "The uranium isotope $^{238}_{92}U$ fuels most reactors. How many protons, neutrons, and electrons does a neutral atom of it contain?",
+        "steps": [
+          "The lower index is $Z = 92$, so the nucleus holds 92 protons, and a neutral atom holds 92 electrons.",
+          "The upper index is $A = 238$ total nucleons.",
+          "Neutrons: $N = A - Z = 238 - 92 = 146$."
+        ],
+        "result": "$92$ protons, $146$ neutrons, and $92$ electrons."
+      },
+      "checks": [
+        { "question": "A neutral atom of $^{23}_{11}Na$ contains how many neutrons?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "Atoms of one element with different neutron numbers are called what?", "answer": ["isotopes", "isotope"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Modes of Radioactive Decay",
+      "paragraphs": [
+        "An <strong>alpha particle</strong> is a helium nucleus, $^{4}_{2}He$, ejected when a heavy nucleus sheds excess size. Emission lowers the mass number by 4 and the atomic number by 2, so $^{238}_{92}U$ becomes $^{234}_{90}Th$. Alpha particles are massive and doubly charged, so they ionize intensely but stop within a sheet of paper or a few centimeters of air.",
+        "<strong>Beta-minus decay</strong> converts a neutron into a proton, emitting an electron and an antineutrino, so $Z$ rises by 1 while $A$ is unchanged: $^{14}_{6}C$ becomes $^{14}_{7}N$. Proton-rich nuclei instead undergo <strong>beta-plus decay</strong> or electron capture, turning a proton into a neutron and lowering $Z$ by 1. A third mode, <strong>gamma emission</strong>, releases a high-energy photon from an excited nucleus with no change in $A$ or $Z$.",
+        "Every nuclear equation obeys two conservation rules: the mass numbers $A$ balance and the atomic numbers $Z$ balance. An electron in beta decay is written $^{0}_{-1}e$, a positron $^{0}_{+1}e$, and a gamma ray $^{0}_{0}\\gamma$, so both tallies work out. Checking these two sums is the fastest way to identify an unknown particle or daughter nucleus in any decay series."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Decay modes and conservation laws",
+        "tex": "$$\\sum A_{before} = \\sum A_{after},\\qquad \\sum Z_{before} = \\sum Z_{after}$$",
+        "note": "In alpha decay $A$ falls by 4 and $Z$ by 2; in beta-minus $A$ is unchanged and $Z$ rises by 1; in beta-plus or electron capture $Z$ falls by 1; gamma emission changes neither."
+      },
+      "figure": { "caption": "Decay modes from a parent nucleus: alpha emission (A-4, Z-2), beta-minus (Z+1, A unchanged), and gamma (no change), with balanced examples." },
+      "example": {
+        "title": "Balancing a beta decay",
+        "problem": "$^{234}_{90}Th$ undergoes beta-minus decay. Identify the daughter nuclide and write the full nuclear equation.",
+        "steps": [
+          "Beta-minus keeps $A = 234$ and raises $Z$ from 90 to 91.",
+          "$Z = 91$ is protactinium, $Pa$.",
+          "Full equation: $^{234}_{90}Th \\to ^{234}_{91}Pa + ^{0}_{-1}e$ (antineutrino omitted)."
+        ],
+        "result": "The daughter is $^{234}_{91}Pa$ plus an emitted electron."
+      },
+      "checks": [
+        { "question": "$^{218}_{84}Po$ emits one alpha particle. What is the mass number of the daughter nucleus?", "answer": 214, "placeholder": "Enter a number" },
+        { "question": "Which particle is emitted from the nucleus in beta-minus decay?", "answer": ["electron", "beta", "beta particle"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: alpha tunneling through the barrier",
+        "description": "Raise or widen the Coulomb barrier and watch the transmitted alpha wave shrink exponentially.",
+        "config": { "mode": "tunnel" },
+        "sliders": [
+          { "key": "barrierHeight", "label": "Barrier height (V)", "min": 1, "max": 20, "step": 0.5, "value": 8, "unit": "eV" },
+          { "key": "wellWidth", "label": "Barrier width (a)", "min": 0.5, "max": 4, "step": 0.1, "value": 1.5, "unit": "nm" }
+        ]
+      }
+    },
+    {
+      "title": "Half-Life and the Decay Law",
+      "paragraphs": [
+        "Radioactive decay is a first-order random process: each nucleus has a fixed probability per unit time of decaying, set by the <strong>decay constant</strong> $\\lambda$. The surviving population falls exponentially, $N(t) = N_0 e^{-\\lambda t}$, and the measured <strong>activity</strong> $A = \\lambda N$ falls on the same curve. Individual decays are unpredictable, but with trillions of atoms the aggregate follows the curve almost perfectly.",
+        "The <strong>half-life</strong> $t_{1/2} = \\ln 2 / \\lambda$ is the time for half of any sample to decay, and after $n$ half-lives the fraction left is $(1/2)^n$. Half-lives span an enormous range, from fractions of a second for polonium-214 to 4.5 billion years for uranium-238. The related <strong>mean lifetime</strong> $\\tau = 1/\\lambda$ is the average survival time of one nucleus, about 1.44 half-lives.",
+        "Because the curve never reaches zero, chemists track decay through activity in <strong>becquerels</strong> (decays per second) or the older <strong>curie</strong> unit. A sample is usually considered spent after about ten half-lives, when less than 0.1 percent remains. The same mathematics governs radiometric dating, medical tracer dosing, and nuclear waste storage, which is why fluency with the exponential law pays off across the whole lesson."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Exponential decay law and half-life",
+        "tex": "$$N(t) = N_0 e^{-\\lambda t},\\qquad t_{1/2} = \\frac{\\ln 2}{\\lambda},\\qquad A = \\lambda N$$",
+        "note": "$N$ is undecayed nuclei at time $t$, $N_0$ the starting count, $\\lambda$ the decay constant, $t_{1/2}$ the half-life, and $A$ the activity in decays per second."
+      },
+      "figure": { "caption": "Exponential decay curve of surviving fraction versus time in half-lives, with dashed markers at 1/2, 1/4, 1/8, and 1/16." },
+      "example": {
+        "title": "Iodine-131 decay in a hospital",
+        "problem": "A hospital receives $40.0\\,\\text{mg}$ of $^{131}I$ with $t_{1/2} = 8.02\\,\\text{days}$. What mass remains after $24.06\\,\\text{days}$?",
+        "steps": [
+          "Elapsed half-lives: $n = 24.06 / 8.02 = 3.00$.",
+          "Fraction left: $(1/2)^3 = 1/8 = 0.125$.",
+          "Mass left: $40.0 \\times 0.125 = 5.00\\,\\text{mg}$.",
+          "Check: $\\lambda = \\ln 2 / 8.02 = 0.0864\\,\\text{day}^{-1}$, and $40.0 e^{-0.0864 \\times 24.06} = 5.00\\,\\text{mg}$."
+        ],
+        "result": "$5.00\\,\\text{mg}$ remains after three half-lives."
+      },
+      "checks": [
+        { "question": "A sample passes through 4 half-lives. What fraction of the original nuclei remains? Enter a decimal.", "answer": 0.0625, "placeholder": "Enter a number" },
+        { "question": "Activity is measured in decays per second. What is the SI unit name?", "answer": ["becquerel", "becquerels", "bq"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Binding Energy and Mass Defect",
+      "paragraphs": [
+        "A nucleus always weighs less than its separated protons and neutrons. The missing mass, called the <strong>mass defect</strong> $\\Delta m$, was converted into the energy that binds the nucleus, following $E = \\Delta m c^2$. Nuclear masses are measured in <strong>atomic mass units</strong>, where $1\\,\\text{u} = 931.5\\,\\text{MeV}/c^2$, so multiplying a defect in $u$ by 931.5 gives the <strong>binding energy</strong> in MeV directly.",
+        "Dividing by the nucleon count gives the <strong>binding energy per nucleon</strong>, the fairest measure of nuclear stability. The curve climbs steeply from hydrogen, peaks near iron-56 at about $8.8\\,\\text{MeV}$ per nucleon, then declines gently toward uranium at about $7.6\\,\\text{MeV}$. Nucleons in the middle of the table are the most tightly bound, which is why energy is released both when light nuclei fuse upward and when heavy nuclei split downward toward iron.",
+        "The energy released by any nuclear reaction is its <strong>Q-value</strong>: the mass of the reactants minus the mass of the products, times $c^2$. A positive $Q$ means the products are more tightly bound and the excess escapes as kinetic energy and gamma rays. Chemists use measured atomic masses, including the orbital electrons, and the electron masses cancel whenever the total $Z$ is balanced on both sides."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Mass defect and binding energy",
+        "tex": "$$BE = (Zm_p + Nm_n - m_{nucleus})c^2,\\qquad 1\\,\\text{u} = 931.5\\,\\text{MeV}/c^2$$",
+        "note": "$BE$ is binding energy, $m_p$ and $m_n$ the proton and neutron masses, $m_{nucleus}$ the measured nuclear mass, and the 931.5 factor converts a mass defect in $u$ to energy in MeV."
+      },
+      "figure": { "caption": "Binding energy per nucleon versus mass number, rising to an 8.8 MeV peak at iron-56, with fusion and fission arrows pointing toward it." },
+      "example": {
+        "title": "Binding energy of helium-4",
+        "problem": "Given $m_H = 1.00783\\,\\text{u}$, $m_n = 1.00866\\,\\text{u}$, and $m(^{4}He) = 4.00260\\,\\text{u}$, find the total binding energy and the binding energy per nucleon.",
+        "steps": [
+          "Separate parts: $2(1.00783) + 2(1.00866) = 4.03298\\,\\text{u}$.",
+          "Mass defect: $\\Delta m = 4.03298 - 4.00260 = 0.03038\\,\\text{u}$.",
+          "Binding energy: $BE = 0.03038 \\times 931.5 = 28.3\\,\\text{MeV}$.",
+          "Per nucleon: $28.3 / 4 = 7.08\\,\\text{MeV}$ per nucleon."
+        ],
+        "result": "$BE = 28.3\\,\\text{MeV}$, about $7.08\\,\\text{MeV}$ per nucleon."
+      },
+      "checks": [
+        { "question": "A nucleus with mass number 7 has total binding energy 56 MeV. What is its binding energy per nucleon in MeV?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "Which element sits near the peak of binding energy per nucleon?", "answer": ["iron", "fe", "iron-56"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: mass parabola at fixed A",
+        "description": "Change the curvature and tilt to see which proton number minimizes the mass for one isobar family.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Curvature (a)", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "MeV" },
+          { "key": "b", "label": "Tilt (b)", "min": -5, "max": 5, "step": 0.5, "value": 0, "unit": "MeV" }
+        ]
+      }
+    },
+    {
+      "title": "Fission: Splitting Heavy Nuclei",
+      "paragraphs": [
+        "In nuclear <strong>fission</strong>, a heavy nucleus such as uranium-235 absorbs a neutron and splits into two lighter fragments plus two or three fresh neutrons, releasing about $200\\,\\text{MeV}$ per event. The energy appears mostly as kinetic energy of the fragments, because the products sit higher on the binding-energy curve than the parent. A classic split is $^{235}U + n \\to ^{141}Ba + ^{92}Kr + 3n$.",
+        "The extra neutrons can trigger further fissions, creating a <strong>chain reaction</strong> characterized by the multiplication factor $k$: the average number of new fissions per fission. A reactor holds $k = 1$ with control rods and moderators, while a weapon lets $k$ run far above 1. Below a <strong>critical mass</strong>, too many neutrons escape through the surface for the chain to sustain itself.",
+        "Reactors convert fragment kinetic energy into heat, then steam, then electricity, with water serving as both coolant and <strong>moderator</strong> that slows neutrons to the thermal speeds fission favors. Spent fuel contains long-lived actinides and fission fragments that must be isolated for thousands of years. Reprocessing and breeder designs can extract far more energy from the same uranium by converting fertile $^{238}U$ into fissile $^{239}Pu$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Representative uranium-235 fission",
+        "tex": "$$^{235}_{92}U + ^{1}_{0}n \\to ^{141}_{56}Ba + ^{92}_{36}Kr + 3\\,^{1}_{0}n + 200\\,\\text{MeV}$$",
+        "note": "Mass numbers balance ($236 = 141 + 92 + 3$) and atomic numbers balance ($92 = 56 + 36$), with about $200\\,\\text{MeV}$ released per fission, mostly as fragment kinetic energy."
+      },
+      "figure": { "caption": "Uranium-235 absorbing a neutron and splitting into barium-141, krypton-92, and three neutrons, releasing about 200 MeV." },
+      "example": {
+        "title": "Energy from one gram of uranium-235",
+        "problem": "Estimate the energy released by fissioning $1.00\\,\\text{g}$ of pure $^{235}U$, given $200\\,\\text{MeV}$ per fission.",
+        "steps": [
+          "Moles: $1.00 / 235 = 0.004255\\,\\text{mol}$.",
+          "Nuclei: $0.004255 \\times 6.022\\times10^{23} = 2.56\\times10^{21}$.",
+          "Energy: $2.56\\times10^{21} \\times 200 = 5.12\\times10^{23}\\,\\text{MeV}$.",
+          "Convert with $1\\,\\text{MeV} = 1.602\\times10^{-13}\\,\\text{J}$: $E = 8.20\\times10^{10}\\,\\text{J}$ (about $22.8\\,\\text{MWh}$)."
+        ],
+        "result": "$8.2\\times10^{10}\\,\\text{J}$ from one gram, roughly a day of electricity for 750 US homes."
+      },
+      "checks": [
+        { "question": "A reactor fissions 1.0e20 nuclei per second at 200 MeV each. What is the thermal power in MW? (1 MeV = 1.602e-13 J)", "answer": 3200, "placeholder": "Enter a number" },
+        { "question": "The material that slows neutrons in a reactor is called the what?", "answer": ["moderator"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Fusion: Powering the Sun",
+      "paragraphs": [
+        "In nuclear <strong>fusion</strong>, light nuclei merge into a heavier one, climbing the binding-energy curve and releasing the difference. The Sun runs mainly on the <strong>proton-proton chain</strong>, which fuses four protons into helium-4, two positrons, and $26.7\\,\\text{MeV}$ of energy. Because the fuel is hydrogen, the most abundant element, fusion powers every star in the sky.",
+        "Fusion must overcome the <strong>Coulomb barrier</strong>: both nuclei are positively charged and repel fiercely until the short-range strong force can grab hold. Stellar cores reach 15 million kelvin, and even there most fusions succeed only through quantum tunneling. Reactor designs like tokamaks heat deuterium-tritium plasma past 100 million kelvin and confine it with magnetic fields, chasing the <strong>Lawson criterion</strong> where fusion power exceeds heating power.",
+        "Per unit mass, fusion beats fission: the D-T reaction yields about $17.6\\,\\text{MeV}$ from only 5 nucleons, roughly four times the energy per kilogram of uranium fission. Fusion fuel is abundant in seawater, and the reaction produces no actinides and cannot run away, since any cooling quenches it. The engineering challenge is entirely about confinement: holding a star-hot plasma steady long enough for the energy ledger to turn positive."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Net proton-proton chain",
+        "tex": "$$4\\,^{1}_{1}p \\to ^{4}_{2}He + 2\\,^{0}_{+1}e + 26.7\\,\\text{MeV}\\quad (\\text{net pp chain})$$",
+        "note": "Four protons become helium-4 plus two positrons (which annihilate with electrons), releasing $26.7\\,\\text{MeV}$ shared between gamma rays, positrons, and neutrinos."
+      },
+      "figure": { "caption": "The proton-proton chain fusing four protons into helium-4 plus two positrons, with the 26.7 MeV energy release and Coulomb barrier." },
+      "example": {
+        "title": "Mass lost by the Sun",
+        "problem": "The Sun radiates $3.85\\times10^{26}\\,\\text{W}$. At $26.7\\,\\text{MeV}$ per helium-4 formed, how many kilograms of mass does it lose each second?",
+        "steps": [
+          "Energy per second: $E = 3.85\\times10^{26}\\,\\text{J}$.",
+          "Mass rate: $m = E/c^2 = 3.85\\times10^{26} / (3.00\\times10^{8})^2$.",
+          "$m = 3.85\\times10^{26} / 9.00\\times10^{16} = 4.28\\times10^{9}\\,\\text{kg/s}$.",
+          "That is about $9.0\\times10^{37}$ helium nuclei formed per second."
+        ],
+        "result": "About $4.3\\times10^{9}\\,\\text{kg}$ per second, over 4 million tonnes."
+      },
+      "checks": [
+        { "question": "The Sun fuses 6.0e11 kg of hydrogen per second but loses only 4.3e9 kg of mass. What fraction becomes energy? Enter a decimal.", "answer": 0.007, "placeholder": "Enter a number" },
+        { "question": "What barrier of electric repulsion must fusing nuclei overcome to touch?", "answer": ["coulomb", "coulomb barrier", "coulomb repulsion", "electrostatic"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: fusion burn-up versus temperature",
+        "description": "Raise the plasma temperature and reaction constant to see first-order fuel burn-up accelerate.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "temperature", "label": "Plasma temperature", "min": 10, "max": 100, "step": 5, "value": 60, "unit": "MK" },
+          { "key": "rate", "label": "Reaction constant", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "1/s" }
+        ]
+      }
+    },
+    {
+      "title": "Radiocarbon and Radiometric Dating",
+      "paragraphs": [
+        "Cosmic rays constantly convert atmospheric nitrogen-14 into carbon-14, which oxidizes to $CO_2$ and enters every living thing. While an organism lives, its $^{14}C/^{12}C$ ratio matches the atmosphere, about one part per trillion. At death the exchange stops and the $^{14}C$ decays with a half-life of $5730\\,\\text{years}$, so the surviving ratio is a clock that started at death.",
+        "The age follows directly from the decay law: $t = (t_{1/2}/\\ln 2)\\ln(N_0/N)$. A sample with half the modern ratio is one half-life old, with a quarter two half-lives, and so on. Calibration against tree rings corrects for past changes in atmospheric $^{14}C$, and the method reaches back about 50,000 years, roughly nine half-lives, before too few atoms remain to count reliably.",
+        "Older rocks need slower clocks: potassium-40 (1.25 billion years) dates volcanic layers, and the uranium-238 to lead-206 chain (4.47 billion years) dates the oldest minerals and meteorites. Geologists cross-check several isotope pairs in one rock, called <strong>concordia dating</strong>, so contamination or leakage shows up as disagreement. Together these clocks pin the age of the Earth at $4.54\\,\\text{billion years}$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Radiometric age from surviving fraction",
+        "tex": "$$t = \\frac{t_{1/2}}{\\ln 2}\\,\\ln\\frac{N_0}{N}$$",
+        "note": "$t$ is the sample age, $t_{1/2}$ the half-life, $N_0$ the starting count (modern reference level), and $N$ the count measured today."
+      },
+      "figure": { "caption": "The radiocarbon cycle and clock: atmospheric production, living exchange, and post-mortem decay with 5730-year half-life markers." },
+      "example": {
+        "title": "Dating a wooden beam",
+        "problem": "Charcoal from a cave beam shows $0.60$ times the modern $^{14}C$ activity. With $t_{1/2} = 5730\\,\\text{yr}$, estimate its age.",
+        "steps": [
+          "Ratio: $N/N_0 = 0.60$, so $N_0/N = 1/0.60 = 1.667$.",
+          "$\\ln(1.667) = 0.511$.",
+          "$t_{1/2}/\\ln 2 = 5730/0.6931 = 8267\\,\\text{yr}$.",
+          "$t = 8267 \\times 0.511 = 4225\\,\\text{yr}$, about 4200 years."
+        ],
+        "result": "About $4.2\\times10^{3}\\,\\text{years}$ old."
+      },
+      "checks": [
+        { "question": "A bone shows one-quarter the modern carbon-14 ratio. How old is it in years? (Half-life 5730 yr)", "answer": 11460, "placeholder": "Enter a number" },
+        { "question": "Carbon-14 is produced in the atmosphere from which element?", "answer": ["nitrogen"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Radiation Detection, Dose, and Applications",
+      "paragraphs": [
+        "Detectors turn invisible radiation into countable signals. A <strong>Geiger-Muller tube</strong> avalanches one ion pair into a click for each particle, a <strong>scintillator</strong> flashes light proportional to deposited energy, and semiconductor detectors resolve gamma-ray energies finely enough to fingerprint isotopes. Photographic film and thermoluminescent badges integrate dose passively for workers over weeks or months.",
+        "Dose quantities separate physics from biology: the <strong>gray</strong> (Gy) measures absorbed energy per kilogram, while the <strong>sievert</strong> (Sv) weights it by damage effectiveness, with alpha counting twenty times gamma per gray. Average background is about $2.4\\,\\text{mSv}$ per year, a chest CT adds roughly $7\\,\\text{mSv}$, and acute doses above several sieverts are lethal. Time, distance, and shielding are the three levers that reduce every exposure.",
+        "The same physics heals and powers: cobalt-60 gamma sources sterilize equipment, technetium-99m traces blood flow and bones in 30 million scans yearly, and iodine-131 ablates thyroid disease. Reactors supply about 10 percent of world electricity with almost no carbon emissions. Understanding decay modes, half-lives, and dose lets society weigh these benefits against waste and accident risks quantitatively rather than by fear."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Equivalent dose from absorbed dose",
+        "tex": "$$H = Q \\times D,\\qquad 1\\,\\text{Sv} = 1\\,\\text{J/kg (weighted)}$$",
+        "note": "$D$ is absorbed dose in grays ($\\text{J/kg}$), $Q$ the quality factor (1 for gamma and beta, 20 for alpha), and $H$ the equivalent dose in sieverts measuring biological harm."
+      },
+      "figure": { "caption": "Alpha, beta, and gamma penetration through paper, aluminum, and lead, beside a logarithmic dose scale from background to lethal." },
+      "example": {
+        "title": "Comparing a mixed exposure",
+        "problem": "A worker badge records $0.40\\,\\text{mGy}$ of gamma ($Q = 1$) plus $0.05\\,\\text{mGy}$ of alpha ($Q = 20$). Find the total equivalent dose in mSv and compare with average annual background.",
+        "steps": [
+          "Gamma: $H = 1 \\times 0.40 = 0.40\\,\\text{mSv}$.",
+          "Alpha: $H = 20 \\times 0.05 = 1.00\\,\\text{mSv}$.",
+          "Total: $0.40 + 1.00 = 1.40\\,\\text{mSv}$.",
+          "Background is $2.4\\,\\text{mSv/yr}$, so this is about 58 percent of one year of background."
+        ],
+        "result": "$1.40\\,\\text{mSv}$, just over half the average annual background."
+      },
+      "checks": [
+        { "question": "A 3.0 mGy gamma dose (Q = 1) equals how many mSv of equivalent dose?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Which detector clicks once per detected particle?", "answer": ["geiger", "geiger counter", "geiger-muller", "gm tube"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "timeline",
+        "title": "Mini Experiment: a century of nuclear history",
+        "description": "Scrub the cursor across 130 years from Becquerel to fusion ignition.",
+        "config": {
+          "mode": "scrub",
+          "events": [
+            { "y": 1896, "label": "Becquerel discovers radioactivity" },
+            { "y": 1898, "label": "Curie isolates polonium and radium" },
+            { "y": 1911, "label": "Rutherford finds the nucleus" },
+            { "y": 1932, "label": "Chadwick discovers the neutron" },
+            { "y": 1938, "label": "Hahn and Strassmann split uranium" },
+            { "y": 1942, "label": "Fermi pile goes critical" },
+            { "y": 1945, "label": "Trinity test" },
+            { "y": 1957, "label": "First commercial nuclear power" },
+            { "y": 1986, "label": "Chernobyl accident" },
+            { "y": 2022, "label": "NIF reaches fusion ignition" }
+          ]
+        },
+        "sliders": [
+          { "key": "year", "label": "Cursor year", "min": 1890, "max": 2030, "step": 1, "value": 1945, "unit": "" },
+          { "key": "span", "label": "Window span", "min": 10, "max": 200, "step": 5, "value": 130, "unit": "yr" }
+        ]
+      }
+    }
+  ]
+}

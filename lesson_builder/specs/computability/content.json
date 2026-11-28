@@ -1,0 +1,289 @@
+{
+  "slug": "computability",
+  "title": "Computability & Its Limits",
+  "subtitle": "Discover exactly what computers can and cannot do, from Turing machines and the halting problem to P versus NP and the art of living with hard limits.",
+  "heroLead": "The Limits of",
+  "overview": "Some problems no computer can ever solve, and others can be solved only in principle. This lesson builds Turing machines, proves the halting problem undecidable, spreads impossibility through reductions and Rice's theorem, and maps feasible computation through P, NP, and NP-completeness, ending with the practical arts of approximation and heuristics.",
+  "sim": {
+    "type": "graph",
+    "title": "Growth Lab: Polynomial versus Exponential",
+    "description": "Change the base, coefficient, and input size to see why exponential search explodes while polynomial work stays tame.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Base a", "min": 1, "max": 3, "step": 0.1, "value": 2, "unit": "" },
+      { "key": "b", "label": "Coefficient b", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "x0", "label": "Input size n", "min": 1, "max": 30, "step": 1, "value": 10, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Effective Procedures and the Idea of Computing",
+      "paragraphs": [
+        "An <strong>effective procedure</strong> is a finite list of unambiguous instructions that a clerk with unlimited paper and patience could follow to completion without inventing anything. Each step must be mechanical: add two digits, compare two symbols, or move to the next line when a condition holds. Euclid's algorithm for the greatest common divisor, known for over two thousand years, is a perfect example. Computability theory asks a sharp question about such procedures: which problems admit one at all, and which are forever beyond mechanization?",
+        "In 1928 the mathematician David Hilbert posed the <strong>Entscheidungsproblem</strong>, asking for a single procedure that could decide the truth of any mathematical statement. Such a dream required a precise definition of procedure itself, because a vague notion cannot support a proof of impossibility. Logicians including Alonzo Church, Kurt Godel, and Alan Turing each proposed formal models of computation in the 1930s. Remarkably, every serious proposal turned out to capture exactly the same class of functions, suggesting the definition reflects something objective about reasoning.",
+        "The <strong>Church-Turing thesis</strong> asserts that all these models capture exactly the intuitive notion of an effective procedure, so anything computable at all is computable by the simplest model, the Turing machine. This lesson follows that claim from its mechanics to its consequences. You will operate a Turing machine, meet a universal machine that simulates all others, and watch a diagonal argument prove that some problems admit no solution whatsoever. Finally you will see how the same ideas classify feasible problems through $P$ versus $NP$."
+      ],
+      "formula": {
+        "heading": "KEY THESIS - Church-Turing",
+        "tex": "$$\\text{effectively computable} \\iff \\text{Turing-computable}$$",
+        "note": "Every function computable by any finite mechanical procedure can be computed by some Turing machine, and vice versa."
+      },
+      "figure": { "caption": "Flowchart of Euclid's algorithm on inputs 1071 and 462: repeated remainder steps loop until b equals 0, then output a equals 21." },
+      "example": {
+        "title": "Euclid's algorithm on 1071 and 462",
+        "problem": "Use Euclid's algorithm to compute $\\gcd(1071, 462)$, showing each division step.",
+        "steps": [
+          "$1071 = 2 \\times 462 + 147$, so replace $(1071, 462)$ with $(462, 147)$.",
+          "$462 = 3 \\times 147 + 21$, so replace $(462, 147)$ with $(147, 21)$.",
+          "$147 = 7 \\times 21 + 0$, so the remainder reaches $0$ and the last divisor is the answer."
+        ],
+        "result": "$\\gcd(1071, 462) = 21$."
+      },
+      "checks": [
+        { "question": "Euclid's algorithm gives $48 = 2 \\times 18 + 12$, $18 = 1 \\times 12 + 6$, $12 = 2 \\times 6 + 0$. What is $\\gcd(48, 18)$?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "What 1936 thesis identifies effective procedures with Turing machines?", "answer": ["church-turing thesis", "church-turing", "church turing thesis"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Turing Machines: The Simplest Universal Computer",
+      "paragraphs": [
+        "A <strong>Turing machine</strong> has three parts: an infinite tape divided into cells that each hold one symbol, a head that reads and writes one cell at a time, and a finite control that can sit in one of finitely many states. The tape starts with the input written on finitely many cells and blanks everywhere else. Computation proceeds in discrete steps: the head reads the current symbol, the control consults its rule table, and then it writes a symbol, changes state, and moves one cell left or right.",
+        "The entire behavior of a machine is captured by its <strong>transition function</strong> $\\delta$, a finite table with one entry for every combination of state and symbol. The entry $\\delta(q, a) = (q', b, D)$ says that in state $q$ reading symbol $a$, the machine writes $b$, enters state $q'$, and moves in direction $D$, either $L$ or $R$. One state is the start state and at least one state is a halting state with no outgoing entries. When the machine enters a halting state, the computation ends and whatever sits on the tape is the output.",
+        "A <strong>configuration</strong> is a complete snapshot of a computation: the tape contents, the head position, and the current state. Because the rules are deterministic, each configuration has exactly one successor, so a run is a chain of snapshots that either reaches a halting state or continues forever. Despite this simplicity, Turing machines can add, multiply, sort, and simulate any modern programming language, needing only more states, symbols, and steps. The coming chapters show that this humble device already reaches the absolute ceiling of computation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Turing machine transition",
+        "tex": "$$\\delta(q, a) = (q', b, D), \\qquad D \\in \\{L, R\\}$$",
+        "note": "$q$ is the current state, $a$ the symbol read, $q'$ the next state, $b$ the symbol written, and $D$ the head move left or right; a missing entry means halt."
+      },
+      "figure": { "caption": "A Turing machine with an eight-cell tape holding 1 0 1 1 0, the read-write head over the third cell, and the finite control in state q0 applying its rule table." },
+      "example": {
+        "title": "Tracing a two-rule machine",
+        "problem": "A machine has rules $\\delta(q_0, 0) = (q_H, 1, R)$ and $\\delta(q_0, 1) = (q_0, 1, R)$. Starting in $q_0$ on the leftmost cell of tape $101$, trace the run.",
+        "steps": [
+          "Step 1: in $q_0$ reading $1$, write $1$, stay in $q_0$, and move right.",
+          "Step 2: in $q_0$ reading $0$, write $1$, move right, and enter $q_H$; the tape is now $111$.",
+          "State $q_H$ has no outgoing entries, so the machine halts with the head on the third cell."
+        ],
+        "result": "Halts after $2$ transitions with tape $111$."
+      },
+      "checks": [
+        { "question": "A machine has $5$ states and a $3$-symbol alphabet. How many entries can its transition table hold?", "answer": 15, "placeholder": "Enter a number" },
+        { "question": "What is the read-write component that moves along the tape called?", "answer": ["head", "tape head", "read-write head", "read/write head"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: finite control as logic",
+        "description": "Vary the input width and animation speed to see how a finite-state control reacts step by step.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "n", "label": "Input bits", "min": 2, "max": 16, "step": 1, "value": 4, "unit": "bits" },
+          { "key": "speed", "label": "Step speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Universal Machines and the Church-Turing Thesis",
+      "paragraphs": [
+        "A <strong>universal Turing machine</strong> $U$ takes two inputs: the coded description $\\langle M \\rangle$ of some machine $M$ and an input word $w$. It then step-by-step imitates whatever $M$ would do on $w$, accepting, rejecting, or looping exactly as $M$ does. In effect $U$ is a programmable computer, and $\\langle M \\rangle$ is the software it runs. Turing described this architecture in 1936, nearly a decade before the first stored-program electronic computers were built.",
+        "Universality explains why wildly different models of computation all reach the same frontier. Lambda calculus, recursive functions, register machines, Python programs, and Turing machines can each simulate all the others, because each can implement a universal machine for the rest. A Python interpreter is literally a universal machine whose programs are Python source files. This mutual simulation is the evidence behind the Church-Turing thesis: change the hardware or the language, and the set of computable functions does not change at all.",
+        "Every program is a finite string over a finite alphabet, so the set of all programs is <strong>countably infinite</strong>: they can be listed $P_1, P_2, P_3, \\ldots$ in order of increasing length. This listability is a superpower for proofs, because it lets us reason about every program at once by diagonal arguments. It also reveals a gap: there are uncountably many mathematical functions but only countably many programs, so most functions are uncomputable. The next chapter exhibits one famous resident of that vast majority."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Universal simulation",
+        "tex": "$$U(\\langle M \\rangle, w) = M(w)$$",
+        "note": "$U$ is a fixed universal machine, $\\langle M \\rangle$ the code of any machine $M$, and $w$ its input; $U$ accepts, rejects, or loops exactly as $M$ does."
+      },
+      "figure": { "caption": "A universal machine U receiving the code of M and the input w, simulating M step by step, and producing exactly the output M(w), above the program enumeration P1, P2, P3." },
+      "example": {
+        "title": "Counting short programs",
+        "problem": "How many binary program strings of length between $1$ and $10$ exist?",
+        "steps": [
+          "There are $2^k$ binary strings of each exact length $k$.",
+          "Sum the geometric series: $\\sum_{k=1}^{10} 2^k = 2^{11} - 2$.",
+          "Evaluate: $2^{11} = 2048$, so the total is $2048 - 2 = 2046$."
+        ],
+        "result": "$2046$ programs of length at most $10$."
+      },
+      "checks": [
+        { "question": "How many binary strings of length exactly $8$ exist?", "answer": 256, "placeholder": "Enter a number" },
+        { "question": "A machine that can simulate every other Turing machine is called what?", "answer": ["universal", "universal turing machine", "utm"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Halting Problem: The First Proved Impossible",
+      "paragraphs": [
+        "The <strong>halting problem</strong> asks for a program $H$ that takes any program $P$ and input $x$ and correctly reports whether $P$ run on $x$ eventually halts or loops forever. Such a tool would settle infinite loops before they waste computer time and would verify that critical software always responds. Turing proved in 1936 that no such $H$ exists: every candidate either gives a wrong answer on some input or itself fails to halt. Halting is the first problem ever proved permanently beyond the reach of computation.",
+        "The proof is a <strong>diagonal argument</strong>. Suppose $H$ worked, and build a mischievous program $D$ that on input $P$ asks $H$ what $P$ does to its own code, then does the opposite: if $H$ says $P(P)$ halts, $D$ loops forever, and if $H$ says it loops, $D$ halts. Now feed $D$ its own code: if $H$ says $D(D)$ halts, then $D$ loops, contradicting $H$, while if $H$ says it loops, then $D$ halts, again contradicting $H$. Since both answers are wrong, the assumed $H$ cannot exist.",
+        "Note what the proof does not say. Many particular programs can be analyzed: simple loops with counters are easy to judge, and modern tools verify halting for large real codebases. The theorem says no single method works for every program-input pair, because any candidate can be diagonalized against. Problems with no deciding algorithm are called <strong>undecidable</strong>, and halting is only the first of many, since the next chapter shows how one impossibility result spreads to dozens of others through reductions."
+      ],
+      "formula": {
+        "heading": "KEY THEOREM - Undecidability of halting",
+        "tex": "$$\\nexists H\\; \\forall P\\; \\forall x:\\; H(P, x) = 1 \\iff P(x)\\ \\text{halts}$$",
+        "note": "No program $H$ outputs $1$ exactly when program $P$ run on input $x$ halts; every candidate fails on at least one pair."
+      },
+      "figure": { "caption": "A 4 by 4 table of halting verdicts for programs P1 to P4 on their own code, with the red diagonal flipped to build D, which differs from every row and defeats H." },
+      "example": {
+        "title": "Building the diagonal program",
+        "problem": "Suppose a candidate $H$ judges four programs on their own code as: $P_1$ halts, $P_2$ loops, $P_3$ halts, $P_4$ halts. Build the diagonal program $D$ and show it defeats $H$.",
+        "steps": [
+          "Define $D(P)$ to loop when $H$ says $P(P)$ halts, and to halt when $H$ says it loops.",
+          "On the four diagonal entries $D$ does: loops, halts, loops, loops.",
+          "Whatever $H$ predicts for $D(D)$, $D$ does the opposite by construction.",
+          "Hence $H$ is wrong about $D$, so no complete $H$ exists."
+        ],
+        "result": "$D$ differs from every row on the diagonal, defeating $H$."
+      },
+      "checks": [
+        { "question": "In a diagonal argument over $7$ enumerated programs, how many diagonal entries does $D$ flip?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "A problem no Turing machine can decide is called what?", "answer": ["undecidable", "undecidable problem"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: searching for a halt",
+        "description": "Grow the search depth and speed to feel why no fixed bound settles halting for every program.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Search depth", "min": 2, "max": 64, "step": 1, "value": 16, "unit": "steps" },
+          { "key": "speed", "label": "Step speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Reductions Among the Undecidable",
+      "paragraphs": [
+        "A <strong>many-one reduction</strong> from problem $A$ to problem $B$ is a computable translator $f$ with the property that $x$ is a yes-instance of $A$ exactly when $f(x)$ is a yes-instance of $B$. If $B$ were decidable, $A$ would be too: translate, then decide. Contrapositively, if $A$ is undecidable, so is $B$. Reductions therefore spread undecidability outward from the halting problem like ink in water, and they also organize feasible problems by relative difficulty.",
+        "Rice's theorem packages infinitely many undecidability results into one statement: every nontrivial semantic property of programs is <strong>undecidable</strong>. Semantic means the property depends on what the program does, not on its text, and nontrivial means some programs have it and some do not. Whether a program computes the squaring function, ever prints hello, or accepts a finite language are all undecidable. Only syntactic properties, such as containing fewer than one hundred lines, can be decided by inspection.",
+        "Undecidability reaches far beyond program analysis. The <strong>Post correspondence problem</strong> asks whether a set of dominoes can tile a matching top and bottom string, and it is undecidable even over a two-letter alphabet. Hilbert's tenth problem asked for an algorithm to solve Diophantine equations; Matiyasevich proved in 1970 that none exists. Even the word problem for groups and the mortality problem for matrices are undecidable, showing that exact answers are unobtainable across much of mathematics."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Many-one reduction",
+        "tex": "$$A \\le_m B \\iff \\exists\\ \\text{computable } f:\\; x \\in A \\iff f(x) \\in B$$",
+        "note": "$f$ translates every instance of $A$ into an instance of $B$ with the same answer, so decidability of $B$ would imply decidability of $A$."
+      },
+      "figure": { "caption": "A reduction arrow from problem A (halting) to problem B (prints hello) via a computable translator f, with yes mapping to yes and no to no, plus three Rice's theorem examples." },
+      "example": {
+        "title": "Halting reduces to prints-hello",
+        "problem": "Show the problem PRINTS-HELLO (does program $Q$ ever print hello?) is undecidable by reducing halting to it.",
+        "steps": [
+          "Given any pair $(P, x)$, build a program $Q$ that ignores its own input, simulates $P$ on $x$, and then prints hello.",
+          "If $P(x)$ halts, $Q$ reaches its print statement, so $Q$ prints hello.",
+          "If $P(x)$ loops, $Q$ never reaches the print statement, so $Q$ never prints hello.",
+          "A decider for PRINTS-HELLO would therefore decide halting, which is impossible."
+        ],
+        "result": "PRINTS-HELLO is undecidable by reduction from halting."
+      },
+      "checks": [
+        { "question": "Turing's halting paper appeared in $1936$ and Matiyasevich settled Hilbert's tenth problem in $1970$. How many years separate them?", "answer": 34, "placeholder": "Enter a number" },
+        { "question": "The technique of translating problem A into problem B is called a what?", "answer": ["reduction"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "P versus NP: Easy to Check, Hard to Solve?",
+      "paragraphs": [
+        "Among decidable problems, some are feasible and others only theoretically solvable. <strong>$P$</strong> is the class of problems decidable in polynomial time, meaning some algorithm finishes within $O(n^k)$ steps for a fixed $k$ on inputs of length $n$. Sorting, shortest paths, and linear programming all sit in $P$. <strong>$NP$</strong> is the class whose yes-answers can be verified in polynomial time given a suitable certificate: the answer may be hard to find but is easy to check, like a completed Sudoku grid.",
+        "The gap between finding and checking can be astronomical. A brute-force search over $n$ binary choices examines $2^n$ candidates, and $2^{100}$ already exceeds $10^{30}$, far more steps than any computer will ever take: at a billion checks per second, $2^{100}$ checks need about $4 \\times 10^{13}$ years. The traveling salesman problem on $n$ cities has $(n-1)!/2$ candidate tours, which grows faster than any exponential, so polynomial algorithms must dodge this explosion while brute force walks straight into it.",
+        "The <strong>$P$ versus $NP$ question</strong> asks whether every problem with efficiently checkable answers also has an efficiently findable answer, that is, whether $P = NP$. Most researchers believe the classes differ, and modern cryptography bets on it: RSA assumes factoring is hard, so a fast factoring algorithm would break much of internet security. The Clay Mathematics Institute offers one million dollars for a solution. Either answer would reshape computer science, cryptography, optimization, and our understanding of creative insight itself."
+      ],
+      "formula": {
+        "heading": "KEY QUESTION - Polynomial versus exponential",
+        "tex": "$$P \\subseteq NP,\\qquad T_P(n) = O(n^k)\\ \\text{vs}\\ T_{\\text{brute}}(n) = \\Omega(2^n)$$",
+        "note": "$P$ allows runtimes bounded by a fixed polynomial in input length $n$, while brute-force search typically needs exponentially many steps."
+      },
+      "figure": { "caption": "Growth curves of n squared (in P) against 2 to the n (brute force) on axes of input size versus steps, with the exponential curve hitting the ceiling near n equals 10." },
+      "example": {
+        "title": "Ten more cities, two millennia",
+        "problem": "A brute-force salesman program checks $10^6$ tours per second. How long does it need for $10$ cities, and for $20$ cities?",
+        "steps": [
+          "Tours for $n$ cities: $(n-1)!/2$.",
+          "For $n = 10$: $9!/2 = 181,440$ tours, taking $0.18$ seconds.",
+          "For $n = 20$: $19!/2 \\approx 6.08 \\times 10^{16}$ tours, taking $6.08 \\times 10^{10}$ seconds.",
+          "That is about $1,930$ years: ten more cities turn a blink into two millennia."
+        ],
+        "result": "$0.18$ s for $10$ cities versus about $1,930$ years for $20$ cities."
+      },
+      "checks": [
+        { "question": "An $O(2^n)$ algorithm needs $10^9$ steps at $n = 30$. About how many billions of steps does it need at $n = 40$?", "answer": 1024, "placeholder": "Enter a number" },
+        { "question": "The class of problems with polynomial-time verifiable certificates is called what?", "answer": ["np", "nondeterministic polynomial", "nondeterministic polynomial time"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: the exponential wall",
+        "description": "Raise the base and coefficient to watch exponential runtimes leave every polynomial behind.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Base a", "min": 1, "max": 3, "step": 0.1, "value": 2, "unit": "" },
+          { "key": "b", "label": "Coefficient b", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "NP-Completeness and the Cook-Levin Theorem",
+      "paragraphs": [
+        "A problem is <strong>$NP$-complete</strong> when it sits in $NP$ and every other $NP$ problem reduces to it in polynomial time. Such a problem is a hardest case for its class: solve one in polynomial time and all of $NP$ collapses into $P$. The Cook-Levin theorem of 1971 proved the first example, Boolean satisfiability (SAT), by showing that any polynomial-time verifier's computation can be encoded as one giant formula. Thousands of problems have since joined the club through chains of reductions.",
+        "The famous members span every field that searches large spaces. 3-SAT restricts SAT to three literals per clause yet stays complete; the traveling salesman decision problem, graph coloring, clique finding, and knapsack are all $NP$-complete. Each reduction preserves the yes-no answer while translating structure: graph coloring becomes register allocation in compilers, and SAT becomes hardware verification. This shared hardness means one breakthrough algorithm, or one proof of impossibility, would settle all of them simultaneously.",
+        "To prove a new problem $L$ is $NP$-complete, follow a two-step recipe. First show $L$ is in $NP$ by exhibiting a polynomial-time verifier for its certificates. Then pick a known $NP$-complete problem $L'$ and build a polynomial-time reduction from $L'$ to $L$, proving $L$ is at least as hard. Beginners often reduce in the wrong direction, from $L$ to $L'$, which proves nothing about $L$'s hardness, so remember the slogan: reduce from the known hard problem to your new one."
+      ],
+      "formula": {
+        "heading": "KEY DEFINITION - NP-completeness",
+        "tex": "$$L\\ \\text{NP-complete} \\iff L \\in NP \\land \\forall L' \\in NP:\\ L' \\le_p L$$",
+        "note": "$L$ is in $NP$ and every $NP$ problem $L'$ reduces to $L$ in polynomial time, making $L$ among the hardest in $NP$."
+      },
+      "figure": { "caption": "SAT at the hub of NP-completeness with polynomial-time reduction spokes to 3-SAT, TSP decision, graph coloring, clique, and knapsack, dated to Cook-Levin 1971." },
+      "example": {
+        "title": "Verifying a Hamiltonian cycle",
+        "problem": "A certificate claims vertices $v_1, v_2, \\ldots, v_8, v_1$ form a Hamiltonian cycle in a graph $G$. Verify it in polynomial time.",
+        "steps": [
+          "Check the list has exactly $8$ distinct vertices plus the return to $v_1$: $9$ list entries.",
+          "Check each of the $8$ consecutive pairs is an edge of $G$: $8$ adjacency lookups.",
+          "Total work is about $17$ elementary checks, linear in the graph size.",
+          "All checks passing proves the certificate valid; any failure rejects it."
+        ],
+        "result": "Verification takes $O(n)$ time, so Hamiltonian cycle is in $NP$."
+      },
+      "checks": [
+        { "question": "A claimed satisfying assignment for a 3-SAT formula with $200$ clauses must pass how many clause checks?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "The first problem proved NP-complete, in 1971?", "answer": ["sat", "satisfiability", "boolean satisfiability", "circuit sat", "circuit-sat"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Living with Hardness: Approximation and Heuristics",
+      "paragraphs": [
+        "Hardness results describe worst cases, not everyday life. An <strong>approximation algorithm</strong> trades optimality for speed, guaranteeing a solution within a provable factor $\\rho$ of the optimum in polynomial time. Christofides' algorithm, for example, always finds a salesman tour at most $1.5$ times the optimal length, while heuristics such as greedy choice, local search, and simulated annealing lack guarantees but routinely solve huge industrial instances, and modern SAT solvers crack formulas with millions of variables.",
+        "Structure in real instances is a second escape route. Knapsack is $NP$-complete, yet a dynamic program solves it in $O(nW)$ time, which is fast when the capacity $W$ is modest; this is called <strong>pseudo-polynomial</strong> time. Fixed-parameter algorithms isolate the explosion inside one small parameter, such as finding a $k$-vertex cover in $O(2^k n)$ time. And undecidable problems yield to restricted versions: finite-state model checkers verify real protocols even though general program verification is impossible.",
+        "Finally, hardness can be a resource rather than an obstacle. Public-key cryptography encrypts with operations that are easy one way and apparently hard to reverse, turning the $P$ versus $NP$ gap into privacy for billions of web sessions. Quantum computers shift some boundaries: Shor's algorithm factors integers in polynomial time, threatening RSA, though it does not crack $NP$-complete problems. Knowing the limits of computation tells you when to seek an algorithm, when to approximate, and when to reframe the question."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Approximation ratio",
+        "tex": "$$\\rho = \\max\\left(\\frac{ALG}{OPT}, \\frac{OPT}{ALG}\\right) \\ge 1$$",
+        "note": "$ALG$ is the heuristic solution value and $OPT$ the optimum; $\\rho = 1$ is optimal and $\\rho = 1.5$ means within fifty percent."
+      },
+      "figure": { "caption": "Two bars comparing the optimal tour length 11 against the nearest-neighbor tour length 14, giving approximation ratio 14 over 11 equals 1.27, with the gap marked as 27 percent extra." },
+      "example": {
+        "title": "Nearest-neighbor versus optimal",
+        "problem": "Four cities have distances $AB = 2$, $AC = 3$, $AD = 7$, $BC = 4$, $BD = 5$, $CD = 1$. Run nearest-neighbor from $A$ and compare with optimal.",
+        "steps": [
+          "From $A$ the nearest unvisited city is $B$ at distance $2$.",
+          "From $B$ the nearest unvisited is $C$ at $4$; from $C$ go to $D$ at $1$; return $D$ to $A$ at $7$.",
+          "Nearest-neighbor tour $A$-$B$-$C$-$D$-$A$ has length $2 + 4 + 1 + 7 = 14$.",
+          "The optimal tour $A$-$C$-$D$-$B$-$A$ has length $3 + 1 + 5 + 2 = 11$."
+        ],
+        "result": "Ratio $\\rho = 14/11 \\approx 1.27$: the fast heuristic costs $27\\%$ extra."
+      },
+      "checks": [
+        { "question": "A minimization heuristic returns $138$ on an instance with optimum $120$. What is the approximation ratio?", "answer": 1.15, "placeholder": "Enter a number" },
+        { "question": "Shor's quantum algorithm efficiently performs what task that threatens RSA?", "answer": ["factoring", "factorization", "prime factorization", "integer factorization", "factorisation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: heuristics beat brute force",
+        "description": "Grow the input size and watch a fast heuristic leave exhaustive search behind.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Input size", "min": 2, "max": 64, "step": 1, "value": 16, "unit": "items" },
+          { "key": "speed", "label": "Step speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

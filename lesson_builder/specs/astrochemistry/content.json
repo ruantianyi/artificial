@@ -1,0 +1,284 @@
+{
+  "slug": "astrochemistry",
+  "title": "Astrochemistry and Cosmic Molecules",
+  "subtitle": "Decode the spectral fingerprints of 300 cosmic molecules, from rotational ladders and icy grain mantles to masers, prebiotic organics, and ALMA disk maps.",
+  "heroLead": "The Chemistry of",
+  "overview": "From dark-cloud chemistry to planet-forming disks, this lesson shows how molecules are found, identified, and modeled across the galaxy. Work through rotational spectroscopy, reaction networks, grain-surface factories, maser physics, prebiotic inventories, and ALMA interferometry with real data and interactive simulators.",
+  "sim": {
+    "type": "quantum",
+    "title": "Spectral Line Lab: Levels and Photons",
+    "description": "Change the level number and the photon energy to discover which transitions absorb or emit light at cosmic wavelengths.",
+    "config": { "mode": "levels" },
+    "sliders": [
+      { "key": "n", "label": "Upper level number", "min": 1, "max": 6, "step": 1, "value": 2, "unit": "" },
+      { "key": "photonEnergy", "label": "Photon energy", "min": 0.5, "max": 15, "step": 0.1, "value": 3, "unit": "eV" },
+      { "key": "wellWidth", "label": "Confinement width", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "nm" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Molecular Universe: Chemistry Between the Stars",
+      "paragraphs": [
+        "For most of human history the space between stars looked perfectly empty, but radio telescopes revealed it as a vast chemical laboratory. Today astronomers have identified more than 300 distinct molecules in interstellar and circumstellar gas, from simple diatomic hydrides to fullerenes and molecules with 13 or more atoms. The field that studies how these species form, survive, and betray their presence is called <strong>astrochemistry</strong>, and it blends quantum spectroscopy with chemical kinetics and star formation.",
+        "Molecular hydrogen, $H_2$, dominates the mass, outweighing every other molecule by orders of magnitude, yet it is nearly invisible at the 10 to 20 kelvin temperatures of dark clouds because it has no permanent dipole moment. Astronomers therefore trace cold gas with carbon monoxide, $CO$, whose bright millimeter lines are excited by collisions with $H_2$. The standard conversion factor $X_{CO} \\approx 2 \\times 10^{20}\\,\\text{cm}^{-2}\\,(\\text{K km/s})^{-1}$ turns an observed $CO$ line brightness into a hydrogen column density.",
+        "Molecules are far more than tracers: they cool collapsing clouds by radiating away gravitational energy, they set the ionization balance that couples gas to magnetic fields, and their ices seed planets with water and organics. Because each species shines only under specific densities and temperatures, a single spectrum encodes the cloud's physical state. Decoding that message requires the Boltzmann population law, which predicts how molecules distribute themselves among energy levels at a given excitation temperature."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boltzmann level populations",
+        "tex": "$$\\frac{N_u}{N_l} = \\frac{g_u}{g_l}\\, e^{-\\Delta E / k_B T_{ex}}$$",
+        "note": "$N_u$ and $N_l$ are the upper and lower level populations, $g_u$ and $g_l$ their degeneracies, $\\Delta E$ the level spacing, $k_B$ Boltzmann's constant, and $T_{ex}$ the excitation temperature of the gas."
+      },
+      "figure": { "caption": "Bar chart of molecular abundances in a dark cloud, from dominant H2 and CO down to trace complex organics at parts per billion." },
+      "example": {
+        "title": "Weighing a cloud with CO emission",
+        "problem": "A dark cloud shows $CO$ $J = 1$-$0$ integrated intensity $W_{CO} = 8.0\\,\\text{K km/s}$. Estimate the $H_2$ column density using $X_{CO} = 2.0 \\times 10^{20}\\,\\text{cm}^{-2}\\,(\\text{K km/s})^{-1}$, and the total hydrogen column $N_H \\approx 2N(H_2)$.",
+        "steps": [
+          "Apply $N(H_2) = X_{CO}\\, W_{CO} = (2.0 \\times 10^{20})(8.0) = 1.6 \\times 10^{21}\\,\\text{cm}^{-2}$.",
+          "Double for two H atoms per $H_2$: $N_H = 2(1.6 \\times 10^{21}) = 3.2 \\times 10^{21}\\,\\text{cm}^{-2}$.",
+          "Compare with the extinction rule $N_H/A_V \\approx 1.9 \\times 10^{21}\\,\\text{cm}^{-2}\\,\\text{mag}^{-1}$ to get $A_V \\approx 1.7$ mag, a translucent line of sight."
+        ],
+        "result": "$N(H_2) = 1.6 \\times 10^{21}\\,\\text{cm}^{-2}$ and $N_H = 3.2 \\times 10^{21}\\,\\text{cm}^{-2}$ ($A_V \\approx 1.7$ mag)"
+      },
+      "checks": [
+        { "question": "A cloud has W_CO = 5.0 K km/s. With X_CO = 2.0e20 cm^-2/(K km/s), what is N(H2) in units of 1e20 cm^-2?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What is the most abundant molecule in molecular clouds, which CO emission is used to trace?", "answer": ["molecular hydrogen", "hydrogen", "h2"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Rotational Spectra: Reading the Fingerprint",
+      "paragraphs": [
+        "A rotating molecule stores quantized angular momentum, and each drop between adjacent rotational levels emits a photon at a precise frequency. For a linear rotor the levels follow $E_J = B J(J+1)$ with $J = 0, 1, 2, \\ldots$, and the <strong>selection rule</strong> $\\Delta J = \\pm 1$ allows only neighboring levels to connect. The result is a ladder of lines spaced by almost exactly $2B$, so the pattern of a spectrum immediately reveals the molecule's moment of inertia.",
+        "Only molecules with a permanent electric dipole moment radiate efficiently by rotation, which is why $CO$, $HCN$, $CS$, and $NH_3$ dominate radio spectra while symmetric $H_2$, $N_2$, and $CH_4$ are rotationally silent. Heavier molecules rotate more slowly, so their lines crowd toward lower frequencies: the $CO$ fundamental $J = 1$-$0$ line sits at 115.271 GHz (2.6 mm), while the much heavier $HC_3N$ shows dozens of lines below 100 GHz. Measuring two or more lines of one species pins down both its abundance and the gas temperature.",
+        "Real clouds complicate the clean ladder: thermal and turbulent motions Doppler-broaden each line to widths of 0.1 to 10 km/s, and very abundant species become optically thick, so their lines saturate and hide the interior. Astronomers defeat saturation with rare isotopologues such as $^{13}CO$ and $C^{18}O$, whose thin lines see all the way through. Line ratios between isotopologues therefore measure optical depth, while ratios between different $J$ levels of one molecule measure the excitation temperature."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Rigid-rotor levels and line frequencies",
+        "tex": "$$E_J = B\\, J(J+1), \\qquad h\\nu_{J+1 \\to J} = 2B\\,(J+1)$$",
+        "note": "$B$ is the rotational constant in joules, $J = 0, 1, 2, \\ldots$ the rotational quantum number, $h$ Planck's constant, and $\\nu$ the emitted line frequency for the drop from level $J+1$ to $J$."
+      },
+      "figure": { "caption": "Rotational energy ladder of CO for J = 0 to 4 with arrows marking the 115, 230, and 345 GHz transitions." },
+      "example": {
+        "title": "From the CO line to the rotational constant",
+        "problem": "The $CO$ $J = 1$-$0$ line is observed at $\\nu = 115.271\\,\\text{GHz}$. Compute its wavelength and the rotational constant $B$ in frequency units ($B/h$), using $c = 2.998 \\times 10^8\\,\\text{m/s}$.",
+        "steps": [
+          "Wavelength: $\\lambda = c/\\nu = 2.998 \\times 10^8 / 1.15271 \\times 10^{11} = 2.601 \\times 10^{-3}\\,\\text{m} = 2.60\\,\\text{mm}$.",
+          "For $J = 1$-$0$, $h\\nu = 2B$, so $B/h = \\nu/2 = 115.271/2 = 57.636\\,\\text{GHz}$.",
+          "Predict $J = 2$-$1$: $\\nu = 4B/h = 4(57.636) = 230.5\\,\\text{GHz}$, matching the observed 230.538 GHz line."
+        ],
+        "result": "$\\lambda = 2.60\\,\\text{mm}$ and $B/h = 57.64\\,\\text{GHz}$"
+      },
+      "checks": [
+        { "question": "CO rotational lines sit at the upper J number times 115.27 GHz. What is the J = 3-2 line frequency in GHz?", "answer": 345.8, "placeholder": "Enter a number" },
+        { "question": "What molecular property must a species have to emit strong rotational lines?", "answer": ["dipole moment", "permanent dipole", "electric dipole"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: ladder spacing versus confinement",
+        "description": "Change the quantum number and the well width to see how energy ladders spread or crowd like rotational lines.",
+        "config": { "mode": "box" },
+        "sliders": [
+          { "key": "n", "label": "Quantum number (n)", "min": 1, "max": 6, "step": 1, "value": 1, "unit": "" },
+          { "key": "wellWidth", "label": "Well width", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "nm" }
+        ]
+      }
+    },
+    {
+      "title": "Vibrational Bands and Icy Grain Mantles",
+      "paragraphs": [
+        "While rotation probes the cold gas, molecular vibration probes warmer regions and the solid state: bonds stretch and bend at infrared frequencies near $10^{13}$ Hz. A bond vibrates like a spring with levels $E_v = h\\nu(v + 1/2)$, and each vibrational band carries a forest of rotational sub-lines. Symmetric molecules forbidden in rotation, such as $H_2$ and $CO_2$, appear here, and the 4.7 micron fundamental of $CO$ traces shocked gas near newborn stars.",
+        "In dark clouds every dust grain wears a frozen coat: water ice laced with $CO$, $CO_2$, $NH_3$, $CH_4$, and $CH_3OH$ builds mantles roughly 0.01 to 0.1 microns thick. Background starlight crossing the cloud picks up broad ice absorption bands, most famously the 3.0 micron $O$-$H$ stretch of water ice and the 4.27 micron $CO_2$ band. The observed band strengths imply that up to 90 percent of the available oxygen and much of the carbon in dense cores is locked in ice.",
+        "Ice spectroscopy follows the <strong>Beer-Lambert law</strong>: each band's optical depth is proportional to the column density of that frozen species. Laboratory astrophysicists freeze matching mixtures at 10 kelvin, irradiate them with ultraviolet light, and record how band shapes shift as ices mix, crystallize, and warm. The James Webb Space Telescope now resolves these bands toward individual protostars, revealing $^{13}CO_2$ isotopic ratios and complex organics frozen in place before planets assemble."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Beer-Lambert absorption by ice bands",
+        "tex": "$$I = I_0\\, e^{-\\tau}, \\qquad \\tau(\\nu) = \\sigma(\\nu)\\, N$$",
+        "note": "$I$ is the observed intensity, $I_0$ the background starlight, $\\tau$ the optical depth, $\\sigma$ the absorption cross-section per molecule, and $N$ the ice column density along the line of sight."
+      },
+      "figure": { "caption": "Infrared absorption spectrum showing the 3.0 micron water, 4.27 micron CO2, and 4.67 micron CO ice bands beside a layered grain cross-section." },
+      "example": {
+        "title": "Weighing a water-ice mantle",
+        "problem": "The 3.0 micron water-ice band toward a protostar has integrated optical depth $\\int \\tau\\,d\\tilde{\\nu} = 24\\,\\text{cm}^{-1}$. With band strength $A = 2.0 \\times 10^{-16}\\,\\text{cm molecule}^{-1}$, find the water-ice column density $N = \\int\\tau\\,d\\tilde{\\nu}/A$ and the mantle thickness if each monolayer holds $10^{15}\\,\\text{molecules cm}^{-2}$.",
+        "steps": [
+          "Column density: $N = 24/(2.0 \\times 10^{-16}) = 1.2 \\times 10^{17}\\,\\text{molecules cm}^{-2}$.",
+          "Monolayers: $1.2 \\times 10^{17}/10^{15} = 120$ layers of ice.",
+          "At 0.3 nm per layer, thickness $\\approx 120(0.3) = 36\\,\\text{nm} = 0.036\\,\\text{microns}$, a typical mantle."
+        ],
+        "result": "$N = 1.2 \\times 10^{17}\\,\\text{cm}^{-2}$, about 120 monolayers (0.036 microns)"
+      },
+      "checks": [
+        { "question": "A CO2 ice band gives N = 3.0e16 molecules/cm2. How many monolayers is that at 1e15 molecules/cm2 per layer?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "What molecule dominates the composition of interstellar ice mantles?", "answer": ["water", "h2o"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Gas-Phase Reaction Networks",
+      "paragraphs": [
+        "At densities near $10^4$ particles per cubic centimeter and temperatures near 10 kelvin, three-body collisions never happen, so interstellar chemistry runs on two-body encounters, most powerfully between ions and neutrals. Cosmic rays ionize $H_2$ at a rate $\\zeta \\sim 10^{-17}\\,\\text{s}^{-1}$, launching cascades headed by $H_3^+$, the <strong>trihydrogen cation</strong> that protonates nearly everything it meets. Because ion-molecule reactions have no activation barrier, they proceed at the Langevin rate near $10^{-9}\\,\\text{cm}^3\\,\\text{s}^{-1}$ even at 10 kelvin.",
+        "From $H_3^+$ the network fans out: proton transfer to $CO$ makes $HCO^+$, to $N_2$ makes $N_2H^+$, and successive hydrogenations build $H_3O^+$, which recombines with electrons to release water. Dissociative recombination, radiative association, and charge exchange each play supporting roles, while ultraviolet photons both destroy molecules in cloud envelopes and drive photochemistry in photon-dominated regions. Modern networks such as KIDA and UMIST track thousands of reactions among hundreds of species to predict observable abundances.",
+        "Chemistry sets the cloud's clock: models show $CO$ reaching full abundance only after about $10^5$ years, so carbon-chain-rich cores are chemically young while $NH_3$-rich cores are old. Freeze-out competes with gas chemistry, since molecules stick to grains on a timescale near $10^9/n_H$ years with $n_H$ in particles per cubic centimeter. The observed depletion of $CO$ in prestellar cores, sometimes by factors above 10, confirms that gas and ice evolve together, and any complete model must couple both phases."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Langevin ion-molecule rate",
+        "tex": "$$k_L = 2\\pi e\\, \\sqrt{\\frac{\\alpha}{\\mu}}, \\qquad \\frac{dn}{dt} = -k_L\\, n_{ion}\\, n_{neutral}$$",
+        "note": "$k_L$ is the capture rate coefficient, $e$ the elementary charge, $\\alpha$ the neutral's polarizability, $\\mu$ the reduced mass, and $n_{ion}$ and $n_{neutral}$ the reactant number densities; the rate is barrierless and near $10^{-9}\\,\\text{cm}^3\\,\\text{s}^{-1}$."
+      },
+      "figure": { "caption": "Flowchart of the gas-phase network from cosmic-ray ionization of H2 through H3+ to HCO+, N2H+, and water." },
+      "example": {
+        "title": "How fast H3+ is destroyed by CO",
+        "problem": "$H_3^+$ reacts with $CO$ at $k = 1.7 \\times 10^{-9}\\,\\text{cm}^3\\,\\text{s}^{-1}$ where $n(CO) = 1.0\\,\\text{cm}^{-3}$. Compute the $H_3^+$ chemical lifetime $t = 1/(k\\,n)$ in seconds and years ($1\\,\\text{yr} = 3.15 \\times 10^7\\,\\text{s}$), and compare with the cosmic-ray ionization timescale $1/\\zeta$ for $\\zeta = 10^{-17}\\,\\text{s}^{-1}$.",
+        "steps": [
+          "Loss rate: $k\\,n = (1.7 \\times 10^{-9})(1.0) = 1.7 \\times 10^{-9}\\,\\text{s}^{-1}$.",
+          "Lifetime: $t = 1/(1.7 \\times 10^{-9}) = 5.9 \\times 10^8\\,\\text{s} \\approx 19\\,\\text{yr}$.",
+          "Ionization timescale: $1/10^{-17} = 10^{17}\\,\\text{s} \\approx 3 \\times 10^9\\,\\text{yr}$, vastly longer, so each ionization drives a fast cascade."
+        ],
+        "result": "$t \\approx 5.9 \\times 10^8\\,\\text{s} \\approx 19\\,\\text{yr}$, far shorter than $1/\\zeta \\approx 3$ Gyr"
+      },
+      "checks": [
+        { "question": "With k = 2.0e-9 cm3/s and n = 10 cm^-3, what is the reaction timescale 1/(k n) in units of 1e7 s?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Which triatomic ion, formed after cosmic-ray ionization of H2, initiates most gas-phase interstellar chemistry?", "answer": ["h3+", "trihydrogen", "h3 plus"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: cold clouds react slowly",
+        "description": "Raise the temperature and the rate multiplier to watch barrierless ion chemistry outpace neutral reactions.",
+        "config": { "mode": "kinetics" },
+        "sliders": [
+          { "key": "temperature", "label": "Gas temperature", "min": 5, "max": 300, "step": 5, "value": 10, "unit": "K" },
+          { "key": "rate", "label": "Rate multiplier", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Grain Surfaces: Factories of Molecules",
+      "paragraphs": [
+        "Dust grains are chemistry's meeting place: atoms landing on a 10 kelvin surface linger long enough to find partners, while the grain absorbs the reaction's released energy. The textbook case is molecular hydrogen itself, which cannot form efficiently in the gas because two atoms cannot shed their binding energy as a photon. On grains, pairs of <strong>adsorbed</strong> $H$ atoms diffuse, recombine, and eject $H_2$ into the gas, maintaining the molecular universe against ultraviolet destruction.",
+        "Heavier chemistry follows by <strong>hydrogenation</strong>: $O$ plus $H$ steps through $OH$ to water ice, $N$ plus $H$ builds ammonia ice, and $CO$ plus $H$ climbs through $HCO$ and $H_2CO$ all the way to methanol ice, $CH_3OH$. Quantum tunneling lets light $H$ atoms hop between surface sites and punch through reaction barriers that classical physics would seal at 10 kelvin. Laboratory experiments confirm each rung of the $CO$ ladder, and the observed ice abundances match models in which atomic $H$ rains steadily onto the grains.",
+        "Products must escape back to the gas to be seen by radio telescopes, and several desorption routes compete: gentle heating near protostars sublimates whole mantles, ultraviolet photons kick single molecules off, cosmic rays explosively heat spots, and exothermic reactions eject their own products. The burst of complex organics around warming protostars, the hot corino phenomenon, is sublimating ice laid down over $10^5$ years. Comets preserve a frozen sample of this heritage, with $H_2O$, $CO_2$, $CO$, and organics in ratios strikingly like interstellar ice."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - H2 formation rate on grains",
+        "tex": "$$R_{H_2} = \\frac{1}{2}\\, n_H\\, n_{gr}\\, \\sigma_{gr}\\, v_H\\, \\epsilon$$",
+        "note": "$R_{H_2}$ is the volume formation rate, $n_H$ the atomic hydrogen density, $n_{gr}$ the grain density, $\\sigma_{gr}$ the grain cross-section, $v_H$ the H thermal speed, and $\\epsilon \\approx 0.3$-$1$ the recombination efficiency."
+      },
+      "figure": { "caption": "Cross-section of a dust grain with an icy mantle, showing H atoms diffusing, H2 ejecting, and CO hydrogenating to methanol." },
+      "example": {
+        "title": "How long atomic gas takes to turn molecular",
+        "problem": "Atomic gas at $n_H = 100\\,\\text{cm}^{-3}$ converts to $H_2$ with rate coefficient $R = 3.0 \\times 10^{-17}\\,\\text{cm}^3\\,\\text{s}^{-1}$. Compute the conversion timescale $t = 1/(R\\,n_H)$ in seconds and in millions of years ($1\\,\\text{yr} = 3.15 \\times 10^7\\,\\text{s}$).",
+        "steps": [
+          "Collision rate: $R\\,n_H = (3.0 \\times 10^{-17})(100) = 3.0 \\times 10^{-15}\\,\\text{s}^{-1}$.",
+          "Timescale: $t = 1/(3.0 \\times 10^{-15}) = 3.3 \\times 10^{14}\\,\\text{s}$.",
+          "Divide by $3.15 \\times 10^7\\,\\text{s/yr}$: $t \\approx 1.1 \\times 10^7\\,\\text{yr}$, about 11 Myr, shorter than a cloud lifetime."
+        ],
+        "result": "$t \\approx 3.3 \\times 10^{14}\\,\\text{s} \\approx 11\\,\\text{Myr}$"
+      },
+      "checks": [
+        { "question": "At n_H = 1000 cm^-3 with R = 3.0e-17 cm3/s, what is the H2 formation timescale in Myr?", "answer": 1.1, "placeholder": "Enter a number" },
+        { "question": "What simple molecule, the most abundant in the universe, forms almost entirely on grain surfaces rather than in the gas?", "answer": ["h2", "molecular hydrogen", "hydrogen"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Masers: Nature's Amplified Beacons",
+      "paragraphs": [
+        "Under special conditions molecules amplify rather than absorb: when a pumping process overpopulates an upper level, passing photons trigger stimulated emission and the beam grows exponentially as $I = I_0 e^{|\\tau|}$. These microwave lasers, called <strong>masers</strong>, were first found in space in 1965 as mysteriously bright $OH$ emission at 1612 and 1665 MHz. Interstellar masers need only modest inversion sustained over astronomical path lengths to reach gains above $e^{20}$.",
+        "Each maser species marks a distinct environment: $OH$ masers ring evolved stars and supernova remnants, 22.235 GHz water masers trace shocked outflows and the accretion disks of active galaxies, and $SiO$ masers sit in the pulsing atmospheres of red giants. Methanol masers at 6.7 GHz appear exclusively toward massive star-forming regions, making them signposts of stellar birth. Because maser spots are pointlike and brilliant, very-long-baseline interferometry tracks their motions in three dimensions.",
+        "Maser brightness temperatures smash every thermal limit: water megamasers in galaxy NGC 4258 exceed $10^{14}$ kelvin, far above any plausible gas temperature, proving coherent amplification. Mapping those spots revealed a Keplerian disk orbiting a $4 \\times 10^7$ solar-mass black hole, one of the cleanest black-hole mass measurements ever made. Galactic water masers likewise pin down distances by trigonometric parallax across the Milky Way, anchoring the cosmic distance ladder from within."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Brightness temperature and maser gain",
+        "tex": "$$T_b = \\frac{c^2}{2 k_B \\nu^2}\\, I_{\\nu}, \\qquad I = I_0\\, e^{-\\tau}\\ \\ \\text{with}\\ \\ \\tau < 0$$",
+        "note": "$T_b$ is the brightness temperature, $c$ the speed of light, $k_B$ Boltzmann's constant, $\\nu$ the frequency, $I_{\\nu}$ the specific intensity, and negative optical depth $\\tau$ means exponential amplification instead of absorption."
+      },
+      "figure": { "caption": "Population inversion ladder and exponential gain curve of a maser, with brightness temperatures reaching 10^14 K." },
+      "example": {
+        "title": "A gain of e^20 turns cold gas brilliant",
+        "problem": "A maser cloud has gain optical depth $\\tau = -20$ amplifying a $10\\,\\text{K}$ background. Compute the amplification factor $e^{20}$ and the output brightness temperature, using $e^{10} \\approx 22026$.",
+        "steps": [
+          "Amplification: $e^{20} = (e^{10})^2 \\approx (22026)^2 \\approx 4.85 \\times 10^8$.",
+          "Output: $T_b = 10(4.85 \\times 10^8) \\approx 4.9 \\times 10^9\\,\\text{K}$ from a mere 10 K seed.",
+          "Gains near $e^{25} \\approx 7 \\times 10^{10}$ push megamasers past $10^{12}$ K, far above any thermal gas."
+        ],
+        "result": "Gain $\\approx 4.9 \\times 10^8$; $T_b \\approx 4.9 \\times 10^9\\,\\text{K}$"
+      },
+      "checks": [
+        { "question": "A maser with gain optical depth tau = -10 amplifies by e^10. What is e^10 to the nearest whole number?", "answer": 22026, "placeholder": "Enter a number" },
+        { "question": "What process, in which one photon triggers the emission of an identical second photon, powers a maser?", "answer": ["stimulated emission", "stimulated"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: building a bright coherent beam",
+        "description": "Tune the frequency and the amplitude to see how coherent waves add into an intense maser-like beam.",
+        "config": { "mode": "em" },
+        "sliders": [
+          { "key": "frequency", "label": "Wave frequency", "min": 0.2, "max": 5, "step": 0.1, "value": 1, "unit": "GHz" },
+          { "key": "amplitude", "label": "Wave amplitude", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Prebiotic Molecules and Life's Raw Materials",
+      "paragraphs": [
+        "Among the 300 known interstellar molecules are species with direct biological resonance: glycolaldehyde ($CH_2OHCHO$), a simple sugar; formamide ($NH_2CHO$), which can build nucleobases; urea; and ethanolamine, a phospholipid head group found in 2021. These <strong>complex organic molecules</strong>, defined as carbon-bearing species with six or more atoms, concentrate in hot cores and the Galactic-center cloud Sagittarius B2. Their presence proves that much of life's chemical toolkit assembles long before planets exist.",
+        "The amino acid glycine, $NH_2CH_2COOH$, remains contested in the interstellar gas, but it is secure in comets and meteorites: the Rosetta mission detected glycine in comet 67P, and the Murchison meteorite carries more than 90 amino acids. Strikingly, meteoritic amino acids show small excesses of left-handed forms, up to about 15 percent for isovaline, while laboratory chemistry makes equal mixtures. Some process in space, perhaps circularly polarized starlight selectively destroying one handedness, may have seeded biology's preference for left-handed amino acids.",
+        "Delivery completes the story: during the Late Heavy Bombardment, comets and carbon-rich asteroids rained organics onto the young Earth, and intact micrometeoritic dust still adds tens of thousands of tons of carbon each year. Experiments show amino acids survive simulated impacts when shielded inside rock, and the ocean's water itself is at least partly asteroidal. Astrochemistry thus connects the 115 GHz lines of a dark cloud to the origin of life: the molecules are made in space, frozen into planetesimals, and delivered to waiting oceans."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Enantiomeric excess",
+        "tex": "$$ee = \\frac{n_L - n_D}{n_L + n_D} \\times 100\\%$$",
+        "note": "$n_L$ and $n_D$ are the counts of left- and right-handed molecules; purely abiotic laboratory synthesis gives $ee = 0$, so a nonzero excess records an asymmetric process such as polarized starlight."
+      },
+      "figure": { "caption": "Skeletons of glycolaldehyde, formamide, and glycine beside a bar chart of the Murchison L-excess for four amino acids." },
+      "example": {
+        "title": "Reading handedness in Murchison isovaline",
+        "problem": "A Murchison sample yields 57.5 nmol of L-isovaline and 42.5 nmol of D-isovaline. Compute the enantiomeric excess and state whether the result matches purely abiotic chemistry ($ee = 0$).",
+        "steps": [
+          "Difference: $57.5 - 42.5 = 15.0\\,\\text{nmol}$; total: $57.5 + 42.5 = 100.0\\,\\text{nmol}$.",
+          "$ee = (15.0/100.0) \\times 100\\% = 15\\%$ in favor of the L form.",
+          "Pure laboratory synthesis gives $ee = 0$, so the excess demands an asymmetric process, consistent with polarized-light processing in space."
+        ],
+        "result": "$ee = 15\\%$ (L excess), inconsistent with symmetric abiotic synthesis"
+      },
+      "checks": [
+        { "question": "A sample holds 60 L molecules and 40 D molecules. What is the enantiomeric excess in percent?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "What class of carbon-bearing species with six or more atoms, common in hot cores, includes sugars and formamide?", "answer": ["complex organic molecules", "complex organics", "coms"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "ALMA and the New Golden Age",
+      "paragraphs": [
+        "The Atacama Large Millimeter/submillimeter Array, inaugurated in 2013, joined up to 66 antennas on the 5000 meter Chajnantor plateau into one <strong>interferometer</strong> with baselines to 16 kilometers. By combining signals, ALMA reaches the resolution of a single 16 kilometer dish, near 0.02 arcseconds at 1.3 mm, while its dry, high site opens submillimeter windows the atmosphere seals elsewhere. Sensitivity leapt by one to two orders of magnitude, turning week-long detections into minute-long snapshots.",
+        "ALMA's gallery rewrote textbooks: the HL Tauri disk revealed concentric gaps carved by forming planets, the M87 shadow campaign imaged a black hole, and spectral surveys like PILS catalogued dozens of organics toward one protostar. Isotopologue maps weigh disks and trace snow lines where water and $CO$ freeze out, the boundaries that decide whether planets are born rocky or gas-rich. Line surveys now detect molecules at parts-per-billion abundance, including branched alkyl cyanides with the skeleton of amino acids.",
+        "ALMA does not work alone: the James Webb Space Telescope pairs infrared ice maps with ALMA gas maps of the same objects, closing the gas-ice budget for the first time. The coming ngVLA and Square Kilometre Array will extend the census to heavier prebiotic species at centimeter wavelengths, while laboratory groups measure the spectra and reaction rates the models crave. For students, the lesson is practical: every line in an ALMA data cube is a physics problem, and this lesson's tools, from rotor ladders to interferometry, are how you solve it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Interferometer resolution",
+        "tex": "$$\\theta \\approx \\frac{\\lambda}{B}\\ \\ \\text{radians} \\ =\\ 206265\\,\\frac{\\lambda}{B}\\ \\ \\text{arcsec}$$",
+        "note": "$\\theta$ is the angular resolution, $\\lambda$ the observing wavelength, and $B$ the longest baseline; longer baselines and shorter wavelengths both sharpen the image."
+      },
+      "figure": { "caption": "ALMA antennas on baselines to 16 km, the resolution law theta = lambda/B, and a gapped planet-forming disk." },
+      "example": {
+        "title": "Resolving planet-forming gaps with ALMA",
+        "problem": "ALMA observes at $\\lambda = 1.3\\,\\text{mm}$ with baseline $B = 16\\,\\text{km}$. Compute the resolution in radians and arcseconds, and the physical scale it resolves at 140 pc in Taurus ($1\\,\\text{arcsec} = 140\\,\\text{AU}$ there).",
+        "steps": [
+          "$\\theta = 1.3 \\times 10^{-3}/1.6 \\times 10^4 = 8.1 \\times 10^{-8}\\,\\text{rad}$.",
+          "To arcseconds: $8.1 \\times 10^{-8}(206265) \\approx 0.017\\,\\text{arcsec}$.",
+          "At 140 pc: $0.017(140) \\approx 2.4\\,\\text{AU}$, fine enough to resolve planet-forming gaps."
+        ],
+        "result": "$\\theta \\approx 0.017\\,\\text{arcsec}$, about 2.4 AU at 140 pc"
+      },
+      "checks": [
+        { "question": "What is the longest ALMA baseline in kilometers?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "Which space telescope complements ALMA by mapping interstellar ices in the infrared?", "answer": ["james webb space telescope", "jwst", "webb"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "optics",
+        "title": "Mini Experiment: sharper fringes, sharper images",
+        "description": "Widen the slit spacing to see fringes sharpen, the same physics that gives long ALMA baselines fine resolution.",
+        "config": { "mode": "grating" },
+        "sliders": [
+          { "key": "slitSpacing", "label": "Slit spacing", "min": 0.5, "max": 10, "step": 0.1, "value": 2, "unit": "um" },
+          { "key": "focalLength", "label": "Focal length", "min": 2, "max": 50, "step": 1, "value": 10, "unit": "cm" }
+        ]
+      }
+    }
+  ]
+}

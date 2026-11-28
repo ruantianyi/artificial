@@ -1,0 +1,291 @@
+{
+  "slug": "gps_relativity",
+  "title": "Relativity in GPS Navigation",
+  "subtitle": "Master how special and general relativity shift satellite clocks by microseconds per day, and learn to correct them so GPS positions land within meters.",
+  "heroLead": "Time, Gravity, and",
+  "overview": "GPS satellites carry atomic clocks that run fast by 38 microseconds per day because of Einstein's relativity. This lesson derives the special and general relativistic shifts, shows how receivers turn nanosecond timing into meter-level positions, and explains clock synchronization, the Sagnac correction, and tiny frame-dragging effects, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "relativity",
+    "title": "Relativity Clock Lab: Moving Clocks Run Slow",
+    "description": "Change the clock speed and the elapsed time to see how time dilation grows with velocity.",
+    "config": { "mode": "clock" },
+    "sliders": [
+      { "key": "beta", "label": "Speed (v/c)", "min": 0, "max": 0.9, "step": 0.01, "value": 0.5, "unit": "v/c" },
+      { "key": "time", "label": "Elapsed time", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "yr" },
+      { "key": "distance", "label": "Trip distance", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "ly" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Positioning by Timing: How GPS Really Works",
+      "paragraphs": [
+        "GPS determines position by measuring signal travel times, not angles. Each satellite broadcasts its position and the exact transmission time from an onboard atomic clock. A receiver records arrival times, multiplies by the speed of light $c = 299,792,458\\,\\text{m/s}$, and converts each delay into a distance called a <strong>pseudorange</strong>. Because light travels about 30 cm in one nanosecond, even tiny clock errors translate into large position errors.",
+        "Three distances pin down a position in three-dimensional space the way three spheres intersect at two points, one of which is usually absurd (deep space or inside Earth). But the receiver's own quartz clock is far less stable than the satellite atomic clocks, so its unknown <strong>clock bias</strong> adds a fourth unknown. GPS therefore needs at least four satellites in view: three coordinates plus the receiver clock offset are solved together from four pseudoranges.",
+        "The constellation makes this possible around the clock. At least 24 operational GPS satellites orbit at an altitude near 20,180 km with a period of half a sidereal day, about 11 hours 58 minutes, arranged in six orbital planes. Each carries cesium and rubidium atomic clocks stable to a few nanoseconds per day and broadcasts on carriers such as L1 at 1,575.42 MHz. Ground monitor stations track every satellite continuously and upload corrected orbit and clock data to keep the system coherent."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Pseudorange measurement",
+        "tex": "$$\\rho_i = c\\,(t_{rx} - t^{(i)}_{tx}) = |\\vec{r}_{rx} - \\vec{r}^{(i)}_{sat}| + c\\,\\delta t_{rx} + \\epsilon_i$$",
+        "note": "$\\rho_i$ is the pseudorange to satellite $i$, $c$ the speed of light, $t_{rx}$ the receiver time, $t^{(i)}_{tx}$ the transmit time, $\\vec{r}$ the positions, $\\delta t_{rx}$ the receiver clock bias, and $\\epsilon_i$ the residual errors."
+      },
+      "figure": { "caption": "Four satellites ranging a ground receiver: each pseudorange defines a sphere, and the four spheres intersect at the receiver position once the clock bias is solved." },
+      "example": {
+        "title": "Signal travel time from overhead",
+        "problem": "A GPS satellite passes directly overhead at altitude $20,180\\,\\text{km}$. Ignoring the receiver clock bias, how long does its signal take to reach a receiver on the ground?",
+        "steps": [
+          "The straight-line distance is the altitude: $d = 20,180\\,\\text{km} = 2.018 \\times 10^7\\,\\text{m}$.",
+          "Travel time is distance over light speed: $t = d/c = 2.018 \\times 10^7 / 2.99792458 \\times 10^8$.",
+          "$t = 0.0673\\,\\text{s} = 67.3\\,\\text{ms}$, so the receiver always works with data that left the satellite a fifteenth of a second ago."
+        ],
+        "result": "$t \\approx 67.3\\,\\text{ms}$ from a satellite directly overhead (longer near the horizon)."
+      },
+      "checks": [
+        { "question": "A GPS satellite directly overhead at 20,180 km altitude sends a signal earthward. What is the travel time in milliseconds?", "answer": 67.3, "placeholder": "Enter a number" },
+        { "question": "What is the measured satellite-to-receiver distance, contaminated by clock bias, called?", "answer": ["pseudorange", "pseudoranges"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Special Relativity: Moving Clocks Run Slow",
+      "paragraphs": [
+        "Special relativity says a clock moving at speed $v$ relative to an inertial frame ticks slower by the <strong>Lorentz factor</strong> $\\gamma = 1/\\sqrt{1 - v^2/c^2}$. GPS satellites race around Earth at about 3,874 m/s, so their onboard atomic clocks tick slower than identical clocks at rest on the ground. The fractional slowdown is approximately $v^2/(2c^2) \\approx 8.3 \\times 10^{-11}$, which accumulates to roughly 7.2 microseconds of lag per day if left uncorrected.",
+        "The phrase moving clocks run slow needs a reference frame to be meaningful, and for GPS the natural choice is the <strong>Earth-centered inertial frame</strong>, which does not rotate with the planet. Both the satellite and the ground clock move in this frame, so the correct comparison uses the difference of $v^2/(2c^2)$ between them, including the ground station eastward speed from Earth rotation (up to 465 m/s at the equator). This refinement changes the result by only about 0.1 microsecond per day but belongs in precise work.",
+        "A 7.2-microsecond daily lag sounds harmless until multiplied by the speed of light: it equals a ranging error of about 2.2 km per day. Within a week an uncorrected receiver would report positions tens of kilometers from the truth, useless for navigation. This is why GPS cannot treat time as absolute. The satellite clocks must be built to compensate, and the compensation must also account for general relativity, which pushes the clocks in the opposite direction, as the next chapter explains."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Time dilation and the Lorentz factor",
+        "tex": "$$\\Delta t = \\gamma\\,\\Delta\\tau,\\qquad \\gamma = \\frac{1}{\\sqrt{1-v^2/c^2}} \\approx 1 + \\frac{v^2}{2c^2}$$",
+        "note": "$\\Delta t$ is the time between ticks in the Earth-centered inertial frame, $\\Delta\\tau$ the proper time on the moving clock, $v$ its speed, $c$ the speed of light, and the approximation holds for $v \\ll c$."
+      },
+      "figure": { "caption": "The Lorentz factor curve from rest to 0.9c, with the tiny GPS operating point marked: gamma minus one is only 8.3e-11 yet costs 7.2 microseconds per day." },
+      "example": {
+        "title": "Special relativistic lag of a GPS clock",
+        "problem": "A GPS satellite moves at $v = 3,874\\,\\text{m/s}$ in the Earth-centered inertial frame. Estimate how much its clock lags a ground clock per day from special relativity alone.",
+        "steps": [
+          "Fractional slowdown: $v^2/(2c^2) = (3,874)^2/(2 \\times (2.99792458 \\times 10^8)^2) = 1.5008 \\times 10^7/1.7975 \\times 10^{17}$.",
+          "$v^2/(2c^2) = 8.35 \\times 10^{-11}$, so each second the satellite clock loses $8.35 \\times 10^{-11}\\,\\text{s}$.",
+          "Over one day: $8.35 \\times 10^{-11} \\times 86,400\\,\\text{s} = 7.21 \\times 10^{-6}\\,\\text{s}$.",
+          "The satellite clock lags by about $7.2\\,\\mu\\text{s}$ per day, equal to $2.2\\,\\text{km}$ of range error."
+        ],
+        "result": "About $7.2\\,\\mu\\text{s}$ of lag per day from special relativity alone."
+      },
+      "checks": [
+        { "question": "A clock lags by 7.2 microseconds in one day. What ranging error in meters does this cause (use c = 299,792,458 m/s)?", "answer": 2158, "placeholder": "Enter a number" },
+        { "question": "What is the name of the factor gamma = 1/sqrt(1 - v^2/c^2)?", "answer": ["lorentz", "lorentz factor"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "relativity",
+        "title": "Mini Experiment: speed versus time dilation",
+        "description": "Raise the clock speed toward light speed and watch time dilation grow from parts per billion to large factors.",
+        "config": { "mode": "clock" },
+        "sliders": [
+          { "key": "beta", "label": "Speed (v/c)", "min": 0, "max": 0.9, "step": 0.01, "value": 0.5, "unit": "v/c" },
+          { "key": "time", "label": "Elapsed time", "min": 1, "max": 100, "step": 1, "value": 10, "unit": "yr" }
+        ]
+      }
+    },
+    {
+      "title": "General Relativity: Higher Clocks Run Fast",
+      "paragraphs": [
+        "General relativity predicts that clocks deeper in a gravitational field tick slower, an effect called <strong>gravitational redshift</strong> because light climbing out of the field loses energy and shifts toward the red. A GPS satellite orbits at about 26,560 km from Earth center, where gravity is much weaker than at the surface, so its clocks tick faster than identical clocks on the ground. The fractional speedup is approximately $(GM/c^2)(1/r_g - 1/r_s)$, which evaluates to about $5.3 \\times 10^{-10}$.",
+        "Over one day that tiny fraction accumulates to roughly 45.7 microseconds of gain, more than six times larger than the special relativistic lag and in the opposite direction. The satellite altitude is the controlling variable: raising the orbit weakens gravity further and increases the speedup, while also slowing the orbital velocity and shrinking the special relativistic lag. At geostationary altitude the gravitational gain would be even larger, and for clocks on the Moon or in deep space the effect dominates completely.",
+        "The Pound-Rebka experiment of 1959 first measured gravitational redshift on Earth, detecting the tiny frequency shift of gamma rays falling 22.5 meters down a tower at Harvard. GPS performs the same physics continuously on a planetary scale, with a potential difference millions of times larger. Together, the special relativistic slowing of 7.2 microseconds per day and the general relativistic gain of 45.7 microseconds per day combine into the famous net offset, which the next chapter puts to practical use."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gravitational redshift",
+        "tex": "$$\\frac{\\Delta f}{f} \\approx \\frac{\\Delta\\Phi}{c^2} = \\frac{GM}{c^2}\\left(\\frac{1}{r_g} - \\frac{1}{r_s}\\right)$$",
+        "note": "$\\Delta f/f$ is the fractional clock-rate difference, $\\Delta\\Phi$ the Newtonian potential difference, $GM = 3.986 \\times 10^{14}\\,\\text{m}^3/\\text{s}^2$ for Earth, and $r_g$ and $r_s$ the ground and satellite distances from Earth center."
+      },
+      "figure": { "caption": "Earth's gravity well with ground and orbit levels marked: the satellite clock sits higher in the well and gains about 45.7 microseconds per day on ground clocks." },
+      "example": {
+        "title": "General relativistic gain of a GPS clock",
+        "problem": "A GPS satellite orbits at $r_s = 26,560\\,\\text{km}$ from Earth center; a ground station sits at $r_g = 6,378\\,\\text{km}$. Estimate the daily clock gain from general relativity.",
+        "steps": [
+          "Potential factor: $GM/c^2 = 3.986 \\times 10^{14}/(2.99792458 \\times 10^8)^2 = 4.435 \\times 10^{-3}\\,\\text{m}$.",
+          "Inverse-radius difference: $1/r_g - 1/r_s = 1.5679 \\times 10^{-7} - 0.3765 \\times 10^{-7} = 1.1914 \\times 10^{-7}\\,\\text{m}^{-1}$.",
+          "Fractional gain: $4.435 \\times 10^{-3} \\times 1.1914 \\times 10^{-7} = 5.28 \\times 10^{-10}$.",
+          "Over one day: $5.28 \\times 10^{-10} \\times 86,400 = 4.57 \\times 10^{-5}\\,\\text{s} = 45.7\\,\\mu\\text{s}$ of gain."
+        ],
+        "result": "About $45.7\\,\\mu\\text{s}$ of gain per day, worth $13.7\\,\\text{km}$ of range."
+      },
+      "checks": [
+        { "question": "A clock gains 45.7 microseconds in one day. What ranging error in meters does this equal (use c = 299,792,458 m/s)?", "answer": 13700, "placeholder": "Enter a number" },
+        { "question": "Light climbing out of a gravitational well shifts toward which end of the spectrum?", "answer": ["red", "redshift"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Net 38 Microseconds and the Factory Offset",
+      "paragraphs": [
+        "Subtracting the 7.2-microsecond special relativistic lag from the 45.7-microsecond general relativistic gain leaves a <strong>net relativistic offset</strong> of about 38 microseconds per day: satellite clocks run fast by the fractional amount $4.45 \\times 10^{-10}$. Uncorrected, that drift corrupts every pseudorange by roughly 11.5 km per day, accumulating without limit. Meter-level positioning needs timing good to a few nanoseconds, so useful accuracy would be lost within a couple of minutes, not days.",
+        "Engineers solve the problem before launch with a deliberate <strong>factory frequency offset</strong>. Each satellite oscillator is tuned to run slow by exactly the predicted fraction, so that once in orbit the relativistic speedup brings it onto the correct rate as seen from the ground. The nominal 10.23 MHz clock is therefore set to about 10.22999999543 MHz on the ground, lower by 0.00457 Hz. Every GPS satellite carries this Einstein correction in its hardware from the day it leaves the factory.",
+        "The factory offset handles only the steady, predictable part of the problem. Residual variations from orbital eccentricity, solar radiation pressure, temperature swings, and intrinsic clock drift are measured by the ground control segment and broadcast as correction parameters in the navigation message. Receivers apply these polynomial clock corrections plus small periodic relativistic terms to reach nanosecond timing. The split between a fixed hardware offset and live software corrections keeps GPS both simple and adaptable."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Net fractional offset",
+        "tex": "$$\\left(\\frac{\\Delta f}{f}\\right)_{\\text{net}} = \\left(\\frac{\\Delta f}{f}\\right)_{GR} + \\left(\\frac{\\Delta f}{f}\\right)_{SR} \\approx +4.45 \\times 10^{-10}$$",
+        "note": "The general relativistic gain of about $+5.28 \\times 10^{-10}$ minus the special relativistic lag of about $0.83 \\times 10^{-10}$ leaves a net gain of about 38 microseconds per day."
+      },
+      "figure": { "caption": "Bar chart of the daily offsets: special relativity minus 7.2, general relativity plus 45.7, and the net plus 38.4 microseconds per day that the factory offset cancels." },
+      "example": {
+        "title": "Tuning the factory offset",
+        "problem": "The GPS master clock rate is $10.23\\,\\text{MHz}$. Given the official net fractional offset of $4.4647 \\times 10^{-10}$, to what frequency must the satellite oscillator be set on the ground?",
+        "steps": [
+          "The oscillator must run slow by the predicted fraction: $\\Delta f = 10.23 \\times 10^6 \\times 4.4647 \\times 10^{-10}$.",
+          "$\\Delta f = 4.567 \\times 10^{-3}\\,\\text{Hz} = 0.004567\\,\\text{Hz}$ below nominal.",
+          "Ground setting: $10,230,000 - 0.004567 = 10,229,999.995433\\,\\text{Hz}$.",
+          "In orbit the relativistic gain restores the rate to $10.23\\,\\text{MHz}$ as observed from the ground."
+        ],
+        "result": "Set the clock to $10.22999999543\\,\\text{MHz}$ on the ground, $0.00457\\,\\text{Hz}$ low."
+      },
+      "checks": [
+        { "question": "The net offset of 38.4 microseconds per day corresponds to what ranging error in meters per day (use c = 299,792,458 m/s)?", "answer": 11512, "placeholder": "Enter a number" },
+        { "question": "What is the deliberate pre-launch detuning of satellite clocks called?", "answer": ["factory offset", "offset", "factory"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "orbit",
+        "title": "Mini Experiment: altitude sets both corrections",
+        "description": "Raise the orbit altitude and watch the period grow while the speed falls, shifting the balance of the two relativistic corrections.",
+        "config": { "mode": "orbit" },
+        "sliders": [
+          { "key": "altitude", "label": "Orbit altitude", "min": 400, "max": 36000, "step": 100, "value": 20180, "unit": "km" },
+          { "key": "eccentricity", "label": "Eccentricity", "min": 0, "max": 0.8, "step": 0.01, "value": 0.01, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Trilateration: From Nanoseconds to Meters",
+      "paragraphs": [
+        "With four or more pseudoranges the receiver solves a system of nonlinear equations for its three position coordinates plus its clock bias. Because each satellite position is known from the broadcast <strong>ephemeris</strong>, every pseudorange constrains the receiver to a sphere whose radius is shifted by the unknown bias, and the solution is found by linearizing around a guess and iterating a least-squares fit. With more than four satellites in view, the extra measurements sharpen accuracy and enable fault detection.",
+        "The geometry of the visible satellites matters as much as their number. When satellites cluster together in one part of the sky, small ranging errors amplify into large position errors; when they spread widely across the sky, the fix tightens. This sensitivity is quantified by <strong>dilution of precision</strong> (DOP): a unitless multiplier, often between 1 and 3, that scales ranging uncertainty into position uncertainty. Receivers display DOP alongside every fix so users can judge its trustworthiness.",
+        "The brutal conversion factor $c \\approx 0.30\\,\\text{m/ns}$ sets every error budget: one nanosecond of uncorrected clock error costs 30 cm of range, and 38 microseconds per day would cost 11.5 km. Ionospheric delays of tens of nanoseconds, multipath of a few nanoseconds, and receiver noise near one nanosecond all compete once relativity is removed. Modern dual-frequency receivers cancel most ionospheric error, leaving multipath and satellite geometry as the dominant limits at the meter level."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Least-squares fix and GDOP",
+        "tex": "$$\\Delta\\vec{x} = (G^T G)^{-1} G^T \\,\\Delta\\vec{\\rho},\\qquad \\text{GDOP} = \\sqrt{\\text{tr}\\,[(G^T G)^{-1}]}$$",
+        "note": "$\\Delta\\vec{x}$ is the correction to position plus clock bias, $G$ the geometry matrix of line-of-sight unit vectors, $\\Delta\\vec{\\rho}$ the pseudorange residuals, and GDOP the geometric dilution of precision."
+      },
+      "figure": { "caption": "The light-travel scale from 1 nanosecond (0.30 m) to 38 microseconds (11.5 km), showing why only nanosecond-level timing yields meter-level positions." },
+      "example": {
+        "title": "From timing residual to position error",
+        "problem": "After all corrections, a receiver has a residual timing uncertainty of $10\\,\\text{ns}$ per pseudorange and a geometric dilution of precision of $2.0$. Estimate the position uncertainty.",
+        "steps": [
+          "Convert timing to ranging: $10\\,\\text{ns} \\times 0.2998\\,\\text{m/ns} = 3.0\\,\\text{m}$ of range uncertainty.",
+          "Geometry multiplies range error into position error: $\\sigma_{pos} = \\text{DOP} \\times \\sigma_{range}$.",
+          "$\\sigma_{pos} = 2.0 \\times 3.0\\,\\text{m} = 6.0\\,\\text{m}$.",
+          "Cutting either the timing residual or the DOP in half would halve the position error."
+        ],
+        "result": "About $6\\,\\text{m}$ of position uncertainty from $10\\,\\text{ns}$ of timing noise at DOP $2$."
+      },
+      "checks": [
+        { "question": "A timing residual of 5 ns corresponds to what ranging error in meters (use c = 0.2998 m/ns)?", "answer": 1.5, "placeholder": "Enter a number" },
+        { "question": "What is the unitless multiplier that scales ranging error into position error called?", "answer": ["dilution of precision", "dop", "gdop"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Synchronizing the System: Ground Clocks and the Sagnac Effect",
+      "paragraphs": [
+        "Relativity does not end with the factory offset. Real orbits are slightly eccentric, so each satellite speed and altitude oscillate around their nominal values once per revolution, making the combined relativistic correction wobble with an amplitude of tens of nanoseconds. GPS handles this with a periodic correction $\\Delta t_r = F e\\sqrt{A}\\sin E_k$ computed live by every receiver from the broadcast eccentricity $e$, semi-major axis $A$, and eccentric anomaly $E_k$. For a typical eccentricity of 0.01 the amplitude is about 23 ns, worth 7 m of range.",
+        "A separate timing subtlety comes from Earth rotation during the roughly 70 ms that the signal is in flight: the receiver moves while the signal travels. The resulting <strong>Sagnac effect</strong> reaches about 133 ns for signals crossing the rotating frame, equivalent to 40 m of range, and receivers must correct it using the known satellite-receiver geometry. It is a consequence of synchronizing clocks in a rotating frame rather than of spacetime curvature, but it is relativistic in spirit and mandatory in practice.",
+        "The ground control segment closes the loop. A global network of monitor stations compares every satellite clock against the GPS master timescale, fits polynomial clock corrections plus orbit updates, and uploads them for rebroadcast in the navigation message. Receivers apply $\\Delta t_{sv} = a_{f0} + a_{f1}(t-t_{oc}) + \\Delta t_r$ to each satellite before solving for position. The whole system is thus a planet-scale exercise in keeping clocks synchronized across frames that move and rotate relative to one another."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Satellite clock correction",
+        "tex": "$$\\Delta t_{sv} = a_{f0} + a_{f1}(t - t_{oc}) + \\Delta t_r,\\qquad \\Delta t_r = F\\, e\\sqrt{A}\\,\\sin E_k$$",
+        "note": "$a_{f0}$ and $a_{f1}$ are the broadcast clock bias and drift, $t_{oc}$ the reference epoch, $F = -4.4428 \\times 10^{-10}\\,\\text{s}/\\sqrt{\\text{m}}$, $e$ the eccentricity, $A$ the semi-major axis, and $E_k$ the eccentric anomaly."
+      },
+      "figure": { "caption": "An eccentric orbit with perigee and apogee marked beside the sinusoidal periodic clock correction of amplitude 23 ns for eccentricity 0.01." },
+      "example": {
+        "title": "Amplitude of the periodic correction",
+        "problem": "A GPS satellite has eccentricity $e = 0.01$ and semi-major axis $A = 26,560\\,\\text{km}$. Compute the amplitude of the periodic relativistic correction $\\Delta t_r$.",
+        "steps": [
+          "Take the amplitude $F e\\sqrt{A}$ with $F = 4.4428 \\times 10^{-10}\\,\\text{s}/\\sqrt{\\text{m}}$.",
+          "$\\sqrt{A} = \\sqrt{2.656 \\times 10^7} = 5,154\\,\\sqrt{\\text{m}}$.",
+          "Amplitude $= 4.4428 \\times 10^{-10} \\times 0.01 \\times 5,154 = 2.29 \\times 10^{-8}\\,\\text{s}$.",
+          "That is $22.9\\,\\text{ns}$, worth $22.9 \\times 0.30 \\approx 6.9\\,\\text{m}$ of range at the peaks."
+        ],
+        "result": "About $23\\,\\text{ns}$ of periodic clock swing, or $7\\,\\text{m}$ of range."
+      },
+      "checks": [
+        { "question": "The maximum Sagnac correction of 133 ns equals what range in meters (use c = 0.2998 m/ns)?", "answer": 40, "placeholder": "Enter a number" },
+        { "question": "What is the rotating-frame timing effect of up to 133 ns called?", "answer": ["sagnac", "sagnac effect"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: Doppler shift of satellite signals",
+        "description": "Change the carrier frequency and amplitude to see how the approaching satellite signal compresses and shifts.",
+        "config": { "mode": "doppler" },
+        "sliders": [
+          { "key": "frequency", "label": "Carrier frequency", "min": 1, "max": 2, "step": 0.01, "value": 1.58, "unit": "GHz" },
+          { "key": "amplitude", "label": "Signal amplitude", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Small But Real: Shapiro Delay and Frame Dragging",
+      "paragraphs": [
+        "Beyond the two headline corrections, general relativity predicts subtler effects that GPS can safely ignore but physicists still measure. The <strong>Shapiro delay</strong> is the extra travel time of signals passing through curved spacetime near a massive body; for GPS geometries it amounts to roughly 55 ps, worth under two centimeters of range. Standard receivers neglect it entirely, leaving it buried in noise far below the multipath and ionosphere floors.",
+        "Rotating masses also drag spacetime around with them, an effect called <strong>frame dragging</strong> or the Lense-Thirring effect. Earth spin twists nearby inertial frames enough to shift satellite orbital planes by meters per year cumulatively, yet the direct timing effect on GPS clocks is at the picosecond-per-day level, ten thousand times smaller than the main corrections. It was measured around Earth by the Gravity Probe B gyroscopes in 2004-2005 and by laser ranging to the LAGEOS and LARES satellites.",
+        "Listing these tiny terms completes the error budget honestly: relativity contributes 38 microseconds per day that must be corrected, tens of nanoseconds of periodic and Sagnac terms that receivers compute live, and picosecond-level Shapiro and frame-dragging terms that only geodesists and fundamental-physics missions care about. Knowing where to stop is part of engineering. GPS draws the line exactly where the physics demands: every term above one nanosecond is handled, and everything below is documented and set aside."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Shapiro time delay",
+        "tex": "$$\\Delta t_{\\text{Shapiro}} = \\frac{2GM}{c^3}\\,\\ln\\left(\\frac{r_1 + r_2 + R}{r_1 + r_2 - R}\\right)$$",
+        "note": "$r_1$ and $r_2$ are the transmitter and receiver distances from Earth center, $R$ the straight-line path length, and $2GM/c^3 \\approx 29.6\\,\\text{ps}$ sets the scale for Earth."
+      },
+      "figure": { "caption": "Signal paths grazing Earth: the curved-spacetime path arrives about 55 ps late (Shapiro delay) while Earth spin swirls nearby inertial frames (frame dragging)." },
+      "example": {
+        "title": "How big is the Shapiro delay for GPS?",
+        "problem": "Estimate the Shapiro delay for a GPS signal with $r_1 = 26,560\\,\\text{km}$, $r_2 = 6,378\\,\\text{km}$, and path length $R = 24,000\\,\\text{km}$, and convert it to range.",
+        "steps": [
+          "Scale factor: $2GM/c^3 = 2 \\times 3.986 \\times 10^{14}/(2.99792458 \\times 10^8)^3 = 29.6\\,\\text{ps}$.",
+          "Log factor: $(r_1+r_2+R)/(r_1+r_2-R) = 56,938/8,938 = 6.37$, and $\\ln(6.37) = 1.85$.",
+          "Delay: $29.6\\,\\text{ps} \\times 1.85 = 54.8\\,\\text{ps} \\approx 55\\,\\text{ps}$.",
+          "Range worth: $55 \\times 10^{-12} \\times 2.998 \\times 10^8 = 0.0165\\,\\text{m} = 1.65\\,\\text{cm}$."
+        ],
+        "result": "About $55\\,\\text{ps}$, worth $1.6\\,\\text{cm}$: safely neglected by standard receivers."
+      },
+      "checks": [
+        { "question": "A Shapiro delay of 55 ps corresponds to how many millimeters of range (use c = 299,792,458 m/s)?", "answer": 16.5, "placeholder": "Enter a number" },
+        { "question": "What is the extra signal travel time through curved spacetime near a mass called?", "answer": ["shapiro", "shapiro delay"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "GPS as a Daily Test of Einstein",
+      "paragraphs": [
+        "Every position fix is a successful prediction of both special and general relativity. If the 38-microsecond daily offset were omitted, navigation errors would grow by 11.5 km per day, so the entire system functions as a continuous, billion-user test of Einstein's theories. Dedicated experiments agree: the Hafele-Keating flights of 1971 carried atomic clocks around the world and measured the predicted east-west asymmetry, and Gravity Probe A in 1976 verified gravitational redshift to 70 parts per million.",
+        "Modern timing pushes further. Two Galileo satellites stranded in eccentric orbits in 2014 became an accidental relativity laboratory, confirming gravitational redshift to about 30 parts per million as their altitudes oscillated daily. Pulsar timing arrays and proposed space optical clocks aim for parts in $10^{18}$, where even centimeter-level height differences show measurable redshift. Each generation turns yesterday's fundamental physics into today's engineering correction.",
+        "The lesson generalizes: precision measurement always refights the battle between Newton and Einstein at ever smaller scales. Surveyors already correct for solid-Earth tides, ocean loading, and antenna phase-center offsets at the millimeter level, and future navigation may need live Shapiro and higher-order gravity terms. GPS began as a military ranging system and became humanity's largest applied-relativity experiment, ticking 38 microseconds ahead of Newton every single day."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Testing the redshift",
+        "tex": "$$\\frac{\\Delta f}{f} = (1 + \\alpha)\\,\\frac{\\Delta\\Phi}{c^2},\\qquad |\\alpha| < 10^{-4}$$",
+        "note": "$\\alpha$ is zero if general relativity is exactly correct; experiments from Gravity Probe A to the Galileo eccentric satellites bound it below one part in ten thousand."
+      },
+      "figure": { "caption": "Timeline of relativity tests from Pound-Rebka (1959) to the Galileo eccentric satellites (2014), beside the 11.5 km per day error growth without correction." },
+      "example": {
+        "title": "One week without relativity",
+        "problem": "Suppose the net relativistic offset of $38.4\\,\\mu\\text{s}$ per day were never corrected. How large would the accumulated ranging error be after 7 days?",
+        "steps": [
+          "Accumulated time error: $38.4\\,\\mu\\text{s/day} \\times 7\\,\\text{days} = 268.8\\,\\mu\\text{s}$.",
+          "Convert with light speed: $268.8 \\times 10^{-6} \\times 2.99792458 \\times 10^8$.",
+          "$268.8 \\times 299.79 = 80,584\\,\\text{m} \\approx 81\\,\\text{km}$.",
+          "Positions would be off by a full county within a week, and by 4,200 km within a year."
+        ],
+        "result": "About $81\\,\\text{km}$ of error after one uncorrected week."
+      },
+      "checks": [
+        { "question": "With 11.5 km of error accumulating per day, how many kilometers of error build up in 7 days?", "answer": 81, "placeholder": "Enter a number" },
+        { "question": "Which 1971 experiment flew atomic clocks eastward and westward around the world?", "answer": ["hafele-keating", "hafele", "keating"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "gravity",
+        "title": "Mini Experiment: redshift near compact objects",
+        "description": "Raise the mass and shrink the radius to see gravitational redshift grow from GPS-scale parts per billion toward a black hole.",
+        "config": { "mode": "well" },
+        "sliders": [
+          { "key": "mass", "label": "Central mass", "min": 0.1, "max": 10, "step": 0.1, "value": 1, "unit": "solar masses" },
+          { "key": "radius", "label": "Object radius", "min": 1, "max": 50, "step": 1, "value": 10, "unit": "km" }
+        ]
+      }
+    }
+  ]
+}

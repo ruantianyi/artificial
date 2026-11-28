@@ -1,0 +1,292 @@
+{
+  "slug": "quantum_computing",
+  "title": "Quantum Computing & Qubits",
+  "subtitle": "Master qubits, superposition, and entanglement, then run the landmark gates and algorithms - from Bell pairs to Grover search - while learning how decoherence challenges real hardware.",
+  "heroLead": "The Power of",
+  "overview": "A qubit holds a superposition of 0 and 1 until measurement collapses it. This lesson builds the Bloch sphere, single-qubit gates, Bell pairs, and Grover search step by step, then faces decoherence and the engineering of real processors, with interactive simulators and worked examples throughout.",
+  "sim": {
+    "type": "cs",
+    "title": "Qubit Gate Lab: Rotate, Superpose, Measure",
+    "description": "Change the gate angle and the shot count, then watch the measured fractions converge to the Born-rule probabilities.",
+    "config": { "mode": "gates" },
+    "sliders": [
+      { "key": "n", "label": "Measurement shots (n)", "min": 10, "max": 1000, "step": 10, "value": 200, "unit": "shots" },
+      { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" },
+      { "key": "a", "label": "Gate angle (a)", "min": 0, "max": 360, "step": 15, "value": 90, "unit": "deg" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "From Bits to Qubits",
+      "paragraphs": [
+        "A classical bit is always in exactly one of two states, 0 or 1, stored as a voltage level or a magnetic domain. A <strong>qubit</strong> is the quantum version: a two-level system such as an electron spin, a photon polarization, or the lowest two energy levels of a superconducting circuit. Unlike a bit, a qubit can exist in a <strong>superposition</strong> of 0 and 1 at the same time. This does not mean secretly being one or the other; the superposition is a genuinely new physical state.",
+        "Mathematically, the state of one qubit is a vector $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, where $|0\\rangle$ and $|1\\rangle$ are the basis states and the <strong>amplitudes</strong> $\\alpha$ and $\\beta$ are complex numbers. The amplitudes must satisfy the <strong>normalization</strong> condition $|\\alpha|^2 + |\\beta|^2 = 1$, which guarantees that the measurement probabilities add to one. Because $\\alpha$ and $\\beta$ vary continuously, a single qubit has infinitely many possible states, yet a single measurement still reveals at most one bit of information.",
+        "Concrete hardware makes these abstractions real. In a trapped-ion qubit, $|0\\rangle$ and $|1\\rangle$ are two electronic orbitals of one atom; in a photonic qubit they are horizontal and vertical polarization; in a transmon qubit they are quantized oscillation levels of a tiny superconducting circuit chilled near absolute zero. The bracket notation $|\\cdot\\rangle$, called a <strong>ket</strong>, was introduced by Paul Dirac and is read as the state vector of the system. With this language in place, we can ask the central question: what happens when we measure?"
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Qubit state and normalization",
+        "tex": "$$|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle,\\qquad |\\alpha|^2+|\\beta|^2=1$$",
+        "note": "$|0\\rangle$ and $|1\\rangle$ are the computational basis states, $\\alpha$ and $\\beta$ are complex probability amplitudes, and the normalization condition holds for every valid single-qubit state."
+      },
+      "figure": { "caption": "A classical bit locked at 0 or 1 beside a qubit in superposition, with amplitude bars alpha = 0.6 and beta = 0.8 giving measurement probabilities 0.36 and 0.64." },
+      "example": {
+        "title": "Normalizing a qubit state",
+        "problem": "A qubit is prepared with unnormalized amplitudes $3$ for $|0\\rangle$ and $4$ for $|1\\rangle$. Find the normalized state and the probability of measuring $0$.",
+        "steps": [
+          "Norm: $N = \\sqrt{3^2+4^2} = \\sqrt{25} = 5$.",
+          "Divide each amplitude by $N$: $\\alpha = 3/5 = 0.6$, $\\beta = 4/5 = 0.8$.",
+          "Normalized state: $|\\psi\\rangle = 0.6|0\\rangle + 0.8|1\\rangle$.",
+          "Measurement probability: $P(0) = |0.6|^2 = 0.36$."
+        ],
+        "result": "$|\\psi\\rangle = 0.6|0\\rangle + 0.8|1\\rangle$ with $P(0) = 0.36$ and $P(1) = 0.64$."
+      },
+      "checks": [
+        { "question": "A qubit has unnormalized amplitudes $1$ for $|0\\rangle$ and $2$ for $|1\\rangle$. What is $P(1)$ after normalization?", "answer": 0.8, "placeholder": "Enter a number" },
+        { "question": "What is the bracket notation $|\\psi\\rangle$ for a quantum state vector called?", "answer": ["ket", "dirac", "dirac notation"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Measurement and the Born Rule",
+      "paragraphs": [
+        "Measurement is where quantum strangeness meets the laboratory readout. The <strong>Born rule</strong> says that a qubit $|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$ measured in the computational basis returns $0$ with probability $P(0) = |\\alpha|^2$ and $1$ with probability $P(1) = |\\beta|^2$. The outcome is fundamentally random: identical preparations give different results, and no hidden record of the outcome exists before the measurement. Only the probabilities are determined by the state.",
+        "The act of measuring also changes the state, a process called <strong>collapse</strong>. If the result is $0$, the state becomes $|0\\rangle$ afterward, so an immediate second measurement is guaranteed to repeat $0$. This is why one measurement reveals only one bit: the rich continuous values of $\\alpha$ and $\\beta$ are gone, replaced by a single definite outcome. Extracting the full state requires preparing and measuring many identical copies, a costly procedure called tomography.",
+        "Over many repetitions, called <strong>shots</strong>, the relative frequencies converge to the Born probabilities. Measuring one thousand copies of the equal superposition $|+\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2}$ yields roughly five hundred zeros and five hundred ones, with typical statistical fluctuations of about $\\sqrt{1000}/2 \\approx 16$ counts. Experimenters therefore quote results with error bars and run thousands of shots. The mini-simulator below lets you roll these quantum dice yourself and watch the histogram settle down."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Born rule and collapse",
+        "tex": "$$P(0)=|\\alpha|^2,\\qquad P(1)=|\\beta|^2,\\qquad |\\psi\\rangle \\to |0\\rangle \\text{ or } |1\\rangle$$",
+        "note": "$P(0)$ and $P(1)$ are the outcome probabilities for a computational-basis measurement, and the arrow shows the state collapsing to the observed basis state."
+      },
+      "figure": { "caption": "Histogram of 1000 simulated shots on a qubit with P(0) = 1/3, showing about 333 zeros and 667 ones with dashed lines at the Born-rule expectations." },
+      "example": {
+        "title": "Shot statistics for a biased qubit",
+        "problem": "A qubit is in the state $|\\psi\\rangle = (1/\\sqrt{3})|0\\rangle + \\sqrt{2/3}|1\\rangle$. Predict $P(0)$ and the expected number of zeros in $600$ shots, with the standard deviation.",
+        "steps": [
+          "$P(0) = |1/\\sqrt{3}|^2 = 1/3 \\approx 0.333$ and $P(1) = 2/3$.",
+          "Expected zeros: $600 \\times 1/3 = 200$.",
+          "Binomial standard deviation: $\\sigma = \\sqrt{600(1/3)(2/3)} = \\sqrt{133.3} \\approx 11.5$.",
+          "So about $200 \\pm 12$ zeros are expected in the run."
+        ],
+        "result": "$P(0) = 1/3$; expect $200 \\pm 12$ zeros in $600$ shots."
+      },
+      "checks": [
+        { "question": "A qubit has real amplitude $\\beta = 0.6$. What is $P(1)$?", "answer": 0.36, "placeholder": "Enter a number" },
+        { "question": "What is the measurement-induced change of the state to the observed outcome called?", "answer": ["collapse"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: rolling quantum dice",
+        "description": "Set the Born probability and the shot count, then watch the measured fraction of ones converge to p.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Shot count (n)", "min": 10, "max": 2000, "step": 10, "value": 600, "unit": "shots" },
+          { "key": "p", "label": "Born probability P(1)", "min": 0, "max": 1, "step": 0.05, "value": 0.5, "unit": "prob" }
+        ]
+      }
+    },
+    {
+      "title": "The Bloch Sphere",
+      "paragraphs": [
+        "Every pure single-qubit state can be drawn as a point on a sphere. Writing the amplitudes in polar form and dropping the unobservable overall phase gives $|\\psi\\rangle = \\cos(\\theta/2)|0\\rangle + e^{i\\phi}\\sin(\\theta/2)|1\\rangle$, where $\\theta$ runs from $0$ to $\\pi$ and $\\phi$ from $0$ to $2\\pi$. These are exactly the polar and azimuthal angles of a sphere of radius one: the <strong>Bloch sphere</strong>. Each point is one distinct qubit state, and each state appears exactly once.",
+        "The poles are the basis states: the north pole ($\\theta = 0$) is $|0\\rangle$ and the south pole ($\\theta = \\pi$) is $|1\\rangle$. The equator ($\\theta = \\pi/2$) holds the equal superpositions: $|+\\rangle$ and $|-\\rangle$ on the $x$ axis, $|+i\\rangle$ and $|-i\\rangle$ on the $y$ axis. Latitude therefore encodes the measurement probabilities, since $P(0) = \\cos^2(\\theta/2)$, while longitude encodes the relative <strong>phase</strong> between the amplitudes, which controls interference but never affects computational-basis probabilities.",
+        "Real qubits are rarely perfectly pure: noise shrinks the Bloch vector inside the sphere, and the vector length measures purity. Single-qubit gates become simple <strong>rotations</strong> of the arrow: the X gate flips it about the $x$ axis, Z about the $z$ axis, and the Hadamard gate swings the north pole onto the $x$ axis. Thinking geometrically turns abstract matrix algebra into visible motion, which is why experimentalists sketch pulses as paths on the sphere."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bloch sphere parametrization",
+        "tex": "$$|\\psi\\rangle = \\cos\\frac{\\theta}{2}|0\\rangle + e^{i\\phi}\\sin\\frac{\\theta}{2}|1\\rangle$$",
+        "note": "$\\theta$ is the polar angle from the $|0\\rangle$ pole, $\\phi$ is the azimuthal phase angle, and the global phase is unphysical so every pure state maps to exactly one point."
+      },
+      "figure": { "caption": "Bloch sphere with z axis from |0> at the north pole to |1> at the south pole, a state arrow at polar angle theta and azimuthal angle phi, and the equator of equal superpositions." },
+      "example": {
+        "title": "Locating the plus state",
+        "problem": "Find the Bloch angles $(\\theta, \\phi)$ of $|+\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2}$ and its Cartesian coordinates $(x, y, z)$.",
+        "steps": [
+          "Match amplitudes: $\\cos(\\theta/2) = 1/\\sqrt{2}$, so $\\theta/2 = \\pi/4$ and $\\theta = \\pi/2$.",
+          "The $|1\\rangle$ coefficient is positive real, so $e^{i\\phi} = 1$ and $\\phi = 0$.",
+          "Cartesian: $x = \\sin\\theta\\cos\\phi = 1$, $y = \\sin\\theta\\sin\\phi = 0$, $z = \\cos\\theta = 0$.",
+          "The state sits on the equator on the $+x$ axis, as expected for $|+\\rangle$."
+        ],
+        "result": "$(\\theta, \\phi) = (\\pi/2, 0)$, the point $(1, 0, 0)$."
+      },
+      "checks": [
+        { "question": "What is the polar angle $\\theta$ of $|1\\rangle$ in degrees?", "answer": 180, "placeholder": "Enter a number" },
+        { "question": "Which circle on the Bloch sphere holds all equal superpositions of 0 and 1?", "answer": ["equator"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Single-Qubit Gates",
+      "paragraphs": [
+        "Classical logic gates such as AND irreversibly erase information, but every quantum gate must be <strong>unitary</strong>: a rotation-like matrix $U$ with $U^\\dagger U = I$ that preserves probabilities and can always be undone. On one qubit the workhorses are the bit-flip $X$, the phase-flip $Z$, and the <strong>Hadamard</strong> gate $H$, which maps basis states to equal superpositions. Because gates are matrices, applying two in a row is just matrix multiplication, read right to left.",
+        "The matrices are delightfully simple: $X$ swaps the two amplitudes while $H$ adds and subtracts them with a $1/\\sqrt{2}$ factor. Acting on $|0\\rangle = (1, 0)$, the Hadamard gate gives $H|0\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2} = |+\\rangle$. Continuous <strong>rotation gates</strong> $R_x$, $R_y$, and $R_z$ generalize these flips to arbitrary angles: an $R_x(\\pi)$ pulse is exactly $X$ up to an irrelevant global phase, which is how microwave bursts physically implement gates.",
+        "A small gate set can build anything: $H$ plus the $T$ gate (a $\\pi/4$ phase shift) approximates every single-qubit rotation, and adding the two-qubit CNOT makes the set <strong>universal</strong>. Real gates are imperfect, with about one error per thousand operations on leading hardware, so compilers work hard to use as few as possible. The mini-simulator below applies a 2x2 matrix to a state vector so you can feel how gates steer amplitudes before we entangle two qubits."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Pauli-X and Hadamard gates",
+        "tex": "$$X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad H|0\\rangle=|+\\rangle$$",
+        "note": "$X$ swaps the $|0\\rangle$ and $|1\\rangle$ amplitudes, $H$ maps basis states to equal superpositions, and both gates are unitary and self-inverse."
+      },
+      "figure": { "caption": "Single-qubit circuit wire carrying |0> through an H gate then a Z gate, with the 2x2 matrices of H and Z and the state after each step." },
+      "example": {
+        "title": "Hadamard on the one state",
+        "problem": "Apply the Hadamard gate to $|1\\rangle = (0, 1)$ and find the resulting state and $P(0)$.",
+        "steps": [
+          "Matrix multiply: $H|1\\rangle = (1/\\sqrt{2})[(1)(0)+(1)(1)], [(1)(0)+(-1)(1)] = (1/\\sqrt{2})(1, -1)$.",
+          "Read off the state: $(|0\\rangle - |1\\rangle)/\\sqrt{2} = |-\\rangle$.",
+          "Probabilities: $P(0) = |1/\\sqrt{2}|^2 = 0.5$ and $P(1) = 0.5$.",
+          "The minus sign is a relative phase: invisible in the $Z$ basis but decisive for interference."
+        ],
+        "result": "$H|1\\rangle = |-\\rangle$ with $P(0) = P(1) = 0.5$."
+      },
+      "checks": [
+        { "question": "Starting from $|0\\rangle$, apply $X$. What is $P(1)$?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Which single-qubit gate swaps $|0\\rangle$ and $|1\\rangle$?", "answer": ["x", "pauli-x", "pauli x", "not", "x gate"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: steering amplitudes with matrices",
+        "description": "Tune the matrix entries and watch the state vector move like amplitudes under a gate.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Matrix entry a", "min": -2, "max": 2, "step": 0.1, "value": 0, "unit": "coef" },
+          { "key": "b", "label": "Matrix entry b", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "coef" }
+        ]
+      }
+    },
+    {
+      "title": "Two Qubits and Entanglement",
+      "paragraphs": [
+        "Two qubits live in a four-dimensional space spanned by $|00\\rangle$, $|01\\rangle$, $|10\\rangle$, and $|11\\rangle$, with a general state $\\alpha|00\\rangle + \\beta|01\\rangle + \\gamma|10\\rangle + \\delta|11\\rangle$ normalized by $|\\alpha|^2 + |\\beta|^2 + |\\gamma|^2 + |\\delta|^2 = 1$. Some states factor into independent single-qubit states, such as $|+\\rangle|0\\rangle$, but others cannot be split at all. These inseparable states are <strong>entangled</strong>, and they have no classical analogue.",
+        "The simplest entangled states are the four <strong>Bell states</strong>, led by $|\\Phi^+\\rangle = (|00\\rangle + |11\\rangle)/\\sqrt{2}$. A short circuit builds it: apply $H$ to the first qubit of $|00\\rangle$, giving $(|00\\rangle + |10\\rangle)/\\sqrt{2}$, then a <strong>CNOT</strong> with the first qubit as control flips the second exactly when the first is $1$, yielding $(|00\\rangle + |11\\rangle)/\\sqrt{2}$. Measuring both qubits now gives $00$ or $11$ with probability one half each, and never $01$ or $10$.",
+        "Entanglement correlates without communicating: measuring one qubit instantly determines the other, yet the outcomes are random, so no message travels faster than light. Bell-test experiments, recognized by the 2022 Nobel Prize in Physics, proved these correlations exceed anything local classical variables allow. Entangled pairs are the fuel of teleportation, superdense coding, and many algorithms, which is why every quantum processor is judged by the quality of its two-qubit gates."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bell state and CNOT action",
+        "tex": "$$|\\Phi^+\\rangle = \\frac{|00\\rangle+|11\\rangle}{\\sqrt{2}},\\qquad \\text{CNOT}|c\\rangle|t\\rangle = |c\\rangle|t \\oplus c\\rangle$$",
+        "note": "$|\\Phi^+\\rangle$ is the maximally entangled Bell pair, and CNOT flips the target bit $t$ exactly when the control bit $c$ equals $1$."
+      },
+      "figure": { "caption": "Two-qubit circuit building a Bell pair: H on the upper wire followed by a CNOT, with outcome bars showing 50 percent for 00, 50 percent for 11, and zero for 01 and 10." },
+      "example": {
+        "title": "Building a Bell pair step by step",
+        "problem": "Start from $|00\\rangle$. Apply $H$ to qubit $0$ (the left bit), then CNOT with control $0$ and target $1$. Find the final state and $P(11)$.",
+        "steps": [
+          "After $H$ on qubit $0$: $(|0\\rangle + |1\\rangle)|0\\rangle/\\sqrt{2} = (|00\\rangle + |10\\rangle)/\\sqrt{2}$.",
+          "CNOT flips the target when the control is $1$: $|00\\rangle \\to |00\\rangle$, $|10\\rangle \\to |11\\rangle$.",
+          "Final state: $(|00\\rangle + |11\\rangle)/\\sqrt{2} = |\\Phi^+\\rangle$.",
+          "$P(11) = |1/\\sqrt{2}|^2 = 0.5$."
+        ],
+        "result": "The circuit prepares $|\\Phi^+\\rangle$ with $P(00) = P(11) = 0.5$."
+      },
+      "checks": [
+        { "question": "In $|\\Phi^+\\rangle = (|00\\rangle + |11\\rangle)/\\sqrt{2}$, what is $P(00)$?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "What are the four maximally entangled two-qubit states called?", "answer": ["bell states", "bell state", "bell pairs", "bell pair"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Quantum Circuits and Simple Algorithms",
+      "paragraphs": [
+        "A <strong>quantum circuit</strong> reads left to right: each horizontal wire is a qubit starting in $|0\\rangle$, boxes are gates applied in order, and meters at the end are measurements. The design goal is <strong>interference</strong>: arrange the gates so that wrong answers cancel while the right answer is amplified. Unlike classical parallelism, which demands one processor per path, a quantum register explores all paths in superposition and interferes them at the end.",
+        "The landmark examples show the pattern. The Deutsch-Jozsa algorithm decides whether a function is constant or balanced with a single query instead of up to $2^{n-1}+1$ classical queries. <strong>Grover search</strong> finds a marked item among $N$ in about $(\\pi/4)\\sqrt{N}$ steps, a quadratic speedup with proven optimality. Shor's factoring algorithm goes further, breaking RSA-style cryptography in polynomial time on a large fault-tolerant machine.",
+        "Grover's loop is easy to visualize: each iteration reflects the amplitudes about their average, steadily growing the marked item while shrinking the rest. For $N = 16$, the optimum is $(\\pi/4)\\sqrt{16} \\approx 3.1$ iterations, so three rounds push the success probability above $95$ percent, while a classical search needs $8.5$ queries on average. Overshooting rotates past the peak, so counting iterations matters. Try the search mini-simulator to feel the quadratic advantage grow with $N$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Grover iteration count",
+        "tex": "$$k \\approx \\frac{\\pi}{4}\\sqrt{N}$$",
+        "note": "$k$ is the optimal number of Grover iterations and $N$ is the number of database items, giving a quadratic speedup over the $N/2$ average classical queries."
+      },
+      "figure": { "caption": "Grover search on N = 16: marked-item amplitude bars rising from 0.25 to 0.98 across iterations 0 to 3, with success probability passing 95 percent at the optimum." },
+      "example": {
+        "title": "Grover search on 16 items",
+        "problem": "A database holds $N = 16$ items with one marked. Estimate the optimal Grover iterations and compare with the classical average query count.",
+        "steps": [
+          "$\\sqrt{16} = 4$.",
+          "$k \\approx (\\pi/4) \\times 4 = \\pi \\approx 3.14$, so $3$ iterations.",
+          "After $3$ rounds the marked amplitude is $\\sin(7\\theta) \\approx 0.98$ with $\\theta = \\arcsin(1/4)$, so success exceeds $95$ percent.",
+          "Classically, $(16+1)/2 = 8.5$ queries are needed on average."
+        ],
+        "result": "$3$ Grover iterations beat $8.5$ classical queries on average."
+      },
+      "checks": [
+        { "question": "For Grover search on $N = 100$ items, what is the optimal iteration count to the nearest integer?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "What wave phenomenon amplifies the correct answer in Grover search?", "answer": ["interference"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: Grover versus classical search",
+        "description": "Grow the database size and compare Grover iteration steps against classical queries.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Database size (n)", "min": 4, "max": 256, "step": 4, "value": 16, "unit": "items" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Decoherence and Noise",
+      "paragraphs": [
+        "Qubits are exquisitely sensitive: every stray photon, vibration, or fluctuating charge entangles with them and leaks information to the environment. This decay of quantumness is <strong>decoherence</strong>. Energy relaxation, with timescale $T_1$, drags $|1\\rangle$ down to $|0\\rangle$, while <strong>dephasing</strong>, with timescale $T_2$, scrambles the relative phase between the amplitudes. On the Bloch sphere both effects shrink the arrow toward the center or the north pole.",
+        "Both processes are exponential. The excited population decays as $P_1(t) = e^{-t/T_1}$ and coherence as $F(t) = e^{-t/T_2}$, with the strict bound $T_2 \\le 2T_1$. A typical superconducting qubit has $T_1, T_2 \\approx 100$ microseconds while a single-qubit gate takes about $20$ nanoseconds, so roughly $5{,}000$ gates fit inside one coherence time. Trapped ions stretch $T_2$ to seconds but run slower gates; every platform trades speed against memory.",
+        "The long-term answer is <strong>quantum error correction</strong>: spread one logical qubit over many physical ones so that errors can be detected and fixed without measuring the data. The threshold theorem promises this works once physical error rates drop below a cutoff near $1$ percent for surface codes. The price is steep overhead, thousands of physical qubits per logical qubit, which is why scaling from hundreds of noisy qubits today to millions of corrected ones is the grand challenge."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Decoherence decay laws",
+        "tex": "$$P_1(t)=e^{-t/T_1},\\qquad F(t)=e^{-t/T_2},\\qquad T_2 \\le 2T_1$$",
+        "note": "$P_1$ is the excited-state population with relaxation time $T_1$, $F$ is the coherence with dephasing time $T_2$, and $t$ is the idle time."
+      },
+      "figure": { "caption": "Exponential coherence decay F(t) with T2 = 100 microseconds, marked at 0.607 after 50, 0.368 after 100, and 0.135 after 200 microseconds." },
+      "example": {
+        "title": "Idling inside the coherence window",
+        "problem": "A transmon qubit has $T_2 = 100$ microseconds. Find the remaining coherence after idling $50$ microseconds and after $200$ microseconds.",
+        "steps": [
+          "$F(t) = e^{-t/T_2}$ with $T_2 = 100$.",
+          "At $t = 50$: $F = e^{-50/100} = e^{-0.5} \\approx 0.607$.",
+          "At $t = 200$: $F = e^{-200/100} = e^{-2} \\approx 0.135$.",
+          "Idling four times longer leaves less than one quarter of the coherence."
+        ],
+        "result": "$F(50) \\approx 0.607$ and $F(200) \\approx 0.135$ with times in microseconds."
+      },
+      "checks": [
+        { "question": "A qubit has $T_2 = 80$ microseconds. What fraction of coherence remains after $80$ microseconds? Give $e^{-1}$ to three decimals.", "answer": 0.368, "placeholder": "Enter a number" },
+        { "question": "What is the environment-driven decay of quantum superposition called?", "answer": ["decoherence"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Building a Quantum Computer",
+      "paragraphs": [
+        "Building a quantum computer means isolating fragile qubits while still controlling each one precisely. <strong>Superconducting</strong> circuits from IBM and Google pack hundreds of qubits onto chips chilled to about $10$ millikelvin in dilution refrigerators. <strong>Trapped-ion</strong> systems from IonQ and Quantinuum hold near-perfect qubits in electromagnetic traps, while neutral-atom arrays from QuEra rearrange thousands of atoms with laser tweezers. Photonics and silicon spins offer further paths.",
+        "Milestones mark the climb. In 2019 Google's 53-qubit Sycamore ran a sampling task in $200$ seconds that classical estimates placed at $10{,}000$ years, the first claim of <strong>quantum advantage</strong>. Since then, larger processors and the first logical qubits with error rates below their physical parts (2023-2025) have shifted the race from raw qubit counts to corrected, useful computation. Each added qubit doubles the state space, so progress compounds exponentially.",
+        "The stakes are set by the scaling $D = 2^n$: simulating $50$ qubits needs about $16$ pebibytes just to store the amplitudes, beyond any supercomputer memory. Fault-tolerant machines with millions of physical qubits could then transform chemistry, materials, and optimization. You now hold the full map: superposition, measurement, the Bloch sphere, gates, entanglement, algorithms, and decoherence. The next step is to run real circuits on cloud hardware and watch these ideas execute."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Hilbert-space dimension",
+        "tex": "$$D = 2^n$$",
+        "note": "$D$ is the number of complex amplitudes needed to describe $n$ qubits, so the classical simulation cost doubles with every added qubit."
+      },
+      "figure": { "caption": "State-space dimension D = 2^n on a log scale from 1 to 10^15, with milestone markers at 10, 30, and 53 qubits and the 16 pebibyte storage cost at 50 qubits." },
+      "example": {
+        "title": "Why 50 qubits defeat supercomputers",
+        "problem": "Estimate the memory needed to store the full state of $n = 50$ qubits if each complex amplitude uses $16$ bytes, and express it in pebibytes ($1$ PiB $= 2^{50}$ bytes).",
+        "steps": [
+          "Amplitudes: $D = 2^{50} \\approx 1.13 \\times 10^{15}$.",
+          "Bytes: $16 \\times 2^{50} = 2^4 \\times 2^{50} = 2^{54}$.",
+          "$2^{54}/2^{50} = 2^4 = 16$ PiB.",
+          "No existing supercomputer has anywhere near $16$ PiB of RAM."
+        ],
+        "result": "About $16$ pebibytes, far beyond current supercomputer memory."
+      },
+      "checks": [
+        { "question": "How many amplitudes describe $n = 10$ qubits?", "answer": 1024, "placeholder": "Enter a number" },
+        { "question": "What is the demonstration of a quantum computer beating classical machines called?", "answer": ["quantum advantage", "quantum supremacy", "supremacy", "advantage"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: the doubling state space",
+        "description": "Vary the growth curve and watch the classical cost of simulation explode as qubits are added.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Prefactor (a)", "min": 0.5, "max": 2, "step": 0.1, "value": 1, "unit": "x" },
+          { "key": "b", "label": "Growth rate (b)", "min": 0.1, "max": 1, "step": 0.05, "value": 0.7, "unit": "/qubit" }
+        ]
+      }
+    }
+  ]
+}

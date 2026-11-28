@@ -1,0 +1,286 @@
+{
+  "slug": "heat_transfer",
+  "title": "Heat Transfer: Conduction, Convection, Radiation",
+  "subtitle": "Master the three modes of heat transfer and design insulation, fins, and heat exchangers with Fourier, Newton, and Stefan-Boltzmann rate laws.",
+  "heroLead": "The Flow of",
+  "overview": "Heat moves by conduction, convection, and radiation, and every engineered system from laptop fins to power-plant condensers lives or dies by these rates. This lesson derives Fourier conduction, Newton cooling, and Stefan-Boltzmann exchange, builds thermal resistance networks, analyzes transient cooling and heat exchangers, and ends with combined-mode design, all with interactive simulators and worked examples.",
+  "sim": {
+    "type": "fluid",
+    "title": "Flow Lab: Cooling a Hot Wall with Moving Fluid",
+    "description": "Change the coolant speed, surface area factor, and wall thickness to see how convection and conduction share the heat load.",
+    "config": { "mode": "pipe" },
+    "sliders": [
+      { "key": "speed", "label": "Coolant speed", "min": 0.1, "max": 10, "step": 0.1, "value": 2, "unit": "m/s" },
+      { "key": "areaRatio", "label": "Surface area factor", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "x" },
+      { "key": "depth", "label": "Wall thickness", "min": 0.01, "max": 0.5, "step": 0.01, "value": 0.1, "unit": "m" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Heat, Temperature, and the Three Modes",
+      "paragraphs": [
+        "Temperature measures the average kinetic energy of atoms and molecules, reported in kelvin or degrees Celsius, while <strong>heat</strong> is thermal energy in transit across a boundary because of a temperature difference. A hot cup of coffee and a cold iceberg both contain internal energy, but heat flows only from higher temperature to lower temperature, never the reverse without work input. This lesson is about rates: how many watts cross each square meter, and what controls that flux.",
+        "Conduction carries heat through matter by direct molecular collisions, from the hot handle of a metal spoon down to the cool end. Convection carries heat by moving fluid itself, as when a fan blows cool air across a warm heat sink or hot water rises in a kettle. Radiation carries heat as electromagnetic waves that need no medium at all, which is how sunlight crosses 150 million kilometers of vacuum to warm your skin.",
+        "Engineers quantify every mode with a <strong>rate equation</strong> that gives heat flow $q$ in watts or heat flux $q''$ in watts per square meter. Dividing total power by the area normal to the flow defines the flux, $q'' = q/A$, so a 2000 W heater spread over $0.5\\,\\text{m}^2$ imposes $4000\\,\\text{W/m}^2$. Each mode has its own rate law: Fourier law for conduction, Newton law for convection, and the Stefan-Boltzmann law for radiation. The rest of this lesson builds each law, combines them into resistance networks, and applies them to insulation, fins, and exchangers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Heat rate and heat flux",
+        "tex": "$$q'' = \\frac{q}{A}$$",
+        "note": "$q$ is the total heat transfer rate in watts, $A$ is the area normal to the heat flow in square meters, and $q''$ is the heat flux in watts per square meter."
+      },
+      "figure": { "caption": "The three modes side by side: conduction through a metal bar from the hot end to the cold end, convection as a fluid loop rising over a hot plate, and radiation as wavy arrows crossing empty space between a hot and a cold surface." },
+      "example": {
+        "title": "Heater panel flux and energy",
+        "problem": "A 2000 W electric space heater radiates from a front panel of area $0.50\\,\\text{m}^2$. Find the average heat flux leaving the panel, and the total energy delivered in 30 minutes.",
+        "steps": [
+          "Average flux is power over area: $q'' = q/A = 2000/0.50 = 4000\\,\\text{W/m}^2$.",
+          "Convert the run time to seconds: $30\\,\\text{min} = 30 \\times 60 = 1800\\,\\text{s}$.",
+          "Total energy is power times time: $E = qt = 2000 \\times 1800 = 3.6 \\times 10^6\\,\\text{J} = 3.6\\,\\text{MJ}$."
+        ],
+        "result": "$q'' = 4000\\,\\text{W/m}^2$ and $E = 3.6\\,\\text{MJ}$."
+      },
+      "checks": [
+        { "question": "A 1500 W hot plate has area $0.30\\,\\text{m}^2$. What is the average heat flux in W/m^2?", "answer": 5000, "placeholder": "Enter a number" },
+        { "question": "Which mode of heat transfer can cross a perfect vacuum?", "answer": ["radiation"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Conduction and Fourier's Law",
+      "paragraphs": [
+        "When one end of a metal rod sits in boiling water and the other in ice, heat flows steadily from hot to cold through the solid itself. Fourier <strong>conduction law</strong> states that the local heat flux is proportional to the local temperature gradient: $q''_x = -k\\,dT/dx$, where $k$ is the <strong>thermal conductivity</strong> in $\\text{W/m}\\cdot\\text{K}$. The minus sign enforces the second law: heat flows down the gradient, in the direction of falling temperature, so a negative slope $dT/dx$ gives a positive flux in $+x$.",
+        "Conductivity spans four orders of magnitude across common materials, which is why material choice dominates thermal design. Pure copper conducts at about $400\\,\\text{W/m}\\cdot\\text{K}$ and aluminum at $240$, while glass sits near $1.0$, brick near $0.7$, and still air at only $0.026$. Gases are superb insulators when trapped motionless in foam or fiberglass pores, but the same air becomes a strong coolant once it moves, because convection takes over. Diamond tops the chart near $2000\\,\\text{W/m}\\cdot\\text{K}$, which is why it feels cold and spreads heat in high-power electronics.",
+        "For a plane wall of thickness $L$ with faces held at $T_1$ and $T_2$, integrating Fourier law across the slab with constant $k$ gives $q = kA(T_1 - T_2)/L$. The temperature profile is a straight line from $T_1$ to $T_2$, steepest in thin or low-$k$ walls. Doubling the area or the temperature difference doubles the heat leak, while doubling the thickness halves it. This simple proportionality already explains why freezer walls are thick and foamy while cooking pans are thin and metallic."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Fourier law and the plane wall",
+        "tex": "$$q''_x = -k\\frac{dT}{dx},\\qquad q = \\frac{kA}{L}(T_1 - T_2)\\ \\text{(plane wall)}$$",
+        "note": "$k$ is the thermal conductivity, $dT/dx$ the local temperature gradient, $A$ the wall area, $L$ the thickness, and $T_1$ and $T_2$ the face temperatures with heat flowing from face 1 to face 2."
+      },
+      "figure": { "caption": "Steady conduction through a plane wall of thickness L: face temperatures T1 = 100 C and T2 = 20 C, uniform heat flux arrows q, and the straight-line temperature profile T(x) falling from T1 to T2." },
+      "example": {
+        "title": "Heat leak through a brick wall",
+        "problem": "A brick wall has $k = 0.72\\,\\text{W/m}\\cdot\\text{K}$, thickness $L = 0.20\\,\\text{m}$, and area $A = 12\\,\\text{m}^2$. The inner face is $22^\\circ\\text{C}$ and the outer face is $2^\\circ\\text{C}$. Find the steady heat loss.",
+        "steps": [
+          "The driving difference is $\\Delta T = 22 - 2 = 20\\,\\text{K}$, identical in kelvin and Celsius degrees.",
+          "Apply the plane-wall form: $q = kA\\Delta T/L = 0.72 \\times 12 \\times 20/0.20$.",
+          "Evaluate stepwise: $0.72 \\times 12 = 8.64$, then $8.64 \\times 20 = 172.8$, then $172.8/0.20 = 864\\,\\text{W}$."
+        ],
+        "result": "$q = 864\\,\\text{W}$ flowing outward through the wall."
+      },
+      "checks": [
+        { "question": "A glass window has k = 1.0 W/mK, thickness 4 mm, area 2.0 m^2, and faces 15 K apart. What is the heat loss in W?", "answer": 7500, "placeholder": "Enter a number" },
+        { "question": "Doubling the wall thickness at fixed temperatures will double or halve the steady conduction?", "answer": ["halve", "halves", "half"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: temperature gap drives conduction",
+        "description": "Raise the hot-face temperature or lower the cold-face temperature and watch the conducted heat flux follow the gap.",
+        "config": { "mode": "pv" },
+        "sliders": [
+          { "key": "Th", "label": "Hot face (Th)", "min": 300, "max": 600, "step": 5, "value": 400, "unit": "K" },
+          { "key": "Tc", "label": "Cold face (Tc)", "min": 250, "max": 350, "step": 5, "value": 300, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Thermal Resistance and Composite Walls",
+      "paragraphs": [
+        "Tracking every layer with Fourier law gets tedious, so engineers borrow the language of electric circuits. For a plane layer, $q = \\Delta T/R_t$ with <strong>thermal resistance</strong> $R_t = L/(kA)$ plays the role of Ohm law $I = V/R$: temperature difference drives the flow and resistance chokes it. Resistances in series add directly, $R_{total} = R_1 + R_2 + ...$, so a wall of brick plus foam plus plaster is solved with one division once the three resistances are known.",
+        "The largest resistance always dominates a series stack, which is the whole secret of insulation. A 10 cm brick leaf ($k = 0.72$) has $L/k = 0.14\\,\\text{m}^2\\text{K/W}$, while 8 cm of polyurethane foam ($k = 0.026$) contributes $3.1$, over twenty times more. Adding a second brick leaf barely changes the total, but one more centimeter of foam cuts the heat leak noticeably. Always attack the biggest resistance first: that is where each dollar and each centimeter buys the most saved watts.",
+        "Real walls also include thin air films and imperfect joints, modeled as extra series resistances. A <strong>contact resistance</strong> appears wherever two solids meet at rough spots with air-filled gaps, which is why thermal paste matters under a processor lid. Convection films on the inner and outer faces add $1/(hA)$ each, and in a stud wall the insulated cavity and the wooden stud form parallel paths whose conductances $1/R$ add. The same series-parallel algebra then sizes windows, roofs, and refrigerated trucks."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Thermal resistance in series",
+        "tex": "$$R_t = \\frac{L}{kA},\\qquad q = \\frac{\\Delta T}{R_{total}},\\qquad R_{total} = \\sum_i R_i\\ \\text{(series)}$$",
+        "note": "$R_t$ is the conduction resistance of one plane layer of thickness $L$, conductivity $k$, and area $A$; series layers add so the same $q$ crosses each one under the total $\\Delta T$."
+      },
+      "figure": { "caption": "A three-layer composite wall of brick, foam, and plaster with its series thermal circuit: three resistances R1, R2, R3 between T_hot and T_cold, and the piecewise-linear temperature profile with the steepest drop across the foam." },
+      "example": {
+        "title": "Brick plus foam composite wall",
+        "problem": "A $10\\,\\text{m}^2$ wall has 10 cm brick ($k = 0.72\\,\\text{W/m}\\cdot\\text{K}$) plus 8 cm foam ($k = 0.04\\,\\text{W/m}\\cdot\\text{K}$). Inside air is $20^\\circ\\text{C}$ and outside is $-5^\\circ\\text{C}$. Find the steady heat loss, neglecting surface films.",
+        "steps": [
+          "Resistances per unit area: $R''_1 = L_1/k_1 = 0.10/0.72 = 0.139\\,\\text{m}^2\\text{K/W}$ and $R''_2 = 0.08/0.04 = 2.00\\,\\text{m}^2\\text{K/W}$.",
+          "Series sum: $R''_{total} = 0.139 + 2.00 = 2.139\\,\\text{m}^2\\text{K/W}$, so $R_{total} = 2.139/10 = 0.2139\\,\\text{K/W}$.",
+          "Driving difference $\\Delta T = 20 - (-5) = 25\\,\\text{K}$ gives $q = 25/0.2139 = 116.9\\,\\text{W}$.",
+          "The foam carries $2.00/2.139 = 93.5$ percent of the temperature drop, confirming it dominates the stack."
+        ],
+        "result": "$q \\approx 117\\,\\text{W}$, with the foam blocking over 93 percent of the drop."
+      },
+      "checks": [
+        { "question": "Two slabs in series have R = 0.5 K/W each with 40 K across the stack. What is the heat flow in W?", "answer": 40, "placeholder": "Enter a number" },
+        { "question": "In a series stack, does the layer with the highest resistance carry the largest temperature drop: true or false?", "answer": ["true"], "placeholder": "Enter true or false" }
+      ]
+    },
+    {
+      "title": "Convection: Newton's Law of Cooling",
+      "paragraphs": [
+        "Whenever fluid moves past a surface it sweeps heat away, and engineers collapse all that complexity into one coefficient. Newton <strong>cooling law</strong> writes $q = hA(T_s - T_\\infty)$, where $h$ is the <strong>convective coefficient</strong> in $\\text{W/m}^2\\text{K}$, $T_s$ the surface temperature, and $T_\\infty$ the fluid temperature far away. Unlike conductivity, $h$ is not a material property: it depends on flow speed, geometry, and fluid properties, and finding it is half of convection analysis.",
+        "Convection splits into <strong>natural</strong> flow, driven by buoyancy as warm fluid expands and rises, and <strong>forced</strong> flow, driven by a fan, pump, or wind. Typical $h$ values tell the story: natural convection in air gives $5$ to $25$, forced air $10$ to $200$, forced water $100$ to $10{,}000$, and boiling or condensation up to $100{,}000\\,\\text{W/m}^2\\text{K}$. This ladder explains cooling strategy at a glance: still air barely cools, a fan helps greatly, and liquid cooling or boiling handles extreme fluxes.",
+        "The coefficient $h$ is set inside thin <strong>boundary layers</strong> hugging the surface, where velocity climbs from zero at the wall to the free-stream value and temperature blends from $T_s$ to $T_\\infty$. Faster flow thins these layers, steepens the gradients, and raises $h$, while roughness, turbulence, and small passages do the same. Because $h$ varies along a surface, textbook values are averages; local hot spots near the trailing edge or in wakes behind obstacles always deserve a second look."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Newton law of cooling",
+        "tex": "$$q = hA(T_s - T_{\\infty})$$",
+        "note": "$h$ is the average convective heat transfer coefficient, $A$ the wetted surface area, $T_s$ the surface temperature, and $T_{\\infty}$ the bulk fluid temperature far from the surface."
+      },
+      "figure": { "caption": "Forced flow over a hot flat plate: the velocity and thermal boundary layers grow from the leading edge, free-stream velocity U_inf and temperature T_inf, surface temperature Ts, and the local coefficient hx falling along the plate." },
+      "example": {
+        "title": "Processor heat sink in forced air",
+        "problem": "A finned heat sink exposes $A = 0.020\\,\\text{m}^2$ to forced air with $h = 60\\,\\text{W/m}^2\\text{K}$. The sink surface runs at $70^\\circ\\text{C}$ in $25^\\circ\\text{C}$ air. Find the heat removed.",
+        "steps": [
+          "Driving difference: $\\Delta T = T_s - T_\\infty = 70 - 25 = 45\\,\\text{K}$.",
+          "Substitute into Newton law: $q = hA\\Delta T = 60 \\times 0.020 \\times 45$.",
+          "Evaluate: $60 \\times 0.020 = 1.20\\,\\text{W/K}$, then $1.20 \\times 45 = 54\\,\\text{W}$."
+        ],
+        "result": "$q = 54\\,\\text{W}$ carried away by the air stream."
+      },
+      "checks": [
+        { "question": "A car radiator has h = 10 W/m^2K, area 2.0 m^2, and surface-to-air gap 30 K. Heat rejected in W?", "answer": 600, "placeholder": "Enter a number" },
+        { "question": "Which gives the larger convective coefficient: natural or forced convection?", "answer": ["forced"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: flow speed versus cooling",
+        "description": "Push the flow faster or enlarge the wetted area and watch the convected heat climb with both.",
+        "config": { "mode": "viscous" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed (U)", "min": 0.1, "max": 10, "step": 0.1, "value": 2, "unit": "m/s" },
+          { "key": "areaRatio", "label": "Wetted area factor", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Thermal Radiation and Stefan-Boltzmann",
+      "paragraphs": [
+        "Every surface above absolute zero broadcasts electromagnetic waves, and hotter bodies broadcast far more. A perfect <strong>blackbody</strong> emits the maximum possible flux, $E_b = \\sigma T^4$, with the Stefan-Boltzmann constant $\\sigma = 5.67\\times10^{-8}\\,\\text{W/m}^2\\text{K}^4$ and $T$ in kelvin. The fourth power is ferocious: doubling absolute temperature multiplies emission by sixteen, which is why a filament at $2800\\,\\text{K}$ blazes while the same wire at $700\\,\\text{K}$ barely glows.",
+        "Real surfaces emit a fraction called <strong>emissivity</strong> $\\varepsilon$ of the blackbody value, from $0.02$ for polished aluminum to $0.95$ for black paint and human skin. By Kirchhoff law a good emitter is also a good absorber at the same wavelength, so shiny foil both radiates and absorbs poorly: the ideal low-$\\varepsilon$ shield. Emissivity depends on material, finish, oxidation, and temperature, and looking it up for the actual surface condition matters more than extra decimal places on $T$.",
+        "Net exchange between a small gray surface and large isothermal surroundings is $q = \\varepsilon\\sigma A(T_s^4 - T_{sur}^4)$, positive when the surface is hotter and loses heat. Because both bodies radiate, only the difference counts, and for small $\\Delta T$ the law linearizes to $q \\approx h_r A\\Delta T$ with $h_r = 4\\varepsilon\\sigma T_{avg}^3$. Near room temperature $h_r$ is about $5\\,\\text{W/m}^2\\text{K}$, comparable to natural convection, so neither mode can be ignored indoors."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Stefan-Boltzmann net exchange",
+        "tex": "$$q = \\varepsilon\\sigma A(T_s^4 - T_{sur}^4)$$",
+        "note": "$\\varepsilon$ is the surface emissivity, $\\sigma$ the Stefan-Boltzmann constant, $A$ the surface area, $T_s$ the surface temperature, and $T_{sur}$ the surrounding temperature, both in kelvin."
+      },
+      "figure": { "caption": "A small gray surface at Ts facing large surroundings at Tsur: outgoing emission epsilon-sigma-Ts^4, incoming irradiation from the surroundings, the net arrow q, and the steep sigma-T^4 curve showing why hot bodies dominate." },
+      "example": {
+        "title": "Radiation loss from a person",
+        "problem": "A person with skin area $A = 1.8\\,\\text{m}^2$ and emissivity $\\varepsilon = 0.90$ has skin temperature $33^\\circ\\text{C}$ ($306\\,\\text{K}$) in a room with walls at $20^\\circ\\text{C}$ ($293\\,\\text{K}$). Find the net radiative heat loss.",
+        "steps": [
+          "Fourth powers: $T_s^4 = 306^4 = 8.77 \\times 10^9$ and $T_{sur}^4 = 293^4 = 7.37 \\times 10^9\\,\\text{K}^4$.",
+          "Difference times the constant: $5.67 \\times 10^{-8} \\times 1.40 \\times 10^9 = 79.4\\,\\text{W/m}^2$.",
+          "Scale by emissivity and area: $q = 0.90 \\times 1.8 \\times 79.4 = 1.62 \\times 79.4 = 128.6\\,\\text{W}$."
+        ],
+        "result": "$q \\approx 129\\,\\text{W}$ lost by radiation alone, near the resting metabolic rate."
+      },
+      "checks": [
+        { "question": "A black sphere of area 0.01 m^2 at 500 K radiates to surroundings at 0 K. Net loss in W?", "answer": 35.4, "placeholder": "Enter a number" },
+        { "question": "What is the emissivity of a perfect blackbody?", "answer": ["1", "one"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Transient Conduction and Lumped Capacitance",
+      "paragraphs": [
+        "When a hot forging hits a quench tank its temperature falls with time, and the simplest transient model assumes the whole body stays nearly uniform. The <strong>lumped capacitance</strong> method balances convection loss against falling internal energy, $hA(T - T_\\infty) = -\\rho Vc\\,dT/dt$, which is valid when internal conduction easily keeps up with surface loss. The test is the <strong>Biot number</strong> $Bi = hL_c/k$ below $0.1$, with $L_c = V/A$, meaning the body conducts at least ten times better than the surface convects.",
+        "The solution is a clean exponential: $(T - T_\\infty)/(T_i - T_\\infty) = e^{-t/\\tau}$ with <strong>time constant</strong> $\\tau = \\rho Vc/(hA)$. After one $\\tau$ about 63 percent of the cooling is done, after three about 95 percent, and after five the job is essentially finished. Small copper parts in stirred water respond in seconds, while a large steel ingot in still air needs hours, and $\\tau$ predicts both without any simulation.",
+        "Lumped analysis sizes thermocouples, quench times, and food-safety cooling, but it fails loudly when $Bi$ exceeds $0.1$ because the surface then outruns the center. A thermocouple bead welds tiny wires exactly to keep $\\tau$ near a second and track fast furnaces. When gradients matter, the exact series solution or Heisler charts take over, yet the lumped $\\tau$ still sets the right time scale and the right first guess."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Lumped capacitance cooling",
+        "tex": "$$\\frac{T(t) - T_{\\infty}}{T_i - T_{\\infty}} = e^{-t/\\tau},\\qquad \\tau = \\frac{\\rho Vc}{hA},\\qquad Bi = \\frac{hL_c}{k} < 0.1$$",
+        "note": "$T_i$ is the starting uniform temperature, $\\tau$ the thermal time constant built from density $\\rho$, volume $V$, specific heat $c$, coefficient $h$, and area $A$, and $Bi$ the Biot number with $L_c = V/A$."
+      },
+      "figure": { "caption": "Lumped cooling of a copper sphere quenched in water: the exponential temperature curve T(t) falling toward T_inf with time constant tau marked, plus the Bi = 0.0033 check far below the 0.1 limit." },
+      "example": {
+        "title": "Quenching a copper sphere",
+        "problem": "A copper sphere of radius $r = 0.020\\,\\text{m}$ ($\\rho = 8933\\,\\text{kg/m}^3$, $c = 385\\,\\text{J/kgK}$, $k = 401\\,\\text{W/mK}$) at $T_i = 200^\\circ\\text{C}$ is quenched in water with $h = 200\\,\\text{W/m}^2\\text{K}$ at $T_\\infty = 20^\\circ\\text{C}$. Check lumped validity, find $\\tau$, and find the time to reach $30^\\circ\\text{C}$.",
+        "steps": [
+          "Characteristic length: $L_c = V/A = r/3 = 0.020/3 = 0.00667\\,\\text{m}$.",
+          "Biot check: $Bi = hL_c/k = 200 \\times 0.00667/401 = 0.0033 < 0.1$, so lumped analysis is valid.",
+          "Time constant: $\\tau = \\rho L_c c/h = 8933 \\times 0.00667 \\times 385/200 = 114.7\\,\\text{s}$.",
+          "Target ratio: $(30 - 20)/(200 - 20) = 10/180 = 0.0556 = e^{-t/\\tau}$, so $t = 114.7 \\times \\ln(18) = 114.7 \\times 2.890 = 331\\,\\text{s}$."
+        ],
+        "result": "$Bi = 0.0033$, $\\tau \\approx 115\\,\\text{s}$, and $t \\approx 331\\,\\text{s}$ (about 5.5 minutes)."
+      },
+      "checks": [
+        { "question": "A lumped body has time constant 100 s. What fraction of the initial excess temperature remains after 100 s?", "answer": 0.368, "placeholder": "Enter a number" },
+        { "question": "Lumped capacitance is valid when the Biot number is small or large?", "answer": ["small"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: exponential quench curves",
+        "description": "Set the initial excess temperature and the cooling rate to see how the time constant stretches the quench curve.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Initial excess temp", "min": 10, "max": 200, "step": 5, "value": 100, "unit": "K" },
+          { "key": "b", "label": "Cooling rate (1/tau)", "min": 0.001, "max": 0.1, "step": 0.001, "value": 0.01, "unit": "1/s" }
+        ]
+      }
+    },
+    {
+      "title": "Insulation, R-values, and Heat Exchangers",
+      "paragraphs": [
+        "Good insulation pairs low conductivity with enough thickness, rated by <strong>R-value</strong> $R'' = L/k$ in $\\text{m}^2\\text{K/W}$ (the US customary unit is $5.68$ times larger). Fiberglass batts, mineral wool, and polyurethane foam all trap motionless air in tiny pores, reaching $k$ near $0.03$ to $0.04$. One subtlety: on small pipes and wires the first millimeters of insulation add radiating area faster than resistance, so heat loss rises until the <strong>critical radius</strong> $r_{cr} = k/h$ is passed.",
+        "A <strong>heat exchanger</strong> moves heat from one stream to another through a shared wall, as in car radiators, condensers, and intercoolers. In <strong>parallel flow</strong> both streams enter together and the temperature gap collapses along the length, while in <strong>counterflow</strong> they enter from opposite ends so a healthy gap persists everywhere. Counterflow therefore transfers more heat for the same area, and can even cool the hot stream below the cold stream outlet, which parallel flow can never do.",
+        "Exchanger sizing uses the log-mean temperature difference: $q = UA\\Delta T_{lm}$, where $U$ bundles every film and wall resistance into one overall coefficient. The <strong>LMTD</strong> $\\Delta T_{lm} = (\\Delta T_1 - \\Delta T_2)/\\ln(\\Delta T_1/\\Delta T_2)$ is the correct average driving force when both streams change temperature along the unit. Designers then trade area against pumping power: more tubes and tighter baffles raise $U$ but cost pressure drop and money."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 LMTD method for heat exchangers",
+        "tex": "$$q = UA\\,\\Delta T_{lm},\\qquad \\Delta T_{lm} = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1/\\Delta T_2)}$$",
+        "note": "$U$ is the overall heat transfer coefficient, $A$ the transfer area, and $\\Delta T_1$ and $\\Delta T_2$ the hot-minus-cold gaps at the two ends of the exchanger."
+      },
+      "figure": { "caption": "Parallel-flow versus counterflow temperature profiles along a heat exchanger: parallel streams converge so the gap collapses, while counterflow streams keep a steady gap with end differences DT1 and DT2 marked." },
+      "example": {
+        "title": "Sizing a counterflow exchanger",
+        "problem": "A counterflow exchanger cools oil from $90^\\circ\\text{C}$ to $60^\\circ\\text{C}$ while water warms from $20^\\circ\\text{C}$ to $50^\\circ\\text{C}$. With $U = 500\\,\\text{W/m}^2\\text{K}$ and $A = 2.0\\,\\text{m}^2$, find the heat transfer rate.",
+        "steps": [
+          "End gaps: hot-in meets cold-out, $\\Delta T_1 = 90 - 50 = 40\\,\\text{K}$; hot-out meets cold-in, $\\Delta T_2 = 60 - 20 = 40\\,\\text{K}$.",
+          "Equal gaps give the limiting case $\\Delta T_{lm} = 40\\,\\text{K}$, the value the log-mean formula approaches as the two gaps converge.",
+          "Rate: $q = UA\\Delta T_{lm} = 500 \\times 2.0 \\times 40 = 40{,}000\\,\\text{W}$."
+        ],
+        "result": "$q = 40\\,\\text{kW}$ transferred from oil to water."
+      },
+      "checks": [
+        { "question": "An exchanger has U = 200 W/m^2K, area 1.5 m^2, and LMTD 25 K. Heat rate in W?", "answer": 7500, "placeholder": "Enter a number" },
+        { "question": "Which flow arrangement gives the larger LMTD: parallel or counterflow?", "answer": ["counterflow", "counter-flow", "counter flow"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Combined Modes and Design Strategy",
+      "paragraphs": [
+        "Real hardware never uses one mode alone: a hot pipe conducts through its wall, convects to room air, and radiates to the walls simultaneously. Parallel paths at one surface simply add, $q_{total} = q_{conv} + q_{rad}$, while conduction through the wall sits in series with both. The clean way to combine everything is the <strong>overall coefficient</strong> $1/U = 1/h_i + \\sum L_j/k_j + 1/h_o$, which reduces a composite wall with fluid on both sides to a single $q = UA\\Delta T_{overall}$.",
+        "When the dominant resistance is a weak outside film, <strong>fins</strong> multiply the surface area to compensate: thin metal plates or pins that conduct heat outward while convection strips it along their length. A fin helps only if $k$ is high and $h$ is low, which is why car radiators and air-cooled engines bristle with aluminum fins but water-cooled jackets stay bare. Fin effectiveness $\\varepsilon_f = q_{fin}/(hA_b\\Delta T)$ above $2$ marks a fin worth its metal and pressure drop.",
+        "Thermal design is therefore a resistance hunt: estimate every $R$, rank them, and spend area, conductivity, or flow on the largest one. Doubling a fan speed roughly doubles $h$ and halves that film resistance, but gains vanish once another resistance dominates, so iterate the ranking after each change. Check radiation whenever $h$ is small, check fouling and contact gaps in old equipment, and always sanity-check units and the Kelvin-versus-Celsius trap in $T^4$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Overall heat transfer coefficient",
+        "tex": "$$\\frac{1}{U} = \\frac{1}{h_i} + \\sum_j \\frac{L_j}{k_j} + \\frac{1}{h_o},\\qquad q = UA\\,\\Delta T_{overall}$$",
+        "note": "$U$ combines the inside film $h_i$, every wall layer $L_j/k_j$, and the outside film $h_o$ into one coefficient acting on the overall fluid-to-fluid $\\Delta T$."
+      },
+      "figure": { "caption": "A finned hot surface plus the overall-coefficient resistance chain: fin temperature falling along its length with convection arrows, and the series chain 1/hi, L/k, 1/ho between the hot fluid and the cold fluid." },
+      "example": {
+        "title": "Overall loss through a bare brick wall",
+        "problem": "A brick wall ($L = 0.20\\,\\text{m}$, $k = 0.72\\,\\text{W/mK}$) separates $20^\\circ\\text{C}$ room air ($h_i = 10\\,\\text{W/m}^2\\text{K}$) from $0^\\circ\\text{C}$ outside air ($h_o = 25\\,\\text{W/m}^2\\text{K}$). Find $U$ and the heat flux.",
+        "steps": [
+          "Unit-area resistances: $1/h_i = 1/10 = 0.10$, $L/k = 0.20/0.72 = 0.2778$, $1/h_o = 1/25 = 0.040\\,\\text{m}^2\\text{K/W}$.",
+          "Sum and invert: $1/U = 0.10 + 0.2778 + 0.040 = 0.4178$, so $U = 1/0.4178 = 2.39\\,\\text{W/m}^2\\text{K}$.",
+          "Overall gap $\\Delta T = 20\\,\\text{K}$ gives $q'' = U\\Delta T = 2.39 \\times 20 = 47.9\\,\\text{W/m}^2$."
+        ],
+        "result": "$U = 2.39\\,\\text{W/m}^2\\text{K}$ and $q'' \\approx 48\\,\\text{W/m}^2$."
+      },
+      "checks": [
+        { "question": "A wall has 1/hi = 0.1, L/k = 0.3, and 1/ho = 0.1 m^2K/W. What is the overall U in W/m^2K?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Fins pay off most on the side with high or low convective coefficient h?", "answer": ["low"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: driving force versus effectiveness",
+        "description": "Raise the hot-stream temperature or the exchanger size factor and watch the delivered heat climb toward its thermodynamic limit.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Hot stream inlet (Th)", "min": 300, "max": 600, "step": 5, "value": 450, "unit": "K" },
+          { "key": "ratio", "label": "Size factor (NTU)", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "x" }
+        ]
+      }
+    }
+  ]
+}

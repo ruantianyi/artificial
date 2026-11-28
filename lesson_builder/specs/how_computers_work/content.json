@@ -1,0 +1,284 @@
+{
+  "slug": "how_computers_work",
+  "title": "How Computers Work: CPU and Memory",
+  "subtitle": "Follow a single instruction from binary bits through logic gates, the fetch-decode-execute cycle, and the memory hierarchy, and learn how clock speed and Moore's law shape performance.",
+  "heroLead": "The Machinery of",
+  "overview": "Every app you run ends as binary instructions executed by a CPU. This lesson traces that journey from bits and logic gates through the fetch-decode-execute cycle, instruction sets, and the memory hierarchy to clock speed, pipelining, and Moore's law, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "cs",
+    "title": "Logic Gate Lab: Bits In, Answers Out",
+    "description": "Toggle the two input bits and watch AND, OR, and XOR combine them into a single output bit.",
+    "config": { "mode": "gates" },
+    "sliders": [
+      { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" },
+      { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "bit" },
+      { "key": "speed", "label": "Demo speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Bits and Binary: How Computers Count",
+      "paragraphs": [
+        "Every piece of data in a computer is stored as a pattern of <strong>bits</strong>, binary digits that are either 0 or 1. Eight bits form a <strong>byte</strong>, the standard chunk for one text character, while larger units such as kilobytes and gigabytes are powers of two (or nearby powers of ten in marketing). With $n$ bits you can represent $2^n$ distinct values, so a single byte encodes 256 different patterns, numbered 0 through 255.",
+        "Positional notation works the same way in binary as in decimal, except each place value is a power of two instead of ten. Reading right to left, the columns stand for 1, 2, 4, 8, 16, and so on, so $1011_2$ means $1 \\times 8 + 0 \\times 4 + 1 \\times 2 + 1 \\times 1 = 11$. Converting the other direction uses repeated division by two: the remainders, read bottom to top, spell out the binary digits of any whole number.",
+        "Binary also encodes text, images, and sound once an agreement maps patterns to meanings. The ASCII and Unicode standards assign numbers to characters, so the letter A is 65, or $1000001_2$, while pixels store brightness levels as bytes and audio samples record wave heights thousands of times per second. Negative integers use <strong>two's complement</strong>, where the leading bit acts as a sign and $-x$ is stored as $2^n - x$, letting addition circuits handle subtraction with no extra hardware."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Binary place values and counting capacity",
+        "tex": "$$N = \\sum_{i=0}^{n-1} b_i 2^i,\\qquad \\text{values} = 2^n$$",
+        "note": "$b_i$ is the bit (0 or 1) in position $i$, $2^i$ its place value, $N$ the decoded number, and $n$ the width in bits, giving $2^n$ distinct patterns."
+      },
+      "figure": { "caption": "Place-value chart for the byte 10110101 showing weights 128 down to 1 summing to 181, with ASCII letter A = 65 beside a pixel-brightness bar." },
+      "example": {
+        "title": "Decoding a byte",
+        "problem": "Decode the 8-bit pattern $11010110_2$ into decimal, then state how many distinct values 12 bits can represent.",
+        "steps": [
+          "Label place values right to left: 1, 2, 4, 8, 16, 32, 64, 128.",
+          "Add the weights under each 1: $128 + 64 + 0 + 16 + 0 + 4 + 2 + 0 = 214$.",
+          "Counting capacity: $2^{12} = 4096$ distinct values, numbered 0 through 4095."
+        ],
+        "result": "$11010110_2 = 214$, and 12 bits represent $4096$ values."
+      },
+      "checks": [
+        { "question": "What decimal number does the 6-bit pattern $101101_2$ represent?", "answer": 45, "placeholder": "Enter a number" },
+        { "question": "What is the signed-number system in which -x is stored as 2^n - x?", "answer": ["two's complement", "twos complement"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Logic Gates: Computing with True and False",
+      "paragraphs": [
+        "All computation reduces to <strong>Boolean logic</strong>, an algebra where variables are only true (1) or false (0). The three basic <strong>logic gates</strong> are AND, which outputs 1 only when both inputs are 1; OR, which outputs 1 when at least one input is 1; and NOT, which flips a single input. Every decision a computer makes, from comparing passwords to shading pixels, is built from these three operations combined in vast networks.",
+        "A <strong>truth table</strong> lists every input combination alongside the gate's output, making behavior exact: AND gives 0001 down its output column, OR gives 0111, and XOR, the useful cousin that detects difference, gives 0110. De Morgan's laws, $\\overline{A \\cdot B} = \\bar{A} + \\bar{B}$ and $\\overline{A + B} = \\bar{A} \\cdot \\bar{B}$, show how AND and OR transform into each other through NOT. Remarkably, NAND alone (AND followed by NOT) can build every other gate, so entire processors can be manufactured from one repeated structure.",
+        "Physically, gates are built from <strong>transistors</strong>, electrically controlled switches carved from silicon. A modern chip packs billions of them: each transistor opens or closes a path for current, and wired pairs turn voltage levels into logic, with high voltage read as 1 and low as 0. Switching a transistor costs a tiny packet of energy and takes picoseconds, so performance comes from coordinating billions of these microscopic switches to flip in lockstep billions of times per second."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The basic gates and De Morgan's law",
+        "tex": "$$Y_{AND} = A \\cdot B,\\qquad Y_{OR} = A + B,\\qquad Y_{NOT} = \\bar{A},\\qquad \\overline{A\\cdot B} = \\bar{A}+\\bar{B}$$",
+        "note": "$A$ and $B$ are binary inputs, $\\cdot$ means AND, $+$ means OR, and the bar means NOT; the last identity is De Morgan's law relating NAND to a sum of complements."
+      },
+      "figure": { "caption": "AND, OR, NOT, and XOR gate symbols with their truth tables, plus a transistor switch diagram showing high voltage as 1 and low voltage as 0." },
+      "example": {
+        "title": "Reading a gate network",
+        "problem": "A circuit computes $Y = (A + B) \\cdot \\bar{C}$. With inputs $A = 1$, $B = 0$, $C = 1$, find the output, and give the output column of $Y$ as $C$ sweeps 0 then 1 with $A = 0$, $B = 1$ fixed.",
+        "steps": [
+          "First case: $A + B = 1 + 0 = 1$, and $\\bar{C} = \\bar{1} = 0$.",
+          "AND them: $Y = 1 \\cdot 0 = 0$, so the output is 0.",
+          "Sweep: with $A + B = 1$, $Y = 1 \\cdot \\bar{C}$, giving 1 then 0 as $C$ goes 0 to 1."
+        ],
+        "result": "$Y = 0$ for the given inputs; the sweep yields $1, 0$."
+      },
+      "checks": [
+        { "question": "A 2-input AND gate feeds a NOT gate (a NAND). With A = 1 and B = 1, what is the final output?", "answer": 0, "placeholder": "Enter a number" },
+        { "question": "Which single gate type can build every other gate: AND, NAND, or XOR?", "answer": ["nand"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: build with NAND",
+        "description": "Flip inputs A and B and watch the gate output step through each truth-table row.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "Input A", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" },
+          { "key": "b", "label": "Input B", "min": 0, "max": 1, "step": 1, "value": 1, "unit": "bit" }
+        ]
+      }
+    },
+    {
+      "title": "The CPU and the Fetch-Decode-Execute Cycle",
+      "paragraphs": [
+        "The <strong>central processing unit (CPU)</strong> is the chip that carries out instructions, following the <strong>von Neumann architecture</strong> in which both program and data live in the same memory. Its two great halves are the datapath, including the <strong>arithmetic logic unit (ALU)</strong> that adds, compares, and shifts numbers, and the control unit, which interprets each instruction and routes signals. A small set of ultra-fast storage slots called <strong>registers</strong> holds the values being worked on right now.",
+        "Every instruction passes through the <strong>fetch-decode-execute cycle</strong>. First the CPU fetches the instruction whose address sits in the <strong>program counter (PC)</strong>, then increments the counter to point at the next one. Next it decodes the bit pattern into an operation plus operands, and finally it executes: the ALU computes, memory is read or written, or the counter jumps to a new address for a branch. This loop repeats billions of times per second without pause.",
+        "Consider adding two numbers stored in memory. The CPU fetches a load instruction, decodes it, and copies the first value into register R1; repeats the sequence for R2; then fetches an ADD that routes both registers through the ALU and stores the sum in R3; and finally fetches a store that writes R3 back to memory. Four trips around the cycle accomplish one addition the programmer barely notices, which shows why cycle speed and instructions per task dominate performance."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The instruction cycle",
+        "tex": "$$PC \\to \\text{fetch}(M[PC]) \\to \\text{decode} \\to \\text{execute} \\to PC{+}1\\ (\\text{or branch target})$$",
+        "note": "$PC$ is the program counter, $M[PC]$ the instruction word in memory at that address, and each pass fetches one instruction, decodes its fields, executes it, then advances the counter unless a branch redirects it."
+      },
+      "figure": { "caption": "Von Neumann block diagram with CPU (control unit, ALU, registers, program counter) linked by buses to memory, annotated with the fetch, decode, and execute steps." },
+      "example": {
+        "title": "Counting cycles for a sum",
+        "problem": "A processor needs 4 instructions to add two memory values (load, load, add, store). If each instruction takes 1 cycle and the clock runs at $3.0\\,\\text{GHz}$, how many such additions finish per second?",
+        "steps": [
+          "Cycles per addition: $4$ instructions $\\times 1$ cycle $= 4$ cycles.",
+          "Clock rate: $3.0\\,\\text{GHz} = 3.0 \\times 10^9$ cycles per second.",
+          "Additions per second: $(3.0 \\times 10^9)/4 = 7.5 \\times 10^8$."
+        ],
+        "result": "$7.5 \\times 10^8$ additions per second (750 million)."
+      },
+      "checks": [
+        { "question": "A loop of 5 single-cycle instructions repeats 2 billion times on a 4 GHz CPU. How many seconds does it take?", "answer": 2.5, "placeholder": "Enter a number" },
+        { "question": "Which register holds the address of the next instruction to fetch?", "answer": ["program counter", "pc"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Machine Code and Instruction Sets",
+      "paragraphs": [
+        "Beneath every programming language lies <strong>machine code</strong>, the raw binary patterns the CPU decodes directly. Each pattern packs an <strong>opcode</strong> naming the operation (add, load, jump) together with <strong>operands</strong> naming registers, memory addresses, or immediate constants. Because binary is unreadable, programmers use <strong>assembly language</strong>, a one-to-one symbolic form such as ADD R3, R1, R2, which an assembler translates mechanically into the matching bit pattern.",
+        "The full vocabulary of opcodes and formats is the <strong>instruction set architecture (ISA)</strong>, the contract between hardware and software. <strong>CISC</strong> designs like x86 offer hundreds of complex instructions that each do substantial work, while <strong>RISC</strong> designs like ARM and RISC-V use fewer, simpler instructions that execute quickly and uniformly. Software compiled for one ISA cannot run on another without translation, which is why phone apps and laptop programs ship as separate builds.",
+        "Operands come in three flavors: registers for values already on chip, immediate constants embedded in the instruction itself, and memory addresses for everything else. A 32-bit instruction might devote 7 bits to the opcode, leaving 25 for register numbers and constants, so encoding is a constant tug-of-war between expressive power and compact size. Modern CPUs decode these fields with dedicated hardware in a single cycle, then dispatch the work to execution units that may run several instructions at once."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Instruction word anatomy",
+        "tex": "$$\\text{instruction} = [\\text{opcode} \\mid \\text{operands}],\\qquad N_{ops} = 2^{k}$$",
+        "note": "Each instruction word concatenates an opcode field with operand fields, and $k$ opcode bits can name at most $N_{ops} = 2^{k}$ distinct operations."
+      },
+      "figure": { "caption": "Annotated 32-bit instruction word with 7 opcode bits plus register and immediate fields, beside ADD R3, R1, R2 in assembly and its binary encoding." },
+      "example": {
+        "title": "Sizing an opcode field",
+        "problem": "An ISA designer reserves a 6-bit opcode field and uses 5-bit register numbers. How many distinct operations can the ISA name, how many registers can it address, and how many bits remain for other fields in a 32-bit word?",
+        "steps": [
+          "Operations: $2^6 = 64$ distinct opcodes.",
+          "Registers: $2^5 = 32$ addressable registers.",
+          "A three-register format uses $6 + 3 \\times 5 = 21$ bits, leaving $32 - 21 = 11$ bits for extra fields."
+        ],
+        "result": "$64$ operations, $32$ registers, $11$ spare bits."
+      },
+      "checks": [
+        { "question": "How many distinct operations can a 7-bit opcode field encode?", "answer": 128, "placeholder": "Enter a number" },
+        { "question": "Which ISA philosophy uses fewer, simpler instructions: RISC or CISC?", "answer": ["risc"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: finding an opcode",
+        "description": "Grow the opcode table and watch linear scan steps climb while binary search stays nearly flat.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Table entries (n)", "min": 4, "max": 64, "step": 4, "value": 16, "unit": "rows" },
+          { "key": "speed", "label": "Demo speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "The Memory Hierarchy: Fast, Big, or Cheap",
+      "paragraphs": [
+        "No single technology is simultaneously fast, large, and cheap, so computers stack several into a <strong>memory hierarchy</strong>. At the top sit registers inside the CPU, reachable in under a nanosecond but numbering only dozens. Below them come two or three levels of <strong>cache</strong> (L1, L2, L3), small SRAM blocks that shadow recently used data, then gigabytes of DRAM <strong>main memory</strong>, then terabytes of SSD or disk storage that persist without power but answer thousands of times more slowly.",
+        "The hierarchy works because of <strong>locality</strong>: programs reuse the same instructions and variables (temporal locality) and march through neighboring addresses (spatial locality). When the CPU requests a byte, the cache checks whether it already holds that <strong>cache line</strong>; a <strong>hit</strong> returns it in about a nanosecond, while a <strong>miss</strong> fetches a whole 64-byte line from RAM, costing roughly a hundred nanoseconds. Hit rates above 95 percent make the small fast memory feel almost as large as the slow one.",
+        "Average access time blends the two outcomes: $t_{avg} = h \\cdot t_{hit} + (1-h) \\cdot t_{miss}$, where $h$ is the hit rate. Plugging in $h = 0.97$, $t_{hit} = 1\\,\\text{ns}$, and $t_{miss} = 100\\,\\text{ns}$ gives about $4\\,\\text{ns}$, twenty-five times faster than RAM alone despite nearly all the data living there. Programmers exploit this by keeping working sets small, accessing arrays in order, and reusing loaded data, since cache-friendly patterns can outperform naive ones by an order of magnitude."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Average memory access time",
+        "tex": "$$t_{avg} = h\\,t_{hit} + (1-h)\\,t_{miss}$$",
+        "note": "$h$ is the cache hit rate between 0 and 1, $t_{hit}$ the fast hit latency, and $t_{miss}$ the slow miss penalty paid on the fraction $1-h$ of accesses."
+      },
+      "figure": { "caption": "Memory hierarchy pyramid from registers (1 ns) through L1/L2/L3 caches and DRAM to SSD and disk (milliseconds), with sizes, speeds, and a hit-versus-miss path." },
+      "example": {
+        "title": "Feeling a faster cache",
+        "problem": "A program has a 90 percent L1 hit rate with $t_{hit} = 1\\,\\text{ns}$ and $t_{miss} = 80\\,\\text{ns}$. Find the average access time, then recompute it if better locality raises the hit rate to 98 percent.",
+        "steps": [
+          "At 90 percent: $t_{avg} = 0.90(1) + 0.10(80) = 0.9 + 8.0 = 8.9\\,\\text{ns}$.",
+          "At 98 percent: $t_{avg} = 0.98(1) + 0.02(80) = 0.98 + 1.6 = 2.58\\,\\text{ns}$.",
+          "Speedup: $8.9/2.58 \\approx 3.4$, so eight extra hits per hundred more than triple memory speed."
+        ],
+        "result": "$8.9\\,\\text{ns}$ improving to about $2.6\\,\\text{ns}$, a $3.4\\times$ speedup."
+      },
+      "checks": [
+        { "question": "With h = 0.95, t_hit = 2 ns, and t_miss = 102 ns, what is t_avg in ns?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "Does reusing the same variable show temporal or spatial locality?", "answer": ["temporal"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Clock Speed, Pipelining, and Parallel Cores",
+      "paragraphs": [
+        "The <strong>clock</strong> is a quartz oscillator that ticks billions of times per second, and its rate, the <strong>clock speed</strong> in gigahertz, sets how often the CPU may advance its cycle. Each tick must last long enough for signals to cross the slowest path through the logic, so pushing past about 5 GHz makes chips overheat faster than fans can cool them. That thermal ceiling, called the <strong>power wall</strong>, ended the era when every new processor was simply clocked faster than the last.",
+        "<strong>Pipelining</strong> keeps throughput rising without faster ticks by overlapping instructions like an assembly line. While one instruction executes, the next decodes and a third fetches, so a five-stage pipeline ideally completes one instruction per cycle even though each takes five cycles to traverse. <strong>Hazards</strong> complicate the picture: data dependencies stall later stages and branch mispredictions flush wrongly fetched work, which is why predictors and forwarding paths bulk up modern cores.",
+        "The other answer is parallelism: put several full cores on one die so independent threads truly run at once. A quad-core chip at 3 GHz can retire roughly four times the instructions of one core, though Amdahl's law warns that the serial fraction of a program caps the gain. Graphics processors push this to extremes with thousands of slim cores, trading single-thread speed for staggering throughput on regular workloads such as rendering, simulation, and neural-network training."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - CPU time from clock, CPI, and count",
+        "tex": "$$T_{CPU} = N \\times CPI \\times T_{cycle} = \\frac{N \\times CPI}{f}$$",
+        "note": "$N$ is the instruction count, $CPI$ the average cycles per instruction, $T_{cycle}$ the clock period, and $f$ the clock frequency, so time falls when any of the three factors shrinks."
+      },
+      "figure": { "caption": "Five-stage pipeline timing diagram (fetch, decode, execute, memory, write-back) showing one instruction finishing per cycle, plus a quad-core block with shared cache." },
+      "example": {
+        "title": "Comparing two speedups",
+        "problem": "A program runs $N = 2.0 \\times 10^9$ instructions at $CPI = 1.5$ on a $3.0\\,\\text{GHz}$ CPU. Find its run time, then find the new time if pipelining cuts CPI to 1.0.",
+        "steps": [
+          "Cycle time: $T_{cycle} = 1/(3.0 \\times 10^9) = 0.333\\,\\text{ns}$.",
+          "Original: $T = (2.0 \\times 10^9)(1.5)(0.333 \\times 10^{-9}) = 1.0\\,\\text{s}$.",
+          "Improved: $T = (2.0 \\times 10^9)(1.0)(0.333 \\times 10^{-9}) = 0.667\\,\\text{s}$."
+        ],
+        "result": "$1.0\\,\\text{s}$ dropping to about $0.67\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "A CPU at 4 GHz executes 8 billion instructions at CPI 1.0. What is the run time in seconds?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "What is the name for overlapping instructions like an assembly line?", "answer": ["pipelining", "pipeline"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: work versus clock",
+        "description": "Grow the problem size and raise the clock to see run time follow N times CPI over f.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Problem size (n)", "min": 4, "max": 64, "step": 4, "value": 16, "unit": "items" },
+          { "key": "speed", "label": "Clock speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "From Source Code to Running Program",
+      "paragraphs": [
+        "Programmers write <strong>source code</strong> in languages like Python or C, but CPUs only run machine code, so a translation chain bridges the gap. A <strong>compiler</strong> translates a whole file ahead of time into optimized machine code, while an <strong>interpreter</strong> executes line by line, trading speed for flexibility. Most toolchains mix both: Java compiles to bytecode for a virtual machine, and Python compiles to bytecode that its interpreter then runs.",
+        "The <strong>operating system (OS)</strong> then turns one machine into many private illusions. Its scheduler slices CPU time among <strong>processes</strong>, giving each the sense of its own processor, while <strong>virtual memory</strong> grants every process its own vast address space mapped onto limited RAM by page tables. System calls let programs request files, windows, and network packets without touching hardware directly, keeping mutually suspicious programs safely apart.",
+        "Input and output complete the picture through <strong>peripherals</strong> and <strong>buses</strong>. Keyboards, SSDs, and network cards signal the CPU with <strong>interrupts</strong>, pausing current work to handle urgent events, while direct memory access lets fast devices exchange bulk data with RAM unsupervised. A game frame illustrates the whole stack: source compiled to machine code, scheduled by the OS, fed by cached memory, and pushed through the graphics processor to pixels sixty times per second."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The software stack translation chain",
+        "tex": "$$\\text{source} \\xrightarrow{\\text{compile}} \\text{machine code} \\xrightarrow{\\text{OS}} \\text{execute} \\xrightarrow{\\text{I/O}} \\text{results}$$",
+        "note": "Source code compiles to machine code, the operating system schedules it onto the CPU instruction cycle, and input-output devices deliver the results to the user."
+      },
+      "figure": { "caption": "Software stack diagram from source code through compiler, OS scheduler, virtual memory, and CPU execution down to peripherals, interrupts, and a display frame." },
+      "example": {
+        "title": "Slicing time among processes",
+        "problem": "An OS scheduler gives each process a $10\\,\\text{ms}$ time slice on one core. If 4 processes share the core equally, how many slices does each get per second, and what fraction of a $3.0\\,\\text{GHz}$ clock's cycles does each receive?",
+        "steps": [
+          "Slices per second total: $1000/10 = 100$ slices.",
+          "Per process: $100/4 = 25$ slices per second.",
+          "Each process gets one quarter of the cycles: $(3.0 \\times 10^9)/4 = 7.5 \\times 10^8$ cycles per second."
+        ],
+        "result": "$25$ slices per second and $7.5 \\times 10^8$ cycles per second each."
+      },
+      "checks": [
+        { "question": "With a 5 ms time slice, how many total slices fit in one second?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "What translates a whole file ahead of time: a compiler or an interpreter?", "answer": ["compiler"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Moore's Law and What Comes Next",
+      "paragraphs": [
+        "In 1965 Gordon Moore observed that the number of transistors per chip was doubling about every two years, a forecast called <strong>Moore's law</strong> that guided the industry for half a century. The Intel 4004 held 2,300 transistors in 1971; modern processors pack tens of billions by shrinking <strong>feature sizes</strong> from micrometers to a few nanometers. Exponential math did the magic: thirty doublings multiply capacity roughly a billion-fold, turning room-sized machines into phones.",
+        "Physics now resists further shrinking. Transistor gates only tens of atoms wide leak current through quantum tunneling, and packing more switches into the same area concentrates heat against the power wall. Engineers respond with 3D stacking, new channel materials, and specialized <strong>accelerators</strong> for graphics, AI, and encryption that do narrow jobs far more efficiently than general cores. Progress continues, but it comes from smarter structures and parallelism rather than raw clock ticks.",
+        "Longer bets include <strong>quantum computers</strong>, which exploit superposition and entanglement to attack factoring and simulation, and optical or neuromorphic chips that compute with light or brain-like spikes. Whatever wins, the fundamentals of this lesson endure: information as bits, logic as gates, execution as a cycle, memory as a hierarchy, and performance as work divided by time. Every future machine will still fetch, decode, and execute, however exotic its physics becomes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Moore's law exponential growth",
+        "tex": "$$N(t) = N_0 \\times 2^{t/T},\\qquad T \\approx 2\\ \\text{years}$$",
+        "note": "$N(t)$ is the transistor count $t$ years after a reference count $N_0$, doubling every period $T$ of about two years."
+      },
+      "figure": { "caption": "Semi-log plot of transistor counts from the Intel 4004 (1971) to modern chips doubling every two years, with feature-size shrink, power wall, and accelerator branches marked." },
+      "example": {
+        "title": "Projecting a doubling",
+        "problem": "A chip holds $8.0 \\times 10^9$ transistors in 2020. Assuming perfect Moore's-law doubling every 2 years, predict its 2026 count and the year it would pass $10^{12}$.",
+        "steps": [
+          "2020 to 2026 is 6 years, or $6/2 = 3$ doublings: $8.0 \\times 10^9 \\times 2^3 = 6.4 \\times 10^{10}$.",
+          "Need $8.0 \\times 10^9 \\times 2^k > 10^{12}$, so $2^k > 125$, giving $k = 7$ doublings ($2^7 = 128$).",
+          "Seven doublings take $7 \\times 2 = 14$ years after 2020, landing in 2034."
+        ],
+        "result": "$6.4 \\times 10^{10}$ transistors in 2026, passing one trillion around 2034."
+      },
+      "checks": [
+        { "question": "A count of 4 billion doubles every 2 years. What is it after 6 years, in billions?", "answer": 32, "placeholder": "Enter a number" },
+        { "question": "What law predicts transistor counts doubling about every two years?", "answer": ["moore's law", "moores law", "moore law"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: riding the exponential",
+        "description": "Change the growth rate and starting count to see how doubling time bends the transistor curve.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Starting count scale (a)", "min": 0.5, "max": 4, "step": 0.5, "value": 1, "unit": "x" },
+          { "key": "b", "label": "Growth rate (b)", "min": 0.1, "max": 1, "step": 0.1, "value": 0.4, "unit": "/yr" }
+        ]
+      }
+    }
+  ]
+}

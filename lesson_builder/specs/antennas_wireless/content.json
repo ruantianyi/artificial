@@ -1,0 +1,284 @@
+{
+  "slug": "antennas_wireless",
+  "title": "Antennas and Wireless Radiation",
+  "subtitle": "Master how antennas launch, shape, and catch radio waves, from dipole resonance and matching to link budgets and phased-array beamforming.",
+  "heroLead": "The Physics of",
+  "overview": "Radio links begin and end at antennas. This lesson explains how accelerating currents radiate, why antennas are sized to the wavelength, how patterns, gain, matching, and polarization shape performance, how Friis link budgets predict received power, and how modern phased arrays steer beams, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "wave",
+    "title": "Antenna Lab: Launching Electromagnetic Waves",
+    "description": "Tune the frequency, amplitude, and phase to see how a driven antenna launches waves of different wavelengths and strengths.",
+    "config": { "mode": "em" },
+    "sliders": [
+      { "key": "frequency", "label": "Drive frequency", "min": 0.5, "max": 30, "step": 0.5, "value": 7, "unit": "MHz" },
+      { "key": "amplitude", "label": "Feed current", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "A" },
+      { "key": "phase", "label": "Feed phase", "min": 0, "max": 360, "step": 5, "value": 0, "unit": "deg" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "How Antennas Radiate: Accelerating Charges",
+      "paragraphs": [
+        "Every wireless signal starts with electric charge in accelerated motion. Maxwell's equations show that a charge moving at constant velocity carries its field along quietly, but a charge that speeds up, slows down, or changes direction shakes its field free as an electromagnetic wave. A transmitting antenna is simply a conductor shaped so that radio-frequency currents accelerate back and forth in it efficiently. The radiated power grows with the square of the acceleration, so higher frequencies radiate far more readily than low ones.",
+        "The wave that leaves the antenna travels at the speed of light, $c = 3.00\\times10^8\\,\\text{m/s}$, with wavelength and frequency locked together by $c = \\lambda f$. An FM station at $100\\,\\text{MHz}$ produces three-meter waves, a Wi-Fi router at $2.4\\,\\text{GHz}$ makes waves just $12.5\\,\\text{cm}$ long, and a GPS satellite at $1.575\\,\\text{GHz}$ sits between them at $19\\,\\text{cm}$. Because antennas must be sized against the wavelength, this one relation decides whether an antenna is a hundred-meter tower or a trace on a circuit board.",
+        "Close to the antenna, in the <strong>reactive near field</strong>, energy sloshes back and forth between the conductor and space without escaping. Only beyond the far-field boundary, roughly $2D^2/\\lambda$ for an antenna of size $D$, do the waves break free into the familiar expanding spherical shell whose power density falls as $1/r^2$. Radio engineers therefore test antennas in large anechoic chambers or open ranges, far enough out that the measured pattern no longer changes with distance."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Larmor power and the wave relation",
+        "tex": "$$P=\\frac{q^2a^2}{6\\pi\\epsilon_0 c^3},\\qquad c=\\lambda f$$",
+        "note": "$P$ is the power radiated by charge $q$ with acceleration $a$, $c$ the speed of light, $\\lambda$ the wavelength, and $f$ the frequency; $\\epsilon_0$ is the vacuum permittivity."
+      },
+      "figure": { "caption": "A broadcast tower radiating spherical wavefronts: the wavelength is 3.0 m at 100 MHz, the E-field oscillates along the tower, and power density falls as 1/r squared." },
+      "example": {
+        "title": "Wavelength of an FM broadcast",
+        "problem": "An FM station broadcasts at $f = 100\\,\\text{MHz} = 1.00\\times10^8\\,\\text{Hz}$. What is the wavelength of its signal in free space?",
+        "steps": [
+          "Write the wave relation solved for wavelength: $\\lambda = c/f$.",
+          "Substitute $c = 3.00\\times10^8\\,\\text{m/s}$: $\\lambda = 3.00\\times10^8/1.00\\times10^8$.",
+          "Divide: $\\lambda = 3.00\\,\\text{m}$, about the height of a room."
+        ],
+        "result": "$\\lambda = 3.00\\,\\text{m}$."
+      },
+      "checks": [
+        { "question": "A Wi-Fi signal at $2.40\\,\\text{GHz}$ travels at the speed of light. What is its wavelength in centimeters?", "answer": 12.5, "placeholder": "Enter a number" },
+        { "question": "Only one kind of charge motion radiates waves: steady drift or acceleration?", "answer": ["acceleration", "accelerated", "accelerating"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Resonance: Sizing an Antenna to Its Wavelength",
+      "paragraphs": [
+        "An antenna extracts the most power from a wave, or launches the most into space, when it <strong>resonates</strong> at the signal frequency. The classic half-wave dipole is a straight conductor cut to half a wavelength, $L = \\lambda/2$, fed at its center, so that current sloshes from end to end in step with the incoming wave. The current forms a standing wave with a maximum at the feedpoint and zeros at the tips, exactly like the fundamental mode of a vibrating string fixed at both ends.",
+        "At resonance the dipole looks like a simple resistor of about $73\\,\\Omega$ to its feed line, with capacitive and inductive reactances cancelling out. Away from resonance the reactance grows quickly, current drops, and the antenna both radiates and receives poorly, which is why a television antenna cut for one band performs badly far outside it. The usable span of frequencies is the <strong>bandwidth</strong>, often quoted where the standing-wave ratio stays below 2, and fat or tapered elements widen it.",
+        "Real wire is not ideal, so builders shorten a dipole by an end-effect factor of about $0.95$ to hit resonance. Mount one half of the dipole over a conducting ground plane and the mirror image completes the missing half, giving the <strong>monopole</strong>: a quarter-wave whip of length $\\lambda/4$ with a feed impedance near $36\\,\\Omega$. Car antennas, walkie-talkie whips, and the inverted-F strips inside phones are all variations on this grounded quarter-wave theme."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Resonant dipole and monopole lengths",
+        "tex": "$$L_{dipole}=\\frac{\\lambda}{2}=\\frac{c}{2f},\\qquad L_{monopole}=\\frac{\\lambda}{4}$$",
+        "note": "$L$ is the resonant conductor length, $\\lambda$ the wavelength, $c$ the speed of light, and $f$ the frequency; multiply by about 0.95 for real wire."
+      },
+      "figure": { "caption": "A half-wave dipole of length L = 1.5 m at 100 MHz with its sinusoidal standing-wave current: maximum at the 73-ohm center feedpoint and zero at both tips." },
+      "example": {
+        "title": "Cutting a dipole for the FM band",
+        "problem": "Cut a half-wave dipole for $f = 100\\,\\text{MHz}$ ($\\lambda = 3.00\\,\\text{m}$), including the 0.95 end-effect factor.",
+        "steps": [
+          "Ideal half-wave length: $L = \\lambda/2 = 3.00/2 = 1.50\\,\\text{m}$.",
+          "Apply the end-effect shortening: $L_{real} = 0.95 \\times 1.50$.",
+          "Multiply: $L_{real} = 1.425\\,\\text{m}$, so each arm is about $71\\,\\text{cm}$."
+        ],
+        "result": "$L \\approx 1.43\\,\\text{m}$ total ($71\\,\\text{cm}$ per arm)."
+      },
+      "checks": [
+        { "question": "What total length in meters is a half-wave dipole for $150\\,\\text{MHz}$ ($\\lambda = 2.00\\,\\text{m}$), ignoring end effect?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "Where along a resonant half-wave dipole is the current largest?", "answer": ["center", "feedpoint", "feed point", "middle", "feed"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: sizing a dipole to resonance",
+        "description": "Change the wavelength toward twice the antenna length and watch the standing-wave current peak at resonance.",
+        "config": { "mode": "standing" },
+        "sliders": [
+          { "key": "wavelength", "label": "Signal wavelength", "min": 0.5, "max": 6, "step": 0.1, "value": 3, "unit": "m" },
+          { "key": "amplitude", "label": "Drive amplitude", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "A" }
+        ]
+      }
+    },
+    {
+      "title": "Radiation Patterns, Directivity, and Gain",
+      "paragraphs": [
+        "No real antenna radiates equally in all directions; its <strong>radiation pattern</strong> maps radiated strength versus angle. A half-wave dipole radiates most strongly broadside to its wire and nothing at all along its axis, so the three-dimensional pattern is a donut with the wire through the hole. In the plane containing the wire the radiated power density follows $\\sin^2\\theta$, where $\\theta$ is measured from the wire axis, falling to half power $45$ degrees off broadside.",
+        "Engineers compress a pattern into single numbers with <strong>directivity</strong> and gain. Directivity is the peak radiation intensity divided by the average over all directions, and gain multiplies it by the efficiency; both are quoted in decibels relative to an isotropic radiator as dBi. A half-wave dipole has a gain of $2.15\\,\\text{dBi}$, meaning it radiates $1.64$ times more power in its best direction than an ideal isotropic antenna fed the same power.",
+        "Multiply transmitter power by transmit gain and you get the <strong>EIRP</strong>, the power an isotropic radiator would need to match the peak beam. In reception the same gain appears as collecting area through the effective aperture $A_e = G\\lambda^2/(4\\pi)$, so a high-gain dish is literally a bigger electromagnetic bucket. By the reciprocity theorem every passive antenna transmits and receives with identical patterns and gains, so one measurement characterizes both jobs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Dipole pattern, gain, and aperture",
+        "tex": "$$S(\\theta)=S_0\\sin^2\\theta,\\qquad G=\\frac{4\\pi U_{max}}{P_{rad}},\\qquad A_e=\\frac{G\\lambda^2}{4\\pi}$$",
+        "note": "$S$ is power density at angle $\\theta$ from the dipole axis, $G$ the gain, $U_{max}$ the peak radiation intensity, $P_{rad}$ the total radiated power, and $A_e$ the effective aperture."
+      },
+      "figure": { "caption": "E-plane cut of the dipole donut pattern: peak radiation broadside, nulls along the wire axis, power following sin squared theta, and gain 2.15 dBi." },
+      "example": {
+        "title": "EIRP of a dipole transmitter",
+        "problem": "A $50\\,\\text{W}$ transmitter feeds a half-wave dipole with gain $2.15\\,\\text{dBi}$ (linear gain $1.64$). What is the EIRP?",
+        "steps": [
+          "Convert the gain: $G = 10^{2.15/10} = 1.64$.",
+          "Multiply by transmitter power: $EIRP = 50 \\times 1.64$.",
+          "Compute: $EIRP = 82\\,\\text{W}$ in the broadside direction."
+        ],
+        "result": "$EIRP = 82\\,\\text{W}$."
+      },
+      "checks": [
+        { "question": "A $10\\,\\text{W}$ transmitter feeds an antenna with $6\\,\\text{dBi}$ gain (linear gain $3.98$). What is the EIRP in watts?", "answer": 39.8, "placeholder": "Enter a number" },
+        { "question": "The three-dimensional dipole pattern is shaped like what food?", "answer": ["donut", "doughnut", "torus", "toroidal"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Feed Lines, Impedance Matching, and SWR",
+      "paragraphs": [
+        "Power reaches the antenna through a transmission line, usually $50\\,\\Omega$ coaxial cable, and any mismatch between line and antenna reflects power back toward the transmitter. The <strong>reflection coefficient</strong> $\\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ gives the reflected voltage fraction, so a $73\\,\\Omega$ dipole on $50\\,\\Omega$ cable reflects about $19$ percent of the voltage. The reflected wave interferes with the forward wave to make standing waves of voltage along the cable.",
+        "The size of those standing waves is the <strong>standing-wave ratio</strong>, $SWR = (1 + |\\Gamma|)/(1 - |\\Gamma|)$, the workhorse number of every antenna installation. A perfect match gives $SWR = 1$, a disconnected cable gives infinity, and most stations aim below $2$, which wastes under $11$ percent of the power. High SWR not only wastes power but can overheat or destroy a transmitter output stage, so modern rigs fold back their power automatically when SWR climbs.",
+        "Matching networks erase reflections by transforming the antenna impedance to the line impedance. A quarter-wave section of $\\sqrt{Z_0 Z_L}$ cable, a stub tuner, or an L-network of one inductor and one capacitor can all do the job at one frequency. One more device is essential for wire antennas: the <strong>balun</strong> converts the balanced, symmetric dipole feedpoint to unbalanced coaxial cable, keeping stray current off the outside of the shield."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Reflection coefficient and SWR",
+        "tex": "$$\\Gamma=\\frac{Z_L-Z_0}{Z_L+Z_0},\\qquad SWR=\\frac{1+|\\Gamma|}{1-|\\Gamma|}$$",
+        "note": "$\\Gamma$ is the voltage reflection coefficient, $Z_L$ the load (antenna) impedance, $Z_0$ the line impedance, and SWR the standing-wave ratio; matched lines have $\\Gamma = 0$ and $SWR = 1$."
+      },
+      "figure": { "caption": "A 50-ohm line feeding a 73-ohm dipole: forward and reflected waves form standing waves, reflection magnitude 0.187, SWR 1.46." },
+      "example": {
+        "title": "SWR of a dipole on coax",
+        "problem": "A $73\\,\\Omega$ dipole is connected directly to $50\\,\\Omega$ coaxial cable. Find the reflection magnitude and the SWR.",
+        "steps": [
+          "Reflection coefficient: $\\Gamma = (73 - 50)/(73 + 50) = 23/123 = 0.187$.",
+          "SWR: $(1 + 0.187)/(1 - 0.187) = 1.187/0.813$.",
+          "Divide: $SWR = 1.46$, an acceptable match needing no tuner."
+        ],
+        "result": "$|\\Gamma| = 0.187$, $SWR = 1.46$."
+      },
+      "checks": [
+        { "question": "A feed line has $|\\Gamma| = 0.20$. What is the SWR?", "answer": 1.5, "placeholder": "Enter a number" },
+        { "question": "What device connects a balanced dipole to unbalanced coax?", "answer": ["balun"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: tuning out the mismatch",
+        "description": "Vary the drive frequency and load resistance to see reflected power vanish at the matched condition.",
+        "config": { "mode": "ac" },
+        "sliders": [
+          { "key": "frequency", "label": "Drive frequency", "min": 50, "max": 150, "step": 1, "value": 100, "unit": "MHz" },
+          { "key": "resistance", "label": "Load resistance", "min": 10, "max": 150, "step": 1, "value": 73, "unit": "ohm" }
+        ]
+      }
+    },
+    {
+      "title": "Polarization: The Direction of the Wave",
+      "paragraphs": [
+        "Polarization names the direction of the electric field in the wave, and it copies the orientation of the antenna that launched it. A vertical whip radiates <strong>vertical polarization</strong> with the E-field oscillating up and down, while a horizontal dipole radiates horizontal polarization. FM broadcast and television historically used horizontal elements, which is why rooftop Yagis lie flat, while mobile phones and base stations use vertical whips to match.",
+        "Feed two crossed dipoles $90$ degrees out of phase and the E-field tip spirals forward, producing <strong>circular polarization</strong>. Satellite links such as GPS use circular polarization so that a tumbling spacecraft and a rotating handset never fall into a polarization null. Partial cases give elliptical polarization, described by the axial ratio of the ellipse, with linear and circular as its two extremes.",
+        "A receiving antenna responds only to the field component along its own elements, so rotating it by an angle $\\psi$ from the wave polarization cuts the received power by $\\cos^2\\psi$. A $45$-degree twist costs half the power ($3\\,\\text{dB}$), and crossed $90$-degree antennas hear almost nothing, a trick used to isolate the two polarizations in dual-polarized Wi-Fi and satellite feeds. Passing through the ionosphere can also twist polarization by <strong>Faraday rotation</strong>, another reason satellite systems prefer circular waves."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Polarization mismatch loss",
+        "tex": "$$P_{rec}=P_{max}\\cos^2\\psi$$",
+        "note": "$P_{rec}$ is the power captured when the receive antenna is rotated by angle $\\psi$ from the incoming linear polarization, and $P_{max}$ the aligned maximum; crossed antennas give $\\psi = 90^\\circ$ and zero power."
+      },
+      "figure": { "caption": "Vertical, horizontal, and circular polarization side by side: E-field arrows, the GPS circular wave, and the cos squared psi mismatch curve." },
+      "example": {
+        "title": "Tilted rabbit ears",
+        "problem": "A horizontal TV dipole receives a horizontally polarized signal, then is rotated $60^\\circ$ from horizontal. What fraction of the aligned power remains?",
+        "steps": [
+          "Mismatch angle: $\\psi = 60^\\circ$.",
+          "Apply the loss factor: $\\cos^2 60^\\circ = (0.5)^2$.",
+          "Square: $0.25$, so only one quarter of the power ($-6\\,\\text{dB}$) remains."
+        ],
+        "result": "$0.25$ of aligned power ($-6\\,\\text{dB}$)."
+      },
+      "checks": [
+        { "question": "A receive dipole is rotated $45^\\circ$ from the incoming polarization. What fraction of maximum power is received?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "What polarization do GPS satellites use to avoid alignment nulls?", "answer": ["circular"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Friis Link Budget: From Transmitter to Receiver",
+      "paragraphs": [
+        "The <strong>Friis transmission equation</strong> predicts the power a radio link delivers: $P_r = P_t G_t G_r (\\lambda/4\\pi r)^2$. Read it as spreading loss, $(\\lambda/4\\pi r)^2$, partly repaid by the gains of the two antennas. The spreading factor carries two messages: higher frequencies (shorter wavelengths) spread more for fixed gains, and doubling the distance always quarters the received power.",
+        "In decibels the equation becomes simple addition through the <strong>link budget</strong>: received dBm equals transmit dBm plus both antenna gains in dBi minus the free-space path loss in dB. Path loss grows as $20\\log_{10}(4\\pi r/\\lambda)$, which is $6\\,\\text{dB}$ every time distance or frequency doubles. A $2.4\\,\\text{GHz}$ Wi-Fi link across $100\\,\\text{m}$ loses about $80\\,\\text{dB}$, turning $100\\,\\text{mW}$ ($20\\,\\text{dBm}$) into roughly $-56\\,\\text{dBm}$ at the receiver with dipole antennas.",
+        "A link works only if the received power clears the receiver sensitivity with <strong>margin</strong> to spare. Sensitivity sits a few dB above the thermal noise floor of $-174\\,\\text{dBm/Hz}$ times the bandwidth, so a $20\\,\\text{MHz}$ Wi-Fi channel hears down to about $-90\\,\\text{dBm}$. Engineers add $10$ to $20\\,\\text{dB}$ of fade margin for rain, multipath, and misalignment, then close the budget by raising power, enlarging dishes, or shortening the hop."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Friis equation and path loss",
+        "tex": "$$P_r=P_t G_t G_r\\left(\\frac{\\lambda}{4\\pi r}\\right)^2,\\qquad FSPL_{dB}=20\\log_{10}\\left(\\frac{4\\pi r}{\\lambda}\\right)$$",
+        "note": "$P_r$ is received power, $P_t$ transmit power, $G_t$ and $G_r$ the antenna gains, $\\lambda$ the wavelength, $r$ the range, and FSPL the free-space path loss."
+      },
+      "figure": { "caption": "Waterfall link budget for a 100 m Wi-Fi hop: 20 dBm plus two 2.15 dBi gains minus 80 dB path loss leaves -55.7 dBm received." },
+      "example": {
+        "title": "Wi-Fi across a field",
+        "problem": "A $100\\,\\text{mW}$ ($20\\,\\text{dBm}$) $2.4\\,\\text{GHz}$ radio ($\\lambda = 0.125\\,\\text{m}$) with $2.15\\,\\text{dBi}$ dipoles at both ends spans $r = 100\\,\\text{m}$. Find the received power.",
+        "steps": [
+          "Path loss: $4\\pi r/\\lambda = 4\\pi(100)/0.125 = 10\\,053$, and $20\\log_{10}(10\\,053) = 80.0\\,\\text{dB}$.",
+          "Add the budget: $P_r = 20 + 2.15 + 2.15 - 80.0\\,\\text{dBm}$.",
+          "Sum: $P_r = -55.7\\,\\text{dBm}$, well above a $-90\\,\\text{dBm}$ sensitivity."
+        ],
+        "result": "$P_r \\approx -56\\,\\text{dBm}$."
+      },
+      "checks": [
+        { "question": "A link distance doubles with everything else fixed. How many extra dB of path loss appear?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "In what unit do engineers add gains and subtract losses in a link budget?", "answer": ["decibel", "decibels", "db"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: path loss versus distance",
+        "description": "Raise the loss exponent factor and watch the received-power curve steepen on log-distance axes.",
+        "config": { "mode": "log" },
+        "sliders": [
+          { "key": "a", "label": "Loss slope factor", "min": 0.5, "max": 2, "step": 0.1, "value": 1, "unit": "x" },
+          { "key": "b", "label": "Extra margin", "min": 0, "max": 20, "step": 0.5, "value": 0, "unit": "dB" }
+        ]
+      }
+    },
+    {
+      "title": "A Field Guide to Antenna Families",
+      "paragraphs": [
+        "The quarter-wave <strong>monopole</strong> over a ground plane is the workhorse of mobile radio: car whips, base-station sticks, and aircraft blades are all grounded quarter waves. Small loop antennas play the complementary role, sensing the magnetic field, and their sharp nulls make them prized direction finders. Both are compact and forgiving, which keeps them everywhere despite their modest gain near $2$ to $5\\,\\text{dBi}$.",
+        "Where gain matters, the <strong>Yagi-Uda</strong> array lines up parasitic elements beside one driven dipole: a longer reflector behind and several shorter directors ahead. Each element re-radiates with a phase that reinforces the forward beam and cancels the rearward one, lifting gain to $10$ or $15\\,\\text{dBi}$ in the classic rooftop TV antenna. A log-periodic antenna generalizes the idea with graded element sizes for wide bandwidth.",
+        "For microwaves the parabolic dish rules: it focuses plane waves onto its feed with gain $G = \\eta(\\pi D/\\lambda)^2$, so a $60\\,\\text{cm}$ dish at $12\\,\\text{GHz}$ reaches $35\\,\\text{dBi}$. Horn antennas feed those dishes and serve as calibration standards, while flat <strong>patch</strong> antennas hide inside every phone and Wi-Fi router. Aperture size in wavelengths is the universal currency: more wavelengths across means more gain and a narrower beam."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Parabolic dish gain",
+        "tex": "$$G=\\eta\\left(\\frac{\\pi D}{\\lambda}\\right)^2$$",
+        "note": "$G$ is the dish (linear) gain, $D$ the dish diameter, $\\lambda$ the wavelength, and $\\eta$ the aperture efficiency, typically $0.5$ to $0.7$."
+      },
+      "figure": { "caption": "Four antenna families side by side: quarter-wave monopole, three-element Yagi, 60 cm dish at 12 GHz with 35.3 dBi, and a phone patch." },
+      "example": {
+        "title": "Gain of a satellite TV dish",
+        "problem": "A $D = 0.60\\,\\text{m}$ dish with efficiency $\\eta = 0.60$ receives $12\\,\\text{GHz}$ signals ($\\lambda = 0.025\\,\\text{m}$). Find its gain in dBi.",
+        "steps": [
+          "Electrical size: $\\pi D/\\lambda = \\pi(0.60)/0.025 = 75.4$.",
+          "Square and scale: $G = 0.60 \\times 75.4^2 = 0.60 \\times 5685 = 3411$.",
+          "To decibels: $10\\log_{10}(3411) = 35.3\\,\\text{dBi}$."
+        ],
+        "result": "$G \\approx 35.3\\,\\text{dBi}$."
+      },
+      "checks": [
+        { "question": "What length in meters is a quarter-wave monopole for $100\\,\\text{MHz}$ ($\\lambda = 3.00\\,\\text{m}$)?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "In a Yagi, what is the parasitic element longer than the driven element called?", "answer": ["reflector"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Phased Arrays and Beamforming",
+      "paragraphs": [
+        "A <strong>phased array</strong> replaces one big antenna with many small elements fed with carefully chosen phases. Their waves add constructively only in the direction where the path differences are exactly cancelled by the feed phases, forming a steerable beam. With $N$ elements the on-axis gain grows by a factor of $N$ over a single element, so large arrays reach enormous gain with no moving parts.",
+        "Steering is pure arithmetic: to point the beam at angle $\\theta_0$ from broadside, each element leads its neighbor by $\\Delta\\phi = (2\\pi d/\\lambda)\\sin\\theta_0$, where $d$ is the element spacing. Radar systems and 5G base stations update these phases thousands of times per second to track jets or follow handsets. Spacing wider than $\\lambda/2$ admits extra <strong>grating lobes</strong>, ghost beams that spray power in unwanted directions.",
+        "The same mathematics runs in reverse for reception, and modern systems push it further with <strong>MIMO</strong>: multiple inputs and multiple outputs that send independent streams through the same spectrum along different spatial paths. Radio astronomers combine dishes across continents into Earth-sized arrays, imaging black holes with very-long-baseline interferometry. From a phone with four antennas to the Very Large Array in New Mexico, arrays turn cooperation into resolution."
+      ],
+      "formula": {
+        "heading": "KEY RELATION \u00b7 Beam steering and array gain",
+        "tex": "$$\\Delta\\phi=\\frac{2\\pi d}{\\lambda}\\sin\\theta_0,\\qquad G_{array}=N\\,G_{element}$$",
+        "note": "$\\Delta\\phi$ is the phase lead per element steering the beam to $\\theta_0$ from broadside, $d$ the element spacing, $\\lambda$ the wavelength, and $N$ the number of identical elements."
+      },
+      "figure": { "caption": "Five-element phased array with half-wave spacing steered to 30 degrees: 90-degree phase steps tilt the combined wavefront into the beam direction." },
+      "example": {
+        "title": "Steering an 8-element array",
+        "problem": "An 8-element linear array with spacing $d = \\lambda/2$ must steer its beam to $\\theta_0 = 30^\\circ$ from broadside. What phase shift per element is required?",
+        "steps": [
+          "Insert the numbers: $\\Delta\\phi = (2\\pi \\times 0.5)\\sin 30^\\circ = \\pi \\times 0.5$.",
+          "Evaluate: $\\Delta\\phi = \\pi/2$ radians.",
+          "Convert: $\\pi/2 = 90^\\circ$ of phase lead per element."
+        ],
+        "result": "$\\Delta\\phi = 90^\\circ$ per element."
+      },
+      "checks": [
+        { "question": "To avoid grating lobes, element spacing must not exceed what fraction of a wavelength? (Enter the number.)", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "What is electronic aiming of a radio beam without moving parts called?", "answer": ["beamforming", "beam forming", "electronic steering"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: steering with phase",
+        "description": "Adjust the phase offset between elements to swing the combined beam across the sky.",
+        "config": { "mode": "beat" },
+        "sliders": [
+          { "key": "frequency", "label": "Signal frequency", "min": 1, "max": 20, "step": 0.5, "value": 10, "unit": "MHz" },
+          { "key": "phase", "label": "Element phase step", "min": 0, "max": 360, "step": 5, "value": 90, "unit": "deg" }
+        ]
+      }
+    }
+  ]
+}

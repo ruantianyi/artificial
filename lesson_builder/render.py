@@ -38,9 +38,19 @@ ALLOWED_ENGINES = {
     "field", "circuit", "wave", "orbit", "gravity", "gas", "thermo", "fluid",
     "optics", "quantum", "relativity", "trig", "graph", "vector",
     "probability", "stats", "series",
+    "chem", "bio", "cs", "timeline", "earth", "econ", "matrix", "art", "text",
 }
 
 SLIDER_KEYS = {
+    "chem": {"concentration", "temperature", "volume", "rate"},
+    "bio": {"growthRate", "capacity", "initial", "predation"},
+    "cs": {"n", "speed", "a", "b"},
+    "timeline": {"year", "span", "zoom"},
+    "earth": {"latitude", "tilt", "day", "co2"},
+    "econ": {"supply", "demand", "rate", "years"},
+    "matrix": {"a", "b", "c", "d"},
+    "art": {"hue", "saturation", "light", "mix"},
+    "text": {"topN", "minLen", "chapter", "sort"},
     "projectile": {"v0", "angle", "g", "height"},
     "forces": {"mass", "angle", "mu", "applied"},
     "oscillator": {"amplitude", "frequency", "damping", "length"},
@@ -134,13 +144,93 @@ ICONS = {
     "ruler": '<rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v4M10 8v4M14 8v4M18 8v4"/>',
     "x": '<path d="M18 6 6 18M6 6l12 12"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    "move": '<path d="M12 2v20M2 12h20"/><path d="m9 5 3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/>',
+    "brain": '<path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3c0 2 1 3 3 3V3c-2 0-3 1-3 3Z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3c0 2-1 3-3 3V3c2 0 3 1 3 3Z"/>',
+    "bridge": '<path d="M2 18h20"/><path d="M4 18V9M20 18V9"/><path d="M4 12c4-5 12-5 16 0"/><path d="M12 8v10"/>',
+    "briefcase": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    "building": '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+    "city": '<path d="M3 21h18"/><rect x="4" y="8" width="5" height="13"/><rect x="11" y="3" width="5" height="18"/><rect x="18" y="12" width="3" height="9"/>',
+    "cloud": '<path d="M7 18a4 4 0 1 1 .5-7.97A5.5 5.5 0 0 1 18 8.5 4.5 4.5 0 0 1 17.5 18H7Z"/>',
+    "coins": '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M3 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+    "compact-disc": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+    "dna": '<path d="M7 3c0 5 10 5 10 10s-10 5-10 10M17 3c0 5-10 5-10 10s10 5 10 10"/><path d="M7 7h10M7 12h10M7 17h10"/>',
+    "feather": '<path d="M20 4c-6 0-12 6-13 13l-3 3"/><path d="M20 4c1 6-5 12-12 13"/><path d="M8 16l3-3"/>',
+    "fire": '<path d="M12 21c-4 0-6.5-2.5-6.5-6C5.5 10 9 7 12 2c3 5 6.5 8 6.5 13 0 3.5-2.5 6-6.5 6Z"/>',
+    "flag": '<path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5"/>',
+    "hashtag": '<path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17"/>',
+    "heart-pulse": '<path d="M12 20s-7-4.5-9-9c-1.5-3.5 1-7 4.5-6C10 6 12 9 12 9s2-3 4.5-4c3.5-1 6 2.5 4.5 6-2 4.5-9 9-9 9Z"/><path d="M4 12h4l2-3 3 6 2-3h5"/>',
+    "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M15 12v3"/>',
+    "landmark": '<path d="m12 3 10 5H2l10-5Z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18M5 18h14"/>',
+    "leaf": '<path d="M5 19C5 9 12 4 20 4c0 8-5 15-15 15Z"/><path d="M5 19c3-5 7-9 11-11"/>',
+    "life-ring": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
+    "lightbulb": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',
+    "link": '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6L12.5 17.5"/>',
+    "lock": '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1"/>',
+    "map": '<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+    "palette": '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9.5" r="1.2"/><circle cx="15" cy="14.5" r="1.2"/><circle cx="10" cy="15" r="1.2"/>',
+    "radiation": '<circle cx="12" cy="12" r="1.5"/><path d="M12 10.5V3a9 9 0 0 1 7.8 4.5L12 10.5ZM12 10.5 4.2 7.5A9 9 0 0 1 12 3v7.5Z"/><path d="M9.5 13.5 5 20.5A9 9 0 0 0 19 20.5l-4.5-7a3 3 0 0 1-5 0Z"/>',
+    "scissors": '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 19M8 15.5 20 5"/>',
+    "shield": '<path d="M12 2 20 6v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4Z"/>',
+    "ship": '<path d="M4 16h16l-2 4H6l-2-4Z"/><path d="M12 16V4"/><path d="M12 4c3 2 5 5 5 8H7c0-3 2-6 5-8Z"/>',
+    "shuffle": '<path d="M3 6h4l10 12h4M3 18h4l2.5-3M13.5 9 16 6h5"/><path d="m18 3 3 3-3 3M18 15l3 3-3 3"/>',
+    "sliders": '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+    "snowflake": '<path d="M12 2v20M4 6l16 12M20 6 4 18"/><path d="M12 2l-2 2m2-2 2 2M12 22l-2-2m2 2 2-2"/>',
+    "tag": '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.2"/>',
+    "toggle-on": '<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/>',
+    "triangle-exclamation": '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.5"/>',
+    "users": '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.5.5 5 2 5 5"/>',
+    "wine-glass": '<path d="M7 3h10v5a5 5 0 0 1-10 0V3Z"/><path d="M12 13v7M8 21h8"/>',
 }
 
-NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six"]
+NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"]
+
+
+# FontAwesome-style topic names (without the fa- prefix) mapped onto built-in icons.
+ICON_ALIASES = {
+    "arrow-down-wide-short": "trend", "arrow-right-arrow-left": "droplet",
+    "arrow-trend-up": "trend", "arrow-up-right-dots": "trend",
+    "arrows-left-right": "move", "arrows-rotate": "rotate",
+    "arrows-up-down-left-right": "move", "bars-staggered": "code",
+    "battery-full": "battery", "book-open": "book", "box": "cube",
+    "broadcast-tower": "broadcast", "bullhorn": "volume", "bullseye": "target",
+    "calculator": "sigma", "chart-line": "trend", "chart-simple": "chart",
+    "check-double": "check", "chess-rook": "shield", "circle-dot": "target",
+    "circle-half-stroke": "half-circle", "circle-nodes": "network",
+    "circle-notch": "rotate", "clock-rotate-left": "clock", "columns": "landmark",
+    "compass-drafting": "compass", "cubes": "cube", "database": "layers",
+    "diagram-project": "network", "draw-polygon": "shapes",
+    "earth-americas": "globe", "fan": "rotate", "faucet": "droplet",
+    "fighter-jet": "plane", "filter": "flask", "galaxy": "orbit",
+    "gauge-high": "gauge", "gears": "gear", "gem": "shapes",
+    "hand-rock": "mountain", "hands": "half-circle", "handshake": "globe",
+    "hexagon": "shapes", "horse": "wind", "hurricane": "rotate",
+    "industry": "gear", "integral": "calculus", "jet-fighter": "plane",
+    "layer-group": "layers", "location-arrow": "location", "lungs": "wind",
+    "magnifying-glass": "search", "masks-theater": "eye", "meteor": "bolt",
+    "microchip": "chip", "microscope": "search", "money-bill-transfer": "coins",
+    "moon-star": "moon", "network-wired": "network", "pencil-ruler": "ruler",
+    "plug-circle-bolt": "plug", "plus-minus": "sigma", "puzzle-piece": "shapes",
+    "pyramid": "mountain", "rainbow": "half-circle", "recycle": "rotate",
+    "repeat": "rotate", "robot": "chip", "ruler-combined": "ruler",
+    "satellite": "orbit", "satellite-dish": "broadcast",
+    "scale-balanced": "scale", "seedling": "leaf",
+    "square-root-variable": "function", "superscript": "function",
+    "sync": "rotate", "table-cells": "grid", "temperature-arrow-up": "thermometer",
+    "temperature-half": "thermometer", "temperature-high": "thermometer",
+    "tornado": "rotate", "tower-broadcast": "broadcast", "vial": "flask",
+    "volume-high": "volume", "water": "droplet", "wave-square": "wave",
+    "weights": "weight", "window-restore": "grid",
+    "list-check": "check", "cloud-sun": "cloud", "list-ol": "ellipsis",
+    "smog": "wind",
+}
 
 
 def icon(name, cls="", extra=""):
-    body = ICONS.get(name, ICONS["spark"])
+    key = str(name or "")
+    if key.startswith("fa-"):
+        key = key[3:]
+    key = ICON_ALIASES.get(key, key)
+    body = ICONS.get(key, ICONS["spark"])
     klass = ' class="%s"' % htmlmod.escape(cls, quote=True) if cls else ""
     return (
         '<svg%s viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -496,6 +586,13 @@ def topic_meta(topic):
 
 
 def validate_spec(topic):
+    """Dispatch to the frozen v8.0 validator or the v8.1 validator by topic."""
+    if str(topic.get("specVersion") or "8.0") == "8.1":
+        return validate_spec_81(topic)
+    return validate_spec_80(topic)
+
+
+def validate_spec_80(topic):
     """Return (lesson_dict_or_None, report). Fatal issues skip the lesson."""
     slug = topic["slug"]
     folder = SPECS_DIR / slug
@@ -655,6 +752,197 @@ def validate_spec(topic):
     return lesson, report
 
 
+def normalize_review(raw):
+    """Validate the 8.1 end-of-lesson review set: 10 short-answer items."""
+    if not isinstance(raw, list):
+        return []
+    out = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        q = str(item.get("q") or "").strip()
+        if not q:
+            continue
+        answer = item.get("a")
+        if not isinstance(answer, (int, float, str, list)):
+            continue
+        if isinstance(answer, list) and not answer:
+            continue
+        placeholder = item.get("placeholder")
+        if not isinstance(placeholder, str) or not placeholder.strip():
+            placeholder = "Enter a number" if isinstance(answer, (int, float)) else "Enter a keyword"
+        out.append({"t": "sa", "q": q, "a": answer, "placeholder": placeholder.strip()})
+    return out
+
+
+def validate_spec_81(topic):
+    """Return (lesson_dict_or_None, report) for the v8.1 long-lesson format."""
+    slug = topic["slug"]
+    folder = SPECS_DIR / slug
+    report = {"slug": slug, "title": topic.get("title", slug), "errors": [], "warnings": [], "built": False}
+    paths = {
+        "content": folder / "content.json",
+        "figures": folder / "figures.json",
+        "quiz": folder / "quiz.json",
+    }
+    missing = [name for name, p in paths.items() if not p.exists()]
+    if missing:
+        report["errors"].append("missing files: " + ", ".join(missing))
+        return None, report
+
+    try:
+        content = read_json(paths["content"])
+    except Exception as exc:
+        report["errors"].append("content.json does not parse: %s" % exc)
+        return None, report
+    try:
+        figures_obj = read_json(paths["figures"])
+    except Exception as exc:
+        figures_obj = {}
+        report["warnings"].append("figures.json does not parse: %s" % exc)
+    try:
+        quiz_obj = read_json(paths["quiz"])
+    except Exception as exc:
+        quiz_obj = {}
+        report["warnings"].append("quiz.json does not parse: %s" % exc)
+
+    if not isinstance(content, dict):
+        report["errors"].append("content.json is not an object")
+        return None, report
+
+    chapters = content.get("chapters")
+    if not isinstance(chapters, list) or len(chapters) != 8:
+        report["errors"].append("expected exactly 8 chapters, found %s" % (len(chapters) if isinstance(chapters, list) else "none"))
+        return None, report
+
+    title = str(content.get("title") or topic.get("title") or slug)
+    for idx, ch in enumerate(chapters):
+        if not isinstance(ch, dict):
+            report["errors"].append("chapter %d is not an object" % (idx + 1))
+            return None, report
+        if not str(ch.get("title") or "").strip():
+            report["errors"].append("chapter %d has no title" % (idx + 1))
+            return None, report
+        paras = ch.get("paragraphs")
+        if not isinstance(paras, list) or len(paras) < 3:
+            report["errors"].append("chapter %d needs 3 paragraphs" % (idx + 1))
+            return None, report
+        if len(paras) > 3:
+            report["warnings"].append("chapter %d has %d paragraphs (expected 3)" % (idx + 1, len(paras)))
+        for pidx, para in enumerate(paras[:3]):
+            wc = word_count(para)
+            if wc < 35:
+                report["warnings"].append("chapter %d paragraph %d is short (%d words)" % (idx + 1, pidx + 1, wc))
+            elif wc > 140:
+                report["warnings"].append("chapter %d paragraph %d is long (%d words)" % (idx + 1, pidx + 1, wc))
+            if PLACEHOLDER_RE.search(str(para)):
+                report["warnings"].append("chapter %d paragraph %d contains placeholder text" % (idx + 1, pidx + 1))
+        for field in ("formula", "example"):
+            if not isinstance(ch.get(field), dict):
+                report["warnings"].append("chapter %d has no %s" % (idx + 1, field))
+        checks = ch.get("checks")
+        if not isinstance(checks, list) or len(checks) < 2:
+            report["warnings"].append("chapter %d has fewer than 2 checks" % (idx + 1))
+        if idx in (1, 3, 5, 7) and not isinstance(ch.get("miniSim"), dict):
+            report["warnings"].append("chapter %d is missing its mini simulator" % (idx + 1))
+        if idx in (0, 2, 4, 6) and isinstance(ch.get("miniSim"), dict):
+            report["warnings"].append("chapter %d has an unexpected mini simulator" % (idx + 1))
+
+    sim = content.get("sim")
+    if not isinstance(sim, dict):
+        report["warnings"].append("main simulator missing; using topic engine defaults")
+        sim = {
+            "type": topic.get("engine", "graph"),
+            "title": "Interactive lab",
+            "description": "Adjust the simulation and watch how the quantities respond.",
+            "config": {},
+            "sliders": [],
+        }
+    if sim.get("type") not in ALLOWED_ENGINES:
+        report["warnings"].append("unknown simulator engine %r; using graph" % sim.get("type"))
+        sim["type"] = "graph"
+    for s_idx, slider in enumerate(sim.get("sliders") or []):
+        key = slider.get("key") if isinstance(slider, dict) else None
+        if key not in SLIDER_KEYS.get(sim.get("type"), set()):
+            report["warnings"].append("main simulator slider %r is not used by %s" % (key, sim.get("type")))
+    for c_idx, ch in enumerate(chapters):
+        mini = ch.get("miniSim")
+        if isinstance(mini, dict):
+            if mini.get("type") not in ALLOWED_ENGINES:
+                report["warnings"].append("chapter %d mini simulator has unknown engine" % (c_idx + 1))
+                mini["type"] = sim.get("type", "graph")
+            for slider in mini.get("sliders") or []:
+                key = slider.get("key") if isinstance(slider, dict) else None
+                if key not in SLIDER_KEYS.get(mini.get("type"), set()):
+                    report["warnings"].append("chapter %d mini slider %r is not used" % (c_idx + 1, key))
+
+    figures = figures_obj.get("figures") if isinstance(figures_obj, dict) else figures_obj
+    if not isinstance(figures, list):
+        figures = []
+    if len(figures) != 8:
+        report["warnings"].append("expected 8 figures, found %d" % len(figures))
+    clean_figures = []
+    for idx in range(8):
+        item = figures[idx] if idx < len(figures) and isinstance(figures[idx], dict) else {}
+        fig_caption = str(item.get("caption") or "").strip()
+        ch_title = str(chapters[idx].get("title") or title)
+        ch_fig = chapters[idx].get("figure") if isinstance(chapters[idx].get("figure"), dict) else {}
+        if not fig_caption:
+            fig_caption = str(ch_fig.get("caption") or ("Diagram for %s" % ch_title)).strip()
+        svg, svg_status = sanitize_svg(item.get("svg"), ch_title, fig_caption, idx + 1)
+        if svg_status != "ok":
+            report["warnings"].append("figure %d SVG %s; fallback used" % (idx + 1, svg_status))
+        clean_figures.append({"caption": fig_caption, "svg": svg})
+
+    quiz = normalize_quiz(quiz_obj)
+    if len(quiz) != 40:
+        report["warnings"].append("expected 40 quiz questions, found %d after validation" % len(quiz))
+    dist = {d: sum(1 for q in quiz if q["d"] == d) for d in range(1, 6)}
+    if any(dist[d] != 8 for d in range(1, 6)):
+        report["warnings"].append("quiz difficulty distribution is %s (expected 8 each)" % dist)
+
+    review = []
+    if isinstance(quiz_obj, dict):
+        review = normalize_review(quiz_obj.get("review"))
+    if len(review) != 10:
+        report["warnings"].append("expected 10 review questions, found %d" % len(review))
+
+    total_words = 0
+    for ch in chapters:
+        for para in ch.get("paragraphs") or []:
+            total_words += word_count(para)
+        formula = ch.get("formula") or {}
+        total_words += word_count(formula.get("note") or "")
+        example = ch.get("example") or {}
+        total_words += word_count(example.get("problem") or "")
+        total_words += sum(word_count(s) for s in (example.get("steps") or []))
+    minutes = max(10, min(45, int(round(total_words / 170.0 + 2))))
+
+    meta = topic_meta(topic)
+    meta.update({
+        "title": title,
+        "overview": str(content.get("overview") or topic.get("blurb") or "").strip(),
+        "minutes": minutes,
+        "chapters": 8,
+        "sims": 5,
+        "quiz": len(quiz),
+        "review": len(review),
+        "path": "lessons/%s.html" % slug,
+    })
+    lesson = {
+        "meta": meta,
+        "topic": topic,
+        "content": content,
+        "figures": clean_figures,
+        "quiz": quiz,
+        "review": review,
+        "sim": sim,
+        "warnings": report["warnings"],
+    }
+    report["warnings_count"] = len(report["warnings"])
+    return lesson, report
+
+
 def slider_defaults(engine):
     defaults = {
         "projectile": [("v0", "Launch speed", 5, 60, 1, 25, "m/s"), ("angle", "Launch angle", 5, 85, 1, 45, "°")],
@@ -680,6 +968,15 @@ def slider_defaults(engine):
         "probability": [("n", "Trials", 1, 40, 1, 10, ""), ("p", "Probability p", 0.05, 0.95, 0.01, 0.5, "")],
         "stats": [("slope", "True slope", -2, 3, 0.1, 1.2, ""), ("noise", "Noise", 0, 3, 0.1, 0.5, "")],
         "series": [("n", "Terms", 1, 30, 1, 10, ""), ("r", "Ratio r", -0.95, 0.95, 0.05, 0.5, "")],
+        "chem": [("concentration", "Titrant conc.", 0.01, 1, 0.01, 0.1, "M"), ("temperature", "Temperature", 0, 100, 1, 25, "°C")],
+        "bio": [("growthRate", "Growth rate", 0.05, 1.5, 0.05, 0.5, ""), ("capacity", "Capacity", 100, 5000, 100, 1000, "")],
+        "cs": [("n", "Array size", 4, 32, 1, 16, ""), ("speed", "Speed", 1, 10, 1, 5, "x")],
+        "timeline": [("year", "Cursor year", 0, 2026, 1, 1900, ""), ("span", "Window", 10, 500, 10, 100, "yr")],
+        "earth": [("latitude", "Latitude", -65, 65, 1, 40, "°"), ("day", "Day of year", 1, 365, 1, 172, "")],
+        "econ": [("supply", "Supply shift", 0, 100, 1, 50, ""), ("demand", "Demand shift", 0, 100, 1, 50, "")],
+        "matrix": [("a", "a", -2, 2, 0.1, 1, ""), ("b", "b", -2, 2, 0.1, 0.5, "")],
+        "art": [("hue", "Hue", 0, 360, 1, 160, "°"), ("saturation", "Saturation", 0, 100, 1, 70, "%")],
+        "text": [("topN", "Top words", 3, 20, 1, 10, ""), ("minLen", "Min length", 1, 10, 1, 4, "")],
     }
     rows = defaults.get(engine, defaults["graph"])
     out = []
@@ -845,6 +1142,50 @@ def chapter_html(ch, idx, figure, mini_sim, meta):
     )
 
 
+def review_html(lesson):
+    """Render the v8.1 end-of-lesson review set as check cards (no JS data needed)."""
+    items = lesson.get("review") or []
+    if not items:
+        return ""
+    cards = []
+    for r_idx, item in enumerate(items[:10]):
+        if not isinstance(item, dict):
+            continue
+        answer = item.get("a")
+        if not isinstance(answer, (int, float, str, list)):
+            continue
+        answer_json = json.dumps(answer, ensure_ascii=False)
+        ph = item.get("placeholder")
+        if not isinstance(ph, str) or not ph.strip():
+            ph = "Enter a number" if isinstance(answer, (int, float)) else "Enter a keyword"
+        card = (
+            '<div class="check" data-check data-answer="%s">'
+            '<div class="check-q"><span class="check-num">%d</span><span>%s</span></div>'
+            '<form class="check-form" autocomplete="off">'
+            '<input class="check-input" type="text" placeholder="%s" aria-label="%s">'
+            '<button class="check-btn" type="submit">Check</button>'
+            '<button class="check-reveal" type="button">Show answer</button>'
+            "</form>"
+            '<div class="check-feedback" role="status"></div>'
+            "</div>"
+        ) % (
+            escape_attr(answer_json),
+            r_idx + 1,
+            sanitize_prose(item.get("q") or ""),
+            escape_attr(ph),
+            escape_attr("Review question %d" % (r_idx + 1)),
+        )
+        cards.append(card)
+    if not cards:
+        return ""
+    return (
+        '<section class="review-section" id="review">'
+        '<div class="checks-title">%s Review questions</div>'
+        '<p class="review-lede">Ten questions revisiting every chapter. Answer from memory, then check.</p>'
+        "%s</section>"
+    ) % (icon("target"), "".join(cards))
+
+
 def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
     meta = lesson["meta"]
     topic = lesson["topic"]
@@ -852,9 +1193,9 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
     sim = normalize_sim(lesson["sim"], topic, mini=False)
     chapters = content["chapters"]
 
-    # Mini sims, one per chapter 2/4/6
+    # Mini sims, one per chapter 2/4/6 (plus 8 for v8.1 long lessons)
     minis = {}
-    for idx in (1, 3, 5):
+    for idx in ([1, 3, 5, 7] if len(chapters) > 6 else [1, 3, 5]):
         mini = chapters[idx].get("miniSim") if isinstance(chapters[idx].get("miniSim"), dict) else None
         if mini:
             minis[idx] = normalize_sim(mini, topic, mini=True)
@@ -874,14 +1215,14 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
     overview = sanitize_prose(content.get("overview") or topic.get("blurb") or "")
     subject = meta["subject"]
     category = meta["category"]
-    sim_count = 4
+    sim_count = 1 + len(minis)
     quiz_count = len(lesson["quiz"])
     minutes = meta["minutes"]
 
     toc_chapters = "".join(
         '<a href="#chapter-%d"><span class="toc-num">%02d</span>%s</a>'
         % (i + 1, i + 2, sanitize_prose(str(chapters[i].get("title") or "Chapter")))
-        for i in range(6)
+        for i in range(len(chapters))
     )
 
     sim_section = (
@@ -980,7 +1321,7 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
             "sim": sim,
             "chapters": [
                 {"miniSim": minis[i] if i in minis else None}
-                for i in range(6)
+                for i in range(len(chapters))
             ],
         },
         "quiz": lesson["quiz"],
@@ -1024,7 +1365,7 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
         '<a href="#overview"><span class="toc-num">00</span>Overview</a>'
         '<a href="#simulator"><span class="toc-num">01</span>Interactive simulator</a>'
         "%s"
-        '<a href="#quiz"><span class="toc-num">08</span>Check your understanding</a>'
+        '<a href="#quiz"><span class="toc-num">%s</span>Check your understanding</a>'
         "</nav>"
         '<div class="toc-divider"></div>'
         '<div class="toc-progress"><div class="toc-progress-label">Reading progress <b>0%%</b></div>'
@@ -1032,17 +1373,17 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
         '<div class="toc-tip">%s<span>Every simulation and quiz runs locally in your browser. '
         "No account, no uploads.</span></div>"
         "</div></aside>"
-    ) % (icon("book"), toc_chapters, icon("spark"))
+    ) % (icon("book"), toc_chapters, "%02d" % (len(chapters) + 2), icon("spark"))
 
     overview_card = (
         '<section class="overview-card" id="overview"><div>'
         "<h2>Lesson overview</h2><p>%s</p></div>"
         '<div class="overview-stats">'
-        '<div class="overview-stat"><b>6</b><span>chapters</span></div>'
+        '<div class="overview-stat"><b>%d</b><span>chapters</span></div>'
         '<div class="overview-stat"><b>%d</b><span>simulations</span></div>'
         '<div class="overview-stat"><b>%d</b><span>quiz questions</span></div>'
         "</div></section>"
-    ) % (overview, sim_count, quiz_count)
+    ) % (overview, len(chapters), sim_count, quiz_count)
 
     noscript = (
         '<noscript><div class="noscript-note">%s This lesson needs JavaScript for the '
@@ -1057,11 +1398,11 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
         '<span class="current">%s</span></nav>'
         '<div class="hero-badges"><span class="badge subject">%s</span>'
         '<span class="badge category">%s</span>'
-        '<span class="badge interactive">%s 4 sims</span></div>'
+        '<span class="badge interactive">%s %d sims</span></div>'
         '<h1 class="hero-title"><span class="hero-lead">%s</span><span class="hero-main">%s</span></h1>'
         '<p class="hero-sub">%s</p>'
         '<div class="hero-meta">'
-        '<span>%s 6 chapters</span><span>%s 4 simulations</span>'
+        '<span>%s %d chapters</span><span>%s %d simulations</span>'
         '<span>%s %d questions</span><span>%s ~%d min</span></div>'
         '<div class="hero-actions"><a class="btn btn-primary" href="#simulator">%s Open the simulator</a>'
         '<a class="btn btn-ghost" href="#quiz">%s Take the quiz</a></div>'
@@ -1073,11 +1414,14 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
         sanitize_prose(subject),
         sanitize_prose(category),
         icon("flask"),
+        sim_count,
         hero_lead,
         title,
         subtitle,
         icon("book"),
+        len(chapters),
         icon("flask"),
+        sim_count,
         icon("target"),
         quiz_count,
         icon("clock"),
@@ -1129,6 +1473,7 @@ def render_lesson(lesson, core_css, core_js, prev_entry, next_entry):
         overview_card,
         sim_section,
         "".join(chapter_blocks),
+        review_html(lesson),
         quiz_section,
         lesson_nav,
         "</article></div></main>",

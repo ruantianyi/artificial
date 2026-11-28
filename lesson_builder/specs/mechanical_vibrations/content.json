@@ -1,0 +1,284 @@
+{
+  "slug": "mechanical_vibrations",
+  "title": "Mechanical Vibrations & Isolation",
+  "subtitle": "Master natural frequency, damping, and resonance, then learn to isolate real machines from destructive vibration with mounts sized from first principles.",
+  "heroLead": "The Physics of",
+  "overview": "Every machine shakes, and every shake has a frequency. This lesson builds free and damped vibration from the spring-mass model, explains resonance and transmissibility, and shows how to design engine mounts and isolation systems that keep vibration where it belongs.",
+  "sim": {
+    "type": "oscillator",
+    "title": "Vibration Lab: Mass, Stiffness, and Damping",
+    "description": "Change the drive frequency, amplitude, and damping to watch the mass-spring response grow near resonance and shrink under damping.",
+    "config": { "mode": "spring" },
+    "sliders": [
+      { "key": "amplitude", "label": "Drive amplitude", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+      { "key": "frequency", "label": "Drive frequency", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "Hz" },
+      { "key": "damping", "label": "Damping ratio", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Natural Frequency: The Heartbeat of Every Machine",
+      "paragraphs": [
+        "Every elastic structure has a preferred rhythm called its <strong>natural frequency</strong>, the rate at which it oscillates after a disturbance is removed. Pluck a guitar string, tap a bridge cable, or push down on a parked car, and each system rings at its own built-in pace. That pace is set by two competing properties: stiffness, which pulls the system back toward equilibrium, and mass, which resists changes in motion.",
+        "A stiff light structure vibrates quickly, while a heavy flexible one lumbers slowly. For the ideal spring-mass model the undamped natural frequency in radians per second is $\\omega_n=\\sqrt{k/m}$, where $k$ is stiffness and $m$ is mass. Dividing by $2\\pi$ converts to ordinary frequency $f_n$ in hertz. Doubling the stiffness raises the frequency by $\\sqrt{2}$, while doubling the mass lowers it by the same factor.",
+        "Natural frequency matters because it marks the gateway to resonance. When an external force pushes a machine at or near $f_n$, even small pushes accumulate into large motion, as collapsing bridges and shattered wine glasses attest. Designers therefore compute $f_n$ first, then arrange operating speeds far away from it. The rest of this lesson shows exactly how that avoidance is done."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Undamped natural frequency",
+        "tex": "$$\\omega_n=\\sqrt{\\frac{k}{m}},\\qquad f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$$",
+        "note": "$\\omega_n$ is the natural circular frequency in rad/s, $f_n$ the natural frequency in Hz, $k$ the stiffness in N/m, and $m$ the mass in kg; valid for a linear undamped single-degree-of-freedom system."
+      },
+      "figure": { "caption": "A mass m hanging from a spring of stiffness k, displaced by x from equilibrium, with the restoring force F = -kx and the natural frequency omega_n = sqrt(k/m) labelled." },
+      "example": {
+        "title": "Natural frequency of a small pump",
+        "problem": "A $2.0\\,\\text{kg}$ pump rotor sits on mounts with total stiffness $k=200\\,\\text{N/m}$. Find the undamped natural circular frequency and the natural frequency in hertz.",
+        "steps": [
+          "Form the stiffness-to-mass ratio: $k/m=200/2.0=100\\,\\text{s}^{-2}$.",
+          "Take the square root: $\\omega_n=\\sqrt{100}=10\\,\\text{rad/s}$.",
+          "Convert to hertz: $f_n=\\omega_n/(2\\pi)=10/6.283=1.59\\,\\text{Hz}$."
+        ],
+        "result": "$\\omega_n=10\\,\\text{rad/s}$ and $f_n\\approx1.59\\,\\text{Hz}$."
+      },
+      "checks": [
+        { "question": "A 1.0 kg mass on a 100 N/m spring vibrates freely. What is its natural circular frequency in rad/s?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What is the free-oscillation frequency of an undamped system with no forcing called?", "answer": ["natural frequency", "natural", "resonance frequency"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Free Vibration: The Spring-Mass Equation of Motion",
+      "paragraphs": [
+        "Free vibration is motion with no external force acting after the initial disturbance. Applying Newton's second law to a mass $m$ on a spring of stiffness $k$ gives $m\\ddot{x}+kx=0$, where $x$ is the displacement from equilibrium and dots denote time derivatives. The spring force $-kx$ always opposes the displacement, so the mass is continually pulled back through equilibrium and overshoots to the other side.",
+        "The solution is simple harmonic motion: $x(t)=A\\cos(\\omega_n t+\\phi)$, a sinusoid with amplitude $A$ fixed by the starting push and phase $\\phi$ fixed by the starting position. The period $T=2\\pi\\sqrt{m/k}$ is the time for one full cycle, and the peak speed $v_{\\max}=A\\omega_n$ occurs each time the mass crosses equilibrium. Position and velocity trade places every quarter cycle, like energy sloshing between spring and mass.",
+        "Real machines never vibrate freely forever, but the free-vibration solution is still the foundation of everything that follows. Damping adds a decay envelope to this sinusoid, and external forcing adds a steady driven response at the forcing frequency. If you can sketch $x(t)$ for the undamped case and compute $T$ and $v_{\\max}$, you have the vocabulary needed for resonance, transmissibility, and isolation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Free response, period, and peak speed",
+        "tex": "$$x(t)=A\\cos(\\omega_n t+\\phi),\\qquad T=2\\pi\\sqrt{\\frac{m}{k}},\\qquad v_{\\max}=A\\omega_n$$",
+        "note": "$A$ is the amplitude in m set by initial conditions, $\\phi$ the phase angle in rad, $T$ the period in s, and $v_{\\max}$ the maximum speed in m/s."
+      },
+      "figure": { "caption": "A displacement-time plot of x(t) = A cos(omega_n t) showing amplitude A, period T, and peak speed at zero crossings for a 0.5 kg mass on a 50 N/m spring." },
+      "example": {
+        "title": "Period and peak speed of a test rig",
+        "problem": "A $0.50\\,\\text{kg}$ cart on a $50\\,\\text{N/m}$ spring is pulled $4.0\\,\\text{cm}$ from equilibrium and released from rest. Find the period and the maximum speed.",
+        "steps": [
+          "Natural frequency: $\\omega_n=\\sqrt{50/0.50}=\\sqrt{100}=10\\,\\text{rad/s}$.",
+          "Period: $T=2\\pi/\\omega_n=6.283/10=0.628\\,\\text{s}$.",
+          "Amplitude $A=0.040\\,\\text{m}$, so $v_{\\max}=A\\omega_n=0.040\\times10=0.40\\,\\text{m/s}$."
+        ],
+        "result": "$T\\approx0.628\\,\\text{s}$ and $v_{\\max}=0.40\\,\\text{m/s}$."
+      },
+      "checks": [
+        { "question": "A 4.0 kg mass on a 16 N/m spring oscillates freely. What is its period in seconds? (Use pi = 3.14.)", "answer": 3.14, "placeholder": "Enter a number" },
+        { "question": "In free undamped vibration, does the mass reach maximum speed at the turning points or at equilibrium?", "answer": ["equilibrium"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: energy sloshing in free vibration",
+        "description": "Vary the amplitude and damping to see energy trade between spring and mass while damping slowly drains it away.",
+        "config": { "mode": "energy" },
+        "sliders": [
+          { "key": "amplitude", "label": "Initial amplitude", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+          { "key": "damping", "label": "Damping ratio", "min": 0, "max": 0.3, "step": 0.01, "value": 0.02, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Damping: Under, Critical, and Over",
+      "paragraphs": [
+        "Damping is any mechanism that removes energy from vibration and converts it to heat: oil dashpots, rubber hysteresis, air drag, and even sound radiation. The standard viscous model adds a force $-c\\dot{x}$ proportional to velocity, giving the equation $m\\ddot{x}+c\\dot{x}+kx=0$. The single number that controls the character of the response is the <strong>damping ratio</strong> $\\zeta=c/c_c$, the actual damping over the critical value.",
+        "Critical damping $c_c=2\\sqrt{km}=2m\\omega_n$ is the boundary between oscillation and sluggish return. An <strong>underdamped</strong> system ($\\zeta<1$) overshoots and rings down through decaying oscillations; a critically damped one ($\\zeta=1$) returns to equilibrium in the shortest time without overshoot; an <strong>overdamped</strong> system ($\\zeta>1$) creeps back slowly without oscillating. Car suspensions aim near $\\zeta\\approx0.2$ to $0.3$, while door closers aim near critical.",
+        "Underdamped systems still oscillate, but at the slightly lowered damped frequency $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$, and each swing shrinks by a fixed ratio. Light damping barely shifts the frequency: even $\\zeta=0.1$ changes it by only half a percent. The next chapter shows how to measure $\\zeta$ directly from that decay, turning a recorded ring-down trace into a damping value."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Damping ratio and damped frequency",
+        "tex": "$$\\zeta=\\frac{c}{c_c},\\qquad c_c=2\\sqrt{km}=2m\\omega_n,\\qquad \\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$$",
+        "note": "$c$ is the viscous damping coefficient in N s/m, $c_c$ its critical value, $\\zeta$ the dimensionless damping ratio, and $\\omega_d$ the damped oscillation frequency in rad/s (underdamped case)."
+      },
+      "figure": { "caption": "Three displacement-time traces from the same release: underdamped ringing (zeta = 0.2), critically damped fastest return (zeta = 1), and overdamped creep (zeta = 2)." },
+      "example": {
+        "title": "Classifying a lathe mount",
+        "problem": "A $4.0\\,\\text{kg}$ lathe on mounts with $k=3600\\,\\text{N/m}$ and damping $c=48\\,\\text{N s/m}$ is disturbed. Find the damping ratio and classify the response.",
+        "steps": [
+          "Critical damping: $c_c=2\\sqrt{km}=2\\sqrt{3600\\times4.0}=2\\times120=240\\,\\text{N s/m}$.",
+          "Damping ratio: $\\zeta=c/c_c=48/240=0.20$.",
+          "Since $\\zeta<1$, the mount is underdamped and will ring down through decaying oscillations."
+        ],
+        "result": "$\\zeta=0.20$, underdamped."
+      },
+      "checks": [
+        { "question": "A 1.0 kg mass on a 100 N/m spring has damping c = 4.0 N s/m. What is the damping ratio?", "answer": 0.2, "placeholder": "Enter a number" },
+        { "question": "A system with damping ratio 0.5 overshoots and oscillates while decaying. Is it underdamped, critically damped, or overdamped?", "answer": ["underdamped", "under"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Damping Design: The Logarithmic Decrement",
+      "paragraphs": [
+        "Catalog damping values are often unreliable, so engineers measure damping from a real ring-down test instead. Displace the structure, release it, and record the decaying peaks $x_1, x_2, x_3, \\ldots$ The <strong>logarithmic decrement</strong> $\\delta=\\ln(x_1/x_2)$ is the natural log of the ratio of two successive peaks, and for light damping it converts directly to the damping ratio through $\\zeta\\approx\\delta/(2\\pi)$.",
+        "The exact relation is $\\delta=2\\pi\\zeta/\\sqrt{1-\\zeta^2}$, which reduces to the simple form whenever $\\zeta$ is below about $0.3$. Using peaks several cycles apart improves accuracy: $\\delta=(1/n)\\ln(x_1/x_{n+1})$. Because each swing shrinks by the same factor $e^{-\\delta}$, a single measured ratio predicts the whole decay envelope, letting designers check whether added dampers meet a specification.",
+        "Damping design then works backward from a requirement. If a footbridge must halve its sway every two cycles, the required decrement is $\\delta=(1/2)\\ln 2=0.347$ and the needed ratio is $\\zeta\\approx0.055$. Tuned mass dampers, viscoelastic layers, or larger dashpots supply the missing dissipation. Measure first, then add damping deliberately rather than by guesswork."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Logarithmic decrement and damping ratio",
+        "tex": "$$\\delta=\\ln\\frac{x_1}{x_2}=\\frac{2\\pi\\zeta}{\\sqrt{1-\\zeta^2}},\\qquad \\zeta\\approx\\frac{\\delta}{2\\pi}\\ \\ (\\zeta<0.3)$$",
+        "note": "$x_1$ and $x_2$ are successive same-side peak amplitudes in m, $\\delta$ the dimensionless logarithmic decrement, and $\\zeta$ the damping ratio."
+      },
+      "figure": { "caption": "A decaying ring-down trace with successive peaks x1 = 8.0 mm and x2 = 5.0 mm marked, showing the logarithmic decrement delta = ln(x1/x2) = 0.47 and the fitted decay envelope." },
+      "example": {
+        "title": "Measuring damper performance",
+        "problem": "After a shock test, successive vibration peaks of a fender mount are $8.0\\,\\text{mm}$ and $5.0\\,\\text{mm}$. Find the logarithmic decrement and estimate the damping ratio.",
+        "steps": [
+          "Peak ratio: $x_1/x_2=8.0/5.0=1.60$.",
+          "Decrement: $\\delta=\\ln(1.60)=0.470$.",
+          "Light-damping estimate: $\\zeta\\approx\\delta/(2\\pi)=0.470/6.283=0.0748$."
+        ],
+        "result": "$\\delta\\approx0.47$ and $\\zeta\\approx0.075$."
+      },
+      "checks": [
+        { "question": "Successive peaks of a ring-down trace are 10 mm and 6.0 mm. What is the logarithmic decrement? (Round to two decimals.)", "answer": 0.51, "placeholder": "Enter a number" },
+        { "question": "The natural log of the ratio of two successive vibration peaks is called the logarithmic what?", "answer": ["decrement"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: tuning the decay",
+        "description": "Raise the damping and drive frequency to watch successive peaks shrink faster and the decrement grow.",
+        "config": { "mode": "spring" },
+        "sliders": [
+          { "key": "damping", "label": "Damping ratio", "min": 0, "max": 0.5, "step": 0.01, "value": 0.08, "unit": "" },
+          { "key": "frequency", "label": "Drive frequency", "min": 0.1, "max": 2, "step": 0.05, "value": 0.5, "unit": "Hz" }
+        ]
+      }
+    },
+    {
+      "title": "Forced Vibration and Resonance",
+      "paragraphs": [
+        "Real machines are driven: an unbalanced rotor, a reciprocating piston, or foot traffic applies a repeating force, often modelled as $F(t)=F_0\\cos(\\omega t)$. After the starting transient dies away, the mass settles into steady vibration at the forcing frequency $\\omega$, not at its own natural frequency. The key question is how large that steady response is compared with the static deflection $F_0/k$ the same force would cause if applied slowly.",
+        "The answer is the <strong>magnification factor</strong> $M=1/\\sqrt{(1-r^2)^2+(2\\zeta r)^2}$, where $r=\\omega/\\omega_n$ is the frequency ratio. Far below resonance ($r\\ll1$) the response follows the force with $M\\approx1$; far above it ($r\\gg1$) inertia blocks the motion and $M$ falls toward zero. At resonance ($r=1$) the stiffness and inertia terms cancel, damping alone limits the response, and $M$ peaks at $1/(2\\zeta)$.",
+        "That peak explains both spectacular failures and deliberate designs. With $\\zeta=0.01$, typical of a welded steel frame, resonance multiplies a 1 mm static deflection into 50 mm of shaking, enough to crack welds. The 1940 Tacoma Narrows collapse is the famous warning. Conversely, ultrasonic cleaners and vibratory feeders exploit resonance to get large motion from small actuators, accepting high stress in exchange for efficiency."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Magnification factor and resonance peak",
+        "tex": "$$M=\\frac{X}{F_0/k}=\\frac{1}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}},\\qquad M_{\\max}\\approx\\frac{1}{2\\zeta}\\ \\ (r=1)$$",
+        "note": "$X$ is the steady response amplitude in m, $F_0$ the force amplitude in N, $r=\\omega/\\omega_n$ the forcing-to-natural frequency ratio, and $\\zeta$ the damping ratio."
+      },
+      "figure": { "caption": "Magnification factor M versus frequency ratio r for damping ratios 0.05, 0.1, 0.2, and 0.5, showing the sharp resonance peak M = 10 at r = 1 for zeta = 0.05." },
+      "example": {
+        "title": "Resonance of a fan housing",
+        "problem": "A fan housing has damping ratio $\\zeta=0.05$ and static deflection $F_0/k=2.0\\,\\text{mm}$ under its unbalance force. Find the steady vibration amplitude if the fan runs exactly at resonance.",
+        "steps": [
+          "At resonance $r=1$, so $M=1/(2\\zeta)=1/(2\\times0.05)=10$.",
+          "Multiply by the static deflection: $X=M(F_0/k)=10\\times2.0=20\\,\\text{mm}$.",
+          "Ten times the static deflection shows why running at resonance is unacceptable here."
+        ],
+        "result": "$X=20\\,\\text{mm}$ at resonance."
+      },
+      "checks": [
+        { "question": "A system with damping ratio 0.10 is driven exactly at its natural frequency. What is the magnification factor?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Driving a system at its natural frequency so the response peaks is called what?", "answer": ["resonance"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Transmissibility: Force Sent Into the Floor",
+      "paragraphs": [
+        "Isolation is not about stopping the machine from shaking; it is about stopping that shake from reaching everything else. <strong>Transmissibility</strong> $T$ is the ratio of the force transmitted into the foundation to the force generated inside the machine, or equivalently the ratio of floor motion to machine motion. A value of $T=0.1$ means ninety percent of the vibration is trapped at the source and only ten percent escapes.",
+        "For a single-degree-of-freedom mount the formula is $T=\\sqrt{(1+(2\\zeta r)^2)/((1-r^2)^2+(2\\zeta r)^2)}$, with the same frequency ratio $r$ and damping ratio $\\zeta$ as before. The curve starts at $T=1$ for very slow forcing, rises through a resonance hump, then falls steadily. Crucially, all curves pass through $T=1$ at $r=\\sqrt{2}\\approx1.41$: below that point mounts amplify, and only above it do they isolate.",
+        "Damping plays a double role here. Near resonance, more damping usefully flattens the hump, protecting machines that must run up through $r=1$ at startup. But in the isolation region $r>\\sqrt{2}$, high damping actually hurts, because the damper transmits force directly at high frequencies. Good isolation therefore pairs soft mounts (large $r$) with only modest damping, typically $\\zeta\\approx0.05$ to $0.1$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Force transmissibility",
+        "tex": "$$T=\\sqrt{\\frac{1+(2\\zeta r)^2}{(1-r^2)^2+(2\\zeta r)^2}},\\qquad \\text{isolation only when } r>\\sqrt{2}$$",
+        "note": "$T$ is the transmitted-to-applied force ratio (dimensionless), $r=\\omega/\\omega_n$ the frequency ratio, and $\\zeta$ the mount damping ratio."
+      },
+      "figure": { "caption": "Transmissibility T versus frequency ratio r for several damping values, with the crossover at r = 1.41 marked and the isolation region r > 1.41 shaded green." },
+      "example": {
+        "title": "Checking an isolation mount",
+        "problem": "A compressor runs at frequency ratio $r=3.0$ on mounts with $\\zeta=0.10$. Find the transmissibility and the percentage of force isolated from the floor.",
+        "steps": [
+          "Numerator: $1+(2\\times0.10\\times3.0)^2=1+0.36=1.36$.",
+          "Denominator: $(1-9.0)^2+(2\\times0.10\\times3.0)^2=64+0.36=64.36$.",
+          "$T=\\sqrt{1.36/64.36}=\\sqrt{0.02113}=0.145$, so $1-0.145=85.5\\%$ of the force is isolated."
+        ],
+        "result": "$T\\approx0.145$; about $85\\%$ isolation."
+      },
+      "checks": [
+        { "question": "An undamped mount operates at frequency ratio r = 4. What is the transmissibility? (Round to three decimals.)", "answer": 0.067, "placeholder": "Enter a number" },
+        { "question": "Mounts only reduce transmitted force when the frequency ratio is above the square root of two. What is this effect called?", "answer": ["isolation", "vibration isolation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: shaking above and below resonance",
+        "description": "Sweep the drive frequency through resonance to see the transmitted wave swell near r = 1 and fade at high ratios.",
+        "config": { "mode": "standing" },
+        "sliders": [
+          { "key": "amplitude", "label": "Source amplitude", "min": 0.1, "max": 2, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "frequency", "label": "Frequency ratio", "min": 0.2, "max": 4, "step": 0.1, "value": 3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Vibration Isolation and Engine Mounts",
+      "paragraphs": [
+        "An engine mount is a tuned spring-damper placed between a shaking machine and its surroundings, and its design starts from a static measurement anyone can make: the <strong>static deflection</strong> $\\Delta=mg/k$, how far the mount sags under the weight. Since $k/m=g/\\Delta$, the mounted natural frequency follows directly as $f_n=(1/2\\pi)\\sqrt{g/\\Delta}$. More sag means a softer mount and a lower natural frequency, which is exactly what isolation wants.",
+        "The design recipe is straightforward. First find the lowest forcing frequency, usually engine idle speed: a four-cylinder engine idling at 900 rpm fires 30 times per second, so $f=30\\,\\text{Hz}$. Then choose mounts soft enough that $r=f/f_n$ exceeds about 3, giving over eighty percent isolation. A 10 mm static deflection gives $f_n\\approx5\\,\\text{Hz}$ and $r=6$ at idle, which is excellent; a stiff 1 mm mount would give $f_n\\approx16\\,\\text{Hz}$ and barely isolate at all.",
+        "Soft mounts have a price: the engine bounces more on its mounts over bumps and during startup run-up through resonance. Designers therefore add snubbers that limit travel, use hydraulic mounts whose damping adapts with frequency, and keep the static deflection within the available space. The art of mounting is balancing silky idle isolation against controlled motion everywhere else."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Mount natural frequency from static deflection",
+        "tex": "$$\\Delta=\\frac{mg}{k},\\qquad f_n=\\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\Delta}}$$",
+        "note": "$\\Delta$ is the static sag in m under weight $mg$, $k$ the mount stiffness in N/m, $g=9.81$ m/s squared, and $f_n$ the mounted natural frequency in Hz."
+      },
+      "figure": { "caption": "A 200 kg engine block on four spring-damper mounts with 10 mm static deflection, giving f_n = 5 Hz, with force arrows showing 30 Hz idle excitation isolated to a small floor force." },
+      "example": {
+        "title": "Sizing mounts for a generator",
+        "problem": "A $200\\,\\text{kg}$ generator must be isolated at $30\\,\\text{Hz}$. Its mounts sag $10\\,\\text{mm}$ under its weight. Find the mounted natural frequency and the frequency ratio at operating speed.",
+        "steps": [
+          "Convert sag to metres: $\\Delta=0.010\\,\\text{m}$, so $g/\\Delta=9.81/0.010=981\\,\\text{s}^{-2}$.",
+          "$f_n=(1/2\\pi)\\sqrt{981}=31.32/6.283=4.99\\,\\text{Hz}$.",
+          "Frequency ratio: $r=30/4.99=6.0$, well into the isolation region."
+        ],
+        "result": "$f_n\\approx5.0\\,\\text{Hz}$ and $r\\approx6.0$."
+      },
+      "checks": [
+        { "question": "Mounts sag 25 mm under a machine. What is the mounted natural frequency in Hz? (Use g = 9.81. Round to two decimals.)", "answer": 3.15, "placeholder": "Enter a number" },
+        { "question": "To improve high-frequency isolation you should make the mounts softer or stiffer?", "answer": ["softer", "soft"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Resonance Avoidance and Vibration Measurement",
+      "paragraphs": [
+        "The cheapest vibration fix is avoidance: keep every forcing frequency well separated from every natural frequency. A common rule demands at least twenty percent separation, $|f-f_n|/f_n>0.2$, between operating speeds (including harmonics at $2f$, $3f$, and so on) and structural resonances. When a design violates the rule, engineers <strong>detune</strong> it by adding stiffness to raise $f_n$, adding mass to lower it, or shifting the operating speed itself.",
+        "Measurement closes the loop between model and machine. Accelerometers mounted on bearings record vibration, and a spectrum analyzer converts the time trace into peaks at each frequency present. A peak that tracks running speed points to unbalance or misalignment; one fixed near a computed $f_n$ warns of resonance. Damped natural frequencies read from spectra convert back to undamped values with $f_n=f_d/\\sqrt{1-\\zeta^2}$, using the damping ratio from a ring-down test.",
+        "Put together, the workflow is measure, model, modify. Measure the forcing frequencies and the ring-down damping, model the natural frequencies and transmissibility, then modify stiffness, mass, or damping until separation margins pass and isolation targets are met. Machines designed this way run quietly for decades; machines designed without it shake themselves apart, often exactly at resonance."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Separation margin and damped-to-undamped conversion",
+        "tex": "$$\\frac{|f-f_n|}{f_n}>0.2,\\qquad f_n=\\frac{f_d}{\\sqrt{1-\\zeta^2}}$$",
+        "note": "$f$ is any forcing frequency in Hz including harmonics, $f_n$ the undamped natural frequency, $f_d$ the measured damped frequency, and $\\zeta$ the damping ratio."
+      },
+      "figure": { "caption": "A vibration spectrum with a 30 Hz running-speed peak and a resonance peak near 5 Hz, plus a separation-margin bar showing the required 20 percent keep-out zone around resonance." },
+      "example": {
+        "title": "Checking a separation margin",
+        "problem": "A pump runs at $12\\,\\text{Hz}$ and its skid has $f_n=10\\,\\text{Hz}$ with $\\zeta=0.08$. Check the separation margin and convert a measured spectral peak at $f_d=9.97\\,\\text{Hz}$ back to $f_n$.",
+        "steps": [
+          "Margin: $|12-10|/10=0.20$, exactly at the 20 percent minimum, so the design is marginal.",
+          "Conversion factor: $\\sqrt{1-0.08^2}=\\sqrt{0.9936}=0.9968$.",
+          "$f_n=9.97/0.9968=10.0\\,\\text{Hz}$, confirming the skid model."
+        ],
+        "result": "Margin $20\\%$ (marginal); $f_n=10.0\\,\\text{Hz}$."
+      },
+      "checks": [
+        { "question": "A machine runs at 12 Hz on a structure with natural frequency 10 Hz. What is the separation margin as a percentage?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "Shifting a natural frequency away from a forcing frequency to avoid resonance is called what?", "answer": ["detuning", "detune"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: sketching the separation rule",
+        "description": "Adjust the curve parameters to visualize how response peaks narrow near resonance and why keep-out zones matter.",
+        "config": { "mode": "sin" },
+        "sliders": [
+          { "key": "a", "label": "Peak height", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "" },
+          { "key": "b", "label": "Peak sharpness", "min": 0.5, "max": 5, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

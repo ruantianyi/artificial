@@ -1,0 +1,289 @@
+{
+  "slug": "homeostasis",
+  "title": "Homeostasis and Feedback Control",
+  "subtitle": "Master the feedback loops that hold your internal environment steady, from temperature and blood sugar to water balance and the stress response.",
+  "heroLead": "The Balance of",
+  "overview": "From shivering to insulin, this lesson explains how negative feedback holds temperature, glucose, water, and calcium near their set points. You will model control loops, compute osmolarity and heat budgets, trace the stress axis, and see what fails in diabetes and heat stroke.",
+  "sim": {
+    "type": "thermo",
+    "title": "Thermal Balance Lab: Defending Core Temperature",
+    "description": "Lower the ambient temperature or raise metabolic heat and adjust the heat-loss response to hold core temperature near 37 C.",
+    "config": { "mode": "carnot" },
+    "sliders": [
+      { "key": "Th", "label": "Core temperature", "min": 300, "max": 315, "step": 0.5, "value": 310, "unit": "K" },
+      { "key": "Tc", "label": "Ambient temperature", "min": 250, "max": 315, "step": 1, "value": 293, "unit": "K" },
+      { "key": "ratio", "label": "Heat-loss response", "min": 1, "max": 12, "step": 0.5, "value": 8, "unit": "x" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Control Loop: Sensors, Set Points, and Effectors",
+      "paragraphs": [
+        "Every cell in your body works only inside narrow conditions: about $37^\\circ C$, pH near 7.4, and glucose near $5\\,mmol/L$. <strong>Homeostasis</strong> is the active defense of these internal conditions against a changing outside world, a term Walter Cannon coined in 1926 building on Claude Bernard's idea of the milieu interieur. It is not a fixed state but a dynamic equilibrium, with effectors switching on and off to cancel every disturbance.",
+        "A <strong>negative feedback loop</strong> has four parts: a sensor that measures the variable, a comparator that subtracts the measurement from the <strong>set point</strong>, a control center that decides the response, and an effector that pushes the variable back. The minus sign is the whole idea: the response opposes the original change. A home thermostat works exactly this way, cutting the furnace when the room exceeds the set temperature.",
+        "Feedback loops need not be perfect to be useful. A fast loop with strong correction holds the variable close to the set point but can overshoot and oscillate, while a gentle loop is stable but leaves a lasting <strong>steady-state error</strong>. Engineers call this the gain tradeoff, and the body solves it with layered loops: rapid neural reflexes handle seconds, while slower hormonal loops trim the average over hours. Later chapters revisit each layer with numbers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Feedback Error",
+        "tex": "$$e = r - y$$",
+        "note": "The error e equals the set point r minus the measured value y; the controller drives effectors in proportion to e so that y returns toward r."
+      },
+      "figure": { "caption": "Feedback loop diagram: set point, comparator, sensor, and effector holding a variable steady against disturbances." },
+      "example": {
+        "title": "Thermostat arithmetic",
+        "problem": "A hypothalamic controller holds core temperature at a set point of $r = 37.0^\\circ C$ with proportional gain $k = 500\\,W/^\\circ C$ of extra heat loss. The core temperature climbs to $y = 37.4^\\circ C$. Find the error signal and the commanded extra heat loss.",
+        "steps": [
+          "Error: $e = r - y = 37.0 - 37.4 = -0.4^\\circ C$; the negative sign means too hot.",
+          "Command: $P = k|e| = 500 \\times 0.4 = 200\\,W$ of extra heat loss.",
+          "Sweating and skin vasodilation supply this until $y$ falls back and $e$ returns to zero."
+        ],
+        "result": "$e = -0.4^\\circ C$ commands $200\\,W$ of extra cooling."
+      },
+      "checks": [
+        { "question": "With the same gain of 500 W per C, what extra heat loss in watts is commanded at 37.8 C?", "answer": 400, "placeholder": "Enter a number" },
+        { "question": "What is the difference between the set point and the measured value called?", "answer": ["error", "error signal", "feedback error"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Thermoregulation: Holding 37 Degrees",
+      "paragraphs": [
+        "Humans are <strong>endotherms</strong>: we burn fuel to hold core temperature near $37^\\circ C$ even when the air is freezing or scorching. The <strong>hypothalamus</strong> acts as the thermostat, comparing blood temperature against the set point and commanding effectors within seconds. This stability protects enzyme function, because reaction rates roughly double per $10^\\circ C$ and proteins denature only a few degrees above normal.",
+        "Against cold, the body first constricts skin vessels to keep warm blood in the core, then recruits <strong>shivering thermogenesis</strong>, rapid muscle tremor that can raise heat production fivefold, and non-shivering heat from brown fat. Against heat, vessels dilate to dump warmth through the skin and <strong>sweat glands</strong> release up to $2\\,L$ of sweat per hour; each evaporated liter carries away about $2428\\,kJ$. Behavior completes the loop, as we add clothing, seek shade, or move.",
+        "The heat budget must balance every minute: metabolic production minus external work equals heat lost by evaporation, convection, radiation, and conduction, plus any stored heat that changes body temperature. At rest the body makes about $100\\,W$, roughly an old incandescent bulb, but sprinting muscles can exceed $1000\\,W$ with only 25 percent efficiency. When losses cannot match production, storage turns positive and core temperature climbs toward heat stroke."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Body Heat Balance",
+        "tex": "$$M - W = E + C + R + K + S$$",
+        "note": "Metabolic rate M minus external work W equals heat lost by evaporation E, convection C, radiation R, and conduction K, plus stored heat S that raises or lowers body temperature."
+      },
+      "figure": { "caption": "Body heat balance chart: metabolic production against evaporative, convective, and radiative losses at rest and in exercise." },
+      "example": {
+        "title": "Cooling a cyclist",
+        "problem": "A cyclist sustains $250\\,W$ of mechanical power at 25 percent efficiency in still air where convection and radiation remove $300\\,W$ combined and conduction is negligible. How much heat must evaporation remove each minute to keep storage at zero?",
+        "steps": [
+          "Metabolic rate: $M = 250/0.25 = 1000\\,W$ total.",
+          "Heat to dump: $M - W = 1000 - 250 = 750\\,W$.",
+          "Evaporation must remove $750 - 300 = 450\\,W$, or $450 \\times 60 = 27.0\\,kJ$ per minute.",
+          "At $2428\\,kJ/L$, that needs about $0.67\\,L$ of sweat per hour."
+        ],
+        "result": "$450\\,W$ of evaporative cooling, about $0.67\\,L$ of sweat per hour."
+      },
+      "checks": [
+        { "question": "If convection and radiation removed only 150 W, what evaporative power in watts would balance the same cyclist?", "answer": 600, "placeholder": "Enter a number" },
+        { "question": "Which hypothalamic-commanded glands provide evaporative cooling?", "answer": ["sweat", "sweat glands", "eccrine"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "thermo",
+        "title": "Mini Experiment: cold air versus furnace",
+        "description": "Lower the ambient temperature and raise the heat-loss response to defend the 37 C core.",
+        "config": { "mode": "carnot" },
+        "sliders": [
+          { "key": "Th", "label": "Core temperature", "min": 300, "max": 315, "step": 0.5, "value": 310, "unit": "K" },
+          { "key": "Tc", "label": "Ambient temperature", "min": 250, "max": 310, "step": 1, "value": 273, "unit": "K" }
+        ]
+      }
+    },
+    {
+      "title": "Blood Glucose: Insulin Against Glucagon",
+      "paragraphs": [
+        "Blood glucose is held between about $4$ and $6\\,mmol/L$ ($70$-$100\\,mg/dL$) in the fasting state, because the brain burns roughly $120\\,g$ of glucose per day and stores almost none. After a meal, glucose floods in from the gut; between meals the liver must release it from glycogen or make it fresh by <strong>gluconeogenesis</strong>. Two pancreatic hormones divide this labor: <strong>insulin</strong> lowers glucose and <strong>glucagon</strong> raises it.",
+        "Beta cells of the pancreatic <strong>islets of Langerhans</strong> sense rising glucose directly: metabolism raises their ATP, closes potassium channels, opens calcium channels, and triggers insulin release within minutes. Insulin drives GLUT4 transporters to muscle and fat membranes, accelerates glycogen synthesis, and suppresses liver output. When glucose falls, alpha cells release glucagon, which breaks down glycogen and boosts gluconeogenesis, while adrenaline and cortisol back it up during stress.",
+        "Quantitatively, glucose concentration follows a mass balance: the rate of change equals the rate of appearance from meals and liver minus the rate of disappearance into tissues. A healthy 75 g oral glucose load peaks below $7.8\\,mmol/L$ at two hours; diabetes is diagnosed when fasting glucose reaches $7.0\\,mmol/L$ ($126\\,mg/dL$) or the two-hour value reaches $11.1\\,mmol/L$ ($200\\,mg/dL$). Continuous glucose monitors now reveal this curve in real time, showing the loop working meal by meal."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Glucose Mass Balance",
+        "tex": "$$\\frac{dG}{dt} = R_a - R_d$$",
+        "note": "Blood glucose G rises with the rate of appearance R_a from gut and liver and falls with the rate of disappearance R_d into brain, muscle, and fat; insulin raises R_d while glucagon raises R_a."
+      },
+      "figure": { "caption": "Glucose-insulin feedback loop: beta cells, liver, muscle, and fat holding blood glucose near 5 mmol per L." },
+      "example": {
+        "title": "Mealtime insulin dose",
+        "problem": "A patient with type 1 diabetes uses an insulin-to-carbohydrate ratio of 1 unit per $15\\,g$ and a correction factor of 1 unit per $2.5\\,mmol/L$ above a target of $6.0\\,mmol/L$. Before lunch her glucose is $9.0\\,mmol/L$ and the meal holds $60\\,g$ of carbohydrate. What bolus should she take?",
+        "steps": [
+          "Meal cover: $60/15 = 4.0$ units.",
+          "Correction: $(9.0 - 6.0)/2.5 = 1.2$ units.",
+          "Total bolus: $4.0 + 1.2 = 5.2$ units, rounded to $5.0$ units on the pen."
+        ],
+        "result": "About $5$ units of rapid-acting insulin."
+      },
+      "checks": [
+        { "question": "With the same ratios, glucose 11.0 mmol/L and 45 g of carbs: what total bolus in units?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "Which pancreatic islet cells secrete insulin?", "answer": ["beta", "beta cells"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Water and Salt: Osmoregulation by the Kidney",
+      "paragraphs": [
+        "Water follows salt by osmosis, so the body guards <strong>plasma osmolarity</strong> near $285$-$295\\,mOsm/kg$ even more tightly than it guards water volume. Sodium and its anions contribute about 94 percent of extracellular osmolarity, which makes plasma sodium, normally $135$-$145\\,mmol/L$, the practical window into water balance. A rise of just 1-2 percent in osmolarity triggers thirst and hormone release long before any cell is damaged.",
+        "Hypothalamic <strong>osmoreceptors</strong> shrink as plasma concentrates and command the posterior pituitary to release <strong>ADH (vasopressin)</strong>. ADH inserts aquaporin-2 water channels into the kidney's collecting ducts, so water is reabsorbed and urine concentrates up to $1200\\,mOsm/kg$, four times plasma. Drinking dilutes the plasma, ADH collapses within minutes, and the kidney excretes the surplus as dilute urine down to $50\\,mOsm/kg$.",
+        "Volume gets its own loop, the <strong>renin-angiotensin-aldosterone system (RAAS)</strong>. Falling pressure at the kidney releases renin, which generates angiotensin II, a vasoconstrictor that also triggers <strong>aldosterone</strong> from the adrenal cortex; aldosterone reclaims sodium in the distal nephron, and water follows. Atrial natriuretic peptide opposes the system when the heart is overstretched. Together the osmolarity and volume loops hold both concentration and pressure steady."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Estimated Plasma Osmolarity",
+        "tex": "$$P_{osm} \\approx 2[Na^+] + \\frac{[glucose]}{18} + \\frac{[BUN]}{2.8}$$",
+        "note": "P_osm in mOsm/kg from sodium in mmol/L with glucose and BUN in mg/dL; doubling sodium counts its anions, and the divisors convert mg/dL to mmol/L."
+      },
+      "figure": { "caption": "Kidney nephron diagram: ADH-controlled water reabsorption in the collecting duct and sodium handling by aldosterone." },
+      "example": {
+        "title": "Reading a metabolic panel",
+        "problem": "A patient's labs show sodium $140\\,mmol/L$, glucose $90\\,mg/dL$, and BUN $14\\,mg/dL$. Estimate plasma osmolarity and judge whether ADH should be high or low.",
+        "steps": [
+          "Sodium term: $2 \\times 140 = 280\\,mOsm/kg$.",
+          "Glucose term: $90/18 = 5.0\\,mOsm/kg$.",
+          "BUN term: $14/2.8 = 5.0\\,mOsm/kg$.",
+          "Total: $280 + 5 + 5 = 290\\,mOsm/kg$, inside the normal 285-295 range, so ADH sits at a moderate basal level."
+        ],
+        "result": "$P_{osm} \\approx 290\\,mOsm/kg$: normal, with basal ADH."
+      },
+      "checks": [
+        { "question": "If sodium were 150 with the same glucose and BUN, estimate Posm in mOsm/kg.", "answer": 310, "placeholder": "Enter a number" },
+        { "question": "Which hormone inserts aquaporin channels in the collecting duct?", "answer": ["adh", "vasopressin", "antidiuretic hormone"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "chem",
+        "title": "Mini Experiment: drink water, dilute plasma",
+        "description": "Raise water intake volume and watch plasma concentration fall as ADH shuts off.",
+        "config": { "mode": "titration" },
+        "sliders": [
+          { "key": "concentration", "label": "Plasma solute", "min": 270, "max": 320, "step": 1, "value": 295, "unit": "mOsm/kg" },
+          { "key": "volume", "label": "Water intake", "min": 0, "max": 3000, "step": 100, "value": 500, "unit": "mL" }
+        ]
+      }
+    },
+    {
+      "title": "Calcium Control: PTH, Calcitonin, and Vitamin D",
+      "paragraphs": [
+        "Ionized calcium is clamped between $1.1$ and $1.3\\,mmol/L$ because it triggers muscle contraction, neurotransmitter release, and blood clotting. Almost 99 percent of body calcium sits in bone, which acts as a vast reservoir the blood can borrow from within minutes. Total serum calcium normally reads $8.5$-$10.5\\,mg/dL$, but nearly half is bound to albumin, so low protein can fake a low reading.",
+        "The <strong>parathyroid glands</strong> sense falling calcium through calcium-sensing receptors and release <strong>parathyroid hormone (PTH)</strong>. PTH dissolves bone mineral, reclaims calcium in the kidney, and activates <strong>vitamin D</strong>, which then boosts gut absorption of calcium. <strong>Calcitonin</strong> from the thyroid opposes PTH weakly in humans by quieting bone resorption. Rising calcium shuts the parathyroids off, closing a fast negative feedback loop.",
+        "Because albumin binds calcium, clinicians correct the total before acting: each $1\\,g/dL$ of albumin below $4.0$ hides about $0.8\\,mg/dL$ of calcium. Severe low calcium causes tingling, muscle spasms, and a positive Chvostek sign, while high calcium causes stones, groans, and confusion. Chronic kidney disease breaks the loop from two sides at once, losing vitamin D activation and retaining phosphate, which is why dialysis patients take active vitamin D analogs."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Corrected Calcium",
+        "tex": "$$Ca_{corr} = Ca_{meas} + 0.8 \\times (4.0 - albumin)$$",
+        "note": "Corrected calcium in mg/dL from measured calcium in mg/dL and albumin in g/dL; the 0.8 factor restores the calcium hidden by each missing gram of albumin."
+      },
+      "figure": { "caption": "Calcium control loop: parathyroid glands, bone, kidney, and gut holding ionized calcium near 1.2 mmol per L." },
+      "example": {
+        "title": "Correcting for low albumin",
+        "problem": "A malnourished patient's labs show total calcium $7.6\\,mg/dL$ with albumin $2.5\\,g/dL$. Compute the corrected calcium and decide whether true hypocalcemia is present (normal 8.5-10.5 mg/dL).",
+        "steps": [
+          "Albumin deficit: $4.0 - 2.5 = 1.5\\,g/dL$.",
+          "Hidden calcium: $0.8 \\times 1.5 = 1.2\\,mg/dL$.",
+          "Corrected: $7.6 + 1.2 = 8.8\\,mg/dL$, inside the normal range.",
+          "The low total is mostly an albumin artifact; ionized calcium would confirm."
+        ],
+        "result": "$Ca_{corr} = 8.8\\,mg/dL$: no true hypocalcemia."
+      },
+      "checks": [
+        { "question": "Measured calcium 8.0 mg/dL with albumin 3.0 g/dL: what is the corrected calcium in mg/dL?", "answer": 8.8, "placeholder": "Enter a number" },
+        { "question": "Which glands secrete PTH?", "answer": ["parathyroid", "parathyroid glands"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Stress Response: Adrenaline and Cortisol",
+      "paragraphs": [
+        "The <strong>stress response</strong> temporarily rewrites set points to survive danger, trading long-term balance for short-term performance. Within seconds the sympathetic nervous system and adrenal medulla flood the blood with <strong>adrenaline (epinephrine)</strong>: heart rate and pressure surge, airways widen, and glycogen breaks down. This fight-or-flight surge is neural, fast, and over within minutes once the threat passes.",
+        "Minutes later the <strong>HPA axis</strong> takes over: the hypothalamus releases CRH, the pituitary releases ACTH, and the adrenal cortex releases <strong>cortisol</strong>. Cortisol raises blood glucose, mobilizes fat and amino acids, sharpens attention, and suppresses inflammation and immunity. It then feeds back on the hypothalamus and pituitary to throttle its own release, a long-loop negative feedback with a delay of tens of minutes.",
+        "Cortisol follows a daily rhythm, peaking near $15$-$20\\,\\mu g/dL$ before waking and falling below $5\\,\\mu g/dL$ at midnight, and it clears with a half-life of about $66$ minutes. Chronic elevation breaks the loop's benefits: muscle wastes, bones thin, belly fat grows, and infections slip past suppressed immunity, the picture of <strong>Cushing syndrome</strong>. Measuring the rhythm and its suppression by dexamethasone lets physicians test the whole axis at once."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hormone Clearance",
+        "tex": "$$C(t) = C_0 e^{-kt}, \\qquad t_{1/2} = \\frac{\\ln 2}{k}$$",
+        "note": "Plasma concentration C falls exponentially from C_0 with rate constant k; cortisol's half-life of 66 minutes sets k near 0.0105 per minute."
+      },
+      "figure": { "caption": "HPA axis cascade: hypothalamus to pituitary to adrenal cortex, with cortisol negative feedback and daily rhythm." },
+      "example": {
+        "title": "Cortisol after the morning peak",
+        "problem": "Morning cortisol peaks at $C_0 = 20\\,\\mu g/dL$ and clears with half-life $t_{1/2} = 66\\,min$. Assuming no further secretion, what is the concentration after $132\\,min$?",
+        "steps": [
+          "Find k: $k = \\ln 2/66 = 0.693/66 = 0.0105\\,min^{-1}$.",
+          "Exponent: $kt = 0.0105 \\times 132 = 1.386$.",
+          "Concentration: $C = 20 \\times e^{-1.386} = 20 \\times 0.25 = 5.0\\,\\mu g/dL$.",
+          "Check: 132 min is exactly two half-lives, so $20/4 = 5.0$ confirms it."
+        ],
+        "result": "$5.0\\,\\mu g/dL$ after two half-lives."
+      },
+      "checks": [
+        { "question": "Same peak of 20 and half-life of 66 min: what is the concentration in ug/dL after 66 min?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "Which axis releases cortisol: HPA or RAAS?", "answer": ["hpa", "hpa axis"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: cortisol clearance curve",
+        "description": "Change the starting peak and clearance rate to trace the exponential fall of cortisol.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Starting peak C0", "min": 5, "max": 30, "step": 1, "value": 20, "unit": "ug/dL" },
+          { "key": "b", "label": "Clearance rate k", "min": 0.002, "max": 0.03, "step": 0.001, "value": 0.0105, "unit": "/min" }
+        ]
+      }
+    },
+    {
+      "title": "Positive Feedback, Feedforward, and Fever",
+      "paragraphs": [
+        "<strong>Positive feedback</strong> amplifies change instead of opposing it: the response adds to the stimulus, driving the variable rapidly toward a conclusion. Childbirth is the classic case, as cervical stretch releases <strong>oxytocin</strong>, which strengthens contractions, which stretch the cervix further. Blood clotting cascades the same way, with each activated factor switching on many more, sealing a vessel within minutes.",
+        "Such loops must terminate or they destroy the system, so each has a built-in endpoint: delivery ends labor, the clot's own fibrin caps the cascade, and the action potential's sodium channels inactivate within a millisecond. <strong>Feedforward control</strong> is a safer cousin: it anticipates a disturbance before any error appears, like salivation at the smell of food or the heart rate rising before a race. Combining feedforward with feedback gives speed without instability.",
+        "<strong>Fever</strong> looks like failed regulation but is actually a raised set point: pyrogens such as interleukin-1 push the hypothalamic target from $37^\\circ C$ toward $39^\\circ C$, and the body shivers to reach the new goal. The higher temperature slows many pathogens and speeds immune cells, which is why mild fever often needs no treatment. Control engineers describe the boundary with <strong>loop gain</strong>: negative loops stay stable while their gain stays below one."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Loop Gain and Stability",
+        "tex": "$$G_{loop} = -k_s k_c k_e, \\qquad stable \\iff |G_{loop}| < 1$$",
+        "note": "Loop gain multiplies sensor, controller, and effector gains with a minus sign for negative feedback; gains below one settle while larger gains oscillate or run away."
+      },
+      "figure": { "caption": "Positive feedback cascade of childbirth beside a fever plot showing the hypothalamic set point rising to 39 C." },
+      "example": {
+        "title": "The energy cost of a fever",
+        "problem": "A $70\\,kg$ patient shivers from $37^\\circ C$ to $39^\\circ C$ after pyrogens raise the set point. The specific heat of the body averages $3470\\,J/(kg\\cdot K)$. How much heat must shivering generate?",
+        "steps": [
+          "Temperature rise: $\\Delta T = 39 - 37 = 2.0\\,K$.",
+          "Heat capacity: $70 \\times 3470 = 242\\,900\\,J/K$.",
+          "Stored heat: $Q = 242\\,900 \\times 2.0 = 485\\,800\\,J \\approx 486\\,kJ$.",
+          "At $400\\,W$ of shivering, this takes about 20 minutes."
+        ],
+        "result": "About $486\\,kJ$ of shivering heat."
+      },
+      "checks": [
+        { "question": "Same patient, but a rise of only 1.0 K: how much heat in kJ?", "answer": 243, "placeholder": "Enter a number" },
+        { "question": "Which signal raises the set point in fever: pyrogen or ADH?", "answer": ["pyrogen", "pyrogens", "interleukin-1", "interleukin"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "When Control Fails: Diabetes, Heat Stroke, and Hypertension",
+      "paragraphs": [
+        "In <strong>type 1 diabetes</strong> the immune system destroys beta cells, so insulin vanishes and glucose climbs past $11.1\\,mmol/L$ while cells starve; patients need injected insulin to live. <strong>Type 2 diabetes</strong> begins instead with <strong>insulin resistance</strong>, as muscle and liver answer insulin weakly and the pancreas exhausts itself compensating. The long-term average is read from <strong>HbA1c</strong>, glycated hemoglobin, with 6.5 percent marking the diagnostic threshold.",
+        "<strong>Heat stroke</strong> strikes when core temperature passes $40^\\circ C$ and sweating fails: the gut leaks endotoxin, clotting misfires, and organs shut down within hours unless aggressive cooling starts. <strong>Hypertension</strong> is a slower failure, as stiff arteries and an overactive RAAS hold pressure above $130/80\\,mmHg$ for years, silently straining the heart, brain, and kidneys. ACE inhibitors and diuretics treat it by turning down the very loops chapter 4 described.",
+        "Engineers and physicians test failing loops the same way: push the system and watch it recover. The oral glucose tolerance test, the water deprivation test for diabetes insipidus, and the tilt-table test for fainting are all step-response experiments on living control systems. Treatment then means restoring loop function, supplying the missing hormone, blocking the overactive signal, or cooling the overheated core. Homeostasis is not health itself, but it is the mechanism health stands on."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Estimated Average Glucose",
+        "tex": "$$eAG = 28.7 \\times HbA1c - 46.7$$",
+        "note": "Estimated average glucose eAG in mg/dL from HbA1c in percent; the ADA linear fit converts three months of glycation into the familiar daily-glucose scale."
+      },
+      "figure": { "caption": "Diabetes and hypertension panel: HbA1c scale, glucose tolerance curves, and blood pressure categories." },
+      "example": {
+        "title": "From HbA1c to daily glucose",
+        "problem": "A patient's HbA1c returns at $8.0\\%$. Estimate the average blood glucose in mg/dL and in mmol/L (divide mg/dL by 18).",
+        "steps": [
+          "Apply the fit: $eAG = 28.7 \\times 8.0 - 46.7 = 229.6 - 46.7 = 182.9\\,mg/dL$.",
+          "Round: about $183\\,mg/dL$.",
+          "Convert: $183/18 = 10.2\\,mmol/L$, well above the fasting target near 6."
+        ],
+        "result": "About $183\\,mg/dL$ ($10.2\\,mmol/L$) average glucose."
+      },
+      "checks": [
+        { "question": "HbA1c of 7.0 percent: what is the eAG in mg/dL?", "answer": 154, "placeholder": "Enter a number" },
+        { "question": "Which diabetes type is driven by insulin resistance?", "answer": ["type 2", "type2", "t2", "two"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: constriction raises pressure",
+        "description": "Narrow the vessel openness and raise cardiac output to see arterial pressure climb toward hypertension.",
+        "config": { "mode": "pipe" },
+        "sliders": [
+          { "key": "speed", "label": "Cardiac output", "min": 3, "max": 10, "step": 0.5, "value": 5, "unit": "L/min" },
+          { "key": "areaRatio", "label": "Vessel openness", "min": 0.2, "max": 1, "step": 0.05, "value": 1, "unit": "x" }
+        ]
+      }
+    }
+  ]
+}

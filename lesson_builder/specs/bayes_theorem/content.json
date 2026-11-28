@@ -1,0 +1,291 @@
+{
+  "slug": "bayes_theorem",
+  "title": "Bayes Theorem and Inference",
+  "subtitle": "Master conditional probability and Bayes theorem, from medical testing puzzles and the base-rate fallacy to sequential updating and spam filters.",
+  "heroLead": "The Mathematics of",
+  "overview": "Bayes theorem turns evidence into updated beliefs. This lesson builds conditional probability from scratch, derives the theorem, applies it to medical tests and courtrooms, exposes the base-rate fallacy, and finishes with sequential updating and naive Bayes classifiers.",
+  "sim": {
+    "type": "probability",
+    "title": "Bayes Lab: Base Rate Meets Test Evidence",
+    "description": "Change the disease base rate and the tested population size to watch true cases, false alarms, and the posterior probability shift.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "p", "label": "Base rate (prevalence)", "min": 0.001, "max": 0.5, "step": 0.001, "value": 0.01, "unit": "fraction" },
+      { "key": "n", "label": "Population tested", "min": 100, "max": 10000, "step": 100, "value": 1000, "unit": "people" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Conditional Probability: Narrowing the Sample Space",
+      "paragraphs": [
+        "Every probability is computed against a background of assumptions, and conditional probability makes that background explicit. The notation $P(A|B)$ reads as the probability of event $A$ given that event $B$ has occurred, and it answers the question: among the outcomes where $B$ is true, what fraction also have $A$ true? If you roll a fair die and learn the result is even, the sample space shrinks from six faces to three, and the chance of rolling a six jumps from $1/6$ to $1/3$. Conditioning is simply re-normalizing over the reduced world where the evidence holds.",
+        "Formally, for events $A$ and $B$ with $P(B) > 0$, the <strong>conditional probability</strong> is defined as $P(A|B) = P(A \\cap B) / P(B)$. The numerator counts outcomes where both events happen, and the denominator rescales by the probability of the evidence. This single definition underlies almost all of Bayesian reasoning: every posterior probability is a conditional probability with the observed data on the right of the bar. Master this ratio and Bayes theorem becomes bookkeeping rather than magic.",
+        "Conditioning order matters enormously, because $P(A|B)$ and $P(B|A)$ answer different questions about different subpopulations. The chance that a person owns a surfboard given that they live in Hawaii is far larger than the chance that they live in Hawaii given that they own a surfboard. Confusing the two directions is called the <strong>conditional fallacy</strong>, and it sits at the root of the base-rate neglect we will dissect in Chapter 5. Always ask which event is the given evidence before writing any ratio."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Definition of conditional probability",
+        "tex": "$$P(A|B) = \\frac{P(A \\cap B)}{P(B)}, \\qquad P(B) > 0$$",
+        "note": "$P(A|B)$ is the probability of $A$ given that $B$ occurred, $P(A \\cap B)$ is the joint probability that both occur, and $P(B)$ is the probability of the conditioning evidence."
+      },
+      "figure": { "caption": "A fair die conditioned on the result being even: the sample space shrinks from six faces to {2, 4, 6}, so P(rolling a 6 | even) = 1/3." },
+      "example": {
+        "title": "A king among face cards",
+        "problem": "One card is drawn from a standard $52$-card deck, and you are told it is a face card (jack, queen, or king). What is the probability that it is a king?",
+        "steps": [
+          "There are $12$ face cards in the deck ($4$ jacks, $4$ queens, $4$ kings), so $P(\\text{face}) = 12/52$.",
+          "There are $4$ kings, and every king is a face card, so $P(\\text{king} \\cap \\text{face}) = 4/52$.",
+          "Apply the definition: $P(\\text{king}|\\text{face}) = (4/52)/(12/52) = 4/12$.",
+          "Simplify: $4/12 = 1/3 \\approx 0.333$, which also follows directly from $4$ kings among $12$ face cards."
+        ],
+        "result": "$P(\\text{king}|\\text{face}) = 1/3 \\approx 0.333$."
+      },
+      "checks": [
+        { "question": "A drawn card is known to be red. There are 26 red cards and 13 diamonds. What is P(diamond | red)?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "In the notation P(A|B), which event is the given evidence: A or B?", "answer": ["b"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Joint, Marginal, and the Product Rule",
+      "paragraphs": [
+        "The <strong>joint probability</strong> $P(A \\cap B)$ is the chance that both events happen at once, and a two-way contingency table is the clearest way to organize it. Hospital records might cross-tabulate disease status against test results, with each cell holding the fraction of patients in that combination. Reading one cell gives a joint probability, while adding across a full row or column collapses one variable away. Tables turn abstract set operations into visible arithmetic.",
+        "Adding across rows or columns produces a <strong>marginal probability</strong>, so called because the totals sit in the table margins. If $P(\\text{positive}|\\text{sick}) = 0.99$ and $P(\\text{positive}|\\text{healthy}) = 0.05$ with $1\\%$ of patients sick, then $P(\\text{positive}) = 0.99(0.01) + 0.05(0.99) = 0.0594$. This weighted sum over all scenarios is the <strong>law of total probability</strong>, and it supplies the denominator of Bayes theorem in every realistic problem.",
+        "Rearranging the conditional definition gives the <strong>product rule</strong>: $P(A \\cap B) = P(A|B)P(B) = P(B|A)P(A)$. The two factorizations describe the same joint event, and equating them is the one-line derivation of Bayes theorem. When events are independent, knowledge of one changes nothing, so $P(A|B) = P(A)$ and the joint probability is simply the product $P(A)P(B)$. Independence is therefore the special case where conditioning is vacuous."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Product rule and law of total probability",
+        "tex": "$$P(A \\cap B) = P(A|B)P(B), \\qquad P(B) = \\sum_i P(B|A_i)P(A_i)$$",
+        "note": "The product rule factors any joint probability into a conditional times a marginal, and the law of total probability sums over a partition $\\{A_i\\}$ of mutually exclusive, exhaustive scenarios."
+      },
+      "figure": { "caption": "A 2x2 contingency table of disease status versus test result for 10,000 patients, with joint cell counts and marginal row and column totals." },
+      "example": {
+        "title": "Defects from two machines",
+        "problem": "A factory makes $60\\%$ of its bolts on machine X with a $2\\%$ defect rate, and $40\\%$ on machine Y with a $5\\%$ defect rate. What fraction of all bolts are defective?",
+        "steps": [
+          "Translate the story: $P(X) = 0.60$, $P(Y) = 0.40$, $P(D|X) = 0.02$, $P(D|Y) = 0.05$.",
+          "Apply the law of total probability: $P(D) = P(D|X)P(X) + P(D|Y)P(Y)$.",
+          "Substitute: $P(D) = (0.02)(0.60) + (0.05)(0.40) = 0.012 + 0.020$.",
+          "Add the contributions: $P(D) = 0.032$, so $3.2\\%$ of all bolts are defective."
+        ],
+        "result": "$P(D) = 0.032$, i.e. a $3.2\\%$ overall defect rate."
+      },
+      "checks": [
+        { "question": "In the factory example, what is the joint probability P(made on X AND defective)?", "answer": 0.012, "placeholder": "Enter a number" },
+        { "question": "Summing a joint distribution over one variable to get the distribution of the other gives the what distribution?", "answer": ["marginal"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: defects in a production run",
+        "description": "Raise the defect rate or the batch size and watch the joint count of defective bolts grow.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Defect rate", "min": 0.01, "max": 0.2, "step": 0.01, "value": 0.05, "unit": "fraction" },
+          { "key": "n", "label": "Batch size", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "bolts" }
+        ]
+      }
+    },
+    {
+      "title": "Bayes Theorem: From Likelihood to Posterior",
+      "paragraphs": [
+        "Bayes theorem follows from writing the same joint probability two ways. Since $P(H \\cap D) = P(D|H)P(H)$ and also $P(H \\cap D) = P(H|D)P(D)$, dividing through by $P(D)$ gives $P(H|D) = P(D|H)P(H)/P(D)$. The formula reverses the direction of conditioning: it converts a likelihood we can model, the chance of the data under each hypothesis, into a posterior we actually want, the chance of each hypothesis given the data. Published posthumously in 1763 from the notes of Thomas Bayes, it is the engine of all Bayesian inference.",
+        "Each term has a name worth memorizing. The <strong>prior</strong> $P(H)$ is our belief about the hypothesis before seeing the data, the <strong>likelihood</strong> $P(D|H)$ is how probable the data would be if the hypothesis were true, and the <strong>posterior</strong> $P(H|D)$ is our updated belief after seeing the data. The denominator $P(D)$, called the <strong>evidence</strong>, is the total probability of the data across all hypotheses. Hypotheses that predicted the data well gain probability mass, while poor predictors lose it.",
+        "The evidence term is just a normalizing constant, computed with the law of total probability over every competing hypothesis. With two hypotheses this is $P(D) = P(D|H_1)P(H_1) + P(D|H_2)P(H_2)$, which guarantees the posteriors sum to one. That is why Bayesian calculations always have the same shape: weight each prior by its likelihood, then divide by the total. The next two chapters apply this recipe to medical tests, where skipping the normalization step leads even experts badly astray."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Bayes theorem",
+        "tex": "$$P(H|D) = \\frac{P(D|H)\\,P(H)}{P(D)}, \\qquad P(D) = \\sum_i P(D|H_i)\\,P(H_i)$$",
+        "note": "$P(H|D)$ is the posterior belief in hypothesis $H$ after data $D$, $P(D|H)$ the likelihood of the data under $H$, $P(H)$ the prior belief, and $P(D)$ the evidence summed over all hypotheses $H_i$."
+      },
+      "figure": { "caption": "The Bayes machine: prior 0.5 and 0.5 flow through likelihoods 0.4 and 0.8 into unnormalized weights, then divide by total evidence 0.6 to give posteriors 1/3 and 2/3." },
+      "example": {
+        "title": "Which bag did the white ball come from?",
+        "problem": "Bag I holds $2$ white and $3$ black balls; Bag II holds $4$ white and $1$ black ball. A bag is chosen at random and one white ball is drawn. What is the probability it was Bag II?",
+        "steps": [
+          "Priors are equal: $P(I) = P(II) = 0.5$. Likelihoods: $P(W|I) = 2/5 = 0.4$, $P(W|II) = 4/5 = 0.8$.",
+          "Evidence by total probability: $P(W) = (0.4)(0.5) + (0.8)(0.5) = 0.20 + 0.40 = 0.60$.",
+          "Apply Bayes: $P(II|W) = P(W|II)P(II)/P(W) = (0.8)(0.5)/0.60 = 0.40/0.60$.",
+          "Simplify: $0.40/0.60 = 2/3 \\approx 0.667$, up from the prior of $0.5$."
+        ],
+        "result": "$P(\\text{Bag II}|\\text{white}) = 2/3 \\approx 0.667$."
+      },
+      "checks": [
+        { "question": "A hypothesis has prior 0.25, likelihood 0.8, and the evidence totals 0.5. What is its posterior?", "answer": 0.4, "placeholder": "Enter a number" },
+        { "question": "What is P(H), the probability of a hypothesis before seeing any data, called?", "answer": ["prior"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Medical Testing: Bayes in the Clinic",
+      "paragraphs": [
+        "A diagnostic test is described by two conditional probabilities. <strong>Sensitivity</strong> is $P(\\text{positive}|\\text{disease})$, the fraction of sick patients the test catches, while <strong>specificity</strong> is $P(\\text{negative}|\\text{healthy})$, the fraction of healthy patients it correctly clears. A test with $99\\%$ sensitivity and $95\\%$ specificity sounds nearly perfect. Yet neither number answers the question a patient actually asks: given that my test came back positive, how likely am I to be sick?",
+        "That question needs the disease <strong>prevalence</strong>, the base rate in the tested population, because Bayes theorem must weigh true positives against false positives. With $1\\%$ prevalence, $99\\%$ sensitivity, and $95\\%$ specificity, out of $10{,}000$ people there are $99$ true positives but $495$ false positives, so a positive result means only $99/594 \\approx 16.7\\%$ chance of disease. The healthy majority is so large that its small error rate swamps the true signal. This positive predictive value, $P(\\text{disease}|\\text{positive})$, is the number clinicians should quote.",
+        "Physicians routinely overestimate this value: in a classic 1978 study by Casscells, Kulick, and Hern, only $18\\%$ of Harvard-affiliated doctors computed the right answer to a problem of exactly this type. Psychologist Gerd Gigerenzer showed that restating the problem in natural frequencies, $99$ out of $594$ positive-testing patients, dramatically improves accuracy. The lesson is practical as well as mathematical: always convert test characteristics and base rates into concrete counts before judging a result."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Positive predictive value of a test",
+        "tex": "$$P(D|+) = \\frac{Se \\cdot Prev}{Se \\cdot Prev + (1 - Sp)\\,(1 - Prev)}$$",
+        "note": "$P(D|+)$ is the chance of disease given a positive test, $Se$ the sensitivity, $Sp$ the specificity, and $Prev$ the disease prevalence in the tested population."
+      },
+      "figure": { "caption": "A probability tree for 10,000 patients at 1% prevalence: 100 sick yield 99 true positives, while 9,900 healthy yield 495 false positives, so P(disease | positive) = 99/594 = 16.7%." },
+      "example": {
+        "title": "Screening with 0.8% prevalence",
+        "problem": "A screening test has $90\\%$ sensitivity and $94\\%$ specificity. In a population where $0.8\\%$ carry the condition, what is the probability that a person with a positive result truly has it?",
+        "steps": [
+          "Identify terms: $Se = 0.90$, $Sp = 0.94$, $Prev = 0.008$, so the false-positive rate is $1 - Sp = 0.06$.",
+          "True-positive mass: $(0.90)(0.008) = 0.0072$ per person tested.",
+          "False-positive mass: $(0.06)(0.992) = 0.05952$ per person tested.",
+          "Divide: $P(D|+) = 0.0072/(0.0072 + 0.05952) = 0.0072/0.06672 \\approx 0.108$."
+        ],
+        "result": "$P(\\text{disease}|\\text{positive}) \\approx 0.108$, about $10.8\\%$."
+      },
+      "checks": [
+        { "question": "At 1% prevalence in 10,000 people with 99% sensitivity, how many true positives occur?", "answer": 99, "placeholder": "Enter a number" },
+        { "question": "What is P(positive test | disease), the fraction of sick patients caught, called?", "answer": ["sensitivity"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: prevalence versus false alarms",
+        "description": "Lower the disease prevalence and watch false positives overwhelm true positives even for an accurate test.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Disease prevalence", "min": 0.001, "max": 0.2, "step": 0.001, "value": 0.01, "unit": "fraction" },
+          { "key": "n", "label": "People screened", "min": 100, "max": 10000, "step": 100, "value": 5000, "unit": "people" }
+        ]
+      }
+    },
+    {
+      "title": "The Base-Rate Fallacy and the Prosecutor's Fallacy",
+      "paragraphs": [
+        "The <strong>base-rate fallacy</strong> is the habit of judging a hypothesis by the strength of the evidence alone while ignoring how rare the hypothesis was to begin with. Kahneman and Tversky demonstrated it with the taxi-cab problem: in a city with $15\\%$ Blue cabs and $85\\%$ Green cabs, a witness who is $80\\%$ accurate reports a Blue cab at night. Most people guess around $80\\%$ that the cab was Blue, but Bayes theorem gives only about $41\\%$. The large Green majority generates more mistaken Blue reports than the small Blue fleet generates correct ones.",
+        "The odds form of Bayes theorem makes this transparent: posterior odds equal prior odds times the <strong>likelihood ratio</strong>. Here the prior odds of Blue are $0.15/0.85 \\approx 0.176$, and the witness statement carries a likelihood ratio of $0.80/0.20 = 4$, so the posterior odds are about $0.706$, or probability $0.706/1.706 \\approx 0.41$. Evidence with a likelihood ratio of $4$ sounds strong, yet it cannot lift a long-shot prior into a favorite. Strong evidence and probable hypotheses are two different things.",
+        "Courtrooms host the same error as the <strong>prosecutor's fallacy</strong>: equating $P(\\text{match}|\\text{innocent})$ with $P(\\text{innocent}|\\text{match})$. A DNA profile shared by $1$ in a million people sounds like overwhelming guilt, but in a city of $8$ million there are about $8$ expected matches, so a cold-hit defendant may be guilty with probability near $1/8$ before other evidence. The Sally Clark case in Britain, where flawed independence assumptions helped convict a mother of murder, shows how uncorrected probabilistic testimony can destroy lives."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Odds form of Bayes theorem",
+        "tex": "$$O(H|D) = O(H) \\times \\frac{P(D|H)}{P(D|\\neg H)}, \\qquad O(H) = \\frac{P(H)}{1 - P(H)}$$",
+        "note": "$O(H)$ are the prior odds of hypothesis $H$, $O(H|D)$ the posterior odds after data $D$, and the likelihood ratio $P(D|H)/P(D|\\neg H)$ measures how much more the data favor $H$ over its negation."
+      },
+      "figure": { "caption": "The taxi-cab problem: 15 Blue versus 85 Green cabs filtered through an 80% accurate witness, giving 12 correct Blue reports and 17 mistaken ones, so P(Blue | said Blue) = 12/29 = 41%." },
+      "example": {
+        "title": "Solving the taxi-cab problem",
+        "problem": "A city has $15\\%$ Blue and $85\\%$ Green cabs. A witness who correctly identifies cab colors $80\\%$ of the time reports a Blue cab. What is the probability the cab was really Blue?",
+        "steps": [
+          "Priors: $P(B) = 0.15$, $P(G) = 0.85$. Likelihoods of the report: $P(\\text{says } B|B) = 0.80$, $P(\\text{says } B|G) = 0.20$.",
+          "Correct-report mass: $(0.80)(0.15) = 0.12$. Mistaken-report mass: $(0.20)(0.85) = 0.17$.",
+          "Total probability of the report: $0.12 + 0.17 = 0.29$.",
+          "Posterior: $P(B|\\text{says } B) = 0.12/0.29 \\approx 0.414$, about $41\\%$."
+        ],
+        "result": "$P(\\text{Blue}|\\text{said Blue}) \\approx 0.41$, far below the witness accuracy of $80\\%$."
+      },
+      "checks": [
+        { "question": "Prior odds are 1 to 2 (0.5) and new evidence has likelihood ratio 4. What are the posterior odds?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Ignoring the prior prevalence when judging a posterior is called base-rate what?", "answer": ["neglect", "fallacy"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Sequential Updating: Learning as Data Arrive",
+      "paragraphs": [
+        "Bayes theorem is built for streams of evidence because today's posterior becomes tomorrow's prior. After the first datum $d_1$ we hold $P(H|d_1)$, and when a second datum $d_2$ arrives we simply treat that posterior as the new prior and multiply by the fresh likelihood $P(d_2|H)$. For conditionally independent observations the order never matters: the final posterior is proportional to the prior times the product of every likelihood. Learning is just repeated reweighting of the same hypotheses.",
+        "Consider testing whether a coin is fair ($H_1$: heads with probability $0.5$) or biased ($H_2$: heads with probability $0.8$), starting from even priors of $0.5$ each. After one heads, $P(H_2|H) = (0.8)(0.5)/((0.8)(0.5) + (0.5)(0.5)) = 0.40/0.65 \\approx 0.615$. Feeding $0.615$ back in as the prior, a second heads gives $(0.8)(0.615)/((0.8)(0.615) + (0.5)(0.385)) = 0.492/0.6845 \\approx 0.719$. Each heads nudges belief toward the biased coin, exactly as intuition demands.",
+        "With enough data the likelihood swamps any reasonable prior, which is why Bayesians with different starting beliefs eventually agree. That convergence fails only at the extremes: a prior of exactly $0$ or $1$ can never be moved by any evidence, since multiplying by zero stays zero. <strong>Cromwell's rule</strong>, named for Oliver Cromwell's plea to consider the possibility of error, advises leaving a little probability on every live hypothesis. Keep priors away from the endpoints and the data will do the teaching."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Recursive Bayesian updating",
+        "tex": "$$P(H|d_1, d_2) \\propto P(d_2|H)\\,P(H|d_1), \\qquad P(H|d_1, \\ldots, d_n) \\propto P(H)\\prod_{i=1}^{n} P(d_i|H)$$",
+        "note": "The posterior after data $d_1$ serves as the prior for data $d_2$; with conditionally independent data the final posterior is the prior times the product of all likelihoods, renormalized."
+      },
+      "figure": { "caption": "Sequential updating for the fair-versus-biased coin: the posterior P(biased) climbs 0.50, 0.615, 0.719, 0.800 after 0 to 3 heads in a row, shown as rising bars converging toward certainty." },
+      "example": {
+        "title": "A third heads in a row",
+        "problem": "Continue the coin example: after two heads the posterior for the biased coin ($H_2$, heads with probability $0.8$) is $0.719$ versus $0.281$ for the fair coin. A third flip lands heads. What is the updated $P(H_2)$?",
+        "steps": [
+          "New priors: $P(H_2) = 0.719$, $P(H_1) = 0.281$. Likelihood of heads: $0.8$ under $H_2$, $0.5$ under $H_1$.",
+          "Unnormalized weights: $H_2$: $(0.8)(0.719) = 0.5752$; $H_1$: $(0.5)(0.281) = 0.1405$.",
+          "Evidence total: $0.5752 + 0.1405 = 0.7157$.",
+          "Posterior: $P(H_2|HHH) = 0.5752/0.7157 \\approx 0.804$, about $80\\%$."
+        ],
+        "result": "$P(\\text{biased}|HHH) \\approx 0.80$ after three consecutive heads."
+      },
+      "checks": [
+        { "question": "Posterior odds stand at 3 and a second independent test with likelihood ratio 2 arrives. What are the new odds?", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "The rule that priors should never be exactly 0 or 1 is whose rule?", "answer": ["cromwell", "cromwells", "cromwell's"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: streaks move beliefs",
+        "description": "Change the coin bias and the number of flips to see how repeated heads shift the posterior toward the biased hypothesis.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Coin bias P(heads)", "min": 0.5, "max": 0.95, "step": 0.05, "value": 0.8, "unit": "fraction" },
+          { "key": "n", "label": "Flips observed", "min": 1, "max": 50, "step": 1, "value": 10, "unit": "flips" }
+        ]
+      }
+    },
+    {
+      "title": "Bayesians and Frequentists: Two Views of Probability",
+      "paragraphs": [
+        "Statisticians disagree about what probability means. <strong>Frequentists</strong> define it as the long-run frequency of an event over many repetitions: a coin has probability $0.5$ of heads because heads appear about half the time in a long series. Parameters like a drug's true cure rate are fixed but unknown constants, so frequentist methods report procedures with good long-run behavior. A $95\\%$ confidence interval is one built by a method that traps the true value in $95\\%$ of repetitions, not a range holding the truth with $95\\%$ chance.",
+        "<strong>Bayesians</strong> instead treat probability as a graded degree of belief that applies to one-off hypotheses as well as repeatable experiments. A $95\\%$ <strong>credible interval</strong> really does contain $95\\%$ of the posterior mass, so after the computation we can say there is a $95\\%$ chance the parameter lies inside. The price of this directness is the prior: two analysts with different priors get different posteriors from the same data. Critics call this subjective, while Bayesians call it honest, since every analysis makes assumptions and priors state them openly.",
+        "In practice the schools converge more than their rhetoric suggests. With large samples the likelihood dominates, priors wash out, and credible and confidence intervals nearly coincide. The Beta-Binomial model shows the mechanics: start with a uniform prior $Beta(1,1)$ on a coin's heads probability, observe $7$ heads in $10$ flips, and the posterior is $Beta(1+7, 1+3) = Beta(8,4)$ with mean $8/12 \\approx 0.667$. Modern science uses both: p-values for screening, Bayesian models for combining evidence and making decisions."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Posterior is proportional to likelihood times prior",
+        "tex": "$$P(H|D) \\propto P(D|H)\\,P(H), \\qquad \\text{Beta}(a,b) + (h,t) \\to \\text{Beta}(a+h,\\,b+t)$$",
+        "note": "The posterior equals the likelihood times the prior up to normalization; for coin flips a Beta(a,b) prior plus h heads and t tails yields a Beta(a+h,b+t) posterior."
+      },
+      "figure": { "caption": "Prior Beta(1,1) as a flat line versus posterior Beta(8,4) as a peaked curve after 7 heads in 10 flips, with the posterior mean 0.667 and a 95% credible interval shaded." },
+      "example": {
+        "title": "Estimating a coin's bias",
+        "problem": "You assume a uniform prior $Beta(1,1)$ for a coin's heads probability $p$, then observe $7$ heads and $3$ tails in $10$ flips. What is the posterior distribution and its mean?",
+        "steps": [
+          "The Beta prior is conjugate to Binomial data: add heads to $a$ and tails to $b$.",
+          "Posterior: $Beta(1 + 7, 1 + 3) = Beta(8, 4)$.",
+          "Mean of $Beta(a,b)$ is $a/(a+b)$, so the posterior mean is $8/(8+4) = 8/12$.",
+          "Simplify: $8/12 = 2/3 \\approx 0.667$, between the prior mean $0.5$ and the sample rate $0.7$."
+        ],
+        "result": "Posterior $Beta(8,4)$ with mean $2/3 \\approx 0.667$."
+      },
+      "checks": [
+        { "question": "A uniform prior Beta(1,1) plus 7 heads and 3 tails gives posterior Beta(a,b). What is a?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "A Bayesian interval holding 95% of the posterior mass is called what kind of interval?", "answer": ["credible"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Naive Bayes and Real-World Inference",
+      "paragraphs": [
+        "The most deployed Bayesian of all is the spam filter. Each email is a bag of words, and the filter asks $P(\\text{spam}|\\text{words})$ using Bayes theorem with one drastic shortcut: it pretends every word appears independently given the class. This <strong>conditional independence</strong> assumption is the naive in <strong>naive Bayes</strong>, and it turns an impossible joint distribution over thousands of words into a product of one-word likelihoods. Real words are not independent, yet the classifier works remarkably well because ranking emails correctly needs far less than a perfect probability model.",
+        "The arithmetic is the same recipe used all lesson. With prior $P(S) = 0.4$ and likelihoods $P(\\text{free}|S) = 0.5$ versus $P(\\text{free}|\\neg S) = 0.1$, an email containing free scores posterior $(0.5)(0.4)/((0.5)(0.4) + (0.1)(0.6)) = 0.20/0.26 \\approx 0.769$. Adding a second word, winner, with likelihoods $0.3$ and $0.05$ pushes the posterior to $0.06/0.063 \\approx 0.952$. Modern filters train these likelihoods on millions of labeled messages, smooth rare words, and retrain continuously as spammers adapt.",
+        "Bayesian inference now runs far beyond inboxes. Medical systems combine symptoms, history, and test results; search engines blend link structure with click evidence; particle physicists set limits on new particles; and self-driving cars fuse radar, lidar, and camera data into one posterior over the world. Every application repeats the pattern of this lesson: state the prior, model the likelihood, normalize, and update again when new data arrive. That loop, from a 1763 essay to modern AI, is the enduring power of Bayes theorem."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Naive Bayes classifier",
+        "tex": "$$P(C_k|x_1,\\ldots,x_n) \\propto P(C_k)\\prod_{i=1}^{n} P(x_i|C_k), \\qquad \\hat{C} = \\arg\\max_k P(C_k)\\prod_i P(x_i|C_k)$$",
+        "note": "The posterior for class $C_k$ is the class prior times the product of per-feature likelihoods, assuming features $x_i$ are conditionally independent given the class; the classifier picks the class with the largest score."
+      },
+      "figure": { "caption": "A naive Bayes spam filter: per-word likelihood bars for free and winner under spam versus ham, combined with prior 0.4 into posterior 0.769 after one word and 0.952 after both." },
+      "example": {
+        "title": "Scoring a suspicious email",
+        "problem": "A filter uses prior $P(S) = 0.4$ for spam. Word likelihoods: $P(\\text{free}|S) = 0.5$, $P(\\text{free}|\\neg S) = 0.1$. An email contains the word free. What is $P(S|\\text{free})$, and what happens when the word winner ($0.3$ under spam, $0.05$ under ham) also appears?",
+        "steps": [
+          "One word: spam mass $(0.5)(0.4) = 0.20$; ham mass $(0.1)(0.6) = 0.06$; total $0.26$.",
+          "Divide: $P(S|\\text{free}) = 0.20/0.26 \\approx 0.769$.",
+          "Two words: spam mass $(0.4)(0.5)(0.3) = 0.060$; ham mass $(0.6)(0.1)(0.05) = 0.003$; total $0.063$.",
+          "Divide: $P(S|\\text{free},\\text{winner}) = 0.060/0.063 \\approx 0.952$."
+        ],
+        "result": "$0.769$ after free, rising to $0.952$ with winner added."
+      },
+      "checks": [
+        { "question": "With prior 0.4 and likelihoods 0.5 (spam) and 0.1 (ham), P(spam | free) equals 0.20/0.26. Give the decimal.", "answer": 0.769, "placeholder": "Enter a number" },
+        { "question": "Naive Bayes assumes features are conditionally what, given the class?", "answer": ["independent", "independence"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: spam score distributions",
+        "description": "Shift the mean spam score and its spread to see how the normal model separates spam from legitimate mail.",
+        "config": { "mode": "normal" },
+        "sliders": [
+          { "key": "mean", "label": "Mean spam score", "min": -3, "max": 3, "step": 0.1, "value": 1.5, "unit": "score" },
+          { "key": "sd", "label": "Score spread (sd)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "score" }
+        ]
+      }
+    }
+  ]
+}

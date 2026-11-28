@@ -1,0 +1,292 @@
+{
+  "slug": "multivariable_functions",
+  "title": "Multivariable Functions & Surfaces",
+  "subtitle": "Master functions of two variables: slice surfaces into traces, read contour maps, name every quadric, and test limits and continuity along any path.",
+  "heroLead": "The Shape of",
+  "overview": "Functions of two variables graph as surfaces in space. This lesson teaches domains, traces, level curves, the six quadric families, two-variable limits with the two-path test, and continuity, with slicing simulators, contour-reading practice, and worked examples throughout.",
+  "sim": {
+    "type": "graph",
+    "title": "Surface Slicer: Exploring z = a*x^2 + b*y^2 + c",
+    "description": "Adjust a, b, and c to reshape the bowl and watch its cross-sections steepen, flatten, flip, or shift up and down.",
+    "config": { "mode": "quadratic" },
+    "sliders": [
+      { "key": "a", "label": "x-curvature (a)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "units" },
+      { "key": "b", "label": "y-curvature (b)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "units" },
+      { "key": "c", "label": "Vertical shift (c)", "min": -5, "max": 5, "step": 0.5, "value": 0, "unit": "units" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Functions of Two Variables: Domains and Graphs",
+      "paragraphs": [
+        "A <strong>function of two variables</strong> assigns exactly one output number $z$ to each input pair $(x, y)$ in its domain, written $z = f(x, y)$. The <strong>domain</strong> $D$ is a set of points in the $xy$-plane, and the <strong>range</strong> is the set of all output values the function produces. While a one-variable function graphs as a curve, a two-variable function graphs as a <strong>surface</strong> floating above or below its domain in three-dimensional space.",
+        "Finding a domain means asking which pairs keep the formula meaningful. Square roots forbid negative radicands, fractions forbid zero denominators, and logarithms forbid nonpositive arguments, so each restriction carves part of the plane away. For $f(x, y) = \\sqrt{9 - x^2 - y^2}$ the requirement $9 - x^2 - y^2 \\ge 0$ leaves the closed disk $x^2 + y^2 \\le 9$ of radius $3$ centered at the origin.",
+        "The graph collects every triple $(x, y, f(x, y))$ with $(x, y)$ in the domain, forming a surface in $xyz$-space. For $f(x, y) = x^2 + y^2$ the input $(1, 2)$ lifts to height $z = 5$, so the point $(1, 2, 5)$ sits on the bowl-shaped graph. Because drawing a full surface by hand is hard, the next chapters build it indirectly through slices called traces and through level curves, the same contour lines printed on hiking maps."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Graph of a function of two variables",
+        "tex": "$$z = f(x, y), \\qquad D = \\{(x, y) : f(x, y)\\ \\text{is defined}\\}$$",
+        "note": "$z$ is the output height above the input point $(x, y)$, and $D$ is the domain: every plane point where the rule $f$ produces a real number."
+      },
+      "figure": { "caption": "The disk domain of radius 3 in the xy-plane, with the input point (1, 2) lifted to height 5 on the surface z = x^2 + y^2." },
+      "example": {
+        "title": "Domain and value of a hemisphere",
+        "problem": "Let $f(x, y) = \\sqrt{25 - x^2 - y^2}$. Describe its domain and range, and compute $f(3, 4)$.",
+        "steps": [
+          "Require $25 - x^2 - y^2 \\ge 0$, so $x^2 + y^2 \\le 25$: the closed disk of radius $5$ centered at the origin.",
+          "On this disk the square root returns values from $0$ up to $\\sqrt{25} = 5$, so the range is the interval $[0, 5]$.",
+          "Substitute: $f(3, 4) = \\sqrt{25 - 9 - 16} = \\sqrt{0} = 0$.",
+          "The point $(3, 4)$ lies exactly on the boundary circle, where the hemisphere meets the plane $z = 0$."
+        ],
+        "result": "$(3, 4)$ is on the boundary circle and $f(3, 4) = 0$."
+      },
+      "checks": [
+        { "question": "For $f(x, y) = x^2 + y^2$, what is $f(3, 4)$?", "answer": 25, "placeholder": "Enter a number" },
+        { "question": "The graph of a function of two variables is a curve, a surface, or a solid?", "answer": ["surface"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Traces: Slices Through a Surface",
+      "paragraphs": [
+        "A <strong>trace</strong> is the curve where a surface meets a plane, most often a vertical plane such as $x = x_0$ or $y = y_0$, or a horizontal plane $z = k$. Holding one variable constant collapses the two-variable formula into an ordinary one-variable function, which you already know how to graph. Slicing turns an unfamiliar 3D shape into a family of familiar 2D curves that reveal its structure one cut at a time.",
+        "Consider the paraboloid $z = x^2 + y^2$. Setting $x = 2$ gives the trace $z = 4 + y^2$, an upward parabola in the plane $x = 2$ with vertex at $(2, 0, 4)$. Setting $y = 1$ instead gives $z = x^2 + 1$, an identical parabola shifted to the plane $y = 1$ with vertex $(0, 1, 1)$. Every vertical slice of this surface is an upward parabola whose vertex rises as the slice moves away from the origin.",
+        "Horizontal traces at height $z = k$ are equally useful and preview the next chapter. For the same paraboloid, $x^2 + y^2 = k$ is a circle of radius $\\sqrt{k}$ when $k$ is positive, a single point at $k = 0$, and empty when $k$ is negative. Reading several traces together lets you sketch the whole bowl without plotting hundreds of points, and the same slicing strategy classifies every quadric surface in Chapters 4 and 5."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Traces in coordinate planes",
+        "tex": "$$x = x_0:\\ z = f(x_0, y), \\qquad y = y_0:\\ z = f(x, y_0), \\qquad z = k:\\ f(x, y) = k$$",
+        "note": "Each trace fixes one variable and graphs the resulting one-variable equation in its slicing plane."
+      },
+      "figure": { "caption": "The trace z = 4 + y^2 cut by the plane x = 2 through the paraboloid, an upward parabola with vertex at (2, 0, 4)." },
+      "example": {
+        "title": "Traces of a shifted paraboloid",
+        "problem": "For $f(x, y) = x^2 + y^2 + 1$, find the traces in the planes $x = 2$ and $z = 10$, and identify each curve.",
+        "steps": [
+          "Set $x = 2$: $z = 4 + y^2$, an upward parabola in the plane $x = 2$ with vertex $(2, 0, 5)$.",
+          "Set $z = 10$: $x^2 + y^2 + 1 = 10$, so $x^2 + y^2 = 9$.",
+          "This is a circle of radius $3$ in the horizontal plane $z = 10$, centered at $(0, 0, 10)$.",
+          "Together the parabolic sides and circular rims confirm a bowl with its lowest point at $(0, 0, 1)$."
+        ],
+        "result": "Parabola $z = 4 + y^2$ at $x = 2$; circle of radius $3$ at height $z = 10$."
+      },
+      "checks": [
+        { "question": "The trace of $z = x^2 + y^2$ in the plane $y = 5$ has its vertex at what height $z$?", "answer": 25, "placeholder": "Enter a number" },
+        { "question": "A trace is found by holding one variable constant, differentiating, or setting it to zero?", "answer": ["constant"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: slicing a paraboloid",
+        "description": "Move the slice position and change the steepness to see how each trace stays a parabola with a shifting vertex.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Steepness (a)", "min": 0.1, "max": 3, "step": 0.1, "value": 1, "unit": "units" },
+          { "key": "x0", "label": "Slice position (x0)", "min": -3, "max": 3, "step": 0.5, "value": 2, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Level Curves and Contour Maps",
+      "paragraphs": [
+        "A <strong>level curve</strong> is the set of input points where a function takes one fixed value, $f(x, y) = k$. Each curve lives flat in the domain plane and is labeled with its value $k$, so a family of them forms a contour map of the surface. Hikers read these maps constantly: every path that follows one printed curve stays at exactly the same elevation.",
+        "For $f(x, y) = x^2 + y^2$ the level curves $x^2 + y^2 = k$ are concentric circles of radius $\\sqrt{k}$ for positive $k$. Choosing $k = 1, 4, 9, 16$ gives circles of radius $1, 2, 3, 4$, and the gaps between successive circles shrink as $k$ grows, signaling steeper sides higher up the bowl. For the plane $f(x, y) = 2x + 3y$ the level curves are parallel lines, evenly spaced because the slope never changes.",
+        "Contour spacing encodes steepness: crowded curves mean rapid change, while widely spaced curves mean gentle change. A hilltop appears as nested closed loops with increasing labels toward the center, and a valley shows the same pattern with decreasing labels. Crucially, level curves for distinct values can never cross, because one point cannot have two different function values at once."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Level curves",
+        "tex": "$$C_k = \\{(x, y) : f(x, y) = k\\}$$",
+        "note": "$C_k$ is the level curve at value $k$: every domain point where $f$ equals the constant $k$."
+      },
+      "figure": { "caption": "Concentric circular level curves of z = x^2 + y^2 for k = 1, 4, 9, with radii 1, 2, 3 bunching closer as the bowl steepens." },
+      "example": {
+        "title": "Circles around a paraboloid",
+        "problem": "Sketch and label the level curves of $f(x, y) = x^2 + y^2$ for $k = 0, 1, 4, 9$, and state the radius of each.",
+        "steps": [
+          "$k = 0$: $x^2 + y^2 = 0$ gives only the origin point $(0, 0)$.",
+          "$k = 1$: a circle of radius $\\sqrt{1} = 1$ centered at the origin.",
+          "$k = 4$: a circle of radius $\\sqrt{4} = 2$.",
+          "$k = 9$: a circle of radius $\\sqrt{9} = 3$; the rings bunch closer together as $k$ rises, showing steeper walls."
+        ],
+        "result": "A point at the origin plus concentric circles of radii 1, 2, and 3."
+      },
+      "checks": [
+        { "question": "On $f(x, y) = x^2 + y^2$, the level curve through $(6, 8)$ has value $k$ equal to what?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Can two level curves with different labels cross? Answer yes or no.", "answer": ["no"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Quadric Surfaces I: Ellipsoids and Paraboloids",
+      "paragraphs": [
+        "A <strong>quadric surface</strong> is the graph of a second-degree equation in $x$, $y$, and $z$, the 3D analogue of a conic section. Just six families cover every nondegenerate case, and each is recognized by the signs and arrangement of its squared terms. This chapter covers the two friendliest families: ellipsoids, which are closed and bounded, and elliptic paraboloids, which open like bowls.",
+        "The <strong>ellipsoid</strong> $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1$ has intercepts $(\\pm a, 0, 0)$, $(0, \\pm b, 0)$, and $(0, 0, \\pm c)$, and every coordinate-plane trace is an ellipse. When $a = b = c = r$ it becomes the sphere $x^2 + y^2 + z^2 = r^2$. The <strong>elliptic paraboloid</strong> $z = \\frac{x^2}{a^2} + \\frac{y^2}{b^2}$ opens upward from its vertex at the origin, with parabolic vertical traces and elliptical horizontal traces.",
+        "Signs control the opening direction: $z = -x^2 - y^2$ is the same bowl flipped upside down, with its maximum at the origin. Coefficients control steepness, since larger denominators stretch the surface wider. To identify a quadric quickly, first count the squared terms and their signs, then slice it with the three coordinate planes and match the resulting conics to the family table."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Ellipsoid and elliptic paraboloid",
+        "tex": "$$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1, \\qquad z = \\frac{x^2}{a^2} + \\frac{y^2}{b^2}$$",
+        "note": "$a$, $b$, $c$ are the semi-axis lengths (intercepts); all-plus signs close the ellipsoid, while a lone $z$ opens the paraboloid."
+      },
+      "figure": { "caption": "The ellipsoid x^2/9 + y^2/4 + z^2/25 = 1 with intercepts at 3, 2, 5 and its elliptical equatorial trace in the plane z = 0." },
+      "example": {
+        "title": "Intercepts of an ellipsoid",
+        "problem": "Find the intercepts and the trace in the plane $z = 0$ for $\\frac{x^2}{9} + \\frac{y^2}{4} + \\frac{z^2}{25} = 1$.",
+        "steps": [
+          "Set $y = z = 0$: $x^2/9 = 1$ gives $x = \\pm 3$.",
+          "Set $x = z = 0$: $y^2/4 = 1$ gives $y = \\pm 2$; set $x = y = 0$: $z^2/25 = 1$ gives $z = \\pm 5$.",
+          "Set $z = 0$: $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$, an ellipse with semi-axes $3$ and $2$.",
+          "The surface is a closed ellipsoid stretching $6$ units wide, $4$ deep, and $10$ tall."
+        ],
+        "result": "Intercepts $(\\pm 3, 0, 0)$, $(0, \\pm 2, 0)$, $(0, 0, \\pm 5)$; trace $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$."
+      },
+      "checks": [
+        { "question": "For the sphere $x^2 + y^2 + z^2 = 169$, what is the positive z-intercept?", "answer": 13, "placeholder": "Enter a number" },
+        { "question": "Is an ellipsoid bounded or unbounded?", "answer": ["bounded"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: opening bowls up or down",
+        "description": "Flip the sign of a to turn the bowl upside down and slide c to raise or lower its vertex.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Opening (a)", "min": -2, "max": 2, "step": 0.1, "value": 1, "unit": "units" },
+          { "key": "c", "label": "Vertex height (c)", "min": -5, "max": 5, "step": 0.5, "value": 0, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Quadric Surfaces II: Cones, Hyperboloids, and Saddles",
+      "paragraphs": [
+        "The remaining quadric families mix plus and minus signs, producing surfaces that extend infinitely and curve in opposite ways along different axes. The <strong>cone</strong> $z^2 = x^2 + y^2$ is two nappes meeting at the origin, with circular horizontal traces whose radius equals $|z|$. Vertical traces through the axis are crossing lines, the signature of a cone.",
+        "Changing the constant term splits or joins the cone into <strong>hyperboloids</strong>. The hyperboloid of one sheet $x^2 + y^2 - z^2 = 1$ is a connected cooling-tower shape, while the hyperboloid of two sheets $z^2 - x^2 - y^2 = 1$ is two separate bowls opening away from each other. Counting minus signs distinguishes them: one minus sign gives one sheet, and two minus signs give two sheets.",
+        "The <strong>hyperbolic paraboloid</strong> $z = x^2 - y^2$ is the famous saddle or mountain-pass surface. Its trace in $y = 0$ is the upward parabola $z = x^2$, but its trace in $x = 0$ is the downward parabola $z = -y^2$, so the origin is a minimum along one axis and a maximum along the other. Level curves $x^2 - y^2 = k$ are hyperbolas, degenerating to crossing lines when $k = 0$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Cone, hyperboloids, and saddle",
+        "tex": "$$z^2 = x^2 + y^2, \\qquad x^2 + y^2 - z^2 = 1, \\qquad z = x^2 - y^2$$",
+        "note": "The cone meets itself at a point; the one-sheet hyperboloid stays connected; the saddle rises along $x$ and falls along $y$."
+      },
+      "figure": { "caption": "The saddle z = x^2 - y^2 rising along the x-axis and falling along the y-axis, beside the cone z^2 = x^2 + y^2 with its crossing-line traces." },
+      "example": {
+        "title": "Up one axis, down the other",
+        "problem": "For the saddle $z = x^2 - y^2$, compute $z$ at $(3, 0)$, $(0, 4)$, and $(3, 4)$, and describe what the signs reveal.",
+        "steps": [
+          "$z(3, 0) = 9 - 0 = 9$: moving along the x-axis climbs upward.",
+          "$z(0, 4) = 0 - 16 = -16$: moving along the y-axis descends.",
+          "$z(3, 4) = 9 - 16 = -7$: the combined displacement ends below the starting plane.",
+          "The opposing signs confirm a saddle: the origin is lowest along $x$ but highest along $y$."
+        ],
+        "result": "$9$, $-16$, and $-7$: the surface rises toward $x$ and falls toward $y$."
+      },
+      "checks": [
+        { "question": "For the cone $z = \\sqrt{x^2 + y^2}$, what is $z$ at $(6, 8)$?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "The surface $z = x^2 - y^2$ is called a saddle, a bowl, or a cone?", "answer": ["saddle"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Limits in Two Variables",
+      "paragraphs": [
+        "The limit $\\lim_{(x, y) \\to (a, b)} f(x, y) = L$ means $f(x, y)$ can be forced arbitrarily close to $L$ by taking $(x, y)$ close enough to $(a, b)$ from every direction at once. In one variable there are only two directions of approach, left and right, but in the plane there are infinitely many paths: lines, parabolas, and spirals can all end at the target point.",
+        "This infinity of paths yields the <strong>two-path test</strong>: if two different paths to $(a, b)$ give different limiting values, the limit does not exist. For $f(x, y) = \\frac{x^2 - y^2}{x^2 + y^2}$ at the origin, the path $y = 0$ gives $f(x, 0) = 1$ for all nonzero $x$, while the path $x = 0$ gives $f(0, y) = -1$ for all nonzero $y$. Since $1$ differs from $-1$, the two-variable limit at $(0, 0)$ does not exist.",
+        "Agreement along a few paths proves nothing, because a badly behaved function can misbehave only along a curve you never tested. For $f(x, y) = \\frac{x^2 y}{x^4 + y^2}$ every straight line through the origin gives limit $0$, yet the parabola $y = x^2$ gives $f(x, x^2) = \\frac{1}{2}$ for all nonzero $x$. Proving that a limit exists requires showing all paths agree, usually with the squeeze theorem or an epsilon-delta argument."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Two-path test for nonexistence",
+        "tex": "$$\\lim_{t \\to 0} f(g_1(t)) \\ne \\lim_{t \\to 0} f(g_2(t)) \\implies \\lim_{(x, y) \\to (a, b)} f(x, y)\\ \\text{DNE}$$",
+        "note": "$g_1$ and $g_2$ are two paths through $(a, b)$; differing path-limits prove the two-variable limit does not exist."
+      },
+      "figure": { "caption": "Two paths to the origin for (x^2 - y^2)/(x^2 + y^2): the path y = 0 gives limit 1 while x = 0 gives limit -1, so the limit does not exist." },
+      "example": {
+        "title": "A limit that fails the two-path test",
+        "problem": "Show that $\\lim_{(x, y) \\to (0, 0)} \\frac{2xy}{x^2 + y^2}$ does not exist.",
+        "steps": [
+          "Along $y = 0$: $f(x, 0) = 0/x^2 = 0$ for nonzero $x$, so this path gives limit $0$.",
+          "Along $y = x$: $f(x, x) = 2x^2/(2x^2) = 1$ for nonzero $x$, so this path gives limit $1$.",
+          "The two path-limits $0$ and $1$ disagree.",
+          "Therefore the two-variable limit at the origin does not exist."
+        ],
+        "result": "Path $y = 0$ gives 0 but path $y = x$ gives 1, so the limit DNE."
+      },
+      "checks": [
+        { "question": "For $f(x, y) = \\frac{x^2 - y^2}{x^2 + y^2}$, what is $f(5, 0)$?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "If two paths give different limits, the two-variable limit does not exist, equals zero, or equals one?", "answer": ["does not exist", "dne"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: approaching along different paths",
+        "description": "Steer the approach path and the target point to see how path-limits can disagree and destroy a limit.",
+        "config": { "mode": "rational" },
+        "sliders": [
+          { "key": "a", "label": "Path slope (a)", "min": -2, "max": 2, "step": 0.5, "value": 1, "unit": "units" },
+          { "key": "x0", "label": "Approach point (x0)", "min": -2, "max": 2, "step": 0.5, "value": 0, "unit": "units" }
+        ]
+      }
+    },
+    {
+      "title": "Continuity and What Breaks It",
+      "paragraphs": [
+        "A function is <strong>continuous</strong> at $(a, b)$ when three things hold: $f(a, b)$ is defined, the two-variable limit exists there, and the limit equals the function value. Intuitively, the surface has no holes, jumps, or tears above that point, so a pencil tracing any path through it never lifts off. Continuity on a whole region means this holds at every point of the region.",
+        "Fortunately, the functions you meet most often are continuous wherever they are defined. Every polynomial in $x$ and $y$, such as $4x^3 - 7xy + 2y^2 + 9$, is continuous at every point of the plane, and every rational function is continuous at every point where its denominator is nonzero. Sums, products, quotients with nonzero denominators, and compositions of continuous functions stay continuous, so limits are usually found by direct substitution.",
+        "Discontinuities appear where formulas break down or limits fail. The function $f(x, y) = \\frac{1}{x^2 + y^2}$ blows up at the origin, which is excluded from its domain, while $g(x, y) = \\frac{x^2 - y^2}{x^2 + y^2}$ with $g(0, 0) = 0$ is defined everywhere yet discontinuous at the origin because its limit there does not exist. Always check the suspicious points: denominators, boundaries, and places where a piecewise definition switches rules."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Continuity at a point",
+        "tex": "$$\\lim_{(x, y) \\to (a, b)} f(x, y) = f(a, b)$$",
+        "note": "Continuity means the limit exists and equals the function value: approaching from any path lands on the surface point."
+      },
+      "figure": { "caption": "A surface with a punctured hole at the origin beside the blow-up of 1/(x^2 + y^2), showing the two classic ways continuity fails." },
+      "example": {
+        "title": "A squeeze proves continuity at the origin",
+        "problem": "Let $f(x, y) = \\frac{3x^2 y}{x^2 + y^2}$ for $(x, y) \\ne (0, 0)$ with $f(0, 0) = 0$. Is $f$ continuous at the origin?",
+        "steps": [
+          "Convert to polar coordinates: $x = r\\cos\\theta$, $y = r\\sin\\theta$, so $f = 3r\\cos^2\\theta\\sin\\theta$.",
+          "Bound it: $|f| \\le 3r|\\cos^2\\theta\\sin\\theta| \\le 3r$, which squeezes to $0$ as $r \\to 0$ along every path.",
+          "Thus the two-variable limit at the origin is $0$.",
+          "The limit equals the assigned value $f(0, 0) = 0$, so $f$ is continuous at the origin."
+        ],
+        "result": "Yes: the squeeze bound $3r$ proves the limit is 0, matching $f(0, 0)$."
+      },
+      "checks": [
+        { "question": "The polynomial $p(x, y) = x^2 + 3y$ is continuous everywhere, so its limit as $(x, y)$ approaches $(1, 2)$ equals what?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "A rational function is continuous wherever its denominator is nonzero, zero, or negative?", "answer": ["nonzero", "non-zero"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Reading Surfaces in the Wild",
+      "paragraphs": [
+        "Contour maps turn up everywhere science meets terrain: topographic hiking maps, weather pressure charts, and ocean depth soundings all draw level curves of some quantity. A topographic map with contour interval $20$ meters and ten intervals spanning a hill records $200$ meters of total relief. The same mathematics describes temperature fields, electrostatic potentials, and the likelihood surfaces fitted by statisticians.",
+        "Skilled readers extract slopes and features without any 3D model. Where contours crowd together the surface is steep, where they spread apart it is gentle, and closed loops with rising labels mark a summit while loops with falling labels mark a depression. A saddle pass shows the hourglass pattern of crossing hyperbola-like curves, exactly the $x^2 - y^2 = k$ family from Chapter 5.",
+        "You now own the full toolkit for functions of several variables: domains that fence the valid inputs, traces that slice surfaces into curves, level curves that flatten them onto paper, six quadric families that name the standard shapes, and limits and continuity that test whether a surface holds together. The sequel lesson extends differentiation itself, defining partial derivatives, the gradient vector, and tangent planes that generalize everything learned here."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Relief from contour counts",
+        "tex": "$$\\text{relief} = (\\text{number of intervals}) \\times (\\text{contour interval})$$",
+        "note": "Count the gaps crossed between two points and multiply by the elevation step printed in the map legend."
+      },
+      "figure": { "caption": "A topographic map with 100 m, 200 m, and 300 m contours: crowded lines mark the steep east face while wide spacing marks the gentle west slope." },
+      "example": {
+        "title": "Relief and steepness from a map",
+        "problem": "A trail crosses $8$ contour intervals of $25$ meters each while winding $500$ meters horizontally. Find the total elevation gain and the average grade of the climb.",
+        "steps": [
+          "Elevation gain: $8 \\times 25 = 200$ meters of relief.",
+          "Average grade is rise over run: $200/500 = 0.40$.",
+          "As a percentage the trail climbs at a $40$ percent grade.",
+          "Such tight contour spacing warns of a very steep route, steeper than most paved roads allow."
+        ],
+        "result": "Gain of 200 m over 500 m: a 40 percent average grade."
+      },
+      "checks": [
+        { "question": "A map with 10 m contour interval shows 12 intervals between base and summit. What is the relief in meters?", "answer": 120, "placeholder": "Enter a number" },
+        { "question": "Crowded contours mean steep or gentle terrain?", "answer": ["steep"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: reading contour spacing",
+        "description": "Change the amplitude and frequency of a wavy profile to see ridges bunch together or spread apart like contours.",
+        "config": { "mode": "sin" },
+        "sliders": [
+          { "key": "a", "label": "Amplitude (a)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "units" },
+          { "key": "b", "label": "Frequency (b)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "units" }
+        ]
+      }
+    }
+  ]
+}

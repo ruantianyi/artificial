@@ -1,0 +1,289 @@
+{
+  "slug": "operating_systems",
+  "title": "Operating Systems and Processes",
+  "subtitle": "Master processes, threads, scheduling, virtual memory, filesystems, and synchronization, and learn how one machine is shared safely among thousands of competing jobs.",
+  "heroLead": "The Systems Behind",
+  "overview": "An operating system multiplexes one computer among many programs. This lesson explains kernels and system calls, processes and threads, CPU scheduling, paging and replacement, filesystems, and deadlock, with quantitative metrics and worked examples throughout.",
+  "sim": {
+    "type": "cs",
+    "title": "Scheduling Lab: Ordering Jobs by Burst",
+    "description": "Change the job count and algorithm variant, then watch how ordering by burst length changes average waiting time.",
+    "config": { "mode": "sorting" },
+    "sliders": [
+      { "key": "n", "label": "Job count (n)", "min": 3, "max": 32, "step": 1, "value": 8, "unit": "jobs" },
+      { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" },
+      { "key": "a", "label": "Algorithm variant", "min": 0, "max": 2, "step": 1, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Operating System as Resource Manager",
+      "paragraphs": [
+        "An operating system is the software layer that manages a computer's hardware and presents a clean <strong>abstraction</strong> to applications. Its privileged core, the <strong>kernel</strong>, owns the CPU, memory, and devices, while ordinary programs run in unprivileged user mode and must request services through <strong>system calls</strong> such as $read$, $fork$, and $mmap$. A trap instruction switches the CPU into kernel mode, the kernel performs the work, and control returns to the caller.",
+        "The OS has two competing goals: give every program the illusion of its own machine, and share finite resources fairly and efficiently. <strong>Multiprogramming</strong> keeps several jobs in memory so the CPU can switch to a ready job whenever another waits for input or output. Protection hardware, including the memory management unit and distinct privilege rings, stops one faulty program from reading or crashing another. Without this isolation, a single bad pointer could halt the entire system.",
+        "Operators judge an operating system with a few quantitative metrics. <strong>CPU utilization</strong> $U$ is the fraction of time the CPU does useful work, <strong>throughput</strong> counts jobs finished per second, and <strong>turnaround time</strong> measures submission to completion for one job. Raising multiprogramming usually lifts utilization, but too many jobs cause contention for memory and caches. The rest of this lesson shows how scheduling, paging, filesystems, and synchronization move each metric."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · CPU utilization and throughput",
+        "tex": "$$U=\\frac{T_{busy}}{T_{total}},\\qquad X=\\frac{N_{jobs}}{T_{total}}$$",
+        "note": "$U$ is CPU utilization, $T_{busy}$ the busy time within interval $T_{total}$, $X$ the throughput, and $N_{jobs}$ the jobs completed."
+      },
+      "figure": { "caption": "Layered view of user programs, the system-call interface, and the kernel owning the CPU, memory, and devices, with trap and return arrows." },
+      "example": {
+        "title": "Measuring a busy server",
+        "problem": "A server CPU is busy for $7.5\\,\\text{s}$ during a $10.0\\,\\text{s}$ window and completes $200$ jobs. Find its utilization and throughput.",
+        "steps": [
+          "Utilization is busy over total: $U=T_{busy}/T_{total}=7.5/10.0=0.75$, so the CPU is utilized $75\\%$.",
+          "Throughput is jobs over total: $X=N_{jobs}/T_{total}=200/10.0=20$ jobs per second.",
+          "The remaining $2.5\\,\\text{s}$ is idle time spent waiting for disk or network completions."
+        ],
+        "result": "$U=0.75$ ($75\\%$) with throughput $X=20$ jobs/s."
+      },
+      "checks": [
+        { "question": "A CPU is busy $6.0\\,\\text{s}$ in an $8.0\\,\\text{s}$ interval. What is its utilization as a fraction?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "What is the privileged core of the operating system called?", "answer": ["kernel"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Processes and Threads",
+      "paragraphs": [
+        "A <strong>process</strong> is a program in execution: its own virtual address space, open files, and a kernel record called the <strong>process control block</strong> (PCB) holding the program counter, registers, and scheduling state. A process moves between states called new, ready, running, waiting, and terminated as it is admitted, dispatched to a core, blocked on input, and finally reaped. The $fork$ system call creates a child with a copied address space, and $exec$ replaces that image with a new program.",
+        "A <strong>thread</strong> is a smaller unit of execution that lives inside a process and shares its address space, open files, and global data with sibling threads. Each thread owns only a program counter, register set, and stack, so creating one costs microseconds rather than the milliseconds of a full $fork$. A web server exploits this by giving each connection its own thread while all threads share one in-memory cache. The price is shared memory: one thread's stray write can corrupt data its siblings use.",
+        "Switching the CPU from one thread to another is called a <strong>context switch</strong>: the kernel saves registers and the program counter into the outgoing PCB, loads the incoming state, and resumes execution. A switch between processes additionally changes page tables and may flush cached translations, costing roughly $1$ to $10$ microseconds on modern hardware. With $N_{cs}$ switches of cost $t_{cs}$ in an interval $T_{total}$, the overhead fraction $(N_{cs}t_{cs})/T_{total}$ is pure time the CPU spends switching instead of computing."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Context-switch overhead fraction",
+        "tex": "$$f_{cs}=\\frac{N_{cs}\\,t_{cs}}{T_{total}}$$",
+        "note": "$f_{cs}$ is the overhead fraction, $N_{cs}$ the number of switches, $t_{cs}$ the cost per switch, and $T_{total}$ the measurement interval."
+      },
+      "figure": { "caption": "Process state diagram with new, ready, running, waiting, and terminated states and the admit, dispatch, block, wakeup, and exit transitions." },
+      "example": {
+        "title": "Overhead of a busy core",
+        "problem": "A core performs $1000$ context switches per second with each switch costing $t_{cs}=5$ microseconds. Find the fraction of CPU time lost to switching.",
+        "steps": [
+          "Total switch time per second: $1000 \\times 5\\,\\mu\\text{s}=5000\\,\\mu\\text{s}=0.005\\,\\text{s}$.",
+          "Divide by the one-second interval: $f_{cs}=0.005/1.0=0.005$.",
+          "As a percentage this is $0.5\\%$, leaving $99.5\\%$ of the core for useful work."
+        ],
+        "result": "$f_{cs}=0.005$, i.e. $0.5\\%$ overhead."
+      },
+      "checks": [
+        { "question": "A core performs $2000$ switches of $2$ microseconds each in one second. What is the overhead fraction?", "answer": 0.004, "placeholder": "Enter a number" },
+        { "question": "What kernel record stores a process's registers, program counter, and state?", "answer": ["pcb", "process control block"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: finding a process in the table",
+        "description": "Grow the process table and watch lookup steps scale with the number of entries.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Table entries (n)", "min": 4, "max": 64, "step": 1, "value": 16, "unit": "procs" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "CPU Scheduling Algorithms",
+      "paragraphs": [
+        "The CPU <strong>scheduler</strong> picks which ready job runs next whenever a core goes idle. <strong>First-come, first-served</strong> (FCFS) runs jobs in arrival order and is simple and starvation-free, but suffers the <strong>convoy effect</strong>: one long job at the head delays every short job behind it. A Gantt chart of bursts $6$, $2$, and $4$ milliseconds under FCFS shows the last job waiting $8\\,\\text{ms}$ before it even starts, a poor result when most jobs are short.",
+        "<strong>Shortest-job-first</strong> (SJF) runs the job with the smallest next CPU burst and is provably optimal for average waiting time when all jobs arrive together. Running bursts $2$, $4$, and $6$ in SJF order cuts the average wait from $4.67\\,\\text{ms}$ to $2.67\\,\\text{ms}$ for the same workload. The catch is <strong>starvation</strong>: a steady stream of short arrivals can delay a long job forever, and burst lengths must be predicted rather than measured. <strong>Priority</strong> scheduling generalizes this idea and inherits the same starvation risk.",
+        "<strong>Round robin</strong> gives every job a fixed time slice called a <strong>quantum</strong>, preempts the runner when it expires, and appends it to the tail of the ready queue. With a $2\\,\\text{ms}$ quantum, three jobs of burst $4$, $2$, and $2$ milliseconds finish in $8\\,\\text{ms}$ with no job waiting more than $4\\,\\text{ms}$ for its first slice. Schedulers report <strong>waiting time</strong> $W_i$, <strong>turnaround time</strong> $C_i-A_i$, and <strong>response time</strong> to first output; interactive systems prize response time while batch systems prize turnaround."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Average waiting and turnaround time",
+        "tex": "$$\\bar{W}=\\frac{1}{n}\\sum_{i=1}^{n}W_i,\\qquad TAT_i=C_i-A_i$$",
+        "note": "$\\bar{W}$ is average waiting time over $n$ jobs, $W_i$ each job's queue wait, $TAT_i$ its turnaround time, $C_i$ its completion time, and $A_i$ its arrival time."
+      },
+      "figure": { "caption": "Gantt charts comparing FCFS order 6-2-4 ms against SJF order 2-4-6 ms, with per-job waiting times and both averages." },
+      "example": {
+        "title": "FCFS versus SJF on three jobs",
+        "problem": "Three jobs with bursts $6$, $2$, and $4\\,\\text{ms}$ arrive together. Compute average waiting time under FCFS arrival order and under SJF order.",
+        "steps": [
+          "FCFS runs $6$, $2$, $4$: waits are $0$, $6$, and $6+2=8\\,\\text{ms}$.",
+          "FCFS average: $\\bar{W}=(0+6+8)/3=14/3=4.67\\,\\text{ms}$.",
+          "SJF runs $2$, $4$, $6$: waits are $0$, $2$, and $2+4=6\\,\\text{ms}$.",
+          "SJF average: $\\bar{W}=(0+2+6)/3=8/3=2.67\\,\\text{ms}$, saving $2.00\\,\\text{ms}$ per job."
+        ],
+        "result": "FCFS $\\bar{W}=4.67\\,\\text{ms}$; SJF $\\bar{W}=2.67\\,\\text{ms}$."
+      },
+      "checks": [
+        { "question": "Three jobs with bursts $2$, $2$, $2$ ms arrive together and run FCFS. What is the average waiting time in ms?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Which optimal scheduling algorithm risks starving long jobs?", "answer": ["sjf", "shortest-job-first", "shortest job first"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Time Slices and Scheduling Metrics",
+      "paragraphs": [
+        "The round-robin <strong>quantum</strong> $q$ controls a direct tradeoff between fairness and efficiency. A tiny quantum keeps response time near $nq$ for $n$ jobs but pays a context switch of cost $t_{cs}$ after almost every slice, so the useful fraction $U=q/(q+t_{cs})$ collapses. A huge quantum wastes little time switching but degenerates into FCFS, letting one job monopolize the core. Production systems therefore choose quanta near $10$ to $100$ milliseconds, far above the microsecond switch cost yet short enough to feel interactive.",
+        "Quantitatively, each quantum $q$ of useful work is followed by one switch costing $t_{cs}$, so the useful fraction is $q/(q+t_{cs})$. With $q=10\\,\\text{ms}$ and $t_{cs}=0.1\\,\\text{ms}$ the core is useful $99.0\\%$ of the time, while shrinking to $q=1\\,\\text{ms}$ drops utilization to $90.9\\%$. Response time grows the other way: $n=50$ runnable jobs with $q=10\\,\\text{ms}$ make the last job wait about $490\\,\\text{ms}$ for its first slice. No single quantum optimizes both metrics at once.",
+        "Modern schedulers dodge the fixed-quantum dilemma with <strong>multilevel feedback queues</strong>: new jobs start at high priority with a short quantum, and jobs that consume whole slices sink to lower queues with longer quanta. Interactive jobs that block early stay high and responsive, while CPU-bound jobs drift down where their long quanta waste little switching. Linux's completely fair scheduler refines this idea with <strong>virtual runtime</strong>, tracking each task's normalized CPU share and always running the task that is owed the most."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Quantum efficiency and response delay",
+        "tex": "$$U=\\frac{q}{q+t_{cs}},\\qquad R\\approx(n-1)q$$",
+        "note": "$U$ is the useful CPU fraction, $q$ the quantum, $t_{cs}$ the switch cost, $R$ the worst first-response delay, and $n$ the runnable job count."
+      },
+      "figure": { "caption": "Utilization curve U = q/(q + t) rising toward 1 with quantum, annotated at 90.9 percent for 1 ms and 99.0 percent for 10 ms." },
+      "example": {
+        "title": "Sizing the quantum",
+        "problem": "A core has switch cost $t_{cs}=0.1\\,\\text{ms}$. Compare useful fractions for quanta $q=10\\,\\text{ms}$ and $q=1\\,\\text{ms}$, and estimate worst response for $n=50$ jobs at $q=10\\,\\text{ms}$.",
+        "steps": [
+          "For $q=10\\,\\text{ms}$: $U=10/(10+0.1)=10/10.1=0.990$, i.e. $99.0\\%$.",
+          "For $q=1\\,\\text{ms}$: $U=1/(1+0.1)=1/1.1=0.909$, i.e. $90.9\\%$.",
+          "Response at $q=10\\,\\text{ms}$ with $n=50$: $R\\approx(50-1)\\times10=490\\,\\text{ms}$.",
+          "The $10\\,\\text{ms}$ quantum wastes $8.1$ percentage points less CPU but answers $10$ times slower."
+        ],
+        "result": "$U=99.0\\%$ at $10\\,\\text{ms}$ versus $90.9\\%$ at $1\\,\\text{ms}$; $R\\approx490\\,\\text{ms}$."
+      },
+      "checks": [
+        { "question": "With $q=4\\,\\text{ms}$ and $t_{cs}=1\\,\\text{ms}$, what is the useful fraction $U$?", "answer": 0.8, "placeholder": "Enter a number" },
+        { "question": "What queue design demotes jobs that consume whole time slices?", "answer": ["multilevel feedback", "feedback", "mlfq", "multilevel"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: quantum size versus overhead",
+        "description": "Vary the job count and watch sorted burst order expose the convoy effect that small quanta fix.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Job count (n)", "min": 3, "max": 32, "step": 1, "value": 6, "unit": "jobs" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Memory Management and Paging",
+      "paragraphs": [
+        "<strong>Virtual memory</strong> gives every process its own private address space, far larger than physical RAM, and lets the OS place pages wherever frames happen to be free. The memory management unit (<strong>MMU</strong>) translates each virtual address the CPU emits into a physical address on every access, checking permission bits so processes cannot read or write each other. This indirection enables protection, sparse address spaces, and running programs whose total size exceeds installed memory.",
+        "Under <strong>paging</strong>, the virtual space is cut into fixed-size <strong>pages</strong> and RAM into matching <strong>frames</strong>, typically $4$ KiB each. A per-process <strong>page table</strong> maps each virtual page number to its frame or marks it absent, and the MMU splits every address into page number and offset: $VPN=VA/S$ with $offset=VA\\bmod S$. A $32$-bit space with $4\\,\\text{KiB}=2^{12}$-byte pages holds $2^{32}/2^{12}=2^{20}=1{,}048{,}576$ pages, each table entry pointing at one frame.",
+        "Translation would double memory traffic, so the MMU caches recent mappings in the <strong>translation lookaside buffer</strong> (TLB), a small associative memory that hits in about a cycle. A TLB miss walks the page table in RAM, costing tens of nanoseconds, while a touch to a page marked absent raises a <strong>page fault</strong> the kernel must resolve. Because jobs rarely fill every byte of their final page, each process also wastes on average half a page of <strong>internal fragmentation</strong>."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Paging address split",
+        "tex": "$$VPN=\\left\\lfloor\\frac{VA}{S}\\right\\rfloor,\\qquad offset=VA\\bmod S,\\qquad N_{pages}=\\frac{2^{32}}{2^{12}}=2^{20}$$",
+        "note": "$VA$ is the virtual address, $S$ the page size in bytes, $VPN$ the virtual page number, and $N_{pages}$ the page count of a 32-bit space with 4 KiB pages."
+      },
+      "figure": { "caption": "Paging translation of virtual address 74565 with 4 KiB pages into page number 18 and offset 837, mapped through the page table to a physical frame." },
+      "example": {
+        "title": "Splitting a virtual address",
+        "problem": "A process with $4\\,\\text{KiB}$ pages ($S=4096$) accesses virtual address $VA=74565$ ($\\text{0x12345}$). Find its virtual page number and offset.",
+        "steps": [
+          "Divide by the page size: $74565/4096=18.206\\ldots$, so $VPN=\\lfloor 18.206\\ldots\\rfloor=18$.",
+          "Bytes covered by those pages: $18\\times4096=73728$.",
+          "Subtract for the offset: $74565-73728=837$, which is less than $4096$ as required."
+        ],
+        "result": "$VPN=18$ with $offset=837$."
+      },
+      "checks": [
+        { "question": "How many pages are in a 32-bit address space with 4 KiB pages?", "answer": 1048576, "placeholder": "Enter a number" },
+        { "question": "What hardware unit translates virtual addresses to physical addresses?", "answer": ["mmu", "memory management unit"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Page Replacement and Thrashing",
+      "paragraphs": [
+        "With <strong>demand paging</strong>, pages start unmapped and are loaded from disk only when first touched, so a process starts instantly while most of its image stays on swap. Touching an absent page raises a <strong>page fault</strong>: the kernel finds a free frame, reads the page from disk, updates the table, and restarts the faulting instruction. Disk reads cost milliseconds against nanosecond RAM, so even a $0.1\\%$ fault rate can dominate runtime, which is why replacement policy matters so much.",
+        "<strong>FIFO</strong> evicts the longest-resident page but can suffer <strong>Belady's anomaly</strong>, where adding frames increases faults; one classic reference string faults $15$ times with $3$ frames but $21$ times with $4$. <strong>LRU</strong> evicts the least recently used page and is stack-based, hence anomaly-free, but needs costly timestamp bookkeeping. The <strong>clock algorithm</strong> approximates LRU with one reference bit per frame and a sweeping hand that clears bits and evicts the first unreferenced page it meets.",
+        "When the set of actively used pages, the <strong>working set</strong>, exceeds available frames, the system <strong>thrashes</strong>: it faults constantly and spends more time paging than computing. The <strong>effective access time</strong> $EAT=(1-p)t_m+pt_f$ makes the cost exact, where $p$ is the fault rate, $t_m$ the memory time, and $t_f$ the fault service time. Cutting $p$ from $1\\%$ to $0.1\\%$ with $t_f=8\\,\\text{ms}$ saves roughly $72$ microseconds per access on average."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Effective access time",
+        "tex": "$$EAT=(1-p)\\,t_m+p\\,t_f$$",
+        "note": "$EAT$ is the average memory access time, $p$ the page-fault rate, $t_m$ the RAM access time, and $t_f$ the cost of servicing one fault."
+      },
+      "figure": { "caption": "Clock replacement over six frames with reference bits, the sweeping hand about to evict the first unreferenced page at frame 2." },
+      "example": {
+        "title": "Cost of a 0.1 percent fault rate",
+        "problem": "Memory takes $t_m=100\\,\\text{ns}$ and a page fault costs $t_f=8\\,\\text{ms}=8{,}000{,}000\\,\\text{ns}$. Compute the effective access time at fault rate $p=0.001$.",
+        "steps": [
+          "Hit term: $(1-p)t_m=0.999\\times100=99.9\\,\\text{ns}$.",
+          "Fault term: $p\\,t_f=0.001\\times8{,}000{,}000=8000\\,\\text{ns}$.",
+          "Add both contributions: $EAT=99.9+8000=8099.9\\,\\text{ns}$.",
+          "One fault per thousand accesses slows average access from $100\\,\\text{ns}$ to about $8.1\\,\\mu\\text{s}$."
+        ],
+        "result": "$EAT=8099.9\\,\\text{ns}\\approx8.1\\,\\mu\\text{s}$."
+      },
+      "checks": [
+        { "question": "With $t_m=100\\,\\text{ns}$, $t_f=10000\\,\\text{ns}$, and $p=0.01$, what is the EAT in ns?", "answer": 199, "placeholder": "Enter a number" },
+        { "question": "What anomaly makes FIFO faults rise when frames are added?", "answer": ["belady", "belady's anomaly", "beladys anomaly"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: scanning the resident set",
+        "description": "Grow the resident page count and watch search steps track the cost of finding a victim page.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Resident pages (n)", "min": 4, "max": 64, "step": 1, "value": 12, "unit": "pages" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Filesystems and Stable Storage",
+      "paragraphs": [
+        "A <strong>filesystem</strong> names bytes: it organizes storage into files and directories and records where each block lives. Unix-style designs store metadata in an <strong>inode</strong> holding owner, permissions, timestamps, size, and block pointers, while directory entries merely map names to inode numbers. FAT systems instead chain clusters through a table, which is simple but fragments and scales poorly. Either way, opening $/home/ann/notes.txt$ walks one directory per path component before reaching the file's metadata.",
+        "Large files need many blocks, so inodes use <strong>indexed allocation</strong>: a classic ext-style inode holds $12$ direct pointers plus single, double, and triple <strong>indirect</strong> pointers to blocks full of further pointers. With $4\\,\\text{KiB}$ blocks and $4$-byte pointers, each indirect block fans out to $1024$ entries, so the single-indirect range alone covers $1024$ blocks or $4\\,\\text{MiB}$. Adding double and triple levels reaches gigabytes and terabytes while small files pay only for their direct blocks.",
+        "Mechanical disks add seek and spin costs: access time is $T_{seek}+T_{rot}+T_{transfer}$, with a $7200\\,\\text{rpm}$ drive averaging $4.17\\,\\text{ms}$ of rotation alone. <strong>Journaling</strong> filesystems such as ext4 and NTFS first write intended metadata changes to a log, so a crash replays or discards the incomplete entry instead of leaving a half-written directory. Applications needing durability call $fsync$ to force buffered writes down to stable storage before reporting success."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Disk access time",
+        "tex": "$$T_{access}=T_{seek}+T_{rot}+T_{transfer},\\qquad \\bar{T}_{rot}=\\frac{60}{2\\times RPM}\\,\\text{s}$$",
+        "note": "$T_{access}$ sums seek, rotational, and transfer times; average rotation is half a revolution, with $RPM$ in revolutions per minute."
+      },
+      "figure": { "caption": "Inode with 12 direct pointers plus single, double, and triple indirect pointers fanning out to data blocks, with byte ranges per level." },
+      "example": {
+        "title": "Reading one block from a 7200 rpm disk",
+        "problem": "A disk access needs $T_{seek}=8\\,\\text{ms}$ of seeking and $0.5\\,\\text{ms}$ of transfer on a $7200\\,\\text{rpm}$ drive. Find the average total access time.",
+        "steps": [
+          "One revolution takes $60/7200=0.00833\\,\\text{s}=8.33\\,\\text{ms}$.",
+          "Average rotation is half that: $\\bar{T}_{rot}=8.33/2=4.17\\,\\text{ms}$.",
+          "Add the parts: $T_{access}=8+4.17+0.5=12.67\\,\\text{ms}$.",
+          "Rotation and seek dominate; the $0.5\\,\\text{ms}$ transfer is almost negligible."
+        ],
+        "result": "$T_{access}=12.67\\,\\text{ms}$ on average."
+      },
+      "checks": [
+        { "question": "A disk access has seek $5\\,\\text{ms}$, rotational $4\\,\\text{ms}$, and transfer $1\\,\\text{ms}$. What is the total access time in ms?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What structure stores a Unix file's metadata and block pointers?", "answer": ["inode"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Concurrency, Synchronization, and Deadlock",
+      "paragraphs": [
+        "Threads sharing memory can interleave in surprising ways: if two threads each run $count=count+1$ on a shared counter, both may load $7$ before either stores, leaving $8$ instead of $9$ in a classic <strong>race condition</strong>. The vulnerable code forms a <strong>critical section</strong> that must run atomically. A <strong>mutex</strong> grants exactly one holder at a time through $lock$ and $unlock$, while a counting <strong>semaphore</strong> admits up to $k$ threads, modelling pools such as $k$ identical printers.",
+        "Locking introduces <strong>deadlock</strong>: four <strong>Coffman conditions</strong> must all hold, namely mutual exclusion, hold-and-wait, no preemption, and circular wait. Two threads that lock mutexes $A$ then $B$ in opposite orders can each hold one lock while waiting for the other forever. The <strong>Banker's algorithm</strong> avoids this by granting a request only when some completion order remains safe, tracking $Need_i=Max_i-Allocation_i$ against currently available resources before committing.",
+        "Systems handle deadlock four ways: prevention (break one Coffman condition, e.g. global lock ordering), avoidance (Banker's safety test per request), detection with recovery (kill or roll back a victim), and the ostrich approach of ignoring rare deadlocks. Ordering all locks globally is the cheapest prevention: with locks always taken in index order, no wait cycle can form. Databases prefer detection via waits-for graphs, aborting the youngest transaction in each cycle found."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Banker's safety condition",
+        "tex": "$$Need_i=Max_i-Allocation_i,\\qquad \\text{safe iff some order completes with }Need\\le Available$$",
+        "note": "$Max_i$ is the most instances process $i$ may hold, $Allocation_i$ its current holding, $Need_i$ its remaining claim, and $Available$ the unallocated pool."
+      },
+      "figure": { "caption": "Resource allocation graph with a deadlock cycle: P0 holds lock A and waits for lock B while P1 holds lock B and waits for lock A." },
+      "example": {
+        "title": "Testing a state with the Banker",
+        "problem": "A system has $10$ identical instances. P0 holds $3$ with max $6$, and P1 holds $2$ with max $5$. Is the state safe, and in what order?",
+        "steps": [
+          "Available is $10-3-2=5$ instances; needs are $Need_0=6-3=3$ and $Need_1=5-2=3$.",
+          "P0 fits since $3\\le5$: grant its need, let it finish, and reclaim for $Available=5+3=8$.",
+          "P1 fits since $3\\le8$: grant, finish, and reclaim for $Available=8+2=10$.",
+          "Both processes complete, so the state is safe with order P0 then P1."
+        ],
+        "result": "Safe: run P0 first, then P1."
+      },
+      "checks": [
+        { "question": "A process holds $4$ instances and may hold at most $9$. What is its Need?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "What four-condition standstill occurs when threads wait on each other in a cycle?", "answer": ["deadlock"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: two locks, four interleavings",
+        "description": "Flip two lock-request bits and watch which acquisition orders complete and which deadlock.",
+        "config": { "mode": "gates" },
+        "sliders": [
+          { "key": "a", "label": "P0 requests B first", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "" },
+          { "key": "b", "label": "P1 requests A first", "min": 0, "max": 1, "step": 1, "value": 0, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

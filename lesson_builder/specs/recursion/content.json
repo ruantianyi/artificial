@@ -1,0 +1,290 @@
+{
+  "slug": "recursion",
+  "title": "Recursion and Divide and Conquer",
+  "subtitle": "Master self-calling functions from factorial to mergesort: trace call stacks, draw recursion trees, solve recurrences, and predict running time with confidence.",
+  "heroLead": "The Power of",
+  "overview": "Recursion solves big problems by trusting solutions to smaller ones. This lesson builds recursive thinking from base cases and call stacks through divide and conquer, mergesort, recurrences, and the Master Theorem, ending with memoization, tail recursion, and the true cost of depth. Interactive simulators and worked examples throughout.",
+  "sim": {
+    "type": "series",
+    "title": "Recursion Lab: How Call Trees Grow",
+    "description": "Set the branches per call and the depth, then watch the total call count follow a geometric sum.",
+    "config": { "mode": "geometric" },
+    "sliders": [
+      { "key": "n", "label": "Depth (n)", "min": 1, "max": 20, "step": 1, "value": 8, "unit": "levels" },
+      { "key": "r", "label": "Branches per call (r)", "min": 1, "max": 3, "step": 0.5, "value": 2, "unit": "calls" },
+      { "key": "x", "label": "Work per call", "min": 0.5, "max": 2, "step": 0.5, "value": 1, "unit": "ops" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Base Case First: The Anatomy of a Recursive Function",
+      "paragraphs": [
+        "A <strong>recursive function</strong> is a function that solves a problem by calling itself on a smaller input, so factorial becomes $n! = n \\cdot (n-1)!$ instead of a loop. Every correct recursion has two clauses: a <strong>base case</strong> that returns an answer directly, and a <strong>recursive case</strong> that reduces the problem toward that base. For factorial, the base case is $0! = 1$ and the recursive case multiplies $n$ by the factorial of $n - 1$.",
+        "Without a reachable base case the calls never stop, and the program collapses with a stack overflow once memory for pending calls runs out. Each recursive call must therefore shrink its argument: factorial calls itself with $n - 1$, guaranteeing that $5$ steps down through $4$, $3$, $2$, and $1$ until it reaches $0! = 1$. Programmers check two things before trusting any recursion: that every possible input eventually hits the base case, and that the base case answer is right.",
+        "The central skill is learning to <strong>trust the recursion</strong>: assume the smaller call returns the right answer, then show your step extends it correctly. To believe factorial works for $n = 5$, you only need to believe it works for $n = 4$ and check that $5 \\cdot 24 = 120$. This contract style of reasoning scales to every algorithm in this lesson, from binary search to mergesort, because each level only reasons about one reduction step."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - factorial recurrence",
+        "tex": "$$0! = 1, \\qquad n! = n \\cdot (n-1)! \\ \\ (n \\ge 1)$$",
+        "note": "$n!$ is the product $1 \\cdot 2 \\cdots n$, the base case $0! = 1$ stops the recursion, and the recursive case applies for every integer $n \\ge 1$."
+      },
+      "figure": { "caption": "A five-step decomposition ladder showing fact(5) unfolding into 5 times fact(4), down to the base case fact(0) = 1, then folding back up to 120." },
+      "example": {
+        "title": "Five factorial, unfolded and refolded",
+        "problem": "Compute $5!$ using only the recurrence $0! = 1$ and $n! = n \\cdot (n-1)!$, showing the unfolding and the substitution pass.",
+        "steps": [
+          "Unfold down to the base: $5! = 5 \\cdot 4! = 5 \\cdot 4 \\cdot 3! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 \\cdot 0!$.",
+          "Apply the base case $0! = 1$, so $1! = 1 \\cdot 1 = 1$ and $2! = 2 \\cdot 1 = 2$.",
+          "Refold upward: $3! = 3 \\cdot 2 = 6$, then $4! = 4 \\cdot 6 = 24$.",
+          "$5! = 5 \\cdot 24 = 120$."
+        ],
+        "result": "$5! = 120$."
+      },
+      "checks": [
+        { "question": "Using the same recurrence, what is $4! + 3!$?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "What is the name of the clause that returns an answer directly and stops the recursion?", "answer": ["base case", "base"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Call Stack: Frames, Pushes, and Pops",
+      "paragraphs": [
+        "Every call a program makes is tracked on the <strong>call stack</strong>, a last-in-first-out structure where each active call owns one <strong>stack frame</strong>. A frame stores the argument values, local variables, and the return address that tells the computer where to resume when the call finishes. When factorial calls itself, the current frame waits while a fresh frame for the smaller input is pushed on top.",
+        "Calling $fact(3)$ pushes frames for $3$, $2$, $1$, and finally $0$, so four frames are live at the deepest moment. The base case returns $1$ into the frame for $1$, which computes $1$, returns into the frame for $2$, and the stack pops back down as $2$ and then $6$ come out. The deepest live frame count is the <strong>recursion depth</strong>, here $D(3) = 4$, and in general $D(n) = n + 1$ for factorial.",
+        "Depth is memory: if each frame occupies $f$ bytes, the stack needs $M = D \\cdot f$ bytes at the deepest point. A depth of one million with $64$-byte frames would need $64$ megabytes, far beyond typical stack limits, which is why languages cap recursion depth. Python raises a RecursionError past its default limit of $1000$ frames, turning an infinitely regressing function into a loud, catchable failure instead of a crash."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - recursion depth and stack memory",
+        "tex": "$$D(n) = n + 1, \\qquad M = D \\cdot f$$",
+        "note": "$D$ is the maximum number of live frames for factorial of $n$, $f$ is the bytes per frame, and $M$ is the peak stack memory in bytes."
+      },
+      "figure": { "caption": "Four stack frames for fact(3) down to fact(0) piled on the call stack, with push arrows going down, pop arrows carrying 1, 1, 2, and 6 back up, and a depth marker reading D = 4." },
+      "example": {
+        "title": "Peak stack memory of fact(5)",
+        "problem": "Each frame of factorial holds one integer argument, one return address, and bookkeeping, totaling $f = 64$ bytes. Find the maximum live frames and peak stack memory while computing $fact(5)$.",
+        "steps": [
+          "Frames are pushed for $5, 4, 3, 2, 1, 0$, one per argument down to the base case.",
+          "Maximum live frames: $D(5) = 5 + 1 = 6$.",
+          "Peak stack memory: $M = 6 \\cdot 64 = 384$ bytes."
+        ],
+        "result": "$D = 6$ frames and $M = 384$ bytes."
+      },
+      "checks": [
+        { "question": "How many frames are live at the deepest moment of $fact(9)$?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "The call stack returns to the most recent caller first. What four-letter acronym names this order?", "answer": ["lifo"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: linear stack growth",
+        "description": "Set branches to 1 for one frame per level, then raise depth and watch the frame total grow linearly.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Recursion depth", "min": 1, "max": 30, "step": 1, "value": 6, "unit": "levels" },
+          { "key": "r", "label": "Branches per call", "min": 1, "max": 3, "step": 0.5, "value": 1, "unit": "calls" }
+        ]
+      }
+    },
+    {
+      "title": "Tracing by Hand: Recursion Trees",
+      "paragraphs": [
+        "Functions that call themselves more than once generate a <strong>recursion tree</strong> instead of a single chain of frames. The naive Fibonacci function is the classic example: $fib(n)$ calls $fib(n-1)$ and $fib(n-2)$, so each node in the trace sprouts two children until every branch reaches $fib(0) = 0$ or $fib(1) = 1$. Drawing this tree is the fastest way to see where the running time really goes.",
+        "Tracing $fib(5)$ produces $15$ total calls arranged in $5$ levels, and the returned values add up to $fib(5) = 5$. The tree is lopsided because the $fib(n-1)$ branch always runs deeper than the $fib(n-2)$ branch, so the leftmost path reaches the base first. Counting nodes level by level gives $1 + 2 + 4 + 6 + 2 = 15$, which matches the call-count recurrence $C(n) = 1 + C(n-1) + C(n-2)$.",
+        "The same subproblems appear again and again: $fib(3)$ is computed twice and $fib(2)$ three times inside the $fib(5)$ tree. These <strong>overlapping subproblems</strong> are pure waste, since every repeated call recomputes an answer the program already knows. Recognizing overlap in a hand trace is the signal that memoization will help, a payoff Chapter 7 collects in full."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fibonacci numbers and their call count",
+        "tex": "$$F_0 = 0,\\ F_1 = 1,\\ F_n = F_{n-1} + F_{n-2},\\qquad C(n) = 1 + C(n-1) + C(n-2)$$",
+        "note": "$F_n$ is the nth Fibonacci number with $C(0) = C(1) = 1$, and $C(n)$ counts every call the naive recursion makes, including the first."
+      },
+      "figure": { "caption": "The full recursion tree for fib(4) with 9 call nodes across 4 levels, the two repeated fib(2) subtrees circled in red, and leaf values 1, 0, 1, 1, 0 summing to 3." },
+      "example": {
+        "title": "Counting the calls in fib(5)",
+        "problem": "The naive Fibonacci recursion makes $C(0) = C(1) = 1$ call at the base and $C(n) = 1 + C(n-1) + C(n-2)$ calls otherwise. Compute the total calls for $fib(5)$ and confirm the returned value is $5$.",
+        "steps": [
+          "Base counts: $C(0) = 1$ and $C(1) = 1$; values $F_0 = 0$ and $F_1 = 1$.",
+          "$C(2) = 1 + 1 + 1 = 3$ with $F_2 = 1$, then $C(3) = 1 + 3 + 1 = 5$ with $F_3 = 2$.",
+          "$C(4) = 1 + 5 + 3 = 9$ with $F_4 = 3$.",
+          "$C(5) = 1 + 9 + 5 = 15$ with $F_5 = 3 + 2 = 5$."
+        ],
+        "result": "$15$ calls return $fib(5) = 5$."
+      },
+      "checks": [
+        { "question": "What is the value of $fib(6) = F_5 + F_4$?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "What word describes subproblems that the naive Fibonacci recursion solves more than once?", "answer": ["overlapping", "repeated"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Divide and Conquer: Split, Solve, Combine",
+      "paragraphs": [
+        "Many fast algorithms share one strategy: <strong>divide and conquer</strong>, which splits a problem into smaller pieces, solves each piece recursively, and combines the answers. Binary search divides by discarding half the array after one comparison, conquers by searching the surviving half, and combines trivially since the found index is already the answer. Mergesort divides by cutting the array in half, conquers by sorting each half, and combines by merging two sorted runs.",
+        "Halving is powerful because repeated division shrinks even huge inputs fast: $1024$ becomes $512$, $256$, $128$, $64$, $32$, $16$, $8$, $4$, $2$, $1$ after just $10$ splits. Binary search therefore needs at most $\\lceil \\log_2 n \\rceil$ comparisons on a sorted array of $n$ items, turning a million-element scan into about $20$ probes. The logarithm here counts halvings, which is exactly the depth of the recursion tree.",
+        "Balanced splits keep the tree shallow, and shallow trees stay fast no matter how the combine step works. Cutting $8$ elements in half three times reaches singletons, giving the $3$-level tree that the next chapter sorts bottom-up. Whenever the split is lopsided instead, depth grows toward $n$ and the conquer strategy loses its edge, the quicksort trap Chapter 8 dissects."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - divide-and-conquer recurrences",
+        "tex": "$$T(n) = 2T(n/2) + cn, \\qquad B(n) = B(n/2) + 1$$",
+        "note": "$T$ is mergesort cost with $c$ work per element in the merge, $B$ is binary search cost with one comparison per level, and both recurrences bottom out at $n = 1$."
+      },
+      "figure": { "caption": "An 8-element bar array split into halves across 3 levels down to singletons on the left, then merged back up into sorted order on the right, with level labels 8, 4-4, 2-2-2-2, and 1s." },
+      "example": {
+        "title": "Levels and work for 8 elements",
+        "problem": "Mergesort splits $8$ elements into halves until singletons, then merges each level with $c = 1$ unit of work per element. How many split levels are there, and what is the total merge work?",
+        "steps": [
+          "Split sizes: $8 \\to 4 \\to 2 \\to 1$, which is $3$ split levels since $\\log_2 8 = 3$.",
+          "Each merge level touches all $8$ elements once, costing $8 \\cdot 1 = 8$ units.",
+          "Total work: $3$ levels $\\times 8$ units $= 24$ units."
+        ],
+        "result": "$3$ levels and $24$ units of merge work."
+      },
+      "checks": [
+        { "question": "Binary search on a sorted array of $2048$ elements needs at most how many comparisons?", "answer": 11, "placeholder": "Enter a number" },
+        { "question": "What is the third phase of divide and conquer called, after split and solve?", "answer": ["combine", "combine step"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: the doubling split tree",
+        "description": "Set branches to 2 for binary splitting, then add levels and watch total tree nodes follow the doubling sum.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Split levels", "min": 1, "max": 15, "step": 1, "value": 3, "unit": "levels" },
+          { "key": "r", "label": "Branches per split", "min": 1, "max": 3, "step": 0.5, "value": 2, "unit": "calls" }
+        ]
+      }
+    },
+    {
+      "title": "Mergesort in Detail: The Linear Merge",
+      "paragraphs": [
+        "The merge step walks two sorted runs with one finger on each, repeatedly copying the smaller front element to the output. Each comparison emits one element, and the walk stops as soon as either run is exhausted, so merging $n$ total elements costs at most $n - 1$ comparisons. This linear bound is the engine inside mergesort: splitting is free bookkeeping, while merging does all the paid work.",
+        "Consider sorting $[38, 27, 43, 3, 9, 82, 10]$: the split produces $[38, 27, 43]$ and $[3, 9, 82, 10]$, each half sorts recursively, and the final merge faces $[27, 38, 43]$ against $[3, 9, 10, 82]$. The merge emits $3$, $9$, $10$, then $27$, $38$, $43$, then $82$, using $6$ comparisons for $7$ elements. Notice the pattern: sorted halves make the final pass a single linear walk, never a nested scan.",
+        "Mergesort is <strong>stable</strong>: when the two front elements tie, the merge takes from the left run first, preserving the original order of equal keys. The price is memory, since the merge writes into an auxiliary buffer of size $n$, giving $\\Theta(n)$ extra space alongside $\\Theta(n \\log n)$ time. Guaranteed speed plus stability is why mergesort anchors standard libraries, including the timsort hybrid in Python and Java."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - linear merge and mergesort total",
+        "tex": "$$C_{merge}(n) \\le n - 1, \\qquad T(n) = n\\lceil\\log_2 n\\rceil$$",
+        "note": "$C_{merge}$ counts worst-case comparisons merging two sorted runs of $n$ total elements, and $T$ counts element visits when $\\lceil\\log_2 n\\rceil$ levels each touch $n$ elements."
+      },
+      "figure": { "caption": "Two sorted runs [27, 38, 43] and [3, 9, 10, 82] merging finger by finger into [3, 9, 10, 27, 38, 43, 82], with 6 comparison badges and the bound n - 1 = 6." },
+      "example": {
+        "title": "Merging two runs of four",
+        "problem": "Merge the sorted runs $A = [4, 11, 19, 30]$ and $B = [2, 7, 25, 40]$ by hand, counting comparisons, and check the $n - 1$ bound for $n = 8$.",
+        "steps": [
+          "Fronts $4$ vs $2$: emit $2$. Fronts $4$ vs $7$: emit $4$. Fronts $11$ vs $7$: emit $7$.",
+          "Fronts $11$ vs $25$: emit $11$, then $19$ vs $25$: emit $19$.",
+          "Fronts $30$ vs $25$: emit $25$. Fronts $30$ vs $40$: emit $30$; run $A$ is exhausted.",
+          "Copy the rest of $B$: emit $40$ with no comparison. Total $7$ comparisons for $8$ elements."
+        ],
+        "result": "$[2, 4, 7, 11, 19, 25, 30, 40]$ in $7 = 8 - 1$ comparisons."
+      },
+      "checks": [
+        { "question": "Merging sorted runs of $6$ and $9$ elements needs at most how many comparisons?", "answer": 14, "placeholder": "Enter a number" },
+        { "question": "A sort that preserves the order of equal keys is called what?", "answer": ["stable", "stability"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Recurrences and the Master Theorem",
+      "paragraphs": [
+        "A <strong>recurrence relation</strong> writes the cost of a problem in terms of smaller copies of itself, exactly mirroring the code. The recursion-tree method solves recurrences by drawing one row per level: $T(n) = 2T(n/2) + n$ has $1$ node of work $n$ at the top, $2$ nodes of $n/2$ below it, $4$ nodes of $n/4$ next, and every row sums to $n$. With $\\log_2 n + 1$ rows, the total is $n \\log_2 n$ plus the base-case row.",
+        "The <strong>Master Theorem</strong> skips the drawing for recurrences of the form $T(n) = aT(n/b) + \\Theta(n^c)$, where $a$ branches split into size $n/b$ pieces with $n^c$ local work. It compares the local exponent $c$ against the branching exponent $\\log_b a$: leaves win when $c$ is smaller, the root wins when $c$ is larger, and every level ties when they are equal. Leaves winning gives $\\Theta(n^{\\log_b a})$, the root winning gives $\\Theta(n^c)$, and a tie gives $\\Theta(n^c \\log n)$.",
+        "Mergesort has $a = 2$, $b = 2$, $c = 1$, and since $\\log_2 2 = 1 = c$ the levels tie for $\\Theta(n \\log n)$. Binary search has $a = 1$, $b = 2$, $c = 0$, and since $\\log_2 1 = 0 = c$ it ties too, giving $\\Theta(\\log n)$ as expected. A recurrence like $T(n) = 4T(n/2) + n$ instead has $\\log_2 4 = 2 > 1$, so the leaves dominate and the cost explodes to $\\Theta(n^2)$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - the Master Theorem",
+        "tex": "$$T(n) = aT(n/b) + \\Theta(n^c):\\ c < \\log_b a \\Rightarrow \\Theta(n^{\\log_b a}),\\ c = \\log_b a \\Rightarrow \\Theta(n^c\\log n),\\ c > \\log_b a \\Rightarrow \\Theta(n^c)$$",
+        "note": "$a \\ge 1$ is the branch count, $b > 1$ the shrink factor, $c \\ge 0$ the local-work exponent, and the three cases compare leaf-driven against root-driven cost."
+      },
+      "figure": { "caption": "A recursion tree for T(n) = 2T(n/2) + n with n = 8: three merge levels of work 8 each plus a base row of 8 ones, totaling 32, with an equal-work bar row beside it." },
+      "example": {
+        "title": "Mergesort on 1024 elements via the Master Theorem",
+        "problem": "Mergesort obeys $T(n) = 2T(n/2) + n$. Identify the Master Theorem case for $n = 1024$ and compute the total element visits.",
+        "steps": [
+          "Read off $a = 2$, $b = 2$, $c = 1$ from the local work $n = n^1$.",
+          "Branching exponent $\\log_2 2 = 1$, which equals $c = 1$: the tie case.",
+          "Tie case gives $\\Theta(n \\log n)$; with $n = 1024 = 2^{10}$ there are $10$ merge levels.",
+          "Total visits: $10 \\times 1024 = 10{,}240$."
+        ],
+        "result": "Tie case: $10 \\times 1024 = 10{,}240$ element visits."
+      },
+      "checks": [
+        { "question": "The tree of $T(n) = 2T(n/2) + n$ with $n = 16$ has how many rows including the base row?", "answer": 5, "placeholder": "Enter a number" },
+        { "question": "When the branching exponent exceeds c, which level holds most of the work: root or leaves?", "answer": ["leaves", "leaf"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: root-heavy versus leaf-heavy",
+        "description": "Raise the ratio above 1 to make leaves dominate, or drop it below 1 to make the root dominate, and compare the totals.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "r", "label": "Branching ratio", "min": 0.5, "max": 3, "step": 0.25, "value": 2, "unit": "x" },
+          { "key": "x", "label": "Root work", "min": 0.5, "max": 5, "step": 0.5, "value": 1, "unit": "ops" }
+        ]
+      }
+    },
+    {
+      "title": "Memoization and Tail Recursion: Taming the Cost",
+      "paragraphs": [
+        "<strong>Memoization</strong> trades memory for speed by caching every distinct result the first time it is computed. The memoized Fibonacci checks its table before recursing, so each of $fib(0)$ through $fib(n)$ is evaluated exactly once and every repeated call becomes a free lookup. The $fib(5)$ tree collapses from $15$ calls to just $2 \\cdot 5 - 1 = 9$ calls: $6$ fresh evaluations plus $3$ instant cache hits.",
+        "<strong>Tabulation</strong> reaches the same speedup from the bottom up, filling a table from $F_0 = 0$ and $F_1 = 1$ toward $F_n$ with a plain loop and no recursion at all. Memoization is top-down and lazy, computing only the entries the recursion actually visits, while tabulation is bottom-up and eager, computing every entry in order. Tabulation can even drop the table to two rolling variables, cutting space from $\\Theta(n)$ to $\\Theta(1)$ while keeping $\\Theta(n)$ time.",
+        "A call is a <strong>tail call</strong> when the function returns its result immediately with no further work, as in $count(n, acc)$ returning $count(n - 1, acc + 1)$. Because nothing waits for the answer, the old frame can be reused instead of pushed, turning recursion depth into constant stack space. Scheme and other functional languages guarantee this <strong>tail-call optimization</strong>, but CPython deliberately does not, so deep tail recursion still hits the $1000$-frame limit there."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - naive versus memoized Fibonacci calls",
+        "tex": "$$C(n) = 2F_{n+1} - 1, \\qquad C_{memo}(n) = 2n - 1$$",
+        "note": "$C$ counts calls of the naive recursion using Fibonacci number $F_{n+1}$, while $C_{memo}$ counts the memoized version with $n + 1$ fresh evaluations and $n - 2$ cache hits for $n \\ge 2$."
+      },
+      "figure": { "caption": "Side-by-side bars comparing naive call counts 3, 9, 25, 67 against memoized counts 3, 7, 11, 15 for n = 2, 4, 6, 8, with the exponential curve and the straight line labeled." },
+      "example": {
+        "title": "Naive versus memoized fib(6)",
+        "problem": "Compare total call counts for $fib(6)$ between the naive recursion with $C(n) = 2F_{n+1} - 1$ and the memoized version with $C_{memo}(n) = 2n - 1$, using $F_7 = 13$.",
+        "steps": [
+          "Naive: $C(6) = 2 \\cdot 13 - 1 = 25$ calls.",
+          "Memoized: $C_{memo}(6) = 2 \\cdot 6 - 1 = 11$ calls.",
+          "The memoized version runs $7$ fresh evaluations plus $4$ cache hits.",
+          "Savings: $25 - 11 = 14$ calls avoided, over half the tree."
+        ],
+        "result": "$25$ naive calls versus $11$ memoized calls."
+      },
+      "checks": [
+        { "question": "How many calls does memoized Fibonacci make for $n = 12$?", "answer": 23, "placeholder": "Enter a number" },
+        { "question": "What does a memoized function consult before computing: a cache, a stack, or a queue?", "answer": ["cache", "table", "memo"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Complexity, Depth, and When Recursion Fails",
+      "paragraphs": [
+        "Every recursion pays in two currencies: <strong>time complexity</strong> counts total calls, while <strong>space complexity</strong> counts the deepest stack of live frames. Balanced algorithms like mergesort keep both cheap at $\\Theta(n \\log n)$ time and $\\Theta(\\log n)$ stack depth, because each level halves the input. Lopsided recursion forfeits both guarantees at once, which is why pivot choice decides whether quicksort flies or crawls.",
+        "Quicksort with an unlucky pivot shrinks the input by just one element per level, giving the worst-case recurrence $T(n) = T(n-1) + n$ with $T(1) = 1$. The work sums to $1 + 2 + \\cdots + n = n(n+1)/2$, so $100$ already-sorted elements cost $5050$ comparisons instead of the roughly $665$ a balanced split would need. Depth also degrades to $n$ frames, risking the very stack overflow that balanced recursion avoids.",
+        "Some recursions are correct yet physically hopeless: the Towers of Hanoi needs $2^n - 1$ moves, so $64$ disks need $1.8 \\times 10^{19}$ moves, or about $600$ billion years at one move per second. Recursive depth has hard ceilings too, from Python's $1000$-frame default to fixed hardware stacks in embedded chips. The professional habit is to predict both bills, time and depth, before trusting any recursion with real input."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - quicksort worst case and Hanoi moves",
+        "tex": "$$T(n) = T(n-1) + n = \\frac{n(n+1)}{2}, \\qquad H(n) = 2^n - 1$$",
+        "note": "$T$ is worst-case quicksort comparisons with $T(1) = 1$ when each pivot removes one element, and $H$ is the minimum Hanoi moves for $n$ disks."
+      },
+      "figure": { "caption": "Growth curves for log n, n, n log n, n-squared, and 2-to-the-n across n = 1 to 8, with a Hanoi marker at 63 moves for n = 6 and a quicksort inset comparing 665 balanced versus 5050 worst-case for n = 100." },
+      "example": {
+        "title": "Quicksort worst case on 100 sorted elements",
+        "problem": "Quicksort always picks the first element as pivot and receives $100$ already-sorted elements, so each level removes one element with $T(n) = T(n-1) + n$ and $T(1) = 1$. Compute the total comparisons and the stack depth.",
+        "steps": [
+          "Level sizes run $100, 99, \\ldots, 1$, summing to $100 \\cdot 101 / 2$.",
+          "Total: $5050$ comparisons.",
+          "Depth equals the $100$ nested levels, far above the $7$ of a balanced split.",
+          "Balanced cost would be about $100 \\cdot \\log_2 100 \\approx 665$, over $7$ times cheaper."
+        ],
+        "result": "$5050$ comparisons at depth $100$ versus about $665$ balanced."
+      },
+      "checks": [
+        { "question": "Minimum Hanoi moves for $7$ disks?", "answer": 127, "placeholder": "Enter a number" },
+        { "question": "Quicksort on sorted input with a first-element pivot hits its best case or worst case?", "answer": ["worst case", "worst"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: recurrences that refine answers",
+        "description": "Each Taylor term is built from the previous one by a recurrence; add terms and watch the approximation error shrink toward zero.",
+        "config": { "mode": "taylor" },
+        "sliders": [
+          { "key": "n", "label": "Terms", "min": 1, "max": 15, "step": 1, "value": 5, "unit": "terms" },
+          { "key": "x", "label": "Point x", "min": -3, "max": 3, "step": 0.25, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

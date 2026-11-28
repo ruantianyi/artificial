@@ -1,0 +1,288 @@
+{
+  "slug": "architectural_acoustics",
+  "title": "Architectural Acoustics",
+  "subtitle": "Master reverberation, absorption, room modes, and hall design to shape how every seat hears the music.",
+  "heroLead": "The Sound of",
+  "overview": "Rooms shape every sound you hear, from a whispered lecture to a full orchestra. This lesson explains reverberation time and the Sabine equation, absorption coefficients, standing-wave room modes, clarity and intelligibility metrics, sound isolation, and the design of great concert halls, with interactive simulators and fully worked acoustic calculations throughout.",
+  "sim": {
+    "type": "wave",
+    "title": "Room Mode Lab: Standing Waves Between Walls",
+    "description": "Change the frequency and wavelength to see which standing waves fit between the walls and where the nodes and antinodes fall.",
+    "config": { "mode": "standing" },
+    "sliders": [
+      { "key": "frequency", "label": "Frequency", "min": 20, "max": 500, "step": 5, "value": 100, "unit": "Hz" },
+      { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 15, "step": 0.1, "value": 3.4, "unit": "m" },
+      { "key": "amplitude", "label": "Amplitude", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Sound Fields in a Room: Direct, Early, and Reverberant",
+      "paragraphs": [
+        "Clap your hands in a small carpeted office and in a stone cathedral, and the two sounds could hardly differ more. In the office the clap dies almost instantly because soft furnishings absorb reflections; in the cathedral it lingers for seconds as reflections arrive from every surface. Every enclosed space creates a <strong>sound field</strong> with three parts: the <strong>direct sound</strong> that travels straight from source to listener, a cluster of <strong>early reflections</strong> from nearby surfaces, and a dense wash of late <strong>reverberation</strong>.",
+        "Direct sound obeys the same spreading law as light from a bulb: intensity falls with the square of distance, $I=P/(4\\pi r^2)$ for a point source of acoustic power $P$. Doubling the distance therefore quarters the intensity. Because human hearing spans a trillionfold range of intensities, acousticians compress it with the <strong>decibel</strong> scale, $L=10\\log_{10}(I/I_0)$ with reference $I_0=10^{-12}\\,\\text{W/m}^2$. Every 10 dB step multiplies intensity by ten, while a doubling of intensity adds just 3 dB.",
+        "Close to the source, direct sound dominates; far away, reverberation wins. The boundary between the two regimes is the <strong>critical distance</strong>, where direct and reverberant levels are equal, and it moves outward as a room gets deader. Speech intelligibility is best inside or near the critical distance, which is why classrooms need short reverberation. Concert halls deliberately push listeners into the reverberant field so the blended wash of late energy gives music its warmth and envelopment."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Sound level and the inverse-square law",
+        "tex": "$$L = 10\\log_{10}(I/I_0),\\qquad I = P/(4\\pi r^2)$$",
+        "note": "$L$ is the sound level in dB, $I$ the intensity, $I_0=10^{-12}\\,\\text{W/m}^2$ the reference intensity, $P$ the source power, and $r$ the distance from a point source."
+      },
+      "figure": { "caption": "Direct sound spreading from a source with inverse-square decay, early reflections bouncing off two walls, and the diffuse reverberant field filling the room, with the critical distance marked." },
+      "example": {
+        "title": "How loud is a small speaker at two meters",
+        "problem": "A small loudspeaker radiates $P=0.010\\,\\text{W}$ of acoustic power uniformly in all directions. Find the intensity and sound level at $r=2.0\\,\\text{m}$, and the level at $r=4.0\\,\\text{m}$.",
+        "steps": [
+          "Spread the power over a sphere of radius 2 m: $I=P/(4\\pi r^2)=0.010/(4\\pi\\times4.0)=1.99\\times10^{-4}\\,\\text{W/m}^2$.",
+          "Convert to decibels: $L=10\\log_{10}(1.99\\times10^{-4}/10^{-12})=10\\log_{10}(1.99\\times10^8)=83.0\\,\\text{dB}$.",
+          "Doubling the distance to 4 m quarters the intensity, which subtracts $10\\log_{10}(4)=6.0\\,\\text{dB}$.",
+          "The level at 4 m is therefore $83.0-6.0=77.0\\,\\text{dB}$."
+        ],
+        "result": "$I=1.99\\times10^{-4}\\,\\text{W/m}^2$ with $L=83\\,\\text{dB}$ at 2 m, falling to $L=77\\,\\text{dB}$ at 4 m."
+      },
+      "checks": [
+        { "question": "A sound has intensity $I=1.0\\times10^{-6}\\,\\text{W/m}^2$. What is its sound level in dB?", "answer": 60, "placeholder": "Enter a number" },
+        { "question": "Which part of the sound field travels straight from the source to the listener?", "answer": ["direct", "direct sound"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Reverberation Time: The RT60",
+      "paragraphs": [
+        "In 1898 the young physicist Wallace Sabine was asked to fix the terrible acoustics of Harvard's Fogg Art Museum lecture hall. Night after night he moved seat cushions in and out, measured how long organ-pipe tones lingered with a stopwatch, and discovered the first quantitative law of room acoustics. His measure was the <strong>reverberation time</strong>, now called $RT_{60}$: the time for sound to decay by 60 dB after the source stops, which is a drop to one-millionth of the starting intensity.",
+        "Sixty decibels spans roughly the range from a loud musical climax to silence, so $RT_{60}$ captures the full audible decay. In practice the background noise often hides the last 20 dB, so engineers measure the decay rate $D$ in dB per second over a clean middle stretch and compute $RT_{60}=60/D$. A decay of 30 dB in half a second means $D=60\\,\\text{dB/s}$ and $RT_{60}=1.0\\,\\text{s}$; modern meters formalize this as $T_{30}$ and $T_{20}$ extrapolated to the full 60 dB.",
+        "Typical values tell the story of each building type. A treated classroom sits near 0.5 s so that one syllable dies before the next arrives, a good concert hall holds 1.7 to 2.1 s to blend orchestral tone, and a stone cathedral can exceed 6 s, glorious for chant but hopeless for speech. Too long a time muddies fast passages and consonants; too short a time leaves music dry and exposes every small noise."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Reverberation time from the decay rate",
+        "tex": "$$RT_{60} = 60/D$$",
+        "note": "$RT_{60}$ is the reverberation time in seconds and $D$ is the steady-state decay rate in dB per second measured on the linear part of the decay curve."
+      },
+      "figure": { "caption": "A sound decay curve falling from 90 dB toward the noise floor, showing the linear decay slope, the decay rate D in dB/s, and the extrapolated RT60 interval." },
+      "example": {
+        "title": "From a measured decay to RT60",
+        "problem": "After an organ chord stops in a chapel, the level falls from $90\\,\\text{dB}$ to $70\\,\\text{dB}$ in $0.50\\,\\text{s}$. Find the decay rate and the reverberation time.",
+        "steps": [
+          "The drop is $90-70=20\\,\\text{dB}$ in $0.50\\,\\text{s}$.",
+          "Decay rate: $D=20/0.50=40\\,\\text{dB/s}$.",
+          "Reverberation time: $RT_{60}=60/D=60/40=1.5\\,\\text{s}$."
+        ],
+        "result": "$D=40\\,\\text{dB/s}$ and $RT_{60}=1.5\\,\\text{s}$, typical of a small chapel."
+      },
+      "checks": [
+        { "question": "A room's level drops 15 dB in 0.50 s on the linear part of its decay. What is its RT60 in seconds?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "The lingering wash of late reflections after a sound stops is called what?", "answer": ["reverberation", "reverb"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: decay rate sets RT60",
+        "description": "Raise the starting level and steepen the decay rate to watch the extrapolated RT60 shrink.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Starting level", "min": 60, "max": 100, "step": 1, "value": 90, "unit": "dB" },
+          { "key": "b", "label": "Decay steepness", "min": 0.5, "max": 5, "step": 0.1, "value": 1.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Sabine Equation and Absorption",
+      "paragraphs": [
+        "Sabine's great discovery was that reverberation time is set by just two things: the room's volume and its total sound absorption. The <strong>Sabine equation</strong> reads $RT_{60}=0.161\\,V/A$ in metric units, where $V$ is the volume in cubic meters and $A$ is the total absorption in <strong>sabins</strong> (square meters). A large volume stores more sound energy and rings longer, while added absorption soaks up energy on every reflection and shortens the decay.",
+        "Each surface contributes absorption $A_i=\\alpha_i S_i$, where $S_i$ is its area and the <strong>absorption coefficient</strong> $\\alpha$ is the fraction of incident energy it does not reflect. Polished concrete has $\\alpha\\approx0.02$, painted plaster about 0.05, carpet 0.3 to 0.5, and acoustic ceiling tile 0.6 to 0.8, while an open window is rated $\\alpha=1.0$ because no energy returns. An audience is strongly absorbing too, roughly 0.45 metric sabins per seated adult, which is why empty halls ring longer than full ones.",
+        "Designers use the equation in both directions: predict $RT_{60}$ from planned finishes, or solve for the absorption needed to hit a target time. The formula assumes a diffuse field and modest absorption, so it overestimates in very dead rooms where the Eyring correction $RT_{60}=0.161\\,V/(-S\\ln(1-\\bar{\\alpha}))$ applies. At high frequencies the air itself absorbs sound, adding roughly $4mV$ to the denominator, which matters in large halls above about 2 kHz."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The Sabine equation",
+        "tex": "$$RT_{60} = 0.161\\,V/A,\\qquad A = \\sum_i \\alpha_i S_i$$",
+        "note": "$V$ is the room volume in m3, $A$ the total absorption in metric sabins (m2), $\\alpha_i$ the absorption coefficient of surface $i$, and $S_i$ its area in m2."
+      },
+      "figure": { "caption": "A room cross-section tallying absorption from floor, ceiling, walls, and audience into total sabins A, with the Sabine equation converting volume and absorption into RT60." },
+      "example": {
+        "title": "Predicting a classroom RT60",
+        "problem": "A classroom measures $10\\,\\text{m}\\times8\\,\\text{m}\\times3\\,\\text{m}$. The floor ($80\\,\\text{m}^2$, $\\alpha=0.05$), ceiling ($80\\,\\text{m}^2$, $\\alpha=0.60$), and walls ($108\\,\\text{m}^2$, $\\alpha=0.10$) give the absorption. Predict $RT_{60}$.",
+        "steps": [
+          "Volume: $V=10\\times8\\times3=240\\,\\text{m}^3$.",
+          "Floor: $0.05\\times80=4.0$ sabins; ceiling: $0.60\\times80=48.0$ sabins; walls: $0.10\\times108=10.8$ sabins.",
+          "Total: $A=4.0+48.0+10.8=62.8$ metric sabins.",
+          "Sabine: $RT_{60}=0.161\\times240/62.8=38.64/62.8=0.62\\,\\text{s}$."
+        ],
+        "result": "$RT_{60}\\approx0.62\\,\\text{s}$, close to the 0.6 s classroom guideline."
+      },
+      "checks": [
+        { "question": "A hall has volume $V=300\\,\\text{m}^3$ and total absorption $A=50$ sabins. What is its RT60 in seconds? Give your answer to two decimal places.", "answer": 0.97, "placeholder": "Enter a number" },
+        { "question": "The fraction of incident sound energy a surface absorbs is called its absorption what?", "answer": ["coefficient", "absorption coefficient"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Room Modes and Standing Waves",
+      "paragraphs": [
+        "Between any pair of parallel walls, sound waves shuttle back and forth and interfere with themselves. At most frequencies the reflections cancel, but when the wall spacing equals a whole number of half wavelengths, $L=n\\lambda/2$, each round trip returns in phase and a <strong>standing wave</strong> builds up. These resonances are called <strong>room modes</strong>: fixed patterns with motionless <strong>nodes</strong> and maximum-motion <strong>antinodes</strong> locked to the geometry, so bass can boom in one seat and vanish in another.",
+        "A rectangular room of sides $L_x$, $L_y$, $L_z$ supports axial modes along one axis, tangential modes bouncing off four surfaces, and oblique modes striking all six. The full modal frequencies are $f=(v/2)\\sqrt{(n_x/L_x)^2+(n_y/L_y)^2+(n_z/L_z)^2}$ with integers $n_x,n_y,n_z$ and sound speed $v\\approx343\\,\\text{m/s}$. Axial modes are the strongest and most audible, which is why the ratios of room dimensions matter: a cube stacks degenerate modes at the same pitch, while well-chosen ratios spread them evenly.",
+        "Small rooms suffer most because their lowest modes are sparse and sit in the audible bass range. Above the <strong>Schroeder frequency</strong>, $f_s\\approx2000\\sqrt{RT_{60}/V}$, modes overlap into a smooth statistical field, but below it each resonance stands out and colors music. Treatments include splaying walls, adding bass traps in corners where all modes peak, and using multiple subwoofers to drive the modal pattern more uniformly."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Modal frequencies of a rectangular room",
+        "tex": "$$f_{n_x,n_y,n_z} = \\frac{v}{2}\\sqrt{\\left(\\frac{n_x}{L_x}\\right)^2+\\left(\\frac{n_y}{L_y}\\right)^2+\\left(\\frac{n_z}{L_z}\\right)^2}$$",
+        "note": "$f$ is the modal frequency in Hz, $v\\approx343\\,\\text{m/s}$ the speed of sound, $L_x,L_y,L_z$ the room dimensions in m, and $n_x,n_y,n_z$ non-negative integers (axial modes have only one nonzero)."
+      },
+      "figure": { "caption": "The first three axial standing waves between two walls 8 m apart, with nodes and antinodes marked and frequencies 21.4, 42.9, and 64.3 Hz." },
+      "example": {
+        "title": "Axial modes of a small hall",
+        "problem": "A rehearsal room is $8.0\\,\\text{m}$ long. Taking $v=343\\,\\text{m/s}$, find the first three axial modal frequencies along its length.",
+        "steps": [
+          "Axial condition: $L=n\\lambda/2$, so $f_n=nv/(2L)$.",
+          "Fundamental: $f_1=343/(2\\times8.0)=343/16=21.4\\,\\text{Hz}$.",
+          "Harmonics scale with $n$: $f_2=2\\times21.4=42.9\\,\\text{Hz}$ and $f_3=3\\times21.4=64.3\\,\\text{Hz}$."
+        ],
+        "result": "$f_1=21.4\\,\\text{Hz}$, $f_2=42.9\\,\\text{Hz}$, $f_3=64.3\\,\\text{Hz}$ along the 8 m axis."
+      },
+      "checks": [
+        { "question": "A studio is $5.0\\,\\text{m}$ wide. With $v=343\\,\\text{m/s}$, what is its lowest axial modal frequency across the width, in Hz? Give one decimal place.", "answer": 34.3, "placeholder": "Enter a number" },
+        { "question": "The motionless points of a standing wave are called what?", "answer": ["node", "nodes"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: fitting waves between walls",
+        "description": "Tune the frequency until an exact number of half wavelengths fits the span and a standing wave locks in.",
+        "config": { "mode": "standing" },
+        "sliders": [
+          { "key": "frequency", "label": "Frequency", "min": 20, "max": 300, "step": 1, "value": 86, "unit": "Hz" },
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 15, "step": 0.1, "value": 4, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Clarity, Intelligibility, and Early Reflections",
+      "paragraphs": [
+        "Not all reflections are equal: the ear fuses reflections arriving within about 35 ms of the direct sound with the original, judging them louder and clearer rather than echoey. This is the <strong>precedence effect</strong>, or Haas effect: the first arrival fixes the perceived direction of the source, and early followers simply reinforce it. Reflections delayed beyond roughly 80 ms for music, or 50 ms for speech, detach into distinct echoes that blur fast passages and consonants.",
+        "Acousticians quantify this split with energy ratios. <strong>Clarity</strong> $C_{80}$ compares early energy in the first 80 ms to the late remainder, in dB, with concert halls targeting roughly $-2$ to $+4\\,\\text{dB}$; speech uses $C_{50}$ with a 50 ms split, and <strong>definition</strong> $D_{50}$ is the early fraction as a percentage. Speech intelligibility is summarized by the <strong>STI</strong> index from 0 to 1, where values above 0.6 rate good and below 0.45 rate poor.",
+        "Great halls engineer their early field deliberately. Beranek's classic rule keeps the <strong>initial time-delay gap</strong> (ITDG) between direct sound and the first reflection under 20 ms for intimacy, which favors narrow halls and low overhead reflectors. Vineyard terraces and wall facets throw lateral early reflections across the seats, widening the apparent source. Overhead canopy panels above the stage feed the musicians ensemble sound while showering the stalls with useful early energy."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Clarity as an early-to-late energy ratio",
+        "tex": "$$C_{80} = 10\\log_{10}(E_{early}/E_{late})$$",
+        "note": "$C_{80}$ is clarity in dB, $E_{early}$ the sound energy arriving in the first 80 ms after the direct sound, and $E_{late}$ all energy arriving later (speech uses $C_{50}$ with 50 ms)."
+      },
+      "figure": { "caption": "An impulse response timeline showing direct sound, early reflections within 80 ms, and the late reverberant tail, with the C80 early-to-late energy split marked." },
+      "example": {
+        "title": "Computing clarity from measured energy",
+        "problem": "A hall measurement finds early energy $E_{early}=0.65\\,\\text{J}$ and late energy $E_{late}=0.35\\,\\text{J}$ at a stall seat. Compute $C_{80}$ and judge it against the $-2$ to $+4\\,\\text{dB}$ concert target.",
+        "steps": [
+          "Form the ratio: $E_{early}/E_{late}=0.65/0.35=1.857$.",
+          "Take $10\\log_{10}$: $C_{80}=10\\log_{10}(1.857)=10\\times0.269=2.69\\,\\text{dB}$.",
+          "Compare: $2.7\\,\\text{dB}$ sits inside the $-2$ to $+4\\,\\text{dB}$ preferred band."
+        ],
+        "result": "$C_{80}\\approx2.7\\,\\text{dB}$, comfortably inside the concert-hall target range."
+      },
+      "checks": [
+        { "question": "At a balcony seat the early energy is 0.80 J and the late energy is 0.20 J. What is C80 in dB? Give one decimal place.", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "The effect by which the first-arriving sound fixes perceived direction is named for whom?", "answer": ["haas", "haas effect", "precedence"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Sound Isolation and Noise Control",
+      "paragraphs": [
+        "Absorption and isolation are entirely different jobs: foam that kills echoes inside a room does almost nothing to stop sound passing through its walls. <strong>Transmission loss</strong> (TL) measures how many decibels a partition removes, and the single-number <strong>STC</strong> rating summarizes TL across speech frequencies. Heavy, airtight construction wins: the <strong>mass law</strong> says TL rises 6 dB every time either the wall mass or the frequency doubles, so bass is always hardest to block.",
+        "Real walls deviate from the mass law in instructive ways. Every panel has a <strong>coincidence frequency</strong> where bending waves match airborne sound and TL dips sharply; stiffness and damping control its depth. Double-leaf walls with an air gap far outperform a single leaf of the same mass because the leaves decouple, especially with absorptive fill and <strong>resilient channels</strong> that break the mechanical bridge. But any rigid shortcut ruins the gain: sound sneaking over, under, or around a wall travels a <strong>flanking path</strong>.",
+        "Isolation is pointless if the room is already noisy. Air handlers, traffic, and plumbing set the background level, rated with <strong>NC</strong> curves; classrooms should meet NC-30 or better with levels near 35 dBA under ANSI S12.60, while concert halls demand NC-15 to NC-20. A quiet design pairs a high-STC shell with low-velocity ductwork, lined bends, and vibration isolators under machinery, then verifies the result with the building running at full occupancy."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The mass law for transmission loss",
+        "tex": "$$TL \\approx 20\\log_{10}(m\\,f) - 47$$",
+        "note": "$TL$ is the transmission loss in dB, $m$ the wall mass per unit area in kg/m2, and $f$ the frequency in Hz; doubling either $m$ or $f$ adds about 6 dB."
+      },
+      "figure": { "caption": "Transmission loss versus frequency for a single-leaf wall, showing the mass-law slope, the coincidence dip, and the higher curve of a decoupled double-leaf wall." },
+      "example": {
+        "title": "Mass-law estimate for a block wall",
+        "problem": "A concrete block wall has mass per unit area $m=20\\,\\text{kg/m}^2$. Estimate its mass-law transmission loss at $f=500\\,\\text{Hz}$, and the loss if the mass is doubled.",
+        "steps": [
+          "Form the product: $m\\,f=20\\times500=10\\,000$.",
+          "Apply the mass law: $TL=20\\log_{10}(10\\,000)-47=20\\times4-47=33\\,\\text{dB}$.",
+          "Doubling the mass doubles the product to 20,000, adding $20\\log_{10}(2)=6.0\\,\\text{dB}$.",
+          "Doubled wall: $TL=33+6=39\\,\\text{dB}$ at 500 Hz."
+        ],
+        "result": "$TL\\approx33\\,\\text{dB}$ at 500 Hz, rising to $39\\,\\text{dB}$ with doubled mass."
+      },
+      "checks": [
+        { "question": "A partition has TL = 30 dB at 250 Hz. If its mass per unit area is doubled with no other change, what is the new mass-law TL in dB?", "answer": 36, "placeholder": "Enter a number" },
+        { "question": "Sound that sneaks over, under, or around a partition instead of through it follows a what path?", "answer": ["flanking", "flanking path"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: frequency and the barrier",
+        "description": "Raise the wave frequency to see shorter wavelengths that heavy partitions block more easily.",
+        "config": { "mode": "travel" },
+        "sliders": [
+          { "key": "frequency", "label": "Frequency", "min": 50, "max": 2000, "step": 10, "value": 500, "unit": "Hz" },
+          { "key": "amplitude", "label": "Amplitude", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Designing Great Concert Halls",
+      "paragraphs": [
+        "The world's most loved halls cluster into a few plan shapes, each with an acoustic signature. The narrow rectangular <strong>shoebox</strong>, perfected in Vienna's Musikverein (1870) and Boston Symphony Hall (1900), bathes listeners in strong lateral reflections and earns the highest intimacy ratings. <strong>Fan</strong> halls widen toward the rear to seat more people near the stage but weaken those prized side reflections. Hans Scharoun's Berlin Philharmonie (1963) launched the <strong>vineyard</strong> style, wrapping the orchestra in terraced seating blocks so every listener sits close with reflecting facets nearby.",
+        "Successful halls obey quantitative guidelines refined by Beranek and others. Mid-frequency reverberation should land between 1.7 and 2.1 s when occupied, and the volume per seat should be roughly 8 to 10 cubic meters so the audience absorption and air volume balance. Hall width matters enormously: keeping it under about 25 m preserves short ITDG values and strong lateral energy, while high ceilings supply the volume without spreading seats sideways. Heavy, hard surfaces with fine-scale ornament scatter high frequencies and sustain the long bass reverberation that gives warmth.",
+        "Failures are as instructive as triumphs. New York's Philharmonic Hall opened in 1962 with too little volume, weak bass, and clouds that starved the stalls of early energy; only decades of renovation redeemed it. The lesson shaped modern practice: model the hall computationally, test a physical scale model, and build in variable acoustics such as retractable banners and coupled reverberation chambers so one room can serve Mahler one night and speech the next."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Concert-hall sizing guidelines",
+        "tex": "$$RT_{mid} \\approx 1.7\\text{--}2.1\\,\\text{s},\\qquad V/N \\approx 8\\text{--}10\\,\\text{m}^3/\\text{seat}$$",
+        "note": "$RT_{mid}$ is the occupied mid-frequency (500-1000 Hz) reverberation time, $V$ the hall volume in m3, and $N$ the seat count; widths under about 25 m preserve intimacy."
+      },
+      "figure": { "caption": "Plan views of shoebox, fan, and vineyard concert halls compared, with lateral reflection arrows, seat counts, and reverberation targets for each shape." },
+      "example": {
+        "title": "Checking Boston Symphony Hall",
+        "problem": "Boston Symphony Hall seats $N=2600$ with volume $V=18\\,700\\,\\text{m}^3$ and occupied $RT_{60}=1.9\\,\\text{s}$. Check the volume-per-seat guideline and infer the total absorption from Sabine.",
+        "steps": [
+          "Volume per seat: $V/N=18\\,700/2600=7.2\\,\\text{m}^3$ per seat, just under the 8 to 10 guideline for its era.",
+          "Rearrange Sabine: $A=0.161\\,V/RT_{60}$.",
+          "Substitute: $A=0.161\\times18\\,700/1.9=3010.7/1.9=1585$ metric sabins.",
+          "That total includes roughly 2600 seated listeners plus the hall surfaces, consistent with the measured 1.9 s."
+        ],
+        "result": "$V/N=7.2\\,\\text{m}^3$ per seat with $A\\approx1585$ sabins, matching its $1.9\\,\\text{s}$ reverberation."
+      },
+      "checks": [
+        { "question": "A new hall will seat 1500 listeners. Using 9 cubic meters per seat, what volume in cubic meters should it have?", "answer": 13500, "placeholder": "Enter a number" },
+        { "question": "The narrow rectangular hall shape used in Vienna and Boston is called what?", "answer": ["shoebox"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Measuring and Tuning a Room",
+      "paragraphs": [
+        "Modern acousticians measure a room with its <strong>impulse response</strong>: the full recording of how the space answers a sharp snap such as a balloon pop, starter pistol, or swept sine wave. Manfred Schroeder showed in 1965 that backward-integrating this response yields the same decay curve as switching off steady noise, but with far less scatter. From the integrated curve the engineer reads $T_{30}$ over the clean $-5$ to $-35\\,\\text{dB}$ stretch and doubles it to report $RT_{60}$.",
+        "Treatment follows diagnosis. Porous absorbers such as glass fiber turn air motion into heat and tame mid and high frequencies, but they must sit where air moves, thick panels spaced off the wall, because velocity vanishes at the surface itself. Bass below about 150 Hz needs membrane traps or <strong>Helmholtz resonators</strong> tuned to modal peaks, while <strong>diffusers</strong> such as quadratic-residue (QRD) wells scatter reflections in time and direction without removing energy, keeping the room alive yet smooth.",
+        "Consider a reverberant classroom with tile floor and bare walls measuring $T_{30}=0.85\\,\\text{s}$, hence $RT_{60}=1.7\\,\\text{s}$. Replacing the ceiling with $\\alpha=0.7$ tile and adding carpet can triple the absorption and pull $RT_{60}$ under 0.6 s, lifting STI from poor toward good. Studios go further with live-end dead-end layouts and corner bass trapping, then verify every seat with a final round of impulse measurements before opening night."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · RT60 from the T30 decay",
+        "tex": "$$RT_{60} = 2 \\times T_{30}$$",
+        "note": "$T_{30}$ is the time in seconds for the Schroeder-integrated decay to fall from -5 dB to -35 dB (a 30 dB span), doubled to extrapolate the full 60 dB reverberation time."
+      },
+      "figure": { "caption": "A Schroeder backward-integrated decay curve with the T30 evaluation span from -5 to -35 dB marked, plus absorber, bass trap, and QRD diffuser treatment symbols." },
+      "example": {
+        "title": "From T30 to RT60 in a studio",
+        "problem": "A studio control room measurement gives $T_{30}=0.90\\,\\text{s}$, and the early-decay time reads $EDT=1.20\\,\\text{s}$. Report $RT_{60}$ and state what the EDT comparison implies.",
+        "steps": [
+          "Extrapolate: $RT_{60}=2\\times T_{30}=2\\times0.90=1.80\\,\\text{s}$.",
+          "Compare early decay: $EDT=1.20\\,\\text{s}$ is shorter than $RT_{60}=1.80\\,\\text{s}$.",
+          "A shorter EDT means the early field decays faster than the late tail, so the room sounds deader up close than its headline time suggests."
+        ],
+        "result": "$RT_{60}=1.80\\,\\text{s}$ with a faster early decay ($EDT=1.20\\,\\text{s}$), indicating strong early absorption."
+      },
+      "checks": [
+        { "question": "A renovated lecture room measures T30 = 0.75 s. What is its RT60 in seconds?", "answer": 1.5, "placeholder": "Enter a number" },
+        { "question": "A QRD device that scatters reflections without removing energy is called a what?", "answer": ["diffuser", "diffusor"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: beating room modes",
+        "description": "Set two close modal frequencies beating to hear and see why clustered modes color the bass.",
+        "config": { "mode": "beat" },
+        "sliders": [
+          { "key": "frequency", "label": "First mode", "min": 20, "max": 300, "step": 1, "value": 60, "unit": "Hz" },
+          { "key": "amplitude", "label": "Second-mode depth", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

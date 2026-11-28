@@ -1,0 +1,292 @@
+{
+  "slug": "dynamic_programming",
+  "title": "Dynamic Programming & Memoization",
+  "subtitle": "Master overlapping subproblems, memoization, and tabulation by turning exponential Fibonacci recursion into linear tables, then packing knapsacks and aligning sequences with classic two-dimensional grids.",
+  "heroLead": "The Art of",
+  "overview": "Dynamic programming converts exponential recursion into fast tables by caching every distinct subproblem once. This lesson traces naive Fibonacci blowup, overlapping subproblems, memoization, tabulation, optimal substructure, one-dimensional classics, knapsack and sequence grids, and a practical checklist for recognizing DP in the wild.",
+  "sim": {
+    "type": "series",
+    "title": "Complexity Lab: Exponential Calls Versus Linear States",
+    "description": "Raise n and the growth ratio to watch naive call counts explode while the memoized state chain stays linear.",
+    "config": { "mode": "geometric" },
+    "sliders": [
+      { "key": "n", "label": "Input size (n)", "min": 5, "max": 30, "step": 1, "value": 15, "unit": "" },
+      { "key": "r", "label": "Growth ratio (r)", "min": 1, "max": 2, "step": 0.05, "value": 1.6, "unit": "" },
+      { "key": "x", "label": "First term (x)", "min": 0.5, "max": 2, "step": 0.1, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Exponential Trap: Naive Fibonacci Recursion",
+      "paragraphs": [
+        "A recursive function solves a problem by calling itself on smaller inputs, and the Fibonacci numbers are the classic first example. Define $F(0) = 0$ and $F(1) = 1$ with $F(n) = F(n-1) + F(n-2)$ for $n \\ge 2$, so the sequence begins 0, 1, 1, 2, 3, 5, 8, 13. The naive program translates this definition line for line: to compute fib(n) it calls fib(n-1) and fib(n-2) and adds the results. The code is short and obviously correct, which is exactly why the trap is so tempting.",
+        "The trouble is speed: the running time satisfies $T(n) = T(n-1) + T(n-2) + 1$, which grows like $\\phi^n$ where $\\phi \\approx 1.618$ is the golden ratio. Computing fib(30) this way makes about 2.7 million calls, and fib(50) needs over 40 billion calls, turning milliseconds into more than an hour. Each increment of $n$ multiplies the work by roughly 1.6, so the program collapses just as inputs become interesting. This <strong>exponential blowup</strong> is the problem dynamic programming was invented to cure.",
+        "Dynamic programming, named by Richard Bellman in the 1950s, trades memory for speed by solving each distinct subproblem once and reusing the answer. It works when a problem has <strong>overlapping subproblems</strong>, the same smaller instances asked for again and again, and <strong>optimal substructure</strong>, the property that optimal answers are built from optimal answers to those pieces. The two implementation styles are memoization, which adds a cache to recursion, and tabulation, which fills a table iteratively. Both drop Fibonacci from exponential time to linear time with only a small array of stored values."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fibonacci recurrence and naive cost",
+        "tex": "$$F(n) = F(n-1) + F(n-2), \\qquad F(0) = 0, \\; F(1) = 1, \\qquad T(n) = T(n-1) + T(n-2) + 1 = \\Theta(\\phi^n)$$",
+        "note": "$F(n)$ is the nth Fibonacci number, $T(n)$ the number of naive recursive calls, and $\\phi \\approx 1.618$ the golden ratio governing the exponential growth."
+      },
+      "figure": { "caption": "Exponential curve of naive Fibonacci call counts from n=5 to n=30, with 2.7 million calls marked at n=30 beside the flat linear chain of 31 memoized states." },
+      "example": {
+        "title": "Counting the cost of naive fib(30)",
+        "problem": "The naive recursion makes $C(n) = 2F(n+1) - 1$ calls to compute fib(n), since every interior node has two children. With $F(31) = 1346269$ and $F(51) = 20365011074$, estimate the running time for $n = 30$ and $n = 50$ at 10 million calls per second.",
+        "steps": [
+          "$C(30) = 2(1346269) - 1 = 2692537$ calls, about 2.7 million.",
+          "At $10^7$ calls per second, fib(30) takes $2692537 / 10^7 \\approx 0.27$ seconds.",
+          "$C(50) = 2(20365011074) - 1 = 40730022147$ calls, about 40.7 billion.",
+          "At the same speed, fib(50) takes $40730022147 / 10^7 \\approx 4073$ seconds, over 68 minutes."
+        ],
+        "result": "fib(30) takes about $0.27$ seconds but fib(50) takes over an hour, a factor of about $15000$ for 20 extra steps."
+      },
+      "checks": [
+        { "question": "Using $F(0) = 0$ and $F(1) = 1$, what is $F(10)$?", "answer": 55, "placeholder": "Enter a number" },
+        { "question": "Naive fib(50) is slow because the number of recursive what grows exponentially?", "answer": ["calls", "call"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Overlapping Subproblems: Inside the Recursion Tree",
+      "paragraphs": [
+        "Draw the recursion tree for fib(5) and the waste becomes visible: fib(4) and fib(3) split at the top, but fib(3) appears twice, fib(2) appears three times, and fib(1) appears five times across the branches. The 15 nodes of this small tree compute only 6 distinct values, $F(0)$ through $F(5)$, so most of the work is pure repetition. Each repeated node regrows its entire subtree from scratch, which is why the tree doubles in spirit with every level. The program is not solving a big problem once; it is solving small problems thousands of times.",
+        "This repetition is the signature of <strong>overlapping subproblems</strong>: the same inputs recur in many branches of the recursion tree. Contrast mergesort, the classic divide-and-conquer algorithm, whose left-half and right-half subproblems are disjoint and never repeat, so caching buys nothing. A cleaner mental picture is a dependency graph in which each distinct subproblem is one node: the graph for fib(n) is a simple chain of $n + 1$ nodes, while the naive recursion tree has exponentially many nodes because it duplicates shared descendants. Dynamic programming computes the graph, not the tree.",
+        "You can spot overlap before writing any code by asking whether the same function will be called with the same arguments through different paths. Small integer parameters, string prefixes, grid positions, and remaining capacities are all clues, because many routes lead to the same state. If the number of distinct states is small, say $n + 1$ values or an $n$-by-$W$ grid, while the number of paths is huge, the problem is begging for a cache. Naming the state precisely is half the battle: everything the future needs, and nothing it does not, becomes the cache key."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Distinct states versus tree nodes",
+        "tex": "$$\\text{distinct}(n) = n + 1, \\qquad \\text{calls}(n) = 2F(n+1) - 1$$",
+        "note": "Naive fib(n) visits $2F(n+1) - 1$ tree nodes but only $n + 1$ distinct states, so the ratio between them measures the wasted repetition."
+      },
+      "figure": { "caption": "Recursion tree for fib(5) with 15 nodes, repeated fib(3), fib(2), and fib(1) subtrees color-coded, collapsing to 6 distinct states." },
+      "example": {
+        "title": "Mapping the fib(5) tree",
+        "problem": "The naive call tree for fib(5) is small enough to map by hand. Given $F(6) = 8$, find the total node count, list how often fib(3), fib(2), and fib(1) repeat, and state the number of distinct subproblems.",
+        "steps": [
+          "Total nodes: $C(5) = 2F(6) - 1 = 2(8) - 1 = 15$.",
+          "Tracing the branches, fib(3) appears 2 times, fib(2) appears 3 times, and fib(1) appears 5 times.",
+          "These repeat counts are themselves Fibonacci numbers: each subtree rooted at fib(k) has $C(k)$ nodes.",
+          "Distinct subproblems are fib(0) through fib(5), just 6 states doing the work of 15 nodes."
+        ],
+        "result": "15 tree nodes collapse to 6 distinct states, with fib(1) repeated 5 times."
+      },
+      "checks": [
+        { "question": "How many distinct subproblems does naive fib(20) revisit (states 0 through 20)?", "answer": 21, "placeholder": "Enter a number" },
+        { "question": "Subproblems that recur across many branches of the tree are called what?", "answer": ["overlapping", "overlap"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: watching the tree explode",
+        "description": "Raise n and the growth ratio to watch exponential call growth dwarf the small chain of distinct states.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Input size (n)", "min": 5, "max": 25, "step": 1, "value": 12, "unit": "" },
+          { "key": "r", "label": "Growth ratio (r)", "min": 1, "max": 2, "step": 0.05, "value": 1.6, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Memoization: Recursion Plus a Cache",
+      "paragraphs": [
+        "Memoization keeps the natural recursive code and adds a cache, usually a dictionary or array, that stores every solved subproblem. Before computing fib(k) the function checks the cache; after computing it, the function stores the result for later callers. The first visit to each state does the real work, and every later visit is a constant-time lookup. This pattern is called <strong>top-down</strong> dynamic programming because it starts from the requested goal and works downward only into states it actually needs.",
+        "The payoff is immediate: each of the $n + 1$ states is computed once at constant cost per state, so memoized Fibonacci runs in $O(n)$ time and $O(n)$ space. In Python the whole optimization can be one line, adding @lru_cache above the recursive definition, and other languages offer the same idea through hash maps. The cache also documents the true problem size: if only 101 entries appear for fib(100), the problem was always linear hiding inside an exponential tree. Recursion depth stays $O(n)$ though, so very deep inputs can still overflow the call stack.",
+        "Memoization shines when the state space is sparse, meaning recursion reaches only a fraction of the theoretically possible states. Grid paths with blocked cells, game trees with early endings, and string problems with pruning all skip large regions that a full table would fill anyway. The cost is recursion overhead plus the cache itself, and deeply nested calls may need a higher recursion limit or an iterative rewrite. As a rule, prototype with memoization for clarity, then convert to tabulation only if profiling shows the recursion is the bottleneck."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Memoized cost rule",
+        "tex": "$$T_{memo} = O(\\text{states} \\times \\text{cost per state}) = O(n \\times 1) = O(n)$$",
+        "note": "$T_{memo}$ is memoized running time, states counts distinct subproblems, and cost per state is the non-recursive work done on first visit."
+      },
+      "figure": { "caption": "Memoized evaluation of fib(6): recursion arrows consult a 7-entry cache, with first visits computing and repeat visits hitting cached values." },
+      "example": {
+        "title": "Memoized fib(100) in 101 steps",
+        "problem": "A memoized Fibonacci computes each $F(k)$ for $k = 0$ to $100$ exactly once. Given $F(10) = 55$, $F(20) = 6765$, and $F(50) = 12586269025$, confirm the state count and state the final value $F(100) = 354224848179261915075$.",
+        "steps": [
+          "States are fib(0) through fib(100), so $100 + 1 = 101$ entries.",
+          "Each entry adds two cached numbers: $F(10) = 55$ and $F(20) = 6765$ verify the early chain.",
+          "The middle checkpoint $F(50) = 12586269025$ confirms the cache is chaining correctly.",
+          "Filling all 101 entries once yields $F(100) = 354224848179261915075$, about $3.54 \\times 10^{20}$."
+        ],
+        "result": "$F(100) = 354224848179261915075$ from just 101 cached states instead of $10^{20}$ naive calls."
+      },
+      "checks": [
+        { "question": "How many cache entries does memoized fib(50) fill (states 0 through 50)?", "answer": 51, "placeholder": "Enter a number" },
+        { "question": "Memoization adds what structure to plain recursion?", "answer": ["cache", "memo", "table"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Tabulation: Building the Table Bottom-Up",
+      "paragraphs": [
+        "Tabulation flips the direction: instead of recursing from the goal, it builds a table forward from the base cases. Allocate an array dp of length $n + 1$, set dp(0) = 0 and dp(1) = 1, then loop from 2 to $n$ computing dp(i) = dp(i-1) + dp(i-2). By the time the loop reaches $i$, both predecessors are already known, so every entry costs constant work. This <strong>bottom-up</strong> order guarantees no repeated work and no recursion depth at all.",
+        "The basic table uses $O(n)$ time and $O(n)$ space, but Fibonacci needs only the previous two entries, so two variables suffice for $O(1)$ space. This <strong>rolling array</strong> trick generalizes widely: knapsack keeps one row, grid paths keep one row, and edit distance keeps two rows. The tradeoff is readability, since dp(i-1) is clearer than prev2, and reconstructing the actual choices may need the full table anyway. Keep the full table while debugging, then compress once the recurrence is trusted.",
+        "Memoization and tabulation share the same asymptotic cost but differ in practice: top-down code is shorter and skips unreachable states, while bottom-up code avoids stack limits and runs with tighter constants. Benchmarks on Fibonacci typically show the iterative loop several times faster because it skips function calls and hash lookups. Beginners should learn both, reach for memoization when the recurrence is tricky, and switch to tabulation for production loops or strict memory limits. Either way, the table of states is the real algorithm; the direction is an implementation choice."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Bottom-up Fibonacci table",
+        "tex": "$$dp[0] = 0, \\; dp[1] = 1, \\qquad dp[i] = dp[i-1] + dp[i-2] \\;\\; (2 \\le i \\le n)$$",
+        "note": "$dp[i]$ stores $F(i)$ after the loop fills entries in increasing order, so the answer is read directly from $dp[n]$."
+      },
+      "figure": { "caption": "Bottom-up table for fib(8) filling left to right from 0, 1 to 21, with a two-cell rolling window showing O(1) space." },
+      "example": {
+        "title": "Filling the table to fib(8)",
+        "problem": "Tabulate Fibonacci up to $n = 8$ starting from $dp = [0, 1]$, applying $dp[i] = dp[i-1] + dp[i-2]$ for $i = 2$ through $8$.",
+        "steps": [
+          "$dp[2] = 1 + 0 = 1$, $dp[3] = 1 + 1 = 2$, $dp[4] = 2 + 1 = 3$.",
+          "$dp[5] = 3 + 2 = 5$, $dp[6] = 5 + 3 = 8$.",
+          "$dp[7] = 8 + 5 = 13$, $dp[8] = 13 + 8 = 21$.",
+          "Full row: $[0, 1, 1, 2, 3, 5, 8, 13, 21]$, so $F(8) = 21$."
+        ],
+        "result": "$F(8) = 21$ after 7 constant-time loop iterations."
+      },
+      "checks": [
+        { "question": "Tabulated $F(8)$ equals what?", "answer": 21, "placeholder": "Enter a number" },
+        { "question": "Bottom-up dynamic programming is also called what?", "answer": ["tabulation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: linear fill versus exponential calls",
+        "description": "Grow n to compare the straight-line table fill against the exploding naive call count.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Input size (n)", "min": 4, "max": 32, "step": 1, "value": 12, "unit": "" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Optimal Substructure and the DP Recipe",
+      "paragraphs": [
+        "Beyond caching, dynamic programming needs <strong>optimal substructure</strong>: an optimal solution must be assembled from optimal solutions of smaller instances. Climbing stairs makes this concrete: from step $n$ your last move came from $n - 1$ or $n - 2$, so ways(n) = ways(n-1) + ways(n-2), exactly the Fibonacci recurrence with new meaning. If someone handed you a better route to step $n - 1$, you could splice it into your plan and improve step $n$, which proves the pieces must themselves be optimal. This cut-and-paste argument is the standard test for the property.",
+        "Every DP solution follows a four-step recipe that turns confusion into routine. First, define the <strong>state</strong>: the smallest set of variables that captures everything future decisions need, such as current step or remaining capacity. Second, write the recurrence that expresses each state through smaller states. Third, set the base cases that stop the descent. Fourth, choose the evaluation order and read the answer from its cell. Writing these four lines before any code catches most design errors while they are still cheap.",
+        "For stairs with steps of size 1 or 2, the state is the step index, the recurrence adds the two predecessors, the bases are ways(0) = 1 and ways(1) = 1, and the answer sits at ways(n). Order matters here: climbing 1-then-2 differs from 2-then-1, which is why we add rather than choose a maximum. Small cases verify the pattern instantly: 1, 2, 3, and 5 ways for steps 1 through 4. Whenever a counting problem shows this Fibonacci shadow, suspect that two histories merge at each state."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Staircase recurrence",
+        "tex": "$$ways(0) = 1, \\; ways(1) = 1, \\qquad ways(n) = ways(n-1) + ways(n-2)$$",
+        "note": "$ways(n)$ counts ordered climbs of $n$ steps using strides of 1 or 2, with $ways(0) = 1$ counting the empty climb."
+      },
+      "figure": { "caption": "Staircase of 5 steps labeled with ways 1, 1, 2, 3, 5, 8 and jump arrows of size 1 and 2 merging at each step." },
+      "example": {
+        "title": "Climbing 5 stairs",
+        "problem": "A staircase has $n = 5$ steps and each stride climbs 1 or 2 steps. Build the ways table from the base cases up to $ways(5)$.",
+        "steps": [
+          "Bases: $ways(0) = 1$ and $ways(1) = 1$.",
+          "$ways(2) = 1 + 1 = 2$ and $ways(3) = 2 + 1 = 3$.",
+          "$ways(4) = 3 + 2 = 5$ and $ways(5) = 5 + 3 = 8$.",
+          "Row check: $[1, 1, 2, 3, 5, 8]$, matching Fibonacci shifted by one."
+        ],
+        "result": "There are $8$ ordered ways to climb 5 stairs."
+      },
+      "checks": [
+        { "question": "How many ordered ways climb 6 stairs with strides 1 or 2?", "answer": 13, "placeholder": "Enter a number" },
+        { "question": "The minimal variables capturing everything future decisions need are called the what?", "answer": ["state"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Classic 1D DP: Coin Change and House Robber",
+      "paragraphs": [
+        "One-dimensional DP answers two question types: counting ways and optimizing value. In <strong>coin change counting</strong>, dp(a) stores the number of combinations making amount $a$, and each coin $c$ runs dp(a) += dp(a - c) for all $a \\ge c$. The coin loop must sit outside the amount loop so each combination counts once; swapping them counts permutations like 1-then-2 apart from 2-then-1. With coins [1, 2, 5] and amount 5, the table finishes at 4 ways.",
+        "The <strong>house robber</strong> problem optimizes instead: given loot values per house with no two adjacent robbed, rob(i) = max(rob(i-1), rob(i-2) + nums(i)). Each house is either skipped, keeping rob(i-1), or taken, adding its value to rob(i-2). For [2, 7, 9, 3, 1] the table runs 2, 7, 11, 11, 12, so the answer is 12 from houses 1, 3, and 5. This take-or-skip skeleton reappears in stock cooldowns, delete-and-earn, and weighted interval scheduling.",
+        "Two loop patterns separate reuse from single use: unbounded problems iterate amounts forward so each coin or item can repeat, while 0/1 problems iterate backward so each item is consumed once. Initialization also matters: counting starts from dp(0) = 1 with zeros elsewhere, while minimum-coin starts from infinity except dp(0) = 0, so unreachable amounts stay infinite. Off-by-one errors on the amount bounds cause most failures, so always test amount 0, amount 1, and one amount below the smallest coin. These small checks catch swapped loops and wrong bases in seconds."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - 1D take-or-skip recurrences",
+        "tex": "$$dp[a] \\; {+}{=} \\; dp[a-c], \\qquad rob(i) = \\max(rob(i-1),\\, rob(i-2) + nums[i])$$",
+        "note": "$dp[a]$ counts combinations making amount $a$ with coin $c$, and $rob(i)$ is the best loot from houses $0$ to $i$ with no adjacent pair."
+      },
+      "figure": { "caption": "Coin-change table for amount 5 with coins 1, 2, 5 ending at 4 combinations, beside five robber houses with loot 2, 7, 9, 3, 1 and optimal pick 12." },
+      "example": {
+        "title": "Coin combinations for amount 5",
+        "problem": "Count combinations of coins [1, 2, 5] making amount 5. Start from $dp = [1, 0, 0, 0, 0, 0]$ and apply each coin in the outer loop.",
+        "steps": [
+          "Coin 1 fills every entry: $dp = [1, 1, 1, 1, 1, 1]$.",
+          "Coin 2 adds dp(a-2): $dp = [1, 1, 2, 2, 3, 3]$.",
+          "Coin 5 adds dp(0) to dp(5): $dp = [1, 1, 2, 2, 3, 4]$.",
+          "The four combos are 1+1+1+1+1, 1+1+1+2, 1+2+2, and 5."
+        ],
+        "result": "There are $4$ combinations making amount 5."
+      },
+      "checks": [
+        { "question": "How many combinations of [1, 2, 5] make amount 5?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "The robber problem forbids robbing two what houses?", "answer": ["adjacent", "neighboring"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: tuning the cost curve",
+        "description": "Adjust the curve coefficients to see how DP table size and optimal value respond to input shape.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Quadratic term (a)", "min": 0, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Linear term (b)", "min": 0, "max": 5, "step": 0.5, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Classic 2D DP: Knapsack and Sequence Alignment",
+      "paragraphs": [
+        "Two-dimensional DP crosses two prefixes, items against capacity or one string against another, into a grid table. The <strong>0/1 knapsack</strong> recurrence is dp(i, w) = max(dp(i-1, w), dp(i-1, w - wt(i)) + val(i)): either skip item $i$ or take it for its value plus the best packing of the remaining capacity. Each item is used at most once, enforced by reading from the previous row. With items of weights [2, 3, 4] and values [3, 4, 5] at capacity 5, the optimum is 7 from the first two items.",
+        "The same grid idea powers string comparison: longest common subsequence uses lcs(i, j) = lcs(i-1, j-1) + 1 on a character match and max(lcs(i-1, j), lcs(i, j-1)) otherwise. For ABCBDAB and BDCABA the table yields length 4, for instance BCBA, which diff tools and DNA aligners use to report minimal changes. <strong>Edit distance</strong> extends the grid with substitution, insertion, and deletion costs, so kitten to sitting costs 3. All three algorithms fill row by row in $O(mn)$ time with only two rows of memory.",
+        "Reading the answer is only half the job; reconstructing the choices requires walking backward from the final cell. In knapsack, if dp(i, w) differs from dp(i-1, w) then item $i$ was taken, so record it and subtract its weight before continuing upward. In LCS, a diagonal step records a matched character while horizontal and vertical steps skip letters. This backtracking needs either the full table or stored parent pointers, which is why memory-optimized code keeps the last row for the value but the full grid for the explanation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - 0/1 knapsack recurrence",
+        "tex": "$$dp[i][w] = \\max(dp[i-1][w],\\, dp[i-1][w-wt_i] + v_i)$$",
+        "note": "$dp[i][w]$ is the best value from the first $i$ items within capacity $w$, item $i$ has weight $wt_i$ and value $v_i$, and the take branch applies only when $w \\ge wt_i$."
+      },
+      "figure": { "caption": "Knapsack grid for three items at capacity 5 with the optimal path to value 7 highlighted, plus an LCS grid corner for ABC and AC." },
+      "example": {
+        "title": "Packing capacity 5 for value 7",
+        "problem": "Three items have weights $[2, 3, 4]$ and values $[3, 4, 5]$ with capacity $W = 5$. Fill the knapsack table row by row and identify the chosen items.",
+        "steps": [
+          "Row 0 is all zeros. After item 1 (w=2, v=3): row = [0, 0, 3, 3, 3, 3].",
+          "After item 2 (w=3, v=4): row = [0, 0, 3, 4, 4, 7], since dp(2,5) = max(3, dp(1,2)+4) = 7.",
+          "After item 3 (w=4, v=5): row = [0, 0, 3, 4, 5, 7], because item 3 plus anything fitting ties or loses.",
+          "Backtrack: dp(2,5) differs from dp(1,5), so take item 2, then dp(1,2) takes item 1."
+        ],
+        "result": "Maximum value is $7$ from items 1 and 2 with total weight $5$."
+      },
+      "checks": [
+        { "question": "What is the optimal knapsack value for the example above?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "An LCS backtrack records a matched character on which step?", "answer": ["diagonal"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "When DP Works, When It Fails, and How to Practice",
+      "paragraphs": [
+        "Dynamic programming applies exactly when three conditions hold: overlapping subproblems, optimal substructure, and a state space small enough to enumerate. Fibonacci has $O(n)$ states, knapsack has $O(nW)$ states, and LCS has $O(mn)$ states, all polynomial in the natural parameters. Knapsack is only <strong>pseudopolynomial</strong> because $W$ is a numeric value rather than an input length, so huge capacities still explode. The universal cost formula is states times transitions per state, which predicts every table in this lesson.",
+        "Greedy algorithms fail precisely where DP succeeds, because a locally best choice can block the global optimum. With coins [1, 3, 4] and amount 6, greedy takes 4 + 1 + 1 for 3 coins while optimal takes 3 + 3 for 2 coins. Fractional knapsack allows greedy by value density, but 0/1 knapsack does not: one heavy treasure can beat several shiny trinkets. Whenever choices interact through a shared budget, prefix, or adjacency rule, distrust the <strong>greedy</strong> shortcut and reach for a table.",
+        "A reliable practice ladder is Fibonacci, climbing stairs, house robber, coin change, longest increasing subsequence, 0/1 knapsack, LCS, edit distance, and grid paths with obstacles. Each step adds one idea: counting, take-or-skip, loop order, 2D grids, or backtracking. Debug by printing the table and checking base rows first, since wrong bases corrupt everything downstream. Time each solution against the states-times-transitions estimate; a mismatch usually means a hidden loop or a state variable that should not exist."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - DP cost estimate",
+        "tex": "$$T_{DP} = O(\\text{states} \\times \\text{transitions}), \\qquad S_{DP} = O(\\text{states})$$",
+        "note": "$T_{DP}$ is DP time, $S_{DP}$ is table memory, states counts table cells, and transitions counts the predecessor lookups per cell."
+      },
+      "figure": { "caption": "DP checklist flowchart and bar trio comparing naive 2.7M calls, memoized 31 states, and tabulated 31 cells for fib(30)." },
+      "example": {
+        "title": "Greedy takes 3 coins, DP takes 2",
+        "problem": "With coin denominations [1, 3, 4] and amount 6, compare the greedy largest-first strategy against the optimal DP answer.",
+        "steps": [
+          "Greedy takes 4, leaving 2, then 1 + 1: three coins total.",
+          "DP table for min coins: dp = [0, 1, 2, 1, 1, 2, 2] after filling.",
+          "Check: dp(6) = 1 + min(dp(5), dp(3), dp(2)) = 1 + min(2, 1, 2) = 2.",
+          "Backtrack gives 3 + 3, proving greedy used one coin too many."
+        ],
+        "result": "Greedy uses $3$ coins but the optimum is $2$ coins (3 + 3)."
+      },
+      "checks": [
+        { "question": "What is the optimal coin count for amount 6 with coins [1, 3, 4]?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "The locally-best strategy that fails here is called what?", "answer": ["greedy"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: states times transitions",
+        "description": "Scale n to confirm DP work grows with the table while naive search explodes past it.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "Input size (n)", "min": 4, "max": 32, "step": 1, "value": 12, "unit": "" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "slug": "evolution_evidence",
+  "title": "Evolution & Natural Selection",
+  "subtitle": "Trace evolution from mutation to speciation through fossils, genomes, and live field experiments, and learn to read the tree of life like a biologist.",
+  "heroLead": "The Story of",
+  "overview": "This lesson follows evolution from raw variation and fitness mathematics through Galapagos fieldwork, the fossil record, molecular clocks, speciation, and phylogenies to human origins. Worked examples with real data, interactive simulators, and forty quiz questions build fluency in reading evidence for common descent.",
+  "sim": {
+    "type": "bio",
+    "title": "Selection Lab: a beneficial variant spreads",
+    "description": "Raise the selective advantage and watch a rare beneficial variant sweep through the population toward fixation.",
+    "config": { "mode": "logistic" },
+    "sliders": [
+      { "key": "growthRate", "label": "Selective advantage (s)", "min": 0, "max": 1, "step": 0.05, "value": 0.2, "unit": "per gen" },
+      { "key": "capacity", "label": "Carrying capacity (K)", "min": 100, "max": 5000, "step": 100, "value": 1000, "unit": "individuals" },
+      { "key": "initial", "label": "Initial variant count", "min": 1, "max": 500, "step": 1, "value": 10, "unit": "individuals" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Variation and Heritability: The Raw Material",
+      "paragraphs": [
+        "Every wild population varies, and that variation is the fuel of evolution. Charles Darwin argued in 1859 in On the Origin of Species that individuals with helpful variants leave more offspring, so populations change over generations. Modern measurements confirm the raw material is abundant: beak depth in Galapagos ground finches spans roughly 6 to 14 mm, and any two humans differ at about 3 million DNA sites. Without such differences, selection would have nothing to favor.",
+        "Only the heritable fraction of variation responds to selection, and geneticists quantify it with <strong>heritability</strong>, written $h^2 = V_A/V_P$, the ratio of additive genetic variance to total phenotypic variance. The <strong>breeder's equation</strong> $R = h^2S$ then predicts the response $R$ from the selection differential $S$, the gap between breeding individuals and the population mean. A heritability near 1 means offspring closely resemble their parents, while a value near 0 means the trait is set mostly by environment.",
+        "New variation ultimately comes from <strong>mutation</strong>, joined each generation by recombination and gene flow. Each human newborn carries roughly 60 to 70 new single-base mutations, given a rate near $10^{-8}$ per base per generation across 3 billion bases. Recombination shuffles these variants into fresh combinations during meiosis, and migrants carry alleles between populations. Selection, drift, and mating patterns then sort this standing variation, but only mutation invents genuinely new alleles."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - the breeder's equation",
+        "tex": "$$R = h^2 S$$",
+        "note": "$R$ is the response to selection (change in the trait mean in one generation), $h^2$ is the narrow-sense heritability, and $S$ is the selection differential (mean of breeders minus population mean)."
+      },
+      "figure": { "caption": "Two overlapping bell curves show the finch beak-depth distribution shifting right: the population mean at 9.4 mm, the drought survivors at 10.6 mm, and the offspring mean at 10.1 mm, with the selection differential S and response R marked." },
+      "example": {
+        "title": "Beak depth responds to selection",
+        "problem": "During a drought on Daphne Major, ground finches with deeper beaks survived better. The population mean beak depth was $9.4\\,\\text{mm}$, the survivors averaged $10.6\\,\\text{mm}$, and heritability was estimated at $h^2 = 0.6$. Predict the mean beak depth of the next generation.",
+        "steps": [
+          "Selection differential: $S = 10.6 - 9.4 = 1.2\\,\\text{mm}$.",
+          "Response: $R = h^2 S = 0.6 \\times 1.2 = 0.72\\,\\text{mm}$.",
+          "Next-generation mean: $9.4 + 0.72 = 10.12\\,\\text{mm}$.",
+          "The Grants measured a shift of about $0.7\\,\\text{mm}$ in a single generation, matching the prediction."
+        ],
+        "result": "About $10.1\\,\\text{mm}$, a response of $R = 0.72\\,\\text{mm}$ in one generation."
+      },
+      "checks": [
+        { "question": "A trait has heritability $h^2 = 0.5$ and the selection differential is $S = 2.0\\,\\text{cm}$. What is the predicted response $R$ in cm?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "What is the ultimate source of all new genetic variation?", "answer": ["mutation", "mutations"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Fitness and Natural Selection",
+      "paragraphs": [
+        "Evolutionary <strong>fitness</strong> means expected reproductive success, not strength or speed. A genotype's absolute fitness $W$ counts its average offspring, while its relative fitness $w$ divides that count by the best genotype's, so the fittest type has $w = 1$. The <strong>selection coefficient</strong> $s = 1 - w$ measures how strongly selection disfavors a genotype. A lethal recessive has $s = 1$, while a variant that cuts offspring by 2 percent has $s = 0.02$.",
+        "Selection comes in three modes that reshape trait distributions differently. <strong>Directional selection</strong> shifts the mean, as when drought favors deeper finch beaks year after year. <strong>Stabilizing selection</strong> trims both extremes, keeping human birth weight near 3.5 kg, where historical survival peaks. <strong>Disruptive selection</strong> favors both extremes, as in African seedcracker finches, where medium bills crack neither large nor small seeds well.",
+        "Allele frequencies change fastest when variation is common and selection is strong. For one locus with alleles $A$ and $a$ at frequencies $p$ and $q$, the frequency after one generation is $p' = pw_A/\\bar{w}$, where $w_A$ is the marginal fitness of $A$ and $\\bar{w}$ the population mean fitness. Industrial melanism in peppered moths showed this math in the field: dark morphs rose from under 2 percent near Manchester around 1848 to about 90 percent by 1900 as soot darkened tree bark."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - allele-frequency change under selection",
+        "tex": "$$p' = \\frac{pw_A}{\\bar{w}},\\qquad \\bar{w} = p^2w_{AA} + 2pqw_{Aa} + q^2w_{aa}$$",
+        "note": "$p'$ is the frequency of allele $A$ next generation, $w_A$ its marginal fitness, and $\\bar{w}$ the mean fitness of the population; genotypes with above-average fitness increase in frequency."
+      },
+      "figure": { "caption": "Three trait distributions show directional selection shifting the mean right, stabilizing selection narrowing the curve around 3.5 kg birth weight, and disruptive selection splitting one peak into two." },
+      "example": {
+        "title": "Melanic moths rise in one generation",
+        "problem": "Suppose dark-allele carriers in peppered moths have relative fitness $w_A = 1.0$ while the population mean fitness is $\\bar{w} = 0.85$ when the dark allele frequency is $p = 0.10$. Compute the frequency next generation and the change $\\Delta p$.",
+        "steps": [
+          "Apply the update rule: $p' = pw_A/\\bar{w} = 0.10 \\times 1.0 / 0.85$.",
+          "Divide: $p' = 0.10/0.85 = 0.1176$.",
+          "Change: $\\Delta p = 0.1176 - 0.10 = 0.0176$, a rise of about 18 percent in one generation.",
+          "Repeated over decades, this compounding explains the climb from 2 percent to 90 percent by 1900."
+        ],
+        "result": "$p' \\approx 0.118$, so $\\Delta p \\approx 0.018$ in a single generation."
+      },
+      "checks": [
+        { "question": "Genotype AA leaves 8 offspring on average and aa leaves 6. Taking AA as the reference with $w = 1$, what is the relative fitness of aa?", "answer": 0.75, "placeholder": "Enter a number" },
+        { "question": "Which mode of selection keeps a trait near its current mean by trimming both extremes?", "answer": ["stabilizing", "stabilizing selection"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: sampling alleles like drift does",
+        "description": "Change the sample size and allele frequency to see how chance sampling moves small populations more than large ones.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Offspring sampled (n)", "min": 2, "max": 200, "step": 1, "value": 50, "unit": "samples" },
+          { "key": "p", "label": "Allele frequency (p)", "min": 0, "max": 1, "step": 0.01, "value": 0.5, "unit": "fraction" }
+        ]
+      }
+    },
+    {
+      "title": "Adaptation in Action: Field and Lab Evidence",
+      "paragraphs": [
+        "The Grants measured evolution happening in real time on Daphne Major in the Galapagos. After the severe drought of 1977 killed about 85 percent of medium ground finches, the survivors averaged deeper, stronger beaks that could crack large hard Tribulus seeds. Their offspring inherited those beaks, shifting the population mean by roughly 0.7 mm in a single generation. Decades of banded pedigrees since have tied beak shape to specific genomic regions under selection.",
+        "Microbes replay the same story thousands of times faster. In Richard Lenski's long-term evolution experiment, begun in 1988, twelve E. coli lines have passed 75,000 generations in identical flasks, gaining fitness by roughly 70 percent through documented mutations. In 2008 one line evolved the ability to eat citrate, a new trait built from earlier potentiating mutations. Hospitals see the darker side: methicillin-resistant Staphylococcus aureus rose from rare in 1960 to a global killer as antibiotics selected resistant variants.",
+        "Adaptation is powerful but never perfect, because trade-offs and constraints bind every lineage. A thicker shell resists crabs but slows growth, warning coloration deters predators but advertises to parasites, and the vertebrate eye keeps a blind spot where nerves exit through the retina. Genetic correlations drag neutral traits along with selected ones, and past choices limit future ones: pandas chew bamboo with a wrist-bone thumb because true opposable thumbs never evolved in bears."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - logistic sweep of a beneficial allele",
+        "tex": "$$p(t) = \\frac{1}{1 + ((1-p_0)/p_0)e^{-st}}$$",
+        "note": "$p(t)$ is the allele frequency after $t$ generations, $p_0$ its starting frequency, and $s$ the selection coefficient, assumed constant during directional selection on a beneficial allele."
+      },
+      "figure": { "caption": "A logistic sweep curve plots beneficial-allele frequency against generations for s = 0.1, rising from 0.01 past 0.60 at generation 50 toward fixation, with the Grants drought response and the Lenski citrate innovation marked." },
+      "example": {
+        "title": "Fifty generations of steady selection",
+        "problem": "A new beneficial mutation starts at frequency $p_0 = 0.01$ with a steady advantage of $s = 0.1$ per generation. Use the logistic sweep formula to estimate its frequency after $t = 50$ generations.",
+        "steps": [
+          "Initial odds ratio: $(1 - p_0)/p_0 = 0.99/0.01 = 99$.",
+          "Exponential term: $e^{-st} = e^{-0.1 \\times 50} = e^{-5} = 0.00674$.",
+          "Denominator: $1 + 99 \\times 0.00674 = 1 + 0.667 = 1.667$.",
+          "Frequency: $p(50) = 1/1.667 = 0.60$, so the rare allele now holds the majority."
+        ],
+        "result": "$p(50) \\approx 0.60$: selection lifts the allele from 1 percent to 60 percent in 50 generations."
+      },
+      "checks": [
+        { "question": "A bacterial culture doubles every 20 minutes. How many generations occur in 10 hours?", "answer": 30, "placeholder": "Enter a number" },
+        { "question": "What carbon source did one Lenski E. coli line evolve to use in 2008?", "answer": ["citrate"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Fossils and Deep Time",
+      "paragraphs": [
+        "Fossils order the history of life in rock, and the order matches evolution's predictions. Trilobites appear in Cambrian seas about 520 million years ago, dinosaurs dominate Mesozoic strata from 240 to 66 million years ago, and large mammals radiate only after that. No Precambrian rabbit or Cretaceous human has ever been found, though biologist J. B. S. Haldane joked that one would sink the theory. The sequence in the rocks is the same on every continent.",
+        "<strong>Radiometric dating</strong> turns that relative order into absolute dates. Unstable parent atoms decay exponentially, $N = N_0e^{-\\lambda t}$, with a fixed half-life $t_{1/2} = \\ln 2/\\lambda$ that no chemical environment changes. Potassium-40, with a half-life of 1.25 billion years, dates volcanic ash bracketing East African hominin fossils, while uranium-lead dating reaches back to Earth's formation 4.54 billion years ago. Independent isotope systems on the same rock agree, cross-checking the clocks.",
+        "Transitional fossils document the steps between major groups. <strong>Tiktaalik roseae</strong>, described in 2006 from 375-million-year-old rock on Ellesmere Island, mixes fish scales and fin rays with a flat crocodile-like skull and a wrist that could prop the animal up. Whales trace from land-dwelling Pakicetus through semi-aquatic Ambulocetus to fully marine Basilosaurus over about 15 million years. Feathered dinosaurs such as Anchiornis, dated to 160 million years ago, blur the line between dinosaurs and birds."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - radiometric age from parent atoms left",
+        "tex": "$$t = \\frac{\\ln(N_0/N)}{\\lambda} = \\frac{t_{1/2}\\ln(N_0/N)}{\\ln 2}$$",
+        "note": "$t$ is the sample age, $N_0/N$ the ratio of initial to surviving parent atoms, $\\lambda$ the decay constant, and $t_{1/2}$ the half-life of the isotope system."
+      },
+      "figure": { "caption": "A stratigraphic column pairs rock layers with time: Cambrian trilobites at 520 Mya, Tiktaalik at 375 Mya, dinosaurs from 240 to 66 Mya, and mammals after, beside a potassium-argon decay curve." },
+      "example": {
+        "title": "Dating a prehistoric hearth",
+        "problem": "Charcoal from a prehistoric hearth shows carbon-14 activity equal to one quarter of fresh wood. Carbon-14 has a half-life of $5{,}730\\,\\text{yr}$. Estimate the age of the hearth.",
+        "steps": [
+          "Parent ratio: $N_0/N = 1/(1/4) = 4$.",
+          "Logarithms: $\\ln 4 = 1.386$ and $\\ln 2 = 0.6931$, so $\\ln(N_0/N)/\\ln 2 = 2.0$ half-lives.",
+          "Multiply: $t = 2.0 \\times 5{,}730 = 11{,}460\\,\\text{yr}$.",
+          "Two half-lives leave exactly one quarter of the parent, confirming the arithmetic."
+        ],
+        "result": "About $11{,}500$ years old, or two carbon-14 half-lives."
+      },
+      "checks": [
+        { "question": "A mineral retains one eighth of its potassium-40 parent atoms. With a half-life of $1.25\\,\\text{Ga}$, how old is it in Ga?", "answer": 3.75, "placeholder": "Enter a number" },
+        { "question": "What 375-million-year-old fossil fishapod links fishes to tetrapods?", "answer": ["tiktaalik", "tiktaalik roseae"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "timeline",
+        "title": "Mini Experiment: a century and a half of discoveries",
+        "description": "Scrub through 160 years of fossil and genome milestones that confirmed common descent.",
+        "config": { "mode": "scrub", "events": [
+          { "y": 1859, "label": "Origin of Species" },
+          { "y": 1861, "label": "Archaeopteryx" },
+          { "y": 1924, "label": "Taung child" },
+          { "y": 1974, "label": "Lucy (A. afarensis)" },
+          { "y": 2004, "label": "Tiktaalik found" },
+          { "y": 2010, "label": "Neanderthal genome" }
+        ] },
+        "sliders": [
+          { "key": "year", "label": "Focus year", "min": 1850, "max": 2020, "step": 1, "value": 1930, "unit": "yr" },
+          { "key": "span", "label": "Window span", "min": 10, "max": 170, "step": 5, "value": 170, "unit": "yr" }
+        ]
+      }
+    },
+    {
+      "title": "Molecular Evidence: DNA and Proteins",
+      "paragraphs": [
+        "DNA carries the shared signature of common ancestry in every cell. All known life uses the same genetic code, the same four bases, and the same twenty amino acids, a unity no designer would be forced to repeat. Protein sequences diverge with relatedness: human and chimpanzee cytochrome c are identical, humans and rhesus monkeys differ by 1 of 104 amino acids, and humans and yeast differ by 45. The pattern of differences nests exactly as descent predicts.",
+        "Because neutral mutations accumulate at a roughly steady rate, DNA works as a <strong>molecular clock</strong>. If mutations strike each site at rate $\\mu$ per year in two diverging lineages, their sequences differ by $D = 2\\mu t$ after $t$ years. Human and chimpanzee genomes differ at about 1.2 percent of aligned bases, and with $\\mu \\approx 10^{-9}$ the clock gives roughly 6 million years, matching fossil estimates of the split. Calibrated against dated fossils, the clock dates splits that left no bones.",
+        "Genomes also preserve shared mistakes that only common descent explains. Humans carry thousands of endogenous retrovirus insertions at the same chromosomal addresses as chimpanzees, each one a scar from an ancient infection inherited by both. Our broken GULO pseudogene, which leaves us unable to make vitamin C, carries the same disabling mutation found in other primates. Human chromosome 2 even shows fused telomeres and two centromeres, exactly as expected from the fusion of two ape chromosomes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - the molecular clock",
+        "tex": "$$D = 2\\mu t$$",
+        "note": "$D$ is the fraction of sites that differ between two lineages, $\\mu$ the neutral mutation rate per site per year, and $t$ the years since their last common ancestor; both lineages accumulate mutations, hence the factor of 2."
+      },
+      "figure": { "caption": "A molecular-clock line plots sequence divergence against split time through the human-chimpanzee point at 6 Myr and 1.2 percent, beside bars showing cytochrome c differences of 0, 1, and 45 amino acids." },
+      "example": {
+        "title": "Dating a rodent split with DNA",
+        "problem": "Two rodent species differ at 4 percent of neutral sites ($D = 0.04$), and the neutral mutation rate is $\\mu = 2\\times10^{-9}$ per site per year. Estimate when they last shared a common ancestor.",
+        "steps": [
+          "Rearrange the clock: $t = D/(2\\mu)$.",
+          "Substitute: $t = 0.04/(2 \\times 2\\times10^{-9}) = 0.04/(4\\times10^{-9})$.",
+          "Divide: $t = 1.0\\times10^{7}\\,\\text{yr}$, or 10 million years."
+        ],
+        "result": "The rodents split about $10$ million years ago."
+      },
+      "checks": [
+        { "question": "Two lineages differ at $D = 0.012$ of sites with $\\mu = 10^{-9}$ per site per year. Estimate the split time in millions of years.", "answer": 6, "placeholder": "Enter a number" },
+        { "question": "What broken gene, shared with other primates, leaves humans unable to synthesize vitamin C?", "answer": ["gulo"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Speciation: How One Species Becomes Two",
+      "paragraphs": [
+        "Ernst Mayr's <strong>biological species concept</strong>, published in 1942, defines species as groups of interbreeding populations reproductively isolated from others. <strong>Prezygotic barriers</strong> such as mismatched mating calls, different flowering times, or incompatible genitalia prevent mating, while <strong>postzygotic barriers</strong> such as sterile hybrids punish it: horse-donkey crosses produce mules with 63 chromosomes that cannot divide evenly in meiosis. Isolation is what lets two gene pools follow separate fates.",
+        "Geography starts most speciation. In <strong>allopatric speciation</strong> a barrier such as a river, glacier, or the rising Isthmus of Panama three million years ago splits one population into two that diverge in isolation: snapping shrimp on opposite sides of Panama are now distinct species that snap at different pitches. Sympatric speciation without barriers is rarer but real, as in apple maggot flies that split onto hawthorn versus apple hosts. Plants shortcut the process through polyploidy, doubling whole genomes in one generation.",
+        "Geneticists track the progress of splitting with the <strong>fixation index</strong> $F_{ST} = (H_T - H_S)/H_T$, which compares heterozygosity in the total population $H_T$ with the average within subpopulations $H_S$. Values near 0 mean free gene flow, while values above about 0.25 mark strong differentiation. Ring species such as Ensatina salamanders around California's Central Valley show every stage at once: neighbors interbreed along the ring, but the terminal forms meet as separate species. Hybrid zones, where genomes mix at a contact line, mark splits still in progress."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - the fixation index of differentiation",
+        "tex": "$$F_{ST} = \\frac{H_T - H_S}{H_T}$$",
+        "note": "$F_{ST}$ runs from 0 (no differentiation, free gene flow) to 1 (complete fixation of different alleles); $H_T$ is total heterozygosity and $H_S$ the average within subpopulations."
+      },
+      "figure": { "caption": "One fish population splits around a new river barrier into two isolated groups whose FST climbs from 0 to 0.20 over generations, ending as separate species that no longer interbreed." },
+      "example": {
+        "title": "Measuring divergence in trout",
+        "problem": "Two trout populations have expected heterozygosities $H_1 = 0.36$ and $H_2 = 0.44$, while the pooled total is $H_T = 0.50$. Compute $F_{ST}$ and interpret it.",
+        "steps": [
+          "Average within-population heterozygosity: $H_S = (0.36 + 0.44)/2 = 0.40$.",
+          "Fixation index: $F_{ST} = (0.50 - 0.40)/0.50 = 0.10/0.50 = 0.20$.",
+          "A value of 0.20 signals moderate differentiation: gene flow is restricted but the split is not complete."
+        ],
+        "result": "$F_{ST} = 0.20$, showing moderate genetic differentiation between the trout populations."
+      },
+      "checks": [
+        { "question": "If $H_T = 0.60$ and $H_S = 0.45$, what is $F_{ST}$?", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "What term describes speciation driven by a geographic barrier?", "answer": ["allopatric", "allopatric speciation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: predators reshape prey numbers",
+        "description": "Tune prey growth against predation pressure to see when a population thrives, cycles, or collapses.",
+        "config": { "mode": "predator" },
+        "sliders": [
+          { "key": "growthRate", "label": "Prey growth rate", "min": 0.1, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "per gen" },
+          { "key": "predation", "label": "Predation pressure", "min": 0, "max": 0.1, "step": 0.005, "value": 0.02, "unit": "per gen" }
+        ]
+      }
+    },
+    {
+      "title": "Reading Phylogenies",
+      "paragraphs": [
+        "A <strong>phylogeny</strong> is a genealogy of lineages: tips are living or extinct taxa, nodes are their last common ancestors, and branches record descent. The only groups that count in cladistics are <strong>clades</strong>, an ancestor plus all its descendants, diagnosed by shared derived traits called synapomorphies. Reading across the tips means nothing, because rotating any node leaves the tree unchanged: humans are not more evolved than the coelacanth beside them, only differently diverged from their shared ancestor.",
+        "Trees are inferred, not observed, and every method weighs evidence differently. <strong>Maximum parsimony</strong> prefers the tree needing the fewest evolutionary changes, while maximum likelihood asks which tree makes the observed sequences most probable under a mutation model. Outgroups root the tree, and bootstrap percentages report how often each branch survives resampling: values above 95 signal strong support. DNA has repeatedly overturned anatomy, nesting whales with hippos in the clade Whippomorpha and falcons with parrots rather than hawks.",
+        "Similar traits mislead when they evolve twice. Bat wings and insect wings are <strong>analogous</strong>, built independently for flight, while bat wings and whale flippers are <strong>homologous</strong>, the same forelimb remodeled by descent. Vestiges reveal history too: whales keep a reduced pelvis, flightless beetles carry fused wing cases, and humans retain a tailbone, goose-bump muscles, and wisdom teeth our shrinking jaws can barely hold. Only homology, Owen's 1843 concept of the same organ under every variety of form, traces true ancestry."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Jukes-Cantor corrected distance",
+        "tex": "$$d = -\\frac{3}{4}\\ln\\left(1 - \\frac{4}{3}p\\right)$$",
+        "note": "$p$ is the observed fraction of sites that differ and $d$ the estimated true substitutions per site, corrected for multiple hits at the same site under equal base frequencies."
+      },
+      "figure": { "caption": "A rooted cladogram places shark as outgroup to lizard, whale, and hippo, with whales and hippos joined as sister taxa in Whippomorpha and synapomorphy marks for limbs and milk." },
+      "example": {
+        "title": "Correcting a bird genetic distance",
+        "problem": "Two bird species differ at 10 percent of sites in a mitochondrial gene ($p = 0.10$). Apply the Jukes-Cantor correction to estimate the true number of substitutions per site.",
+        "steps": [
+          "Scale the observed difference: $(4/3)p = 1.3333 \\times 0.10 = 0.1333$.",
+          "Subtract from one: $1 - 0.1333 = 0.8667$.",
+          "Take the logarithm: $\\ln(0.8667) = -0.1431$.",
+          "Correct: $d = -0.75 \\times (-0.1431) = 0.1073$, about 7 percent above the raw $p$."
+        ],
+        "result": "$d \\approx 0.107$ substitutions per site, correcting for hidden multiple hits."
+      },
+      "checks": [
+        { "question": "How many distinct unrooted trees relate 5 taxa? (Use $(2n-5)!! = 5 \\times 3 \\times 1$.)", "answer": 15, "placeholder": "Enter a number" },
+        { "question": "What term describes a shared derived trait that diagnoses a clade?", "answer": ["synapomorphy", "synapomorphies"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Human Evolution and the Ongoing Synthesis",
+      "paragraphs": [
+        "Humans are African apes with a documented fossil trail. Sahelanthropus walked upright about 7 million years ago, Australopithecus afarensis left the 3.2-million-year-old Lucy skeleton and the Laetoli footprints, and Homo erectus spread from Africa to Java by 1.8 million years ago. Anatomically modern Homo sapiens appears about 300,000 years ago at Jebel Irhoud, Morocco, and the Neanderthal genome project showed non-Africans carry 1 to 2 percent Neanderthal DNA from matings about 50,000 years ago.",
+        "Selection did not stop at the cave mouth. Lactase persistence, the ability to digest milk as an adult, rose to over 90 percent in some herding populations within about 7,500 years, one of the strongest selective sweeps known. Tibetans adapted to altitude with an EPAS1 variant inherited from Denisovans, and the sickle-cell allele persists because heterozygotes resist malaria: with fitness costs $s$ against one homozygote and $t$ against the other, <strong>balancing selection</strong> holds the equilibrium $\\hat{p} = t/(s+t)$. Evolution tracks environments that farming and cities keep changing.",
+        "Evolution remains both fact and fruitful theory. That populations change over time is directly observed, from Darwin's finches to drug-resistant tuberculosis, while natural selection plus genetics explains how. The modern synthesis of the 1930s and 1940s, forged by Fisher, Haldane, Dobzhansky, and Mayr, fused Mendel's genes with Darwin's mechanism, and genomics now extends it to regulatory networks and epigenetics. Nothing in biology makes sense except in the light of evolution, as Dobzhansky wrote in 1973."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - balancing-selection equilibrium",
+        "tex": "$$\\hat{p} = \\frac{t}{s+t}$$",
+        "note": "$\\hat{p}$ is the equilibrium frequency of allele A1 under heterozygote advantage, where $s$ is the fitness cost to the A1A1 homozygote and $t$ the cost to A2A2, both measured against the heterozygote."
+      },
+      "figure": { "caption": "A hominin timeline runs from Sahelanthropus at 7 Mya through Lucy at 3.2 Mya and Homo erectus at 1.8 Mya to modern humans at 0.3 Mya, with a 1 to 2 percent Neanderthal admixture band and a balancing-selection equilibrium curve." },
+      "example": {
+        "title": "Why the sickle-cell allele persists",
+        "problem": "In a malarial region the normal homozygote pays fitness cost $t = 0.15$ from malaria while the sickle-cell homozygote pays $s = 0.85$ from anemia, both measured against the resistant heterozygote. Predict the equilibrium sickle-cell allele frequency.",
+        "steps": [
+          "Identify the costs: $s = 0.85$ against the sickle homozygote, $t = 0.15$ against the normal homozygote.",
+          "Apply the equilibrium: $\\hat{p} = t/(s+t) = 0.15/(0.85 + 0.15)$.",
+          "Divide: $\\hat{p} = 0.15/1.00 = 0.15$, matching the 10 to 20 percent frequencies seen in parts of Africa."
+        ],
+        "result": "$\\hat{p} = 0.15$: balancing selection holds the sickle-cell allele near 15 percent."
+      },
+      "checks": [
+        { "question": "Under heterozygote advantage with $s = 0.8$ and $t = 0.2$, what is the equilibrium frequency $\\hat{p}$?", "answer": 0.2, "placeholder": "Enter a number" },
+        { "question": "What form of selection maintains both alleles in a population, as with sickle-cell?", "answer": ["balancing", "balancing selection"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: divergence grows with time",
+        "description": "Tune the clock rate to see how sequence divergence accumulates between splitting lineages.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Initial divergence (a)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "scale" },
+          { "key": "b", "label": "Clock rate (b)", "min": 0.05, "max": 2, "step": 0.05, "value": 0.5, "unit": "rate" }
+        ]
+      }
+    }
+  ]
+}

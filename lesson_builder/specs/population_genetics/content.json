@@ -1,0 +1,289 @@
+{
+  "slug": "population_genetics",
+  "title": "Population Genetics and Hardy-Weinberg",
+  "subtitle": "Track allele frequencies from Hardy-Weinberg equilibrium through selection, drift, gene flow, and inbreeding, and learn to date splits with the molecular clock.",
+  "heroLead": "The Genetics of",
+  "overview": "Allele frequencies are the ledger of evolution. This lesson teaches you to count them, test Hardy-Weinberg equilibrium, predict the effects of selection and drift, model migration and inbreeding, and read molecular clocks, with interactive simulators and fully worked numerical examples throughout.",
+  "sim": {
+    "type": "probability",
+    "title": "Allele Sampling Lab: Frequencies From Finite Samples",
+    "description": "Set the true allele frequency and sample size, then watch sampled genotype counts wobble around the Hardy-Weinberg expectations.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "n", "label": "Sampled individuals", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "" },
+      { "key": "p", "label": "True allele frequency", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.5, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Alleles, Genotypes, and the Gene Pool",
+      "paragraphs": [
+        "A population holds its genetic variation in a shared reservoir called the <strong>gene pool</strong>, the set of all gene copies carried by every member. For a gene with two alleles $A$ and $a$, the <strong>allele frequency</strong> $p$ is the fraction of copies that are $A$, and $q = 1 - p$ is the fraction that are $a$. These two numbers summarize the population state at that locus the way a census summarizes a city.",
+        "Genotype frequencies describe how those alleles are packaged into diploid individuals: $P$, $H$, and $Q$ for $AA$, $Aa$, and $aa$. Counting alleles is straightforward because each homozygote contributes two identical copies while each heterozygote contributes one of each. Dividing the count of $A$ copies by the total number of gene copies gives $p$ directly, with no model or assumption required. This counting identity is the foundation on which every later equation in this lesson is built.",
+        "Allele frequencies vary dramatically between populations and through time, and measuring them is the core observational skill of population genetics. A survey might find the sickle-cell allele at $q = 0.12$ in one region and nearly absent in another, or track $p$ shifting across decades of selection. Because frequencies are estimated from finite samples, they always carry sampling uncertainty that shrinks as more individuals are genotyped. The simulator above lets you draw samples from a virtual population and watch that uncertainty shrink."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Counting alleles in a diploid sample",
+        "tex": "$$p = \\frac{2N_{AA} + N_{Aa}}{2N}, \\qquad q = 1 - p$$",
+        "note": "$N_{AA}$ and $N_{Aa}$ are the numbers of $AA$ and $Aa$ individuals, $N$ is the total number of individuals sampled, and $p$ and $q$ are the frequencies of alleles $A$ and $a$."
+      },
+      "figure": { "caption": "Bar chart of 200 snapdragons (98 red, 84 pink, 18 white) showing how genotype counts convert to the allele frequency p = 0.70." },
+      "example": {
+        "title": "Counting alleles in a wildflower patch",
+        "problem": "A botanist genotypes 200 snapdragon plants: 98 $C^RC^R$ (red), 84 $C^RC^W$ (pink), and 18 $C^WC^W$ (white). Compute the frequency $p$ of the $C^R$ allele.",
+        "steps": [
+          "Each diploid plant carries 2 gene copies, so the sample holds $2N = 400$ copies in total.",
+          "Count $C^R$ copies: homozygotes contribute two each and heterozygotes one each, giving $2(98) + 84 = 280$.",
+          "Divide by the total: $p = 280/400 = 0.70$, and therefore $q = 1 - 0.70 = 0.30$."
+        ],
+        "result": "$p = 0.70$ for $C^R$ and $q = 0.30$ for $C^W$."
+      },
+      "checks": [
+        { "question": "In a sample of 100 lizards there are 50 AA, 30 Aa, and 20 aa. What is the frequency p of allele A?", "answer": 0.65, "placeholder": "Enter a number" },
+        { "question": "What term names the complete set of gene copies carried by all members of a population?", "answer": ["gene pool", "genepool"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Hardy-Weinberg Equilibrium",
+      "paragraphs": [
+        "In 1908 Godfrey Hardy and Wilhelm Weinberg showed that allele frequencies do not change on their own from one generation to the next. If mating is random and no force such as selection, mutation, migration, or drift acts, then the allele frequencies $p$ and $q$ in the gametes combine at random to make zygotes. The genotype frequencies therefore settle to $p^2$, $2pq$, and $q^2$ in a single generation and stay there indefinitely. This constancy is the <strong>Hardy-Weinberg principle</strong>, the null model of population genetics.",
+        "The logic is a Punnett square writ large across the whole population. Sperm carry $A$ with probability $p$ and $a$ with probability $q$, eggs do the same, and random union multiplies the probabilities: $AA$ arises with probability $p \\times p$, $aa$ with $q \\times q$, and $Aa$ through either of two reciprocal pairings, giving $2pq$. Because the three genotype frequencies sum to $(p + q)^2 = 1$, the whole population is described by the single number $p$. Any departure from these proportions signals that an assumption has been violated.",
+        "Hardy-Weinberg equilibrium is most useful as a baseline for detecting evolution rather than as a description of nature. When observed genotype counts match $p^2$, $2pq$, and $q^2$, the locus is consistent with no evolution; when they differ, the pattern of the difference points toward inbreeding, selection, or population structure. Medical geneticists also use the rule in reverse, estimating hidden carrier frequencies from the known incidence of recessive diseases. The mini-simulator below draws finite samples so you can see random wobble around the exact equilibrium values."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Hardy-Weinberg genotype frequencies",
+        "tex": "$$p + q = 1, \\qquad P = p^2,\\; H = 2pq,\\; Q = q^2$$",
+        "note": "$p$ and $q$ are the frequencies of alleles $A$ and $a$, while $P$, $H$, and $Q$ are the equilibrium frequencies of $AA$, $Aa$, and $aa$ under random mating with no selection, mutation, migration, or drift."
+      },
+      "figure": { "caption": "Population-scale Punnett square: sperm and eggs carrying A (p) and a (q) unite at random to give AA = p^2, Aa = 2pq, and aa = q^2." },
+      "example": {
+        "title": "Carriers of cystic fibrosis",
+        "problem": "Cystic fibrosis affects about 1 in 2500 newborns in some European-ancestry populations and is caused by a recessive allele. Estimate the carrier (heterozygote) frequency under Hardy-Weinberg equilibrium.",
+        "steps": [
+          "Affected newborns are $aa$ homozygotes, so $q^2 = 1/2500 = 0.0004$.",
+          "Take the square root: $q = \\sqrt{0.0004} = 0.02$, hence $p = 1 - 0.02 = 0.98$.",
+          "Carrier frequency is $H = 2pq = 2(0.98)(0.02) = 0.0392$.",
+          "About 3.9 percent of the population, roughly 1 person in 25, carries one copy."
+        ],
+        "result": "$q = 0.02$ and carriers $2pq \\approx 0.039$, about 1 in 25."
+      },
+      "checks": [
+        { "question": "If q = 0.30, what is the Hardy-Weinberg heterozygote frequency 2pq?", "answer": 0.42, "placeholder": "Enter a number" },
+        { "question": "What mating pattern does Hardy-Weinberg equilibrium assume?", "answer": ["random mating", "random", "panmixia"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: sampling wobble around equilibrium",
+        "description": "Change the sample size and allele frequency to see sampled genotype counts scatter around the exact p^2, 2pq, q^2 values.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Sampled individuals", "min": 10, "max": 400, "step": 10, "value": 100, "unit": "" },
+          { "key": "p", "label": "Allele frequency p", "min": 0.1, "max": 0.9, "step": 0.05, "value": 0.6, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Testing Equilibrium With Chi-Square",
+      "paragraphs": [
+        "Real data never match theory exactly, so geneticists test Hardy-Weinberg with the <strong>chi-square statistic</strong>, which totals the squared mismatch between observed and expected counts scaled by the expectation. For genotype classes the expected counts are $Np^2$, $2Npq$, and $Nq^2$, where $p$ is estimated from the same data. Large values of $\\chi^2$ mean the data fit the model badly, and the question is whether the misfit exceeds what random sampling alone would produce.",
+        "The sampling distribution of the statistic is the chi-square distribution with one <strong>degree of freedom</strong> for a two-allele test: three genotype classes minus one for the fixed total minus one for the estimated $p$. The conventional cutoff is $\\chi^2 = 3.84$, the value exceeded only 5 percent of the time by chance; larger values reject equilibrium at the $\\alpha = 0.05$ level. A significant result never proves which force is acting, only that some assumption of the null model fails. Follow-up analysis of heterozygote excess or deficit then narrows the suspects.",
+        "A deficit of heterozygotes is the classic signature of <strong>inbreeding</strong> or hidden population structure, while an excess can indicate disassortative mating or heterozygote advantage. The Wahlund effect shows how pooling two diverged subpopulations creates an apparent heterozygote deficit even when each subpopulation mates at random. Because the test has little power in small samples, non-significance never confirms equilibrium; it only fails to reject it. Reputable studies therefore report the statistic, the degrees of freedom, and the $p$-value together."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Chi-square test for equilibrium",
+        "tex": "$$\\chi^2 = \\sum_i \\frac{(O_i - E_i)^2}{E_i}, \\qquad df = 1$$",
+        "note": "$O_i$ and $E_i$ are the observed and Hardy-Weinberg expected counts in genotype class $i$; for two alleles $df = 3 - 1 - 1 = 1$, with 3.84 the 5 percent critical value."
+      },
+      "figure": { "caption": "Observed versus expected genotype counts for 1000 people (MN blood group) with the chi-square sum 3.19 below the 3.84 cutoff." },
+      "example": {
+        "title": "Testing the MN blood group",
+        "problem": "In a sample of $N = 1000$ people the MN genotypes are MM 495, MN 400, and NN 105. Test Hardy-Weinberg equilibrium at the 5 percent level.",
+        "steps": [
+          "Estimate $p$ from the data: $p = (2 \\times 495 + 400)/2000 = 1390/2000 = 0.695$, so $q = 0.305$.",
+          "Expected counts are $Np^2 = 483.0$, $2Npq = 424.0$, and $Nq^2 = 93.0$.",
+          "Chi-square terms: $(495-483)^2/483 = 0.30$, $(400-424)^2/424 = 1.35$, $(105-93)^2/93 = 1.54$; sum $\\chi^2 = 3.19$.",
+          "Since $3.19 < 3.84$ with $df = 1$, the data are consistent with equilibrium; we fail to reject it."
+        ],
+        "result": "$\\chi^2 = 3.19 < 3.84$, so the sample is consistent with Hardy-Weinberg equilibrium."
+      },
+      "checks": [
+        { "question": "In a sample with p = 0.60 and N = 500, what is the expected AA count Np^2?", "answer": 180, "placeholder": "Enter a number" },
+        { "question": "What statistical distribution gives the critical value 3.84 for the equilibrium test?", "answer": ["chi-square", "chisquare", "chi square"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Natural Selection on Genotypes",
+      "paragraphs": [
+        "Natural selection changes allele frequencies because genotypes leave different numbers of successful offspring. Each genotype is assigned a <strong>relative fitness</strong> $w$ scaled so the fittest genotype has $w = 1$: under directional selection favoring $A$, the fitnesses might be $w_{AA} = 1$, $w_{Aa} = 1 - hs$, and $w_{aa} = 1 - s$, where $s$ is the <strong>selection coefficient</strong> and $h$ measures dominance. The population mean fitness $\\bar{w}$ averages these values as $p^2w_{AA} + 2pqw_{Aa} + q^2w_{aa}$, the baseline against which every allele is judged.",
+        "After one generation of selection the frequency of $A$ becomes $p'$, computed as $p(pw_{AA} + qw_{Aa})$ divided by $\\bar{w}$: each $A$ allele reproduces in proportion to the fitness of the genotype carrying it. The numerator is the marginal fitness of $A$ weighted by $p$, and dividing by $\\bar{w}$ renormalizes because only relative success matters. When the favored allele is rare it hides mostly in heterozygotes, so progress is slow; near fixation, the remaining disfavored alleles hide instead, and progress slows again. The fastest change therefore happens at intermediate frequencies, tracing a sigmoid curve.",
+        "Not all selection pushes alleles to fixation: <strong>balancing selection</strong> actively maintains polymorphism. In heterozygote advantage, as with sickle-cell trait resisting malaria, $w_{Aa}$ exceeds both homozygote fitnesses and the population converges to a stable interior equilibrium. Frequency-dependent selection and spatially varying selection can preserve variation the same way. The mini-simulator below models the rise of a favored allele as logistic growth, and you can raise the growth rate to mimic stronger selection or change the starting frequency to skip the slow early phase."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Allele frequency after one generation of selection",
+        "tex": "$$\\bar{w} = p^2 w_{AA} + 2pq\\,w_{Aa} + q^2 w_{aa}, \\qquad p' = \\frac{p\\,(p\\,w_{AA} + q\\,w_{Aa})}{\\bar{w}}$$",
+        "note": "$w_{AA}$, $w_{Aa}$, and $w_{aa}$ are genotype fitnesses relative to the fittest genotype, $\\bar{w}$ is the population mean fitness, and $p'$ is the frequency of $A$ after one generation of viability selection."
+      },
+      "figure": { "caption": "Sigmoid rise of a favored allele from p = 0.05 over 40 generations for selection strengths s = 0.1, 0.3, and 0.5." },
+      "example": {
+        "title": "One generation of directional selection",
+        "problem": "A population has $p = 0.5$ with fitnesses $w_{AA} = 1$, $w_{Aa} = 0.9$, and $w_{aa} = 0.8$. Find the allele frequency $p'$ after one generation of selection.",
+        "steps": [
+          "Mean fitness: $\\bar{w} = 0.25(1) + 0.50(0.9) + 0.25(0.8) = 0.25 + 0.45 + 0.20 = 0.90$.",
+          "Marginal fitness of $A$: $pw_{AA} + qw_{Aa} = 0.5(1) + 0.5(0.9) = 0.95$.",
+          "After selection $p' = p(0.95)/\\bar{w} = 0.5(0.95)/0.90 = 0.475/0.90 = 0.528$.",
+          "The favored allele rises by $\\Delta p = 0.028$ in a single generation."
+        ],
+        "result": "$p' = 0.528$, a gain of $\\Delta p = 0.028$ for the favored allele."
+      },
+      "checks": [
+        { "question": "Genotype fitnesses are wAA = 1, wAa = 1, waa = 0.6 (complete dominance). What is the selection coefficient s against aa?", "answer": 0.4, "placeholder": "Enter a number" },
+        { "question": "What form of selection maintains both alleles by favoring heterozygotes?", "answer": ["balancing selection", "balancing", "heterozygote advantage", "overdominance"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "bio",
+        "title": "Mini Experiment: the favored allele sweeps upward",
+        "description": "Raise the growth rate to strengthen selection and change the starting count to skip the slow early phase of the sweep.",
+        "config": { "mode": "logistic" },
+        "sliders": [
+          { "key": "growthRate", "label": "Selection strength", "min": 0.05, "max": 1.5, "step": 0.05, "value": 0.4, "unit": "" },
+          { "key": "initial", "label": "Initial allele count", "min": 5, "max": 200, "step": 5, "value": 20, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Genetic Drift and Effective Size",
+      "paragraphs": [
+        "In finite populations allele frequencies jiggle every generation even when all genotypes are equally fit, because only a sample of gametes founds the next generation. This random walk is <strong>genetic drift</strong>, and its strength is set by population size: in a diploid population of $N$ breeders, the $2N$ gene copies of the next generation are a binomial sample with variance $pq/(2N)$. Small populations therefore drift fast enough to overwhelm weak selection, while huge populations barely drift at all.",
+        "Real populations are messier than the ideal: sexes may be unequal, family sizes vary, and numbers crash and rebound. The <strong>effective population size</strong> $N_e$ is the size of an ideal population that would drift at the same rate, and it is usually far smaller than the census count. A population of 1000 with 10 breeding males and 990 breeding females has $N_e \\approx 40$, and a single bottleneck generation drags the long-term $N_e$ toward its harmonic mean. Conservation programs therefore track $N_e$, not head counts, when judging extinction risk.",
+        "Drift is the great eroder of variation: without new mutation every allele eventually fixes or is lost, and the chance that $A$ is the eventual winner equals its current frequency $p$. Heterozygosity decays by a factor of $1 - 1/(2N_e)$ each generation, so a bottlenecked population of $N_e = 10$ loses about 5 percent of its heterozygosity per generation. Founder events, such as the few dozen seals that recolonized Guadalupe Island, leave the same signature of depleted variation. Only mutation, migration, or balancing selection can rebuild what drift removes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Drift variance and fixation probability",
+        "tex": "$$\\mathrm{Var}(p') = \\frac{pq}{2N_e}, \\qquad P_{\\mathrm{fix}}(A) = p$$",
+        "note": "$p'$ is the allele frequency after one generation of drift, $N_e$ is the effective population size, and $P_{\\mathrm{fix}}(A)$ is the eventual fixation probability of a neutral allele $A$ currently at frequency $p$."
+      },
+      "figure": { "caption": "Four replicate drift trajectories starting at p = 0.5 in populations of Ne = 10, showing fixation, loss, and wandering over 20 generations." },
+      "example": {
+        "title": "Drift in a captive breeding program",
+        "problem": "A captive population has effective size $N_e = 25$ and a neutral allele at $p = 0.4$. How much can the frequency change by drift in a single generation?",
+        "steps": [
+          "The one-generation sampling variance is $\\mathrm{Var}(p') = pq/(2N_e)$.",
+          "Substitute $pq = 0.4 \\times 0.6 = 0.24$ and $2N_e = 50$: $\\mathrm{Var}(p') = 0.24/50 = 0.0048$.",
+          "The standard deviation is $\\sqrt{0.0048} = 0.069$, so typical one-generation jumps are about 0.07.",
+          "Roughly 95 percent of outcomes land within $0.40 \\pm 0.14$, and the allele fixes eventually with probability 0.40."
+        ],
+        "result": "One-generation standard deviation $0.069$ around $p = 0.40$; eventual fixation probability $0.40$."
+      },
+      "checks": [
+        { "question": "A neutral allele is at frequency p = 0.25. What is its eventual fixation probability?", "answer": 0.25, "placeholder": "Enter a number" },
+        { "question": "What event, in which a few colonists found a new population with little variation, shares the signature of a bottleneck?", "answer": ["founder event", "founder effect", "founder"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Mutation, Migration, and Mating Patterns",
+      "paragraphs": [
+        "Mutation is the ultimate source of all variation, converting $A$ to $a$ at rate $\\mu$ per copy per generation. Because mutation rates are tiny, around $10^{-8}$ per base in humans, mutation alone changes frequencies at a glacial pace: $\\Delta p \\approx -\\mu p$ per generation. Its importance lies not in its speed but in its creativity, since selection and drift can only act on variants that mutation has already supplied. Recurrent mutation also sets a floor below which alleles cannot be permanently eliminated.",
+        "Migration, or <strong>gene flow</strong>, homogenizes populations by exchanging alleles: in the continent-island model a fraction $m$ of island gene copies are replaced each generation by mainland copies at frequency $p_m$. The island frequency moves a fraction $m$ of the way toward the mainland value, $\\Delta p = m(p_m - p)$, so even a few migrants per generation can prevent divergence. Nonrandom mating, by contrast, reshuffles genotypes without changing allele frequencies at all: positive assortative mating and inbreeding raise homozygosity while leaving $p$ untouched.",
+        "When forces oppose each other the population settles at a compromise equilibrium: mutation-selection balance holds a deleterious recessive at $\\hat{q} \\approx \\sqrt{\\mu/s}$, and migration-selection balance preserves locally adapted alleles only if selection beats the swamping flow. These equilibria explain why harmful alleles persist at low frequency instead of vanishing. The mini-simulator below traces exponential convergence toward an equilibrium value, and you can raise the exchange rate to watch convergence speed up exactly as the migration equation predicts."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Migration response and mutation-selection balance",
+        "tex": "$$\\Delta p = m\\,(p_m - p), \\qquad \\hat{q} = \\sqrt{\\mu/s}$$",
+        "note": "$m$ is the fraction of island gene copies replaced by migrants each generation, $p_m$ is the mainland allele frequency, and $\\hat{q}$ is the equilibrium frequency of a deleterious recessive allele with mutation rate $\\mu$ and selection coefficient $s$."
+      },
+      "figure": { "caption": "Continent-island model with m = 0.10: the island allele rises from p = 0.2 toward the mainland value 0.8 along an exponential curve." },
+      "example": {
+        "title": "Migrants raise an island allele",
+        "problem": "An island population has $p = 0.2$ while the mainland source has $p_m = 0.8$. If $m = 0.1$ of island gene copies are replaced by migrants each generation, find $p$ after one generation.",
+        "steps": [
+          "The gap between island and mainland is $p_m - p = 0.8 - 0.2 = 0.6$.",
+          "Migration closes a fraction $m$ of that gap: $\\Delta p = 0.1 \\times 0.6 = 0.06$.",
+          "After one generation $p' = 0.2 + 0.06 = 0.26$, already a quarter of the way from 0.2 toward 0.8."
+        ],
+        "result": "$\\Delta p = 0.06$ and $p' = 0.26$ after one generation of gene flow."
+      },
+      "checks": [
+        { "question": "An island has p = 0.30, the mainland has pm = 0.90, and m = 0.05. What is the one-generation change in p?", "answer": 0.03, "placeholder": "Enter a number" },
+        { "question": "What two-word term describes the exchange of alleles between populations by movement and breeding?", "answer": ["gene flow", "geneflow"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: exponential approach to the mainland",
+        "description": "Raise the mainland frequency or the exchange rate to see the island converge faster toward the migrant value.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Mainland frequency", "min": 0.1, "max": 1, "step": 0.05, "value": 0.8, "unit": "" },
+          { "key": "b", "label": "Exchange rate", "min": 0.01, "max": 0.5, "step": 0.01, "value": 0.1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Inbreeding and Identity by Descent",
+      "paragraphs": [
+        "Mating with relatives does not change allele frequencies, but it dramatically changes how alleles are packaged: offspring of related parents are more likely to inherit two copies of the same ancestral allele. The <strong>inbreeding coefficient</strong> $F$ is the probability that the two alleles in an individual are <strong>identical by descent</strong>, both copies of one ancestral gene. For the child of first cousins $F = 1/16$, of half-siblings $F = 1/8$, and of self-fertilization $F = 1/2$, accumulating further when inbreeding repeats across generations.",
+        "Inbreeding converts heterozygosity into homozygosity at rate $F$: genotype frequencies become $P = p^2 + Fpq$, $H = 2pq(1 - F)$, and $Q = q^2 + Fpq$. The lost heterozygotes split equally between the two homozygote classes, so rare recessives surface far more often than Hardy-Weinberg predicts. This is why pedigrees of endangered species and royal dynasties show elevated rates of recessive disorders. Measuring a heterozygote deficit with $F = 1 - H_{obs}/H_{exp}$ turns the chi-square chapter into a direct estimate of inbreeding.",
+        "The fitness cost of this homozygosity is <strong>inbreeding depression</strong>, the drop in survival and fertility seen in inbred lines of maize, flies, and captive wolves. Its main cause is the unmasking of partially recessive deleterious alleles that were sheltered in heterozygotes. Purging through selection can remove some of this load, but bottlenecks often fix mildly harmful alleles faster than purging removes them. Conservation breeding therefore minimizes mean kinship, deliberately pairing the least related individuals to hold $F$ down."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Genotype frequencies under inbreeding",
+        "tex": "$$H = 2pq\\,(1 - F), \\qquad P = p^2 + Fpq,\\; Q = q^2 + Fpq$$",
+        "note": "$F$ is the inbreeding coefficient, the probability of identity by descent; $P$, $H$, and $Q$ are the genotype frequencies of $AA$, $Aa$, and $aa$ in a partially inbred population."
+      },
+      "figure": { "caption": "First-cousin pedigree showing two descent paths of five steps, giving the child an inbreeding coefficient F = 1/16." },
+      "example": {
+        "title": "Recessive disease risk for cousin parents",
+        "problem": "A recessive disease allele is at $q = 0.01$ in the population. Compare the affected-child risk for unrelated parents versus first-cousin parents with $F = 1/16$.",
+        "steps": [
+          "For unrelated parents the risk is $q^2 = 0.01^2 = 0.0001$, or 1 in 10000.",
+          "For cousin parents add the identity-by-descent term: $Fpq = 0.0625 \\times 0.99 \\times 0.01 = 0.000619$.",
+          "Total risk is $q^2 + Fpq = 0.0001 + 0.000619 = 0.000719$, about 1 in 1390.",
+          "Inbreeding multiplies this rare-disease risk by roughly 7.2."
+        ],
+        "result": "Risk rises from $0.0001$ (1 in 10000) to $0.00072$ (about 1 in 1390)."
+      },
+      "checks": [
+        { "question": "With p = q = 0.5 and F = 0.25, what is the heterozygote frequency H = 2pq(1 - F)?", "answer": 0.375, "placeholder": "Enter a number" },
+        { "question": "What term describes the fitness decline caused by inbreeding?", "answer": ["inbreeding depression"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Molecular Evolution and the Clock",
+      "paragraphs": [
+        "At the DNA level, evolution is the substitution of one base for another along a lineage, and Kimura's <strong>neutral theory</strong> predicts its pace with startling simplicity. New neutral mutations enter a diploid population at $2N\\mu$ copies per generation and each fixes with probability $1/(2N)$, so the population-size terms cancel: the substitution rate equals the mutation rate, $k = \\mu$. This prediction holds regardless of generation time or census size, making neutral divergence a clock that ticks in mutations rather than years.",
+        "The <strong>molecular clock</strong> turns this rate into dates: two lineages diverging for $t$ years accumulate $d \\approx 2\\mu t$ differences per site, so $t = d/(2\\mu)$. Human and chimpanzee genomes differ at roughly 1.2 percent of alignable bases, and with $\\mu \\approx 10^{-9}$ per site per year the clock returns about 6 million years, matching the fossil record. Real clocks need calibration because rates vary across lineages and sites, but the logic of counting fixed mutations remains. Selection leaves its own signature in the $K_a/K_s$ ratio of protein-changing to silent changes.",
+        "Comparing $K_a$ to $K_s$ diagnoses selection on protein sequences: $K_a/K_s \\approx 1$ means neutral drift, well below 1 means <strong>purifying selection</strong> rejected most changes, and above 1 means <strong>positive selection</strong> drove change. Most genes show ratios near 0.1, testifying to strong functional constraint, while immune and reproductive genes sometimes exceed 1. Accumulated substitutions eventually build reproductive isolation, and the diverging populations become species. Population genetics thus scales from one generation of drift to the entire tree of life."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Neutral substitution rate and clock dating",
+        "tex": "$$k = \\mu, \\qquad t = \\frac{d}{2\\mu}$$",
+        "note": "$k$ is the neutral substitution rate per site per generation, $\\mu$ is the mutation rate, $d$ is the per-site divergence between two lineages, and $t$ is their divergence time in the same time units as $\\mu$."
+      },
+      "figure": { "caption": "Molecular clock regression of per-site divergence against time, calibrated by the human-chimpanzee point at d = 0.012 and 6 million years." },
+      "example": {
+        "title": "Dating a split with the molecular clock",
+        "problem": "Two fruit-fly lineages differ at $d = 0.06$ substitutions per silent site, and the silent-site mutation rate is $\\mu = 3 \\times 10^{-9}$ per site per year in each lineage. Estimate their divergence time.",
+        "steps": [
+          "Both lineages accumulate mutations independently, so divergence grows at $2\\mu = 6 \\times 10^{-9}$ per site per year.",
+          "Divide observed divergence by this rate: $t = d/(2\\mu) = 0.06/(6 \\times 10^{-9})$.",
+          "Simplify: $0.06/6 = 0.01$ and $0.01/10^{-9} = 10^7$ years.",
+          "The lineages split about 10 million years ago, before calibration corrections."
+        ],
+        "result": "$t = 10^7$ years, about 10 million years of divergence."
+      },
+      "checks": [
+        { "question": "Two lineages differ at d = 0.04 per site with mu = 2e-9 per site per year. What is the divergence time in millions of years?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "What kind of selection is indicated by Ka/Ks well below 1?", "answer": ["purifying selection", "purifying", "negative selection", "negative"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: fitting the molecular clock",
+        "description": "Change the clock rate slope and the scatter noise to see how rate variation blurs the divergence-versus-time line.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Clock rate slope", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "noise", "label": "Rate noise", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

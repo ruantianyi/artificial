@@ -1,0 +1,288 @@
+{
+  "slug": "linkage_mapping",
+  "title": "Linkage & Gene Mapping",
+  "subtitle": "Discover why genes on the same chromosome travel together, measure recombination to map their positions, and trace sex-linked traits and chromosome errors through families.",
+  "heroLead": "The Genetics of",
+  "overview": "Genes on the same chromosome violate Mendel's independent assortment, and this lesson turns that violation into a tool. You will measure recombination frequencies, build gene maps, run three-point crosses, interpret sex-linked pedigrees, explain dosage compensation, diagnose nondisjunction syndromes, and map disease genes with LOD scores.",
+  "sim": {
+    "type": "probability",
+    "title": "Recombination Lab: Sampling Linked Genes",
+    "description": "Change the recombination fraction and the number of progeny scored to see how recombinant counts fluctuate around their expected value.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "p", "label": "Recombination fraction (RF)", "min": 0, "max": 0.5, "step": 0.01, "value": 0.14, "unit": "fraction" },
+      { "key": "n", "label": "Progeny scored", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "progeny" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "When Mendel's Laws Break Down: Linked Genes",
+      "paragraphs": [
+        "Gregor Mendel's law of independent assortment states that alleles of two genes separate into gametes independently, producing the famous $9:3:3:1$ ratio in a dihybrid cross. This law holds only when the genes lie on different chromosomes or far apart on the same one. In $1905$, William Bateson and Reginald Punnett crossed sweet pea plants differing in flower color and pollen shape and found ratios that broke the rule badly. Parental trait combinations appeared far too often, hinting that the two genes traveled together through meiosis.",
+        "Thomas Hunt Morgan's fruit fly laboratory at Columbia University supplied the explanation: genes on the same chromosome are <strong>linked</strong> and tend to be inherited as a unit. Gametes carrying the same allele combinations as the parents are called <strong>parental gametes</strong>, while new combinations created by crossing over are called <strong>recombinant gametes</strong>. When two genes sit close together, parental gametes greatly outnumber recombinant ones because a crossover rarely falls between them. The tighter the physical linkage, the stronger the departure from Mendel's independent $1:1:1:1$ gamete ratio.",
+        "Geneticists detect linkage with a <strong>testcross</strong>, mating a doubly heterozygous individual such as $AaBb$ to a homozygous recessive $aabb$ partner. If the genes are unlinked, the four progeny classes appear in equal $1:1:1:1$ numbers because all four gamete types are equally likely. If they are linked, the two parental classes dominate and the two recombinant classes shrink toward zero as linkage tightens. Complete linkage, with no crossing over at all, yields only the two parental classes in a $1:1$ ratio."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Unlinked testcross expectation",
+        "tex": "$$P(AB) = P(Ab) = P(aB) = P(ab) = \\frac{1}{4}$$",
+        "note": "For two unlinked genes in an $AaBb \\times aabb$ testcross, each of the four gamete and progeny classes has probability $1/4$, so equal class counts signal independent assortment."
+      },
+      "figure": { "caption": "Linked versus unlinked inheritance: genes on different chromosomes give four equal gamete classes, while genes on the same chromosome give mostly parental gametes with few recombinants." },
+      "example": {
+        "title": "Sweet pea testcross reveals linkage",
+        "problem": "A sweet pea plant heterozygous for purple flowers $P$ and long pollen $L$, with parental linkage phase $PL/pl$, is testcrossed to $pl/pl$. Among $1000$ progeny the counts are $450$ purple-long, $450$ red-round, $50$ purple-round, and $50$ red-long. Are the genes linked?",
+        "steps": [
+          "Under independent assortment each class should be $1000/4 = 250$ progeny.",
+          "The observed parental classes ($450$ each) far exceed $250$, while the recombinant classes ($50$ each) fall far short.",
+          "Total parental $900$ versus recombinant $100$ shows a strong excess of parental types.",
+          "A chi-square test would reject $1:1:1:1$ decisively, so the genes are linked."
+        ],
+        "result": "The genes are linked, with parental combinations transmitted about $90\\%$ of the time."
+      },
+      "checks": [
+        { "question": "In an unlinked $AaBb \\times aabb$ testcross with $800$ progeny, how many progeny of each of the four classes are expected?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "Genes on the same chromosome that tend to be inherited together are called what?", "answer": ["linked"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Crossing Over and Recombination Frequency",
+      "paragraphs": [
+        "During prophase I of meiosis, homologous chromosomes pair tightly in <strong>synapsis</strong> and exchange matching segments. Each visible exchange point is called a <strong>chiasma</strong>, and the molecular process is <strong>crossing over</strong>. Only two of the four chromatids in a bivalent usually cross over at any one spot, so each crossover produces two recombinant and two parental chromatids. These reshuffled chromatids then segregate into different gametes at anaphase I and II.",
+        "The <strong>recombination frequency</strong> between two genes is the percentage of progeny that carry recombinant combinations. It is computed by dividing the number of recombinant offspring by the total and multiplying by $100$. Because at most half of all chromatids can be recombinant for any interval, the frequency can never exceed $50\\%$, the value produced by genes on different chromosomes. A value near $50\\%$ therefore means the genes are effectively unlinked, while smaller values signal tighter linkage.",
+        "Recombination frequency rises with the physical distance between genes because a longer stretch of DNA offers more places for a crossover to land. But the relationship is not perfectly linear: <strong>hotspots</strong> recombine far more than average, centromeres suppress exchange, and males and females can differ, as in male fruit flies, where crossing over never occurs. Double crossovers between distant genes also restore parental combinations and hide exchanges. For these reasons, raw frequencies above about $20\\%$ increasingly underestimate the true map distance."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Recombination frequency",
+        "tex": "$$RF = \\frac{R}{N} \\times 100\\%$$",
+        "note": "$R$ is the number of recombinant progeny, $N$ is the total progeny scored, and $RF$ ranges from $0\\%$ for complete linkage to $50\\%$ for unlinked genes."
+      },
+      "figure": { "caption": "A crossover between two homologs at a visible chiasma: two chromatids stay parental while the other two swap segments and become recombinant." },
+      "example": {
+        "title": "Recombination between body color and wing genes",
+        "problem": "A female fruit fly of genotype $b^+ vg^+ / b\\ vg$ is testcrossed to a black-vestigial $b\\ vg / b\\ vg$ male. The $1000$ progeny are $430$ gray-normal, $430$ black-vestigial, $70$ gray-vestigial, and $70$ black-normal. Compute the recombination frequency.",
+        "steps": [
+          "Parental classes are gray-normal and black-vestigial: $430 + 430 = 860$.",
+          "Recombinant classes are gray-vestigial and black-normal: $70 + 70 = 140$.",
+          "Total scored: $N = 1000$ progeny.",
+          "$RF = (140/1000) \\times 100\\% = 14\\%$."
+        ],
+        "result": "$RF = 14\\%$, so the two genes are linked and about $14$ map units apart."
+      },
+      "checks": [
+        { "question": "A testcross scores $2000$ progeny, of which $320$ are recombinant. What is the recombination frequency in percent?", "answer": 16, "placeholder": "Enter a number" },
+        { "question": "The visible point where homologous chromatids exchange segments is called a what?", "answer": ["chiasma"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: sampling recombinant progeny",
+        "description": "Set the recombination fraction near 14 percent and vary the progeny count to see sampling noise shrink as N grows.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Recombination fraction", "min": 0, "max": 0.5, "step": 0.01, "value": 0.14, "unit": "fraction" },
+          { "key": "n", "label": "Progeny scored", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "progeny" }
+        ]
+      }
+    },
+    {
+      "title": "Sturtevant's Gene Maps",
+      "paragraphs": [
+        "In $1913$, Columbia undergraduate Alfred Sturtevant realized that recombination frequencies could be turned into a map. If crossing over strikes at random along a chromosome, then genes farther apart recombine more often, so the frequency itself measures distance. He defined one percent recombination as one <strong>map unit</strong>, now called a <strong>centimorgan</strong> ($cM$) in Morgan's honor. Overnight, the chromosome changed from an abstract string of factors into a measurable ruler.",
+        "Map distances are approximately <strong>additive</strong> over short intervals: if gene $B$ lies between $A$ and $C$, then the $A$ to $C$ distance equals the $A$ to $B$ distance plus the $B$ to $C$ distance. Sturtevant used this rule to order five genes on the fruit fly $X$ chromosome, placing yellow, white, vermilion, miniature, and rudimentary along a line spanning about $66$ map units. Modern measurements confirm his order, a remarkable triumph for data collected by counting fly eyes and wings by hand.",
+        "A centimorgan is a genetic distance, not a fixed length of DNA. In humans one map unit averages about one million base pairs, but the ratio varies wildly: hotspots pack many centimorgans into short DNA stretches, while centromeres stretch megabases into nearly zero map distance. The whole human genome spans roughly $3000$ $cM$ across $23$ chromosome pairs. Gene maps therefore show the probability of separation by crossing over, not the physical base-pair address."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Map distance and additivity",
+        "tex": "$$d(A, B) = RF_{AB}\\ \\text{map units},\\qquad d(A, C) = d(A, B) + d(B, C)$$",
+        "note": "$d(A, B)$ is the map distance between genes $A$ and $B$ in centimorgans, equal to their recombination frequency in percent, and distances add when $B$ lies between $A$ and $C$."
+      },
+      "figure": { "caption": "A linear map of the fruit fly X chromosome in centimorgans, with yellow, white, vermilion, miniature, and forked spaced by their recombination distances." },
+      "example": {
+        "title": "Ordering three genes by pairwise distances",
+        "problem": "Pairwise testcrosses give $RF_{AB} = 12\\%$, $RF_{BC} = 7\\%$, and $RF_{AC} = 5\\%$. Determine the gene order and draw the map.",
+        "steps": [
+          "The largest distance is $A$ to $B$ at $12$ units, so $A$ and $B$ are the outer genes.",
+          "Check additivity: $d(A,C) + d(C,B) = 5 + 7 = 12$, which matches $d(A,B)$.",
+          "The order is therefore $A-C-B$, with $C$ between $A$ and $B$."
+        ],
+        "result": "Gene order $A-C-B$; map positions $A$ at $0$, $C$ at $5$ $cM$, $B$ at $12$ $cM$."
+      },
+      "checks": [
+        { "question": "Two genes show $22\\%$ recombination. What is their map distance in centimorgans?", "answer": 22, "placeholder": "Enter a number" },
+        { "question": "The map unit equal to one percent recombination is called a what?", "answer": ["centimorgan", "map unit"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Three-Point Testcrosses",
+      "paragraphs": [
+        "A <strong>three-point testcross</strong> tracks three linked genes at once by mating a triply heterozygous individual to a homozygous recessive. Eight phenotypic classes appear: two abundant parental types, four intermediate single-crossover types, and two rare double-crossover types. Because all three genes are scored in the same progeny, one cross yields two recombination frequencies and the gene order simultaneously. It is the classic gene-mapping experiment of fly genetics.",
+        "The gene order falls out of a simple comparison: the gene that differs between the parental and double-crossover classes is the middle gene. Double crossovers swap only the middle segment, so the parental arrangement $ABC/abc$ becomes $AbC/aBc$ in the double-crossover gametes. Once the order is known, each single-crossover frequency plus the double-crossover frequency gives the recombination rate for that interval. Forgetting to add the double crossovers twice, once per interval, is the most common student error.",
+        "One crossover often suppresses nearby crossovers, a phenomenon called <strong>interference</strong>. Its strength is measured by the <strong>coefficient of coincidence</strong>, the ratio of observed to expected double crossovers, where the expected rate is the product of the two single-interval rates. Positive interference gives fewer double crossovers than expected, so coincidence falls below one. In fruit flies interference is strong over short distances, while in some fungi it is nearly absent."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Coincidence and interference",
+        "tex": "$$CoC = \\frac{\\text{observed DCO}}{\\text{expected DCO}},\\qquad I = 1 - CoC,\\qquad E[DCO] = RF_1 \\times RF_2$$",
+        "note": "$RF_1$ and $RF_2$ are the recombination fractions of the two adjacent intervals, $E[DCO]$ is the expected double-crossover frequency, $CoC$ is the coefficient of coincidence, and $I$ is interference."
+      },
+      "figure": { "caption": "The eight progeny classes of a three-point testcross as a bar chart: tall parental bars, medium single-crossover bars, and short double-crossover bars with counts." },
+      "example": {
+        "title": "Interference from a three-point cross",
+        "problem": "A three-point testcross of $1000$ progeny gives parental $360 + 360$, single-crossover region 1 $90 + 90$, single-crossover region 2 $40 + 40$, and double-crossover $10 + 10$. Compute both map distances, the expected double crossovers, coincidence, and interference.",
+        "steps": [
+          "$RF_1 = (180 + 20)/1000 = 20\\%$, so region 1 spans $20$ $cM$.",
+          "$RF_2 = (80 + 20)/1000 = 10\\%$, so region 2 spans $10$ $cM$.",
+          "Expected double crossovers: $0.20 \\times 0.10 \\times 1000 = 20$.",
+          "$CoC = 20/20 = 1.0$ and $I = 1 - 1.0 = 0$."
+        ],
+        "result": "Map $20$ $cM$ $+$ $10$ $cM$ $=$ $30$ $cM$ total, with $CoC = 1.0$ and $I = 0$, meaning no interference."
+      },
+      "checks": [
+        { "question": "Two adjacent intervals have recombination fractions $0.10$ and $0.20$. In $1000$ progeny, how many double crossovers are expected under no interference?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "In a three-point cross the rarest phenotypic class corresponds to what event?", "answer": ["double crossover", "double-crossover"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: rare double crossovers",
+        "description": "Lower the crossover probability and raise the progeny count to see why double crossovers need large samples to detect.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Crossover probability", "min": 0.01, "max": 0.5, "step": 0.01, "value": 0.1, "unit": "fraction" },
+          { "key": "n", "label": "Progeny scored", "min": 10, "max": 500, "step": 10, "value": 200, "unit": "progeny" }
+        ]
+      }
+    },
+    {
+      "title": "Sex Linkage: Genes on the X Chromosome",
+      "paragraphs": [
+        "In $1910$, Morgan discovered a white-eyed male fruit fly among normal red-eyed flies, and its inheritance broke every autosomal rule. The white-eye trait passed from the father to his daughters and then to half of his grandsons, never from father to son. Morgan deduced that the eye-color gene sits on the $X$ chromosome: males, with a single $X$, are <strong>hemizygous</strong> and show whatever allele they carry. This was the first proof that a specific gene lives on a specific chromosome.",
+        "Human $X$-<strong>linked recessive</strong> traits follow the same crisscross pattern. Red-green color blindness affects about $8\\%$ of males but only $0.5\\%$ of females, because a male needs just one copy while a female needs two. Hemophilia $A$ spread through European royalty from Queen Victoria, who was a carrier, striking princes such as Leopold and the Russian tsarevich Alexei. Duchenne muscular dystrophy, affecting about $1$ in $3500$ newborn boys, is another $X$-linked recessive with a devastating course.",
+        "Pedigrees reveal $X$ linkage through characteristic signatures: many more affected males than females, no male-to-male transmission, and affected daughters who always have an affected father and a carrier or affected mother. $X$-linked dominant traits instead strike daughters of affected fathers without exception, since every daughter receives his only $X$. True $Y$-linked or holandric traits pass strictly from father to son but are vanishingly rare in humans. Reading these patterns lets counselors compute recurrence risks for families."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · X-linked recessive frequencies",
+        "tex": "$$f_{males} = q,\\qquad f_{females} = q^2$$",
+        "note": "When the disease allele has frequency $q$, the fraction $f$ of affected males equals $q$ because males carry one $X$, while affected females equal $q^2$ because they need two copies."
+      },
+      "figure": { "caption": "Punnett square for a carrier mother and a normal father: half the sons affected, half the daughters carriers, and no affected daughters." },
+      "example": {
+        "title": "Carrier mother and normal father",
+        "problem": "A woman who carries hemophilia $A$ ($X^H X^h$) and a normal man ($X^H Y$) plan children. Compute the probability that a son is affected and that a daughter is a carrier.",
+        "steps": [
+          "Sons receive $Y$ from the father and either $X^H$ or $X^h$ from the mother with probability $1/2$ each.",
+          "A son with $X^h Y$ is affected, so $P(\\text{affected son}) = 1/2$.",
+          "Daughters receive $X^H$ from the father and either maternal $X$ with probability $1/2$ each.",
+          "Half the daughters are $X^H X^h$ carriers and none are affected."
+        ],
+        "result": "$50\\%$ of sons affected, $50\\%$ of daughters carriers, and no affected daughters."
+      },
+      "checks": [
+        { "question": "A carrier woman ($X^H X^h$) and a normal man have $4$ sons. How many affected sons are expected on average?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "A male carrying a single copy of an X-linked gene is called what?", "answer": ["hemizygous"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Sex Determination and Dosage Compensation",
+      "paragraphs": [
+        "In mammals, the $Y$ chromosome determines maleness through the <strong>SRY</strong> gene, identified in $1990$ on the $Y$ short arm. SRY protein switches the indifferent gonad toward testis development, and testes then secrete hormones that masculinize the embryo. Individuals with $XX$ chromosomes but a translocated SRY develop as males, while $XY$ individuals with a deleted or mutant SRY develop as females. One small gene thus steers the entire male program.",
+        "Females carry two $X$ chromosomes to the male's one, creating a dosage problem that mammals solve by <strong>X-chromosome inactivation</strong>. Mary Lyon proposed in $1961$ that each female cell randomly silences one $X$ early in development, and all its descendants keep the same choice. The silent $X$ condenses into a dark <strong>Barr body</strong> at the nuclear edge, so the number of Barr bodies equals the $X$ count minus one. Adult females are therefore mosaics of two cell populations with different active $X$ chromosomes.",
+        "Calico and tortoiseshell cats display this mosaicism in fur: orange and black patches mark clones where different $X$ chromosomes, carrying different coat-color alleles, stayed active. Random inactivation also explains why female carriers of $X$-linked diseases vary: a hemophilia carrier with skewed inactivation silencing mostly normal $X$ chromosomes can bleed almost like an affected male. Other species balance dosage differently, as fruit flies double male $X$ output and roundworms halve both female $X$ chromosomes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Barr body rule",
+        "tex": "$$n_{Barr} = n_X - 1$$",
+        "note": "The number of Barr bodies $n_{Barr}$ visible in an interphase nucleus equals the number of $X$ chromosomes $n_X$ minus the single $X$ that stays active."
+      },
+      "figure": { "caption": "X inactivation mosaic: a nucleus with one dark Barr body beside a patchwork of cells expressing either the orange or the black X-linked coat allele." },
+      "example": {
+        "title": "Barr bodies diagnose sex-chromosome counts",
+        "problem": "Cheek cells from four patients show $0$, $1$, $1$, and $2$ Barr bodies respectively. Patient $A$ is $XY$, patient $B$ is $XX$, patient $C$ is $XXY$, and patient $D$ is $XXX$. Verify the Barr body rule for each.",
+        "steps": [
+          "Patient $A$ ($XY$): $n_X = 1$, so $n_{Barr} = 1 - 1 = 0$, matching observation.",
+          "Patient $B$ ($XX$): $n_X = 2$, so $n_{Barr} = 2 - 1 = 1$, matching observation.",
+          "Patient $C$ ($XXY$): $n_X = 2$, so $n_{Barr} = 1$, matching observation.",
+          "Patient $D$ ($XXX$): $n_X = 3$, so $n_{Barr} = 3 - 1 = 2$, matching observation."
+        ],
+        "result": "All four counts obey $n_{Barr} = n_X - 1$; the rule holds regardless of $Y$ chromosomes."
+      },
+      "checks": [
+        { "question": "Cells from an $XXXX$ individual are stained for Barr bodies. How many Barr bodies per nucleus are expected?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "The condensed inactive X chromosome visible in interphase is called a what?", "answer": ["barr body"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: mosaic X inactivation",
+        "description": "Vary the inactivation probability and cell count to see how random X choice builds mosaic tissues.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Paternal X stays active", "min": 0, "max": 1, "step": 0.05, "value": 0.5, "unit": "fraction" },
+          { "key": "n", "label": "Cells in patch", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "cells" }
+        ]
+      }
+    },
+    {
+      "title": "Nondisjunction and Chromosome Abnormalities",
+      "paragraphs": [
+        "When chromosomes fail to separate during meiosis, the error is called <strong>nondisjunction</strong>. If homologs stick together in anaphase I, both travel to one pole; if sister chromatids fail in anaphase II, they enter the same gamete. Both mistakes produce gametes with $n+1$ or $n-1$ chromosomes instead of the normal $n$. Fertilization then creates a zygote with an extra or missing chromosome, a condition called <strong>aneuploidy</strong>.",
+        "Down syndrome, or trisomy $21$, is the most common human autosomal aneuploidy, occurring in about $1$ in $700$ live births. Its risk climbs steeply with maternal age, from roughly $1$ in $1500$ at age $20$ to $1$ in $350$ at $35$ and $1$ in $50$ at $45$, because aging oocytes arrested in meiosis I missegregate more often. Trisomies $13$ and $18$ are usually lethal in infancy, and most other autosomal trisomies miscarry. About half of all first-trimester pregnancy losses carry a chromosomal abnormality.",
+        "Sex-chromosome aneuploidies are milder because $X$ inactivation and the gene-poor $Y$ blunt the extra dose. Turner syndrome ($XO$) produces short females with webbed necks and infertility, while Klinefelter syndrome ($XXY$) produces tall males with reduced fertility, each affecting about $1$ in $2000$ to $2500$ births. $XYY$ and $XXX$ individuals are often nearly asymptomatic. In plants, whole-genome <strong>polyploidy</strong> is not a defect at all: bread wheat is hexaploid, and many crops exploit extra sets for size and vigor."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Nondisjunction gametes",
+        "tex": "$$2n \\to n + n\\ \\text{(normal)},\\qquad 2n \\to (n+1) + (n-1)\\ \\text{(nondisjunction)}$$",
+        "note": "A diploid cell with $2n$ chromosomes normally yields two $n$ gametes, but nondisjunction yields one gamete with an extra chromosome and one missing it."
+      },
+      "figure": { "caption": "Normal versus nondisjunction outcomes: equal n gametes normally, but n+1 and n-1 gametes after errors in meiosis I or meiosis II." },
+      "example": {
+        "title": "Down syndrome risk at age thirty-five",
+        "problem": "The live-birth risk of Down syndrome for a $35$-year-old mother is about $1$ in $350$. In a hospital delivering $3500$ babies to $35$-year-old mothers in one year, how many Down syndrome births are expected, and how does this compare with $3500$ births to $20$-year-old mothers at $1$ in $1500$?",
+        "steps": [
+          "Expected cases at $35$: $3500 \\times (1/350) = 10$.",
+          "Expected cases at $20$: $3500 \\times (1/1500) = 2.33$.",
+          "The older group expects about $10/2.33 = 4.3$ times as many cases."
+        ],
+        "result": "About $10$ cases at age $35$ versus about $2$ at age $20$, a greater than fourfold rise."
+      },
+      "checks": [
+        { "question": "A normal human zygote has $46$ chromosomes. How many chromosomes does a trisomy $21$ zygote carry?", "answer": 47, "placeholder": "Enter a number" },
+        { "question": "The gain or loss of individual whole chromosomes is called what?", "answer": ["aneuploidy"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "From Linkage Maps to Genomes",
+      "paragraphs": [
+        "Human families are too small for testcross counts, so geneticists map disease genes with the <strong>LOD score</strong>, introduced by Newton Morton in $1955$. The LOD score is the base-$10$ logarithm of the odds that a disease gene and a DNA marker are linked rather than unlinked. A score of $3$ means linkage is $1000$ times more likely than chance and counts as significant evidence. Scores below $-2$ exclude linkage at that distance.",
+        "The markers themselves evolved from protein variants to $RFLP$s, microsatellites, and single-nucleotide <strong>SNP</strong>s, now typed by the millions on DNA chips. Linkage mapping with these markers found the cystic fibrosis gene $CFTR$ on chromosome $7$ in $1989$ and the Huntington disease expansion on chromosome $4$ in $1993$. Today genome-wide association studies scan SNPs in tens of thousands of people to locate variants behind diabetes, height, and schizophrenia. Every hit still rests on the same principle Sturtevant used: coinheritance betrays proximity.",
+        "Recombination maps also power breeding, forensics, and evolutionary history. Breeders use marker-assisted selection to drag disease-resistance genes into elite wheat and rice without waiting for field trials each generation. Forensic analysts read linked $Y$-chromosome markers to trace paternal lines, and evolutionary geneticists read <strong>haplotype</strong> blocks, segments rarely broken by recombination, to date migrations and selective sweeps. From Morgan's fly room to million-SNP chips, linkage remains the compass that orients genes on chromosomes."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · LOD score",
+        "tex": "$$LOD = \\log_{10}\\frac{L(\\text{linked})}{L(\\text{unlinked})}$$",
+        "note": "$L$ denotes the likelihood of the observed family data under linkage versus no linkage, and $LOD \\ge 3$ is accepted as significant evidence for linkage."
+      },
+      "figure": { "caption": "A LOD score curve peaking at 3.4 near 5 cM from the marker, crossing the significance threshold of 3.0 for linkage." },
+      "example": {
+        "title": "Testing linkage with a LOD score",
+        "problem": "A pedigree study of a dominant deafness gene and a microsatellite marker finds the family data $2500$ times more likely if the loci are linked at $5$ $cM$ than if they are unlinked. Compute the LOD score and judge significance.",
+        "steps": [
+          "$LOD = \\log_{10}(2500)$.",
+          "$\\log_{10}(2500) = \\log_{10}(2.5) + 3 = 0.40 + 3 = 3.40$.",
+          "The score exceeds the $3.0$ significance threshold."
+        ],
+        "result": "$LOD \\approx 3.4$, significant evidence that the deafness gene lies near the marker."
+      },
+      "checks": [
+        { "question": "Family data are $10000$ times more likely under linkage than without it. What is the LOD score?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "Single-base DNA variants used as modern mapping markers are abbreviated what?", "answer": ["snp", "snps"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: marker coinheritance",
+        "description": "Tighten linkage toward zero recombination and grow the sample to see marker tracking sharpen.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "p", "label": "Recombination fraction", "min": 0, "max": 0.5, "step": 0.01, "value": 0.05, "unit": "fraction" },
+          { "key": "n", "label": "Meioses scored", "min": 10, "max": 500, "step": 10, "value": 200, "unit": "meioses" }
+        ]
+      }
+    }
+  ]
+}

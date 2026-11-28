@@ -1,0 +1,288 @@
+{
+  "slug": "lasers",
+  "title": "Lasers and Stimulated Emission",
+  "subtitle": "Master stimulated emission, population inversion, and optical cavities, and learn how lasers produce coherent light for medicine, manufacturing, and measurement.",
+  "heroLead": "Light, Amplified by Physics",
+  "overview": "From Einstein's 1917 prediction of stimulated emission to the first ruby laser in 1960, this lesson traces how population inversion turns a glowing gas or crystal into a coherent beam. You will derive gain and threshold, map cavity modes, quantify coherence, compare laser types, and apply lasers safely in ranging, cutting, and medicine.",
+  "sim": {
+    "type": "wave",
+    "title": "Coherence Lab: Building a Laser Beam",
+    "description": "Adjust amplitude, frequency, and wavelength to see how in-phase waves add into the intense, single-color beam a laser emits.",
+    "config": { "mode": "em" },
+    "sliders": [
+      { "key": "amplitude", "label": "Wave amplitude", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "arb" },
+      { "key": "frequency", "label": "Frequency", "min": 0.5, "max": 5, "step": 0.1, "value": 1, "unit": "Hz" },
+      { "key": "wavelength", "label": "Wavelength", "min": 400, "max": 700, "step": 5, "value": 633, "unit": "nm" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Spontaneous and Stimulated Emission",
+      "paragraphs": [
+        "In 1917 Albert Einstein showed that atoms and light interact in three distinct ways. An atom in its ground state can absorb a photon and jump to an excited state, a process called absorption. An excited atom can fall back on its own after some random time, releasing its energy as a photon in a random direction with random phase; this is spontaneous emission, the process behind candle flames and tungsten bulbs. The third process, stimulated emission, is the one that makes lasers possible.",
+        "When a photon of exactly the right energy passes an excited atom, it can trigger that atom to release its stored energy immediately as a second photon. The new photon is a perfect clone of the first: it travels in the same direction, oscillates with the same phase, carries the same frequency, and shares the same polarization. This cloning is the seed of laser light, because each stimulated photon can go on to stimulate further identical emissions, building an avalanche of waves that all march in lockstep.",
+        "Einstein described these processes with rate coefficients: $B_{12}$ for absorption, $B_{21}$ for stimulated emission, and $A_{21}$ for spontaneous emission. A remarkable result of his analysis is that the two $B$ coefficients are equal, so a single passing photon is exactly as likely to be absorbed by a ground-state atom as it is to stimulate an excited atom. The outcome of the contest therefore depends only on head count: if more atoms sit in the upper state than the lower one, stimulated emission wins and the light beam grows instead of fading."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Photon energy",
+        "tex": "$$E = hf = \\frac{hc}{\\lambda}$$",
+        "note": "$E$ is the photon energy, $h = 6.626\\times 10^{-34}\\,\\text{J}\\cdot\\text{s}$ is Planck constant, $f$ the frequency, $c = 3.00\\times 10^{8}\\,\\text{m/s}$ the speed of light, and $\\lambda$ the wavelength; a handy form is $E(\\text{eV}) \\approx 1240/\\lambda(\\text{nm})$."
+      },
+      "figure": { "caption": "An excited atom meets a passing photon and releases a clone: both photons leave in the same direction with the same phase, wavelength, and polarization." },
+      "example": {
+        "title": "Photon energy of He-Ne red light",
+        "problem": "A helium-neon laser emits red light at a wavelength of $632.8\\,\\text{nm}$. What is the energy of one photon in joules and in electron volts?",
+        "steps": [
+          "Convert the wavelength to meters: $\\lambda = 632.8\\,\\text{nm} = 6.328\\times 10^{-7}\\,\\text{m}$.",
+          "Apply $E = hc/\\lambda = (6.626\\times 10^{-34})(3.00\\times 10^{8})/(6.328\\times 10^{-7}) = 3.14\\times 10^{-19}\\,\\text{J}$.",
+          "Convert with $1\\,\\text{eV} = 1.602\\times 10^{-19}\\,\\text{J}$: $E = 3.14\\times 10^{-19}/1.602\\times 10^{-19} = 1.96\\,\\text{eV}$.",
+          "Check with the shortcut: $1240/632.8 = 1.96$, confirming the result."
+        ],
+        "result": "$E = 3.14\\times 10^{-19}\\,\\text{J} = 1.96\\,\\text{eV}$ per photon."
+      },
+      "checks": [
+        { "question": "A green laser pointer emits at $532\\,\\text{nm}$. Use $E(\\text{eV}) = 1240/\\lambda(\\text{nm})$ to find the photon energy in eV.", "answer": 2.33, "placeholder": "Enter a number" },
+        { "question": "Which process emits a photon that is an exact clone of the passing photon: spontaneous or stimulated?", "answer": ["stimulated"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Population Inversion: More Up Than Down",
+      "paragraphs": [
+        "At thermal equilibrium the atoms in any material obey the Boltzmann distribution, which says the upper level of each transition always holds fewer atoms than the lower one. For an energy gap $\\Delta E$ at temperature $T$, the population ratio is $N_2/N_1 = e^{-\\Delta E/kT}$, a number that is always less than one for positive temperatures. This is why ordinary hot objects only glow by spontaneous emission: with more atoms below than above, any photon traveling through the material is more likely to be absorbed than to stimulate a clone.",
+        "A laser needs the opposite situation, called <strong>population inversion</strong>, in which the upper lasing level holds more atoms than the lower one ($N_2 > N_1$). You cannot reach it by simply pumping a two-level atom harder, because absorption and stimulated emission share the same rate coefficient: the harder you pump, the faster stimulated emission drains the upper level, and the populations stall at equality. Practical lasers therefore use three- or four-level schemes with extra buffer levels, so that fast nonradiative decays empty the lower lasing level and pile atoms up where they are wanted.",
+        "The upper lasing level is usually a <strong>metastable state</strong> with an unusually long lifetime, often microseconds to milliseconds instead of the typical nanoseconds of spontaneous decay, so pumped atoms accumulate there like water behind a dam. In a ruby laser a flashlamp blasts chromium ions up to broad pump bands that decay quickly into the metastable level, in a three-level scheme where the ground state is the lower lasing level. In helium-neon and Nd:YAG lasers, electrical discharges or diode light feed four-level schemes whose lower lasing level sits above the ground state and empties itself rapidly, making inversion far easier to sustain."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Boltzmann ratio and inversion",
+        "tex": "$$\\frac{N_2}{N_1} = e^{-(E_2-E_1)/kT}, \\qquad \\text{inversion: } N_2 > N_1$$",
+        "note": "$N_1$ and $N_2$ are the populations of the lower and upper levels, $E_2 - E_1$ the energy gap, $k = 8.617\\times 10^{-5}\\,\\text{eV/K}$ Boltzmann constant, and $T$ the temperature; inversion corresponds formally to a negative absolute temperature."
+      },
+      "figure": { "caption": "Four-level laser scheme: pumping lifts atoms to a pump band that decays fast into the metastable upper lasing level, while the lower lasing level empties rapidly to the ground state." },
+      "example": {
+        "title": "No thermal inversion for red light",
+        "problem": "The red He-Ne transition has an energy gap of $1.96\\,\\text{eV}$. At room temperature ($T = 300\\,\\text{K}$), what fraction $N_2/N_1$ sits in the upper level at thermal equilibrium?",
+        "steps": [
+          "Thermal energy: $kT = (8.617\\times 10^{-5})(300) = 0.0259\\,\\text{eV}$.",
+          "Exponent: $(E_2-E_1)/kT = 1.96/0.0259 = 75.7$.",
+          "Ratio: $N_2/N_1 = e^{-75.7} \\approx 1.3\\times 10^{-33}$, effectively zero.",
+          "Conclusion: thermal excitation cannot invert a visible transition; the laser must be pumped by a discharge, flashlamp, or diode."
+        ],
+        "result": "$N_2/N_1 \\approx 1.3\\times 10^{-33}$: essentially every atom sits in the lower level."
+      },
+      "checks": [
+        { "question": "For a microwave gap of $0.0259\\,\\text{eV}$ at $300\\,\\text{K}$ ($kT = 0.0259\\,\\text{eV}$), compute $N_2/N_1 = e^{-1}$ to two decimals.", "answer": 0.37, "placeholder": "Enter a number" },
+        { "question": "What is the name of the process that supplies energy to maintain the inversion?", "answer": ["pumping", "optical pumping", "pump"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "quantum",
+        "title": "Mini Experiment: pumping atoms uphill",
+        "description": "Raise the pump photon energy and quantum number to watch electrons pile into the upper level against the thermal odds.",
+        "config": { "mode": "levels" },
+        "sliders": [
+          { "key": "n", "label": "Quantum number (n)", "min": 1, "max": 4, "step": 1, "value": 2, "unit": "" },
+          { "key": "photonEnergy", "label": "Pump photon energy", "min": 0.5, "max": 5, "step": 0.1, "value": 1.9, "unit": "eV" }
+        ]
+      }
+    },
+    {
+      "title": "Optical Gain: The Light Avalanche",
+      "paragraphs": [
+        "Once inversion exists, a light wave traveling through the medium grows exponentially because every stimulated clone adds to the wave that created it. The growth is described by $dI/dz = gI$, where the <strong>gain coefficient</strong> $g = \\sigma\\Delta N$ combines the stimulated-emission cross section $\\sigma$ with the inversion density $\\Delta N = N_2 - N_1$. Integrating along the path gives $I(z) = I_0e^{gz}$: over one centimeter of a medium with $g = 0.1\\,\\text{cm}^{-1}$, a beam gains roughly ten percent in intensity.",
+        "Exponential growth cannot continue forever, because an intense beam drains the upper level faster than the pump refills it. This <strong>gain saturation</strong> is captured by $g = g_0/(1 + I/I_{\\text{sat}})$, where the small-signal gain $g_0$ applies to weak beams and the saturation intensity $I_{\\text{sat}}$ marks the point where the gain has fallen by half. Saturation is self-stabilizing: if the beam brightens, the gain drops, and the intensity settles where gain exactly balances loss. High-power laser chains exploit this by passing the beam through a series of amplifier stages, each adding energy before saturation clamps it.",
+        "Real media also steal photons through absorption by unpumped atoms, scattering off imperfections, and diffraction spilling past mirror edges. Only the net gain, amplification minus all losses, decides whether a beam grows, so laser designers quote gain per pass and loss per pass separately. A helium-neon tube has a tiny small-signal gain of about $0.001\\,\\text{cm}^{-1}$ and needs a long tube plus superb mirrors, while a CO2 laser reaches several percent per centimeter and a flashlamp-pumped ruby rod stores enormous energy but fires only in pulses as its inversion is exhausted."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Exponential gain",
+        "tex": "$$I(z) = I_0 e^{gz}, \\qquad g = \\sigma(N_2 - N_1)$$",
+        "note": "$I_0$ is the input intensity, $z$ the distance traveled, $g$ the gain coefficient, $\\sigma$ the stimulated-emission cross section, and $N_2 - N_1$ the inversion density; the formula applies in the small-signal regime below saturation."
+      },
+      "figure": { "caption": "A seed beam grows exponentially through an inverted medium, doubling roughly every gain length until saturation clamps the growth." },
+      "example": {
+        "title": "Single-pass amplifier gain",
+        "problem": "A single-pass amplifier rod has small-signal gain $g = 0.05\\,\\text{cm}^{-1}$ and length $L = 20\\,\\text{cm}$. A $1.0\\,\\text{mW}$ seed beam enters the rod. What power leaves it?",
+        "steps": [
+          "Gain-length product: $gL = (0.05)(20) = 1.0$.",
+          "Growth factor: $e^{gL} = e^{1.0} = 2.72$.",
+          "Output power: $P = (1.0\\,\\text{mW})(2.72) = 2.72\\,\\text{mW}$."
+        ],
+        "result": "$P_{out} \\approx 2.7\\,\\text{mW}$, a single-pass gain of 2.72."
+      },
+      "checks": [
+        { "question": "An amplifier with $g = 0.10\\,\\text{cm}^{-1}$ and $L = 10\\,\\text{cm}$ receives $2.0\\,\\text{mW}$. What is the output power in mW?", "answer": 5.44, "placeholder": "Enter a number" },
+        { "question": "When the beam gets so bright that it drains the inversion and the gain drops, what is this effect called?", "answer": ["saturation", "gain saturation"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Optical Cavity and Laser Threshold",
+      "paragraphs": [
+        "A laser turns an amplifier into an oscillator by wrapping the gain medium in an <strong>optical cavity</strong>, usually two facing mirrors that bounce photons back through the medium again and again. Each round trip multiplies the light by the double-pass gain and the two mirror reflectivities, so a favored wave grows over dozens of passes while waves heading sideways escape and die. One mirror is the partially transmitting output coupler, typically passing one to a few percent of the light, and that controlled leak is the laser beam you see.",
+        "Lasing begins only when the round-trip gain exceeds the round-trip loss, a tipping point called the <strong>threshold</strong>. With mirror reflectivities $R_1$ and $R_2$, medium length $L$, and distributed loss $\\alpha$, the threshold gain is $g_{\\text{th}} = (1/2L)\\ln(1/R_1R_2) + \\alpha$. Below threshold the device is just an expensive glowing tube, emitting weak omnidirectional fluorescence like an LED; the moment the pump pushes gain past threshold, the favored wave ignites and output power climbs steeply with each extra watt of pumping.",
+        "Cavity design also decides stability: flat mirrors work for short tubes, but longer lasers curve at least one mirror so the beam refocuses instead of walking off the edges after many bounces. The photon lifetime, the average time a photon survives before leaking out or being absorbed, sets how narrow the laser line can be; high-reflectivity mirrors store photons longer and sharpen the output. Theodore Maiman's first ruby laser in 1960 used silvered rod ends as its cavity, while modern diode lasers use cleaved crystal facets only micrometers apart to do the same job."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Laser threshold",
+        "tex": "$$g_{\\text{th}} = \\frac{1}{2L}\\ln\\left(\\frac{1}{R_1R_2}\\right) + \\alpha$$",
+        "note": "$g_{\\text{th}}$ is the gain needed to start lasing, $L$ the gain-medium length, $R_1$ and $R_2$ the mirror power reflectivities, and $\\alpha$ the distributed loss per unit length; steady lasing clamps the gain at this value."
+      },
+      "figure": { "caption": "A Fabry-Perot cavity: the gain medium sits between a high reflector and a partially transmitting output coupler, with the beam bouncing until gain exceeds loss." },
+      "example": {
+        "title": "Threshold of a He-Ne cavity",
+        "problem": "A He-Ne tube of length $L = 0.30\\,\\text{m}$ sits between mirrors with $R_1 = 0.99$ and $R_2 = 0.95$. Neglecting distributed loss, find the threshold gain.",
+        "steps": [
+          "Round-trip mirror product: $R_1R_2 = (0.99)(0.95) = 0.9405$.",
+          "Logarithmic loss term: $\\ln(1/0.9405) = \\ln(1.0633) = 0.0614$.",
+          "Divide by twice the length: $g_{\\text{th}} = 0.0614/(0.60) = 0.102\\,\\text{m}^{-1}$.",
+          "In per-cm units this is $0.00102\\,\\text{cm}^{-1}$, which the discharge must exceed before the beam appears."
+        ],
+        "result": "$g_{\\text{th}} \\approx 0.10\\,\\text{m}^{-1}$."
+      },
+      "checks": [
+        { "question": "A cavity has $L = 0.50\\,\\text{m}$ and $R_1 = R_2 = 0.98$ with no other loss. Compute $g_{\\text{th}}$ in m^-1 to two decimals.", "answer": 0.04, "placeholder": "Enter a number" },
+        { "question": "What is the partially transmitting mirror that lets the beam escape called?", "answer": ["output coupler", "coupler"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: trapping a standing wave",
+        "description": "Tune frequency and wavelength until a whole number of half-waves fits between the mirrors.",
+        "config": { "mode": "standing" },
+        "sliders": [
+          { "key": "frequency", "label": "Frequency", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "Hz" },
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 4, "step": 0.1, "value": 2, "unit": "m" }
+        ]
+      }
+    },
+    {
+      "title": "Cavity Modes: The Allowed Notes",
+      "paragraphs": [
+        "Only standing waves that fit exactly between the mirrors survive, just as a guitar string supports only harmonics that vanish at both ends. The round-trip phase must be a multiple of $2\\pi$, giving <strong>longitudinal modes</strong> at frequencies $\\nu_q = qc/2nL$ for integers $q$, where $n$ is the refractive index and $L$ the mirror spacing. Adjacent modes are separated by $\\Delta\\nu = c/2nL$: for a $30\\,\\text{cm}$ helium-neon tube this spacing is $500\\,\\text{MHz}$, a small fraction of the $474\\,\\text{THz}$ red carrier, so the cavity supports nearly a million half-wavelengths.",
+        "In addition to these longitudinal notes, the beam can vibrate sideways in transverse patterns labeled TEM$_{mn}$, where $m$ and $n$ count the dark nodal lines across the spot. The fundamental TEM$_{00}$ mode is a smooth Gaussian disc with no nodes, the brightest and most focusable pattern, while higher-order modes look like grids of bright lobes separated by dark lines. Designers force TEM$_{00}$ operation with a small aperture that starves the wider higher-order modes of gain, trading some power for a clean, tight beam.",
+        "A free-running laser usually oscillates on every mode that falls inside its gain bandwidth: the $1.5\\,\\text{GHz}$-wide helium-neon line covers about three $500\\,\\text{MHz}$-spaced modes, so its output is really three close frequencies beating together. Heating or vibration shifts the cavity length and makes the laser hop between modes, broadening measurements. Precision instruments therefore enforce single-frequency operation with intracavity etalons that pass only one mode, or with microchip cavities so short that the mode spacing exceeds the entire gain width and only one note can sound."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Longitudinal cavity modes",
+        "tex": "$$\\nu_q = \\frac{qc}{2nL}, \\qquad \\Delta\\nu = \\frac{c}{2nL}$$",
+        "note": "$\\nu_q$ is the frequency of mode number $q$ (a large integer), $c$ the speed of light, $n$ the intracavity refractive index, $L$ the mirror spacing, and $\\Delta\\nu$ the frequency gap between neighboring modes."
+      },
+      "figure": { "caption": "Longitudinal cavity modes as standing waves: only whole half-wavelengths fit between mirrors, spaced by c/2L under the broad gain curve." },
+      "example": {
+        "title": "How many modes in a He-Ne laser?",
+        "problem": "A He-Ne laser has mirror spacing $L = 0.30\\,\\text{m}$ with $n \\approx 1$. Find the longitudinal mode spacing and estimate how many modes fit inside the $1.5\\,\\text{GHz}$ gain bandwidth.",
+        "steps": [
+          "Mode spacing: $\\Delta\\nu = c/2L = (3.00\\times 10^{8})/(0.60) = 5.00\\times 10^{8}\\,\\text{Hz} = 500\\,\\text{MHz}$.",
+          "Carrier frequency check: $\\nu = c/\\lambda = 3.00\\times 10^{8}/6.328\\times 10^{-7} = 474\\,\\text{THz}$, so $q = 2L/\\lambda \\approx 948\\,000$.",
+          "Modes under the gain curve: $1.5\\,\\text{GHz}/0.50\\,\\text{GHz} = 3$."
+        ],
+        "result": "$\\Delta\\nu = 500\\,\\text{MHz}$ with about 3 modes oscillating."
+      },
+      "checks": [
+        { "question": "A $0.75\\,\\text{m}$ cavity ($n = 1$) has what mode spacing in MHz?", "answer": 200, "placeholder": "Enter a number" },
+        { "question": "What is the smooth Gaussian beam with no nodal lines called: the fundamental or the harmonic mode?", "answer": ["fundamental", "tem00"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Coherence: Marching in Lockstep",
+      "paragraphs": [
+        "Temporal coherence measures how long a wave remembers its own phase. A perfectly monochromatic wave would oscillate predictably forever, but every real source spreads over a linewidth $\\Delta\\nu$, and components at different frequencies drift apart after a <strong>coherence time</strong> $\\tau_c \\approx 1/\\Delta\\nu$. Multiplying by the speed of light gives the <strong>coherence length</strong> $L_c = c/\\Delta\\nu = \\lambda^2/\\Delta\\lambda$, the maximum path difference over which the beam can still interfere with itself. A helium-neon laser with a $1\\,\\text{MHz}$ linewidth stays coherent over about $300\\,\\text{m}$, while white light forgets itself within a single wavelength.",
+        "Spatial coherence measures whether the phase is locked across the face of the beam rather than along it. Light from an extended glowing filament arrives from many independent points, so two slits sample unrelated phases and no interference fringes form; light from a single transverse laser mode behaves like one giant atom radiating in unison, and fringes appear even for widely separated slits. This is why a laser pointer casts the grainy pattern called speckle on a wall: every point of the rough surface scatters mutually coherent light, and the scattered waves interfere randomly bright and dark.",
+        "Interferometry turns coherence length into a ruler: in a Michelson interferometer the fringes wash out once one arm exceeds the other by more than $L_c$. Ordinary filtered sunlight manages only micrometers, an LED reaches tens of micrometers, and an unstabilized diode laser spans millimeters, which is why holograms demand better sources. A stabilized helium-neon laser holds fringes over hundreds of meters, and research systems with hertz-level linewidths stay coherent across continents, enabling gravitational-wave detectors like LIGO to sense mirror motions smaller than a proton width."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Coherence length",
+        "tex": "$$L_c = \\frac{c}{\\Delta\\nu} = \\frac{\\lambda^2}{\\Delta\\lambda}$$",
+        "note": "$L_c$ is the coherence length, $c$ the speed of light, $\\Delta\\nu$ the frequency linewidth, $\\lambda$ the center wavelength, and $\\Delta\\lambda$ the wavelength linewidth; interference fringes survive only for path differences well below $L_c$."
+      },
+      "figure": { "caption": "Two waves with slightly different frequencies stay in step over the coherence length and then drift apart, washing out interference fringes." },
+      "example": {
+        "title": "Laser versus LED coherence",
+        "problem": "A stabilized He-Ne laser has a linewidth of $\\Delta\\nu = 1.0\\,\\text{MHz}$. What is its coherence length, and how does it compare with an LED of linewidth $\\Delta\\lambda = 20\\,\\text{nm}$ at $\\lambda = 600\\,\\text{nm}$?",
+        "steps": [
+          "He-Ne: $L_c = c/\\Delta\\nu = (3.00\\times 10^{8})/(1.0\\times 10^{6}) = 300\\,\\text{m}$.",
+          "LED center in meters: $\\lambda = 6.00\\times 10^{-7}\\,\\text{m}$, $\\Delta\\lambda = 2.0\\times 10^{-8}\\,\\text{m}$.",
+          "LED: $L_c = \\lambda^2/\\Delta\\lambda = (6.00\\times 10^{-7})^2/(2.0\\times 10^{-8}) = 1.8\\times 10^{-5}\\,\\text{m} = 18\\,\\mu\\text{m}$.",
+          "The laser stays coherent over a distance ten million times larger, which is why only the laser can record a hologram."
+        ],
+        "result": "$L_c \\approx 300\\,\\text{m}$ for the laser versus $18\\,\\mu\\text{m}$ for the LED."
+      },
+      "checks": [
+        { "question": "A diode laser has linewidth $\\Delta\\nu = 100\\,\\text{MHz}$. Find $L_c$ in meters.", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Which kind of coherence describes phase locked across the face of the beam: temporal or spatial?", "answer": ["spatial"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: beats wash out coherence",
+        "description": "Shift the phase between two close frequencies and watch the interference pattern slide and fade.",
+        "config": { "mode": "beat" },
+        "sliders": [
+          { "key": "frequency", "label": "Frequency", "min": 0.5, "max": 5, "step": 0.1, "value": 1, "unit": "Hz" },
+          { "key": "phase", "label": "Phase shift", "min": 0, "max": 360, "step": 5, "value": 0, "unit": "deg" }
+        ]
+      }
+    },
+    {
+      "title": "A Zoo of Lasers: Gas, Solid, and Diode",
+      "paragraphs": [
+        "Gas lasers were the workhorses of the early laser age. The helium-neon laser produces a few milliwatts of highly coherent $633\\,\\text{nm}$ red light for alignment, barcode scanning, and teaching labs, while the argon-ion laser delivers watts of blue-green lines for retinal surgery and light shows. The carbon-dioxide laser is the industrial heavyweight: its $10.6\\,\\mu\\text{m}$ infrared output reaches kilowatts with excellent efficiency, cutting steel and engraving wood, and excimer lasers firing ultraviolet pulses etch the microscopic transistors inside computer chips.",
+        "Solid-state lasers store energy in ions frozen inside crystals or glass. Maiman's ruby laser used chromium ions flashing $694\\,\\text{nm}$ pulses, and the modern Nd:YAG laser uses neodymium ions emitting at $1064\\,\\text{nm}$ with high efficiency, Q-switched into giant nanosecond pulses for range-finding and tattoo removal. Titanium-sapphire crystals tune across $700$ to $1000\\,\\text{nm}$ and generate femtosecond pulses that cut corneas and probe chemical bonds, while fiber lasers confine both pump and signal inside doped glass strands to deliver kilowatts through a flexible cable with superb beam quality.",
+        "Semiconductor <strong>diode lasers</strong> are the lasers you own by the dozen: they read discs, point at screens, pump fiber links, and feed solid-state lasers. Light comes from electrons dropping across the band gap $E_g$ of a p-n junction, so the wavelength is set by the material itself through $\\lambda = hc/E_g$: infrared $780\\,\\text{nm}$ diodes read CDs, $650\\,\\text{nm}$ diodes read DVDs, and $405\\,\\text{nm}$ gallium-nitride diodes read Blu-ray discs. Diodes convert electricity to light at over fifty percent efficiency, and their main waste heat comes from the quantum defect, the energy gap between each pump photon absorbed and each laser photon emitted."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Diode wavelength from band gap",
+        "tex": "$$\\lambda = \\frac{hc}{E_g}, \\qquad \\lambda(\\text{nm}) \\approx \\frac{1240}{E_g(\\text{eV})}$$",
+        "note": "$\\lambda$ is the emission wavelength, $h$ Planck constant, $c$ the speed of light, and $E_g$ the semiconductor band-gap energy; larger gaps give bluer light."
+      },
+      "figure": { "caption": "The laser family tree by wavelength: excimer UV, diode and HeNe visible, Nd:YAG near-infrared, and CO2 far-infrared at 10.6 micrometers." },
+      "example": {
+        "title": "Band gap of a Blu-ray diode",
+        "problem": "Blu-ray players use gallium-nitride diodes emitting at $405\\,\\text{nm}$. What band-gap energy does this imply?",
+        "steps": [
+          "Use the shortcut form: $E_g(\\text{eV}) = 1240/\\lambda(\\text{nm})$.",
+          "Substitute: $E_g = 1240/405 = 3.06\\,\\text{eV}$.",
+          "In joules: $E_g = (3.06)(1.602\\times 10^{-19}) = 4.90\\times 10^{-19}\\,\\text{J}$."
+        ],
+        "result": "$E_g \\approx 3.1\\,\\text{eV}$."
+      },
+      "checks": [
+        { "question": "A DVD diode emits at $650\\,\\text{nm}$. Find its band gap in eV to two decimals.", "answer": 1.91, "placeholder": "Enter a number" },
+        { "question": "Which laser family emits when electrons cross a p-n junction?", "answer": ["diode", "semiconductor", "laser diode"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Applications, Beams, and Safety",
+      "paragraphs": [
+        "A laser beam can be focused to a spot whose diameter is set by diffraction, $d = 2.44\\lambda f/D$, where $f/D$ is the lens f-number. A $1064\\,\\text{nm}$ cutting laser through an $f/4$ lens lands in a spot about $10\\,\\mu\\text{m}$ wide, so even a hundred watts concentrates to gigawatts per square centimeter, vaporizing steel. The same focusability lets surgeons seal retinal tears with micron precision and lets Blu-ray optics squeeze twice the data of a DVD into the same disc area by moving from red to blue light.",
+        "Pulsed lasers are stopwatches made of light: a rangefinder fires a short pulse and times its echo, giving the distance as $d = c\\Delta t/2$, the factor of two accounting for the round trip. Surveyors map terrain, spacecraft dock, and self-driving cars build live 3D maps with scanning lidar using exactly this relation, while continuous lasers carry terabits through fiber links and stabilize atomic clocks. In medicine, Q-switched pulses shatter kidney stones and tattoos by dumping energy faster than heat can spread, sparing the surrounding tissue.",
+        "The eye turns even modest lasers into retinal hazards, because the lens focuses a collimated beam to a spot only about $20\\,\\mu\\text{m}$ wide, raising the irradiance on the retina by roughly one hundred thousand times. That is why lasers carry safety classes from harmless Class 1 (enclosed or microwatt devices) to Class 4 (burning, blinding beams needing interlocks, beam blocks, and wavelength-matched goggles rated by optical density). Never stare into any beam, remove reflective jewelry before alignment work, and terminate every beam path: with these habits, lasers are among the safest precision tools in science and industry."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Laser time-of-flight ranging",
+        "tex": "$$d = \\frac{c\\Delta t}{2}$$",
+        "note": "$d$ is the distance to the target, $c = 3.00\\times 10^{8}\\,\\text{m/s}$ the speed of light, and $\\Delta t$ the measured round-trip time of the pulse; the factor of two accounts for the journey out and back."
+      },
+      "figure": { "caption": "Laser rangefinder geometry: a pulse travels to the target and back, so distance equals light speed times echo time divided by two." },
+      "example": {
+        "title": "Ranging a mountain cabin",
+        "problem": "A handheld laser rangefinder fires a pulse at a mountain cabin and detects the echo $6.70\\,\\mu\\text{s}$ later. How far away is the cabin?",
+        "steps": [
+          "Convert the echo time: $\\Delta t = 6.70\\times 10^{-6}\\,\\text{s}$.",
+          "Round-trip distance: $c\\Delta t = (3.00\\times 10^{8})(6.70\\times 10^{-6}) = 2010\\,\\text{m}$.",
+          "One-way distance: $d = 2010/2 = 1005\\,\\text{m}$."
+        ],
+        "result": "$d \\approx 1.00\\,\\text{km}$."
+      },
+      "checks": [
+        { "question": "A lidar echo returns after $1.00\\,\\mu\\text{s}$. How far is the target in meters?", "answer": 150, "placeholder": "Enter a number" },
+        { "question": "Which part of the eye does a visible laser beam most endanger?", "answer": ["retina"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "wave",
+        "title": "Mini Experiment: lidar speed gun",
+        "description": "Adjust the laser frequency and wavelength to see how motion shifts the echo a traffic lidar measures.",
+        "config": { "mode": "doppler" },
+        "sliders": [
+          { "key": "frequency", "label": "Laser frequency", "min": 0.5, "max": 5, "step": 0.1, "value": 2, "unit": "Hz" },
+          { "key": "wavelength", "label": "Wavelength", "min": 0.5, "max": 4, "step": 0.1, "value": 1, "unit": "m" }
+        ]
+      }
+    }
+  ]
+}

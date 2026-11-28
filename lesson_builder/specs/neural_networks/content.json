@@ -1,0 +1,288 @@
+{
+  "slug": "neural_networks",
+  "title": "Neural Networks & Perceptrons",
+  "subtitle": "Build neural networks from a single perceptron to deep architectures, and master activations, backpropagation, and training curves through interactive simulators and worked numerical examples.",
+  "heroLead": "Networks That Learn",
+  "overview": "Perceptrons draw lines, stacked layers bend them into curves, and backpropagation tunes every weight from the error signal. This lesson follows that full arc from the 1957 perceptron to modern deep networks, with activation functions, loss landscapes, optimization, regularization, and evaluation metrics explained through eight chapters of worked examples and hands-on simulation.",
+  "sim": {
+    "type": "graph",
+    "title": "Loss Valley: Gradient Descent Explorer",
+    "description": "Change the valley shape and starting point, then watch the gradient shrink as the descent rolls toward the minimum.",
+    "config": { "mode": "quadratic" },
+    "sliders": [
+      { "key": "a", "label": "Valley curvature (a)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Valley shift (b)", "min": -3, "max": 3, "step": 0.1, "value": 0, "unit": "" },
+      { "key": "x0", "label": "Start position (x0)", "min": -4, "max": 4, "step": 0.1, "value": 3, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Perceptron: A Neuron That Draws a Line",
+      "paragraphs": [
+        "A <strong>perceptron</strong> is the simplest possible neuron: it takes several numbers in, computes a weighted sum, and fires a one or a zero depending on which side of a threshold the sum falls. Mathematically it forms $z = w_1 x_1 + w_2 x_2 + b$, where the <strong>weights</strong> $w_i$ scale each input and the <strong>bias</strong> $b$ shifts the threshold. Frank Rosenblatt introduced this device in 1957 as a model of visual learning, and its training rule already contained the seed of all modern deep learning.",
+        "Geometrically, a perceptron draws a straight dividing line through its input space: every input on one side is classified as a one and every input on the other side as a zero. Problems a single line can separate, such as the AND and OR logic gates, are called <strong>linearly separable</strong>, and the perceptron learns them quickly. The famous XOR gate defeats it, because no single line can isolate the two opposite corners of the square from the other two, a limitation that motivated deeper networks.",
+        "The perceptron learns by correcting its mistakes one example at a time: whenever it misclassifies an input, it nudges each weight in the direction that would have helped, by adding a small multiple of the input to the weights. Correct classifications leave the weights untouched, so learning stops exactly when every training example is classified correctly. A celebrated theorem guarantees this rule converges for any linearly separable data set, but it also thrashes forever on data like XOR that no line can split."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Perceptron output",
+        "tex": "$$z = \\sum_{i} w_i x_i + b,\\qquad \\hat{y} = 1 \\text{ if } z \\ge 0 \\text{ else } 0$$",
+        "note": "$x_i$ are the inputs, $w_i$ the learned weights, $b$ the bias, $z$ the weighted sum, and $\\hat{y}$ the binary output; the rule draws a linear boundary through the input space."
+      },
+      "figure": { "caption": "A perceptron with inputs x1 and x2, weights 0.5 and 0.5, bias -0.75, a summation node, and a step unit producing the AND output." },
+      "example": {
+        "title": "An AND gate from one perceptron",
+        "problem": "Show that a perceptron with weights $w_1 = 0.5$, $w_2 = 0.5$ and bias $b = -0.75$ computes the AND function on binary inputs.",
+        "steps": [
+          "Input $(0,0)$: $z = 0.5(0) + 0.5(0) - 0.75 = -0.75 < 0$, so $\\hat{y} = 0$.",
+          "Input $(1,0)$: $z = 0.5(1) + 0.5(0) - 0.75 = -0.25 < 0$, so $\\hat{y} = 0$; by symmetry $(0,1)$ also gives $0$.",
+          "Input $(1,1)$: $z = 0.5 + 0.5 - 0.75 = 0.25 \\ge 0$, so $\\hat{y} = 1$.",
+          "The outputs $0, 0, 0, 1$ match the AND truth table exactly."
+        ],
+        "result": "$\\hat{y} = x_1 \\text{ AND } x_2$ for all four input pairs."
+      },
+      "checks": [
+        { "question": "A perceptron has weights $w_1 = 0.6$, $w_2 = 0.6$ and bias $b = -1.0$. What is $z$ for input $(1, 1)$?", "answer": 0.2, "placeholder": "Enter a number" },
+        { "question": "What name is given to the line or hyperplane separating the two classes?", "answer": ["decision boundary", "boundary", "hyperplane"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Activation Functions: Giving Networks Their Curves",
+      "paragraphs": [
+        "Stacking perceptrons with only step or linear outputs gains nothing, because a stack of linear maps collapses into a single linear map no matter how many layers it has. Real networks therefore pass each weighted sum through a nonlinear <strong>activation function</strong> before sending it onward. This one change lets hidden layers warp straight lines into curves, so deeper stacks can carve out the tangled decision regions that vision, speech, and game playing demand.",
+        "The classic choices are the logistic <strong>sigmoid</strong> $\\sigma(z) = 1/(1 + e^{-z})$, which squashes any input into the range $(0, 1)$, and the hyperbolic tangent, which squashes into $(-1, 1)$. Both saturate for large inputs, so their slopes shrink toward zero and gradients can vanish during training. The modern default is the <strong>ReLU</strong>, $\\text{ReLU}(z) = \\max(0, z)$, which passes positive signals through unchanged, kills negatives outright, and keeps a healthy gradient of one on its active side.",
+        "The output layer uses an activation matched to the task: a single sigmoid for yes-or-no questions, a <strong>softmax</strong> that turns raw scores into probabilities summing to one for multi-class choices, and no activation at all for plain number prediction. Hidden layers almost always use ReLU or a close cousin such as GELU, because they train faster and resist saturation. Choosing activations well is often the difference between a network that learns in minutes and one that never learns at all."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Sigmoid and ReLU",
+        "tex": "$$\\sigma(z) = \\frac{1}{1 + e^{-z}},\\qquad \\text{ReLU}(z) = \\max(0, z)$$",
+        "note": "$z$ is the weighted sum entering the neuron, $\\sigma(z)$ squashes it into $(0,1)$ with slope $\\sigma(1-\\sigma)$, and ReLU keeps positives and zeroes negatives."
+      },
+      "figure": { "caption": "Sigmoid and ReLU activation curves on shared axes, with the sigmoid passing through (0, 0.5) and the ReLU bending at the origin." },
+      "example": {
+        "title": "Evaluating activations by hand",
+        "problem": "Evaluate the sigmoid at $z = 0$ and $z = 2$, and the ReLU at $z = -3$ and $z = 2.5$.",
+        "steps": [
+          "$\\sigma(0) = 1/(1 + e^0) = 1/2 = 0.5$, the midpoint of the squash.",
+          "$\\sigma(2) = 1/(1 + e^{-2}) = 1/(1 + 0.1353) = 0.881$ to three decimals.",
+          "$\\text{ReLU}(-3) = \\max(0, -3) = 0$; negatives are killed.",
+          "$\\text{ReLU}(2.5) = \\max(0, 2.5) = 2.5$; positives pass through."
+        ],
+        "result": "$\\sigma(0) = 0.5$, $\\sigma(2) \\approx 0.881$, $\\text{ReLU}(-3) = 0$, $\\text{ReLU}(2.5) = 2.5$."
+      },
+      "checks": [
+        { "question": "What is $\\sigma(0)$, the sigmoid of zero?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "Which activation returns zero for every negative input?", "answer": ["relu", "rectified linear unit"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: steepness and shift of the S-curve",
+        "description": "Change the steepness and shift to see how the sigmoid slides and sharpens while keeping its 0-to-1 squash.",
+        "config": { "mode": "exp" },
+        "sliders": [
+          { "key": "a", "label": "Steepness (a)", "min": 0.5, "max": 5, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Shift (b)", "min": -3, "max": 3, "step": 0.1, "value": 0, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Layers and Architectures: Stacking Neurons",
+      "paragraphs": [
+        "A <strong>layer</strong> is a group of neurons that all read the same inputs and compute their activations in parallel, and a network stacks layers so each one builds on the features of the last. The first layer sees raw inputs such as pixels, hidden layers combine them into edges, shapes, and object parts, and the output layer votes on the final answer. In a <strong>fully connected</strong> layer every neuron reads every value from the layer before, so information mixes completely at each step.",
+        "Depth and width play different roles: <strong>depth</strong> is the number of layers and <strong>width</strong> is the neurons per layer. A famous <strong>universal approximation</strong> result says one wide hidden layer can approximate any continuous function, yet in practice deep stacks learn far more efficiently, because each layer reuses the patterns built by the one below. That is why image networks use dozens of layers rather than one giant one, with early layers detecting edges and late layers recognizing faces.",
+        "Every connection carries a weight and every neuron carries a bias, so networks grow large fast: a layer with $m$ inputs and $n$ outputs holds $(m + 1) n$ parameters. A tiny $2$-$4$-$1$ network already has $17$ of them, and modern vision models hold tens of millions. Counting parameters matters because each one must be learned from data, and a model with far more parameters than training examples will happily memorize noise instead of learning the pattern."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Parameters of a dense layer",
+        "tex": "$$P = (m + 1) \\times n$$",
+        "note": "$m$ is the number of inputs, $n$ the number of neurons, the $+1$ counts one bias per neuron, and $P$ is the total learnable parameters in the layer."
+      },
+      "figure": { "caption": "A fully connected 2-4-1 network with two input nodes, four hidden neurons, one output, and 17 labelled parameters." },
+      "example": {
+        "title": "Counting a 2-4-1 network",
+        "problem": "A network has $2$ inputs, one hidden layer of $4$ neurons, and $1$ output. How many learnable parameters does it hold?",
+        "steps": [
+          "Hidden layer: $m = 2$ inputs, $n = 4$ neurons, so $P = (2 + 1) \\times 4 = 12$.",
+          "Output layer: $m = 4$ inputs, $n = 1$ neuron, so $P = (4 + 1) \\times 1 = 5$.",
+          "Add both layers: $12 + 5 = 17$ parameters in total."
+        ],
+        "result": "$17$ learnable parameters ($12$ hidden plus $5$ output)."
+      },
+      "checks": [
+        { "question": "A dense layer has $3$ inputs and $2$ outputs. How many parameters does it hold?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "What is any layer between the input and output layers called?", "answer": ["hidden", "hidden layer"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Loss Functions and Training Data",
+      "paragraphs": [
+        "Training needs a score to improve, and that score is the <strong>loss function</strong>: a single number measuring how wrong the predictions are. For predicting numbers the standard choice is the mean squared error, the average of the squared gaps between predictions and targets, which punishes large mistakes far more than small ones. For classification the standard is <strong>cross-entropy</strong>, which punishes confident wrong answers steeply and rewards probability placed on the true class.",
+        "Data is split into three roles with strict walls between them: the <strong>training set</strong> sets the weights, the <strong>validation set</strong> tunes choices like the learning rate and spots overfitting, and the <strong>test set</strong> is locked away until the very end for one honest final score. Peeking at the test set during development leaks information and inflates the score, like practicing an exam on the exact exam questions. A common split is $70$ percent train, $15$ percent validation, and $15$ percent test.",
+        "Learning means walking downhill on the loss surface: <strong>gradient descent</strong> computes the slope of the loss with respect to each weight and steps every weight a little way against that slope. The step size is the <strong>learning rate</strong>, the most important knob in training, because tiny steps crawl while giant steps leap over the valley and diverge. Repeating this step over many passes through the data slowly carves the random initial weights into a working model."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Mean squared error",
+        "tex": "$$\\text{MSE} = \\frac{1}{n} \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2$$",
+        "note": "$y_i$ are the $n$ targets, $\\hat{y}_i$ the predictions, and the average squared gap is the regression loss minimized during training."
+      },
+      "figure": { "caption": "A data split bar with 70 percent train, 15 percent validation, and 15 percent test, beside a loss curve with a downhill gradient step." },
+      "example": {
+        "title": "MSE of three predictions",
+        "problem": "Targets are $y = [2, 4, 6]$ and predictions are $\\hat{y} = [2.5, 3.5, 6.5]$. Compute the mean squared error.",
+        "steps": [
+          "Errors: $2 - 2.5 = -0.5$, $4 - 3.5 = 0.5$, $6 - 6.5 = -0.5$.",
+          "Squared errors: $0.25$, $0.25$, $0.25$.",
+          "Mean: $(0.25 + 0.25 + 0.25)/3 = 0.75/3 = 0.25$."
+        ],
+        "result": "$\\text{MSE} = 0.25$."
+      },
+      "checks": [
+        { "question": "Targets $[0, 2]$ and predictions $[1, 1]$: what is the MSE?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Which data split tunes hyperparameters and detects overfitting?", "answer": ["validation", "validation set"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: noise versus fit",
+        "description": "Raise the noise and sample size to see when a straight-line fit stops trusting the scattered points.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "noise", "label": "Noise", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" },
+          { "key": "n", "label": "Sample size (n)", "min": 5, "max": 100, "step": 5, "value": 20, "unit": "points" }
+        ]
+      }
+    },
+    {
+      "title": "Backpropagation: Assigning the Blame",
+      "paragraphs": [
+        "A network with millions of weights needs the slope of the loss with respect to every single one, and computing each slope separately would take millions of expensive evaluations. <strong>Backpropagation</strong> solves this by reusing work: it runs one forward pass to get the prediction, then sweeps backward applying the <strong>chain rule</strong> layer by layer. Each layer receives how much the loss cares about its outputs and passes back how much it cares about its inputs.",
+        "The chain rule is the whole trick: if the loss depends on a prediction, the prediction on a weighted sum, and the sum on a weight, then the loss slope at that weight is the product of the three local slopes. Every neuron therefore only needs its own local derivative, and multiplying these along each path from loss to weight assigns every weight its fair share of the blame. This is why smooth activations with clean derivatives, like sigmoid and ReLU, train so much better than hard steps.",
+        "Consider one weight $w$ making the prediction $\\hat{y} = w x$ with squared-error loss $L = (y - \\hat{y})^2$. The chain rule gives $dL/dw = -2x(y - wx)$, a single number saying how fast the loss falls as $w$ grows. The update $w := w - lr \\times dL/dw$ steps $w$ against that slope, shrinking the error a little each time. Run this forward-backward-update loop over the whole data set and every weight in a deep network learns its job."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Chain rule and weight update",
+        "tex": "$$\\frac{dL}{dw} = \\frac{dL}{d\\hat{y}} \\cdot \\frac{d\\hat{y}}{dz} \\cdot \\frac{dz}{dw},\\qquad w := w - lr \\cdot \\frac{dL}{dw}$$",
+        "note": "$L$ is the loss, $\\hat{y}$ the prediction, $z$ the weighted sum, $w$ the weight, and $lr$ the learning rate; the product carries the error signal backward one layer."
+      },
+      "figure": { "caption": "The backpropagation chain from loss L through prediction yhat and sum z to weight w, with local derivatives multiplying backward." },
+      "example": {
+        "title": "One backprop step by hand",
+        "problem": "A single weight starts at $w = 2$ with input $x = 2$, target $y = 5$, loss $L = (y - wx)^2$, and learning rate $lr = 0.1$. Take one gradient step.",
+        "steps": [
+          "Prediction: $\\hat{y} = 2 \\times 2 = 4$; loss $L = (5 - 4)^2 = 1$.",
+          "Gradient: $dL/dw = -2(2)(5 - 4) = -4$.",
+          "Update: $w := 2 - 0.1 \\times (-4) = 2.4$.",
+          "Check: new $\\hat{y} = 4.8$, new $L = (5 - 4.8)^2 = 0.04$, down from $1$."
+        ],
+        "result": "$w = 2.4$ after one step, with loss falling from $1$ to $0.04$."
+      },
+      "checks": [
+        { "question": "With $x = 1$, $y = 3$, $w = 1$, what is $dL/dw = -2x(y - wx)$?", "answer": -4, "placeholder": "Enter a number" },
+        { "question": "Which calculus rule splits the gradient into a product of local derivatives?", "answer": ["chain rule", "chain"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Optimization in Practice: Rates, Batches, Curves",
+      "paragraphs": [
+        "The <strong>learning rate</strong> decides how far each gradient step travels, and its setting shapes the whole training run. A tiny rate crawls reliably downhill but can take thousands of extra epochs, while a huge rate leaps across the valley, oscillates, or explodes to overflow. Practitioners often start near one hundredth or one thousandth and shrink the rate when progress stalls, a schedule that hurries early and settles carefully late.",
+        "Real training never uses the whole data set per step; it uses <strong>mini-batch</strong> gradient descent, averaging the gradient over a few dozen random examples. Small batches add noise that can bounce the weights out of bad shallow dips, while large batches give steadier but more expensive steps. Add-ons like <strong>momentum</strong>, which rolls a running average of past gradients, and Adam, which adapts each weight's own step size, usually reach good answers in far fewer epochs.",
+        "A <strong>training curve</strong> plots loss against epoch and reads like a health chart: healthy loss plunges, then bends toward flat as the model converges. If the training loss keeps falling while the validation loss climbs back up, the model has started memorizing noise, and <strong>early stopping</strong> halts training at the validation minimum. Watching both curves together is the cheapest diagnostic in deep learning, and experts check them before touching anything else."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - SGD weight update",
+        "tex": "$$w := w - lr \\cdot g$$",
+        "note": "$w$ is a weight, $lr$ the learning rate, and $g$ the mini-batch gradient of the loss; momentum and Adam scale this step using running gradient history."
+      },
+      "figure": { "caption": "Training and validation loss curves across epochs, with an early-stopping marker at the validation minimum and an overfit zone after it." },
+      "example": {
+        "title": "Five SGD steps with a fixed gradient",
+        "problem": "A weight starts at $w = 10$ with a steady gradient $g = 4$ and learning rate $lr = 0.05$. Where is it after $5$ steps?",
+        "steps": [
+          "One step moves $lr \\times g = 0.05 \\times 4 = 0.2$ downhill.",
+          "Five steps move $5 \\times 0.2 = 1.0$ in total.",
+          "$w = 10 - 1.0 = 9.0$."
+        ],
+        "result": "$w = 9.0$ after five steps."
+      },
+      "checks": [
+        { "question": "A weight $w = 5$ has gradient $g = 2$ and $lr = 0.1$. What is $w$ after one SGD step?", "answer": 4.8, "placeholder": "Enter a number" },
+        { "question": "If the loss explodes to NaN, should the learning rate be increased or decreased?", "answer": ["decreased", "decrease", "lowered", "lower"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: step size on a valley",
+        "description": "Change the valley curvature and starting point to see how step size decides between smooth descent and wild oscillation.",
+        "config": { "mode": "derivative" },
+        "sliders": [
+          { "key": "a", "label": "Curvature (a)", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "x0", "label": "Start (x0)", "min": -4, "max": 4, "step": 0.1, "value": 3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Overfitting and Regularization",
+      "paragraphs": [
+        "A model that hugs every training point has usually memorized the noise along with the pattern, and it then stumbles on fresh data; this gap between training and test performance is <strong>overfitting</strong>. The opposite failure is <strong>underfitting</strong>, where the model is too simple to catch even the training pattern. Good modeling lives between them, and the bias-variance lens names the trade: rigid models err with bias while flexible models err with variance.",
+        "<strong>Regularization</strong> deliberately handicaps the model so it must earn its complexity: L2 <strong>weight decay</strong> adds a penalty on large weights to the loss, pulling them gently toward zero. <strong>Dropout</strong> takes a different route, randomly switching off a fraction of neurons on each training step so no neuron can lean on its neighbors. <strong>Early stopping</strong> and extra data through augmentation play the same game, all trading a little training accuracy for much better test accuracy.",
+        "The L2 penalty has a simple form: add $\\lambda$ times the sum of squared weights to the data loss, where the strength $\\lambda$ is tuned on the validation set. Large weights shrink most because squaring hits them hardest, leaving a smoother model that generalizes better. Dropout needs no formula at all during inference, since the full network runs with scaled weights; practitioners often drop $20$ to $50$ percent of hidden units and watch the validation curve to pick the sweet spot."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - L2-regularized loss",
+        "tex": "$$L_{total} = L_{data} + \\lambda \\sum_j w_j^2$$",
+        "note": "$L_{data}$ is the loss on the training data, $w_j$ are the weights, and $\\lambda$ sets how strongly large weights are penalized."
+      },
+      "figure": { "caption": "Noisy data fitted three ways: a flat underfit line, a smooth good fit, and a wiggly overfit curve threading every point." },
+      "example": {
+        "title": "Adding an L2 penalty",
+        "problem": "A model has weights $[2, -1, 0.5]$, data loss $0.8$, and L2 strength $\\lambda = 0.1$. Compute the regularized total loss.",
+        "steps": [
+          "Squared weights: $4$, $1$, $0.25$, summing to $5.25$.",
+          "Penalty: $0.1 \\times 5.25 = 0.525$.",
+          "Total: $0.8 + 0.525 = 1.325$."
+        ],
+        "result": "$L_{total} = 1.325$."
+      },
+      "checks": [
+        { "question": "Weights $[3, 4]$ with $\\lambda = 0.5$: what is the L2 penalty $\\lambda \\sum w^2$?", "answer": 12.5, "placeholder": "Enter a number" },
+        { "question": "Which regularization method randomly deactivates neurons during training?", "answer": ["dropout"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Modern Architectures and Measuring Success",
+      "paragraphs": [
+        "The same train-and-backprop loop powers every modern architecture; what changes is how neurons connect. <strong>Convolutional</strong> networks slide small filters across images to reuse edge detectors everywhere, <strong>recurrent</strong> networks loop hidden states forward to remember sequences, and <strong>transformers</strong> weigh every input against every other with attention. Each design bakes in an assumption about the data, which is why convolutions rule vision and transformers rule language.",
+        "Raw accuracy alone can mislead, especially when one class dominates, so evaluation starts from the <strong>confusion matrix</strong> of true and false positives and negatives. <strong>Precision</strong> asks what fraction of predicted positives are truly positive, while <strong>recall</strong> asks what fraction of real positives were found. A spam filter needs high precision so real mail survives, while a cancer screen needs high recall so no case slips through, and the F1 score balances the two.",
+        "A complete project runs the full loop: split the data, pick an architecture, train while watching both loss curves, stop at the validation minimum, and finally score the untouched test set once. If test accuracy disappoints, the curves say where to look: high training loss means a bigger model or longer run, while a wide train-test gap means more data or stronger regularization. This loop of measure, diagnose, and adjust is the daily craft of applied deep learning."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Accuracy, precision, recall",
+        "tex": "$$acc = \\frac{TP + TN}{TP + TN + FP + FN},\\quad prec = \\frac{TP}{TP + FP},\\quad rec = \\frac{TP}{TP + FN}$$",
+        "note": "$TP$, $TN$, $FP$, $FN$ are true and false positives and negatives; accuracy scores all correct answers while precision and recall dissect the positive predictions and the missed cases."
+      },
+      "figure": { "caption": "A two-by-two confusion matrix with TP 80, TN 10, FP 5, FN 5, reading accuracy 0.90, precision 0.941, and recall 0.941." },
+      "example": {
+        "title": "Reading a confusion matrix",
+        "problem": "A classifier reports $TP = 80$, $TN = 10$, $FP = 5$, $FN = 5$. Compute accuracy, precision, and recall.",
+        "steps": [
+          "Total cases: $80 + 10 + 5 + 5 = 100$.",
+          "Accuracy: $(80 + 10)/100 = 0.90$.",
+          "Precision: $80/(80 + 5) = 80/85 \\approx 0.941$.",
+          "Recall: $80/(80 + 5) = 80/85 \\approx 0.941$."
+        ],
+        "result": "$acc = 0.90$, $prec \\approx 0.941$, $rec \\approx 0.941$."
+      },
+      "checks": [
+        { "question": "With $TP = 70$, $TN = 20$, $FP = 10$, $FN = 0$, what is the accuracy?", "answer": 0.9, "placeholder": "Enter a number" },
+        { "question": "What fraction of predicted positives are truly positive: precision or recall?", "answer": ["precision"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: test-set size and measured accuracy",
+        "description": "Grow the test set to watch the measured accuracy settle toward the true rate as sampling noise shrinks.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Test cases (n)", "min": 10, "max": 500, "step": 10, "value": 100, "unit": "cases" },
+          { "key": "p", "label": "True accuracy (p)", "min": 0.5, "max": 0.99, "step": 0.01, "value": 0.9, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

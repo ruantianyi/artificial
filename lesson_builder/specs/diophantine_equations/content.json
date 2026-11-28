@@ -1,0 +1,289 @@
+{
+  "slug": "diophantine_equations",
+  "title": "Diophantine Equations",
+  "subtitle": "Hunt for whole-number solutions to famous equations, from linear puzzles and Pythagorean triples to Pell's equation and Fermat's Last Theorem.",
+  "heroLead": "The Hunt for",
+  "overview": "Named for Diophantus of Alexandria, Diophantine equations ask for integer solutions to polynomial equations. This lesson solves linear equations with the Euclidean algorithm, generates Pythagorean triples, rules out impossibilities with modular arithmetic, climbs Pell's equation via continued fractions, and traces the road to Fermat's Last Theorem.",
+  "sim": {
+    "type": "graph",
+    "title": "Lattice-Point Explorer: Where Curves Hit Integers",
+    "description": "Change the coefficients a, b, and c and watch where the graph passes exactly through integer lattice points.",
+    "config": { "mode": "quadratic" },
+    "sliders": [
+      { "key": "a", "label": "Quadratic coeff (a)", "min": -3, "max": 3, "step": 1, "value": 1, "unit": "" },
+      { "key": "b", "label": "Linear coeff (b)", "min": -6, "max": 6, "step": 1, "value": 0, "unit": "" },
+      { "key": "c", "label": "Constant (c)", "min": -10, "max": 10, "step": 1, "value": -5, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "What Makes an Equation Diophantine?",
+      "paragraphs": [
+        "Around 250 CE, the Alexandrian mathematician Diophantus wrote the Arithmetica, a collection of problems asking for rational and whole-number answers to algebraic equations. A <strong>Diophantine equation</strong> is any equation, usually polynomial with integer coefficients, for which we seek only integer (or sometimes rational) solutions. The line $2x + 3y = 7$ has infinitely many real points, but only a thin scattering of integer ones.",
+        "Restricting to integers changes everything: the equation $x^2 + y^2 = 3$ has a full circle of real solutions yet not a single integer one, while $x^2 - 2y^2 = 1$ has infinitely many, starting with $(x, y) = (3, 2)$ and $(17, 12)$. <strong>Integer solutions</strong> are also called lattice points, the grid crossings of the coordinate plane. Much of number theory is the art of deciding whether a curve passes through any lattice point at all.",
+        "This lesson follows one question through five landscapes: given an equation, find all its integer solutions or prove none exist. You will solve every <strong>linear Diophantine equation</strong> with the Euclidean algorithm, generate <strong>Pythagorean triples</strong> with Euclid's formula, kill impossible cases with <strong>modular obstructions</strong>, climb the infinite ladder of the <strong>Pell equation</strong>, and end at <strong>Fermat's Last Theorem</strong>, proved in 1995 after 358 years. Each method answers equations the earlier ones cannot touch."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The Diophantine question",
+        "tex": "$$P(x_1, x_2, \\ldots, x_n) = 0 \\quad \\text{with} \\quad x_i \\in \\mathbb{Z}$$",
+        "note": "$P$ is a polynomial with integer coefficients and each unknown $x_i$ must be an integer; a solution is a lattice point on the graph."
+      },
+      "figure": { "caption": "The circle x^2 + y^2 = 25 with its twelve integer lattice points highlighted on a grid, beside the circle x^2 + y^2 = 3 passing through no lattice point at all." },
+      "example": {
+        "title": "First lattice points",
+        "problem": "List all integer pairs $(x, y)$ with $x \\ge 0$ and $y \\ge 0$ satisfying $x + 2y = 6$.",
+        "steps": [
+          "$x = 6 - 2y$ must be a non-negative integer, so $y$ can be $0, 1, 2,$ or $3$.",
+          "$y = 0$ gives $x = 6$; $y = 1$ gives $x = 4$; $y = 2$ gives $x = 2$; $y = 3$ gives $x = 0$.",
+          "Larger $y$ makes $x$ negative, so the list is complete: four lattice points on the segment."
+        ],
+        "result": "$(6,0), (4,1), (2,2), (0,3)$: four non-negative integer solutions."
+      },
+      "checks": [
+        { "question": "How many integer pairs (x, y) with x >= 0 and y >= 0 satisfy x + 2y = 6?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "What do mathematicians call a point with all-integer coordinates?", "answer": ["lattice point", "lattice"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Linear Diophantine Equations: ax + by = c",
+      "paragraphs": [
+        "The equation $ax + by = c$ looks harmless, but its integer solutions are governed by a single number: $d = \\gcd(a, b)$, the <strong>greatest common divisor</strong> of the coefficients. Because $d$ divides both $a$ and $b$, it divides every combination $ax + by$, so a solution exists only if $d$ also divides $c$. This <strong>divisibility condition</strong> is both necessary and sufficient: $d \\mid c$ guarantees solutions, and $d \\nmid c$ forbids them.",
+        "When solutions exist there are infinitely many, spaced evenly along the line. If $(x_0, y_0)$ is one solution, then every solution has the form $x = x_0 + (b/d)t$ and $y = y_0 - (a/d)t$ for integers $t$, where the steps $b/d$ and $a/d$ are coprime. This <strong>general solution</strong> says the lattice points on the line form an arithmetic march: each step moves $b/d$ horizontally and $-a/d$ vertically. Finding one solution therefore finds them all.",
+        "A single solution comes from <strong>Bezout's identity</strong>: there are always integers $u$ and $v$ with $au + bv = d$, and scaling by $c/d$ gives a solution of the original equation. The extended Euclidean algorithm computes $u$ and $v$ mechanically, as the next chapter shows. For $6x + 10y = 14$, we have $d = 2$, and since $2 \\mid 14$ the solutions are $x = -1 + 5t$, $y = 2 - 3t$, easily checked by substitution."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Linear solvability and general solution",
+        "tex": "$$ax + by = c \\ \\text{solvable} \\iff \\gcd(a,b) \\mid c, \\quad x = x_0 + \\tfrac{b}{d}t,\\ y = y_0 - \\tfrac{a}{d}t$$",
+        "note": "$d = \\gcd(a,b)$; $(x_0,y_0)$ is any one solution and $t$ ranges over all integers."
+      },
+      "figure": { "caption": "The line 6x + 10y = 14 on a grid with lattice points at t = -1, 0, 1, 2 marked, showing the step pattern of +5 in x and -3 in y between consecutive solutions." },
+      "example": {
+        "title": "Solving 6x + 10y = 14",
+        "problem": "Find all integer solutions of $6x + 10y = 14$.",
+        "steps": [
+          "Compute $d = \\gcd(6, 10) = 2$. Since $2 \\mid 14$, solutions exist; divide through by $2$ to get $3x + 5y = 7$.",
+          "Spot one solution: $x = -1$, $y = 2$ works because $3(-1) + 5(2) = 7$.",
+          "With $a/d = 3$ and $b/d = 5$, the general solution is $x = -1 + 5t$, $y = 2 - 3t$ for $t \\in \\mathbb{Z}$.",
+          "Check $t = 1$: $x = 4$, $y = -1$, and $6(4) + 10(-1) = 24 - 10 = 14$."
+        ],
+        "result": "$x = -1 + 5t$, $y = 2 - 3t$ for all integers $t$."
+      },
+      "checks": [
+        { "question": "For 6x + 10y = 14 the general solution is x = -1 + 5t. What is x when t = 3?", "answer": 14, "placeholder": "Enter a number" },
+        { "question": "Solutions of ax + by = c exist exactly when gcd(a, b) does what to c?", "answer": ["divides", "divides c"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: hunting one solution",
+        "description": "Vary the coefficients a and b and watch the brute-force search find (or fail to find) an integer pair for ax + by = 14.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "a", "label": "Coefficient (a)", "min": 1, "max": 12, "step": 1, "value": 6, "unit": "" },
+          { "key": "b", "label": "Coefficient (b)", "min": 1, "max": 12, "step": 1, "value": 10, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "The Euclidean Algorithm and the Coin Problem",
+      "paragraphs": [
+        "The <strong>Euclidean algorithm</strong> finds $\\gcd(a, b)$ by repeated division with remainder: replace $(a, b)$ by $(b, r)$ where $a = bq + r$, and continue until the remainder is zero. For $(252, 198)$ the chain $252 = 198(1) + 54$, $198 = 54(3) + 36$, $54 = 36(1) + 18$, $36 = 18(2) + 0$ ends at $\\gcd = 18$ in four steps. It is fast because the numbers shrink quickly: the remainder is always less than half of the larger number every two steps.",
+        "Running the steps backwards expresses the gcd as a combination of the original numbers, which is the <strong>extended Euclidean algorithm</strong>. From $18 = 54 - 36(1)$ and $36 = 198 - 54(3)$, substitution gives $18 = 54(4) - 198(1)$, and using $54 = 252 - 198$ yields $18 = 252(4) + 198(-5)$. In general this back-substitution produces the Bezout coefficients $u$ and $v$ with $au + bv = d$, the seed of one particular solution.",
+        "When only non-negative solutions count, as with real coins, a new question appears: which amounts are unreachable? For coprime denominations $a$ and $b$, the <strong>Frobenius coin problem</strong> has the answer $ab - a - b$: every larger amount can be formed, and this one cannot. With $4$-cent and $7$-cent stamps, $4(7) - 4 - 7 = 17$ is the largest impossible postage, while $18 = 4 + 7 + 7$ and everything beyond works."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Euclidean step and Frobenius number",
+        "tex": "$$a = bq + r \\ \\Rightarrow\\ \\gcd(a,b) = \\gcd(b,r), \\qquad g = ab - a - b$$",
+        "note": "The Euclidean step replaces $(a,b)$ by $(b,r)$ until the remainder is $0$; for coprime coin denominations $a$ and $b$, $g$ is the largest amount that cannot be formed."
+      },
+      "figure": { "caption": "The Euclidean algorithm chain for gcd(252, 198) as four division boxes with quotients 1, 3, 1, 2 and remainders 54, 36, 18, 0, plus back-substitution arrows building 18 = 252(4) + 198(-5)." },
+      "example": {
+        "title": "Largest impossible postage",
+        "problem": "With $5$-cent and $8$-cent stamps, what is the largest postage that cannot be formed, and show that the next two amounts work?",
+        "steps": [
+          "$\\gcd(5, 8) = 1$, so $g = 5 \\cdot 8 - 5 - 8 = 27$ is the largest impossible amount.",
+          "$28 = 4(5) + 8$: four $5$-cent stamps and one $8$-cent stamp.",
+          "$29 = 5 + 3(8)$: one $5$-cent stamp and three $8$-cent stamps.",
+          "Check $27$: subtracting $8$s gives $27, 19, 11, 3$, none a multiple of $5$, so $27$ is indeed impossible."
+        ],
+        "result": "Largest impossible postage is $27$ cents."
+      },
+      "checks": [
+        { "question": "What is gcd(252, 198)?", "answer": 18, "placeholder": "Enter a number" },
+        { "question": "The largest amount that cannot be formed from coprime denominations is named for whom?", "answer": ["frobenius"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Pythagorean Triples and Euclid's Formula",
+      "paragraphs": [
+        "The equation $x^2 + y^2 = z^2$ asks which right triangles have all three sides integral, and the answers are called <strong>Pythagorean triples</strong>: $(3, 4, 5)$, $(5, 12, 13)$, $(8, 15, 17)$, and $(20, 21, 29)$ are the smallest. A triple is <strong>primitive</strong> when $x$, $y$, and $z$ share no common factor, so $(6, 8, 10)$ is just $(3, 4, 5)$ doubled and not primitive. The Babylonians listed such triples on the tablet Plimpton 322 around 1800 BCE, a thousand years before Pythagoras.",
+        "Euclid's formula manufactures every primitive triple from two parameters: choose coprime positive integers $m > n$, of opposite parity, and set $x = m^2 - n^2$, $y = 2mn$, $z = m^2 + n^2$. Then $x^2 + y^2 = (m^2+n^2)^2 = z^2$ by direct expansion, so the triple always works. The conditions matter: $m = 3$, $n = 2$ gives $(5, 12, 13)$, but same-parity $m = 3$, $n = 1$ gives $(8, 6, 10)$, which is non-primitive.",
+        "Geometrically, dividing by $z^2$ turns the equation into $X^2 + Y^2 = 1$: primitive triples are exactly the <strong>rational points</strong> on the unit circle. Each rational slope $t = n/m$ draws a line through $(-1, 0)$ that meets the circle again at a rational point, and every rational point arises this way. This line-sweep is the ancestor of a deep modern method: parametrizing rational points on curves, which drives the study of elliptic curves today."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Euclid's formula for triples",
+        "tex": "$$x = m^2-n^2,\\quad y = 2mn,\\quad z = m^2+n^2 \\qquad (m>n,\\ \\gcd(m,n)=1,\\ m\\not\\equiv n \\bmod 2)$$",
+        "note": "With $m > n$ coprime and of opposite parity, this generates every primitive Pythagorean triple exactly once."
+      },
+      "figure": { "caption": "The unit circle with rational points (3/5, 4/5) and (5/13, 12/13) marked, a line of slope 1/2 through (-1, 0) sweeping to a new rational point, and the 3-4-5 and 5-12-13 triangles beside it." },
+      "example": {
+        "title": "Building (20, 21, 29)",
+        "problem": "Use Euclid's formula with $m = 5$ and $n = 2$ to build a Pythagorean triple, and verify it satisfies $x^2 + y^2 = z^2$.",
+        "steps": [
+          "Check conditions: $5 > 2$, $\\gcd(5,2) = 1$, and $5$ is odd while $2$ is even, so the triple will be primitive.",
+          "$x = 25 - 4 = 21$, $y = 2(5)(2) = 20$, $z = 25 + 4 = 29$.",
+          "Verify: $20^2 + 21^2 = 400 + 441 = 841$ and $29^2 = 841$."
+        ],
+        "result": "$(20, 21, 29)$ is a primitive Pythagorean triple."
+      },
+      "checks": [
+        { "question": "Using Euclid's formula with m = 4, n = 1: what is z = m^2 + n^2?", "answer": 17, "placeholder": "Enter a number" },
+        { "question": "A triple with no common factor is called what?", "answer": ["primitive"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "vector",
+        "title": "Mini Experiment: legs versus hypotenuse",
+        "description": "Adjust the two legs as a vector and watch the hypotenuse length land exactly on an integer only for Pythagorean triples.",
+        "config": { "mode": "vectors" },
+        "sliders": [
+          { "key": "ax", "label": "Leg a", "min": 1, "max": 20, "step": 1, "value": 3, "unit": "" },
+          { "key": "ay", "label": "Leg b", "min": 1, "max": 20, "step": 1, "value": 4, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Modular Obstructions: Proving No Solutions",
+      "paragraphs": [
+        "Some equations fail for a gloriously simple reason: they are impossible modulo $m$ for some small $m$. Since every square is $0$ or $1$ modulo $4$, the sum of two squares can only be $0$, $1$, or $2$ modulo $4$, never $3$. So $x^2 + y^2 = 4k + 3$ has no integer solutions for any $k$: this is a <strong>modular obstruction</strong>, a contradiction visible only through the lens of remainders.",
+        "The same trick rules out $x^2 + y^2 = 7$: squares modulo $8$ are only $0$, $1$, and $4$, and no two of these sum to $7$. Checking all pairs $(0,0)$ through $(4,4)$ takes seconds and settles the equation for all integers at once. Choosing the right modulus is a skill: try $3$, $4$, $7$, $8$, $9$, or $11$ first, because higher powers leave few residues there. Cubes modulo $9$, for instance, are only $0$, $1$, and $-1$, which kills many cubic equations instantly.",
+        "Modular reasoning also gives positive results, like Fermat's theorem on <strong>sums of two squares</strong>: a prime $p$ equals $x^2 + y^2$ exactly when $p = 2$ or $p \\equiv 1 \\pmod 4$. So $101 = 10^2 + 1^2$ splits because $101 \\equiv 1 \\pmod 4$, while $103 \\equiv 3 \\pmod 4$ never can. The proof combines the pigeonhole principle with infinite descent, the same engine behind many impossibility proofs in this lesson."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Squares mod 4 block sums",
+        "tex": "$$x^2 \\equiv 0, 1 \\pmod 4 \\quad\\Rightarrow\\quad x^2+y^2 \\not\\equiv 3 \\pmod 4$$",
+        "note": "Every square leaves remainder $0$ or $1$ on division by $4$, so any integer of the form $4k+3$ is never a sum of two squares."
+      },
+      "figure": { "caption": "Residue tables showing squares mod 4 as only 0 and 1, all pair sums 0, 1, 2 with 3 missing, and the equation x^2 + y^2 = 7 crossed out beside the squares-mod-8 set {0, 1, 4}." },
+      "example": {
+        "title": "Killing x^2 + y^2 = 123",
+        "problem": "Prove that $x^2 + y^2 = 123$ has no integer solutions.",
+        "steps": [
+          "Reduce modulo $4$: $123 = 4(30) + 3$, so $123 \\equiv 3 \\pmod 4$.",
+          "Every square is $0$ or $1$ mod $4$: even numbers square to $0$, and odd numbers $(2k+1)^2 = 4k(k+1)+1$ square to $1$.",
+          "Possible sums: $0+0=0$, $0+1=1$, $1+1=2$ mod $4$; the value $3$ never occurs.",
+          "Since the left side can never be $3$ mod $4$ but $123$ is, no integer pair works."
+        ],
+        "result": "No integer solutions: $123 \\equiv 3 \\pmod 4$ is not a sum of two squares."
+      },
+      "checks": [
+        { "question": "What is 123 mod 4?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "A proof that no solutions exist by working modulo m is called a modular what?", "answer": ["obstruction"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Pell's Equation: x^2 - Dy^2 = 1",
+      "paragraphs": [
+        "For any non-square $D > 0$, the equation $x^2 - Dy^2 = 1$ is called <strong>Pell's equation</strong>, and it always has infinitely many integer solutions. Its secret is that $x^2 - Dy^2 = (x - y\\sqrt{D})(x + y\\sqrt{D})$, so each solution gives a unit $x + y\\sqrt{D}$ of norm $1$ in the ring $\\mathbb{Z}[\\sqrt{D}]$. Powers of the smallest such unit generate every solution: if $(x_1, y_1)$ is minimal, then $x_k + y_k\\sqrt{D} = (x_1 + y_1\\sqrt{D})^k$ runs through them all.",
+        "The catch is that the smallest solution can be enormous: for $D = 61$ the minimal solution is $x = 1{,}766{,}319{,}049$ with $y = 226{,}153{,}980$, numbers no brute-force search could ever reach. The practical route is the <strong>continued fraction</strong> of $\\sqrt{D}$, whose convergents $p_k/q_k$ approximate it so well that each period boundary yields the fundamental solution directly.",
+        "A small case shows the machinery: $\\sqrt{7} = [2; \\overline{1, 1, 1, 4}]$ has period $4$, and the convergent just before the period repeats gives $x_1 = 8$, $y_1 = 3$, since $64 - 7(9) = 1$. Squaring the unit produces the next solution: $(8 + 3\\sqrt{7})^2 = 127 + 48\\sqrt{7}$, so $(127, 48)$ also solves $x^2 - 7y^2 = 1$. Every solution of every Pell equation arises from exactly this recipe: one minimal unit, raised to all positive powers."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Pell equation and its power ladder",
+        "tex": "$$x^2 - Dy^2 = 1, \\qquad x_k + y_k\\sqrt{D} = (x_1 + y_1\\sqrt{D})^k$$",
+        "note": "$D$ is a positive non-square, $(x_1, y_1)$ is the minimal solution with $x_1, y_1 > 0$, and every positive solution comes from a power $k = 1, 2, \\ldots$."
+      },
+      "figure": { "caption": "The hyperbola x^2 - 7y^2 = 1 with integer points (1, 0) and (8, 3) plotted and an arrow toward (127, 48), plus the continued fraction ladder for sqrt(7) with convergents 2/1, 3/1, 5/2, 8/3." },
+      "example": {
+        "title": "Climbing from (8, 3)",
+        "problem": "Given that $(8, 3)$ is the minimal solution of $x^2 - 7y^2 = 1$, compute the next solution by squaring $8 + 3\\sqrt{7}$ and verify it.",
+        "steps": [
+          "$(8 + 3\\sqrt{7})^2 = 64 + 2(8)(3)\\sqrt{7} + 9(7) = 64 + 63 + 48\\sqrt{7} = 127 + 48\\sqrt{7}$.",
+          "Read off $x = 127$, $y = 48$.",
+          "Verify: $127^2 = 16{,}129$ and $7(48^2) = 7(2{,}304) = 16{,}128$, so $x^2 - 7y^2 = 16{,}129 - 16{,}128 = 1$."
+        ],
+        "result": "The next solution is $(127, 48)$."
+      },
+      "checks": [
+        { "question": "For D = 7, the minimal Pell solution has y1 = 3. What is x1?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "The infinite family of Pell solutions is generated by powers of the minimal what?", "answer": ["unit", "fundamental unit"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: convergents close in",
+        "description": "Add more continued-fraction convergents of sqrt(D) and watch the error shrink until a convergent cracks the Pell equation.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "n", "label": "Convergent depth (n)", "min": 1, "max": 12, "step": 1, "value": 4, "unit": "" },
+          { "key": "x", "label": "D value (D)", "min": 2, "max": 15, "step": 1, "value": 7, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Fermat's Legacy: Descent and the Last Theorem",
+      "paragraphs": [
+        "In 1637 Pierre de Fermat scribbled in the margin of his Arithmetica that $x^n + y^n = z^n$ has no positive integer solutions for $n > 2$, claiming a proof too large for the margin. This <strong>Fermat's Last Theorem</strong> resisted every attack for 358 years, until Andrew Wiles, with Richard Taylor completing a key step, published the full proof in 1995. The proof runs through elliptic curves and modular forms, far beyond anything Fermat could have known.",
+        "Fermat did prove the case $n = 4$ himself, using his method of <strong>infinite descent</strong>: assume a smallest positive solution exists, then manufacture a strictly smaller one, an impossibility. If $x^4 + y^4 = z^2$ had a solution, Euclid's formula plus parity arguments would squeeze out a smaller one, and the descent never ends. The same engine shows $\\sqrt{2}$ is irrational and that $x^4 + y^4 = z^4$ is impossible, since any fourth powers summing to a fourth power would also sum to a square.",
+        "Between Fermat and Wiles came steady progress worth knowing: Euler proved $n = 3$ around 1770 using arithmetic in a ring with cube roots of unity, Sophie Germain tamed whole families of exponents before 1823, and Ernst Kummer's <strong>ideal numbers</strong> settled all exponents up to $100$ except $37$, $59$, and $67$. Each advance invented new algebra to crack old equations, the true legacy of Fermat's margin: entire fields born from one impossible sum."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Fermat's Last Theorem",
+        "tex": "$$x^n + y^n = z^n \\quad \\text{has no solution in positive integers for } n > 2$$",
+        "note": "Fermat's Last Theorem, stated in 1637 and proved by Wiles and Taylor in 1995; the cases $n = 3$ and $n = 4$ were settled by Euler and Fermat with elementary descent methods."
+      },
+      "figure": { "caption": "A timeline from 1637 to 1995 marking Fermat n=4, Euler n=3, Germain families, Kummer to 100, and Wiles-Taylor, plus a descent staircase showing a solution shrinking forever." },
+      "example": {
+        "title": "Descent kills x^4 + y^4 = z^4",
+        "problem": "Explain why proving that $x^4 + y^4 = z^2$ has no positive integer solutions also rules out $x^4 + y^4 = z^4$.",
+        "steps": [
+          "Suppose, for contradiction, that $a^4 + b^4 = c^4$ for positive integers $a, b, c$.",
+          "Rewrite the right side: $c^4 = (c^2)^2$, so $(a, b, c^2)$ solves $x^4 + y^4 = z^2$.",
+          "But $x^4 + y^4 = z^2$ was shown to have no positive solutions, a contradiction.",
+          "Hence no $a^4 + b^4 = c^4$ solution exists: the exponent-$4$ Last Theorem follows from the square case."
+        ],
+        "result": "Fermat's Last Theorem holds for $n = 4$."
+      },
+      "checks": [
+        { "question": "Fermat wrote his margin note in 1637 and Wiles published in 1995. How many years passed?", "answer": 358, "placeholder": "Enter a number" },
+        { "question": "Fermat's proof method that builds ever-smaller solutions is called infinite what?", "answer": ["descent"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Strategies, Search Bounds, and the Modern View",
+      "paragraphs": [
+        "Faced with a new Diophantine equation, work through a checklist: first hunt small solutions by hand or computer, then test modular obstructions at several moduli, then try factoring over the integers or a larger ring. Linear equations always yield to the gcd test, quadratics in two variables yield to divisor and congruence analysis, and homogeneous equations reduce to <strong>rational points</strong> by dividing through. This systematic attack solves most textbook equations completely.",
+        "When small searches fail, bounds tell you when to stop: Baker's theory of <strong>linear forms in logarithms</strong> gives explicit, if astronomical, ceilings for many exponential Diophantine equations. Catalan's conjecture, that $8$ and $9$ are the only consecutive powers, became Mihailescu's theorem in 2002 when such bounds plus deep algebra finished the job. And Matiyasevich's 1970 theorem sets the ultimate limit: no algorithm can decide all Diophantine equations, since they encode arbitrary computation.",
+        "The modern frontier is the <strong>local-global principle</strong>: an equation solvable over the reals and over every $p$-adic field should, conjecturally for some families, have an integer solution. The Hasse principle makes this precise for quadratics, while Selmer's curve $3x^3 + 4y^3 + 5z^3 = 0$ shows it can fail for cubics. Today elliptic-curve machinery, descent software, and modularity theorems extend Fermat's hunt, turning margin doodles into a living science."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - The local-global principle for quadratics",
+        "tex": "$$X(\\mathbb{Q}) \\ne \\emptyset \\iff X(\\mathbb{R}) \\ne \\emptyset \\ \\text{and} \\ X(\\mathbb{Q}_p) \\ne \\emptyset\\ \\forall p$$",
+        "note": "$X$ is a quadratic equation; $\\mathbb{Q}$, $\\mathbb{R}$, and $\\mathbb{Q}_p$ are the rationals, reals, and $p$-adic numbers: local solutions everywhere force a global one."
+      },
+      "figure": { "caption": "A decision flowchart for Diophantine equations: search small cases, test moduli, factor, parametrize, bound, with example equations routed to solved, impossible, or open, plus the Hasse diagram of local-to-global checks." },
+      "example": {
+        "title": "Full checklist on x^2 - 5y^2 = 4",
+        "problem": "Apply the chapter checklist to $x^2 - 5y^2 = 4$: find small solutions and describe the full solution set.",
+        "steps": [
+          "Small search: $(x, y) = (2, 0)$ and $(3, 1)$ both work, since $4 - 0 = 4$ and $9 - 5 = 4$.",
+          "Modulo $5$: $x^2 \\equiv 4$, so $x \\equiv \\pm 2 \\pmod 5$, consistent with both seeds.",
+          "Modulo $4$: $x^2 - y^2 \\equiv 0$ is achievable (both seeds give $0$), so no modular obstruction.",
+          "As a generalized Pell equation, each seed breeds an infinite family via powers of the fundamental unit of $\\mathbb{Z}[\\sqrt{5}]$."
+        ],
+        "result": "Solutions exist, e.g. $(2, 0)$ and $(3, 1)$, each seeding an infinite Pell-type family."
+      },
+      "checks": [
+        { "question": "For x^2 - 5y^2 = 4 with y = 1, what is the positive value of x?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "The principle that local solutions everywhere should imply a global solution is named for whom?", "answer": ["hasse"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: filtering candidates with moduli",
+        "description": "Test n random candidate pairs against modular filters, each passed with probability p, and watch the survivor count shrink.",
+        "config": { "mode": "binomial" },
+        "sliders": [
+          { "key": "n", "label": "Candidates tested (n)", "min": 10, "max": 200, "step": 10, "value": 100, "unit": "" },
+          { "key": "p", "label": "Pass probability (p)", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

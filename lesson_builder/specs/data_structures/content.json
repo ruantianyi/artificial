@@ -1,0 +1,286 @@
+{
+  "slug": "data_structures",
+  "title": "Data Structures: Stacks to Hash Tables",
+  "subtitle": "Master stacks, queues, linked lists, trees, heaps, and hash tables, and learn to choose the right structure for every job through eight hands-on chapters.",
+  "heroLead": "From Stacks to Hash Tables",
+  "overview": "Stacks, queues, linked lists, trees, heaps, and hash tables each solve a different access problem. This lesson traces their operations, costs, and trade-offs with runnable simulations and worked examples, then teaches you to match the structure to the workload.",
+  "sim": {
+    "type": "cs",
+    "title": "Structure Lab: Watch Order Emerge",
+    "description": "Change the array size and starting disorder, then watch entries compare and swap until the whole array is sorted.",
+    "config": { "mode": "sorting" },
+    "sliders": [
+      { "key": "n", "label": "Array size (n)", "min": 4, "max": 64, "step": 1, "value": 16, "unit": "" },
+      { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" },
+      { "key": "a", "label": "Starting disorder", "min": 0, "max": 1, "step": 0.1, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Abstract Data Types: Interfaces Before Implementations",
+      "paragraphs": [
+        "A data structure organizes data so that the operations a program needs stay fast and simple. The same information can live in many different layouts, and the layout decides whether finding, inserting, or deleting an item takes one step or a million. An <strong>abstract data type</strong> names the promised operations, such as push and pop, while hiding how they are stored. Separating the promise from the machinery lets programmers reason about behavior first and pick an implementation later.",
+        "Every operation carries a cost that grows with the number of items, written with <strong>big-O notation</strong> such as $O(1)$ for constant time or $O(n)$ for time linear in the size $n$. Scanning an unsorted list of a million names needs up to a million comparisons, while a hash table answers the same question in about one step. That gap between $O(n)$ and $O(1)$ is the difference between an instant answer and a visible wait. Learning data structures means learning these costs so you can predict performance before you write code.",
+        "This lesson tours the essential structures in the order programs usually meet them. You will push and pop <strong>stacks</strong>, enqueue through <strong>queues</strong>, link <strong>nodes</strong> into flexible lists, and branch into <strong>trees</strong> and <strong>heaps</strong>. Then you will hash <strong>keys</strong> into tables for near-instant lookup and finish with a guide to choosing the right structure for any job. Each chapter pairs runnable simulations with worked examples, so abstract costs become concrete behavior you can watch."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Scan versus direct access",
+        "tex": "$$C_{scan}(n) = n, \\quad C_{index}(n) = 1$$",
+        "note": "$C$ counts comparisons over $n$ entries; a scan touches each entry once while direct indexing jumps straight to its target."
+      },
+      "figure": { "caption": "Abstract data types promise operations like push and pop while hiding storage, with scan cost O(n) versus direct access O(1)." },
+      "example": {
+        "title": "One step versus a million",
+        "problem": "A phone app holds $1,000,000$ contact names. Compare the worst-case comparisons of a linear scan with a hash table lookup.",
+        "steps": [
+          "A linear scan checks entries one by one, so the worst case compares all $n = 1,000,000$ names.",
+          "With the target equally likely anywhere, the average is $(1,000,000 + 1)/2 = 500,000.5$ comparisons.",
+          "A hash table jumps straight to the computed bucket, needing about $1$ comparison on average."
+        ],
+        "result": "Worst case $1,000,000$ versus about $1$: the structure choice changes the cost by a factor of a million."
+      },
+      "checks": [
+        { "question": "A linear scan runs over an array of 5000 entries with the target absent. How many comparisons run?", "answer": 5000, "placeholder": "Enter a number" },
+        { "question": "What do you call the promised set of operations of a structure, separate from its implementation?", "answer": ["interface", "abstract data type", "adt"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Stacks: Last In, First Out",
+      "paragraphs": [
+        "A <strong>stack</strong> is a last-in, first-out collection, universally shortened to LIFO: the most recently added item is always the first one removed. New items arrive with <strong>push</strong>, leave with <strong>pop</strong>, and can be inspected without removal by <strong>peek</strong>. Picture a spring-loaded pile of cafeteria trays where you can only touch the top tray. This strict discipline makes stacks simple to reason about, since the entire history that matters is the order of arrivals.",
+        "Most stacks sit on top of a dynamic array, so push and pop touch only the end and run in amortized $O(1)$ time. When the array fills, it doubles in capacity and copies everything across, an expensive step that happens rarely enough to keep the average cost constant. Popping an empty stack is an <strong>underflow</strong> error, and fixed-size stacks can also <strong>overflow</strong> when pushed past capacity. Careful code checks the size first or lets the structure grow, depending on the application.",
+        "Stacks quietly power much of computing, starting with the <strong>call stack</strong> that tracks which function called which. Undo buttons push each state and pop to rewind, browsers push visited pages so the back button can retreat, and calculators evaluate expressions by pushing operands and popping them when operators arrive. Compilers even check that parentheses balance by pushing openers and popping on closers. Whenever history must unwind in exact reverse, a stack is the natural tool."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Stack operation costs",
+        "tex": "$$T_{push}(n) = O(1), \\quad T_{pop}(n) = O(1)$$",
+        "note": "Both operations touch only the top element, so their amortized cost stays constant for any stack size $n$."
+      },
+      "figure": { "caption": "A stack of trays showing push adding to the top, pop removing from the top, and peek reading it." },
+      "example": {
+        "title": "Evaluating postfix 3 4 + 2 times",
+        "problem": "A stack calculator evaluates the postfix expression $3\\;4\\;+\\;2\\;\\times$ (meaning $(3 + 4) \\times 2$). Trace the stack.",
+        "steps": [
+          "Push $3$, then push $4$: the stack holds $[3, 4]$ with $4$ on top.",
+          "Read $+$: pop $4$ and $3$, compute $3 + 4 = 7$, and push $7$.",
+          "Push $2$: the stack holds $[7, 2]$.",
+          "Read $\\times$: pop $2$ and $7$, compute $7 \\times 2 = 14$, and push $14$."
+        ],
+        "result": "The final stack holds $[14]$, so the expression equals $14$."
+      },
+      "checks": [
+        { "question": "A stack holds 9 items. After 4 pops and 2 pushes, how many items remain?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "Last in, first out is abbreviated by which four-letter acronym?", "answer": ["lifo"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: unwind one entry at a time",
+        "description": "Grow the list and watch the scan retreat entry by entry, the way pops unwind a stack.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "List size (n)", "min": 4, "max": 64, "step": 1, "value": 16, "unit": "" },
+          { "key": "speed", "label": "Step speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Queues: First In, First Out",
+      "paragraphs": [
+        "A <strong>queue</strong> is a first-in, first-out collection, or FIFO: items leave in exactly the order they arrived. New items join at the back with <strong>enqueue</strong> and depart from the front with <strong>dequeue</strong>, just like shoppers in a checkout line. The structure remembers arrival order perfectly, so the item waiting longest is always served next. This fairness guarantee is why queues schedule work wherever requests must be handled in turn.",
+        "A naive array queue pays $O(n)$ per dequeue because every survivor must shift one slot toward the front. The standard fix is a <strong>circular buffer</strong>: a fixed array plus head and tail indices that wrap around with modular arithmetic. Enqueue writes at the tail and advances it, dequeue reads at the head and advances that, and both stay $O(1)$. When the buffer fills, the queue either doubles like a dynamic array or overwrites the oldest entry, as flight recorders do.",
+        "Queues appear wherever work waits its turn, from print spoolers and customer support tickets to packets lined up in a router. Operating systems keep ready processes in a queue so each gets a fair slice of processor time, and web servers park incoming requests the same way. A <strong>deque</strong>, pronounced deck, generalizes the idea with fast insertion and removal at both ends. Breadth-first search, the classic graph traversal of later lessons, explores with a queue so it always visits the nearest frontier first."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Circular buffer wrap",
+        "tex": "$$next = (i + 1) \\bmod capacity$$",
+        "note": "$i$ is the current head or tail index; the modulo wraps the pointer from the last slot back to slot $0$."
+      },
+      "figure": { "caption": "A circular buffer of capacity 6 with head and tail pointers wrapping around as entries enqueue and dequeue." },
+      "example": {
+        "title": "Three enqueues that wrap around",
+        "problem": "A circular buffer has capacity $6$ with head and tail both at $4$ (empty). Enqueue $X$, $Y$, $Z$. Where does the tail finish?",
+        "steps": [
+          "$X$ writes at slot $4$, and the tail advances to $(4+1) \\bmod 6 = 5$.",
+          "$Y$ writes at slot $5$, and the tail advances to $(5+1) \\bmod 6 = 0$, wrapping to the front.",
+          "$Z$ writes at slot $0$, and the tail advances to $(0+1) \\bmod 6 = 1$."
+        ],
+        "result": "The tail finishes at index $1$ with $3$ entries stored."
+      },
+      "checks": [
+        { "question": "A circular buffer has capacity 10 with head and tail both at 8 (empty). After 5 enqueues and no dequeues, what is the tail index?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "First in, first out is abbreviated by which four-letter acronym?", "answer": ["fifo"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Linked Lists: Nodes, Pointers, and Flexible Growth",
+      "paragraphs": [
+        "A <strong>linked list</strong> stores items in scattered <strong>nodes</strong>, where each node holds one value plus a <strong>pointer</strong> to the next node. The list begins at a <strong>head</strong> pointer, and following each link in turn walks the whole chain until a null marker ends it. Because nodes can live anywhere in memory, the list grows one node at a time with no copying and no reserved spare room. This flexibility is the fundamental contrast with packed, contiguous arrays.",
+        "Inserting or deleting at a known node costs $O(1)$: only two links change, regardless of list length. Reaching that node is the expensive part, because finding position $i$ means walking $i$ links from the head, an $O(n)$ <strong>traversal</strong>. A <strong>doubly linked list</strong> adds a backward pointer to every node so deletion works from either direction, at the price of extra memory per node. Every pointer also costs space, so lists trade memory overhead for freedom from shifting and resizing.",
+        "Linked lists shine as building blocks inside other structures: stacks and queues push and pop at the head in $O(1)$ with no capacity limit. Graphs store each vertex's neighbors in an <strong>adjacency list</strong>, and caches chain colliding keys the same way, as Chapter 7 shows. Real hardware adds one caution: chasing pointers across scattered memory defeats the processor <strong>cache</strong>, so arrays often win measured speed despite weaker big-O. Choose lists when insertions scatter and growth is unpredictable, not by default."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Linked list operation costs",
+        "tex": "$$T_{insert}(n) = O(1), \\quad T_{find}(n) = O(n)$$",
+        "note": "Inserting beside a known node rewrites a fixed number of links, while finding a value may walk all $n$ nodes."
+      },
+      "figure": { "caption": "A linked list of four nodes with data and next pointers, plus a two-pointer insertion of a new node." },
+      "example": {
+        "title": "Inserting 15 into a chain",
+        "problem": "The list $10 \\to 20 \\to 30$ needs $15$ inserted between $10$ and $20$. Trace the pointer updates and count the steps to reach the end afterward.",
+        "steps": [
+          "Walk from the head: visit $10$ (1 step), then $20$ (2 steps) to confirm the insertion point after $10$.",
+          "Point the new node $15$ at $20$, the successor of $10$.",
+          "Repoint $10$ at $15$; the list is now $10 \\to 15 \\to 20 \\to 30$.",
+          "Walking from the head to the end now visits $4$ nodes."
+        ],
+        "result": "Two pointer writes insert the node, and the list holds $4$ nodes."
+      },
+      "checks": [
+        { "question": "A linked list holds 12 nodes. In the worst case, how many nodes does a search visit to find the last value?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "What field of a node stores the location of the next node?", "answer": ["pointer", "next", "link"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: walk the chain",
+        "description": "Grow the list and watch the scan visit node after node from the head, like a linked traversal.",
+        "config": { "mode": "search" },
+        "sliders": [
+          { "key": "n", "label": "List size (n)", "min": 4, "max": 64, "step": 1, "value": 16, "unit": "" },
+          { "key": "speed", "label": "Step speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Trees and Binary Search Trees: Data That Branches",
+      "paragraphs": [
+        "A <strong>tree</strong> organizes data into a branching hierarchy with one <strong>root</strong> at the top, <strong>children</strong> below each node, and childless <strong>leaves</strong> at the edges. Every node has exactly one parent except the root, so there is a single path from the root to any value. File systems nest folders this way, company charts nest teams, and decision diagrams nest choices. The depth of a node counts edges from the root, and the <strong>height</strong> of the tree is the greatest depth it reaches.",
+        "A <strong>binary search tree</strong> adds an ordering rule: every left descendant is smaller than its ancestor, and every right descendant is larger. Searching compares the target with each node and follows the matching side, discarding about half the remaining tree per step. In a balanced tree of $n$ nodes this costs $O(\\log n)$, but insertions in sorted order build a degenerate chain with $O(n)$ cost. Self-balancing variants such as AVL and red-black trees rotate nodes to preserve logarithmic height automatically.",
+        "Trees support three classic walks: <strong>inorder</strong> visits left, node, then right, <strong>preorder</strong> visits the node first, and <strong>postorder</strong> visits it last. Inorder traversal of a binary search tree yields every key in sorted order, which makes it a natural sorting engine. Expression trees store operators above their operands so that evaluation follows postorder. With databases indexing millions of rows through balanced B-trees, trees rank among the most practically valuable structures in software."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Nodes in a perfect binary tree",
+        "tex": "$$n = 2^{h+1} - 1$$",
+        "note": "$n$ is the node count and $h$ is the height with the root at depth $0$; each level $k$ holds $2^k$ nodes."
+      },
+      "figure": { "caption": "A perfect binary tree of height 2 with root, children, and leaves labelled, plus the BST ordering rule." },
+      "example": {
+        "title": "How tall is a 15-node tree",
+        "problem": "A perfect binary tree has height $h = 3$ with the root at depth $0$. How many nodes does it hold, and how many comparisons does a search need at most?",
+        "steps": [
+          "Level $k$ holds $2^k$ nodes, so the total is $1 + 2 + 4 + 8 = 15$.",
+          "The formula agrees: $n = 2^{3+1} - 1 = 16 - 1 = 15$.",
+          "A search follows one root-to-leaf path of $h + 1 = 4$ nodes."
+        ],
+        "result": "The tree holds $15$ nodes and any search needs at most $4$ comparisons."
+      },
+      "checks": [
+        { "question": "A perfect binary tree has height 2 with the root at depth 0. How many nodes does it hold?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "Which traversal of a binary search tree visits keys in sorted order?", "answer": ["inorder", "in-order", "in order"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Heaps and Priority Queues: Always the Extremum First",
+      "paragraphs": [
+        "A <strong>priority queue</strong> always serves the most urgent item first, regardless of arrival order. Emergency rooms treat critical patients before early arrivals, operating systems run high-priority tasks first, and graph algorithms always expand the cheapest frontier. Sorting after every insertion would cost far too much, so the classic implementation is a specialized tree called a <strong>heap</strong>. Heaps deliver the extremum in $O(1)$ and restore order after changes in $O(\\log n)$.",
+        "A binary heap is a <strong>complete tree</strong>, filled level by level from the left, obeying the <strong>heap property</strong>: in a min-heap every parent is smaller than its children. Completeness lets the tree live in a plain array with no pointers, since the children of index $i$ sit at fixed positions. Inserting appends at the end and <strong>bubbles up</strong> past larger parents, while extracting the minimum moves the last item to the root and <strong>bubbles down</strong>. Both repairs climb at most the height, giving $O(\\log n)$ time.",
+        "Heaps drive algorithms that repeatedly need the current best: task schedulers pop the highest priority, Dijkstra's shortest-path search expands the nearest unvisited vertex, and data streams track medians with a paired min-heap and max-heap. <strong>Heapsort</strong> turns the structure into a sorter by extracting the minimum $n$ times for $O(n \\log n)$ total time with no extra array. Whenever new candidates keep arriving while the leader keeps leaving, reach for a heap rather than resorting."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Heap index arithmetic",
+        "tex": "$$left(i) = 2i+1, \\quad right(i) = 2i+2, \\quad parent(i) = \\lfloor (i-1)/2 \\rfloor$$",
+        "note": "$i$ is a zero-based array index; these rules locate any node's relatives with no stored pointers."
+      },
+      "figure": { "caption": "A min-heap drawn as both a tree and its zero-based array, with index arithmetic and a bubble-up arrow." },
+      "example": {
+        "title": "Inserting 6 into a min-heap",
+        "problem": "The min-heap $[2, 5, 9, 7]$ (indices $0$ to $3$) receives the value $6$. Trace the insertion.",
+        "steps": [
+          "Append $6$ at index $4$: the array becomes $[2, 5, 9, 7, 6]$.",
+          "Its parent sits at $\\lfloor (4-1)/2 \\rfloor = 1$, holding $5$.",
+          "Since $6 > 5$, the heap property already holds and the bubble-up stops."
+        ],
+        "result": "The heap is $[2, 5, 9, 7, 6]$ after $1$ comparison."
+      },
+      "checks": [
+        { "question": "In a zero-based heap array, what is the parent index of the node at index 10?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "What kind of heap always removes the smallest item first?", "answer": ["min-heap", "min heap", "minheap"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "cs",
+        "title": "Mini Experiment: order restored step by step",
+        "description": "Change the array size and watch entries settle toward order the way bubble-down restores a heap.",
+        "config": { "mode": "sorting" },
+        "sliders": [
+          { "key": "n", "label": "Array size (n)", "min": 4, "max": 64, "step": 1, "value": 16, "unit": "" },
+          { "key": "speed", "label": "Animation speed", "min": 1, "max": 10, "step": 1, "value": 5, "unit": "x" }
+        ]
+      }
+    },
+    {
+      "title": "Hash Tables: Constant-Time Lookup by Key",
+      "paragraphs": [
+        "A <strong>hash table</strong> stores key-value pairs and finds any key in average $O(1)$ time, the fastest lookup any structure offers. A <strong>hash function</strong> scrambles each key into a bucket index, so the pair lands in a slot computed directly from its key. Retrieving it rehashes the same key and jumps straight to that bucket with no searching. Dictionaries, caches, database indexes, and sets all lean on this near-instant addressing.",
+        "Different keys sometimes land in the same bucket, an event called a <strong>collision</strong>. <strong>Chaining</strong> handles it by hanging a small linked list off each bucket, while <strong>open addressing</strong> probes onward to the next free slot. Performance hinges on the <strong>load factor</strong>, the ratio of entries to buckets: crowded tables collide constantly, so implementations double in size once it passes about seven tenths. Resizing rehashes every key into the roomier table, restoring short chains and fast probes.",
+        "Hashing earns its reputation when keys arrive unpredictably and lookups dominate: spell checkers hold whole dictionaries, routers map addresses to ports, and interpreters resolve every variable name through a table. The price is disorder, since hashes scatter entries with no sorted sequence, plus worst-case $O(n)$ if every key piles into one bucket. A weak function or a hostile attacker can force exactly that pileup, so production tables use well-tested mixers and sometimes random seeds. Average constant time is a promise that good engineering must defend."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Hash index and load factor",
+        "tex": "$$index = h(k) \\bmod m, \\quad \\alpha = n/m$$",
+        "note": "$h(k)$ hashes key $k$ into one of $m$ buckets, and $\\alpha$ is the load factor for $n$ stored entries."
+      },
+      "figure": { "caption": "A hash table with 8 buckets, chained collisions at bucket 3, and load factor 6/8 triggering a resize." },
+      "example": {
+        "title": "Six keys in eight buckets",
+        "problem": "A table with $m = 8$ buckets uses chaining and receives keys with hash values $3, 11, 19, 5, 12, 27$. Find the longest chain and the load factor, and decide whether to resize at a $0.7$ threshold.",
+        "steps": [
+          "Bucket indices are $3, 3, 3, 5, 4, 3$ modulo $8$, so bucket $3$ chains $4$ keys.",
+          "The load factor is $\\alpha = 6/8 = 0.75$.",
+          "Since $0.75 > 0.7$, the table doubles to $16$ buckets and rehashes every key."
+        ],
+        "result": "Longest chain $4$, load factor $0.75$: resize to $16$ buckets."
+      },
+      "checks": [
+        { "question": "A hash table holds 140 entries in 200 buckets. What is its load factor?", "answer": 0.7, "placeholder": "Enter a number" },
+        { "question": "What is it called when two keys land in the same bucket?", "answer": ["collision"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Choosing the Right Structure: A Cost-Benefit Guide",
+      "paragraphs": [
+        "Choosing well starts from operations, not from hype: list what the program does most and pick the structure whose costs favor exactly those moves. Frequent lookup by key points to a <strong>hash table</strong>, ordered scans point to a <strong>tree</strong>, strict reversal points to a <strong>stack</strong>, and fair turn-taking points to a <strong>queue</strong>. Memory limits, fixed sizes, and whether entries must stay sorted all sharpen the decision. The right question is never which structure is best but which trade fits this workload.",
+        "Big-O notation compresses every cost into a growth rank, from $O(1)$ constant through $O(\\log n)$ logarithmic and $O(n)$ linear up to $O(n^2)$ quadratic. On a million items, an $O(1)$ hash probe takes about one step, an $O(\\log n)$ tree search takes about twenty, and an $O(n)$ scan averages half a million. These gaps dwarf most constant factors, so the growth class usually decides first. Still, cache-friendly arrays can beat pointer-chasing rivals inside the same class, which is why profiling real inputs beats guessing.",
+        "A practical decision tree runs through three questions: must entries stay sorted, is the maximum size known, and which operation dominates. Sorted plus dynamic means a balanced tree, unsorted lookup means a hash table, known size with index access means an array, and endpoint-only access means a stack, queue, or deque. Hybrids cover the rest, such as a hash table of linked lists for LRU caches or a heap feeding a sorted display. Master these mappings and every program starts with its data already in winning formation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Growth-rate ranking",
+        "tex": "$$O(1) < O(\\log n) < O(n) < O(n \\log n) < O(n^2)$$",
+        "note": "Each class eventually outgrows the previous one; the ranking holds for large $n$ regardless of constant factors."
+      },
+      "figure": { "caption": "Growth curves for O(1), O(log n), O(n), and O(n squared) plus a decision flowchart for choosing structures." },
+      "example": {
+        "title": "Looking up one user in a million",
+        "problem": "An app looks up usernames among $n = 1,000,000$ accounts thousands of times per second. Compare average lookup steps for a scan, a balanced tree, and a hash table.",
+        "steps": [
+          "A linear scan averages $(1,000,000+1)/2 \\approx 500,000$ comparisons.",
+          "A balanced tree needs about $\\log_2(1,000,000) \\approx 20$ comparisons.",
+          "A hash table jumps to the bucket in about $1$ comparison on average."
+        ],
+        "result": "Roughly $500,000$ versus $20$ versus $1$: the hash table wins lookups."
+      },
+      "checks": [
+        { "question": "A balanced binary search tree holds 1023 nodes. About how many comparisons does a worst-case search need?", "answer": 10, "placeholder": "Enter a number" },
+        { "question": "Which structure gives average O(1) lookup by key?", "answer": ["hash table", "hash", "hashtable", "dictionary", "map"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: growth classes compared",
+        "description": "Tune the coefficients and watch logarithmic growth stay nearly flat while the problem size explodes.",
+        "config": { "mode": "log" },
+        "sliders": [
+          { "key": "a", "label": "Coefficient (a)", "min": 0.5, "max": 3, "step": 0.1, "value": 1, "unit": "" },
+          { "key": "b", "label": "Offset (b)", "min": 0, "max": 5, "step": 0.5, "value": 0, "unit": "" }
+        ]
+      }
+    }
+  ]
+}

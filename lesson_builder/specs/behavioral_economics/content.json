@@ -1,0 +1,291 @@
+{
+  "slug": "behavioral_economics",
+  "title": "Behavioral Economics and Nudges",
+  "subtitle": "Master loss aversion, anchoring, present bias, and nudges through classic experiments, real data, and choice architecture you can use.",
+  "heroLead": "The Psychology of",
+  "overview": "Why do smart people fear losses twice as much as they enjoy gains, follow defaults, and plan diets that start tomorrow? This lesson tours heuristics, prospect theory, self-control, fairness, and nudges through landmark experiments, with simulators that let you replay the gambles, anchors, and savings plans yourself.",
+  "sim": {
+    "type": "probability",
+    "title": "Gamble Lab: probability, stakes, and choice",
+    "description": "Set the win chance and number of plays, then watch simulated outcomes spread around the expected value the way real gamblers experience them.",
+    "config": { "mode": "binomial" },
+    "sliders": [
+      { "key": "n", "label": "Number of plays", "min": 1, "max": 100, "step": 1, "value": 20, "unit": "plays" },
+      { "key": "p", "label": "Win probability", "min": 0.05, "max": 0.95, "step": 0.05, "value": 0.5, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Rational Benchmark: Expected Utility",
+      "paragraphs": [
+        "Classical economics models people as <strong>Homo economicus</strong>, a rational agent who holds consistent preferences and always chooses the option with the highest expected utility. John von Neumann and Oskar Morgenstern formalized this idea in 1944, showing that a decision maker obeying a few plausible axioms behaves as if computing $EU = \\sum_i p_i u(x_i)$, weighting the utility $u$ of each outcome $x_i$ by its probability $p_i$. This <strong>expected utility</strong> framework became the benchmark against which all later theories of choice are judged.",
+        "Risk attitudes enter through the shape of the utility function $u(x)$. A concave function, such as $u(x) = \\sqrt{x}$, means each extra dollar adds less happiness than the last, so the agent prefers a sure amount over a gamble with the same expected value; this is <strong>risk aversion</strong>. Maurice Allais showed in 1953 that real choices systematically violate the theory's independence axiom, a puzzle called the <strong>Allais paradox</strong>. Such violations hinted that the elegant benchmark was missing something essential about human psychology.",
+        "Behavioral economics keeps the mathematical discipline of economics but replaces its idealized psychology with evidence about how people actually decide. Daniel Kahneman won the 2002 Nobel Prize for bringing cognitive psychology into economics, and Richard Thaler won in 2017 for showing how limited rationality and self-control shape markets and policy. In every chapter of this lesson, the rational benchmark from this page is the foil: each <strong>anomaly</strong> is a reliable pattern of choice that expected utility cannot explain."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - Expected utility maximization",
+        "tex": "$$EU = \\sum_{i} p_i\\, u(x_i)$$",
+        "note": "$p_i$ is the probability of outcome $x_i$, $u(x)$ is the utility function encoding tastes and risk attitude, and the rational agent chooses the lottery with the largest $EU$."
+      },
+      "figure": { "caption": "Concave utility curve showing a gamble with expected value 50 utils-worth 5.0 losing to a sure 36 worth 6.0, with certainty equivalent 25 and risk premium 25." },
+      "example": {
+        "title": "A risk-averse choice",
+        "problem": "Maya has utility $u(x) = \\sqrt{x}$ over dollars and must choose between a gamble paying $\\$100$ with probability $0.5$ (else $\\$0$) and a sure payment of $\\$36$. Which does she prefer, and what is the gamble's risk premium?",
+        "steps": [
+          "Expected value of the gamble: $EV = 0.5(100) + 0.5(0) = \\$50$, above the sure $\\$36$.",
+          "Expected utility of the gamble: $EU = 0.5\\sqrt{100} + 0.5\\sqrt{0} = 0.5(10) = 5.0$.",
+          "Utility of the sure payment: $u(36) = \\sqrt{36} = 6.0$, which exceeds $5.0$, so Maya takes the sure $\\$36$.",
+          "Certainty equivalent solves $\\sqrt{CE} = 5.0$, so $CE = \\$25$; risk premium $= EV - CE = 50 - 25 = \\$25$."
+        ],
+        "result": "Maya prefers the sure $\\$36$; her certainty equivalent is $\\$25$ and the risk premium is $\\$25$."
+      },
+      "checks": [
+        { "question": "A gamble pays $\\$80$ with probability $0.25$ and $\\$0$ otherwise. What is its expected value in dollars?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "What name is given to the idealized fully rational agent of classical economics?", "answer": ["homo economicus", "econ"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Heuristics and Biases",
+      "paragraphs": [
+        "In a landmark 1974 Science paper, Amos Tversky and Daniel Kahneman argued that people judge probabilities with a small toolkit of mental shortcuts called <strong>heuristics</strong>. Heuristics are fast and usually useful, but each carries a characteristic error, or <strong>bias</strong>, that appears whenever the shortcut misfires. They documented three in detail: availability, representativeness, and anchoring with insufficient adjustment. Together these ideas founded the heuristics-and-biases research program that behavioral economics is built on.",
+        "The <strong>availability heuristic</strong> judges frequency by ease of recall: dramatic plane crashes feel common while quiet killers like diabetes feel rare, though diabetes kills far more Americans each year. The <strong>representativeness heuristic</strong> judges probability by similarity to a stereotype, which produces the famous Linda problem: most readers rank feminist bank teller as more likely than bank teller, violating the rule that a conjunction cannot exceed either component. Both errors are instant, confident, and very hard to introspect.",
+        "The <strong>anchoring effect</strong> pulls estimates toward any starting number, even a random one. In the classic wheel-of-fortune study, subjects spun a rigged wheel landing on 10 or 65, then estimated the share of African nations in the UN; the low-anchor group averaged 25 percent while the high-anchor group averaged 45 percent. People adjust away from the anchor but stop too soon, so <strong>insufficient adjustment</strong> leaves the final answer biased. Listing prices, opening salary offers, and court damage requests all exploit this pull."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - The three classic heuristics",
+        "tex": "Availability: judged frequency = ease of recall. Representativeness: judged probability = similarity to stereotype. Anchoring: estimate = anchor + insufficient adjustment.",
+        "note": "Each rule replaces a hard statistical question with an easier mental operation, which is fast but systematically biased whenever the substitute cue misleads."
+      },
+      "figure": { "caption": "Anchoring experiment results: subjects anchored at 10 estimated 25 percent while subjects anchored at 65 estimated 45 percent for the same UN question." },
+      "example": {
+        "title": "The Linda problem",
+        "problem": "Linda is 31, outspoken, and concerned with social justice. Rank by probability: (A) Linda is a bank teller; (B) Linda is a bank teller and active in the feminist movement. In Tversky and Kahneman (1983), 85 percent of subjects ranked (B) above (A). Which ranking is correct and why?",
+        "steps": [
+          "Write $P(A)$ for bank teller and $P(A \\cap B)$ for the conjunction of bank teller and feminist.",
+          "Set logic requires $A \\cap B \\subseteq A$, so $P(A \\cap B) \\le P(A)$ always; adding detail can only shrink the set.",
+          "With numbers: if $P(A) = 0.05$ and $P(B|A) = 0.9$, then $P(A \\cap B) = 0.045 < 0.05$.",
+          "The majority ranking is the conjunction fallacy: (B) resembles the description, so representativeness overrides logic."
+        ],
+        "result": "(A) is at least as probable as (B); ranking (B) first is the conjunction fallacy."
+      },
+      "checks": [
+        { "question": "Events A and B are independent with $P(A) = 0.6$ and $P(B) = 0.3$. What is $P(A \\text{ and } B)$?", "answer": 0.18, "placeholder": "Enter a number" },
+        { "question": "Huge damage demands sway juries toward higher awards. Which heuristic is at work?", "answer": ["anchoring"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Anchor Lab: starting numbers steer estimates",
+        "description": "Change how strongly the anchor pulls and how noisy judgments are, then watch the scatter of estimates shift with the anchor.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Anchor pull", "min": 0, "max": 2, "step": 0.1, "value": 0.8, "unit": "" },
+          { "key": "noise", "label": "Judgment noise", "min": 0, "max": 2, "step": 0.1, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Prospect Theory and Loss Aversion",
+      "paragraphs": [
+        "Prospect theory, published by Kahneman and Tversky in Econometrica in 1979, replaces final wealth with changes relative to a <strong>reference point</strong>. People evaluate outcomes as gains and losses against expectations, the status quo, or recent prices, not as absolute levels of wealth. The decision process has two stages: an editing stage that frames outcomes, and an evaluation stage that weighs them. This single shift explains a striking cluster of anomalies that expected utility could not.",
+        "The <strong>value function</strong> has three signature properties: it is concave over gains, so people are risk averse when winning; convex over losses, so they gamble to avoid sure losses; and steeper for losses than gains, a feature called <strong>loss aversion</strong>. Estimated from many experiments, losses hurt about twice as much as equal gains please, with a median loss-aversion coefficient near $\\lambda = 2.25$. A third element, nonlinear <strong>probability weighting</strong>, overweights small chances and underweights near certainties.",
+        "Prospect theory resolves old puzzles in one stroke. The same person who buys lottery tickets and insurance is overweighting small probabilities at both ends, chasing tiny chances of wealth while guarding against tiny chances of ruin. The <strong>reflection effect</strong> shows risk attitudes flipping between gains and losses, and the certainty effect shows guaranteed outcomes overweighted relative to merely likely ones. Cumulative prospect theory (1992) extended the model to rank-dependent weights for gambles with many outcomes."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - Prospect-theory value function",
+        "tex": "$$v(x) = x^{\\alpha}\\ (x \\ge 0),\\qquad v(x) = -\\lambda(-x)^{\\beta}\\ (x < 0)$$",
+        "note": "$x$ is the gain or loss versus the reference point, $\\alpha \\approx \\beta \\approx 0.88$ control curvature, and $\\lambda \\approx 2.25$ is the loss-aversion coefficient measuring extra sensitivity to losses."
+      },
+      "figure": { "caption": "S-shaped prospect-theory value function through the reference point: concave over gains, convex over losses, and about 2.25 times steeper for losses." },
+      "example": {
+        "title": "Risk seeking to avoid a loss",
+        "problem": "In Kahneman and Tversky (1979), subjects chose between a sure gain of $\\$240$ and a 25 percent chance of $\\$1000$; then between a sure loss of $\\$750$ and a 75 percent chance of losing $\\$1000$. Expected values favor the gamble in problem 1 ($\\$250$) and tie in problem 2 ($-\\$750$). What did most subjects choose?",
+        "steps": [
+          "Problem 1: 84 percent chose the sure $\\$240$, rejecting the higher-EV gamble, showing risk aversion over gains.",
+          "Problem 2: 73 percent chose the 75 percent gamble over the sure loss, showing risk seeking over losses.",
+          "Expected utility with a single concave function cannot flip risk attitude by sign, but the S-shaped value function predicts exactly this reflection.",
+          "Loss aversion ($\\lambda \\approx 2.25$) plus convex value in losses makes the gamble's chance of escaping loss worth its lower certainty."
+        ],
+        "result": "Majorities chose the sure gain but the risky loss: the reflection effect, the signature prediction of prospect theory."
+      },
+      "checks": [
+        { "question": "With loss-aversion coefficient $\\lambda = 2$, what sure gain in dollars exactly offsets the pain of a $\\$50$ loss?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "Outcomes are coded as gains and losses relative to what benchmark?", "answer": ["reference point", "reference", "status quo"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Framing, Endowment, and Status Quo",
+      "paragraphs": [
+        "A <strong>frame</strong> is the wording and context around logically identical options, and frames move choices dramatically. In the Asian disease problem (Tversky and Kahneman, 1981), one group chose between saving 200 of 600 people for sure and a one-third chance of saving all 600; a second group chose between 400 dying for sure and a one-third chance of nobody dying. The options are identical, yet 72 percent took the sure thing in the lives-saved frame while only 22 percent took it in the lives-lost frame.",
+        "The <strong>endowment effect</strong> makes owners demand far more to give up an object than buyers will pay to get it. In the classic Cornell mug experiments (Kahneman, Knetsch, and Thaler, 1990), students given a $\\$6$ mug set a median selling price more than double the median offer of students without one. Loss aversion explains the gap: sellers code the mug as a loss, buyers as a gain. The related <strong>status quo bias</strong> favors whatever option is already in place, which is why defaults are so powerful.",
+        "Richard Thaler's <strong>mental accounting</strong> (1985) describes how people file money into separate labeled buckets, violating the economic principle that money is fungible. Households hold low-interest savings while carrying high-interest credit card debt, and investors refuse to sell losing stocks to avoid closing a mental account in the red, the <strong>disposition effect</strong>. Mental accounts also produce the sunk-cost fallacy: past irrecoverable costs keep failing projects alive. Nudge designers in Chapter 6 exploit every one of these frames."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - Framing violates description invariance",
+        "tex": "Identical outcomes + different frames = different choices. Sellers price / buyers price > 1 (endowment gap).",
+        "note": "Rational choice requires description invariance, but frames shift the reference point, so a sure gain in one frame becomes a sure loss in another and preferences reverse."
+      },
+      "figure": { "caption": "Asian disease results side by side: 72 percent chose the sure program in the lives-saved frame while 78 percent chose the risky program in the lives-lost frame." },
+      "example": {
+        "title": "The Asian disease problem",
+        "problem": "600 people are at risk. Program A saves 200 for sure; program B saves all 600 with probability one-third. Program C means 400 die for sure; program D means nobody dies with probability one-third. Show the frames are identical and report the 1981 results.",
+        "steps": [
+          "A and C are the same outcome: 200 live and 400 die for sure.",
+          "B and D are the same lottery: one-third chance all 600 live, two-thirds chance all die.",
+          "In the saved frame, 72 percent chose sure program A; in the lost frame, 78 percent chose risky program D.",
+          "The frame moves the reference point: A is a sure gain but C is a sure loss, so prospect theory predicts exactly this reversal."
+        ],
+        "result": "Identical prospects drew opposite majorities: 72 percent risk averse under gains, 78 percent risk seeking under losses."
+      },
+      "checks": [
+        { "question": "Sellers demand a median of $\\$14$ and buyers offer a median of $\\$7$. What is the endowment ratio (sellers divided by buyers)?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "Logically identical options described as gains versus losses produce different choices. What is this called?", "answer": ["framing", "framing effect"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Lab: bending the value function",
+        "description": "Change the curve parameters to see how loss-aversion steepness and curvature reshape the S-shaped value function.",
+        "config": { "mode": "cubic" },
+        "sliders": [
+          { "key": "a", "label": "Loss steepness", "min": 0.5, "max": 3, "step": 0.1, "value": 2.2, "unit": "" },
+          { "key": "b", "label": "Curvature", "min": 0, "max": 2, "step": 0.1, "value": 0.9, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Present Bias and Self-Control",
+      "paragraphs": [
+        "Standard economics discounts the future exponentially: a reward $t$ periods away is worth $\\delta^t$ today, with a constant discount factor $\\delta$ per period. Exponential discounting is dynamically consistent, so a plan made today still looks best tomorrow. Real choices violate this badly: many people prefer one apple today over two tomorrow, yet prefer two apples in 101 days over one in 100 days. This <strong>preference reversal</strong> proves the discount rate between adjacent days falls as both days move into the future.",
+        "The workhorse model is <strong>quasi-hyperbolic discounting</strong> (Phelps and Pollak, 1968; Laibson, 1997): utility is $U = u_0 + \\beta\\sum_{t=1}^{\\infty} \\delta^t u_t$, where $\\beta < 1$ is <strong>present bias</strong>, an extra penalty on everything not immediate. Estimates often put $\\beta$ near 0.7, meaning future pleasures lose 30 percent the moment they leave the present. <strong>Sophisticates</strong> who know they will cave demand <strong>commitment devices</strong>, while <strong>naifs</strong> who deny it keep planning diets that start tomorrow.",
+        "Present bias explains undersaving, missed gym sessions, and deadline panic as optimal behavior of biased agents rather than moral failure. Websites like stickK let users stake money on their own goals, and automatic payroll deductions move saving into the present where bias cannot raid it. Employers and governments increasingly design around $\\beta$: make the virtuous action immediate and the vice delayed. Chapter 6 turns these insights into the nudge toolkit."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - Beta-delta present bias",
+        "tex": "$$U = u_0 + \\beta\\sum_{t=1}^{\\infty} \\delta^t u_t,\\qquad 0 < \\beta \\le 1$$",
+        "note": "$u_t$ is utility $t$ periods ahead, $\\delta$ is the standard long-run discount factor, and $\\beta < 1$ captures present bias by down-weighting every future period relative to now."
+      },
+      "figure": { "caption": "Exponential versus hyperbolic discount curves over 100 days: the hyperbolic curve starts lower but crosses above, producing preference reversals." },
+      "example": {
+        "title": "The money reversal",
+        "problem": "Ana prefers $\\$100$ today over $\\$110$ tomorrow, but prefers $\\$110$ in 31 days over $\\$100$ in 30 days. Let $\\beta = 0.7$ and $\\delta = 0.999$ per day. Show the beta-delta model reproduces both choices.",
+        "steps": [
+          "Now versus tomorrow: $\\$100$ now is worth 100, while $\\$110$ tomorrow is worth $\\beta\\delta(110) = 0.7(0.999)(110) = 76.9 < 100$, so she takes the money now.",
+          "Day 30 versus day 31: both rewards carry the $\\beta$ penalty, so compare $\\beta\\delta^{30}(100)$ with $\\beta\\delta^{31}(110)$.",
+          "Cancel $\\beta$: $\\delta^{30}(100) = 0.9704(100) = 97.0$ versus $\\delta^{31}(110) = 0.9695(110) = 106.6$, so she waits for $\\$110$.",
+          "Present bias bites only when one reward is immediate; two delayed rewards are compared with plain $\\delta$, reversing the choice."
+        ],
+        "result": "Beta-delta predicts taking $\\$100$ now but waiting for $\\$110$ later: the classic preference reversal."
+      },
+      "checks": [
+        { "question": "With $\\beta = 0.5$ and $\\delta = 1$, what is the present utility of $\\$80$ arriving tomorrow?", "answer": 40, "placeholder": "Enter a number" },
+        { "question": "An agent who knows she will cave and binds herself in advance is called what?", "answer": ["sophisticate", "sophisticated"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Nudges and Choice Architecture",
+      "paragraphs": [
+        "A <strong>nudge</strong> is any small design choice that steers behavior without banning options or changing prices: a default, a reminder, or a rearranged cafeteria. Thaler and Sunstein's book Nudge (2008) called the philosophy <strong>libertarian paternalism</strong>: preserve freedom of choice but architect choices so that busy, biased humans land on better outcomes. The UK set up the Behavioural Insights Team, the Nudge Unit, in 2010, and dozens of governments have copied it since.",
+        "Defaults are the heavyweight nudge because status quo bias and inertia make the preset option sticky. Automatic enrollment lifted 401(k) participation from 49 to 86 percent at one large firm (Madrian and Shea, 2001), and opt-out organ donation countries like Austria report consent near 99 percent versus about 12 percent in opt-in Germany. <strong>Save More Tomorrow</strong> (Thaler and Benartzi, 2004) let workers pre-commit future raises to savings, raising contribution rates more than threefold over 40 months.",
+        "Good choice architecture follows the EAST checklist: make it Easy, Attractive, Social, and Timely. Home-energy letters comparing households to efficient neighbors cut electricity use by about 2 percent (Allcott, 2011), and text reminders raise fine payment and college enrollment. Critics warn of manipulation and <strong>sludge</strong>, friction that traps people in bad deals, so modern standards demand transparent, tested, easy-to-escape nudges. Chapter 8 shows how randomized trials test each design."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - Nudge: the choice architecture test",
+        "tex": "A nudge changes behavior predictably without forbidding options or changing economic incentives. EAST: Easy, Attractive, Social, Timely.",
+        "note": "If an intervention bans an option or moves prices substantially it is a mandate or a tax, not a nudge; defaults, framing, reminders, and social comparisons are the core tools."
+      },
+      "figure": { "caption": "Save More Tomorrow results: joiners' contribution rates climbing from 3.5 to 13.6 percent across four raises versus the flat self-directed group." },
+      "example": {
+        "title": "Save More Tomorrow",
+        "problem": "Workers at a firm saved 3.5 percent of pay and resisted raising contributions. Thaler and Benartzi (2004) offered a plan: every future pay raise automatically diverts 3 percentage points to the 401(k) until a cap. Under standard theory, savings should not depend on such timing tricks. What happened to the 162 joiners over 40 months?",
+        "steps": [
+          "Joiners started at 3.5 percent, below the 4.4 percent average of workers who declined and raised savings on their own.",
+          "Four raises later, joiners contributed 13.6 percent of pay, roughly triple the 8.8 percent of the self-directed group.",
+          "Present bias explains the success: increases bite only in the future, loss aversion never fires because take-home pay never falls, and inertia keeps workers in.",
+          "Almost nobody dropped out, showing the nudge was sticky rather than resented."
+        ],
+        "result": "Savings rose from 3.5 to 13.6 percent: pre-commitment plus inertia beat willpower."
+      },
+      "checks": [
+        { "question": "Auto-enrollment raises participation from 49 to 86 percent. By how many percentage points does it rise?", "answer": 37, "placeholder": "Enter a number" },
+        { "question": "The preset option that applies when a chooser does nothing is called the what?", "answer": ["default"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "econ",
+        "title": "Save More Tomorrow: compounding nudged savings",
+        "description": "Raise the return rate and the savings horizon to see how small nudged contributions compound into large balances.",
+        "config": { "mode": "growth" },
+        "sliders": [
+          { "key": "rate", "label": "Annual return", "min": 0, "max": 12, "step": 0.5, "value": 6, "unit": "%" },
+          { "key": "years", "label": "Savings horizon", "min": 1, "max": 40, "step": 1, "value": 30, "unit": "yr" }
+        ]
+      }
+    },
+    {
+      "title": "Fairness and Social Preferences",
+      "paragraphs": [
+        "In the <strong>ultimatum game</strong> (Guth, Schmittberger, and Schwarze, 1982), a proposer splits a sum, say $\\$10$, and the responder accepts the split or rejects it so both get nothing. Pure self-interest predicts the proposer offers the smallest coin and the responder accepts, since something beats nothing. Real play looks nothing like that: the modal offer is half, offers below 20 percent are rejected about half the time, and responders knowingly burn money to punish greed.",
+        "The <strong>dictator game</strong> removes rejection, yet most dictators still share about 20 percent, proving generosity is not just fear of punishment. Ernst Fehr and Klaus Schmidt (1999) captured both games with <strong>inequity aversion</strong>: people dislike earning less than others (envy) and, more mildly, earning more (guilt). Cross-cultural play in 15 small-scale societies (Henrich et al., 2001) showed offers tracking local norms of cooperation, from under 30 to over 50 percent, so fairness itself is partly learned.",
+        "Reciprocity powers markets too: gift-exchange experiments show workers exert more effort for generous wages, and public-goods games collapse without punishment but stabilize when cooperators can sanction free riders. Policy implications run wide, from tax morale and tipping to conditional aid and team bonuses. A choice architect who ignores social preferences, pricing blood donations or fining late parents, can crowd out the very norms that motivated good behavior."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - Fehr-Schmidt inequity aversion",
+        "tex": "$$U_i = x_i - \\alpha\\max(x_j - x_i, 0) - \\beta\\max(x_i - x_j, 0)$$",
+        "note": "$x_i$ is your payoff, $\\alpha \\ge \\beta$ weights envy of earning less, $\\beta$ weights guilt from earning more, and typical estimates are $\\alpha \\approx 0.9$ with $0 < \\beta < 1$."
+      },
+      "figure": { "caption": "Ultimatum game data: most proposers offer 40 to 50 percent of the pie while rejection rates spike above 50 percent for offers under 20 percent." },
+      "example": {
+        "title": "Rejecting a $2 offer",
+        "problem": "In a $\\$10$ ultimatum game the proposer offers $\\$2$, keeping $\\$8$. Subgame-perfect equilibrium says accept: $\\$2$ beats $\\$0$. Suppose the responder has Fehr-Schmidt parameters $\\alpha = 1.0$ and $\\beta = 0.3$. Does she accept?",
+        "steps": [
+          "Accepting gives $x_i = 2$ while the proposer gets $x_j = 8$, an envy gap of 6 and no guilt gap.",
+          "Utility of accepting: $U = 2 - 1.0(6) - 0.3(0) = 2 - 6 = -4$.",
+          "Utility of rejecting: both get 0, so $U = 0 - 0 - 0 = 0$.",
+          "Since $0 > -4$, she rejects, paying $\\$2$ to erase a $\\$6$ gap: costly punishment of unfairness."
+        ],
+        "result": "She rejects: inequity aversion turns a $\\$2$ gain into utility $-4$, worse than zero."
+      },
+      "checks": [
+        { "question": "With $\\alpha = 0.5$, a responder is offered $\\$4$ of $\\$10$ (payoffs 4 and 6). What is her utility of accepting?", "answer": 3, "placeholder": "Enter a number" },
+        { "question": "Repaying kindness with kindness and greed with punishment is called what?", "answer": ["reciprocity", "reciprocal"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Experiments: From Lab to Field",
+      "paragraphs": [
+        "Behavioral claims are tested in the laboratory with induced-value experiments, a method pioneered by Vernon Smith in 1962: pay subjects real money tied to their decisions so that preferences are controlled and choices are costly. Smith used double-auction markets to show that even inexperienced traders converge near competitive equilibrium, work that shared the 2002 Nobel Prize. The lab buys control and causality, but critics ask whether student subjects and small stakes generalize to real markets.",
+        "Field experiments and <strong>randomized controlled trials</strong> answer by randomizing real policies in the wild. Michael Kremer and coauthors showed Kenyan school deworming raised attendance by about 7 percentage points at tiny cost (Miguel and Kremer, 2004), and Esther Duflo's team used trials across India and Africa to redesign teaching, credit, and bed nets. Banerjee, Duflo, and Kremer shared the 2019 Nobel Prize for this experimental approach to poverty. Random assignment makes the control group a valid counterfactual, so the mean difference estimates the causal effect.",
+        "The credibility revolution added pre-registration, power analysis, and replication to the toolkit after famous priming and depletion effects failed to replicate. Henrich, Heine, and Norenzayan (2010) warned that most subjects are WEIRD: Western, Educated, Industrialized, Rich, and Democratic, and often unrepresentative of humanity. Today's standard pairs lab precision with field scale: test the mechanism inside the lab, then run the nudge as a randomized trial, exactly the pipeline this lesson's examples followed."
+      ],
+      "formula": {
+        "heading": "KEY FRAMEWORK - The RCT causal estimand",
+        "tex": "Average treatment effect = E[outcome | treated] - E[outcome | control], valid when random assignment makes groups comparable.",
+        "note": "Randomization balances observed and unobserved confounders on average, so with enough subjects the simple difference of group means measures the causal effect of the intervention."
+      },
+      "figure": { "caption": "Anatomy of a randomized trial: one population is randomly split into treatment and control arms, each measured, and the mean gap estimates the causal effect." },
+      "example": {
+        "title": "Deworming in Kenya",
+        "problem": "Miguel and Kremer (2004) randomized 75 Kenyan schools into phased deworming treatment. Treated schools saw primary-school participation rise by 7 percentage points versus controls, with spillovers to nearby untreated schools, at a cost of about $\\$0.49$ per pupil per year. Why does randomization license a causal claim here?",
+        "steps": [
+          "Without randomization, healthier villages might differ in income, teachers, or motivation, confounding any comparison.",
+          "Random assignment balanced those confounders on average across 75 schools, so the control mean estimates what treated schools would have shown untreated.",
+          "The 7-point gap therefore measures the causal effect of deworming on attendance, including externalities captured by comparing nearby schools.",
+          "At $\\$0.49$ per pupil, the trial made deworming one of the most cost-effective attendance policies ever measured."
+        ],
+        "result": "Randomization plus a 7-point participation gap proves cheap deworming causally kept children in school."
+      },
+      "checks": [
+        { "question": "Treated schools average 84 percent attendance and control schools 77 percent. What is the estimated treatment effect in percentage points?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "Randomly assigning subjects to treatment or control creates what kind of trial?", "answer": ["rct", "randomized controlled trial", "randomized trial", "experiment"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Trial Lab: sampling noise in experiments",
+        "description": "Shift the true treatment effect and the noise across subjects to see when a trial outcome is convincing rather than luck.",
+        "config": { "mode": "normal" },
+        "sliders": [
+          { "key": "mean", "label": "True effect size", "min": -5, "max": 10, "step": 0.5, "value": 3, "unit": "pts" },
+          { "key": "sd", "label": "Subject noise", "min": 0.5, "max": 8, "step": 0.5, "value": 2, "unit": "pts" }
+        ]
+      }
+    }
+  ]
+}

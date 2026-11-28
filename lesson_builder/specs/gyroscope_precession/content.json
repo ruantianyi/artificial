@@ -1,0 +1,292 @@
+{
+  "slug": "gyroscope_precession",
+  "title": "Gyroscopes and Precession",
+  "subtitle": "Master the spinning gyroscope: predict precession rates, tame nutation, and see how gyrocompasses, reaction wheels, and MEMS sensors steer ships, satellites, and phones.",
+  "heroLead": "The Physics of",
+  "overview": "Angular momentum is a vector, and torque rotates it. This lesson derives steady precession and nutation from dL/dt, then applies gyroscopic rigidity to ship stabilizers, gyrocompasses, spin-stabilized shells, satellite reaction wheels, and ring-laser and MEMS sensors, with simulators and worked numbers throughout.",
+  "sim": {
+    "type": "rotation",
+    "title": "Precession Lab: Spin, Torque, and the Circling Axle",
+    "description": "Change the spin rate, rotor inertia, and pivot torque to see how fast the gyroscope axle circles instead of falling.",
+    "config": { "mode": "disk" },
+    "sliders": [
+      { "key": "omega0", "label": "Spin rate", "min": 2, "max": 60, "step": 1, "value": 20, "unit": "rad/s" },
+      { "key": "inertia", "label": "Rotor inertia", "min": 0.05, "max": 2.0, "step": 0.05, "value": 0.5, "unit": "kg-m2" },
+      { "key": "torque", "label": "Pivot torque", "min": 0.1, "max": 10, "step": 0.1, "value": 2.0, "unit": "N-m" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Spin and the Angular Momentum Vector",
+      "paragraphs": [
+        "A spinning gyroscope wheel stores angular momentum, the rotational counterpart of linear momentum. For a wheel turning about its symmetry axis the vector is $L=I\\omega$, where $I$ is the moment of inertia about that axis and $\\omega$ is the spin angular velocity. The direction of $L$ lies along the axle, with its sense fixed by the <strong>right-hand rule</strong>: curl the fingers of your right hand with the spin and your thumb points along $L$. A fast heavy rim therefore carries a large axial vector.",
+        "Moment of inertia measures how mass is distributed around the axis through $I=\\sum m_ir_i^2$, so mass near the rim counts far more than mass near the hub. That is why precision gyroscopes use dense outer rings and why a bicycle wheel makes a convincing classroom gyroscope. Double the spin rate and $L$ doubles; double the radius of a thin hoop at fixed mass and $L$ quadruples at the same $\\omega$. Designers trade spin speed against rotor size to reach the stored $L$ a mission needs.",
+        "Because $L$ is a vector, only a push along its own line changes the spin speed; a push perpendicular to the axle rotates the direction of $L$ instead of slowing the wheel. This single fact explains every surprise in this lesson: the gyroscope that hangs sideways without falling, the top that circles instead of toppling, and the satellite that turns by spinning an internal wheel. Master the vector character of $L$ and precession stops looking like magic."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Spin angular momentum",
+        "tex": "$$\\vec{L}=I\\vec{\\omega},\\qquad L=I\\omega,\\qquad I_{hoop}=MR^2$$",
+        "note": "$L$ is the axial angular momentum, $I$ the moment of inertia about the spin axis, $\\omega$ the spin rate in rad/s, and $M$ and $R$ the mass and radius of a thin hoop; the vector points along the axle by the right-hand rule."
+      },
+      "figure": { "caption": "Side view of a spinning wheel with the axle horizontal: the spin arrow curls around the rim while the angular momentum vector L = Iω points along the axle by the right-hand rule." },
+      "example": {
+        "title": "A bicycle wheel as a gyroscope",
+        "problem": "A bicycle wheel of mass $1.2\\,\\text{kg}$ and radius $0.34\\,\\text{m}$ is spun to $20\\,\\text{rad/s}$ for a gyroscope demonstration. Treat it as a thin hoop and find the magnitude of its spin angular momentum.",
+        "steps": [
+          "Hoop inertia about the axle: $I=MR^2=(1.2)(0.34)^2=(1.2)(0.1156)=0.139\\,\\text{kg}\\cdot\\text{m}^2$.",
+          "Multiply by the spin rate: $L=I\\omega=(0.139)(20)=2.78\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
+          "Direction: along the axle, found by curling the right-hand fingers with the tire motion.",
+          "This stored $L$ is what later chapters will push sideways with gravity and motor torques."
+        ],
+        "result": "$L\\approx2.8\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ along the axle."
+      },
+      "checks": [
+        { "question": "A thin hoop of mass $2.0\\,\\text{kg}$ and radius $0.25\\,\\text{m}$ spins at $10\\,\\text{rad/s}$. What is $L$ in kg-m2/s?", "answer": 1.25, "placeholder": "Enter a number" },
+        { "question": "Curl your right-hand fingers with the spin; your thumb points along which vector?", "answer": ["angular momentum", "l"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Torque Changes Angular Momentum, Not Angle",
+      "paragraphs": [
+        "Newton's second law for rotation reads $\\vec{\\tau}_{net}=d\\vec{L}/dt$: the net torque equals the rate of change of the angular momentum vector. A torque along the axle changes the size of $L$ and speeds or slows the spin, exactly as a force changes the size of linear momentum. But a torque perpendicular to $L$ cannot change its magnitude; it can only rotate its direction, because $d\\vec{L}$ points along $\\vec{\\tau}$. The axle therefore moves sideways to the push, at right angles to it.",
+        "Hang a spinning bicycle wheel by one end of its axle and gravity pulls down on the center of mass while the string holds the pivot, producing a horizontal torque. Since $L$ points along the axle, the torque is perpendicular to $L$, so the tip of the $L$ vector moves horizontally and the axle swings around in a level circle instead of dropping. The wheel does not defy gravity; it obeys $d\\vec{L}/dt=\\vec{\\tau}$ with a sideways $d\\vec{L}$. Stop the spin and $L$ vanishes, so the same torque simply rotates the wheel downward.",
+        "This right-angle response is the seed of <strong>gyroscopic precession</strong>, and its sense is fixed: the axle chases the torque direction. Push the front rim of a spinning wheel downward and the wheel yaws left or right depending on the spin sense, never straight down. Pilots feel this as a yawing force when they pitch a propeller airplane, and anyone who has skipped a spinning stone has seen the disk veer sideways. Always draw $L$ and $\\tau$ as arrows first; the motion follows from their geometry."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Rotational second law",
+        "tex": "$$\\vec{\\tau}_{net}=\\frac{d\\vec{L}}{dt},\\qquad d\\vec{L}=\\vec{\\tau}\\,dt$$",
+        "note": "$\\vec{\\tau}$ is the net external torque about the pivot, $\\vec{L}$ the angular momentum about the same point, and $d\\vec{L}$ the small change of $L$ during the short time $dt$."
+      },
+      "figure": { "caption": "Top view of a gyro axle with L along the axle, a perpendicular gravity torque tau, and the small sideways step dL = tau dt that rotates L horizontally to L + dL." },
+      "example": {
+        "title": "A torque pulse slews a lab gyroscope",
+        "problem": "A laboratory gyroscope has spin angular momentum $L=3.0\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ along its axle. A perpendicular torque of $0.60\\,\\text{N}\\cdot\\text{m}$ acts for $0.50\\,\\text{s}$. Find the change in $L$ and the small angle the axle turns.",
+        "steps": [
+          "Change of angular momentum: $\\Delta L=\\tau\\,\\Delta t=(0.60)(0.50)=0.30\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$, perpendicular to $L$.",
+          "Small slew angle: $\\Delta\\phi\\approx\\Delta L/L=0.30/3.0=0.10\\,\\text{rad}$.",
+          "In degrees: $0.10\\times57.3=5.7^\\circ$ of sideways axle motion.",
+          "The magnitude of $L$ is unchanged to first order; only its direction rotates."
+        ],
+        "result": "$\\Delta L=0.30\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ and the axle turns about $0.10\\,\\text{rad}\\approx5.7^\\circ$."
+      },
+      "checks": [
+        { "question": "A perpendicular torque of $2.0\\,\\text{N-m}$ acts for $0.25\\,\\text{s}$. What is $\\Delta L$ in kg-m2/s?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "A torque perpendicular to L changes which property of L: its magnitude or its direction?", "answer": ["direction"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: torque versus slew",
+        "description": "Raise the pivot torque or lower the spin and watch the axle slew sideways faster for the same dL = tau dt rule.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "torque", "label": "Pivot torque", "min": 0.1, "max": 10, "step": 0.1, "value": 2.0, "unit": "N-m" },
+          { "key": "omega0", "label": "Spin rate", "min": 2, "max": 60, "step": 1, "value": 20, "unit": "rad/s" }
+        ]
+      }
+    },
+    {
+      "title": "Steady Precession of a Top",
+      "paragraphs": [
+        "A spinning top tilted at an angle $\\theta$ from the vertical feels gravity $Mg$ acting at its center of mass, a distance $d$ from the tip. The resulting torque $\\tau=Mgd\\sin\\theta$ is horizontal and perpendicular to the spin axis, so the $L$ vector sweeps around the vertical in a steady cone. The tip of the axle traces a circle while the top keeps spinning, trading a fall for a stately orbit called <strong>precession</strong>.",
+        "In the fast-spin limit the total angular momentum is nearly all spin, $L\\approx I\\omega$, and the precession rate follows from $|dL/dt|=\\tau$: the tip of $L$ moves at speed $\\tau$ around a circle of radius $L\\sin\\theta$, giving $\\Omega_p=\\tau/(L\\sin\\theta)=Mgd/(I\\omega)$. The striking prediction is that the tilt angle cancels out, so a fast top precesses at the same rate whether it leans 10 or 30 degrees. Faster spin means slower precession, which is why a vigorous top hangs nearly still while a dying one wobbles around rapidly.",
+        "Energy tells the same story from another angle. The center of mass stays at nearly constant height during steady precession, so gravity does no net work and the spin energy is untouched. Friction at the tip slowly drains spin, $L$ shrinks, and the formula says $\\Omega_p$ grows: the top precesses faster and wider as it dies, until the fast-spin approximation breaks down and it falls. Watch any toy top and you will see this speedup in the last seconds of its run."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Slow precession rate",
+        "tex": "$$\\Omega_p=\\frac{\\tau}{L\\sin\\theta}=\\frac{Mgd}{I\\omega}$$",
+        "note": "$\\Omega_p$ is the precession rate in rad/s, $M$ the top mass, $g=9.81\\,\\text{m/s}^2$, $d$ the pivot-to-center-of-mass distance, $I$ the spin inertia, $\\omega$ the spin rate, and $\\theta$ the tilt from vertical; valid when spin is fast so $L\\approx I\\omega$."
+      },
+      "figure": { "caption": "A top tilted by angle theta from the vertical: weight Mg at the center of mass drives a horizontal torque while the axle tip circles with precession rate Omega_p = Mgd/(I omega)." },
+      "example": {
+        "title": "Precession rate of a toy top",
+        "problem": "A toy top has mass $0.10\\,\\text{kg}$, center of mass $0.030\\,\\text{m}$ above the tip, spin inertia $2.0\\times10^{-4}\\,\\text{kg}\\cdot\\text{m}^2$, and spin rate $100\\,\\text{rad/s}$. Find its steady precession rate and the time for one precession circle.",
+        "steps": [
+          "Gravity torque factor: $Mgd=(0.10)(9.81)(0.030)=0.0294\\,\\text{N}\\cdot\\text{m}$.",
+          "Spin angular momentum: $L=I\\omega=(2.0\\times10^{-4})(100)=0.0200\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
+          "Precession rate: $\\Omega_p=Mgd/L=0.0294/0.0200=1.47\\,\\text{rad/s}$.",
+          "Precession period: $T=2\\pi/\\Omega_p=6.283/1.47=4.27\\,\\text{s}$ per circle."
+        ],
+        "result": "$\\Omega_p\\approx1.47\\,\\text{rad/s}$, one stately circle every $4.3\\,\\text{s}$."
+      },
+      "checks": [
+        { "question": "A top has $Mgd=0.050\\,\\text{N-m}$, $I=1.0\\times10^{-3}\\,\\text{kg-m2}$, and spin $50\\,\\text{rad/s}$. What is $\\Omega_p$ in rad/s?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "If the spin rate of a fast top doubles, does the precession rate halve or double?", "answer": ["halve", "halves", "half"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Nutation: The Nod on Top of the Circle",
+      "paragraphs": [
+        "Real tops rarely start in perfect steady precession. Release a top with its axle momentarily at rest and gravity first pulls the tip downward, giving $L$ a small downward component; the sideways torque then curves that fall into a circular wobble. The axle tip traces small loops or scallops superimposed on the big precession circle, a nodding motion called <strong>nutation</strong>. Each cusp marks one nutation cycle riding on the slower precession drift.",
+        "Nutation is fast because it is governed by the transverse inertia rather than the spin inertia: roughly $\\omega_{nut}\\approx I_s\\omega/I_t$, where $I_s$ is the spin-axis inertia and $I_t$ the inertia about a transverse axis through the pivot. For a typical top this gives tens to hundreds of rad/s, far quicker than a stately precession rate near 1 rad/s. Pivot friction damps the nodding within a few cycles, which is why a well-spun top soon settles into a clean cone while a roughly launched one visibly shivers.",
+        "Engineers usually want nutation gone, since a nodding telescope mirror or artillery shell flies off target. Damping rings, viscous pivots, and careful release mechanisms kill the transverse wobble while preserving the spin. But nutation is also a diagnostic: its frequency directly measures the ratio $I_s/I_t$, so dynamicists deliberately excite it to identify the inertia tensor of satellites and projectiles. The wobble is both a nuisance and a measuring tool."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Nutation frequency",
+        "tex": "$$\\omega_{nut}\\approx\\frac{I_s\\,\\omega}{I_t}$$",
+        "note": "$\\omega_{nut}$ is the nutation angular frequency, $I_s$ the spin-axis inertia, $\\omega$ the spin rate, and $I_t$ the transverse inertia about the pivot; pivot friction damps nutation within a few cycles."
+      },
+      "figure": { "caption": "Graph of tilt angle versus time showing fast decaying nutation oscillations settling onto the steady precession tilt, plus a top-view inset of the looping tip path." },
+      "example": {
+        "title": "Nutation rate of a lab rotor",
+        "problem": "A gimballed rotor has spin inertia $I_s=0.020\\,\\text{kg}\\cdot\\text{m}^2$, transverse inertia $I_t=0.010\\,\\text{kg}\\cdot\\text{m}^2$ about the pivot, and spin rate $50\\,\\text{rad/s}$. Estimate its nutation angular frequency and ordinary frequency.",
+        "steps": [
+          "Apply the ratio formula: $\\omega_{nut}\\approx I_s\\omega/I_t=(0.020)(50)/0.010$.",
+          "Numerator: $(0.020)(50)=1.00$, divided by $0.010$ gives $100\\,\\text{rad/s}$.",
+          "Convert to hertz: $f_{nut}=\\omega_{nut}/2\\pi=100/6.283=15.9\\,\\text{Hz}$.",
+          "This nod is far faster than the roughly 1 rad/s precession of the same rotor."
+        ],
+        "result": "$\\omega_{nut}\\approx100\\,\\text{rad/s}$, about $15.9\\,\\text{Hz}$ of fast nodding."
+      },
+      "checks": [
+        { "question": "A rotor has $I_s=0.030$, spin $40\\,\\text{rad/s}$, and $I_t=0.020$ in SI units. What is $\\omega_{nut}$ in rad/s?", "answer": 60, "placeholder": "Enter a number" },
+        { "question": "The fast nodding motion superimposed on smooth precession is called what?", "answer": ["nutation"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: spin calms the wobble",
+        "description": "Raise the spin rate or rotor inertia and watch the fast wobble settle more quickly into smooth precession.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "inertia", "label": "Rotor inertia", "min": 0.05, "max": 2.0, "step": 0.05, "value": 0.5, "unit": "kg-m2" },
+          { "key": "omega0", "label": "Spin rate", "min": 2, "max": 60, "step": 1, "value": 20, "unit": "rad/s" }
+        ]
+      }
+    },
+    {
+      "title": "Rigidity in Space: Stabilizers on Ships, Bikes, and Shells",
+      "paragraphs": [
+        "A fast gyroscope resists any attempt to change the direction of its axle, a property called <strong>rigidity in space</strong>. Slewing the axle at rate $\\Omega$ while it carries $L$ demands a torque $\\tau=\\Omega L\\sin\\phi$, and the axle pushes back with an equal and opposite couple. Heavy marine stabilizers exploit this directly: a multi-ton rotor spinning in the hull meets each roll of the ship with a counter-torque that can cut roll amplitude by more than half.",
+        "Bicycles are often credited to gyroscopic action, but the numbers tell a subtler story. The front wheel of a road bike carries only about $L\\approx1\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ at commuting speed, far too little to hold rider and frame upright alone; steering geometry and the rider's balance do most of the work. Gyroscopic torques still matter at speed: they couple lean to steering and calm racing motorcycles, whose heavier and faster wheels store tens of units of $L$.",
+        "Spin-stabilized artillery shells and rifle bullets are the purest application. Rifling spins the projectile at thousands of rad/s so its long axis holds direction against aerodynamic overturning torques all the way to the target. Too little spin and the shell tumbles; too much and tiny mass imbalances grow into wild yaw. Gunners therefore match the twist rate to the shell length, a calculation that is precession theory wearing a uniform."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gyroscopic couple",
+        "tex": "$$\\tau=\\Omega\\,L\\sin\\phi$$",
+        "note": "$\\tau$ is the torque needed to slew an axle carrying $L$ at angular rate $\\Omega$, and $\\phi$ is the angle between the slew axis and the spin axis; the rotor reacts with an equal opposite couple."
+      },
+      "figure": { "caption": "A ship hull with a spinning stabilizer rotor: the roll rate Omega meets the rotor momentum L and produces a counter-torque tau = Omega L that opposes the roll." },
+      "example": {
+        "title": "Counter-torque of a ship stabilizer",
+        "problem": "A ship stabilizer rotor stores $L=2.0\\times10^{4}\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$ with its axle athwartship. A wave rolls the ship at $\\Omega=0.15\\,\\text{rad/s}$ about an axis broadside to the rotor ($\\phi=90^\\circ$). Find the stabilizing counter-torque.",
+        "steps": [
+          "Broadside slew gives $\\sin\\phi=\\sin90^\\circ=1$, the maximum couple geometry.",
+          "Apply the couple formula: $\\tau=\\Omega L\\sin\\phi=(0.15)(2.0\\times10^{4})(1)$.",
+          "Multiply: $(0.15)(2.0\\times10^{4})=3.0\\times10^{3}\\,\\text{N}\\cdot\\text{m}$.",
+          "This torque opposes the roll and is renewed every cycle as long as the rotor spins."
+        ],
+        "result": "$\\tau=3.0\\times10^{3}\\,\\text{N}\\cdot\\text{m}$ of roll-damping torque."
+      },
+      "checks": [
+        { "question": "A rotor with $L=30\\,\\text{kg-m2/s}$ is slewed broadside at $0.50\\,\\text{rad/s}$. What torque in N-m is required?", "answer": 15, "placeholder": "Enter a number" },
+        { "question": "The resistance of a fast gyro axle to changing direction is called rigidity in what?", "answer": ["space"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Gyrocompass: Steering by Earth's Spin",
+      "paragraphs": [
+        "A free gyroscope holds its axle fixed among the stars, so on a rotating Earth it appears to drift: at the equator an initially horizontal north-pointing axle tilts upward at $15^\\circ$ per hour as the planet turns beneath it. A <strong>gyrocompass</strong> converts this apparent drift into a compass by adding a pendulous weight that applies torque whenever the axle leaves level. That torque drives precession toward the meridian, so the axle hunts until it points true north and stays there.",
+        "The seeking force comes from the horizontal component of Earth's rotation, $\\Omega_E\\cos\\lambda$ at latitude $\\lambda$, where $\\Omega_E=7.29\\times10^{-5}\\,\\text{rad/s}$. At the equator the full Earth rate is available and the compass settles briskly; near the poles the horizontal component vanishes and the instrument goes blind. Settling takes tens of minutes because the damping must be gentle enough not to fight the tiny driving rate, and the oscillation period often exceeds 80 minutes on ships.",
+        "Gyrocompasses transformed navigation because they point to true north rather than magnetic north and ignore steel hulls, cargo, and magnetic storms. Every large ship today carries gyrocompasses that feed autopilots and radar displays, backed by satellite compasses that compare GPS carrier phases across deck antennas. Aircraft add slaved directional gyros that blend fast gyro response with slow magnetic corrections, getting stability from one sensor and truth from the other."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Gyrocompass drive rate",
+        "tex": "$$\\Omega_{drive}=\\Omega_E\\cos\\lambda,\\qquad \\Omega_E=7.29\\times10^{-5}\\,\\text{rad/s}$$",
+        "note": "$\\Omega_{drive}$ is the horizontal Earth-rate component that steers the compass at latitude $\\lambda$, and $\\Omega_E$ is Earth's rotation rate; the compass fails near the poles where $\\cos\\lambda$ approaches zero."
+      },
+      "figure": { "caption": "Earth with its spin axis and a latitude line at 40 degrees: the horizontal component Omega_E cos(lambda) drives a gyrocompass needle to settle on true north." },
+      "example": {
+        "title": "Drive rate at 40 degrees latitude",
+        "problem": "A ship at latitude $\\lambda=40^\\circ$ carries a gyrocompass driven by the horizontal Earth rate $\\Omega_E=7.29\\times10^{-5}\\,\\text{rad/s}$. Find the drive rate in rad/s and in degrees per hour.",
+        "steps": [
+          "Latitude factor: $\\cos40^\\circ=0.766$.",
+          "Drive rate: $\\Omega_{drive}=(7.29\\times10^{-5})(0.766)=5.58\\times10^{-5}\\,\\text{rad/s}$.",
+          "Convert: $(5.58\\times10^{-5})(57.3)(3600)=11.5^\\circ$ per hour.",
+          "Only this fraction of the $15^\\circ$/hr equatorial rate is available to seek north."
+        ],
+        "result": "$\\Omega_{drive}=5.58\\times10^{-5}\\,\\text{rad/s}\\approx11.5^\\circ/\\text{hr}$."
+      },
+      "checks": [
+        { "question": "At the equator cos(lambda) = 1. What is the gyrocompass drive rate in units of 1e-5 rad/s?", "answer": 7.29, "placeholder": "Enter a number" },
+        { "question": "A gyrocompass settles on true north or magnetic north?", "answer": ["true north", "true"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "earth",
+        "title": "Mini Experiment: latitude starves the compass",
+        "description": "Move the ship in latitude and tilt to see how the horizontal Earth-rate drive available to the gyrocompass shrinks toward the poles.",
+        "config": { "mode": "seasons" },
+        "sliders": [
+          { "key": "latitude", "label": "Ship latitude", "min": -66, "max": 66, "step": 1, "value": 40, "unit": "deg" },
+          { "key": "tilt", "label": "Axial tilt", "min": 0, "max": 45, "step": 0.1, "value": 23.4, "unit": "deg" }
+        ]
+      }
+    },
+    {
+      "title": "Reaction Wheels: Steering Spacecraft from Inside",
+      "paragraphs": [
+        "A spacecraft cannot push on air or water, so it steers by trading angular momentum with internal <strong>reaction wheels</strong>. Spin a wheel one way and the satellite body must rotate the other way to keep total $L$ fixed: $I_w\\Delta\\omega_w+I_s\\Delta\\omega_s=0$. By accelerating three or four wheels along different axes, a satellite can point cameras and antennas anywhere without spending a drop of propellant.",
+        "The Hubble Space Telescope famously steadied its gaze with reaction wheels, holding pointing stable to a fraction of an arcsecond during long exposures. Wheels have limits: they can only spin so fast before bearings fail, and once saturated they can absorb no more momentum. Operators then <strong>desaturate</strong> with magnetic torquers or thrusters, dumping the stored momentum to the outside world during quiet moments.",
+        "Agile satellites go further with <strong>control moment gyros</strong>, which tilt a constantly spinning wheel instead of changing its speed. Tilting $L$ at rate $\\Omega$ produces an output torque $\\tau=\\Omega L$ far larger than any motor could deliver directly, slewing the International Space Station truss with modest power. The price is complexity: gyro arrays can hit singular alignments where no tilt produces torque in some direction, so steering laws carefully skirt those geometric traps."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Reaction-wheel exchange",
+        "tex": "$$I_w\\,\\Delta\\omega_w+I_s\\,\\Delta\\omega_s=0$$",
+        "note": "$I_w$ and $I_s$ are the wheel and satellite inertias about the slew axis, and $\\Delta\\omega_w$ and $\\Delta\\omega_s$ are their speed changes; total angular momentum stays fixed with no external torque."
+      },
+      "figure": { "caption": "A satellite body with solar panels and one reaction wheel: spinning the wheel one way slews the body the opposite way so that Iw dw + Is ds = 0." },
+      "example": {
+        "title": "Slewing a small satellite",
+        "problem": "A $200\\,\\text{kg}\\cdot\\text{m}^2$ satellite carries a $0.50\\,\\text{kg}\\cdot\\text{m}^2$ reaction wheel on its yaw axis. Controllers spin the wheel up by $100\\,\\text{rad/s}$. Find the resulting slew of the satellite body.",
+        "steps": [
+          "Momentum given to the wheel: $I_w\\Delta\\omega_w=(0.50)(100)=50\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
+          "Body takes the opposite: $I_s\\Delta\\omega_s=-50\\,\\text{kg}\\cdot\\text{m}^2/\\text{s}$.",
+          "Body rate change: $\\Delta\\omega_s=-50/200=-0.25\\,\\text{rad/s}$.",
+          "The minus sign means the body yaws opposite to the wheel spin direction."
+        ],
+        "result": "$\\Delta\\omega_s=-0.25\\,\\text{rad/s}$ of body yaw, opposite to the wheel."
+      },
+      "checks": [
+        { "question": "A satellite with $I_s=100\\,\\text{kg-m2}$ spins its $0.40\\,\\text{kg-m2}$ wheel up by $50\\,\\text{rad/s}$. What is the body slew magnitude in rad/s?", "answer": 0.2, "placeholder": "Enter a number" },
+        { "question": "Dumping stored wheel momentum with torquers or thrusters is called what?", "answer": ["desaturation", "desaturate", "desaturating"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "From Foucault to MEMS: Gyroscopes That Measure Everything",
+      "paragraphs": [
+        "In 1852 Leon Foucault suspended a rotor in gimbals and watched its axle appear to rotate once per sidereal day, proving Earth's spin from a tabletop. A gimballed gyroscope is still the cleanest rotation sensor: the rotor holds its line among the stars while the case turns around it, and pickoff angles read the rotation directly. Mechanical gyros guided ships, aircraft, and the Apollo capsules, drifting only hundredths of a degree per hour in the best floated designs.",
+        "Modern navigation usually replaces the spinning mass with light or vibration. A <strong>ring laser gyro</strong> sends two beams around a closed loop: rotation makes one path effectively longer, shifting the beat frequency by $\\Delta f=4A\\Omega/(\\lambda P)$, where $A$ is the loop area, $P$ its perimeter, and $\\lambda$ the wavelength. Your phone instead uses a <strong>MEMS gyro</strong>, a microscopic tuning fork whose vibrating tines feel Coriolis forces when you turn, all etched in silicon for cents.",
+        "The applications reach from the mundane to the cosmic. Airbags decide to fire using MEMS gyros, drones hover on triple-axis chips, and interplanetary probes navigate by star trackers corrected with gyro propagation between fixes. Gravity Probe B even flew gyroscopes in orbit to measure the frame-dragging of spacetime itself, confirming Einstein's prediction to better than one percent. Whenever something must know which way it faces without looking outside, a gyroscope is probably doing the job."
+      ],
+      "formula": {
+        "heading": "KEY RELATION - Sagnac beat frequency",
+        "tex": "$$\\Delta f=\\frac{4A\\,\\Omega}{\\lambda\\,P}$$",
+        "note": "$\\Delta f$ is the beat frequency between counterpropagating beams, $A$ and $P$ the loop area and perimeter, $\\lambda$ the laser wavelength, and $\\Omega$ the rotation rate being measured."
+      },
+      "figure": { "caption": "Left: polar view of a Foucault pendulum whose swing plane turns 15 degrees per hour; right: a triangular ring-laser loop whose beat note reads rotation." },
+      "example": {
+        "title": "Foucault period over Paris",
+        "problem": "Foucault demonstrated Earth's rotation under the dome of the Pantheon in Paris at latitude $48.85^\\circ$. The swing plane turns at $15^\\circ/\\text{hr}\\times\\sin\\lambda$. Find the time for the plane to rotate a full $360^\\circ$.",
+        "steps": [
+          "Latitude factor: $\\sin48.85^\\circ=0.753$.",
+          "Turn rate: $(15)(0.753)=11.3^\\circ$ per hour.",
+          "Full-circle time: $T=360/11.3=31.9\\,\\text{hr}$.",
+          "Foucault watched the plane crawl through about $11^\\circ$ during each hour of his 1851 demonstration."
+        ],
+        "result": "$T\\approx31.9\\,\\text{hr}$ for the full Foucault rotation over Paris."
+      },
+      "checks": [
+        { "question": "At the North Pole the Foucault plane turns 360 degrees in one 24-hour sidereal day. How many degrees per hour is that?", "answer": 15, "placeholder": "Enter a number" },
+        { "question": "The microscopic silicon tuning-fork rotation sensor in a phone is called what?", "answer": ["mems", "mems gyro", "mems gyroscope"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: bigger rotor, steadier sensor",
+        "description": "Grow the rotor inertia and radius to see how a larger spinning mass holds its direction more stubbornly.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "inertia", "label": "Rotor inertia", "min": 0.05, "max": 2.0, "step": 0.05, "value": 0.5, "unit": "kg-m2" },
+          { "key": "radius", "label": "Rotor radius", "min": 0.1, "max": 1.5, "step": 0.05, "value": 0.5, "unit": "m" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "slug": "boundary_layer_drag",
+  "title": "Boundary Layers & Aerodynamic Drag",
+  "subtitle": "Master the thin layer of air that decides drag on wings, cars, and golf balls, from the no-slip condition to turbulence, separation, and streamlining.",
+  "heroLead": "The Physics of",
+  "overview": "Why do golf balls have dimples and why do wings stall? This lesson traces aerodynamic drag to the millimeter-thin boundary layer, deriving Reynolds number scaling, laminar and turbulent skin friction, flow separation, and streamlining rules, with worked calculations and simulators throughout.",
+  "sim": {
+    "type": "fluid",
+    "title": "Boundary Layer Wind Tunnel: Speed, Density, and Depth",
+    "description": "Change the freestream speed, air density, and plate depth to see how viscous drag and boundary-layer behavior respond.",
+    "config": { "mode": "viscous" },
+    "sliders": [
+      { "key": "speed", "label": "Freestream speed (U)", "min": 1, "max": 100, "step": 1, "value": 30, "unit": "m/s" },
+      { "key": "density", "label": "Air density (rho)", "min": 0.5, "max": 1.5, "step": 0.025, "value": 1.225, "unit": "kg/m3" },
+      { "key": "depth", "label": "Plate depth", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "m" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "No-Slip and the Birth of the Boundary Layer",
+      "paragraphs": [
+        "Every solid surface moving through air or water carries a film of fluid that refuses to let go. In 1904 the German engineer Ludwig Prandtl showed that the fluid directly touching the wall has exactly zero velocity relative to it, a rule called the <strong>no-slip condition</strong>. Viscosity then drags neighboring layers along, so speed grows from zero at the wall to the full freestream value $U$ across a thin region. That region is the <strong>boundary layer</strong>.",
+        "Because all the velocity change happens in millimeters, the velocity gradient $(du/dy)$ at the wall is steep, and viscosity converts it into a shearing force. Newton proposed that the wall shear stress is $\\tau_w=\\mu(\\partial u/\\partial y)_{y=0}$, where $\\mu$ is the dynamic viscosity and $y$ is the distance from the wall. Summed over the whole surface, this friction becomes <strong>skin-friction drag</strong>, one of the two great sources of aerodynamic resistance. Even the smoothest wing cannot escape it, because no-slip is a property of the fluid itself.",
+        "Prandtl's idea split fluid mechanics into two simpler problems: nearly frictionless flow outside the layer, solved with Euler's equations, and strongly viscous flow inside it. Engineers use this split daily, from sizing the cooling of a laptop chip to predicting the fuel burn of a jetliner. Whenever you see dust clinging to a fan blade or tea leaves gathering at the center of a stirred cup, you are watching the boundary layer at work, slowing, shearing, and steering the fluid around it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Newton viscous shear at the wall",
+        "tex": "$$\\tau_w=\\mu\\left(\\frac{\\partial u}{\\partial y}\\right)_{y=0}$$",
+        "note": "$\\tau_w$ is the wall shear stress in pascals, $\\mu$ the dynamic viscosity, and $(\\partial u/\\partial y)_{y=0}$ the velocity gradient normal to the wall evaluated exactly at the wall."
+      },
+      "figure": { "caption": "Velocity profile above a flat wall: vectors grow from u = 0 at the wall (no-slip) to freestream U at the layer edge, with wall shear stress acting downstream." },
+      "example": {
+        "title": "Skin friction from a measured wall gradient",
+        "problem": "Air at room temperature has viscosity $\\mu=1.81\\times10^{-5}\\,\\text{kg}/(\\text{m}\\cdot\\text{s})$. Hot-wire probes near a wing measure a wall velocity gradient of $2.0\\times10^{4}\\,\\text{s}^{-1}$. If the wing wetted area is $120\\,\\text{m}^2$, estimate the total skin-friction drag.",
+        "steps": [
+          "Wall shear: $\\tau_w=\\mu(\\partial u/\\partial y)=(1.81\\times10^{-5})(2.0\\times10^{4})=0.362\\,\\text{Pa}$.",
+          "Shear acts nearly uniformly, so the total friction force is $D_f=\\tau_w A$.",
+          "$D_f=(0.362)(120)=43.4\\,\\text{N}$, about the weight of a $4.4\\,\\text{kg}$ mass."
+        ],
+        "result": "$D_f\\approx43\\,\\text{N}$ of skin-friction drag."
+      },
+      "checks": [
+        { "question": "Air with viscosity $1.81\\times10^{-5}\\,\\text{kg}/(\\text{m}\\cdot\\text{s})$ has a wall gradient of $1.0\\times10^{4}\\,\\text{s}^{-1}$. What is the wall shear stress in Pa?", "answer": 0.181, "placeholder": "Enter a number" },
+        { "question": "What is the fluid velocity relative to the wall exactly at the wall surface?", "answer": ["zero"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "The Laminar Layer Grows Like Square Root of x",
+      "paragraphs": [
+        "When the flow is smooth and orderly, fluid slides past in parallel laminae with no mixing between them, a state called <strong>laminar flow</strong>. In 1908 Prandtl's student Heinrich Blasius solved the laminar boundary layer on a flat plate exactly, finding a smooth S-shaped velocity profile that reaches $99\\%$ of the freestream speed at the layer edge. His solution remains the benchmark that every computational fluid dynamics code must reproduce before engineers trust it.",
+        "The layer thickens downstream because viscosity keeps diffusing momentum outward from the wall. Blasius showed that the thickness grows like the square root of distance: $\\delta\\approx5.0x/\\sqrt{Re_x}$, where $Re_x$ is the local Reynolds number. Double the distance from the leading edge and the layer grows only $41\\%$ thicker, since $\\sqrt{2}\\approx1.41$. On a wing at cruise the laminar layer is typically a fraction of a millimeter near the nose, swelling to a few millimeters before transition.",
+        "Skin friction follows the opposite trend: the local friction coefficient falls downstream as $C_f\\approx0.664/\\sqrt{Re_x}$, because a thicker layer means a gentler wall gradient. The leading edge therefore carries the highest shear per unit area, which is why insect residue on a wing nose raises drag far out of proportion to its size. Glider pilots polish the first third of the chord obsessively and tolerate rougher paint aft, exactly as the Blasius scaling predicts."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Blasius thickness and friction",
+        "tex": "$$\\delta\\approx\\frac{5.0x}{\\sqrt{Re_x}},\\qquad C_f\\approx\\frac{0.664}{\\sqrt{Re_x}}$$",
+        "note": "$\\delta$ is the laminar thickness at distance $x$ from the leading edge, $Re_x$ the local Reynolds number, and $C_f$ the local skin-friction coefficient; valid for a smooth flat plate in laminar flow."
+      },
+      "figure": { "caption": "Laminar thickness delta(x) growing as the square root of distance, with Blasius velocity profiles at two stations and the delta = 5x/sqrt(Re_x) curve." },
+      "example": {
+        "title": "Thickness and friction on a test plate",
+        "problem": "Air with kinematic viscosity $\\nu=1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$ flows at $U=60\\,\\text{m}/\\text{s}$ over a smooth flat plate. Estimate the laminar boundary-layer thickness and local friction coefficient at $x=0.10\\,\\text{m}$ from the leading edge.",
+        "steps": [
+          "$Re_x=Ux/\\nu=(60)(0.10)/(1.5\\times10^{-5})=4.0\\times10^{5}$, below the $5\\times10^{5}$ transition value, so laminar formulas apply.",
+          "$\\delta=5.0x/\\sqrt{Re_x}=5.0(0.10)/\\sqrt{4.0\\times10^{5}}=0.50/632=7.9\\times10^{-4}\\,\\text{m}$.",
+          "$C_f=0.664/\\sqrt{Re_x}=0.664/632=1.05\\times10^{-3}$."
+        ],
+        "result": "$\\delta\\approx0.79\\,\\text{mm}$ and $C_f\\approx1.05\\times10^{-3}$."
+      },
+      "checks": [
+        { "question": "Blasius: at $x=0.25\\,\\text{m}$ with $Re_x=2.5\\times10^{5}$, what is the boundary-layer thickness in mm?", "answer": 2.5, "placeholder": "Enter a number" },
+        { "question": "Does laminar boundary-layer thickness grow linearly with distance or as the square root of distance?", "answer": ["square root", "sqrt", "square-root"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: growing the laminar layer",
+        "description": "Raise the freestream speed and air density to watch the laminar layer thin and the wall shear climb.",
+        "config": { "mode": "viscous" },
+        "sliders": [
+          { "key": "speed", "label": "Freestream speed (U)", "min": 1, "max": 100, "step": 1, "value": 60, "unit": "m/s" },
+          { "key": "density", "label": "Air density (rho)", "min": 0.5, "max": 1.5, "step": 0.025, "value": 1.225, "unit": "kg/m3" }
+        ]
+      }
+    },
+    {
+      "title": "Transition and the Reynolds Number",
+      "paragraphs": [
+        "Whether a layer stays laminar or breaks into turbulence is decided by the <strong>Reynolds number</strong> $Re_x=\\rho Ux/\\mu=Ux/\\nu$, the ratio of inertial to viscous forces. Osborne Reynolds revealed its power in 1883 with dye streaks in glass pipes: below $Re\\approx2300$ the streak ran straight, while above it the dye burst into chaotic eddies. On a smooth flat plate the same contest plays out with distance, since $Re_x$ grows along the chord.",
+        "Transition on a smooth plate in quiet air begins near the <strong>critical Reynolds number</strong> $Re_{x,\\text{crit}}\\approx5\\times10^{5}$, when small wavy disturbances called Tollmien-Schlichting waves amplify, roll into vortices, and burst into turbulent spots. Roughness, vibration, and freestream turbulence can trigger the change as early as $Re_x\\approx10^{5}$, while a polished surface in a calm wind tunnel can stay laminar past $10^{6}$. Engineers therefore quote the critical value as a range, not a universal constant.",
+        "A <strong>turbulent boundary layer</strong> mixes high-speed fluid down toward the wall, producing a fuller velocity profile with a much steeper wall gradient. The penalty is skin friction roughly three to five times the laminar value at the same Reynolds number. The reward is resilience: the extra momentum near the wall lets a turbulent layer fight adverse pressure gradients far longer before separating, a trade that makes dimpled golf balls and roughened wings fly farther."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Local Reynolds number",
+        "tex": "$$Re_x=\\frac{\\rho Ux}{\\mu}=\\frac{Ux}{\\nu}$$",
+        "note": "$\\rho$ is density, $U$ freestream speed, $x$ distance from the leading edge, $\\mu$ dynamic viscosity, and $\\nu$ kinematic viscosity; transition sits near $5\\times10^{5}$ on a smooth flat plate."
+      },
+      "figure": { "caption": "Transition on a flat plate: laminar flow, Tollmien-Schlichting waves, turbulent spots, and fully turbulent flow, marked on a Reynolds number scale." },
+      "example": {
+        "title": "Where does a glider wing go turbulent?",
+        "problem": "A glider wing flies at $U=25\\,\\text{m}/\\text{s}$ in air with $\\nu=1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$. Where does transition occur if the critical Reynolds number is $5.0\\times10^{5}$, and what fraction of a $1.0\\,\\text{m}$ chord stays laminar?",
+        "steps": [
+          "$x_{\\text{tr}}=Re_{\\text{crit}}\\nu/U=(5.0\\times10^{5})(1.5\\times10^{-5})/25$.",
+          "Numerator: $(5.0\\times10^{5})(1.5\\times10^{-5})=7.5\\,\\text{m}^2/\\text{s}$.",
+          "$x_{\\text{tr}}=7.5/25=0.30\\,\\text{m}$.",
+          "Fraction laminar: $0.30/1.0=0.30$, so $30\\%$ of the chord."
+        ],
+        "result": "$x_{\\text{tr}}\\approx0.30\\,\\text{m}$: the front $30\\%$ stays laminar."
+      },
+      "checks": [
+        { "question": "Air at $U=50\\,\\text{m}/\\text{s}$ passes $x=0.15\\,\\text{m}$ with $\\nu=1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$. What is $Re_x$?", "answer": 500000, "placeholder": "Enter a number" },
+        { "question": "Does a turbulent boundary layer have higher or lower skin friction than a laminar one at the same Reynolds number?", "answer": ["higher"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Skin Friction Versus Pressure Drag",
+      "paragraphs": [
+        "Total drag splits into two physically distinct parts. <strong>Skin-friction drag</strong> is the streamwise sum of viscous shear over the wetted surface, dominant on long slender bodies aligned with the flow. <strong>Pressure drag</strong>, also called form drag, is the streamwise imbalance of pressure forces, dominant on blunt bodies whose wakes cannot recover pressure. Both scale with the dynamic pressure $q=\\frac{1}{2}\\rho U^2$, but they respond to opposite design cures.",
+        "Engineers compare shapes with the dimensionless <strong>drag coefficient</strong> $C_D=D/(qA)$, where $A$ is a reference area such as frontal area for cars or planform area for wings. A smooth sphere has $C_D\\approx0.47$, a typical sedan $0.28$, a streamlined airfoil section below $0.01$ at low incidence, and a teardrop body near $0.04$. Because $q$ grows with $U^2$, doubling speed quadruples drag and multiplies the required propulsion power, $P=DU$, by eight.",
+        "The design conflict is sharp: polishing and laminar flow cut skin friction but do nothing for a blunt wake, while streamlining kills pressure drag at the cost of extra wetted area and friction. Racing cyclists exploit both cures at once, wearing smooth skinsuits to trim friction and crouching into teardrop postures to shrink the wake. Wind-tunnel testing apportions each watt of drag so every design change attacks the larger of the two components."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Drag equation and dynamic pressure",
+        "tex": "$$D=\\frac{1}{2}\\rho U^2 C_D A,\\qquad q=\\frac{1}{2}\\rho U^2$$",
+        "note": "$D$ is drag force, $\\rho$ density, $U$ speed, $C_D$ the drag coefficient, $A$ the reference area, and $q$ the dynamic pressure."
+      },
+      "figure": { "caption": "Skin-friction drag on a flat plate versus pressure drag on a blunt cylinder with a wide low-pressure wake, both scaled by dynamic pressure q." },
+      "example": {
+        "title": "Highway drag of a sedan",
+        "problem": "A sedan with $C_D=0.28$ and frontal area $A=2.2\\,\\text{m}^2$ cruises at $U=30\\,\\text{m}/\\text{s}$ ($108\\,\\text{km}/\\text{h}$) in air with $\\rho=1.225\\,\\text{kg}/\\text{m}^3$. Find the aerodynamic drag and the power needed to overcome it.",
+        "steps": [
+          "$q=\\frac{1}{2}(1.225)(30)^2=551\\,\\text{Pa}$.",
+          "$D=qC_DA=(551)(0.28)(2.2)=340\\,\\text{N}$.",
+          "$P=DU=(340)(30)=1.02\\times10^{4}\\,\\text{W}\\approx10\\,\\text{kW}$ just to push the air aside."
+        ],
+        "result": "$D\\approx340\\,\\text{N}$, needing about $10\\,\\text{kW}$ ($14\\,\\text{hp}$) to overcome."
+      },
+      "checks": [
+        { "question": "With $q=500\\,\\text{Pa}$, $C_D=0.40$, and $A=2.0\\,\\text{m}^2$, what is the drag force in N?", "answer": 400, "placeholder": "Enter a number" },
+        { "question": "Which drag component dominates on a blunt body: skin friction or pressure drag?", "answer": ["pressure", "pressure drag", "form", "form drag"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: drag grows with speed squared",
+        "description": "Change the drag coefficient and reference area to see the whole quadratic drag curve shift.",
+        "config": { "mode": "quadratic" },
+        "sliders": [
+          { "key": "a", "label": "Drag coefficient (C_D)", "min": 0.05, "max": 1.2, "step": 0.01, "value": 0.47, "unit": "" },
+          { "key": "b", "label": "Reference area (A)", "min": 0.1, "max": 5, "step": 0.1, "value": 1, "unit": "m2" }
+        ]
+      }
+    },
+    {
+      "title": "Separation: When the Layer Gives Up",
+      "paragraphs": [
+        "A boundary layer marches happily downstream while pressure falls, but it stalls when pressure rises against the flow, an <strong>adverse pressure gradient</strong>. Low-momentum fluid near the wall cannot climb the pressure hill: it slows to rest, reverses, and lifts the layer off the surface at the <strong>separation point</strong>, where the wall gradient vanishes, $(\\partial u/\\partial y)_{y=0}=0$. Behind that point lies a broad recirculating wake with nearly constant low pressure.",
+        "Separation is the great drag multiplier for bluff bodies. A separated wake cannot recover the pressure that built up at the nose, so high pressure pushes from the front while suction pulls from behind. On a wing the same event is called <strong>stall</strong>: past a critical angle near $15$ degrees the suction peak collapses, lift drops by half or more, and the controls buffet. Pilots train stall recovery precisely because a separated wing answers sluggishly.",
+        "Since separation starts with exhausted near-wall momentum, every fix re-energizes the layer. <strong>Vortex generators</strong>, the small vanes visible on airliner wings, stir fast outer fluid downward; slats and flaps inject fresh high-energy flow through slots; and a turbulent trip upstream borrows mixing to postpone the breakaway. Each device pays a small friction price to avoid the far larger pressure-drag penalty of a massive wake."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Bernoulli pressure rise and separation",
+        "tex": "$$p+\\frac{1}{2}\\rho U^2=\\text{constant},\\qquad \\left(\\frac{\\partial u}{\\partial y}\\right)_{y=0}=0\\ \\text{at separation}$$",
+        "note": "Bernoulli's equation links falling outer velocity to rising surface pressure along the body; separation occurs where the wall velocity gradient, and hence the wall shear, vanishes."
+      },
+      "figure": { "caption": "Flow over an airfoil at high angle: attached flow at the nose, the separation point where wall shear vanishes, reversed flow, and the broad stalled wake." },
+      "example": {
+        "title": "Drag of a cylinder with a separated wake",
+        "problem": "A circular cylinder of diameter $0.10\\,\\text{m}$ sits across a $U=20\\,\\text{m}/\\text{s}$ airstream ($\\rho=1.225\\,\\text{kg}/\\text{m}^3$) with a fully separated wake and $C_D\\approx1.2$. Estimate the drag per unit span.",
+        "steps": [
+          "$q=\\frac{1}{2}(1.225)(20)^2=245\\,\\text{Pa}$.",
+          "Projected area per unit span: $A=D\\times1=0.10\\,\\text{m}^2$.",
+          "$D=qC_DA=(245)(1.2)(0.10)=29.4\\,\\text{N}/\\text{m}$."
+        ],
+        "result": "About $29\\,\\text{N}$ per meter of span, nearly all pressure drag from the unrecovered wake."
+      },
+      "checks": [
+        { "question": "With $q=200\\,\\text{Pa}$, $C_D=1.0$, and projected area $0.50\\,\\text{m}^2$, what is the drag force in N?", "answer": 100, "placeholder": "Enter a number" },
+        { "question": "What is flow separation on a wing at high angle of attack called?", "answer": ["stall", "stalling"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Streamlining: Designing Separation Away",
+      "paragraphs": [
+        "A streamlined shape is a pressure-recovery machine: it lets the flow decelerate so gradually that the boundary layer never separates. The ideal is the <strong>teardrop</strong> with a rounded nose and a long tapering tail, whose length is three to four times its thickness. Such a body has roughly one-tenth the drag of a cylinder with the same frontal area, because its thin wake leaves almost no pressure imbalance between nose and tail.",
+        "Real vehicles compromise between the teardrop and packaging. Long-haul trucks add boat tails and side skirts, cutting $C_D$ from $0.65$ toward $0.40$; sedans taper the roofline into a Kammback cutoff that mimics a longer tail; and Richard Whitcomb's <strong>area rule</strong> of the 1950s sculpts supersonic fuselages so the total cross-section grows smoothly. Each trick keeps the pressure gradient gentle enough that the layer stays attached to the trailing edge.",
+        "At racing speeds the cubic power law rules every fairing decision, since $P=DU$ grows with $U^3$. A cyclist raising speed from $10$ to $12\\,\\text{m}/\\text{s}$ needs $73\\%$ more power against the same drag area, so time-trial frames hide cables, narrow the fork, and disc the rear wheel. Wind tunnels quote the product $C_DA$ in square meters, letting riders trade watts directly against grams of equipment."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Cubic power law",
+        "tex": "$$P=DU=\\frac{1}{2}\\rho U^3 C_D A$$",
+        "note": "$P$ is the propulsion power to overcome drag; it grows with the cube of speed, so halving $C_DA$ halves the fuel power at fixed speed."
+      },
+      "figure": { "caption": "Drag comparison at equal frontal area: cylinder C_D = 1.2, sphere 0.47, sedan 0.28, and teardrop 0.04, with wake widths and the cubic power-versus-speed curve." },
+      "example": {
+        "title": "Boat tail savings on a truck",
+        "problem": "A truck with frontal area $A=10\\,\\text{m}^2$ cruises at $U=25\\,\\text{m}/\\text{s}$ in air with $\\rho=1.225\\,\\text{kg}/\\text{m}^3$. Fitting a boat tail cuts $C_D$ from $0.65$ to $0.42$. How much propulsion power is saved?",
+        "steps": [
+          "$q=\\frac{1}{2}(1.225)(25)^2=383\\,\\text{Pa}$.",
+          "$D_{\\text{before}}=(383)(0.65)(10)=2490\\,\\text{N}$; $D_{\\text{after}}=(383)(0.42)(10)=1610\\,\\text{N}$.",
+          "Drag saved: $2490-1610=880\\,\\text{N}$.",
+          "$P_{\\text{saved}}=(880)(25)=2.2\\times10^{4}\\,\\text{W}$."
+        ],
+        "result": "About $22\\,\\text{kW}$ ($30\\,\\text{hp}$) saved at highway speed, cutting fuel burn roughly $15\\%$."
+      },
+      "checks": [
+        { "question": "Speed doubles at fixed shape and density. By what factor does the power needed to overcome drag grow?", "answer": 8, "placeholder": "Enter a number" },
+        { "question": "A truncated car tail that mimics the pressure recovery of a longer tail is called a what?", "answer": ["kammback", "kamm", "kamm tail"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: pressure recovery in a diffuser",
+        "description": "Vary the flow speed and area ratio to see how gentle expansion recovers pressure without separation.",
+        "config": { "mode": "bernoulli" },
+        "sliders": [
+          { "key": "speed", "label": "Inlet speed (U)", "min": 1, "max": 100, "step": 1, "value": 25, "unit": "m/s" },
+          { "key": "areaRatio", "label": "Outlet area ratio", "min": 0.1, "max": 1, "step": 0.05, "value": 0.5, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Golf Balls and the Drag Crisis",
+      "paragraphs": [
+        "A smooth sphere is a drag disaster: its laminar layer separates near the equator, leaving a wake almost as wide as the ball and $C_D\\approx0.47$. Golfers discovered the cure empirically around 1900, when worn, nicked balls consistently outdrove new smooth gutta-percha ones. Manufacturers began deliberately patterning covers, and the modern dimpled ball was born from the observation that roughness flies farther.",
+        "Dimples work by tripping the boundary layer to turbulence just upstream of where a laminar layer would separate. The turbulent layer clings around the shoulders of the ball to about $120$ degrees from the nose, so the wake narrows dramatically and $C_D$ falls to roughly $0.25$, nearly half the smooth value. The same <strong>drag crisis</strong> strikes smooth spheres near $Re_D\\approx3\\times10^{5}$, but dimples pull the crisis down into the $Re_D\\approx10^{5}$ range of a real drive.",
+        "The payoff is enormous: a dimpled drive struck at $70\\,\\text{m}/\\text{s}$ carries some $250\\,\\text{m}$, about twice the distance of an identical smooth ball. Engineers now tune dimple count, typically $300$ to $500$, depth, and edge shape to set the exact transition point for each swing speed. The same trick appears on tennis felt, shark-skin swimsuits that grabbed world records in 2008, and the trip wires wrapped around smokestacks to calm vortex shedding."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Diameter Reynolds number and the crisis",
+        "tex": "$$Re_D=\\frac{\\rho UD}{\\mu},\\qquad C_D: 0.47\\to0.25\\ \\text{across the drag crisis}$$",
+        "note": "$Re_D$ is the diameter-based Reynolds number with ball diameter $D$; dimples trip transition so the drag crisis, and its halved $C_D$, occurs at ordinary drive speeds."
+      },
+      "figure": { "caption": "Smooth versus dimpled golf balls: early laminar separation with a wide wake against delayed turbulent separation with a narrow wake and lower drag." },
+      "example": {
+        "title": "How much drag do dimples save?",
+        "problem": "A golf ball of diameter $D=0.0427\\,\\text{m}$ flies at $U=70\\,\\text{m}/\\text{s}$ in air ($\\rho=1.225\\,\\text{kg}/\\text{m}^3$, $\\nu=1.5\\times10^{-5}\\,\\text{m}^2/\\text{s}$). Compare the drag of a smooth ball ($C_D=0.47$) with a dimpled one ($C_D=0.25$).",
+        "steps": [
+          "$Re_D=UD/\\nu=(70)(0.0427)/(1.5\\times10^{-5})=2.0\\times10^{5}$, inside the dimpled crisis range.",
+          "Frontal area: $A=\\pi D^2/4=\\pi(0.0427)^2/4=1.43\\times10^{-3}\\,\\text{m}^2$.",
+          "$q=\\frac{1}{2}(1.225)(70)^2=3000\\,\\text{Pa}$.",
+          "$D_{\\text{smooth}}=(3000)(0.47)(1.43\\times10^{-3})=2.0\\,\\text{N}$ versus $D_{\\text{dimpled}}=(3000)(0.25)(1.43\\times10^{-3})=1.1\\,\\text{N}$."
+        ],
+        "result": "Dimples save nearly half the drag, about $0.9\\,\\text{N}$, which is why the ball carries twice as far."
+      },
+      "checks": [
+        { "question": "A smooth sphere with $C_D=0.47$ is dimpled so $C_D$ falls to $0.25$. By what percent does its drag fall?", "answer": 46.8, "placeholder": "Enter a number" },
+        { "question": "Do dimples keep the boundary layer laminar or trip it to turbulent?", "answer": ["turbulent"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Controlling the Layer: Suction, Riblets, and CFD",
+      "paragraphs": [
+        "Engineers who refuse to accept natural transition fight back with <strong>flow control</strong>. Sucking a small fraction of the layer through porous skin removes tired low-momentum fluid and can hold a wing laminar to twice the natural Reynolds number, while blowing re-energizes a layer nearing separation on flaps and inlets. The 1960s Northrop X-21 proved suction works at full scale, keeping $75\\%$ of its wing laminar in flight tests.",
+        "Passive textures trade small wetted-area penalties for large wake savings. <strong>Riblets</strong>, microscopic streamwise grooves inspired by shark skin, calm near-wall eddies and cut turbulent skin friction by $5$ to $8\\%$ on aircraft and racing yachts. Vortex generators, trip strips, and serrated trailing edges similarly spend a little local drag to buy attached flow downstream, and airlines apply them as cheap retrofits that pay back in fuel within months.",
+        "Modern design closes the loop with computation. The von Karman <strong>momentum-integral equation</strong> relates wall shear to the growth of momentum thickness, letting engineers estimate drag from a single velocity survey, while direct numerical simulation resolves every eddy at research scale. Whether the goal is a quieter wind turbine, a longer-range airliner, or a faster swimsuit, the strategy is Prandtl's: master the thin layer, and the whole flow follows."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Von Karman momentum integral",
+        "tex": "$$\\tau_w=\\rho U^2\\frac{d\\theta}{dx},\\qquad C_f=2\\frac{d\\theta}{dx}$$",
+        "note": "$\\tau_w$ is wall shear, $\\rho$ density, $U$ freestream speed, $\\theta$ the momentum thickness, and $C_f$ the local friction coefficient; faster growth of $\\theta$ means more drag."
+      },
+      "figure": { "caption": "Three control techniques side by side: suction through porous skin, blowing into the layer, and shark-skin riblets calming near-wall eddies." },
+      "example": {
+        "title": "Drag from a momentum-thickness survey",
+        "problem": "A velocity survey on a flat plate at $U=50\\,\\text{m}/\\text{s}$ ($\\rho=1.225\\,\\text{kg}/\\text{m}^3$) finds the momentum thickness growing at $d\\theta/dx=1.5\\times10^{-3}$. Estimate the local wall shear and friction coefficient.",
+        "steps": [
+          "$\\tau_w=\\rho U^2(d\\theta/dx)=(1.225)(50)^2(1.5\\times10^{-3})$.",
+          "$(1.225)(2500)=3062$; times $1.5\\times10^{-3}$ gives $4.59\\,\\text{Pa}$.",
+          "$q=\\frac{1}{2}(1.225)(50)^2=1531\\,\\text{Pa}$.",
+          "$C_f=\\tau_w/q=4.59/1531=3.0\\times10^{-3}$, a typical turbulent value."
+        ],
+        "result": "$\\tau_w\\approx4.6\\,\\text{Pa}$ and $C_f\\approx3.0\\times10^{-3}$."
+      },
+      "checks": [
+        { "question": "With $\\rho=1.225\\,\\text{kg}/\\text{m}^3$, $U=40\\,\\text{m}/\\text{s}$, and $d\\theta/dx=2.0\\times10^{-3}$, what is $\\tau_w$ in Pa?", "answer": 3.92, "placeholder": "Enter a number" },
+        { "question": "Which technique removes low-momentum fluid through porous skin: suction or blowing?", "answer": ["suction"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "fluid",
+        "title": "Mini Experiment: suction thins the layer",
+        "description": "Change the flow speed and plate depth to see how much shear a thinned, controlled layer carries.",
+        "config": { "mode": "viscous" },
+        "sliders": [
+          { "key": "speed", "label": "Flow speed (U)", "min": 1, "max": 100, "step": 1, "value": 50, "unit": "m/s" },
+          { "key": "depth", "label": "Plate depth", "min": 0.05, "max": 2, "step": 0.05, "value": 0.5, "unit": "m" }
+        ]
+      }
+    }
+  ]
+}

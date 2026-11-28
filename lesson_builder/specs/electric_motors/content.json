@@ -1,0 +1,291 @@
+{
+  "slug": "electric_motors",
+  "title": "Electric Motors and Generators",
+  "subtitle": "Turn current into torque and motion back into current, from the Lorentz force on a loop to commutators, back EMF, three-phase machines, and regenerative braking.",
+  "heroLead": "From Current to",
+  "overview": "Electric motors and generators link electricity and motion through magnetism. This lesson derives the Lorentz force on current loops, explains commutators and back EMF, explores AC induction and three-phase synchronous machines, applies Faraday law to generators, and ends with efficiency and regenerative braking, with simulators and worked examples throughout.",
+  "sim": {
+    "type": "rotation",
+    "title": "Motor Lab: Torque, Inertia, and Spin-Up",
+    "description": "Set the driving torque and rotor inertia, then release the shaft and watch how fast the motor spins up.",
+    "config": { "mode": "disk" },
+    "sliders": [
+      { "key": "torque", "label": "Driving torque", "min": 0, "max": 5, "step": 0.1, "value": 2, "unit": "N·m" },
+      { "key": "inertia", "label": "Rotor inertia (I)", "min": 0.1, "max": 2, "step": 0.1, "value": 0.5, "unit": "kg·m²" },
+      { "key": "omega0", "label": "Initial speed", "min": 0, "max": 10, "step": 0.5, "value": 0, "unit": "rad/s" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "The Lorentz Force on a Current-Carrying Wire",
+      "paragraphs": [
+        "A wire carrying current in a magnetic field feels a force, and that push is the root of every electric motor. Each charge drifting through the wire experiences the Lorentz force $\\vec{F}=q\\vec{v}\\times\\vec{B}$, and because all the charges drift the same way, their tiny pushes add up to a macroscopic force on the conductor. For a straight wire of length $L$ carrying current $I$ in a uniform field, the total is $\\vec{F}=I\\vec{L}\\times\\vec{B}$, where the vector $\\vec{L}$ points along the current.",
+        "The direction of the force follows the right-hand rule: point your fingers along the current, curl them toward the magnetic field, and your thumb points along the force. The magnitude is $F=ILB\\sin\\theta$, where $\\theta$ is the angle between the current and the field. The force is largest when the wire sits perpendicular to the field and vanishes entirely when the wire runs parallel to it. This angle dependence will return as the torque curve of the motor.",
+        "The forces involved are surprisingly large. A one-metre length of wire carrying $10\\,\\text{A}$ in a $1.0\\,\\text{T}$ field feels $10\\,\\text{N}$, about the weight of a litre of water, and real motors multiply this with many turns of wire and strong fields. The same <strong>Lorentz force</strong> drives loudspeakers, magnetic rail brakes, and particle-beam steering magnets. But a bare straight wire only gets pushed sideways, so the next step is to bend the wire into a loop and turn that sideways push into rotation."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lorentz force on a current-carrying wire",
+        "tex": "$$\\vec{F}=I\\vec{L}\\times\\vec{B},\\qquad F=ILB\\sin\\theta$$",
+        "note": "$I$ is the current, $\\vec{L}$ the length vector pointing along the current, $\\vec{B}$ the magnetic field, and $\\theta$ the angle between the current direction and the field; the force is perpendicular to both."
+      },
+      "figure": { "caption": "A straight wire carrying current I to the right in an upward field B: the Lorentz force F = ILB points out of the page by the right-hand rule, with F = (8.0)(0.50)(0.30) = 1.2 N." },
+      "example": {
+        "title": "Force on a motor winding",
+        "problem": "A straight $0.50\\,\\text{m}$ section of copper winding carries $8.0\\,\\text{A}$ perpendicular to a uniform $0.30\\,\\text{T}$ field. Find the magnetic force on it.",
+        "steps": [
+          "The wire is perpendicular to the field, so $\\theta=90^{\\circ}$ and $\\sin\\theta=1$, giving $F=ILB$.",
+          "Substitute the values: $F=(8.0)(0.50)(0.30)$.",
+          "$F=1.2\\,\\text{N}$, directed perpendicular to both the current and the field by the right-hand rule."
+        ],
+        "result": "$F=1.2\\,\\text{N}$ perpendicular to the current and the field."
+      },
+      "checks": [
+        { "question": "A $0.20\\,\\text{m}$ wire carries $10\\,\\text{A}$ perpendicular to a $0.50\\,\\text{T}$ field. What is the magnetic force on it in newtons?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "Which rule gives the direction of the magnetic force on a current: the right-hand rule or the left-hand thread rule?", "answer": ["right-hand rule", "right hand rule"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Torque on a Current Loop: The Motor Principle",
+      "paragraphs": [
+        "Bend the wire into a rectangular loop and place it in a uniform field, and the two long sides feel equal and opposite Lorentz forces. Because these forces act along different lines, they form a couple: a pure torque with no net force. This is the motor principle in its simplest form. Each side of width $w$ carrying current $I$ in field $B$ feels $F=IwB$, and with the two forces separated by the loop length $l$, the torque about the central axle reaches $\\tau=IwlB=IAB$ at the most favorable angle.",
+        "Real armatures carry $N$ turns, so every turn contributes and the peak torque becomes $\\tau_{max}=NIAB$. It is convenient to package the coil into its <strong>magnetic moment</strong> $\\mu=NIA$, a vector perpendicular to the plane of the loop, so that the torque takes the compact form $\\vec{\\tau}=\\vec{\\mu}\\times\\vec{B}$. The magnitude is $\\tau=NIAB\\sin\\theta$, where $\\theta$ is the angle between the magnetic moment and the field. Torque is largest when the plane of the coil lies parallel to the field and zero when the coil faces the field squarely.",
+        "This sine dependence means a simple loop would rock back and forth and settle with its moment aligned to the field, like a compass needle, rather than spinning continuously. Continuous rotation needs the current to reverse exactly when the torque would change sign, which is the job of the commutator in the next chapter. Designers also add iron cores to concentrate the field, pack many turns into slots, and use several offset coils so that the total torque stays smooth instead of pulsing to zero twice per revolution."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Torque on a current loop",
+        "tex": "$$\\tau=NIAB\\sin\\theta,\\qquad \\vec{\\tau}=\\vec{\\mu}\\times\\vec{B},\\qquad \\mu=NIA$$",
+        "note": "$N$ is the number of turns, $I$ the current, $A$ the coil area, $B$ the field, and $\\theta$ the angle between the magnetic moment $\\vec{\\mu}$ and the field, with peak torque $NIAB$ when the coil plane is parallel to the field."
+      },
+      "figure": { "caption": "A rectangular coil seen from above in a field B pointing right: opposite sides carry current out of and into the page, the Lorentz forces form a couple, and the torque peaks at NIAB = 2.4 N·m." },
+      "example": {
+        "title": "Peak torque of a model armature",
+        "problem": "An armature coil has $N=100$ turns, area $A=0.020\\,\\text{m}^2$, current $I=3.0\\,\\text{A}$, and sits in a $B=0.40\\,\\text{T}$ field. Find the maximum torque.",
+        "steps": [
+          "Maximum torque occurs when $\\sin\\theta=1$, so $\\tau_{max}=NIAB$.",
+          "Substitute: $\\tau_{max}=(100)(3.0)(0.020)(0.40)$.",
+          "Multiply in stages: $(100)(3.0)=300$, then $(300)(0.020)=6.0$, then $(6.0)(0.40)=2.4$.",
+          "The units are $\\text{A}\\cdot\\text{m}^2\\cdot\\text{T}=\\text{N}\\cdot\\text{m}$."
+        ],
+        "result": "$\\tau_{max}=2.4\\,\\text{N}\\cdot\\text{m}$."
+      },
+      "checks": [
+        { "question": "A coil with $N=50$ turns, area $0.010\\,\\text{m}^2$, and current $2.0\\,\\text{A}$ sits in a $0.50\\,\\text{T}$ field. What is its maximum torque in N·m?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "Maximum torque occurs when the plane of the coil is parallel or perpendicular to the field?", "answer": ["parallel"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: torque versus inertia",
+        "description": "Raise the driving torque or the rotor inertia and see how the spin-up of the shaft responds.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "torque", "label": "Driving torque", "min": 0, "max": 5, "step": 0.1, "value": 2, "unit": "N·m" },
+          { "key": "inertia", "label": "Rotor inertia (I)", "min": 0.1, "max": 2, "step": 0.1, "value": 0.5, "unit": "kg·m²" }
+        ]
+      }
+    },
+    {
+      "title": "The Commutator: Keeping the Torque Turning",
+      "paragraphs": [
+        "A loop fed by fixed wires cannot spin forever: after half a turn the torque reverses and drags it back, so it merely oscillates like a compass needle. A DC motor solves this with the <strong>commutator</strong>, a split copper ring mounted on the axle that rotates with the coil. Stationary carbon brushes press against the ring and feed current in, and each time the coil passes through the zero-torque position, the two halves of the ring swap brushes and the current through the coil reverses.",
+        "Because the current flips at exactly the right instant, the torque keeps the same sign through the full revolution and the motor turns continuously in one direction. A two-pole machine reverses its current twice per revolution, so the commutation frequency in reversals per second is $f_{comm}=n/30$ when the speed $n$ is measured in revolutions per minute. Reverse the battery connections and both the field-relative current and the torque change sign, so the motor spins the other way.",
+        "Practical armatures use many coils connected to many commutator segments, so that some coil is always near the peak-torque angle and the output stays smooth. Sliding brushes spark and wear, which is why brushed motors need maintenance and struggle in explosive atmospheres. Modern brushless DC motors replace the mechanical switch with transistor circuits and a position sensor, keeping the same reversal idea but performing it electronically at tens of thousands of switching events per second."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Commutation frequency of a two-pole DC motor",
+        "tex": "$$f_{comm}=\\frac{2n}{60}=\\frac{n}{30}$$",
+        "note": "$n$ is the shaft speed in revolutions per minute, the factor of 2 counts the two current reversals per revolution, and $f_{comm}$ is the number of reversals per second."
+      },
+      "figure": { "caption": "A split-ring commutator on the shaft: fixed brushes feed the two rotating half-rings, the current flips each half turn, and at 1800 rpm the ring performs 60 reversals per second." },
+      "example": {
+        "title": "Brush switching rate",
+        "problem": "A two-pole DC motor spins at $n=1800\\,\\text{rpm}$. How many times per second does the commutator reverse the coil current?",
+        "steps": [
+          "Each revolution needs two reversals, so $f_{comm}=2n/60$.",
+          "Convert speed to revolutions per second: $1800/60=30\\,\\text{rev/s}$.",
+          "Multiply by two reversals per revolution: $2\\times30=60$.",
+          "Each reversal must complete in under half a cycle, about $8.3\\,\\text{ms}$."
+        ],
+        "result": "$f_{comm}=60$ reversals per second."
+      },
+      "checks": [
+        { "question": "A two-pole motor runs at $1200\\,\\text{rpm}$. How many current reversals per second does its commutator perform?", "answer": 40, "placeholder": "Enter a number" },
+        { "question": "Which part reverses the coil current each half turn: the commutator or the yoke?", "answer": ["commutator"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Back EMF: Why Motors Regulate Their Own Speed",
+      "paragraphs": [
+        "A spinning armature is a coil moving in a magnetic field, which is precisely a generator. As it turns, Faraday induction drives an EMF inside the very same winding that the battery is pushing current through. By Lenz law this induced voltage opposes the supply, so it is called <strong>back EMF</strong> and written $E_b$. It grows in proportion to the speed, $E_b=k\\Phi\\omega$, where $\\Phi$ is the field flux and $k$ collects the winding geometry.",
+        "The terminal voltage must overcome both the resistive drop and this back EMF, giving the governing equation $V=IR+E_b$. At standstill the back EMF is zero, so a stalled motor draws the large starting current $V/R$ and can overheat if it cannot turn. As the motor accelerates, $E_b$ rises and chokes the current down to the small value needed to sustain the load. This is why a motor draws a surge at switch-on and then settles.",
+        "Back EMF also makes the motor self-regulating. Add mechanical load and the shaft slows slightly, which lowers $E_b$, raises the current, and produces extra torque automatically until a new balance is reached. Reduce the load and the reverse happens. Engineers exploit this feedback for speed control: weakening the field flux $\\Phi$ lowers $E_b$ at a given speed, so the motor must spin faster to restore the balance, a trick used for high-speed operation of trains and machine tools."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · DC motor voltage balance with back EMF",
+        "tex": "$$V=IR+E_b,\\qquad E_b=k\\Phi\\omega$$",
+        "note": "$V$ is the terminal voltage, $I$ the armature current, $R$ the winding resistance, $E_b$ the back EMF, $k$ a winding constant, $\\Phi$ the field flux, and $\\omega$ the shaft speed."
+      },
+      "figure": { "caption": "Motor voltage balance plotted against speed: the supply V stays flat at 120 V while the back EMF rises with speed, so the armature current falls from its 60 A stall value to 10 A at rated speed." },
+      "example": {
+        "title": "Running current of a DC motor",
+        "problem": "A $120\\,\\text{V}$ DC motor has winding resistance $R=2.0\\,\\Omega$. At its rated speed the back EMF is $E_b=100\\,\\text{V}$. Find the armature current and the power converted to mechanical form.",
+        "steps": [
+          "Rearrange the voltage balance: $I=(V-E_b)/R$.",
+          "Substitute: $I=(120-100)/2.0=10\\,\\text{A}$.",
+          "Mechanical power is back EMF times current: $P=E_bI=(100)(10)=1000\\,\\text{W}$.",
+          "Resistive loss is only $I^2R=(10)^2(2.0)=200\\,\\text{W}$."
+        ],
+        "result": "$I=10\\,\\text{A}$ with $1000\\,\\text{W}$ converted to mechanical power."
+      },
+      "checks": [
+        { "question": "A $24\\,\\text{V}$ motor with $1.5\\,\\Omega$ windings runs with back EMF $18\\,\\text{V}$. What is its armature current in amperes?", "answer": 4.0, "placeholder": "Enter a number" },
+        { "question": "When the shaft spins faster at fixed field flux, does the back EMF increase or decrease?", "answer": ["increase", "increases"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: voltage, resistance, and current",
+        "description": "Change the terminal voltage and winding resistance to see how the armature current responds through V = IR + Eb.",
+        "config": { "mode": "dc" },
+        "sliders": [
+          { "key": "voltage", "label": "Terminal voltage", "min": 0, "max": 240, "step": 5, "value": 120, "unit": "V" },
+          { "key": "resistance", "label": "Winding resistance", "min": 0.5, "max": 20, "step": 0.5, "value": 2, "unit": "Ω" }
+        ]
+      }
+    },
+    {
+      "title": "AC Induction Motors: The Rotating Magnetic Field",
+      "paragraphs": [
+        "Most of the motors in the world have no brushes at all. In an AC <strong>induction motor</strong>, alternating currents in the stationary stator windings create a magnetic field that rotates around the air gap, a discovery of Nikola Tesla from 1887. This sweeping field cuts the conductors of the rotor, induces currents in them by Faraday law, and the resulting Lorentz forces drag the rotor around after the field. Power reaches the rotor with no sliding contacts.",
+        "The field completes $f$ electrical cycles per second, and with $P$ magnetic poles the mechanical synchronous speed is $n_s=120f/P$ in revolutions per minute. A 60 Hz four-pole motor has $n_s=1800\\,\\text{rpm}$. The rotor can never quite catch the field, because at equal speed nothing would cut its bars and the induced current would vanish. The small fractional lag $s=(n_s-n)/n_s$ is called <strong>slip</strong>, and rated slip is typically only 2 to 5 percent.",
+        "The usual rotor is a squirrel cage: aluminum or copper bars shorted by end rings, rugged enough to survive decades of factory duty. Larger slip induces larger rotor currents and hence more torque, up to a breakdown point beyond which the torque falls. Because torque depends on slip, an induction motor slows slightly as load grows, drawing more current automatically much like the DC machine. Variable-frequency drives now set the speed precisely by changing $f$, saving large amounts of energy in pumps and fans."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Synchronous speed and slip",
+        "tex": "$$n_s=\\frac{120f}{P},\\qquad s=\\frac{n_s-n}{n_s}$$",
+        "note": "$f$ is the supply frequency in hertz, $P$ the number of magnetic poles, $n_s$ the synchronous speed in rpm, $n$ the actual rotor speed, and $s$ the fractional slip."
+      },
+      "figure": { "caption": "A four-pole induction motor cross-section: the stator field rotates at 1800 rpm while the squirrel-cage rotor follows at 1740 rpm, and the 60 rpm shortfall is the 3.3 percent slip that induces the rotor current." },
+      "example": {
+        "title": "Slip of a factory motor",
+        "problem": "A four-pole induction motor runs on $60\\,\\text{Hz}$ mains and its shaft turns at $1740\\,\\text{rpm}$ under load. Find the synchronous speed and the slip.",
+        "steps": [
+          "Synchronous speed: $n_s=120f/P=(120)(60)/4=1800\\,\\text{rpm}$.",
+          "Speed shortfall: $n_s-n=1800-1740=60\\,\\text{rpm}$.",
+          "Slip: $s=60/1800=0.0333$.",
+          "As a percentage this is $3.33\\%$, a typical rated value."
+        ],
+        "result": "$n_s=1800\\,\\text{rpm}$ with slip $s=3.33\\%$."
+      },
+      "checks": [
+        { "question": "A two-pole motor runs on $60\\,\\text{Hz}$. What is its synchronous speed in rpm?", "answer": 3600, "placeholder": "Enter a number" },
+        { "question": "What is the fractional lag of the rotor behind the rotating field called?", "answer": ["slip"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Three-Phase Power and Synchronous Motors",
+      "paragraphs": [
+        "Factories and grids deliver power as three sine waves spaced $120^{\\circ}$ apart, and three-phase motors are built to drink directly from that supply. Each phase feeds its own set of stator coils arranged around the frame, and the three currents peak in turn so that their combined magnetic field rotates smoothly at synchronous speed. Unlike single-phase power, which pulses to zero twice per cycle, the total instantaneous power of balanced three-phase supply is perfectly constant.",
+        "The windings connect in star or delta, but the power bookkeeping is the same: $P=\\sqrt{3}\\,V_LI_L\\cos\\phi$, where $V_L$ and $I_L$ are the line voltage and line current and $\\cos\\phi$ is the <strong>power factor</strong>. A 400 V line feeding 10 A at power factor 0.85 delivers about 5.9 kW. Three wires carry three times the power of one with only half again as much copper, which is why transmission and heavy loads are universally three-phase.",
+        "A three-phase supply can also drive a <strong>synchronous motor</strong>, whose rotor carries DC-fed electromagnets or permanent magnets that lock rigidly to the rotating field. It turns at exactly $n_s$ with zero slip, so banks of them set the speed of clocks, mills, and compressors with grid precision. Overexcited synchronous machines even supply reactive power back to the grid, acting as power-factor correctors while they work."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Three-phase electrical power",
+        "tex": "$$P=\\sqrt{3}\\,V_L I_L\\cos\\phi$$",
+        "note": "$V_L$ is the line-to-line voltage, $I_L$ the line current, and $\\cos\\phi$ the power factor; the $\\sqrt{3}$ combines the three phases spaced $120^{\\circ}$ apart."
+      },
+      "figure": { "caption": "Three voltage sine waves spaced 120 degrees apart over two cycles: phases A, B, and C peak in turn so their combined field rotates smoothly and the total power stays constant." },
+      "example": {
+        "title": "Power of a three-phase drive",
+        "problem": "A 400 V three-phase line feeds a motor drawing $10\\,\\text{A}$ per line at power factor $0.85$. Find the electrical input power.",
+        "steps": [
+          "Use $P=\\sqrt{3}V_LI_L\\cos\\phi$ with $\\sqrt{3}\\approx1.732$.",
+          "First combine voltage and current: $(1.732)(400)(10)=6928\\,\\text{W}$ at unity power factor.",
+          "Apply the power factor: $(6928)(0.85)=5889\\,\\text{W}$.",
+          "About 5.9 kW flows into the motor."
+        ],
+        "result": "$P\\approx5.89\\,\\text{kW}$."
+      },
+      "checks": [
+        { "question": "The three phases of a balanced supply are spaced by how many electrical degrees?", "answer": 120, "placeholder": "Enter a number" },
+        { "question": "Which motor type locks rigidly to the supply frequency with zero slip: synchronous or induction?", "answer": ["synchronous"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "circuit",
+        "title": "Mini Experiment: frequency and line voltage",
+        "description": "Vary the supply frequency and line voltage to see how they set the synchronous speed and power of an AC machine.",
+        "config": { "mode": "ac" },
+        "sliders": [
+          { "key": "frequency", "label": "Supply frequency", "min": 10, "max": 100, "step": 1, "value": 60, "unit": "Hz" },
+          { "key": "voltage", "label": "Line voltage", "min": 0, "max": 480, "step": 10, "value": 400, "unit": "V" }
+        ]
+      }
+    },
+    {
+      "title": "Generators: Turning Motion Back into Electricity",
+      "paragraphs": [
+        "Every motor principle runs in reverse. Spin a coil in a magnetic field and the changing flux induces an EMF, which is Faraday law $e=-N\\,d\\Phi/dt$: the voltage equals the number of turns times the rate of change of flux, with the minus sign encoding Lenz opposition. This is the <strong>generator</strong> effect, and it is how essentially all grid electricity is made, from coal and gas turbines to hydro, wind, and nuclear plants.",
+        "A coil of area $A$ with $N$ turns rotating at angular speed $\\omega$ in field $B$ cuts flux sinusoidally, giving $e(t)=NBA\\omega\\sin\\omega t$. The peak voltage is $NBA\\omega$ and the frequency equals the rotation rate, which is why generators must hold exact speed to keep the grid at 50 or 60 Hz. Output leaves through smooth <strong>slip rings</strong> rather than a split commutator, preserving the alternating waveform instead of rectifying it.",
+        "Mains voltages are quoted as RMS values, $V_{rms}=V_{peak}/\\sqrt{2}$, because a sine wave of that RMS value delivers the same heating power as an equal DC voltage. A nominal 230 V outlet therefore peaks at 325 V on every cycle. Large alternators spin multi-ton rotors in hydrogen-cooled housings to reach hundreds of megawatts, yet each obeys the same $NBA\\omega$ scaling as the classroom bicycle dynamo."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Faraday law and the rotating-coil generator",
+        "tex": "$$e=-N\\frac{d\\Phi}{dt},\\qquad e(t)=NBA\\omega\\sin\\omega t$$",
+        "note": "$N$ is the turn count, $\\Phi$ the flux through one turn, $A$ the coil area, $B$ the field, $\\omega$ the angular speed, and $e$ the induced EMF with peak value $NBA\\omega$."
+      },
+      "figure": { "caption": "A demonstration generator: a 100-turn coil spins at 314 rad/s between magnet poles, slip rings carry out a sine wave with peak NBAω = 188 V, and the RMS value is 133 V." },
+      "example": {
+        "title": "Classroom alternator output",
+        "problem": "A demonstration coil has $N=100$ turns and area $A=0.020\\,\\text{m}^2$, spinning at $50\\,\\text{Hz}$ ($\\omega=314\\,\\text{rad/s}$) in a $B=0.30\\,\\text{T}$ field. Find the peak and RMS output voltage.",
+        "steps": [
+          "Peak voltage: $e_{peak}=NBA\\omega=(100)(0.020)(0.30)(314)$.",
+          "Multiply: $(100)(0.020)=2.0$, then $(2.0)(0.30)=0.60$, then $(0.60)(314)=188\\,\\text{V}$.",
+          "RMS value: $V_{rms}=188/\\sqrt{2}=188/1.414=133\\,\\text{V}$.",
+          "This matches small mains transformers, as intended."
+        ],
+        "result": "$e_{peak}\\approx188\\,\\text{V}$ and $V_{rms}\\approx133\\,\\text{V}$."
+      },
+      "checks": [
+        { "question": "A coil with $N=50$, $A=0.010\\,\\text{m}^2$, $B=0.40\\,\\text{T}$ spins at $\\omega=100\\,\\text{rad/s}$. What is its peak EMF in volts?", "answer": 20, "placeholder": "Enter a number" },
+        { "question": "Which law states that changing flux induces an EMF: Faraday law or Coulomb law?", "answer": ["faraday", "faraday law"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Regenerative Braking and Motor Efficiency",
+      "paragraphs": [
+        "No motor converts power perfectly. Some input is lost as $I^2R$ heating in the windings, some as eddy currents and hysteresis in the iron core, and some as bearing friction and air drag on the rotor. The <strong>efficiency</strong> $\\eta=P_{out}/P_{in}$ reports the surviving fraction: a motor delivering 800 W of shaft power while drawing 1000 W runs at 80 percent, dumping 200 W as heat. Large machines exceed 95 percent, while tiny toy motors may waste half their input.",
+        "Because every motor is also a generator, braking can recover energy instead of wasting it as heat. In <strong>regenerative braking</strong> the controller uses the spinning motor as a generator, converting the vehicle kinetic energy $\\frac{1}{2}mv^2$ back into electrical energy that recharges the battery. Electric cars routinely recover 60 to 70 percent of the braking energy in city driving, which is a major reason their urban efficiency beats highway efficiency, the reverse of petrol cars.",
+        "Regeneration has limits. Batteries can only accept charge so fast, so hard stops still need friction brakes, and at very low speed the back EMF is too small to generate useful current. Controllers therefore blend both systems seamlessly, a handover drivers feel as slightly nonlinear brake pedals. The same idea serves cranes lowering loads, elevators descending with heavy cars, and wind turbines holding constant speed in gusts: whenever motion resists the motor, the machine becomes a generator."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Efficiency and regenerative recovery",
+        "tex": "$$\\eta=\\frac{P_{out}}{P_{in}},\\qquad E_{recovered}=\\eta_{regen}\\,\\frac{1}{2}mv^2$$",
+        "note": "$P_{out}$ is the useful mechanical power, $P_{in}$ the electrical input, $\\eta$ the fractional efficiency, $m$ and $v$ the vehicle mass and speed, and $\\eta_{regen}$ the fraction of kinetic energy returned to the battery."
+      },
+      "figure": { "caption": "Motoring efficiency beside regenerative braking: 1000 W in yields 800 W of shaft power at 80 percent efficiency, while braking a 1500 kg car from 20 m/s returns 210 kJ of its 300 kJ to the battery." },
+      "example": {
+        "title": "Energy recovered at a red light",
+        "problem": "A $1500\\,\\text{kg}$ electric car brakes from $20\\,\\text{m/s}$ to rest with regenerative efficiency $70\\%$. How much energy returns to the battery?",
+        "steps": [
+          "Kinetic energy before braking: $K=\\frac{1}{2}mv^2=\\frac{1}{2}(1500)(20)^2$.",
+          "$(20)^2=400$, so $K=(750)(400)=300\\,000\\,\\text{J}=300\\,\\text{kJ}$.",
+          "Recovered share: $E=(0.70)(300)=210\\,\\text{kJ}$.",
+          "That is about $0.058\\,\\text{kWh}$, enough for roughly 300 m of city driving."
+        ],
+        "result": "$E_{recovered}\\approx210\\,\\text{kJ}$."
+      },
+      "checks": [
+        { "question": "A motor delivers $800\\,\\text{W}$ of shaft power while drawing $1000\\,\\text{W}$. What is its efficiency in percent?", "answer": 80, "placeholder": "Enter a number" },
+        { "question": "Regenerative braking converts kinetic energy into which form: electrical or thermal?", "answer": ["electrical"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "rotation",
+        "title": "Mini Experiment: braking torque and spin-down",
+        "description": "Set the initial spin and apply a braking torque to feel how a generator load slows the shaft.",
+        "config": { "mode": "disk" },
+        "sliders": [
+          { "key": "torque", "label": "Braking torque", "min": 0, "max": 5, "step": 0.1, "value": 1.5, "unit": "N·m" },
+          { "key": "omega0", "label": "Initial speed", "min": 0, "max": 10, "step": 0.5, "value": 6, "unit": "rad/s" }
+        ]
+      }
+    }
+  ]
+}

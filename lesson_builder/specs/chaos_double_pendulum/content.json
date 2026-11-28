@@ -1,0 +1,289 @@
+{
+  "slug": "chaos_double_pendulum",
+  "title": "Chaos & the Double Pendulum",
+  "subtitle": "From clockwork laws to unpredictable motion: master sensitive dependence, Lyapunov exponents, phase space, and strange attractors through the double pendulum.",
+  "heroLead": "The Edge of",
+  "overview": "Deterministic laws do not guarantee predictable motion. This lesson builds chaos theory from the double pendulum: coupled equations, exponential divergence, phase portraits, Lyapunov exponents, strange attractors, period doubling, and the predictability horizons that limit weather forecasts, with simulations and worked examples throughout.",
+  "sim": {
+    "type": "graph",
+    "title": "Divergence Lab: How Fast Neighbors Part Company",
+    "description": "Set the initial separation and the Lyapunov exponent, then watch the gap between two identical pendulums explode exponentially.",
+    "config": { "mode": "exp" },
+    "sliders": [
+      { "key": "a", "label": "Initial separation (d0)", "min": 0.001, "max": 1, "step": 0.001, "value": 0.01, "unit": "rad" },
+      { "key": "b", "label": "Lyapunov exponent (L)", "min": 0, "max": 2, "step": 0.05, "value": 0.5, "unit": "1/s" },
+      { "key": "c", "label": "Display offset", "min": 0, "max": 2, "step": 0.1, "value": 0, "unit": "rad" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Determinism Is Not Predictability",
+      "paragraphs": [
+        "In 1961 Edward Lorenz restarted a weather simulation by typing a printed value rounded from six decimals to three, and watched the new forecast diverge completely from the old one within days. The equations were fully deterministic, yet a tiny rounding difference of one part in ten thousand grew into a totally different prediction. This discovery showed that perfect laws do not guarantee useful long-term forecasts when the system amplifies small errors.",
+        "Chaos is the technical name for this behavior: a dynamical system is <strong>chaotic</strong> when it is deterministic but displays <strong>sensitive dependence on initial conditions</strong>, so that nearby starting states separate exponentially fast. Randomness plays no role; if you could repeat the exact same initial state with infinite precision, the same future would unfold. The trouble is that no measurement, simulation, or copy is ever exact, and chaos turns microscopic ignorance into macroscopic uncertainty.",
+        "The double pendulum, two rods joined end to end and free to swing in a plane, is the classic laboratory of chaos. Its motion obeys exact classical mechanics with no randomness at all, yet two releases from nearly identical angles soon swing, flip, and tumble along completely different paths. Because every ingredient is visible and every equation is known, this lesson uses the double pendulum to make each abstract idea concrete, from phase space to strange attractors."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Single-pendulum equation of motion",
+        "tex": "$$\\frac{d^2\\theta}{dt^2} + \\frac{g}{L}\\sin\\theta = 0,\\qquad T_0 = 2\\pi\\sqrt{\\frac{L}{g}}$$",
+        "note": "$\\theta$ is the angle from the downward vertical, $g$ is gravity, $L$ is the rod length, and $T_0$ is the small-angle oscillation period."
+      },
+      "figure": { "caption": "Lorenz's 1961 discovery: two weather simulations started from values differing by one part in ten thousand agree for a while, then diverge into completely different forecasts after about two simulated weeks." },
+      "example": {
+        "title": "Period of a one-meter pendulum",
+        "problem": "A simple pendulum has length $L = 1.00\\,\\text{m}$ on Earth where $g = 9.81\\,\\text{m/s}^2$. Find its small-angle period $T_0$.",
+        "steps": [
+          "Form the ratio $L/g = 1.00/9.81 = 0.1019\\,\\text{s}^2$.",
+          "Take the square root: $\\sqrt{0.1019} = 0.3193\\,\\text{s}$.",
+          "Multiply by $2\\pi$: $T_0 = 2\\pi(0.3193) = 2.006\\,\\text{s}$."
+        ],
+        "result": "$T_0 \\approx 2.01\\,\\text{s}$, the familiar two-second beat of a seconds pendulum."
+      },
+      "checks": [
+        { "question": "A simple pendulum has length $L = 0.25\\,\\text{m}$ with $g = 9.81\\,\\text{m/s}^2$. What is its small-angle period in seconds?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "Chaotic systems show sensitive or insensitive dependence on initial conditions?", "answer": ["sensitive"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Two Rods, Four Numbers, One Wild Ride",
+      "paragraphs": [
+        "A single pendulum needs only two numbers to pin down its future: the angle $\\theta$ and the angular velocity $\\omega = d\\theta/dt$. Give both at one instant and the equation of motion determines the entire future swing, which is regular, periodic, and perfectly predictable. The double pendulum doubles this bookkeeping to four numbers, $(\\theta_1, \\theta_2, \\omega_1, \\omega_2)$, and that extra freedom changes everything about the motion.",
+        "The two arms are coupled by nonlinear terms: the torque on each rod depends on the sine of the angles and on products of the two angular velocities, with a $\\cos(\\theta_1 - \\theta_2)$ coupling between them. These product and sine terms mean the rods constantly exchange energy in ways that depend on the exact configuration. When both rods move gently near the bottom, the coupling is weak and the motion looks like two superposed normal modes, but large swings make the coupling strong and the motion irregular.",
+        "Energy is still conserved: the sum of kinetic and gravitational potential energy stays constant along every trajectory, and the system never gains or loses total energy. What chaos destroys is not conservation but predictability, because the same energy surface hosts trajectories that separate exponentially. Damping changes the picture completely, since friction drains energy until the pendulum hangs straight down, which is why the mini-simulator below lets you add damping and watch chaos die out."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Double-pendulum kinetic and potential energy",
+        "tex": "$$T = \\tfrac{1}{2}(m_1+m_2)L_1^2\\omega_1^2 + \\tfrac{1}{2}m_2L_2^2\\omega_2^2 + m_2L_1L_2\\omega_1\\omega_2\\cos(\\theta_1-\\theta_2)$$ $$V = -(m_1+m_2)gL_1\\cos\\theta_1 - m_2gL_2\\cos\\theta_2$$",
+        "note": "$m_1, m_2$ are the bob masses, $L_1, L_2$ the rod lengths, $\\theta_1, \\theta_2$ the angles from the downward vertical, and $\\omega_1, \\omega_2$ the angular velocities; the cosine term couples the rods."
+      },
+      "figure": { "caption": "Anatomy of the double pendulum: pivot, upper rod L1 with bob m1 at angle A1, elbow joint, lower rod L2 with bob m2 at angle A2, gravity g acting downward, and the four state numbers that fix the future." },
+      "example": {
+        "title": "Energy hanging straight down",
+        "problem": "A double pendulum with $m_1 = m_2 = 0.50\\,\\text{kg}$ and $L_1 = L_2 = 0.40\\,\\text{m}$ hangs straight down at rest, so $\\theta_1 = \\theta_2 = 0$ and $\\omega_1 = \\omega_2 = 0$. Find its total mechanical energy.",
+        "steps": [
+          "At rest both angular velocities are zero, so $T = 0$.",
+          "With $\\cos 0 = 1$, the first potential term is $-(1.00)(9.81)(0.40) = -3.924\\,\\text{J}$.",
+          "The second term is $-(0.50)(9.81)(0.40) = -1.962\\,\\text{J}$.",
+          "Add them: $E = T + V = 0 - 3.924 - 1.962 = -5.886\\,\\text{J}$."
+        ],
+        "result": "$E \\approx -5.89\\,\\text{J}$, the minimum energy of this pendulum."
+      },
+      "checks": [
+        { "question": "The same double pendulum ($m_1 = m_2 = 0.50\\,\\text{kg}$, $L_1 = L_2 = 0.40\\,\\text{m}$) is held with both arms straight up at rest. What is its total energy in joules?", "answer": 5.89, "placeholder": "Enter a number" },
+        { "question": "A double pendulum needs two or four state numbers to fix its future?", "answer": ["four", "4"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "oscillator",
+        "title": "Mini Experiment: damping kills chaos",
+        "description": "Lengthen the pendulum and add damping to watch steady swings decay toward hanging straight down.",
+        "config": { "mode": "pendulum" },
+        "sliders": [
+          { "key": "length", "label": "Pendulum length", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+          { "key": "damping", "label": "Damping", "min": 0, "max": 0.5, "step": 0.01, "value": 0, "unit": "1/s" }
+        ]
+      }
+    },
+    {
+      "title": "Sensitive Dependence: The Butterfly Effect",
+      "paragraphs": [
+        "Release two identical double pendulums from angles that differ by only $0.001$ radians, about $0.06$ degrees, and for the first second or two they swing together as one. Then small differences appear, grow, and compound, until after roughly ten seconds the two pendulums are doing completely different things while each still obeys the same laws. This experiment, easy to run on any simulator, is the signature of chaos made visible.",
+        "The growth of the separation is exponential, not linear: the gap $\\delta(t)$ between two nearby trajectories follows $|\\delta(t)| \\approx |\\delta_0| e^{\\lambda t}$, where the <strong>Lyapunov exponent</strong> $\\lambda$ measures how fast neighbors part company. Doubling the waiting time squares the error rather than doubling it, so each extra decimal digit of measurement precision buys only a fixed extra stretch of accurate forecast. Linear intuition fails badly here, because exponential growth always wins in the end.",
+        "Lorenz captured the idea with his famous question of whether a butterfly flapping its wings in Brazil could set off a tornado in Texas. The point was never that butterflies control weather, but that the atmosphere, like the double pendulum, amplifies unmeasurable small differences into large-scale consequences. Since no instrument can ever record the complete state of the air, some forecast error is unavoidable, and chaos puts a hard ceiling on how far ahead any prediction can reach."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Exponential separation of nearby trajectories",
+        "tex": "$$|\\delta(t)| \\approx |\\delta_0|\\,e^{\\lambda t}$$",
+        "note": "$\\delta(t)$ is the separation at time $t$, $\\delta_0$ the initial separation, and $\\lambda$ the Lyapunov exponent in inverse seconds; the law holds while the separation stays small compared to the size of the system."
+      },
+      "figure": { "caption": "Exponential separation on a log scale: a gap starting at 1e-6 rad with slope L = 0.50/s climbs a straight line and reaches 1 rad after about 27.6 s." },
+      "example": {
+        "title": "From a microradian to a radian",
+        "problem": "Two pendulums start $\\delta_0 = 10^{-6}\\,\\text{rad}$ apart with Lyapunov exponent $\\lambda = 0.50\\,\\text{s}^{-1}$. How long until their separation reaches $1\\,\\text{rad}$?",
+        "steps": [
+          "Set $1 = 10^{-6} e^{0.50 t}$, so $e^{0.50 t} = 10^6$.",
+          "Take logarithms: $0.50 t = \\ln(10^6) = 13.82$.",
+          "Divide: $t = 13.82/0.50 = 27.6\\,\\text{s}$."
+        ],
+        "result": "$t \\approx 27.6\\,\\text{s}$: a millionfold error growth in under half a minute."
+      },
+      "checks": [
+        { "question": "Two trajectories start $0.001\\,\\text{rad}$ apart with $\\lambda = 0.50\\,/\\text{s}$. What is their separation after $10\\,\\text{s}$?", "answer": 0.148, "placeholder": "Enter a number" },
+        { "question": "Do nearby chaotic trajectories separate linearly or exponentially?", "answer": ["exponentially", "exponential"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Phase Space: The Arena of Motion",
+      "paragraphs": [
+        "<strong>Phase space</strong> is the map on which dynamics becomes geometry: each axis is one state variable, and each point is one complete instantaneous state of the system. A single pendulum lives in a two-dimensional phase plane with axes $(\\theta, \\omega)$, while the double pendulum needs a four-dimensional space with axes $(\\theta_1, \\theta_2, \\omega_1, \\omega_2)$. As time passes, the state point moves along a <strong>trajectory</strong>, and the whole future is one curve through this space.",
+        "Trajectories in phase space can never cross, because crossing would mean one state has two different futures, which determinism forbids. For the frictionless single pendulum every trajectory is a closed loop around the resting state, an ellipse for small swings that distorts as energy grows, with a special figure-eight <strong>separatrix</strong> dividing swinging from full rotation. Closed loops mean periodic motion and perfect long-term predictability, the opposite of chaos.",
+        "Nobody can draw a four-dimensional portrait, so physicists take slices called <strong>Poincare sections</strong>: record $(\\theta_2, \\omega_2)$ only at moments when $\\theta_1 = 0$ with $\\omega_1 > 0$, and plot the accumulated dots. Regular motion leaves neat closed curves on the slice, while chaotic motion sprays dots across a broad blotchy region that fills the energetically allowed area. One slice therefore reveals at a glance whether a given energy hosts order, chaos, or a mixture of both."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Hamilton's equations in phase space",
+        "tex": "$$\\dot{q} = \\frac{\\partial H}{\\partial p},\\qquad \\dot{p} = -\\frac{\\partial H}{\\partial q}$$",
+        "note": "$q$ is a generalized coordinate, $p$ its conjugate momentum, and $H(q, p) = T + V$ the total energy; the flow preserves phase-space volume, which is Liouville's theorem."
+      },
+      "figure": { "caption": "Phase portrait of the single pendulum: nested ellipses around rest, a figure-eight separatrix, and wavy rotation curves above and below, in the plane of angle versus angular velocity." },
+      "example": {
+        "title": "Phase ellipse of an oscillator",
+        "problem": "A harmonic oscillator with $m = 1.0\\,\\text{kg}$ and $k = 4.0\\,\\text{N/m}$ has energy $E = p^2/2m + kx^2/2 = 2.0\\,\\text{J}$. Find the semi-axes of its phase ellipse.",
+        "steps": [
+          "Maximum momentum occurs at $x = 0$: $p_{max} = \\sqrt{2mE} = \\sqrt{2(1.0)(2.0)} = 2.0\\,\\text{kg m/s}$.",
+          "Maximum displacement occurs at $p = 0$: $x_{max} = \\sqrt{2E/k} = \\sqrt{4.0/4.0} = 1.0\\,\\text{m}$.",
+          "The trajectory is the ellipse $(x/1.0)^2 + (p/2.0)^2 = 1$ in the phase plane."
+        ],
+        "result": "Semi-axes $x_{max} = 1.0\\,\\text{m}$ and $p_{max} = 2.0\\,\\text{kg m/s}$."
+      },
+      "checks": [
+        { "question": "An oscillator with $m = 2.0\\,\\text{kg}$, $k = 8.0\\,\\text{N/m}$ has energy $4.0\\,\\text{J}$. What is its maximum momentum in kg m/s?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "Can two phase-space trajectories cross: yes or no?", "answer": ["no"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "graph",
+        "title": "Mini Experiment: from sine wave to phase ellipse",
+        "description": "Change the amplitude and frequency of the oscillation and watch the position-velocity loop grow and stretch.",
+        "config": { "mode": "sin" },
+        "sliders": [
+          { "key": "a", "label": "Amplitude", "min": 0.2, "max": 2, "step": 0.1, "value": 1, "unit": "m" },
+          { "key": "b", "label": "Angular frequency", "min": 0.5, "max": 4, "step": 0.1, "value": 1, "unit": "rad/s" }
+        ]
+      }
+    },
+    {
+      "title": "Measuring Chaos: The Lyapunov Exponent",
+      "paragraphs": [
+        "The <strong>Lyapunov exponent</strong> $\\lambda$ turns the qualitative butterfly effect into a single number with units of inverse time. It is defined as the long-time average rate $\\lambda = \\lim_{t \\to \\infty} (1/t)\\ln(|\\delta(t)|/|\\delta_0|)$, which extracts the exponential trend from the messy ups and downs of any particular pair of trajectories. A positive value certifies chaos, a zero value marks the borderline of regular oscillation, and a negative value means neighbors converge toward a stable rest state or limit cycle.",
+        "Real systems have a whole spectrum of exponents, one per phase-space dimension, that describe stretching along some directions and squeezing along others. For the double pendulum the energy-conserving flow stretches in one direction exactly as fast as it squeezes in another, giving the pattern $(+\\lambda, 0, 0, -\\lambda)$ with two zeros along the trajectory and across energy surfaces. Dissipative systems instead have exponents that sum to a negative number, because friction shrinks phase-space volumes toward an attractor.",
+        "To measure $\\lambda$ in practice, start two simulations a tiny distance apart, record how their separation grows, and periodically rescale the follower back toward the leader so the gap stays small. Plotting the logarithm of the separation against time gives a straight line whose slope is $\\lambda$, typically about $0.5$ to $1.0$ per second for a vigorous tabletop double pendulum. This number then predicts the doubling time of every error through $T_2 = \\ln 2 / \\lambda$, the heartbeat of unpredictability."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lyapunov exponent and doubling time",
+        "tex": "$$\\lambda = \\lim_{t\\to\\infty}\\frac{1}{t}\\ln\\frac{|\\delta(t)|}{|\\delta_0|},\\qquad T_2 = \\frac{\\ln 2}{\\lambda}$$",
+        "note": "$\\lambda$ is the largest Lyapunov exponent in inverse seconds and $T_2$ the time for errors to double; $\\lambda > 0$ signals chaos."
+      },
+      "figure": { "caption": "Measuring the exponent: the logarithm of the separation climbs a straight line of slope L = 0.347/s with doubling steps every 2.0 s, until it saturates at the size of the system." },
+      "example": {
+        "title": "From doubling time to forecast limit",
+        "problem": "Errors in a double-pendulum simulation double every $2.0\\,\\text{s}$. Find $\\lambda$, then find how long an initial error of $10^{-9}\\,\\text{rad}$ takes to reach $0.50\\,\\text{rad}$.",
+        "steps": [
+          "From doubling, $\\lambda = \\ln 2 / 2.0 = 0.6931/2.0 = 0.3466\\,/\\text{s}$.",
+          "The growth ratio is $0.50/10^{-9} = 5.0 \\times 10^8$.",
+          "Its logarithm is $\\ln(5.0 \\times 10^8) = 20.03$.",
+          "Divide by the exponent: $t = 20.03/0.3466 = 57.8\\,\\text{s}$."
+        ],
+        "result": "$\\lambda \\approx 0.347\\,/\\text{s}$ and $t \\approx 58\\,\\text{s}$ from a nanoradian to half a radian."
+      },
+      "checks": [
+        { "question": "A system has Lyapunov exponent $\\lambda = 0.693\\,/\\text{s}$. What is its error-doubling time in seconds?", "answer": 1.0, "placeholder": "Enter a number" },
+        { "question": "A system has largest Lyapunov exponent $-0.30\\,/\\text{s}$. Is it chaotic: yes or no?", "answer": ["no"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Strange Attractors: Order Inside Chaos",
+      "paragraphs": [
+        "When friction drains energy from a chaotic system, trajectories cannot wander forever and must settle somewhere, yet they can never settle onto a point or a closed loop while stretching continues. The compromise is a <strong>strange attractor</strong>: a bounded, infinitely folded sheet in phase space that attracts all nearby motion while stretching it apart along the sheet. Motion on the attractor is permanently irregular but forever confined, which is chaos with a fixed address.",
+        "The most famous example is the <strong>Lorenz attractor</strong>, the butterfly-shaped tangle traced by Lorenz's three-equation model of atmospheric convection with parameters $\\sigma = 10$, $\\rho = 28$, and $\\beta = 8/3$. Trajectories spiral outward around one wing a few times, unpredictably hop to the other wing, spiral there, and hop back, never repeating and never escaping. The two wings hover around unstable fixed points, and each close pass flings the trajectory toward one wing or the other by amplifying microscopic differences.",
+        "Zoom into any piece of a strange attractor and new layers appear inside old ones, because the flow stretches volumes in one direction while squeezing and folding them in another. This endless structure gives the attractor a <strong>fractal dimension</strong>, about $2.06$ for the Lorenz case, which sits strictly between a flat surface and a solid volume. Stretching creates the unpredictability while folding keeps everything bounded, and the mini-simulator below shows how repeated stretching multiplies any initial blob of uncertainty."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Lorenz equations",
+        "tex": "$$\\dot{x} = \\sigma(y-x),\\qquad \\dot{y} = x(\\rho-z)-y,\\qquad \\dot{z} = xy-\\beta z$$",
+        "note": "$x$ tracks convection strength, $y$ the horizontal temperature contrast, and $z$ the distortion of the vertical profile; the classic chaotic case uses $\\sigma = 10$, $\\rho = 28$, $\\beta = 8/3$."
+      },
+      "figure": { "caption": "The Lorenz attractor in the x-z plane: two butterfly wings around unstable fixed points at (±8.49, 27), traced by a trajectory that spirals, hops wings, and never repeats." },
+      "example": {
+        "title": "Fixed points of the Lorenz system",
+        "problem": "With $\\sigma = 10$, $\\rho = 28$, $\\beta = 8/3$, find the nonzero fixed points where $\\dot{x} = \\dot{y} = \\dot{z} = 0$.",
+        "steps": [
+          "From $\\dot{x} = 0$: $\\sigma(y - x) = 0$, so $y = x$.",
+          "From $\\dot{y} = 0$ with $y = x$: $x(\\rho - z) - x = 0$, so $z = \\rho - 1 = 27$.",
+          "From $\\dot{z} = 0$: $xy - \\beta z = x^2 - (8/3)(27) = x^2 - 72 = 0$.",
+          "Hence $x = \\pm\\sqrt{72} = \\pm 8.49$, with $y = x$ and $z = 27$."
+        ],
+        "result": "Fixed points at $(\\pm 8.49, \\pm 8.49, 27)$, the centers of the two wings."
+      },
+      "checks": [
+        { "question": "For the Lorenz system with $\\rho = 28$, what is the z-coordinate of the nonzero fixed points?", "answer": 27, "placeholder": "Enter a number" },
+        { "question": "The Lorenz attractor has fractal dimension about 2.06. Is that dimension an integer: yes or no?", "answer": ["no"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "series",
+        "title": "Mini Experiment: stretch, stretch, stretch",
+        "description": "Raise the stretch factor and the number of stretching steps to watch a tiny blob of uncertainty balloon geometrically.",
+        "config": { "mode": "geometric" },
+        "sliders": [
+          { "key": "r", "label": "Stretch factor", "min": 1, "max": 3, "step": 0.1, "value": 2, "unit": "" },
+          { "key": "n", "label": "Stretching steps", "min": 1, "max": 20, "step": 1, "value": 8, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "How Chaos Is Born: Period Doubling",
+      "paragraphs": [
+        "Chaos does not switch on all at once; systems usually slide into it through a cascade of <strong>period-doubling bifurcations</strong>, where a steady cycle splits into a two-cycle, then a four-cycle, then eight, doubling again and again. The driven double pendulum shows this route clearly: as you increase the driving strength, its swing first repeats every drive cycle, then every two cycles, then four, until the rhythm dissolves into chaos. Each doubling is a qualitative change in the motion called a <strong>bifurcation</strong>.",
+        "The cleanest model of the cascade is the <strong>logistic map</strong> $x_{n+1} = r x_n(1 - x_n)$, which tracks a population fraction $x_n$ between $0$ and $1$ with growth parameter $r$. For $r$ below $3$ the population settles to one fixed value, at $r = 3$ it starts flip-flopping between two values, and further doublings pile up faster and faster until chaos erupts near $r \\approx 3.57$. Plotting the long-term values against $r$ draws the famous bifurcation diagram, a branching tree that dissolves into a chaotic band.",
+        "Mitchell Feigenbaum discovered in 1978 that the $r$-gaps between successive doublings shrink by a universal ratio $\\delta \\approx 4.669$, the same number for the logistic map, dripping faucets, electronic circuits, and many driven pendulums. This <strong>universality</strong> means the road to chaos follows shared quantitative laws that ignore microscopic details. Finding the same constant $4.669$ in a fluid experiment and a one-line equation remains one of the most striking predictions of nonlinear science."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Logistic map and its fixed point",
+        "tex": "$$x_{n+1} = r\\,x_n(1-x_n),\\qquad x^{\\ast} = 1 - \\frac{1}{r}$$",
+        "note": "$x_n$ is the population fraction in $[0, 1]$ and $r$ the growth parameter in $[0, 4]$; the fixed point is stable for $1 < r < 3$, after which period doubling begins."
+      },
+      "figure": { "caption": "Bifurcation diagram of the logistic map: one branch splits into two at r = 3, into four near r = 3.45, and dissolves into a chaotic band past r = 3.57, with gaps shrinking by δ = 4.669." },
+      "example": {
+        "title": "Settling to the logistic fixed point",
+        "problem": "For the logistic map with $r = 2.5$, find the fixed point, test its stability, and compute two iterates starting from $x_0 = 0.10$.",
+        "steps": [
+          "Fixed point: $x^{\\ast} = 1 - 1/2.5 = 1 - 0.40 = 0.60$.",
+          "Slope there: $f'(x) = r(1 - 2x) = 2.5(1 - 1.20) = -0.50$, and $|-0.50| < 1$, so it is stable.",
+          "First iterates: $x_1 = 2.5(0.10)(0.90) = 0.225$ and $x_2 = 2.5(0.225)(0.775) = 0.436$.",
+          "The values climb toward $0.60$, as stability promises."
+        ],
+        "result": "$x^{\\ast} = 0.60$, stable, with iterates $0.10 \\to 0.225 \\to 0.436 \\to \\cdots$."
+      },
+      "checks": [
+        { "question": "For the logistic map with $r = 2.0$, what is the fixed point $x^{\\ast}$?", "answer": 0.5, "placeholder": "Enter a number" },
+        { "question": "The universal period-doubling ratio is named for Feigenbaum or Lorenz?", "answer": ["feigenbaum"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Predictability Horizons: Living with Chaos",
+      "paragraphs": [
+        "The <strong>Lyapunov time</strong> $T_L = 1/\\lambda$ sets the natural clock of forgetting: after each Lyapunov time, errors grow by another factor of $e \\approx 2.718$. A practical forecast stays useful for only a few Lyapunov times, giving the <strong>predictability horizon</strong> $T_{pred} \\approx (1/\\lambda)\\ln(\\Delta_{tol}/\\delta_0)$, where $\\Delta_{tol}$ is the largest error you can tolerate and $\\delta_0$ is your starting measurement error. Notice the logarithm: improving instruments by a factor of ten adds the same fixed time, $(\\ln 10)/\\lambda$, no matter how good they already are.",
+        "Weather forecasting is the flagship application: the atmosphere has $\\lambda \\approx 1.0$ per day for synoptic-scale errors, so a one-part-per-million measurement gives a horizon of about $\\ln(10^6) \\approx 13.8$ days, matching the familiar two-week wall. Modern centers run <strong>ensemble forecasts</strong>, dozens of simulations from slightly different starting states, and read confidence from how long the members stay together. When the ensemble fans out, the forecast is honest about its own ignorance, which is far more useful than a single confident but wrong track.",
+        "Chaos can even be tamed: because a strange attractor packs infinitely many unstable periodic orbits close together, tiny well-timed nudges can steer a trajectory onto a desired cycle, a technique called <strong>chaos control</strong> demonstrated in lasers, chemical reactions, and cardiac tissue. The deeper lesson is humility plus power: we cannot abolish the horizon, but we can measure it, forecast the forecast skill itself, and design systems that work gracefully inside it. Determinism writes the rules, chaos sets the deadline, and good science respects both."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Predictability horizon",
+        "tex": "$$T_L = \\frac{1}{\\lambda},\\qquad T_{pred} \\approx \\frac{1}{\\lambda}\\ln\\frac{\\Delta_{tol}}{\\delta_0}$$",
+        "note": "$T_L$ is the Lyapunov time, $T_{pred}$ the useful forecast length, $\\Delta_{tol}$ the tolerated error, and $\\delta_0$ the initial error; each factor-ten improvement adds $(\\ln 10)/\\lambda \\approx 2.30/\\lambda$."
+      },
+      "figure": { "caption": "Ensemble forecasting: seven runs launched from a tight bundle agree for days, then fan out past the tolerance band, crossing the predictability horizon near day 14." },
+      "example": {
+        "title": "The two-week weather wall",
+        "problem": "Take $\\lambda = 1.0\\,/\\text{day}$ for the atmosphere, initial relative error $\\delta_0 = 10^{-6}$, and tolerance $\\Delta_{tol} = 1$. Find the horizon, and how much ten-times-better instruments add.",
+        "steps": [
+          "The ratio is $\\Delta_{tol}/\\delta_0 = 1/10^{-6} = 10^6$.",
+          "Its logarithm is $\\ln(10^6) = 13.82$.",
+          "Divide by $\\lambda$: $T_{pred} = 13.82/1.0 = 13.8\\,\\text{days}$.",
+          "Ten-times-better data adds $\\ln 10 = 2.30\\,\\text{days}$, giving $16.1\\,\\text{days}$."
+        ],
+        "result": "About $14\\,\\text{days}$, rising to about $16\\,\\text{days}$ with tenfold better measurements."
+      },
+      "checks": [
+        { "question": "With $\\lambda = 0.50\\,/\\text{day}$, initial error $10^{-4}$, and tolerance $1$, what is the predictability horizon in days?", "answer": 18.4, "placeholder": "Enter a number" },
+        { "question": "Forecasters run many simulations from slightly different starts. Is this technique called ensemble or eclipse?", "answer": ["ensemble"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "probability",
+        "title": "Mini Experiment: ensemble spread",
+        "description": "Widen the initial uncertainty of the forecast ensemble and watch the predicted distribution spread out.",
+        "config": { "mode": "normal" },
+        "sliders": [
+          { "key": "mean", "label": "Best estimate", "min": -10, "max": 40, "step": 1, "value": 20, "unit": "C" },
+          { "key": "sd", "label": "Initial uncertainty", "min": 0.1, "max": 10, "step": 0.1, "value": 1, "unit": "C" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "slug": "vector_spaces",
+  "title": "Vector Spaces and Bases",
+  "subtitle": "Master vector spaces from axioms to applications: test subspaces, build spans, verify independence, choose bases, change coordinates, and apply rank-nullity with interactive simulators.",
+  "heroLead": "The Structure of",
+  "overview": "Vector spaces are the common language of linear algebra, physics, and data science. This lesson builds them from axioms through subspaces, span, independence, bases, coordinates, and the rank-nullity theorem, with worked numeric examples, eight diagrams, and five interactive simulators throughout.",
+  "sim": {
+    "type": "vector",
+    "title": "Span Lab: Two Vectors Building the Plane",
+    "description": "Change the components of vectors a and b to see their span fill a line when parallel or the whole plane when independent.",
+    "config": { "mode": "vectors" },
+    "sliders": [
+      { "key": "ax", "label": "Vector a, x-component", "min": -4, "max": 4, "step": 0.5, "value": 3, "unit": "" },
+      { "key": "ay", "label": "Vector a, y-component", "min": -4, "max": 4, "step": 0.5, "value": 1, "unit": "" },
+      { "key": "bx", "label": "Vector b, x-component", "min": -4, "max": 4, "step": 0.5, "value": 1, "unit": "" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "What Is a Vector Space?",
+      "paragraphs": [
+        "A vector space is a set of objects called vectors where you can add any two vectors and multiply any vector by a scalar, and the result stays in the set. The scalars are usually real numbers, and the operations must satisfy ten axioms covering commutativity, associativity, identities, inverses, and distributivity. These rules guarantee that linear combinations behave predictably. Familiar examples include arrows in the plane $\\mathbb{R}^2$, triples in $\\mathbb{R}^3$, and $n$-tuples in $\\mathbb{R}^n$.",
+        "The power of the abstraction is that many things that are not arrows still qualify as vectors. The set $\\mathcal{P}_2$ of all polynomials of degree at most two forms a vector space, because adding two quadratics or scaling one never produces a cubic. Likewise, the set of all continuous functions on an interval is a vector space under pointwise addition. A <strong>vector space</strong> therefore means any collection closed under addition and scalar multiplication that obeys the axioms, no matter what its elements look like.",
+        "Two members of the club deserve special attention: the <strong>zero vector</strong> $\\mathbf{0}$, which every space must contain, and the scalars themselves. The zero vector acts as the additive identity, so $\\mathbf{v} + \\mathbf{0} = \\mathbf{v}$ for every $\\mathbf{v}$, and scaling any vector by zero always yields $\\mathbf{0}$. Checking membership of $\\mathbf{0}$ is the fastest way to reject a candidate: any set missing it cannot be a space. This lesson works mostly over the real numbers, so scalars are real unless stated otherwise."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Closure under linear combinations",
+        "tex": "$$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots + c_k\\mathbf{v}_k \\in V$$",
+        "note": "Any linear combination of vectors $\\mathbf{v}_i$ in $V$ with scalars $c_i$ stays in $V$; closure under addition and scalar multiplication is the heart of the ten vector-space axioms."
+      },
+      "figure": { "caption": "Vector addition by the parallelogram rule: u + v is the diagonal, with the scalar multiple 2u stretching along the same line." },
+      "example": {
+        "title": "A combination of quadratics stays quadratic",
+        "problem": "Let $p(x) = 1 + 2x + x^2$ and $q(x) = 3 - x^2$ in $\\mathcal{P}_2$. Compute $2p - q$ and confirm the result still has degree at most two.",
+        "steps": [
+          "Scale the first polynomial: $2p(x) = 2 + 4x + 2x^2$.",
+          "Subtract the second: $2p(x) - q(x) = (2 + 4x + 2x^2) - (3 - x^2)$.",
+          "Collect like terms: $(2 - 3) + 4x + (2x^2 + x^2) = -1 + 4x + 3x^2$.",
+          "The result $-1 + 4x + 3x^2$ has degree two, so it belongs to $\\mathcal{P}_2$ as closure requires."
+        ],
+        "result": "$2p - q = -1 + 4x + 3x^2$, still in $\\mathcal{P}_2$."
+      },
+      "checks": [
+        { "question": "If $u = (2, -1)$ and $v = (1, 3)$, what is the first component of $2u + 3v$?", "answer": 7, "placeholder": "Enter a number" },
+        { "question": "Which single vector must every vector space contain?", "answer": ["zero vector", "zero"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Subspaces: Spaces Inside Spaces",
+      "paragraphs": [
+        "A <strong>subspace</strong> is a subset of a vector space that is itself a vector space under the same operations. Geometrically, the subspaces of $\\mathbb{R}^2$ are the origin alone, every line through the origin, and the whole plane; in $\\mathbb{R}^3$ you add every plane through the origin. Notice that each one passes through the origin, which is no accident. Any line or plane shifted away from $\\mathbf{0}$ fails immediately, however straight it looks.",
+        "Testing all ten axioms would be tedious, so we use the <strong>subspace test</strong>: a nonempty subset $W$ is a subspace exactly when it contains $\\mathbf{0}$ and is closed under addition and scalar multiplication. In practice, check that the zero vector belongs, then take two generic elements and verify that their sum and every scalar multiple keep the defining property. If any choice escapes the set, $W$ is not a subspace. This three-part check replaces the full axiom list.",
+        "Two subspaces generated by every matrix appear throughout this lesson: the <strong>column space</strong>, the span of its columns, and the <strong>null space</strong>, the set of solutions to $A\\mathbf{x} = \\mathbf{0}$. The column space lives in $\\mathbb{R}^m$ and records every achievable output, while the null space lives in $\\mathbb{R}^n$ and records the inputs that collapse to zero. Both pass the subspace test, and Chapter 7 shows how their dimensions always add up to $n$."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · The subspace test",
+        "tex": "$$\\mathbf{0} \\in W, \\qquad \\mathbf{u} + \\mathbf{v} \\in W, \\qquad c\\mathbf{u} \\in W$$",
+        "note": "A nonempty subset $W$ is a subspace exactly when it contains the zero vector and is closed under vector addition and scalar multiplication by any scalar $c$."
+      },
+      "figure": { "caption": "The line y = 2x through the origin is a subspace closed under addition, while the parallel line y = 2x + 1 misses the origin and fails the test." },
+      "example": {
+        "title": "A line through the origin passes the test",
+        "problem": "Let $W = \\{(x, y) : y = 2x\\}$ and $S = \\{(x, y) : y = 2x + 1\\}$. Show $W$ is a subspace of $\\mathbb{R}^2$ and explain why $S$ is not.",
+        "steps": [
+          "Zero check for $W$: $(0, 0)$ satisfies $0 = 2(0)$, so $\\mathbf{0} \\in W$, but $(0,0)$ fails $0 = 2(0) + 1$, so $S$ already fails.",
+          "Addition in $W$: $u = (1, 2)$ and $v = (3, 6)$ satisfy the rule, and $u + v = (4, 8)$ with $8 = 2(4)$, still in $W$.",
+          "Scalar multiples in $W$: for any scalar $c$, $c(1, 2) = (c, 2c)$ satisfies $2c = 2(c)$, so closure holds generally.",
+          "Since $S$ lacks $\\mathbf{0}$ and sums like $(0,1) + (0,1) = (0,2)$ escape it, $S$ is not a subspace."
+        ],
+        "result": "$W$ passes all three checks and is a subspace; $S$ misses $\\mathbf{0}$ and is not."
+      },
+      "checks": [
+        { "question": "Vectors $u = (2, 4)$ and $v = (-1, -2)$ lie on the line $y = 2x$. What is the second component of $u + v$?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "The line $y = 2x + 1$ is not a subspace because it misses which required point?", "answer": ["zero vector", "zero", "origin"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "vector",
+        "title": "Mini Experiment: combinations stay in the space",
+        "description": "Move vector a around and watch its scalar multiples and sums stay inside the surrounding space.",
+        "config": { "mode": "vectors" },
+        "sliders": [
+          { "key": "ax", "label": "Vector a, x-component", "min": -4, "max": 4, "step": 0.5, "value": 2, "unit": "" },
+          { "key": "ay", "label": "Vector a, y-component", "min": -4, "max": 4, "step": 0.5, "value": 3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Span: Everything You Can Reach",
+      "paragraphs": [
+        "The <strong>span</strong> of a set of vectors is the collection of all their linear combinations. Given vectors $\\mathbf{v}_1$ and $\\mathbf{v}_2$ in $\\mathbb{R}^2$, the combination $a\\mathbf{v}_1 + b\\mathbf{v}_2$ sweeps out a line when the vectors are parallel and the entire plane when they point in different directions. Span answers the reach question: which destinations can you build from the steps you own? Every span is automatically a subspace of the surrounding space.",
+        "Spanning sets are rarely unique, and extra vectors may add nothing new. In $\\mathbb{R}^2$, the pair $(1, 0)$ and $(0, 1)$ already spans everything, so appending $(1, 1)$ changes nothing because it is itself a combination of the first two. A vector is <strong>redundant</strong> when it lies in the span of the others, and removing redundant vectors shrinks the set without shrinking the span. The practical goal is to pare a spanning set down until every remaining vector earns its place.",
+        "To test whether a target vector lies in a span, translate the question into a linear system and solve it. Asking whether $(4, 2)$ belongs to the span of $(1, 1)$ and $(1, -1)$ means seeking scalars $a$ and $b$ with $a(1, 1) + b(1, -1) = (4, 2)$. A solution exhibits the target as a combination, while an inconsistent system proves it lies outside. This reduction turns every geometric spanning question into concrete algebra you can carry out by hand."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Span of a set",
+        "tex": "$$\\mathrm{span}(\\mathbf{v}_1, \\dots, \\mathbf{v}_k) = \\{a_1\\mathbf{v}_1 + \\cdots + a_k\\mathbf{v}_k\\}$$",
+        "note": "The span is the set of all linear combinations of the vectors $\\mathbf{v}_i$ as the scalars $a_i$ range over all real numbers; it is always a subspace."
+      },
+      "figure": { "caption": "The vectors (1, 1) and (1, -1) span the plane: the target (4, 2) is reached by 3 steps along the first plus 1 step along the second." },
+      "example": {
+        "title": "Reaching (4, 2) from two directions",
+        "problem": "Write $(4, 2)$ as a combination $a(1, 1) + b(1, -1)$ of the spanning vectors, or show it cannot be done.",
+        "steps": [
+          "Expand the combination: $(a + b, a - b) = (4, 2)$.",
+          "Read off the system: $a + b = 4$ and $a - b = 2$.",
+          "Add the equations: $2a = 6$, so $a = 3$, then $b = 4 - 3 = 1$.",
+          "Verify: $3(1, 1) + 1(1, -1) = (3 + 1, 3 - 1) = (4, 2)$."
+        ],
+        "result": "$(4, 2) = 3(1, 1) + (1, -1)$, so the target lies in the span."
+      },
+      "checks": [
+        { "question": "With $a = 2$ and $b = -1$, what is the first component of $a(1, 1) + b(1, -1)$?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "If a third vector lies in the span of two others, is it redundant? Answer yes or no.", "answer": ["yes"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "Linear Independence",
+      "paragraphs": [
+        "A set of vectors is <strong>linearly independent</strong> when none of them can be built from the others. Formally, vectors $\\mathbf{v}_1, \\dots, \\mathbf{v}_k$ are independent if the only scalars satisfying $c_1\\mathbf{v}_1 + \\cdots + c_k\\mathbf{v}_k = \\mathbf{0}$ are $c_1 = \\cdots = c_k = 0$. Any nonzero solution is a <strong>dependence relation</strong>, a recipe for making zero from the vectors that exposes at least one of them as a combination of the rest. Independence means every vector contributes a genuinely new direction.",
+        "Geometry makes the definition concrete in low dimensions. Two vectors are dependent exactly when they are parallel, one a scalar multiple of the other, and three vectors in $\\mathbb{R}^3$ are dependent exactly when they lie in a common plane through the origin. The pair $(1, 2)$ and $(2, 4)$ is dependent because doubling the first yields the second, giving the relation $2(1, 2) - (2, 4) = (0, 0)$. By contrast, $(1, 2)$ and $(3, 7)$ point in different directions, so only trivial coefficients can cancel them.",
+        "For computation, stack the vectors as columns of a matrix and row reduce: the set is independent exactly when every column is a pivot column. In the square case there is a shortcut, since independence is equivalent to a nonzero <strong>determinant</strong>. The matrix with columns $(1, 2)$ and $(3, 7)$ has determinant $1 \\cdot 7 - 2 \\cdot 3 = 1$, which certifies independence in one line. A zero determinant instead signals a hidden dependence relation waiting to be found."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Test for independence",
+        "tex": "$$c_1\\mathbf{v}_1 + \\cdots + c_k\\mathbf{v}_k = \\mathbf{0} \\ \\Rightarrow \\ c_1 = \\cdots = c_k = 0$$",
+        "note": "The vectors are independent when the zero vector has only the trivial recipe; any nonzero coefficients $c_i$ form a dependence relation proving dependence."
+      },
+      "figure": { "caption": "Parallel vectors (1, 2) and (2, 4) are dependent with determinant zero, while (1, 2) and (3, 7) are independent with determinant 1." },
+      "example": {
+        "title": "Certifying independence two ways",
+        "problem": "Determine whether $(1, 2)$ and $(3, 7)$ are linearly independent, first with the determinant shortcut and then from the definition.",
+        "steps": [
+          "Form the matrix with the vectors as columns: $A = \\begin{pmatrix} 1 and 3 \\\\ 2 and 7 \\end{pmatrix}$.",
+          "Determinant: $\\det A = 1 \\cdot 7 - 2 \\cdot 3 = 7 - 6 = 1 \\ne 0$, so the columns are independent.",
+          "From the definition: $c_1 + 3c_2 = 0$ and $2c_1 + 7c_2 = 0$ give $c_1 = -3c_2$, then $-6c_2 + 7c_2 = c_2 = 0$.",
+          "Hence $c_1 = c_2 = 0$ is the only solution, confirming independence directly."
+        ],
+        "result": "The pair is independent: determinant $1 \\ne 0$ and only the trivial relation exists."
+      },
+      "checks": [
+        { "question": "What is the determinant of the matrix with columns $(1, 2)$ and $(3, 7)$?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "Two nonzero vectors where one is a multiple of the other are dependent or independent?", "answer": ["dependent"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: determinant versus collapse",
+        "description": "Change the top row of a 2 by 2 matrix and watch the unit square collapse exactly when the determinant hits zero.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Entry a (top-left)", "min": -3, "max": 3, "step": 0.5, "value": 1, "unit": "" },
+          { "key": "b", "label": "Entry b (top-right)", "min": -3, "max": 3, "step": 0.5, "value": 3, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Basis and Dimension",
+      "paragraphs": [
+        "A <strong>basis</strong> is a set of vectors that is simultaneously linearly independent and spanning: every vector in the space can be written as a combination of basis vectors in exactly one way. Independence guarantees uniqueness, since two different recipes would subtract to a dependence relation, while spanning guarantees existence. The standard basis $\\mathbf{e}_1 = (1, 0, \\dots)$ and $\\mathbf{e}_2 = (0, 1, \\dots)$ of $\\mathbb{R}^n$ is the most familiar example, but every space has infinitely many bases.",
+        "The miracle of dimension theory is that although bases differ, their sizes never do. Every basis of $\\mathbb{R}^n$ contains exactly $n$ vectors, and more generally the number of vectors in any basis of a space $V$ is called its <strong>dimension</strong>, written $\\dim V$. Thus $\\dim \\mathbb{R}^3 = 3$, the space $\\mathcal{P}_2$ of quadratics has dimension $3$ with basis $\\{1, x, x^2\\}$, and the plane $x + y + z = 0$ in $\\mathbb{R}^3$ is a two-dimensional subspace. Dimension counts the true degrees of freedom.",
+        "Dimension gives instant verdicts about sets of vectors. Any set with more vectors than the dimension must be dependent, so four vectors in $\\mathbb{R}^3$ can never be independent. Dually, any set with fewer vectors than the dimension cannot span, so two vectors can never span $\\mathbb{R}^3$. When the count matches the dimension, one property implies the other: $n$ independent vectors in an $n$-dimensional space automatically span it, and this counting shortcut resolves many questions before any computation begins."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Dimension counting rules",
+        "tex": "$$\\dim V = n: \\quad k > n \\Rightarrow \\mathrm{dependent}, \\quad k < n \\Rightarrow \\mathrm{no\\ span}$$",
+        "note": "In an $n$-dimensional space $V$, any set of $k$ vectors with $k$ above $n$ is dependent and any set with $k$ below $n$ cannot span; $n$ independent vectors always form a basis."
+      },
+      "figure": { "caption": "Every basis of the plane has exactly 2 vectors: the standard basis and the basis (1, 1), (1, -1) both span with independent directions." },
+      "example": {
+        "title": "A basis for a plane in R3",
+        "problem": "Show that $v_1 = (1, -1, 0)$ and $v_2 = (1, 0, -1)$ form a basis of the plane $W = \\{(x, y, z) : x + y + z = 0\\}$, and write $(2, -1, -1)$ in this basis.",
+        "steps": [
+          "Both lie in $W$: $1 + (-1) + 0 = 0$ and $1 + 0 + (-1) = 0$.",
+          "They are independent: neither is a scalar multiple of the other, since the zero entries sit in different positions.",
+          "The plane is defined by one independent equation in $\\mathbb{R}^3$, so $\\dim W = 2$, and two independent vectors in $W$ form a basis.",
+          "Solve $a(1, -1, 0) + b(1, 0, -1) = (2, -1, -1)$: $-a = -1$ gives $a = 1$, $-b = -1$ gives $b = 1$, and $1 + 1 = 2$ checks."
+        ],
+        "result": "$\\{v_1, v_2\\}$ is a basis of $W$ and $(2, -1, -1) = v_1 + v_2$."
+      },
+      "checks": [
+        { "question": "What is the dimension of $\\mathcal{P}_3$, the space of polynomials of degree at most 3?", "answer": 4, "placeholder": "Enter a number" },
+        { "question": "If n independent vectors live in an n-dimensional space, do they automatically span it? Answer yes or no.", "answer": ["yes"], "placeholder": "Enter yes or no" }
+      ]
+    },
+    {
+      "title": "Coordinates and Change of Basis",
+      "paragraphs": [
+        "Once a basis $\\mathcal{B} = \\{\\mathbf{b}_1, \\dots, \\mathbf{b}_n\\}$ is fixed, every vector $\\mathbf{x}$ has a unique recipe $\\mathbf{x} = x_1\\mathbf{b}_1 + \\cdots + x_n\\mathbf{b}_n$, and the weights form its <strong>coordinate vector</strong> $[\\mathbf{x}]_{\\mathcal{B}} = (x_1, \\dots, x_n)$. Coordinates translate abstract vectors into concrete columns of numbers that a computer can store. The same arrow earns different coordinates under different bases, just as one city has different addresses in different street grids.",
+        "Converting between bases is a matrix multiplication. If $P$ is the <strong>change-of-basis matrix</strong> whose columns are the $\\mathcal{B}$-basis vectors written in standard coordinates, then $[\\mathbf{x}]_{\\mathcal{E}} = P[\\mathbf{x}]_{\\mathcal{B}}$, and inverting gives $[\\mathbf{x}]_{\\mathcal{B}} = P^{-1}[\\mathbf{x}]_{\\mathcal{E}}$. For $\\mathcal{B} = \\{(1, 1), (1, -1)\\}$, the matrix $P$ with columns $(1, 1)$ and $(1, -1)$ maps coordinates back to standard form. Because basis vectors are independent, $P$ is always invertible.",
+        "Change of basis is more than bookkeeping: choosing coordinates adapted to a problem can diagonalize it. A stretched ellipse becomes a circle in the basis of its principal axes, and a coupled system of equations decouples in its eigenvector basis. Computer graphics leans on this daily, converting models between local, world, and camera frames with change-of-basis matrices. Whenever a computation looks tangled, ask whether a better basis would untangle it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Change-of-basis conversion",
+        "tex": "$$[\\mathbf{x}]_{\\mathcal{E}} = P[\\mathbf{x}]_{\\mathcal{B}}, \\qquad [\\mathbf{x}]_{\\mathcal{B}} = P^{-1}[\\mathbf{x}]_{\\mathcal{E}}$$",
+        "note": "The matrix $P$ has the new basis vectors as its columns; it converts $\\mathcal{B}$-coordinates to standard coordinates $\\mathcal{E}$, and $P^{-1}$ converts back."
+      },
+      "figure": { "caption": "The point (4, 2) has standard coordinates (4, 2) but B-coordinates (3, 1): three steps along b1 = (1, 1) plus one along b2 = (1, -1)." },
+      "example": {
+        "title": "Coordinates in a tilted basis",
+        "problem": "For $\\mathcal{B} = \\{(1, 1), (1, -1)\\}$, find the coordinate vector $[(4, 2)]_{\\mathcal{B}}$ and verify it with the change-of-basis matrix.",
+        "steps": [
+          "Write $(4, 2) = a(1, 1) + b(1, -1)$, giving $a + b = 4$ and $a - b = 2$.",
+          "Adding yields $2a = 6$, so $a = 3$ and $b = 1$; hence $[(4, 2)]_{\\mathcal{B}} = (3, 1)$.",
+          "The change-of-basis matrix is $P = \\begin{pmatrix} 1 and 1 \\\\ 1 and -1 \\end{pmatrix}$.",
+          "Check: $P(3, 1) = 3(1, 1) + 1(1, -1) = (4, 2)$, the standard coordinates."
+        ],
+        "result": "$[(4, 2)]_{\\mathcal{B}} = (3, 1)$ and $P(3, 1) = (4, 2)$."
+      },
+      "checks": [
+        { "question": "For $\\mathcal{B} = \\{(1, 1), (1, -1)\\}$, what is the second B-coordinate of the vector $(4, 2)$?", "answer": 1, "placeholder": "Enter a number" },
+        { "question": "The matrix P maps B-coordinates back to which coordinate system: standard or tilted?", "answer": ["standard", "standard coordinates"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "matrix",
+        "title": "Mini Experiment: stretching coordinate grids",
+        "description": "Stretch the axes independently to see how a diagonal change of basis rescales each coordinate.",
+        "config": { "mode": "transform" },
+        "sliders": [
+          { "key": "a", "label": "Stretch along x (a)", "min": -2, "max": 3, "step": 0.25, "value": 1, "unit": "" },
+          { "key": "d", "label": "Stretch along y (d)", "min": -2, "max": 3, "step": 0.25, "value": 1, "unit": "" }
+        ]
+      }
+    },
+    {
+      "title": "Rank, Nullity, and the Fundamental Subspaces",
+      "paragraphs": [
+        "Every $m \\times n$ matrix $A$ owns four fundamental subspaces, but two matter most: the <strong>column space</strong> $C(A)$ in $\\mathbb{R}^m$ and the <strong>null space</strong> $N(A)$ in $\\mathbb{R}^n$. The column space collects every output $A\\mathbf{x}$ the matrix can produce, so $A\\mathbf{x} = \\mathbf{b}$ is solvable exactly when $\\mathbf{b}$ lies in it. The null space collects the inputs that vanish, the solutions of $A\\mathbf{x} = \\mathbf{0}$. Together they describe what the matrix does and what it destroys.",
+        "The dimensions of these spaces have names: the <strong>rank</strong> $r$ is the dimension of the column space, equal to the number of pivot columns, and the <strong>nullity</strong> is the dimension of the null space, equal to the number of free variables. Row reduction exposes both at once, since each column is either a pivot or free. For a $3 \\times 4$ matrix with two pivots, the rank is $2$ and the nullity is $4 - 2 = 2$. Rank measures genuine output directions; nullity measures hidden redundancy.",
+        "The <strong>rank-nullity theorem</strong> ties them together: for any $m \\times n$ matrix, $\\mathrm{rank}(A) + \\mathrm{nullity}(A) = n$, the number of columns. Every input direction either survives into the output or collapses into the null space, with no third option. This identity predicts solution structure before you solve: a $5 \\times 7$ matrix of rank $5$ has nullity $2$, so $A\\mathbf{x} = \\mathbf{0}$ has a two-dimensional solution space. Counting pivots thus reveals the invisible half of the matrix."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Rank-nullity theorem",
+        "tex": "$$\\mathrm{rank}(A) + \\mathrm{nullity}(A) = n$$",
+        "note": "For an $m \\times n$ matrix $A$, the rank (pivot columns) plus the nullity (free variables) equals $n$, the number of columns."
+      },
+      "figure": { "caption": "A 3 by 4 matrix with pivot columns 1 and 3 has rank 2 and nullity 2: rank + nullity = 4 columns, with null basis vectors shown." },
+      "example": {
+        "title": "Rank and nullity of a 3 by 4 matrix",
+        "problem": "For $A = \\begin{pmatrix} 1 and 2 and 0 and 1 \\\\ 0 and 0 and 1 and 3 \\\\ 0 and 0 and 0 and 0 \\end{pmatrix}$, find the rank, the nullity, and a basis of the null space.",
+        "steps": [
+          "Pivots sit in columns 1 and 3, so $\\mathrm{rank}(A) = 2$; columns 2 and 4 are free, so the nullity is $4 - 2 = 2$.",
+          "Read the equations: $x_1 + 2x_2 + x_4 = 0$ and $x_3 + 3x_4 = 0$.",
+          "Set $x_2 = 1, x_4 = 0$: then $x_1 = -2, x_3 = 0$, giving $n_1 = (-2, 1, 0, 0)$.",
+          "Set $x_2 = 0, x_4 = 1$: then $x_1 = -1, x_3 = -3$, giving $n_2 = (-1, 0, -3, 1)$.",
+          "Check: $An_1 = \\mathbf{0}$ and $An_2 = \\mathbf{0}$, and $2 + 2 = 4$ confirms rank-nullity."
+        ],
+        "result": "Rank $2$, nullity $2$, null basis $\\{(-2, 1, 0, 0), (-1, 0, -3, 1)\\}$."
+      },
+      "checks": [
+        { "question": "A $5 \\times 7$ matrix has rank 5. What is its nullity?", "answer": 2, "placeholder": "Enter a number" },
+        { "question": "The solutions of Ax = 0 form the column space or the null space?", "answer": ["null space", "null"], "placeholder": "Enter a keyword" }
+      ]
+    },
+    {
+      "title": "Abstract Spaces and Real Applications",
+      "paragraphs": [
+        "Vector spaces stretch far beyond $\\mathbb{R}^n$. The set $C[0, 1]$ of continuous functions on $[0, 1]$ is an infinite-dimensional space where addition and scaling act pointwise, and audio signals form a space where the Fourier basis decomposes any track into pure tones. Even the solutions of a homogeneous linear differential equation like $y'' + y = 0$ form a two-dimensional space spanned by $\\sin x$ and $\\cos x$. Once you think in bases and dimension, these exotic residents feel like home.",
+        "The most useful operation in these spaces is <strong>orthogonal projection</strong>: dropping a vector onto a subspace along the perpendicular direction. For data fitting, the closest line to scattered points is the projection of the observation vector onto the column space of the design matrix, the heart of <strong>least squares</strong>. Fitting a constant $c$ to measurements $2$, $4$, $6$ projects $(2, 4, 6)$ onto the line spanned by $(1, 1, 1)$, giving $c = 4$, the mean. Geometry thus derives statistics.",
+        "Dimension reduction compresses the modern world by the same idea. A grayscale image with one million pixels is a vector in a million-dimensional space, yet its essential content often lies near a subspace of a few hundred dimensions spanned by principal components. Projecting onto that subspace keeps the picture recognizable while storing a thousand times less data. From JPEG to recommendation engines, applied linear algebra is the art of finding the right subspace and projecting onto it."
+      ],
+      "formula": {
+        "heading": "KEY RELATION · Orthogonal projection",
+        "tex": "$$\\mathrm{proj}_{\\mathbf{u}}(\\mathbf{v}) = \\frac{\\mathbf{v} \\cdot \\mathbf{u}}{\\mathbf{u} \\cdot \\mathbf{u}}\\,\\mathbf{u}$$",
+        "note": "Projecting $\\mathbf{v}$ onto the line spanned by $\\mathbf{u}$ scales $\\mathbf{u}$ by the dot-product ratio; the leftover $\\mathbf{v} - \\mathrm{proj}$ is perpendicular to $\\mathbf{u}$."
+      },
+      "figure": { "caption": "Least squares as projection: fitting a constant to data 2, 4, 6 projects (2, 4, 6) onto the line spanned by (1, 1, 1), giving c = 4." },
+      "example": {
+        "title": "The mean is a projection",
+        "problem": "Find the constant $c$ that best fits the measurements $2$, $4$, $6$ in the least-squares sense by projecting $v = (2, 4, 6)$ onto $u = (1, 1, 1)$.",
+        "steps": [
+          "Dot products: $v \\cdot u = 2 + 4 + 6 = 12$ and $u \\cdot u = 1 + 1 + 1 = 3$.",
+          "Projection factor: $12 / 3 = 4$, so $\\mathrm{proj}_u(v) = 4(1, 1, 1) = (4, 4, 4)$.",
+          "The best constant is $c = 4$, exactly the mean of the three measurements.",
+          "Residual check: $(2, 4, 6) - (4, 4, 4) = (-2, 0, 2)$, and $(-2, 0, 2) \\cdot (1, 1, 1) = 0$, confirming perpendicularity."
+        ],
+        "result": "Best constant $c = 4$ with projection $(4, 4, 4)$ and residual $(-2, 0, 2)$."
+      },
+      "checks": [
+        { "question": "For $v = (2, 4, 6)$ and $u = (1, 1, 1)$, what is the dot product $v \\cdot u$?", "answer": 12, "placeholder": "Enter a number" },
+        { "question": "Projecting data onto a column space to fit a model is called least squares or most squares?", "answer": ["least squares"], "placeholder": "Enter a keyword" }
+      ],
+      "miniSim": {
+        "type": "stats",
+        "title": "Mini Experiment: fitting the line to the cloud",
+        "description": "Adjust the slope and intercept to fit the least-squares line through the scattered data points.",
+        "config": { "mode": "scatter" },
+        "sliders": [
+          { "key": "slope", "label": "Line slope", "min": -2, "max": 3, "step": 0.1, "value": 0, "unit": "" },
+          { "key": "intercept", "label": "Line intercept", "min": 0, "max": 8, "step": 0.5, "value": 4, "unit": "" }
+        ]
+      }
+    }
+  ]
+}
