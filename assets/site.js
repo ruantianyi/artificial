@@ -55,7 +55,7 @@
   /* Library use marks this browser as returning (root URL opens the workspace next time). */
   try { document.cookie = 'anthocyan_returning=1; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.lesson-card'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.lesson-card'));
   var search = document.getElementById('lesson-search');
   var searchWrap = search ? search.closest('.search-box') : null;
   var clearSearch = document.getElementById('search-clear');
@@ -68,7 +68,7 @@
   var empty = document.getElementById('library-empty');
   var resetButtons = Array.prototype.slice.call(document.querySelectorAll('[data-reset-filters]'));
 
-  var state = { q: '', subject: 'all', category: 'all', sort: 'recommended' };
+  var state = { q: '', subject: 'all', category: 'all', sort: 'recommended', visibleCount: 20, explicitAll: false };
 
   function normalize(value) {
     return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -93,7 +93,7 @@
       }
       if (found) state.category = cat;
     }
-    if (sortBy === 'az' || sortBy === 'shortest' || sortBy === 'recommended') state.sort = sortBy;
+    if (sortBy === 'az' || sortBy === 'za' || sortBy === 'shortest' || sortBy === 'longest' || sortBy === 'recommended') state.sort = sortBy;
   }
 
   function writeUrl() {
@@ -122,85 +122,84 @@
     return true;
   }
 
-  function sortCards(list) {
-    if (state.sort === 'az') {
-      list.sort(function (a, b) {
-        return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
-      });
-    } else if (state.sort === 'shortest') {
-      list.sort(function (a, b) {
-        return Number(a.getAttribute('data-minutes')) - Number(b.getAttribute('data-minutes'));
-      });
+  /* Recommendation engine + paging. Default shelf: first 20 of the
+     engine order; "Show more" reveals 100 at a time. Choosing All topics
+     explicitly (subject + category) shows everything at once. */
+  var showMoreBtn = null;
+  var orderCache = null;
+  var engineReady = false;
+  function invalidateOrder() { orderCache = null; }
+  function orderedProfiles() {
+    if (orderCache) { return orderCache; }
+    var engine = window.LessonEngine || null;
+    if (engine) {
+      if (!engineReady) { engine.init(cards); engineReady = true; }
+      var allowFeatured = !state.q && state.subject === 'all' && state.category === 'all' && state.sort === 'recommended';
+      var res = engine.orderCards(cards, state.sort, { allowFeatured: allowFeatured });
+      orderCache = { els: res.profiles.map(function (p) { return p.el; }), featured: res.featured || {} };
     } else {
-      list.sort(function (a, b) {
-        return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
-      });
+      var list = cards.slice();
+      if (state.sort === 'az') { list.sort(function (a, b) { return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title')); }); }
+      else if (state.sort === 'za') { list.sort(function (a, b) { return b.getAttribute('data-title').localeCompare(a.getAttribute('data-title')); }); }
+      else if (state.sort === 'shortest') { list.sort(function (a, b) { return Number(a.getAttribute('data-minutes')) - Number(b.getAttribute('data-minutes')); }); }
+      else if (state.sort === 'longest') { list.sort(function (a, b) { return Number(b.getAttribute('data-minutes')) - Number(a.getAttribute('data-minutes')); }); }
+      else { list.sort(function (a, b) { return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order')); }); }
+      orderCache = { els: list, featured: {} };
     }
-    for (var i = 0; i < list.length; i++) grid.appendChild(list[i]);
+    return orderCache;
   }
-
-  /* Default shelf: 20 shuffled picks from the recommended top 100. */
-  var shuffleSeed = null;
-  var shuffleBtn = null;
-  function rand32(a) {
-    return function () {
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function pickTwenty(pool) {
-    if (shuffleSeed === null) shuffleSeed = (Math.random() * 1e9) | 0;
-    var rnd = rand32(shuffleSeed);
-    var idx = pool.map(function (_, i) { return i; });
-    for (var i = idx.length - 1; i > 0; i--) {
-      var j = (rnd() * (i + 1)) | 0;
-      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+  function paintFeatured(featured) {
+    var old = grid.querySelectorAll('.lesson-featured-badge');
+    for (var i = 0; i < old.length; i++) { if (old[i].parentElement) { old[i].parentElement.removeChild(old[i]); } }
+    var engine = window.LessonEngine || null;
+    if (!engine || !engine.profileFor) { return; }
+    for (var slug in featured) {
+      if (!Object.prototype.hasOwnProperty.call(featured, slug)) { continue; }
+      var prof = engine.profileFor(slug);
+      var card = prof && prof.el ? prof.el : null;
+      if (!card || card.hidden) { continue; }
+      var host = card.querySelector('a') || card;
+      var badge = document.createElement('span');
+      badge.className = 'lesson-featured-badge';
+      badge.textContent = '★ Featured discovery';
+      badge.style.cssText = 'display:inline-flex;align-items:center;margin-top:.5rem;padding:.2rem .55rem;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-size:11px;font-weight:700';
+      host.appendChild(badge);
     }
-    return idx.slice(0, 20).map(function (i) { return pool[i]; });
   }
-  function ensureShuffleBtn() {
-    if (shuffleBtn || !countEl || !countEl.parentElement) return;
-    shuffleBtn = document.createElement('button');
-    shuffleBtn.type = 'button';
-    shuffleBtn.id = 'shuffle-picks';
-    shuffleBtn.className = 'active-filter';
-    shuffleBtn.style.cursor = 'pointer';
-    shuffleBtn.innerHTML = '<span>⟳ Shuffle picks</span>';
-    shuffleBtn.addEventListener('click', function () {
-      shuffleSeed = (Math.random() * 1e9) | 0;
+  function ensureShowMoreBtn() {
+    if (showMoreBtn || !grid.parentElement) { return; }
+    showMoreBtn = document.createElement('button');
+    showMoreBtn.type = 'button';
+    showMoreBtn.id = 'show-more-lessons';
+    showMoreBtn.className = 'btn btn-primary';
+    showMoreBtn.style.cssText = 'margin:1rem auto 0;display:block';
+    showMoreBtn.textContent = 'Show more lessons';
+    showMoreBtn.addEventListener('click', function () {
+      state.visibleCount += 100;
       render();
     });
-    countEl.parentElement.appendChild(shuffleBtn);
+    grid.parentElement.appendChild(showMoreBtn);
   }
 
   function render() {
-    var isDefault = !state.q && state.subject === 'all' && state.category === 'all' && state.sort === 'recommended';
-    ensureShuffleBtn();
-    if (shuffleBtn) shuffleBtn.style.display = isDefault ? 'inline-flex' : 'none';
-    var visible = [];
-    if (isDefault) {
-      var ranked = cards.slice().sort(function (a, b) {
-        return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
-      });
-      var pool = ranked.slice(0, 100);
-      visible = pickTwenty(pool.length ? pool : ranked);
-      for (var i = 0; i < cards.length; i++) cards[i].hidden = visible.indexOf(cards[i]) === -1;
-      for (var k = 0; k < visible.length; k++) grid.appendChild(visible[k]);
-      if (countEl) {
-        countEl.innerHTML = 'Showing <b>' + visible.length + '</b> shuffled picks from the <b>top 100</b> recommended lessons';
-      }
-    } else {
-      for (var c = 0; c < cards.length; c++) {
-        var show = cardMatches(cards[c]);
-        cards[c].hidden = !show;
-        if (show) visible.push(cards[c]);
-      }
-      sortCards(visible);
-      if (countEl) {
-        countEl.innerHTML = 'Showing <b>' + visible.length + '</b> of ' + cards.length + ' lessons';
-      }
+    ensureShowMoreBtn();
+    var ord = orderedProfiles();
+    var matched = [];
+    var i, card;
+    for (i = 0; i < ord.els.length; i++) { if (cardMatches(ord.els[i])) { matched.push(ord.els[i]); } }
+    var visible = state.explicitAll ? matched : matched.slice(0, state.visibleCount);
+    for (i = 0; i < ord.els.length; i++) {
+      card = ord.els[i];
+      card.hidden = visible.indexOf(card) === -1;
+      grid.appendChild(card);
+    }
+    paintFeatured(state.sort === 'recommended' ? ord.featured : {});
+    if (countEl) {
+      countEl.innerHTML = 'Showing <b>' + visible.length + '</b> of <b>' + matched.length + '</b> lessons' +
+        ((state.sort === 'recommended' && window.LessonEngine) ? ' · recommended for you' : '');
+    }
+    if (showMoreBtn) {
+      showMoreBtn.style.display = (!state.explicitAll && visible.length < matched.length) ? 'block' : 'none';
     }
     if (empty) empty.style.display = visible.length ? 'none' : 'block';
 
@@ -240,12 +239,17 @@
   if (search) {
     search.addEventListener('input', debounce(function () {
       state.q = normalize(search.value);
+      state.visibleCount = 20;
+      invalidateOrder();
       render();
     }, 90));
     search.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         search.value = '';
         state.q = '';
+        state.visibleCount = 20;
+        state.explicitAll = false;
+        invalidateOrder();
         render();
         search.blur();
       }
@@ -254,6 +258,9 @@
   if (clearSearch) {
     clearSearch.addEventListener('click', function () {
       state.q = '';
+      state.visibleCount = 20;
+      state.explicitAll = false;
+      invalidateOrder();
       if (search) { search.value = ''; search.focus(); }
       render();
     });
@@ -265,6 +272,9 @@
         var sample = grid.querySelector('.lesson-card[data-category="' + state.category + '"]');
         if (sample && sample.getAttribute('data-subject') !== state.subject) state.category = 'all';
       }
+      state.explicitAll = (state.subject === 'all' && state.category === 'all');
+      state.visibleCount = 20;
+      invalidateOrder();
       render();
     });
   }
@@ -272,12 +282,17 @@
     category.addEventListener('change', function () {
       state.category = category.value;
       if (state.category !== 'all') state.subject = 'all';
+      state.explicitAll = (state.subject === 'all' && state.category === 'all');
+      state.visibleCount = 20;
+      invalidateOrder();
       render();
     });
   }
   if (sort) {
     sort.addEventListener('change', function () {
       state.sort = sort.value;
+      state.visibleCount = 20;
+      invalidateOrder();
       render();
     });
   }
@@ -287,6 +302,9 @@
       state.q = '';
       state.subject = 'all';
       state.category = 'all';
+      state.explicitAll = false;
+      state.visibleCount = 20;
+      invalidateOrder();
       render();
     });
   }
@@ -296,10 +314,24 @@
       state.subject = 'all';
       state.category = 'all';
       state.sort = 'recommended';
+      state.explicitAll = false;
+      state.visibleCount = 20;
+      invalidateOrder();
       if (sort) sort.value = 'recommended';
       render();
     });
   }
 
   render();
+
+  /* The library script can execute mid-parse, before every card exists.
+     Re-capture the full catalogue and re-render once parsing completes. */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      cards = Array.prototype.slice.call(document.querySelectorAll('.lesson-card'));
+      engineReady = false;
+      invalidateOrder();
+      render();
+    });
+  }
 })();
