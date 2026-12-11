@@ -113,7 +113,7 @@
       '<datalist id="ah-dl-new"></datalist>' +
       '<button id="ah-new-model-add" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] rounded-lg">+ Add</button>' +
       '<button id="ah-new-model-list" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] rounded-lg">List from key</button></div>' +
-      '<div class="text-[10px] text-slate-700 dark:text-slate-200 max-h-32 overflow-y-auto space-y-1" id="ah-new-live"></div>' +
+      '<div class="text-[10px] text-slate-700 dark:text-slate-200 space-y-1" id="ah-new-live"></div>' +
       '<button id="ah-add-key" class="w-full py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] uppercase tracking-wider rounded-lg transition">Add key</button></div>';
     el.insertAdjacentHTML('beforeend', h);
   }
@@ -284,7 +284,7 @@
         newLive.ids = ids;
         refreshNewDl();
         live.innerHTML = '<p class="font-bold mb-1">' + ids.length + ' models on this key — tick to add, then Add selected:</p>' +
-          '<div class="max-h-28 overflow-y-auto space-y-0.5 border border-slate-200 dark:border-slate-800 rounded-lg p-2">' +
+          '<div class="space-y-0.5 border border-slate-200 dark:border-slate-800 rounded-lg p-2">' +
           ids.map(id => '<label class="flex items-center gap-2 font-mono cursor-pointer"><input type="checkbox" data-live-model value="' + esc(id) + '"' +
             (pendingModels.includes(id) ? ' checked disabled' : '') + '> ' + esc(id) + '</label>').join('') + '</div>' +
           '<button id="ah-new-live-add" class="mt-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] rounded-lg">Add selected</button>';
@@ -386,7 +386,7 @@
           const ids = await H.listModelsLive(rec.provider, rec.key, rec.endpoint);
           const fresh = ids.filter(x => !(rec.models || []).includes(x));
           live.innerHTML = '<p class="font-bold mb-1">' + ids.length + ' on key (' + fresh.length + ' new):</p>' +
-            '<div class="max-h-24 overflow-y-auto space-y-0.5 border border-slate-200 dark:border-slate-800 rounded-lg p-2">' +
+            '<div class="space-y-0.5 border border-slate-200 dark:border-slate-800 rounded-lg p-2">' +
             ids.slice(0, 60).map(x => '<label class="flex items-center gap-2 font-mono cursor-pointer"><input type="checkbox" data-live-pick value="' + esc(x) + '"' +
               ((rec.models || []).includes(x) ? ' checked disabled' : '') + '> ' + esc(x) + '</label>').join('') + '</div>' +
             '<button data-live-addbtn="' + id + '" class="mt-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] rounded-lg">Add selected</button>';
