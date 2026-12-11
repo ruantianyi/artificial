@@ -256,7 +256,7 @@ window.QUIZ_EXTRA.push(
 {"section":6,"d":3,"t":"mc","q":"Two-force members carry:","o":["Bending moments mainly","Pure tension or compression (forces at ends only, collinear)","Torques mainly","Shear only"],"a":1},
 {"section":6,"d":4,"t":"mc","q":"Method of joints works by:","o":["Cutting whole truss at once","Ignoring joint forces","Marching node by node with joint equilibrium","Torque about one joint only"],"a":2},
 {"section":6,"d":4,"t":"mc","q":"Method of sections works by:","o":["Isolating every joint","Removing supports","Using joints only","Cutting through a few members to expose interior forces directly"],"a":3},
-{"section":6,"d":5,"t":"mc","q":"Zero-force members are recognised at:","o":["Lonely unloaded joints with only two non-collinear members etc. (lesson: lonely unloaded joints)","Loaded crown joints","Support reactions","Midairs"],"a":0},
+{"section":6,"d":5,"t":"mc","q":"Zero-force members are recognised at:","o":["Lonely unloaded joints (the lesson inspection case)","Loaded crown joints","Support reactions","Midairs"],"a":0},
 {"section":6,"d":3,"t":"mc","q":"Stability of frames demands triangulation because:","o":["Rectangles are stronger","Rectangles fold under load while triangles hold shape","Triangles fold","Pins cannot form triangles"],"a":1},
 {"section":6,"d":2,"t":"mc","q":"Scaffolds, cranes and transmission towers hide triangles because:","o":["Triangles are decorative","Steel must be triangular","Each panel must resist folding/racking","Pins need three sides exactly"],"a":2},
 {"section":6,"d":5,"t":"mc","q":"A mechanism with an unconstrained hinge:","o":["Is always stable","Gains strength","Needs no bracing","Collapses regardless of member strength (count constraints)"],"a":3},
