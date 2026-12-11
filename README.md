@@ -1,11 +1,14 @@
-# Omnibot — Anthocyan AI (currently v8.6)
+# Omnibot — Anthocyan AI (currently v8.7)
 
 Static, offline-first learning site + workspace. No build step: open `about.html`
-(homepage) or `8.6.html` (workspace, current version) directly. All logic is vanilla JS in-repo.
+(homepage) or `8.7.html` (workspace, current version) directly. All logic is vanilla JS in-repo.
 
-## Current version: 8.6 (December 2026)
+## Current version: 8.7 (December 2026)
 
-Significant progress over 8.5, verified before bump:
+Significant progress over 8.6, verified before bump:
+
+- **Agentic coding workspace**: the Code Lab (Sandbox tab) gains an autonomous agent routed through Settings (the “Agentic coding” feature — any cloud key or downloaded offline model, per-task on/off and model choice like every AI feature). Describe a task; the agent plans, edits the editor, runs the code, reads the output and iterates up to 5 rounds. Every edit lands in the editor first. Available in the 8.7 workspace file.
+- **Document-scroll layout**: the workspace page scrolls as one document again; the © footer bar is visible only at the very bottom. At most two scroll layers anywhere (page + one pane); parallel panes kept.
 
 - **190 new lessons (638 total)** across the thinnest subject areas, registered
   in the library catalogue with honest minutes, chapters, sim and question
@@ -74,7 +77,8 @@ Significant progress over 8.5, verified before bump:
 
 ## Version history
 
-- **v8.6** (Dec 2026): this release — 638 lessons, 300/20 pools everywhere,
+- **v8.7** (Dec 2026): agentic coding workspace in the Code Lab; document-scroll layout (footer only at page bottom, max two scroll layers). Workspace file: `8.7.html`.
+- **v8.6** (Dec 2026): 638 lessons, final-test pools deepened library-wide toward 300 sectional + 20 open-response per lesson,
   full lesson audit with central sim/quiz repairs. Workspace file: `8.6.html`.
 - **v8.5** (Dec 2026): Gemini-style chat, Lessons first, collapsible chrome,
   homepage AI Website Modifier. Workspace file: `8.5.html`.
@@ -135,8 +139,8 @@ Significant progress over 8.5, verified before bump:
 |---|---|
 | Math NL + formula library | `offline_nlmath.js` (`NLMATH_FORMULAS`, `rankedSolve`, `chainSolve`) |
 | Intent engine (592) | `offline_intents.js`, `offline_intents_a/b/c/d.js` |
-| App shell / homepage | `8.6.html` (current workspace), `about.html`, `lessons.html`, `manual.html`, `builder.html` |
+| App shell / homepage | `8.7.html` (current workspace), `about.html`, `lessons.html`, `manual.html`, `builder.html` |
 | Lessons + pools | `lessons/*.html`, `quiz_pools/`, `quiz_engine.js`, `lesson_builder/catalog.json` |
 | AI Hub + settings | `ai_hub.js`, `ai_settings.js`, `ai_help.js` |
-| Writing engines | `compose_data.js`, `humanizer.js`, rephraser (in `8.6.html`) |
+| Writing engines | `compose_data.js`, `humanizer.js`, rephraser (in `8.7.html`) |
 | Verification | e2e suite + routing probes (scratch copies under `$env:TEMP`) |

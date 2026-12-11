@@ -18,6 +18,7 @@
     { id: 'compose', name: 'Compose assist', desc: 'Outlines and spin-ups for the Compose engine.' },
     { id: 'solver', name: 'Solver explain', desc: 'Step-by-step explanations of solved problems.' },
     { id: 'code', name: 'Code lab', desc: 'Explain, debug and improve code.' },
+    { id: 'agent', name: 'Agentic coding', desc: 'Multi-step tasks in the Code Lab: plan, edit, run, iterate (v8.7 workspace).' },
     { id: 'sandbox', name: 'Sandbox assist', desc: 'Dataset insights and model advice.' },
     { id: 'search', name: 'Lesson search', desc: 'AI mode + overview on the library page.' },
     { id: 'helper', name: 'Lesson helper', desc: 'Ask-about-this-lesson side panel.' },

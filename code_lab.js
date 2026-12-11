@@ -160,6 +160,7 @@ var refs = {
   editor: null, output: null, preview: null, previewWrap: null,
   templates: null, snippets: null, snippetName: null,
   aiWrap: null, aiOut: null, aiPanel: null, aiApply: null,
+  agentWrap: null, agentTask: null, agentRounds: null, agentRun: null, agentStop: null, agentLog: null,
   tabBtns: {}
 };
 
@@ -265,6 +266,21 @@ function refreshSnippetSelect(keepName) {
 
 /* ---------- card construction ---------- */
 
+var IS87 = /8\.7\.html($|[?#])/.test(window.location.href) || (document.documentElement && document.documentElement.getAttribute('data-app-version') === '8.7');
+var AGENT_HTML =
+  '<div id="codelab-agent" class="mt-3 border border-indigo-200 dark:border-indigo-900 rounded-xl p-3 bg-indigo-50/50 dark:bg-indigo-950/30" style="display:none">' +
+  '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-robot text-indigo-600 dark:text-indigo-400"></i> Agentic coding <span class="font-normal text-slate-500 dark:text-slate-400">(v8.7 — uses the model routed for “Agentic coding” in Settings)</span></div>' +
+  '<p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Describe a coding task. The agent plans, edits the editor, runs the code, reads the output, and iterates up to the round limit. Every edit lands in the editor first, where you can read it before running again.</p>' +
+  '<textarea id="codelab-agent-task" rows="2" placeholder="e.g. Write a function that returns the first n prime numbers and prints them" class="mt-2 w-full text-xs bg-white/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1.5 text-slate-800 dark:text-slate-100" aria-label="Agent task"></textarea>' +
+  '<div class="flex flex-wrap items-center gap-2 mt-2">' +
+  '<label class="text-[11px] text-slate-600 dark:text-slate-300">Rounds <select id="codelab-agent-rounds" class="ml-1 text-xs bg-white/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-lg px-1.5 py-1 text-slate-800 dark:text-slate-100"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>' +
+  '<button type="button" id="codelab-agent-run" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition">Run agent</button>' +
+  '<button type="button" id="codelab-agent-stop" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:opacity-80 transition" disabled>Stop</button>' +
+  '</div>' +
+  '<pre id="codelab-agent-log" aria-live="polite" class="font-mono text-[11px] whitespace-pre-wrap max-h-56 overflow-y-auto bg-white/80 dark:bg-slate-950/80 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-xl p-3 mt-2"></pre>' +
+  '</div>';
+var AGENT_HTML_INJECT = IS87 ? AGENT_HTML : '';
+
 var CARD_HTML =
   '<div class="bg-white/30 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/30 ' +
   'border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-5">' +
@@ -328,6 +344,7 @@ var CARD_HTML =
   'font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition">' +
   'Apply to editor</button>' +
   '</div>' +
+  AGENT_HTML_INJECT +
   '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-3 mb-1">Output</div>' +
   '<pre id="codelab-output" aria-live="polite" class="font-mono text-xs whitespace-pre-wrap ' +
   'min-h-[96px] max-h-64 overflow-y-auto bg-white/80 dark:bg-slate-950/80 ' +
@@ -543,6 +560,9 @@ function updateAI() {
     refs.aiPanel.style.display = 'none';
     if (refs.aiApply) { refs.aiApply.style.display = 'none'; }
   }
+  if (refs.agentWrap) {
+    refs.agentWrap.style.display = (IS87 && agentAvailable()) ? '' : 'none';
+  }
 }
 
 /* Retry window.AIHub for 5s after mount, then settle without AI buttons. */
@@ -664,6 +684,160 @@ function applyAiFence() {
   printLine('AI code applied to the editor (' + LANG_LABEL[state.lang] + '). Press Run.');
 }
 
+/* ---------- agentic coding (v8.7; routed via the 'agent' AI feature) ---------- */
+
+var agentState = { running: false, stop: false };
+
+function agentAvailable() {
+  try {
+    if (!window.AIHub || typeof window.AIHub.resolve !== 'function') { return false; }
+    var r = window.AIHub.resolve('agent');
+    return r !== null && typeof r !== 'undefined';
+  } catch (e) { return false; }
+}
+
+function agentLog(text) {
+  if (!refs.agentLog) { return; }
+  refs.agentLog.textContent += String(text) + '\n';
+  refs.agentLog.scrollTop = refs.agentLog.scrollHeight;
+}
+
+function setAgentButtons(busy) {
+  if (refs.agentRun) { refs.agentRun.disabled = !!busy; refs.agentRun.classList.toggle('opacity-50', !!busy); }
+  if (refs.agentStop) { refs.agentStop.disabled = !busy; }
+}
+
+function stopAgentTask() {
+  if (agentState.running) {
+    agentState.stop = true;
+    agentLog('Stop requested — the current step finishes, then the agent halts.');
+  }
+}
+
+function captureRunJS(code) {
+  var lines = [];
+  var fake = {};
+  ['log', 'info', 'warn', 'error', 'debug'].forEach(function (level) {
+    fake[level] = function () {
+      var parts = [];
+      for (var i = 0; i < arguments.length; i++) { parts.push(fmtVal(arguments[i])); }
+      lines.push((level === 'log' ? '' : '[' + level + '] ') + parts.join(' '));
+    };
+  });
+  try {
+    var ret = new Function('console', code)(fake);
+    if (typeof ret !== 'undefined') { lines.push('[return] ' + fmtVal(ret)); }
+  } catch (e) {
+    lines.push('ERROR: ' + ((e && e.name ? e.name + ': ' : '') +
+      (e && typeof e.message !== 'undefined' ? e.message : String(e))) + lineInfo(e));
+  }
+  return lines.join('\n');
+}
+
+function captureRunPY(code) {
+  return new Promise(function (resolve) {
+    if (state.py.status !== 'ready' || !state.py.pyodide) {
+      resolve('(Python runtime not ready yet — press Run once to load it, then run the agent again)');
+      return;
+    }
+    var py = state.py.pyodide;
+    var out = [];
+    var err = [];
+    try {
+      py.setStdout({ batched: function (t) { out.push(String(t)); } });
+      py.setStderr({ batched: function (t) { err.push(String(t)); } });
+    } catch (e) { /* keep going; hooks are best-effort */ }
+    py.runPythonAsync(code).then(function (result) {
+      var txt = out.join('');
+      if (err.length) { txt += '[stderr]\n' + err.join(''); }
+      if (typeof result !== 'undefined') { txt += '\n[return] ' + fmtVal(result); }
+      resolve(txt || '(no output)');
+    }, function (e) {
+      resolve('ERROR: ' + (e && e.message ? e.message : String(e)));
+    });
+  });
+}
+
+function captureRun(code) {
+  if (state.lang === 'js') { return Promise.resolve(captureRunJS(code)); }
+  if (state.lang === 'py') { return captureRunPY(code); }
+  if (refs.preview) { refs.preview.srcdoc = code; }
+  return Promise.resolve('(web page rendered into the preview above)');
+}
+
+function runAgentTask() {
+  if (agentState.running || !refs.editor) { return; }
+  var task = refs.agentTask ? refs.agentTask.value.trim() : '';
+  if (!task) { agentLog('Describe a coding task first.'); return; }
+  var hub = window.AIHub;
+  if (!hub || typeof hub.complete !== 'function' || !agentAvailable()) {
+    agentLog('No model is routed for Agentic coding yet. Open Settings (gear icon) and choose a key or local model for “Agentic coding”, then try again.');
+    return;
+  }
+  var rounds = refs.agentRounds ? (parseInt(refs.agentRounds.value, 10) || 3) : 3;
+  if (rounds < 1) { rounds = 1; }
+  if (rounds > 5) { rounds = 5; }
+  agentState.running = true;
+  agentState.stop = false;
+  setAgentButtons(true);
+  var langLabel = LANG_LABEL[state.lang];
+  var lastOutput = '';
+  var round = 0;
+  agentLog('— Agent started (' + langLabel + ', up to ' + rounds + ' rounds): ' + task);
+  function finish(msg) {
+    agentState.running = false;
+    setAgentButtons(false);
+    agentLog('— ' + msg);
+  }
+  function step() {
+    if (agentState.stop) { finish('Stopped by you. The editor keeps the last applied code.'); return; }
+    round += 1;
+    var code = refs.editor.value;
+    var user = 'Task: ' + task + '\nRound ' + round + ' of ' + rounds + '.\nLanguage: ' + langLabel +
+      '\nCurrent code:\n```\n' + code + '\n```';
+    if (lastOutput) { user += '\n\nOutput from running the previous version:\n' + lastOutput.slice(0, 3000); }
+    agentLog('Round ' + round + ': asking the model…');
+    hub.complete('agent', {
+      system: 'You are an autonomous coding agent inside the Anthocyan Code Lab, a beginner-friendly in-browser editor. ' +
+        'Reply in exactly this shape: (1) one or two short sentences stating your plan for this round; ' +
+        '(2) the COMPLETE updated program in a single fenced code block (the full file, not a diff); ' +
+        '(3) if and only if the task is now fully satisfied, end with a line containing only DONE. ' +
+        'Your code is executed after every round and its output is shown to you next round, so make it run cleanly and print useful console output. ' +
+        'Write correct, self-contained code for the stated language. No prose before the plan.',
+      user: user,
+      maxTokens: 2000,
+      language: langLabel,
+      goal: 'agent'
+    }).then(function (text) {
+      text = String(text || '');
+      var plan = text.split('```')[0].replace(/\s+/g, ' ').trim();
+      var fence = parseFence(text);
+      if (plan) { agentLog('Plan: ' + (plan.length > 320 ? plan.slice(0, 320) + '…' : plan)); }
+      if (!fence) { agentLog('The model returned no code block — stopping.'); finish('No code returned; editor unchanged this round.'); return; }
+      refs.editor.value = fence;
+      state.buf[state.lang] = fence;
+      agentLog('Applied updated code (' + fence.length + ' chars). Running it…');
+      printLine('[agent] round ' + round + ': applied model code, running…');
+      captureRun(fence).then(function (out) {
+        lastOutput = String(out || '');
+        agentLog(lastOutput ? ('Output:\n' + lastOutput.slice(0, 1800)) : 'Output: (nothing)');
+        if (/^\s*DONE\s*$/m.test(text)) { finish('Model reports the task is DONE. Press Run to try it yourself.'); return; }
+        if (round >= rounds) { finish('Round limit reached. Review the editor, run it, or start again with more rounds.'); return; }
+        step();
+      }, function (err) {
+        lastOutput = 'run error: ' + (err && err.message ? err.message : String(err));
+        agentLog(lastOutput);
+        if (round >= rounds) { finish('Round limit reached after a run error.'); return; }
+        step();
+      });
+    }, function (err) {
+      agentLog('Model request failed: ' + (err && err.message ? err.message : String(err)));
+      finish('Model request failed — check the model routed for Agentic coding in Settings.');
+    });
+  }
+  step();
+}
+
 /* ---------- snippet actions ---------- */
 
 function saveSnippet() {
@@ -742,6 +916,12 @@ function mount() {
   refs.aiOut = document.getElementById('codelab-ai-out');
   refs.aiPanel = document.getElementById('codelab-ai-panel');
   refs.aiApply = document.getElementById('codelab-ai-apply');
+  refs.agentWrap = document.getElementById('codelab-agent');
+  refs.agentTask = document.getElementById('codelab-agent-task');
+  refs.agentRounds = document.getElementById('codelab-agent-rounds');
+  refs.agentRun = document.getElementById('codelab-agent-run');
+  refs.agentStop = document.getElementById('codelab-agent-stop');
+  refs.agentLog = document.getElementById('codelab-agent-log');
   refs.tabBtns = {
     js: document.getElementById('codelab-tab-js'),
     py: document.getElementById('codelab-tab-py'),
@@ -765,6 +945,8 @@ function mount() {
   wire('codelab-ai-debug', 'click', function () { aiAsk('debug'); });
   wire('codelab-ai-improve', 'click', function () { aiAsk('improve'); });
   wire('codelab-ai-apply', 'click', applyAiFence);
+  wire('codelab-agent-run', 'click', runAgentTask);
+  wire('codelab-agent-stop', 'click', stopAgentTask);
   if (refs.editor) {
     refs.editor.addEventListener('input', function () { state.buf[state.lang] = refs.editor.value; });
   }
