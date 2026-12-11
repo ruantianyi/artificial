@@ -7,7 +7,7 @@ const TELLS = ['delve', 'tapestry', 'leverage', 'synergy', 'crucial', 'landscape
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + String(e.message).slice(0, 200)));
-  await page.goto('file:///C:/Users/ruant/OneDrive/Documents/Omnibot/8.1.html', { waitUntil: 'load', timeout: 60000 });
+  await page.goto('file:///C:/Users/ruant/OneDrive/Documents/Omnibot/8.3.html', { waitUntil: 'load', timeout: 60000 });
   await page.waitForTimeout(2500);
   await page.click('#tab-btn-humanizer');
   await page.waitForTimeout(400);

@@ -1,10 +1,41 @@
-const CACHE_NAME = 'anthocyan-v8.1-cache-v1';
+const CACHE_NAME = 'anthocyan-v8.3-cache-v1';
 
 const urlsToCache = [
+  './8.3.html',
+  './8.2.html',
   './8.1.html',
   './about.html',
   './lessons.html',
-  './manifest.json'
+  './builder.html',
+  './manual.html',
+  './manifest.json',
+  './compose_data.js',
+  './humanizer_data.js',
+  './humanizer.js',
+  './offline_data.js',
+  './offline_words.js',
+  './offline_calc.js',
+  './offline_make.js',
+  './offline_rules1.js',
+  './offline_rules2.js',
+  './offline_brain.js',
+  './offline_nlmath.js',
+  './offline_intents.js',
+  './offline_intents_a.js',
+  './offline_intents_b.js',
+  './offline_intents_c.js',
+  './offline_intents_d.js',
+  './ai_hub.js',
+  './model_catalog.js',
+  './ai_settings.js',
+  './ai_help.js',
+  './ai_lesson.js',
+  './ai_search.js',
+  './code_lab.js',
+  './sandbox_plus.js',
+  './media_pipeline.js',
+  './ui_custom.js',
+  './ui_patch_loader.js'
 ];
 
 self.addEventListener('install', event => {

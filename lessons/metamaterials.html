@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metamaterials · Anthocyan AI Lessons</title>
+<meta name="description" content="Engineer light itself: how subwavelength structures create effective media with negative index, perfect lenses, cloaks, and metasurfaces.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lesson_builder/core.css">
+<style>
+/* EMAP18 layout fix: core.css has no .lesson-layout rules; without these the sticky TOC renders as a full-width inline strip overlapping content while scrolling. Mirrors core .page-shell/.toc-card. */
+.lesson-layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:44px;align-items:start;max-width:var(--maxw,1240px);margin:0 auto;padding:40px 24px 80px}
+.lesson-body{min-width:0}
+aside.toc{position:sticky;top:92px;min-width:0;border:1px solid var(--line);border-radius:var(--radius,18px);background:var(--surface);padding:18px;box-shadow:var(--shadow-sm)}
+aside.toc>b{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+#toc-nav{display:flex;flex-direction:column;gap:1px}
+#toc-nav a{display:block;padding:7px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600}
+#toc-nav a:hover{color:var(--ink);background:var(--surface-3)}
+@media (max-width:1080px){.lesson-layout{grid-template-columns:1fr}aside.toc{position:static}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.2</span><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main"><div class="reading-progress"><span id="rp"></span></div>
+<section class="hero lesson-hero"><div class="hero-inner">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../about.html">Home</a><span class="sep">/</span><a href="../lessons.html">Lessons</a><span class="sep">/</span><span class="current">Metamaterials</span></nav>
+<div class="hero-badges"><span class="badge subject">Physics</span><span class="badge category">Electromagnetism</span><span class="badge interactive">3 simulations</span></div>
+<h1 class="hero-title">Metamaterials</h1>
+<p class="hero-sub">Natural materials give you a fixed palette of electric and magnetic responses, but metamaterials let you engineer new ones by structuring matter below the wavelength. You will predict negative refraction with Snell law, model split-ring resonators as LC circuits, and see how perfect lenses, cloaks, and metasurfaces turn Maxwell equations into design tools.</p>
+<div class="library-stats"><span class="library-stat"><b>~53 min</b> estimated</span><span class="library-stat"><b>6 chapters</b></span><span class="library-stat"><b>3 simulations</b></span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#simulator">Try the simulator</a><a class="btn btn-ghost" href="#quiz">Skip to the test</a></div>
+</div></section>
+
+<section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>Negative refraction bench</h3><p>Slide the index negative and watch the refracted ray swing to the wrong side of the normal.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Slab index n2 <input type="range" id="sim-a" min="-2" max="2" value="-1" step="0.05"><b id="sim-a-v">-1</b></label>
+<label>Incidence angle (deg) <input type="range" id="sim-b" min="0" max="80" value="30" step="1"><b id="sim-b-v">30</b></label>
+</div>
+<div class="sim-metrics"><span>Refraction angle <b id="sim-m1">–</b></span><span>Reflectivity estimate <b id="sim-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
+</section>
+
+<div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1 · Effective media</a><a href="#chapter-2">2 · Negative index</a><a href="#chapter-3">3 · Epsilon and mu below zero</a><a href="#chapter-4">4 · Perfect lens</a><a href="#chapter-5">5 · Transformation optics</a><a href="#chapter-6">6 · Metasurfaces</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
+<div class="lesson-body">
+
+<section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>Effective media and subwavelength structuring</h2></div></div>
+<div class="prose"><p>A <strong>metamaterial</strong> is an artificial composite whose electromagnetic response comes mostly from the geometry of its building blocks rather than from the chemistry of its ingredients. Each building block, called a <strong>unit cell</strong>, is repeated in a lattice with period $a$ that is much smaller than the operating wavelength $\lambda$, typically $a &lt; \lambda/10$. Because the wave cannot resolve individual cells, it propagates as if the lattice were a smooth, homogeneous material.</p><p>Replacing the microscopic lattice by averaged fields and averaged current responses is called <strong>homogenization</strong>, and its output is a pair of <strong>effective parameters</strong> $\epsilon_\mathrm{eff}$ and $\mu_\mathrm{eff}$. The test for validity is the ratio $a/\lambda$: at $a/\lambda \approx 0.05$ the averaging is excellent, while at $a/\lambda \approx 0.5$ Bragg scattering and band structure take over. Between those limits the effective parameters acquire frequency dependence and sometimes spatial dependence, which is why metamaterials are strongly dispersive by design.</p><p>This viewpoint is powerful because it turns geometry into a material-design knob: rods raise the electric response, loops raise the magnetic response, and resonances flip the signs of both. Nature gives no magnetism at optical frequencies and no negative permittivity except in metals, yet a structured lattice can be engineered to show either. The rest of this lesson cashes out that promise, starting with what happens when the effective index itself goes negative.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Homogenization limit</div><div class="formula-tex">$$\frac{a}{\lambda} \ll 1 \quad \Rightarrow \quad \epsilon_\mathrm{eff},\ \mu_\mathrm{eff}$$</div><div class="formula-note">$a$ = lattice period, $\lambda$ = free-space wavelength, $\epsilon_\mathrm{eff}$ and $\mu_\mathrm{eff}$ = homogenized permittivity and permeability.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Subwavelength lattice of resonators averaged into an effective medium" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="34" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">From lattice to effective medium</text><g stroke="#0d9488" stroke-width="3" fill="none"><rect x="90" y="120" width="52" height="52" rx="6"/><rect x="160" y="120" width="52" height="52" rx="6"/><rect x="230" y="120" width="52" height="52" rx="6"/><rect x="90" y="190" width="52" height="52" rx="6"/><rect x="160" y="190" width="52" height="52" rx="6"/><rect x="230" y="190" width="52" height="52" rx="6"/><rect x="90" y="260" width="52" height="52" rx="6"/><rect x="160" y="260" width="52" height="52" rx="6"/><rect x="230" y="260" width="52" height="52" rx="6"/></g><g stroke="#4f46e5" stroke-width="2"><line x1="116" y1="96" x2="186" y2="96"/><line x1="116" y1="90" x2="116" y2="102"/><line x1="186" y1="90" x2="186" y2="102"/></g><text x="151" y="84" font-family="Inter,sans-serif" font-size="16" fill="#4f46e5" text-anchor="middle">period a</text><path d="M40 360 Q140 320 240 360 T440 360 T640 360" stroke="#be123c" stroke-width="3" fill="none"/><text x="640" y="345" font-family="Inter,sans-serif" font-size="16" fill="#be123c">wavelength λ ≫ a</text><line x1="330" y1="216" x2="440" y2="216" stroke="#0f172a" stroke-width="3" marker-end="url(#ah1)"/><defs><marker id="ah1" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#0f172a"/></marker></defs><text x="385" y="200" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">average</text><rect x="470" y="120" width="240" height="192" rx="10" fill="#eef2f8" stroke="#0f172a" stroke-width="3"/><text x="590" y="200" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">homogeneous</text><text x="590" y="230" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">slab</text><text x="590" y="262" font-family="Inter,sans-serif" font-size="18" fill="#0d9488" text-anchor="middle">ε_eff , μ_eff</text><text x="186" y="350" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">microscopic lattice</text><text x="590" y="350" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">homogenized model</text></svg></div><figcaption><span class="fig-num">Figure 1.1</span> When the lattice period is far below the wavelength, the resonator array averages into a uniform slab described by effective parameters.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Is this lattice homogenizable?</h3></div><div class="example-problem">A metamaterial has cubic cells of period $a = 3\,\mathrm{mm}$ and operates at $f = 5\,\mathrm{GHz}$. Decide whether homogenization is justified.</div><ol class="example-steps"><li>Free-space wavelength: $\lambda = c/f = 3\times 10^8 / 5\times 10^9 = 0.06\,\mathrm{m} = 60\,\mathrm{mm}$.</li><li>Form the ratio: $a/\lambda = 3/60 = 0.05$, which is well below the usual $0.1$ rule of thumb.</li><li>Since $0.05 \ll 1$, the wave samples about $1/0.05 = 20$ cells per wavelength, so averaging is justified.</li></ol><div class="example-result">Yes: $a/\lambda = 0.05$, so the lattice behaves as an effective medium.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="10"><div class="check-q"><span class="check-num">1</span><span>A lattice has period 3 mm at 10 GHz (wavelength 30 mm). What is 100 times the ratio a/lambda?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;homogenization&quot;,&quot;homogenisation&quot;]"><div class="check-q"><span class="check-num">2</span><span>What is the averaging procedure that replaces a subwavelength lattice by effective epsilon and mu called?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>Negative index and reversed Snell law</h2></div></div>
+<div class="prose"><p>When both effective parameters turn negative at once, the refractive index $n = -\sqrt{\epsilon_r \mu_r}$ takes the negative root, and the material is called <strong>double-negative</strong> or left-handed. The minus sign is not a convention: continuity of the tangential wavevector across an interface forces the refracted ray to emerge on the same side of the normal as the incident ray. Phase fronts then travel toward the source while energy still flows away, which is the signature of a <strong>backward wave</strong>.</p><p>In 1968 <strong>Veselago</strong> worked out the electrodynamics of such media before any existed, predicting a reversed <strong>Snell law</strong> $n_1 \sin\theta_1 = n_2 \sin\theta_2$ with $n_2 &lt; 0$ bending light the wrong way. He further predicted a reversed Doppler shift (receding sources shift blue), reversed Cherenkov radiation emitted in a backward cone, and radiation pressure pulling mirrors toward the source. Each effect is odd, yet each follows from the same flipped sign in the phase velocity $\mathbf{v}_p$ while the group velocity $\mathbf{v}_g$ keeps pointing along the energy flow.</p><p>Causality survives because energy transport, governed by $\mathbf{v}_g$ and the Poynting vector, still moves forward at or below $c$. The negative index only reverses the phase advance, so wavefronts appear to swim upstream while every joule of energy moves downstream. Try this yourself in the simulator above: set $n_2 = -1$ and compare the refracted ray against its positive-index mirror image.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Snell law with negative index</div><div class="formula-tex">$$n_1 \sin\theta_1 = n_2 \sin\theta_2, \qquad n_2 = -\sqrt{\epsilon_r \mu_r}$$</div><div class="formula-note">$n_1, n_2$ = indices of incidence and refraction media; $\theta_1, \theta_2$ = angles from the normal; $\epsilon_r, \mu_r$ = relative effective parameters.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Positive versus negative refraction at an interface" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="34" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Positive vs negative refraction</text><rect x="60" y="70" width="680" height="150" fill="#eef2f8"/><rect x="60" y="220" width="680" height="160" fill="#e6f7f4"/><line x1="60" y1="220" x2="740" y2="220" stroke="#0f172a" stroke-width="3"/><text x="80" y="100" font-family="Inter,sans-serif" font-size="16" fill="#566579">air, n1 = +1</text><text x="80" y="250" font-family="Inter,sans-serif" font-size="16" fill="#566579">slab, n2 = −1</text><line x1="400" y1="70" x2="400" y2="380" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/><text x="414" y="96" font-family="Inter,sans-serif" font-size="15" fill="#94a3b8">normal</text><line x1="250" y1="90" x2="400" y2="220" stroke="#be123c" stroke-width="4"/><text x="196" y="120" font-family="Inter,sans-serif" font-size="16" fill="#be123c">incident</text><text x="330" y="150" font-family="Inter,sans-serif" font-size="16" fill="#0f172a">θ1</text><line x1="400" y1="220" x2="520" y2="330" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 7"/><text x="540" y="320" font-family="Inter,sans-serif" font-size="15" fill="#94a3b8">ordinary (+n)</text><line x1="400" y1="220" x2="280" y2="330" stroke="#0d9488" stroke-width="4"/><text x="150" y="336" font-family="Inter,sans-serif" font-size="16" fill="#0d9488" font-weight="bold">negative (−n)</text><text x="440" y="290" font-family="Inter,sans-serif" font-size="16" fill="#0f172a">θ2 &lt; 0</text><path d="M400 250 A30 30 0 0 0 376 262" stroke="#0f172a" stroke-width="2" fill="none"/><text x="400" y="412" font-family="Inter,sans-serif" font-size="15" fill="#566579">Same side of the normal: the hallmark of n &lt; 0</text></svg></div><figcaption><span class="fig-num">Figure 2.1</span> With a negative index the refracted ray stays on the incident side of the normal, mirroring the path ordinary refraction would take.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Refraction into a matched negative slab</h3></div><div class="example-problem">A ray in air ($n_1 = 1$) hits a slab with $n_2 = -1$ at $\theta_1 = 30^\circ$. Find the refraction angle $\theta_2$.</div><ol class="example-steps"><li>Snell law: $\sin\theta_2 = (n_1/n_2)\sin\theta_1 = (1/(-1))\sin 30^\circ = -0.5$.</li><li>Take the arcsine: $\theta_2 = \arcsin(-0.5) = -30^\circ$.</li><li>The negative sign means $30^\circ$ on the incident side of the normal, the mirror of the ordinary $+30^\circ$ ray.</li></ol><div class="example-result">$\theta_2 = -30^\circ$: equal magnitude, opposite side of the normal.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="30"><div class="check-q"><span class="check-num">1</span><span>Air to n2 = -1 slab, incidence 30 degrees. What is the magnitude of the refraction angle in degrees?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;veselago&quot;,&quot;victor veselago&quot;]"><div class="check-q"><span class="check-num">2</span><span>Who predicted the electrodynamics of negative-index media in 1968?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>Getting epsilon and mu below zero</h2></div></div>
+<div class="prose"><p>A negative permittivity is the easy half: a <strong>wire medium</strong>, a lattice of thin parallel conductors, responds to electric fields the way a diluted metal does. Below its effective <strong>plasma frequency</strong> $\omega_p$ the electrons cannot follow the field, the induced current lags by half a cycle, and the Drude form $\epsilon_\mathrm{eff} = 1 - \omega_p^2/\omega^2$ turns negative. Thinner wires and wider spacing push $\omega_p$ down into the microwave band, exactly where early experiments operated.</p><p>Negative permeability needs magnetism without magnetic atoms, and the trick is the <strong>split-ring resonator</strong>: a conducting loop with a gap that acts as a microscopic <strong>LC circuit</strong>. A changing magnetic flux through the loop drives a circulating current, the gap stores charge like a capacitor, and near the resonance $\omega_0 = 1/\sqrt{LC}$ the induced moment opposes and then overwhelms the applied field. Just above $\omega_0$ the real part of $\mu_\mathrm{eff}$ swings negative over a narrow band, which is why double-negative behavior is always frequency-selective.</p><p>Combine interlaced wires and split rings so the two negative bands overlap and the composite shows $n &lt; 0$: this is the recipe Smith and colleagues used in 2000 to build the first left-handed medium. The price is loss and narrow bandwidth, since both signs rely on resonance, and pushing the rings to nanometre scales for optics took another decade of fabrication advances. The mini-lab below lets you tune a ring geometry and watch its LC resonance move.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · SRR resonance frequency</div><div class="formula-tex">$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$</div><div class="formula-note">$f_0$ = magnetic resonance frequency; $L$ = loop inductance from ring size; $C$ = gap capacitance from gap width.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Wire medium and split-ring resonator with LC equivalent circuit" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="34" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Wires give ε &lt; 0, split rings give μ &lt; 0</text><g stroke="#0d9488" stroke-width="5"><line x1="90" y1="90" x2="90" y2="330"/><line x1="140" y1="90" x2="140" y2="330"/><line x1="190" y1="90" x2="190" y2="330"/></g><text x="140" y="360" font-family="Inter,sans-serif" font-size="16" fill="#0d9488" text-anchor="middle">wire medium</text><text x="140" y="384" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">ε &lt; 0 below ωp</text><line x1="250" y1="200" x2="90" y2="200" stroke="#be123c" stroke-width="2" stroke-dasharray="6 5"/><text x="252" y="170" font-family="Inter,sans-serif" font-size="15" fill="#be123c">E field</text><path d="M420 130 A80 80 0 1 0 470 190" stroke="#4f46e5" stroke-width="10" fill="none"/><rect x="436" y="176" width="26" height="26" fill="#ffffff"/><text x="449" y="228" font-family="Inter,sans-serif" font-size="16" fill="#4f46e5" text-anchor="middle">gap = C</text><text x="449" y="120" font-family="Inter,sans-serif" font-size="16" fill="#4f46e5" text-anchor="middle">loop = L</text><path d="M420 260 A60 60 0 0 1 478 260" stroke="#be123c" stroke-width="3" fill="none"/><text x="449" y="300" font-family="Inter,sans-serif" font-size="15" fill="#be123c" text-anchor="middle">circulating current</text><text x="449" y="360" font-family="Inter,sans-serif" font-size="16" fill="#4f46e5" text-anchor="middle">split-ring resonator</text><text x="449" y="384" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">μ &lt; 0 above ω0</text><line x1="560" y1="216" x2="640" y2="216" stroke="#0f172a" stroke-width="3"/><text x="600" y="200" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">LC model</text><circle cx="600" cy="250" r="34" fill="none" stroke="#0f172a" stroke-width="3"/><line x1="600" y1="284" x2="600" y2="300" stroke="#0f172a" stroke-width="3"/><line x1="588" y1="300" x2="612" y2="300" stroke="#0f172a" stroke-width="3"/><line x1="588" y1="308" x2="612" y2="308" stroke="#0f172a" stroke-width="3"/><text x="660" y="256" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">L</text><text x="660" y="306" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">C</text><text x="600" y="360" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">equivalent circuit</text><text x="600" y="384" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">f0 = 1/2π√(LC)</text></svg></div><figcaption><span class="fig-num">Figure 3.1</span> Thin wires mimic a diluted plasma for negative epsilon while each split ring acts as an LC loop that flips mu near resonance.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Resonance of a split ring</h3></div><div class="example-problem">A split-ring resonator has loop inductance $L = 20\,\mathrm{nH}$ and gap capacitance $C = 0.5\,\mathrm{pF}$. Find its magnetic resonance frequency $f_0$.</div><ol class="example-steps"><li>Convert: $L = 20\times 10^{-9}\,\mathrm{H}$ and $C = 0.5\times 10^{-12}\,\mathrm{F}$, so $LC = 1.0\times 10^{-20}\,\mathrm{s^2}$.</li><li>Square root: $\sqrt{LC} = 1.0\times 10^{-10}\,\mathrm{s}$, then $2\pi\sqrt{LC} = 6.28\times 10^{-10}\,\mathrm{s}$.</li><li>Invert: $f_0 = 1/(6.28\times 10^{-10}) = 1.59\times 10^9\,\mathrm{Hz}$.</li></ol><div class="example-result">$f_0 = 1.59\,\mathrm{GHz}$: the mu-negative band sits just above this frequency.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="1.59"><div class="check-q"><span class="check-num">1</span><span>A ring has L = 20 nH and C = 0.5 pF. What is its resonance frequency in GHz?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;split-ring resonator&quot;,&quot;split ring resonator&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which resonant loop element provides negative permeability?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block mini" id="simulator-2"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>SRR resonance tuner</h3><p>Resize the ring and its gap to slide the LC resonance across the microwave band.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage sim-stage-mini"><canvas id="sim2-main" width="800" height="400" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Ring radius (mm) <input type="range" id="sim2-a" min="1" max="6" value="3" step="0.1"><b id="sim2-a-v">3</b></label>
+<label>Gap width (mm) <input type="range" id="sim2-b" min="0.1" max="1" value="0.4" step="0.05"><b id="sim2-b-v">0.4</b></label>
+</div>
+<div class="sim-metrics"><span>Resonance f0 <b id="sim2-m1">–</b></span><span>Inductance / Capacitance <b id="sim2-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim2-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim2-reset">Reset</button></div>
+</section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>The perfect lens and super-resolution</h2></div></div>
+<div class="prose"><p>In 2000 Pendry showed that a flat slab with $n = -1$ acts as a <strong>perfect lens</strong>: rays from a point source refocus once inside the slab and again on the far side, with no curved surfaces and no optical axis to align. Negative refraction alone explains the ray diagram, since each interface bends rays back toward a focus instead of spreading them. The slab thickness sets the imaging geometry, with a source at distance $d/2$ in front of a slab of thickness $d$ imaging at $d/2$ behind it.</p><p>The deeper magic concerns the <strong>evanescent waves</strong> that carry subwavelength detail and normally decay within nanometres of the object. Inside a matched negative slab these decaying fields couple to surface resonances and grow instead of shrinking, so the fine detail arrives at the image plane restored rather than lost. That amplification is what lets the perfect lens beat the <strong>diffraction limit</strong> $d \approx \lambda/2$ that constrains every conventional lens.</p><p>Real implementations trade perfection for practicality: losses cap the amplification, so silver superlenses and <strong>hyperlenses</strong> made of hyperbolic media resolve features around $\lambda/5$, stunning but finite. A hyperlens converts evanescent waves into propagating ones by giving the material opposite-sign permittivities along different axes, then magnifies them into a microscope objective. Sub-diffraction imaging went from forbidden to commercial in under two decades because of this chapter.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Diffraction limit vs superlens</div><div class="formula-tex">$$d_\mathrm{min} \approx \frac{\lambda}{2\,\mathrm{NA}}\quad \to \quad d_\mathrm{super} \approx \frac{\lambda}{5}$$</div><div class="formula-note">$d_\mathrm{min}$ = conventional resolution; $\lambda$ = wavelength; $\mathrm{NA}$ = numerical aperture; $d_\mathrm{super}$ = demonstrated superlens resolution.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Perfect lens slab refocusing rays from a point source" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="34" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">The n = −1 perfect lens</text><rect x="300" y="70" width="200" height="310" fill="#e6f7f4" stroke="#0d9488" stroke-width="3"/><text x="400" y="100" font-family="Inter,sans-serif" font-size="16" fill="#0d9488" text-anchor="middle">slab, n = −1</text><circle cx="180" cy="225" r="9" fill="#be123c"/><text x="180" y="200" font-family="Inter,sans-serif" font-size="16" fill="#be123c" text-anchor="middle">source</text><circle cx="400" cy="225" r="7" fill="#4f46e5"/><text x="400" y="330" font-family="Inter,sans-serif" font-size="15" fill="#4f46e5" text-anchor="middle">internal focus</text><circle cx="620" cy="225" r="9" fill="#be123c"/><text x="620" y="200" font-family="Inter,sans-serif" font-size="16" fill="#be123c" text-anchor="middle">image</text><g stroke="#be123c" stroke-width="2.5" fill="none"><path d="M180 225 L300 150 L500 150 L620 225"/><path d="M180 225 L300 225 L500 225 L620 225"/><path d="M180 225 L300 300 L500 300 L620 225"/></g><text x="400" y="365" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">thickness d · source at d/2 · image at d/2</text><text x="400" y="412" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">Evanescent detail is amplified inside the slab, beating λ/2</text><line x1="300" y1="70" x2="300" y2="380" stroke="#0d9488" stroke-width="2"/><line x1="500" y1="70" x2="500" y2="380" stroke="#0d9488" stroke-width="2"/></svg></div><figcaption><span class="fig-num">Figure 4.1</span> A flat negative-index slab refocuses diverging rays twice, forming a perfect image while amplifying the evanescent detail.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>How much better than diffraction?</h3></div><div class="example-problem">Green light has $\lambda = 500\,\mathrm{nm}$. A conventional lens with $\mathrm{NA} = 0.9$ images a sample, then a hyperlens resolves $80\,\mathrm{nm}$ features. Compare.</div><ol class="example-steps"><li>Conventional limit: $d_\mathrm{min} = \lambda/(2\,\mathrm{NA}) = 500/(2\times 0.9) = 278\,\mathrm{nm}$.</li><li>Hyperlens result: $d_\mathrm{super} = 80\,\mathrm{nm}$, which is $500/80 = 6.25$ times below the wavelength.</li><li>Improvement factor: $278/80 = 3.5$, so the hyperlens sees details three and a half times finer.</li></ol><div class="example-result">Conventional $278\,\mathrm{nm}$ vs hyperlens $80\,\mathrm{nm}$: a 3.5-fold gain.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="250"><div class="check-q"><span class="check-num">1</span><span>For 500 nm light with NA = 1, what is the diffraction-limited resolution lambda/2 in nm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;evanescent&quot;,&quot;evanescent waves&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which decaying waves carry subwavelength detail and are amplified by the perfect lens?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Transformation optics and cloaking</h2></div></div>
+<div class="prose"><p>Maxwell equations keep their form under coordinate transformations, so bending the coordinate grid is mathematically identical to filling flat space with a designed material: this is <strong>transformation optics</strong>. A compression of empty space along one axis becomes a prescription for anisotropic $\epsilon$ and $\mu$ tensors built from the Jacobian $\Lambda$ of the map. The designer therefore sketches how rays should flow first, then reads off the material that forces them to do it.</p><p>The famous application is the <strong>invisibility cloak</strong>, which expands a single point into a hidden sphere of radius $a$ inside a shell of radius $b$. Rays that would have struck the object are guided smoothly around the concealed volume and restored to their original paths, leaving no shadow and no reflection. The required shell parameters vary continuously with radius, with extreme values at the inner boundary where space is most distorted.</p><p>Practical cloaks simplify the recipe: the <strong>carpet cloak</strong> hides a bump on a mirror using only mild, non-extreme indices, and narrowband microwave cloaks were demonstrated as early as 2006. Broadband optical invisibility remains hard because the extreme inner-shell values demand strong resonances with loss and dispersion. Still, the same mathematics now routes signals in beam shifters, concentrators, and illusion devices that make one object scatter like another.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Cloak coordinate map</div><div class="formula-tex">$$r' = a + r\,\frac{b-a}{b}, \qquad 0 \le r \le b$$</div><div class="formula-note">$r$ = radius in virtual free space; $r'$ = radius in physical cloak shell; $a$ = hidden radius; $b$ = outer shell radius.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Rays bending around a cloaked region in a transformation-optics shell" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="34" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">A cloak guides rays around the hidden region</text><circle cx="400" cy="225" r="130" fill="#eef2f8" stroke="#4f46e5" stroke-width="3"/><circle cx="400" cy="225" r="62" fill="#0f172a"/><text x="400" y="220" font-family="Inter,sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">hidden</text><text x="400" y="240" font-family="Inter,sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">object</text><text x="400" y="120" font-family="Inter,sans-serif" font-size="15" fill="#4f46e5" text-anchor="middle">cloak shell</text><text x="560" y="130" font-family="Inter,sans-serif" font-size="15" fill="#566579">radius b</text><text x="470" y="300" font-family="Inter,sans-serif" font-size="15" fill="#566579">radius a</text><g stroke="#be123c" stroke-width="2.5" fill="none"><path d="M40 140 C220 140 300 105 400 105 C500 105 580 140 760 140"/><path d="M40 175 C230 175 300 150 400 150 C500 150 570 175 760 175"/><path d="M40 275 C230 275 300 300 400 300 C500 300 570 275 760 275"/><path d="M40 330 C220 330 300 345 400 345 C500 345 580 330 760 330"/></g><g fill="#be123c"><path d="M700 131 L716 140 L700 149 Z"/><path d="M700 166 L716 175 L700 184 Z"/><path d="M700 266 L716 275 L700 284 Z"/><path d="M700 321 L716 330 L700 339 Z"/></g><text x="100" y="120" font-family="Inter,sans-serif" font-size="16" fill="#be123c">incoming rays</text><text x="640" y="360" font-family="Inter,sans-serif" font-size="16" fill="#be123c">restored rays</text><text x="400" y="412" font-family="Inter,sans-serif" font-size="15" fill="#566579">No shadow, no reflection: the shell mimics empty space</text></svg></div><figcaption><span class="fig-num">Figure 5.1</span> The cloak shell bends incoming rays around the concealed volume and returns them to their original trajectories.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Sizing a cloak shell</h3></div><div class="example-problem">A cylindrical cloak hides radius $a = 30\,\mathrm{mm}$ inside a shell of outer radius $b = 60\,\mathrm{mm}$. Find the radial compression factor and the physical radius that virtual radius $r = 30\,\mathrm{mm}$ maps to.</div><ol class="example-steps"><li>Compression factor: $(b-a)/b = (60-30)/60 = 0.5$, so virtual space is squeezed to half thickness.</li><li>Map the midpoint: $r' = a + r(b-a)/b = 30 + 30\times 0.5 = 45\,\mathrm{mm}$.</li><li>Check endpoints: $r = 0 \to r' = 30\,\mathrm{mm} = a$ and $r = 60 \to r' = 60\,\mathrm{mm} = b$, as required.</li></ol><div class="example-result">Compression $0.5$; virtual $30\,\mathrm{mm}$ maps to physical $45\,\mathrm{mm}$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="0.5"><div class="check-q"><span class="check-num">1</span><span>A cloak has a = 30 mm and b = 60 mm. What is the compression factor (b-a)/b?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;transformation optics&quot;,&quot;cloaking&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which design framework turns a bent coordinate grid into material parameters?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block mini" id="simulator-3"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Plasma edge explorer</h3><p>Sweep the frequency across the plasma edge and watch epsilon flip from metallic to transparent.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage sim-stage-mini"><canvas id="sim3-main" width="800" height="400" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Frequency / plasma freq <input type="range" id="sim3-a" min="0.1" max="2" value="0.7" step="0.01"><b id="sim3-a-v">0.7</b></label>
+<label>Loss rate gamma / omega-p <input type="range" id="sim3-b" min="0" max="0.3" value="0.05" step="0.01"><b id="sim3-b-v">0.05</b></label>
+</div>
+<div class="sim-metrics"><span>Epsilon (real) <b id="sim3-m1">–</b></span><span>Regime <b id="sim3-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim3-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim3-reset">Reset</button></div>
+</section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>Metasurfaces, absorbers, and antennas</h2></div></div>
+<div class="prose"><p>A <strong>metasurface</strong> squeezes the metamaterial idea into a single patterned layer that stamps a position-dependent phase shift $\Phi(x)$ onto a passing or reflected wave. Because the layer is far thinner than $\lambda$, the whole device behaves as a sheet of Huygens sources whose interference sculpts the outgoing beam. Flat lenses, beam deflectors, holograms, and vortex plates all follow from choosing the right phase map.</p><p>The governing rule is the <strong>generalized Snell law</strong>: a phase gradient $d\Phi/dx$ adds transverse momentum, so $\sin\theta_t - \sin\theta_i = (\lambda/2\pi)\,d\Phi/dx$. A gradient that climbs $2\pi$ over a distance $\Lambda$ steers a normally incident beam to $\sin\theta_t = \lambda/\Lambda$, exactly like a blazed grating but only nanometres thick. This momentum kick is why metasurfaces can bend light with no bulk propagation at all.</p><p>The same resonant toolbox delivers near-perfect <strong>absorbers</strong>, which match the surface impedance to free space so reflections cancel and all energy dissipates in the layer. Antenna engineers use metasurface ground planes to boost gain, shrink profiles, and steer beams without moving parts, while energy harvesting, sensing, and 6G beamforming drive current research. From flat optics to wireless links, the two-dimensional metamaterial is where the field meets the market.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Generalized Snell law</div><div class="formula-tex">$$\sin\theta_t - \sin\theta_i = \frac{\lambda}{2\pi}\,\frac{d\Phi}{dx}$$</div><div class="formula-note">$\theta_i, \theta_t$ = incidence and transmission angles; $\lambda$ = wavelength; $d\Phi/dx$ = phase gradient along the surface.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Metasurface phase gradient steering a beam by generalized Snell law" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="34" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">A phase gradient steers the beam</text><rect x="60" y="250" width="680" height="14" fill="#0f172a"/><g fill="#4f46e5"><rect x="90" y="200" width="34" height="50" rx="4"/><rect x="150" y="188" width="34" height="62" rx="4"/><rect x="210" y="176" width="34" height="74" rx="4"/><rect x="270" y="164" width="34" height="86" rx="4"/><rect x="330" y="152" width="34" height="98" rx="4"/><rect x="390" y="140" width="34" height="110" rx="4"/><rect x="450" y="152" width="34" height="98" rx="4"/><rect x="510" y="164" width="34" height="86" rx="4"/><rect x="570" y="176" width="34" height="74" rx="4"/><rect x="630" y="188" width="34" height="62" rx="4"/></g><text x="377" y="290" font-family="Inter,sans-serif" font-size="15" fill="#566579" text-anchor="middle">resonator pillars · phase 0 → 2π across period Λ</text><line x1="300" y1="60" x2="300" y2="250" stroke="#be123c" stroke-width="4"/><text x="220" y="120" font-family="Inter,sans-serif" font-size="16" fill="#be123c">incident (θi = 0)</text><line x1="300" y1="264" x2="560" y2="400" stroke="#0d9488" stroke-width="4"/><text x="560" y="392" font-family="Inter,sans-serif" font-size="16" fill="#0d9488" font-weight="bold">steered (θt)</text><line x1="300" y1="264" x2="300" y2="400" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 7"/><text x="312" y="360" font-family="Inter,sans-serif" font-size="15" fill="#94a3b8">ordinary (θ = 0)</text><path d="M300 320 A56 56 0 0 0 344 342" stroke="#0f172a" stroke-width="2" fill="none"/><text x="352" y="352" font-family="Inter,sans-serif" font-size="16" fill="#0f172a">θt</text><line x1="90" y1="230" x2="424" y2="230" stroke="#4f46e5" stroke-width="2"/><text x="257" y="222" font-family="Inter,sans-serif" font-size="15" fill="#4f46e5" text-anchor="middle">Λ: sin θt = λ/Λ</text><text x="400" y="412" font-family="Inter,sans-serif" font-size="15" fill="#566579">dΦ/dx = 2π/Λ adds transverse momentum to the wave</text></svg></div><figcaption><span class="fig-num">Figure 6.1</span> Resonator pillars imprint a 0-to-2pi phase ramp that deflects the transmitted beam like an ultrathin blazed grating.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Designing a beam deflector</h3></div><div class="example-problem">A metasurface at $f = 10\,\mathrm{GHz}$ ($\lambda = 30\,\mathrm{mm}$) must steer a normally incident beam to $\theta_t = 30^\circ$. Find the required phase-gradient period $\Lambda$.</div><ol class="example-steps"><li>Generalized Snell at normal incidence: $\sin\theta_t = \lambda/\Lambda$, so $\Lambda = \lambda/\sin\theta_t$.</li><li>Insert numbers: $\Lambda = 30/\sin 30^\circ = 30/0.5 = 60\,\mathrm{mm}$.</li><li>The gradient is $d\Phi/dx = 2\pi/\Lambda = 2\pi/60 = 0.105\,\mathrm{rad/mm}$, a full $2\pi$ every $60\,\mathrm{mm}$.</li></ol><div class="example-result">$\Lambda = 60\,\mathrm{mm}$: repeat the 0-to-$2\pi$ pillar ramp every $60\,\mathrm{mm}$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="30"><div class="check-q"><span class="check-num">1</span><span>A gradient gives sin(theta-t) = 0.5 at normal incidence. What is the steering angle in degrees?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;metasurface&quot;,&quot;metasurfaces&quot;]"><div class="check-q"><span class="check-num">2</span><span>What single-layer patterned structure stamps a phase map onto a wave?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<div class="check" data-check data-answer="20"><div class="check-q"><span class="check-num">1</span><span>Chapter 1: a lattice has period 6 mm at 10 GHz (wavelength 30 mm). What is 100 times a/lambda?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;blue&quot;,&quot;blueshift&quot;]"><div class="check-q"><span class="check-num">2</span><span>Chapter 2: in a negative-index medium a receding source shifts red or blue?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="1.01"><div class="check-q"><span class="check-num">3</span><span>Chapter 3: a ring has L = 10 nH and C = 2.5 pF. What is f0 in GHz (2 decimals)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;hyperlens&quot;,&quot;hyperbolic&quot;]"><div class="check-q"><span class="check-num">4</span><span>Chapter 4: which anisotropic lens converts evanescent waves into propagating ones?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="0.75"><div class="check-q"><span class="check-num">5</span><span>Chapter 5: a cloak has a = 20 mm and b = 80 mm. What is (b-a)/b?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;phase gradient&quot;,&quot;phase&quot;]"><div class="check-q"><span class="check-num">6</span><span>Chapter 6: what surface quantity adds transverse momentum in the generalized Snell law?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</section>
+
+<section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.2 · Runs offline in your browser.</p></div></footer>
+<script id="lesson-data" type="application/json">{"meta":{"slug":"metamaterials","title":"Metamaterials","subject":"Physics","category":"Electromagnetism","minutes":53},"content":{"slug":"metamaterials","title":"Metamaterials","sim":{"type":"generic","title":"Negative refraction bench","description":"Slide the index negative and watch the refracted ray swing to the wrong side of the normal.","config":{},"sliders":[{"key":"slab_index_n2","label":"Slab index n2","min":-2,"max":2,"step":0.05,"value":-1,"unit":""},{"key":"incidence_angle_deg","label":"Incidence angle (deg)","min":0,"max":80,"step":1,"value":30,"unit":""},{"key":"ring_radius_mm","label":"Ring radius (mm)","min":1,"max":6,"step":0.1,"value":3,"unit":""},{"key":"gap_width_mm","label":"Gap width (mm)","min":0.1,"max":1,"step":0.05,"value":0.4,"unit":""},{"key":"frequency_plasma_freq","label":"Frequency / plasma freq","min":0.1,"max":2,"step":0.01,"value":0.7,"unit":""},{"key":"loss_rate_gamma_omega_p","label":"Loss rate gamma / omega-p","min":0,"max":0.3,"step":0.01,"value":0.05,"unit":""}]},"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"What best defines a metamaterial?","o":["An artificial composite whose response comes mainly from subwavelength geometry","A natural crystal with rare-earth dopants","A random alloy with graded composition","Any material thinner than one atom"],"a":0},{"t":"mc","d":1,"q":"What is a unit cell?","o":["The smallest possible atom in the sample","One repeating building block of the metamaterial lattice","A battery that powers the lattice","A pixel of the simulation mesh only"],"a":1},{"t":"mc","d":1,"q":"What does subwavelength structuring mean?","o":["The wavelength is smaller than one atom","The sample is smaller than the wavelength","The lattice period is much smaller than the operating wavelength","The wave travels slower than sound"],"a":2},{"t":"mc","d":1,"q":"Homogenization of a metamaterial lattice produces which pair?","o":["Band gap and work function","Hardness and density","Melting point and conductivity","Effective permittivity and permeability"],"a":3},{"t":"mc","d":1,"q":"Which rule of thumb justifies homogenization?","o":["$a < \\lambda/10$","$a > 10\\lambda$","$a = \\lambda/2$","$a = 2\\lambda$"],"a":0},{"t":"mc","d":1,"q":"Why can a metamaterial act homogeneous?","o":["Atoms dissolve into a continuum fluid","The wave cannot resolve individual cells, so it averages them","The lattice vibrates faster than the wave","Loss removes all fine structure"],"a":1},{"t":"sa","d":1,"q":"Name the averaging procedure that replaces a fine lattice by $\\epsilon_{eff}$ and $\\mu_{eff}$.","a":["homogenization","homogenisation"]},{"t":"sa","d":1,"q":"What is the repeating building block of a metamaterial called (two words)?","a":["unit cell","unit-cell"]},{"t":"sa","d":1,"q":"Metamaterial inclusions must be much smaller than the wavelength: what one word describes this scale?","a":["subwavelength","sub-wavelength"]},{"t":"sa","d":1,"q":"Homogenized permittivity and permeability carry which subscript word?","a":["effective","eff"]},{"t":"mc","d":2,"q":"At $f = 10\\,\\mathrm{GHz}$, what is the free-space wavelength? ($c = 3\\times 10^8\\,\\mathrm{m/s}$)","o":["3 mm","300 mm","30 mm","0.3 mm"],"a":2},{"t":"mc","d":2,"q":"At $f = 6\\,\\mathrm{GHz}$, what is the free-space wavelength?","o":["18 mm","180 mm","5 mm","50 mm"],"a":3},{"t":"mc","d":2,"q":"A lattice has period $a = 2\\,\\mathrm{mm}$ at $15\\,\\mathrm{GHz}$ ($\\lambda = 20\\,\\mathrm{mm}$). What is $a/\\lambda$?","o":["0.1","0.01","0.5","2"],"a":0},{"t":"mc","d":2,"q":"A lattice has period $a = 5\\,\\mathrm{mm}$ at $3\\,\\mathrm{GHz}$ ($\\lambda = 100\\,\\mathrm{mm}$). What is $100\\times a/\\lambda$?","o":["0.5","5","50","20"],"a":1},{"t":"mc","d":2,"q":"A design has $a/\\lambda = 0.04$. Is homogenization justified?","o":["No, Bragg scattering dominates","Only with superconducting cells","Yes, deep subwavelength regime","Only at optical frequencies"],"a":2},{"t":"mc","d":2,"q":"A design has $a/\\lambda = 0.6$. What regime is it in?","o":["Ideal effective medium","Quasistatic limit","Epsilon-near-zero regime","Photonic-crystal / Bragg regime, not homogenizable"],"a":3},{"t":"sa","d":2,"q":"At $12\\,\\mathrm{GHz}$ the wavelength is $25\\,\\mathrm{mm}$. A lattice with $a = 2\\,\\mathrm{mm}$ has what $100\\times a/\\lambda$?","a":8},{"t":"sa","d":2,"q":"What is the free-space wavelength in mm at $5\\,\\mathrm{GHz}$?","a":60},{"t":"sa","d":2,"q":"A lattice with $a = 9\\,\\mathrm{mm}$ at $3\\,\\mathrm{GHz}$ ($\\lambda = 100\\,\\mathrm{mm}$) has what $100\\times a/\\lambda$?","a":9},{"t":"sa","d":2,"q":"How many unit cells per wavelength does $a/\\lambda = 0.05$ correspond to?","a":20},{"t":"mc","d":3,"q":"The Maxwell-Garnett formula estimates what?","o":["Effective permittivity of dilute inclusions in a host","Exact band structure of any lattice","Quantum conductance of nanowires","Thermal expansion of composites"],"a":0},{"t":"mc","d":3,"q":"Metal spheres of radius $1\\,\\mathrm{mm}$ sit in a cubic lattice of period $5\\,\\mathrm{mm}$. Filling fraction $f = 4\\pi r^3/3a^3$ is about?","o":["0.27","0.034","0.008","0.52"],"a":1},{"t":"mc","d":3,"q":"In a medium with $|n| = 2$ at $10\\,\\mathrm{GHz}$ ($\\lambda_0 = 30\\,\\mathrm{mm}$), the effective wavelength $\\lambda_0/|n|$ is?","o":["60 mm","7.5 mm","15 mm","120 mm"],"a":2},{"t":"mc","d":3,"q":"Which $a/\\lambda$ value is marginal for homogenization?","o":["0.02","0.05","0.001","0.25"],"a":3},{"t":"mc","d":3,"q":"Why are metamaterial parameters usually dispersive?","o":["Resonant inclusions respond differently at each frequency","Copper resistivity is frequency independent","Maxwell equations forbid dispersion","Homogenization erases resonances"],"a":0},{"t":"mc","d":3,"q":"Dilute metal spheres in air raise the effective permittivity mainly by?","o":["Nuclear magnetic resonance","Electric dipole polarization of each sphere","Thermionic emission","Piezoelectric strain"],"a":1},{"t":"sa","d":3,"q":"Cubes of side $2\\,\\mathrm{mm}$ fill a $10\\,\\mathrm{mm}$-period lattice. Filling fraction $f = 8/1000$ times 1000?","a":8},{"t":"sa","d":3,"q":"In a medium with $|n| = 3$ at $\\lambda_0 = 60\\,\\mathrm{mm}$, what is $\\lambda_0/|n|$ in mm?","a":20},{"t":"sa","d":3,"q":"Frequency dependence of $\\epsilon_{eff}$ and $\\mu_{eff}$ is called what?","a":["dispersion","dispersive"]},{"t":"sa","d":3,"q":"Scattering from periodicity when $a \\sim \\lambda/2$ is named after whom?","a":["bragg","bragg scattering"]},{"t":"mc","d":4,"q":"A lattice with $a = 5\\,\\mathrm{mm}$ has its first Bragg edge near $f = c/2a$. This equals?","o":["60 GHz","15 GHz","30 GHz","150 GHz"],"a":2},{"t":"mc","d":4,"q":"Parameter retrieval for a metamaterial slab typically uses measured?","o":["Hardness and mass only","DC resistance alone","Color photographs","Reflection and transmission (S-parameters)"],"a":3},{"t":"mc","d":4,"q":"Spatial dispersion means the effective response depends on?","o":["The wavevector, not just the frequency","The laboratory humidity","The sample color","Nothing; it is a synonym of loss"],"a":0},{"t":"mc","d":4,"q":"Which geometry naturally gives an anisotropic effective tensor?","o":["Random gas molecules","Aligned metallic rods along one axis","Spherical inclusions on a cubic lattice","A uniform glass block"],"a":1},{"t":"mc","d":4,"q":"A lattice has $a = 4\\,\\mathrm{mm}$ at $7.5\\,\\mathrm{GHz}$ ($\\lambda = 40\\,\\mathrm{mm}$). $a/\\lambda$ equals?","o":["0.01","0.4","0.1","1.6"],"a":2},{"t":"mc","d":4,"q":"Retrieval becomes ambiguous when the slab is thick mainly because?","o":["Copper melts in the waveguide","S-parameters are always zero","Antennas cannot measure phase","The phase branch (integer $2\\pi$) is unknown"],"a":3},{"t":"sa","d":4,"q":"First Bragg edge in GHz for a lattice with $a = 10\\,\\mathrm{mm}$ ($f = c/2a$)?","a":15},{"t":"sa","d":4,"q":"Extracting $\\epsilon_{eff}, \\mu_{eff}$ from measured S-parameters is called?","a":["retrieval","parameter retrieval"]},{"t":"sa","d":4,"q":"Direction-dependent effective parameters indicate what property?","a":["anisotropy","anisotropic"]},{"t":"sa","d":4,"q":"A lattice with $a = 3\\,\\mathrm{mm}$ at $20\\,\\mathrm{GHz}$ ($\\lambda = 15\\,\\mathrm{mm}$) has $100\\times a/\\lambda$ of?","a":20}]}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('anthocyan_theme', next); } catch (e) {}
+      sync();
+    });
+  });
+  var rp = document.getElementById('rp');
+  addEventListener('scroll', function () {
+    if (!rp) return;
+    var h = document.body.scrollHeight - innerHeight;
+    rp.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
+  function theme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    return { bg: dark ? '#0a1322' : '#ffffff', grid: dark ? '#1f2d46' : '#e6ecf5',
+      ink: dark ? '#f2f6fc' : '#0f172a', mut: dark ? '#a3b2c7' : '#64748b',
+      slabN: dark ? 'rgba(45,212,191,0.12)' : 'rgba(13,148,136,0.10)',
+      slabP: dark ? 'rgba(129,140,248,0.12)' : 'rgba(79,70,229,0.10)' };
+  }
+  function arrow(c, x1, y1, x2, y2, col) {
+    c.strokeStyle = col; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    var a = Math.atan2(y2 - y1, x2 - x1), s = 11;
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x2, y2);
+    c.lineTo(x2 - s * Math.cos(a - 0.42), y2 - s * Math.sin(a - 0.42));
+    c.lineTo(x2 - s * Math.cos(a + 0.42), y2 - s * Math.sin(a + 0.42));
+    c.closePath(); c.fill();
+  }
+  /* ---- Main sim: negative refraction bench ---- */
+  var running = true, t = 0;
+  function snell(n2, th1deg) {
+    var n1 = 1, th1 = th1deg * Math.PI / 180;
+    if (Math.abs(n2) < 0.05) return { tir: true, enz: true, R: 1 };
+    var s = (n1 / n2) * Math.sin(th1);
+    if (Math.abs(s) > 1) return { tir: true, R: 1 };
+    var th2 = Math.asin(Math.max(-1, Math.min(1, s)));
+    var na = Math.abs(n2), c1 = Math.cos(th1), c2 = Math.cos(th2);
+    var rs = (n1 * c1 - na * c2) / (n1 * c1 + na * c2);
+    var rp2 = (na * c1 - n1 * c2) / (na * c1 + n1 * c2);
+    return { tir: false, th2: th2 * 180 / Math.PI, R: (rs * rs + rp2 * rp2) / 2 };
+  }
+  function drawMain() {
+    var cv = document.getElementById('sim-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = theme();
+    var n2 = Number(document.getElementById('sim-a').value);
+    var th1 = Number(document.getElementById('sim-b').value);
+    document.getElementById('sim-a-v').textContent = n2.toFixed(2);
+    document.getElementById('sim-b-v').textContent = th1;
+    var iy = 200, px = 400;
+    c.fillStyle = T.bg; c.fillRect(0, 0, W, H);
+    c.fillStyle = n2 < 0 ? T.slabN : T.slabP; c.fillRect(0, iy, W, H - iy);
+    c.strokeStyle = T.ink; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(0, iy); c.lineTo(W, iy); c.stroke();
+    c.strokeStyle = T.mut; c.lineWidth = 2; c.setLineDash([8, 6]);
+    c.beginPath(); c.moveTo(px, 20); c.lineTo(px, H - 20); c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = T.mut; c.font = '15px Inter,sans-serif';
+    c.fillText('air  n1 = +1', 24, 48);
+    c.fillText('slab  n2 = ' + n2.toFixed(2), 24, iy + 34);
+    c.fillText('normal', px + 12, 44);
+    var r = snell(n2, th1);
+    var a1 = th1 * Math.PI / 180, L = 165;
+    var sx = px - L * Math.sin(a1), sy = iy - L * Math.cos(a1);
+    var rx = px + L * Math.sin(a1), ry = iy - L * Math.cos(a1);
+    arrow(c, sx, sy, px, iy, '#be123c');
+    c.globalAlpha = 0.55; arrow(c, px, iy, rx, ry, '#be123c'); c.globalAlpha = 1;
+    c.fillStyle = '#be123c';
+    c.fillText('incident ' + th1 + '°', Math.max(8, sx - 40), Math.max(16, sy - 10));
+    c.fillText('reflected', Math.min(W - 90, rx - 30), Math.max(16, ry - 10));
+    if (r.tir) {
+      document.getElementById('sim-m1').textContent = r.enz ? 'no propagation (near zero)' : 'TIR — no transmission';
+      document.getElementById('sim-m2').textContent = '100%';
+      c.fillStyle = T.ink; c.font = 'bold 17px Inter,sans-serif';
+      c.fillText(r.enz ? 'Epsilon-near-zero: wave cannot enter' : 'Total internal reflection', px + 18, iy + 110);
+    } else {
+      var a2 = r.th2 * Math.PI / 180, L2 = 175;
+      var ex = px + L2 * Math.sin(a2), ey = iy + L2 * Math.cos(a2);
+      arrow(c, px, iy, ex, ey, n2 < 0 ? '#0d9488' : '#4f46e5');
+      c.fillStyle = n2 < 0 ? '#0d9488' : '#4f46e5'; c.font = 'bold 16px Inter,sans-serif';
+      c.fillText('refracted ' + r.th2.toFixed(1) + '°' + (n2 < 0 ? '  (negative side)' : ''), Math.max(8, Math.min(W - 260, ex - 90)), Math.min(H - 12, ey + 22));
+      for (var k = 0; k < 3; k++) {
+        var f = ((t * 0.7 + k / 3) % 1);
+        c.fillStyle = '#be123c';
+        c.beginPath(); c.arc(sx + (px - sx) * f, sy + (iy - sy) * f, 4, 0, 7); c.fill();
+        c.fillStyle = n2 < 0 ? '#0d9488' : '#4f46e5';
+        c.beginPath(); c.arc(px + (ex - px) * f, iy + (ey - iy) * f, 4, 0, 7); c.fill();
+      }
+      document.getElementById('sim-m1').textContent = r.th2.toFixed(1) + '°';
+      document.getElementById('sim-m2').textContent = (r.R * 100).toFixed(1) + '%';
+    }
+  }
+  /* ---- Mini 2: SRR resonance tuner ---- */
+  var running2 = true;
+  function srr(Rmm, gmm) {
+    var mu0 = 4 * Math.PI * 1e-7, e0 = 8.854e-12, er = 4.4, w = 0.5e-3;
+    var R = Rmm * 1e-3, g = gmm * 1e-3;
+    var L = mu0 * R * (Math.log(8 * R / w) - 2);
+    var C = e0 * (1 + er) / 2 * w * w / g;
+    return { L: L, C: C, f0: 1 / (2 * Math.PI * Math.sqrt(L * C)) };
+  }
+  function drawSim2() {
+    var cv = document.getElementById('sim2-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = theme();
+    var Rmm = Number(document.getElementById('sim2-a').value);
+    var gmm = Number(document.getElementById('sim2-b').value);
+    document.getElementById('sim2-a-v').textContent = Rmm.toFixed(1);
+    document.getElementById('sim2-b-v').textContent = gmm.toFixed(2);
+    var s = srr(Rmm, gmm);
+    c.fillStyle = T.bg; c.fillRect(0, 0, W, H);
+    var cx = 190, cy = 190, rr = 60 + Rmm * 14;
+    c.lineWidth = 13; c.strokeStyle = '#4f46e5'; c.lineCap = 'butt';
+    var gapA = 0.16 + gmm * 0.35;
+    c.beginPath(); c.arc(cx, cy, rr, Math.PI / 2 + gapA, Math.PI / 2 - gapA + 2 * Math.PI); c.stroke();
+    c.fillStyle = '#be123c'; c.font = '15px Inter,sans-serif';
+    c.fillText('gap ' + gmm.toFixed(2) + ' mm', cx - 52, cy + rr + 30);
+    c.fillStyle = T.mut;
+    c.fillText('R = ' + Rmm.toFixed(1) + ' mm', cx - 52, 40);
+    var pulse = (Math.sin(t * 6) + 1) / 2;
+    c.fillStyle = 'rgba(190,18,60,' + (0.25 + 0.75 * pulse) + ')';
+    c.beginPath(); c.arc(cx - rr - 24, cy, 7, 0, 7); c.arc(cx + rr + 24, cy, 7, 0, 7); c.fill();
+    var gx = 400, gw = 360, gy = 40, gh = 280;
+    c.strokeStyle = T.grid; c.lineWidth = 1;
+    for (var i = 0; i <= 4; i++) {
+      c.beginPath(); c.moveTo(gx, gy + gh * i / 4); c.lineTo(gx + gw, gy + gh * i / 4); c.stroke();
+    }
+    c.strokeStyle = T.ink; c.lineWidth = 2; c.strokeRect(gx, gy, gw, gh);
+    var fmax = 12e9;
+    c.strokeStyle = '#0d9488'; c.lineWidth = 3; c.beginPath();
+    for (var px = 0; px <= gw; px += 3) {
+      var f = px / gw * fmax, d = (f - s.f0) / (0.25e9);
+      var y = gy + gh - 14 - (gh - 40) / (1 + d * d);
+      if (px === 0) c.moveTo(gx + px, y); else c.lineTo(gx + px, y);
+    }
+    c.stroke();
+    var mx = gx + Math.min(gw, s.f0 / fmax * gw);
+    c.strokeStyle = '#be123c'; c.lineWidth = 2; c.setLineDash([6, 5]);
+    c.beginPath(); c.moveTo(mx, gy); c.lineTo(mx, gy + gh); c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = T.mut; c.font = '14px Inter,sans-serif';
+    c.fillText('0', gx, gy + gh + 22); c.fillText('12 GHz', gx + gw - 52, gy + gh + 22);
+    c.fillText('response vs frequency', gx, 30);
+    document.getElementById('sim2-m1').textContent = (s.f0 / 1e9).toFixed(2) + ' GHz';
+    document.getElementById('sim2-m2').textContent = (s.L * 1e9).toFixed(1) + ' nH / ' + (s.C * 1e15).toFixed(1) + ' fF';
+  }
+  /* ---- Mini 3: plasma edge explorer ---- */
+  var running3 = true;
+  function drude(x, g) {
+    return { re: 1 - 1 / (x * x + g * g), im: g / (x * (x * x + g * g)) };
+  }
+  function drawSim3() {
+    var cv = document.getElementById('sim3-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = theme();
+    var x = Number(document.getElementById('sim3-a').value);
+    var g = Number(document.getElementById('sim3-b').value);
+    document.getElementById('sim3-a-v').textContent = x.toFixed(2);
+    document.getElementById('sim3-b-v').textContent = g.toFixed(2);
+    var d = drude(x, g);
+    c.fillStyle = T.bg; c.fillRect(0, 0, W, H);
+    var gx = 70, gw = W - 140, gy = 40, gh = 280;
+    function X(v) { return gx + (v - 0.1) / 1.9 * gw; }
+    function Y(v) { return gy + gh / 2 - v / 6 * (gh / 2); }
+    c.fillStyle = 'rgba(190,18,60,0.08)'; c.fillRect(gx, gy, X(1) - gx, gh);
+    c.fillStyle = 'rgba(13,148,136,0.08)'; c.fillRect(X(1), gy, gx + gw - X(1), gh);
+    c.strokeStyle = T.grid; c.lineWidth = 1;
+    for (var ev = -6; ev <= 6; ev += 2) {
+      c.beginPath(); c.moveTo(gx, Y(ev)); c.lineTo(gx + gw, Y(ev)); c.stroke();
+    }
+    c.strokeStyle = T.ink; c.lineWidth = 2; c.strokeRect(gx, gy, gw, gh);
+    c.strokeStyle = T.mut; c.setLineDash([6, 5]);
+    c.beginPath(); c.moveTo(gx, Y(0)); c.lineTo(gx + gw, Y(0)); c.stroke();
+    c.beginPath(); c.moveTo(X(1), gy); c.lineTo(X(1), gy + gh); c.stroke();
+    c.setLineDash([]);
+    c.strokeStyle = '#0d9488'; c.lineWidth = 3; c.beginPath();
+    var started = false;
+    for (var px = 0; px <= gw; px += 2) {
+      var xx = 0.1 + px / gw * 1.9, ee = drude(xx, g).re;
+      var ec = Math.max(-6.5, Math.min(6.5, ee));
+      if (!started) { c.moveTo(gx + px, Y(ec)); started = true; } else c.lineTo(gx + px, Y(ec));
+    }
+    c.stroke();
+    c.fillStyle = '#be123c';
+    c.beginPath(); c.arc(X(x), Y(Math.max(-6.5, Math.min(6.5, d.re))), 8, 0, 7); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = 2;
+    c.beginPath(); c.arc(X(x), Y(Math.max(-6.5, Math.min(6.5, d.re))), 8, 0, 7); c.stroke();
+    c.font = '14px Inter,sans-serif'; c.fillStyle = T.mut;
+    c.fillText('0.1', gx, gy + gh + 22); c.fillText('ω/ωp = 1', X(1) - 34, gy + gh + 22);
+    c.fillText('2.0', gx + gw - 26, gy + gh + 22);
+    c.fillText('metallic  ε<0', gx + 14, gy + 26);
+    c.fillText('transparent  ε>0', X(1) + 14, gy + 26);
+    c.fillText("Re(ε) = " + d.re.toFixed(2), X(x) + 14, Y(Math.max(-6.5, Math.min(6.5, d.re))) - 10);
+    var regime = Math.abs(d.re) < 0.15 ? 'epsilon-near-zero' : (d.re < 0 ? 'metallic (reflecting)' : 'dielectric (transparent)');
+    document.getElementById('sim3-m1').textContent = d.re.toFixed(3);
+    document.getElementById('sim3-m2').textContent = regime;
+  }
+  function loop() {
+    if (running || running2 || running3) { t += 0.016; }
+    if (running) drawMain();
+    if (running2) drawSim2();
+    if (running3) drawSim3();
+    requestAnimationFrame(loop);
+  }
+  document.getElementById('sim-pause').addEventListener('click', function (e) {
+    running = !running;
+    e.target.textContent = running ? 'Pause' : 'Resume';
+  });
+  document.getElementById('sim-reset').addEventListener('click', function () {
+    document.getElementById('sim-a').value = -1;
+    document.getElementById('sim-b').value = 30; t = 0; drawMain();
+  });
+  document.getElementById('sim2-pause').addEventListener('click', function (e) {
+    running2 = !running2;
+    e.target.textContent = running2 ? 'Pause' : 'Resume';
+  });
+  document.getElementById('sim2-reset').addEventListener('click', function () {
+    document.getElementById('sim2-a').value = 3;
+    document.getElementById('sim2-b').value = 0.4; drawSim2();
+  });
+  document.getElementById('sim3-pause').addEventListener('click', function (e) {
+    running3 = !running3;
+    e.target.textContent = running3 ? 'Pause' : 'Resume';
+  });
+  document.getElementById('sim3-reset').addEventListener('click', function () {
+    document.getElementById('sim3-a').value = 0.7;
+    document.getElementById('sim3-b').value = 0.05; drawSim3();
+  });
+  drawMain();
+  drawSim2();
+  drawSim3();
+  loop();
+})();
+</script>
+<script src="../ai_hub.js"></script>
+<script src="../quiz_engine.js"></script>
+<script src="../ai_lesson.js"></script>
+<script src="../ai_help.js"></script>
+</body>
+</html>

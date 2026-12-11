@@ -9,9 +9,9 @@
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
   }
 
+  /* Dark is the default theme; the header toggle opts into light. */
   function systemTheme() {
-    try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    catch (e) { return 'light'; }
+    return 'dark';
   }
 
   function applyTheme(theme, persist) {
@@ -44,15 +44,7 @@
     applyTheme(next, true);
   });
 
-  /* Keep following the OS only while the reader has never picked a theme. */
-  try {
-    var media = window.matchMedia('(prefers-color-scheme: dark)');
-    var onSystemChange = function (e) {
-      if (!readStored()) applyTheme(e.matches ? 'dark' : 'light', false);
-    };
-    if (media.addEventListener) media.addEventListener('change', onSystemChange);
-    else if (media.addListener) media.addListener(onSystemChange);
-  } catch (e) {}
+  /* The default theme is dark and stays put until the reader picks one. */
 
   /* ------------------------------------------------------------------
      Lesson library
@@ -147,16 +139,68 @@
     for (var i = 0; i < list.length; i++) grid.appendChild(list[i]);
   }
 
-  function render() {
-    var visible = [];
-    for (var i = 0; i < cards.length; i++) {
-      var show = cardMatches(cards[i]);
-      cards[i].hidden = !show;
-      if (show) visible.push(cards[i]);
+  /* Default shelf: 20 shuffled picks from the recommended top 100. */
+  var shuffleSeed = null;
+  var shuffleBtn = null;
+  function rand32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function pickTwenty(pool) {
+    if (shuffleSeed === null) shuffleSeed = (Math.random() * 1e9) | 0;
+    var rnd = rand32(shuffleSeed);
+    var idx = pool.map(function (_, i) { return i; });
+    for (var i = idx.length - 1; i > 0; i--) {
+      var j = (rnd() * (i + 1)) | 0;
+      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
     }
-    sortCards(visible);
-    if (countEl) {
-      countEl.innerHTML = 'Showing <b>' + visible.length + '</b> of ' + cards.length + ' lessons';
+    return idx.slice(0, 20).map(function (i) { return pool[i]; });
+  }
+  function ensureShuffleBtn() {
+    if (shuffleBtn || !countEl || !countEl.parentElement) return;
+    shuffleBtn = document.createElement('button');
+    shuffleBtn.type = 'button';
+    shuffleBtn.id = 'shuffle-picks';
+    shuffleBtn.className = 'active-filter';
+    shuffleBtn.style.cursor = 'pointer';
+    shuffleBtn.innerHTML = '<span>⟳ Shuffle picks</span>';
+    shuffleBtn.addEventListener('click', function () {
+      shuffleSeed = (Math.random() * 1e9) | 0;
+      render();
+    });
+    countEl.parentElement.appendChild(shuffleBtn);
+  }
+
+  function render() {
+    var isDefault = !state.q && state.subject === 'all' && state.category === 'all' && state.sort === 'recommended';
+    ensureShuffleBtn();
+    if (shuffleBtn) shuffleBtn.style.display = isDefault ? 'inline-flex' : 'none';
+    var visible = [];
+    if (isDefault) {
+      var ranked = cards.slice().sort(function (a, b) {
+        return Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
+      });
+      var pool = ranked.slice(0, 100);
+      visible = pickTwenty(pool.length ? pool : ranked);
+      for (var i = 0; i < cards.length; i++) cards[i].hidden = visible.indexOf(cards[i]) === -1;
+      for (var k = 0; k < visible.length; k++) grid.appendChild(visible[k]);
+      if (countEl) {
+        countEl.innerHTML = 'Showing <b>' + visible.length + '</b> shuffled picks from the <b>top 100</b> recommended lessons';
+      }
+    } else {
+      for (var c = 0; c < cards.length; c++) {
+        var show = cardMatches(cards[c]);
+        cards[c].hidden = !show;
+        if (show) visible.push(cards[c]);
+      }
+      sortCards(visible);
+      if (countEl) {
+        countEl.innerHTML = 'Showing <b>' + visible.length + '</b> of ' + cards.length + ' lessons';
+      }
     }
     if (empty) empty.style.display = visible.length ? 'none' : 'block';
 

@@ -54,7 +54,7 @@ console.log('sample size: ' + sample.length + ' lessons across ' + Object.keys(b
       m.chapters === (v81 ? 8 : 6) && m.minis === (v81 ? 4 : 3) && (v81 ? m.review : true) && m.sims >= 1;
     if (!ok) { fails++; console.log(`PAGE-FAIL ${slug}: ${JSON.stringify(m)}`); }
   }
-  for (const [name, url] of [['about', 'about.html'], ['lessons', 'lessons.html'], ['8.1', '8.1.html'], ['index', 'index.html']]) {
+  for (const [name, url] of [['about', 'about.html'], ['lessons', 'lessons.html'], ['8.3', '8.3.html'], ['index', 'index.html']]) {
     const m = await check('file:///C:/Users/ruant/OneDrive/Documents/Omnibot/' + url, 'page', name);
     const ok = m.theme && m.overflow === 0;
     if (!ok) { fails++; console.log(`PAGE-FAIL ${name}: ${JSON.stringify(m)}`); }

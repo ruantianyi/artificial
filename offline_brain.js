@@ -117,7 +117,22 @@
     return `<div class="no-humanize mb-2 px-3 py-1.5 bg-${color}-500/10 border border-${color}-500/20 text-${color}-600 dark:text-${color}-400 text-[10px] rounded-lg uppercase tracking-wider font-bold">${html}</div>`;
   }
 
-  async function routeChatMessage(text, intent) {
+  async function routeChatMessage(text, intent, attachments) {
+    /* AI Hub route wins when the user wired one up for chat. */
+    if (window.AIHub) {
+      try {
+        const cred = window.AIHub.resolve('chat');
+        if (cred) {
+          const out = await window.AIHub.complete('chat', {
+            system: 'You are Anthocyan AI, a highly advanced educational assistant. The user may be under 18: stay academic, safe, clean and sophisticated. Use LaTeX ($...$, $$...$$) for equations. Be deep and thorough with no fluff.',
+            user: text, attachments: attachments || [], maxTokens: 2048
+          });
+          if (out && out.trim()) {
+            return banner(cred.kind === 'local' ? 'local' : 'cloud', (cred.kind === 'local' ? '⚡ ' : '☁ ') + esc(cred.label)) + fmtPlain(out);
+          }
+        }
+      } catch (e) { /* fall through to legacy engines */ }
+    }
     const eng = (typeof aiEngine !== 'undefined') ? aiEngine : 'auto';
     const wantLocal = eng === 'local' || eng === 'auto';
     const wantCloud = eng === 'cloud' || eng === 'auto';

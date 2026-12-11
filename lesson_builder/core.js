@@ -4507,17 +4507,30 @@
      --------------------------------------------------------------------- */
   var mathMarksArmed = false;
 
-  /* Flag equations that overflow their box so CSS can show a swipe cue. */
+  /* Auto-fit equations to their box width so long math never needs a
+     horizontal scrollbar: shrink font just enough to fit (floor 50%), so the
+     page scrolls vertically only. Runs after typeset, fonts and resize. */
   function markOverflowingMath() {
-    var nodes;
-    try { nodes = document.querySelectorAll('mjx-container'); } catch (e) { return; }
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (el.closest && el.closest('mjx-assistive-mml')) continue;
-      var over = false;
-      try { over = el.scrollWidth > el.clientWidth + 8; } catch (e) {}
-      if (el.classList) el.classList.toggle('math-scroll', !!over);
-    }
+    var run = function () {
+      var nodes;
+      try { nodes = document.querySelectorAll('mjx-container'); } catch (e) { return; }
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.closest && el.closest('mjx-assistive-mml')) continue;
+        try {
+          el.style.fontSize = '';
+          var sw = el.scrollWidth, cw = el.clientWidth;
+          if (cw > 0 && sw > cw + 8) {
+            var scale = Math.max(0.5, cw / sw);
+            el.style.fontSize = (scale * 100).toFixed(1) + '%';
+          }
+        } catch (e) {}
+        if (el.classList) el.classList.toggle('math-scroll', false);
+      }
+    };
+    /* Measure synchronously: layout is readable right after typeset, and this
+       must also work where rAF never fires (background tabs, prerender). */
+    try { run(); } catch (e) {}
     if (!mathMarksArmed) {
       mathMarksArmed = true;
       try {

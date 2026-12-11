@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortex Dynamics and Circulation · Anthocyan AI Lessons</title>
+<meta name="description" content="The skeleton of fluid motion: vorticity, Kelvin circulation theorem, point-vortex pairs, Rankine vortices, streets and lift, and quantized quantum vortices.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lesson_builder/core.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.5</span><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main"><div class="reading-progress"><span id="rp"></span></div>
+<section class="hero lesson-hero"><div class="hero-inner">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../about.html">Home</a><span class="sep">/</span><a href="../lessons.html">Lessons</a><span class="sep">/</span><span class="current">Vortex Dynamics and Circulation</span></nav>
+<div class="hero-badges"><span class="badge subject">Physics</span><span class="badge category">Fluids</span><span class="badge interactive">1 simulation</span></div>
+<h1 class="hero-title">Vortex Dynamics and Circulation</h1>
+<p class="hero-sub">Tornadoes, wakes, and wing lift share one skeleton: spinning filaments that refuse to die. You will orbit vortex pairs, profile a tornado, and quantize whirlpools in superfluids.</p>
+<div class="library-stats"><span class="library-stat"><b>~47 min</b> estimated</span><span class="library-stat"><b>6</b> chapters</span><span class="library-stat"><b>1</b> simulation</span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#simulator">Try the simulator</a><a class="btn btn-ghost" href="#quiz">Skip to the test</a></div>
+</div></section>
+
+<section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>Vortex pair lab</h3><p>Dial two circulations to orbit twins, fire dipoles across the tank, or freeze one vortex with an equal foe.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Vortex 1 strength <input type="range" id="sim-a" min="-50" max="50" value="30" step="2"><b id="sim-a-v">–</b></label>
+<label>Vortex 2 strength <input type="range" id="sim-b" min="-50" max="50" value="30" step="2"><b id="sim-b-v">–</b></label>
+</div>
+<div class="sim-metrics"><span>Pair separation (px) <b id="sim-m1">–</b></span><span>Centroid speed (px/s) <b id="sim-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
+</section>
+
+<div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1 · Spin of the flow</a><a href="#chapter-2">2 · Kelvin keeps it forever</a><a href="#chapter-3">3 · Point-vortex ballet</a><a href="#chapter-4">4 · Rankine: tornado in a formula</a><a href="#chapter-5">5 · Streets, shedding, and lift</a><a href="#chapter-6">6 · Vortices go quantum</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
+<div class="lesson-body">
+
+<section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>Spin of the flow</h2></div></div>
+<div class="prose"><p>The <strong>vorticity</strong> $\boldsymbol{\omega} = \nabla\times\mathbf{v}$ measures local spin: twice the angular velocity of a fluid parcel. Shear layers, boundary layers, and wakes all carry intense vorticity. Its flux through a surface is the <strong>circulation</strong> $\Gamma = \oint\mathbf{v}\cdot d\mathbf{l}$ — the signed swirl around any loop.</p><p><strong>Stokes' theorem</strong> joins them: $\Gamma = \int\boldsymbol{\omega}\cdot d\mathbf{A}$. <strong>Irrotational</strong> flow ($\boldsymbol{\omega} = 0$) still swirls around bodies — a point vortex is irrotational everywhere but its core. Zero curl does not mean zero turning.</p><p>Vorticity cannot be created inside inviscid uniform flow; it enters at boundaries and sharp edges. Every wingtip trail and paddle stir starts at a wall. <strong>Boundaries are vorticity factories</strong>.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Circulation–vorticity</div><div class="formula-tex">$$\Gamma = \oint \mathbf{v}\cdot d\mathbf{l} = \int \boldsymbol{\omega}\cdot d\mathbf{A}$$</div><div class="formula-note">Signed swirl; Stokes joins loop to surface.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Loop integral of velocity equaling vorticity flux" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f8fafc"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Loops count spin</text><ellipse cx="400" cy="230" rx="180" ry="110" fill="none" stroke="#0d9488" stroke-width="3"/><polygon points="580,230 564,220 564,240" fill="#0d9488"/><text x="400" y="150" font-family="Inter,sans-serif" font-size="16" fill="#0d9488" text-anchor="middle">∮v·dl</text><circle cx="340" cy="220" r="14" fill="none" stroke="#7c3aed" stroke-width="2"/><circle cx="430" cy="250" r="14" fill="none" stroke="#7c3aed" stroke-width="2"/><circle cx="470" cy="205" r="14" fill="none" stroke="#7c3aed" stroke-width="2"/><text x="400" y="350" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">= ∫ω·dA inside</text><text x="400" y="400" font-family="Inter,sans-serif" font-size="16" fill="#475569" text-anchor="middle">Every interior eddy contributes its spin.</text></svg></div><figcaption><span class="fig-num">Figure 1.1</span> Circulation totals the vorticity inside.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Swirl of solid rotation</h3></div><div class="example-problem">Rigid rotation has $v = 2$ m/s at $r = 1$ m. Find $\Gamma = 2\pi r v$.</div><ol class="example-steps"><li>Write $\Gamma = 2\pi\times 1\times 2 = 4\pi$.</li><li>Evaluate: $12.566$.</li><li>Round: $12.6$ m²/s.</li></ol><div class="example-result">$\Gamma \approx 12.6$ m²/s. Rigid spin piles circulation fast.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="12.6"><div class="check-q"><span class="check-num">1</span><span>Circulation in m²/s? (1 decimal)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1 chapter 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;vorticity&quot;]"><div class="check-q"><span class="check-num">2</span><span>Curl of velocity?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2 chapter 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>Kelvin keeps it forever</h2></div></div>
+<div class="prose"><p>For inviscid barotropic flow with conservative body forces, <strong>Kelvin's circulation theorem</strong> states $D\Gamma/Dt = 0$ following any material loop. Start irrotational, stay irrotational — vorticity is <strong>frozen into the fluid</strong>. Viscosity, shocks, and baroclinicity are the only escape routes.</p><p><strong>Helmholtz's laws</strong> sharpen the picture: vortex lines move with the fluid, vortex strength stays constant, and tubes stretch or tilt but never end mid-fluid. Stretching a tube halves its area and doubles its spin — the <strong>bathtub vortex</strong> and the tornado's mesocyclone alike.</p><p>Tornadoes stretch kilometer-wide rotation into hundred-meter funnels, amplifying spin a hundredfold. <strong>Vortex stretching</strong> is the master amplifier of geophysical flows. Conservation plus geometry makes monsters.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Kelvin theorem</div><div class="formula-tex">$$\frac{D\Gamma}{Dt} = 0$$</div><div class="formula-note">Material loop; inviscid barotropic conservative flow.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Vortex tube stretching with spin doubling as area halves" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f8fafc"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Stretch to spin up</text><rect x="150" y="150" width="120" height="160" fill="none" stroke="#0d9488" stroke-width="3"/><text x="210" y="250" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">ω</text><text x="300" y="235" font-family="Inter,sans-serif" font-size="26" fill="#0f172a">→</text><rect x="360" y="110" width="60" height="240" fill="none" stroke="#dc2626" stroke-width="3"/><text x="390" y="235" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">2ω</text><text x="500" y="200" font-family="Inter,sans-serif" font-size="16" fill="#0f172a">area halved:</text><text x="500" y="224" font-family="Inter,sans-serif" font-size="16" fill="#0f172a">spin doubled</text><text x="400" y="400" font-family="Inter,sans-serif" font-size="16" fill="#475569" text-anchor="middle">Γ = ωA stays fixed: geometry trades for spin.</text></svg></div><figcaption><span class="fig-num">Figure 2.1</span> Tube stretching amplifies vorticity at fixed circulation.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Stretching a tube</h3></div><div class="example-problem">A vortex tube with $\omega = 2$/s is stretched until its area halves. Find the new $\omega$.</div><ol class="example-steps"><li>Kelvin: $\Gamma = \omega A$ is conserved.</li><li>Halved area needs doubled spin: $2\times 2$.</li><li>Result: $4$/s.</li></ol><div class="example-result">$\omega = 4$/s. Stretching is nature's spin amplifier.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="4"><div class="check-q"><span class="check-num">1</span><span>New spin rate per s?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1 chapter 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;circulation&quot;]"><div class="check-q"><span class="check-num">2</span><span>Quantity frozen into material loops?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2 chapter 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>Point-vortex ballet</h2></div></div>
+<div class="prose"><p>A <strong>point vortex</strong> of strength $\Gamma$ spins the plane with $v_\theta = \Gamma/2\pi r$ — the fluid cousin of a current-carrying wire. Vortices advect each other but never themselves: pairs dance while singles sit still. The simulator integrates exactly this <strong>Biot–Savart</strong> law live.</p><p>Equal twins <strong>orbit</strong> their midpoint with period $T = 2\pi^2d^2/\Gamma$; opposite pairs form a <strong>dipole</strong> translating at $V = \Gamma/2\pi d$ forever. Smoke rings are dipoles looped into circles. Set the sliders equal, then opposite, and feel the two gaits.</p><p>Behind every cylinder, alternately shed vortices weave a <strong>von Kármán street</strong> — the flag's flutter and the wire's song. Shedding frequency obeys $St = fD/U \approx 0.2$. Ballet becomes engineering: chimneys spiral-strake against it.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Pair orbit period</div><div class="formula-tex">$$T = \frac{2\pi^2 d^2}{\Gamma}$$</div><div class="formula-note">Equal twins separated by $d$; dipoles translate instead.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Orbiting twins versus translating dipole pair" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f8fafc"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Orbit or translate</text><text x="200" y="80" font-family="Inter,sans-serif" font-size="18" font-weight="700" fill="#0d9488" text-anchor="middle">Γ + Γ: orbit</text><circle cx="160" cy="220" r="12" fill="#f59e0b"/><circle cx="240" cy="220" r="12" fill="#f59e0b"/><ellipse cx="200" cy="220" rx="70" ry="50" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="7 5"/><text x="580" y="80" font-family="Inter,sans-serif" font-size="18" font-weight="700" fill="#7c3aed" text-anchor="middle">Γ − Γ: dipole</text><circle cx="540" cy="220" r="12" fill="#f59e0b"/><circle cx="620" cy="220" r="12" fill="#38bdf8"/><line x1="500" y1="280" x2="660" y2="280" stroke="#7c3aed" stroke-width="3"/><polygon points="660,280 646,272 646,288" fill="#7c3aed"/><text x="400" y="400" font-family="Inter,sans-serif" font-size="16" fill="#475569" text-anchor="middle">Sign decides the gait: waltz or march.</text></svg></div><figcaption><span class="fig-num">Figure 3.1</span> Same-sign pairs orbit; opposite pairs march.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Timing the waltz</h3></div><div class="example-problem">Find $T = 2\pi^2d^2/\Gamma$ for $d = 2$ m and $\Gamma = 10$ m²/s.</div><ol class="example-steps"><li>$2\pi^2 = 19.74$; $d^2 = 4$.</li><li>Multiply: $19.74\times 4 = 78.96$.</li><li>Divide: $78.96/10 = 7.90$ s.</li></ol><div class="example-result">$T \approx 7.9$ s. Weak far pairs waltz slowly.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="7.9"><div class="check-q"><span class="check-num">1</span><span>Orbit period in s? (1 decimal)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1 chapter 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;von karman&quot;,&quot;karman street&quot;,&quot;karman&quot;]"><div class="check-q"><span class="check-num">2</span><span>Alternating wake pattern behind cylinders?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2 chapter 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>Rankine: tornado in a formula</h2></div></div>
+<div class="prose"><p>Real vortices cap their cores: the <strong>Rankine vortex</strong> rotates rigidly inside radius $a$ ($v = \Gamma r/2\pi a^2$) and freely outside ($v = \Gamma/2\pi r$). Peak wind $v_{\max} = \Gamma/2\pi a$ sits exactly at the core edge. One formula sketches tornadoes, hurricanes, and whirlpools.</p><p>Tornado cores ($a \sim 50$ m, $v \sim 80$ m/s) carry $\Gamma \sim 2.5\times 10^4$ m²/s; hurricanes ($a \sim 30$ km, $v \sim 60$ m/s) carry a thousand times more. <strong>Core pressure drop</strong> $\Delta P \sim \rho v^2$ explodes houses outward. Wind plus suction destroys.</p><p>Dust and water trace only the visible core: radar velocity couplets reveal the true $\Gamma$. <strong>Mobile Doppler</strong> trucks chase Rankine profiles across the plains. Fit the curve, rate the twister.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Rankine profile</div><div class="formula-tex">$$v = \frac{\Gamma r}{2\pi a^2}\ (r<a), \quad v = \frac{\Gamma}{2\pi r}\ (r>a)$$</div><div class="formula-note">Solid core, free exterior; peak at $r = a$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Rankine velocity rising in the core then falling outside" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f8fafc"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Peak wind at the core edge</text><line x1="90" y1="360" x2="710" y2="360" stroke="#0f172a" stroke-width="2"/><line x1="90" y1="360" x2="90" y2="80" stroke="#0f172a" stroke-width="2"/><text x="400" y="392" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">radius →</text><line x1="100" y1="355" x2="330" y2="140" stroke="#0d9488" stroke-width="4"/><path d="M330,140 C420,190 520,260 690,330" fill="none" stroke="#0d9488" stroke-width="4"/><circle cx="330" cy="140" r="8" fill="#dc2626"/><text x="330" y="115" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle">v_max at a</text><text x="200" y="280" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">solid core</text><text x="520" y="280" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">1/r decay</text><text x="400" y="420" font-family="Inter,sans-serif" font-size="16" fill="#475569" text-anchor="middle">Linear rise, hyperbolic fall, sharp peak between.</text></svg></div><figcaption><span class="fig-num">Figure 4.1</span> The Rankine profile peaks exactly at the core radius.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Weighing a tornado</h3></div><div class="example-problem">Find $\Gamma = 2\pi a v_{\max}$ for $a = 50$ m and $v_{\max} = 80$ m/s.</div><ol class="example-steps"><li>Multiply: $2\pi\times 50\times 80 = 8000\pi$.</li><li>Evaluate: $25132.7$.</li><li>Round: $25133$ m²/s.</li></ol><div class="example-result">$\Gamma \approx 25133$ m²/s — an EF4's signature circulation.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="25133"><div class="check-q"><span class="check-num">1</span><span>Tornado circulation in m²/s?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1 chapter 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;rankine&quot;]"><div class="check-q"><span class="check-num">2</span><span>Solid-core vortex model?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2 chapter 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Streets, shedding, and lift</h2></div></div>
+<div class="prose"><p>Flow past a bluff body sheds alternating vortices at <strong>Strouhal number</strong> $St = fD/U \approx 0.2$ over a vast Reynolds range. Each shedding flips the wake's side force — power lines gallop, bridges must damp. The <strong>Tacoma Narrows</strong> lesson echoes in every chimney strake.</p><p>Wings exploit bound vorticity instead: the <strong>Kutta–Joukowski theorem</strong> $L' = \rho U\Gamma$ says lift per span equals density times speed times circulation. Starting vortices shed at takeoff endow the wing with equal opposite $\Gamma$. Lift is rented circulation.</p><p><strong>Wingtip vortices</strong> trail for miles, rolling small followers dangerously. Airports space departures by wake category. Vorticity drawn in textbooks drags real aluminum.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Kutta–Joukowski lift</div><div class="formula-tex">$$L' = \rho\,U\,\Gamma$$</div><div class="formula-note">Lift per unit span; $\Gamma$ bound circulation.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Alternating vortex street behind a cylinder" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f8fafc"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">The street that sings</text><circle cx="150" cy="220" r="26" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/><circle cx="260" cy="180" r="14" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="340" cy="260" r="14" fill="none" stroke="#7c3aed" stroke-width="3"/><circle cx="420" cy="180" r="14" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="500" cy="260" r="14" fill="none" stroke="#7c3aed" stroke-width="3"/><circle cx="580" cy="180" r="14" fill="none" stroke="#0d9488" stroke-width="3"/><text x="400" y="350" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">flow →   St = fD/U ≈ 0.2</text><text x="400" y="400" font-family="Inter,sans-serif" font-size="16" fill="#475569" text-anchor="middle">Alternate shedding rocks the body sideways.</text></svg></div><figcaption><span class="fig-num">Figure 5.1</span> Alternate shedding drives flow-induced vibration.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Lift per meter</h3></div><div class="example-problem">Find $L' = \rho U\Gamma$ for $\rho = 1.2$ kg/m³, $U = 50$ m/s, $\Gamma = 5$ m²/s.</div><ol class="example-steps"><li>Multiply: $1.2\times 50 = 60$.</li><li>Times $5$: $300$.</li><li>Units: N/m.</li></ol><div class="example-result">$L' = 300$ N/m. Circulation literally lifts.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="300"><div class="check-q"><span class="check-num">1</span><span>Lift per span in N/m?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1 chapter 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;strouhal&quot;]"><div class="check-q"><span class="check-num">2</span><span>Shedding number fD/U?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2 chapter 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>Vortices go quantum</h2></div></div>
+<div class="prose"><p>In superfluid helium and atomic condensates, circulation comes in lumps: <strong>$\Gamma = n\,h/m$</strong>, the quantum of whirling. Single-valued wavefunctions forbid fractions. Each <strong>quantum vortex</strong> threads a core of pure normal fluid one atom wide.</p><p>Spin a superfluid bucket and vortices crystallize into a triangular <strong>Abrikosov-like lattice</strong> of density $n_v = 2\Omega/\kappa$ ($\kappa = h/m$). Rotating BECs photograph these lattices directly — quantum whirlpools in tidy rows. Turbulence becomes a tangle of quantized threads.</p><p>Neutron stars glitch when crust-pinned vortices catastrophically unpin, dumping angular momentum. <strong>Pulsar glitches</strong> are quantum-vortex avalanches on stellar scales. The smallest whirlpools shake whole stars.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Circulation quantum</div><div class="formula-tex">$$\Gamma = n\,\frac{h}{m}$$</div><div class="formula-note">$n$ integer; He-4: $\kappa = 9.97\times 10^{-8}$ m²/s.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Triangular lattice of quantum vortices in a rotating superfluid" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f8fafc"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Whirlpools in formation</text><circle cx="300" cy="150" r="10" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="380" cy="150" r="10" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="460" cy="150" r="10" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="340" cy="220" r="10" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="420" cy="220" r="10" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="380" cy="290" r="10" fill="none" stroke="#0d9488" stroke-width="3"/><text x="400" y="350" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">each carries exactly h/m</text><text x="400" y="400" font-family="Inter,sans-serif" font-size="16" fill="#475569" text-anchor="middle">Rotation crystallizes into countable quanta.</text></svg></div><figcaption><span class="fig-num">Figure 6.1</span> Each lattice site holds one quantum of circulation.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Spacing the lattice</h3></div><div class="example-problem">Vortex density $n_v = 2\Omega/\kappa$ with $\Omega = 1$/s and $\kappa = 9.97\times 10^{-8}$ m²/s. Find the lattice spacing $1/\sqrt{n_v}$ in μm.</div><ol class="example-steps"><li>Density: $2/9.97\times 10^{-8} = 2.006\times 10^7$/m².</li><li>Root: $\sqrt{2.006\times 10^7} = 4479$/m.</li><li>Invert: $2.233\times 10^{-4}$ m $= 223$ μm.</li></ol><div class="example-result">Spacing $\approx 223$ μm — visible under a microscope.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="223"><div class="check-q"><span class="check-num">1</span><span>Lattice spacing in μm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1 chapter 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;quantum&quot;,&quot;h/m&quot;,&quot;planck&quot;]"><div class="check-q"><span class="check-num">2</span><span>Circulation comes in units of ...?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2 chapter 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+
+<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<div class="check" data-check data-answer="12.6"><div class="check-q"><span class="check-num">1</span><span>Circulation in m²/s (r=1, v=2)? (1 decimal)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="4"><div class="check-q"><span class="check-num">2</span><span>Spin after area halves (from 2/s)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="7.9"><div class="check-q"><span class="check-num">3</span><span>Pair orbit period in s (d=2, Γ=10)? (1 decimal)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="25133"><div class="check-q"><span class="check-num">4</span><span>Tornado Γ in m²/s (a=50, vmax=80)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="300"><div class="check-q"><span class="check-num">5</span><span>Lift per span in N/m (worked example)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;kutta-joukowski&quot;,&quot;kutta joukowski&quot;,&quot;kutta&quot;,&quot;joukowski&quot;]"><div class="check-q"><span class="check-num">6</span><span>L′ = ρUΓ is whose theorem?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</section>
+
+<section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.5 · Runs offline in your browser.</p></div></footer>
+<script id="lesson-data" type="application/json">{"meta":{"slug":"vortex_dynamics","title":"Vortex Dynamics and Circulation","subject":"Physics","category":"Fluids","minutes":47},"content":{"slug":"vortex_dynamics","title":"Vortex Dynamics and Circulation","sim":{"type":"generic","title":"Vortex pair lab","description":"Dial two circulations to orbit twins, fire dipoles across the tank, or freeze one vortex with an equal foe.","config":{},"sliders":[{"key":"vortex_1_strength","label":"Vortex 1 strength","min":-50,"max":50,"step":2,"value":30,"unit":""},{"key":"vortex_2_strength","label":"Vortex 2 strength","min":-50,"max":50,"step":2,"value":30,"unit":""}]},"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"Vorticity is defined as which quantity?","o":["$\\nabla\\times\\mathbf{v}$","$\\nabla\\cdot\\mathbf{v}$","$\\mathbf{v}^2$","$\\partial_t\\mathbf{v}$"],"a":0},{"t":"sa","d":1,"q":"Circulation in m²/s for $r=1$, $v=2$? (1 decimal)","a":12.6},{"t":"mc","d":2,"q":"Circulation equals vorticity flux by which theorem?","o":["Pythagoras","Stokes","Bernoulli","Torricelli"],"a":1},{"t":"sa","d":2,"q":"$4\\pi$ to 1 decimal?","a":12.6},{"t":"mc","d":3,"q":"Irrotational means which condition?","o":["$\\mathbf{v}=0$","$\\boldsymbol{\\omega}=0$","$P=0$","$\\rho=0$"],"a":1},{"t":"sa","d":4,"q":"Circulation for $r=2$, $v=3$? (nearest)","a":38},{"t":"mc","d":5,"q":"Vorticity enters flow at which places?","o":["Boundaries and edges","Sky","Nowhere","Mid-fluid"],"a":0},{"t":"mc","d":1,"q":"Kelvin theorem states which conservation?","o":["$E$ constant","$D\\Gamma/Dt=0$","$D\\Gamma/Dt=1$","$\\Gamma=0$"],"a":1},{"t":"sa","d":1,"q":"Spin after area halves (from 2/s)?","a":4},{"t":"mc","d":2,"q":"Vortex lines move with which medium?","o":["Light","Walls","The fluid","Air"],"a":2},{"t":"sa","d":2,"q":"Spin if area quarters (from 2/s)?","a":8},{"t":"mc","d":3,"q":"Kelvin needs which fluid?","o":["Granular","Viscous","Inviscid barotropic","Plasma"],"a":2},{"t":"sa","d":4,"q":"Spin if area drops $10\\times$ (from 1/s)?","a":10},{"t":"mc","d":5,"q":"Tornado intake amplifies by which process?","o":["Cooling","Vortex stretching","Drying","Heating"],"a":1},{"t":"mc","d":1,"q":"Point-vortex speed falls as which power?","o":["$r^2$","Constant","$1/r$","$r$"],"a":2},{"t":"sa","d":1,"q":"Orbit period in s for $d=2$, $\\Gamma=10$? (1 decimal)","a":7.9},{"t":"mc","d":2,"q":"Equal twins do which motion?","o":["Fly apart","Merge","Sit still","Orbit midpoint"],"a":3},{"t":"sa","d":2,"q":"Dipole speed $V=\\Gamma/2\\pi d$ for $\\Gamma=10$, $d=2$? (2 decimals)","a":0.8},{"t":"mc","d":3,"q":"Opposite pairs form which structure?","o":["Static","Shock","Orbit","Dipole translating"],"a":3},{"t":"sa","d":4,"q":"Period for $2\\times$ separation (from 7.9)? (1 decimal)","a":31.6},{"t":"mc","d":5,"q":"Smoke rings are dipoles looped into which shape?","o":["Points","Lines","Circles","Sheets"],"a":2},{"t":"mc","d":1,"q":"Rankine core rotates in which way?","o":["Freely","Still","Chaotic","Rigidly"],"a":3},{"t":"sa","d":1,"q":"Tornado $\\Gamma$ for $a=50$, $v=80$?","a":25133},{"t":"mc","d":2,"q":"Peak wind sits at which radius?","o":["Core edge $a$","Infinity","$2a$","Center"],"a":0},{"t":"sa","d":2,"q":"$v_{max}$ for $\\Gamma=25133$, $a=50$?","a":80},{"t":"mc","d":3,"q":"Outside the core, speed falls as which power?","o":["$1/r$","$r^2$","Constant","$r$"],"a":0},{"t":"sa","d":4,"q":"$\\Gamma$ for $a=25$, $v=80$?","a":12566},{"t":"mc","d":5,"q":"Core pressure drop scales as which quantity?","o":["$1/v$","$a$","$v$","$\\rho v^2$"],"a":3},{"t":"mc","d":1,"q":"Strouhal number is about which value?","o":["2","0.2","20","0.002"],"a":1},{"t":"sa","d":1,"q":"Lift per span in N/m for the worked example?","a":300},{"t":"mc","d":2,"q":"Kutta-Joukowski lift is which product?","o":["$\\rho U\\Gamma$","$\\rho U$","$U\\Gamma^2$","$\\rho g$"],"a":0},{"t":"sa","d":2,"q":"Shedding $f$ in Hz for $D=0.1$, $U=10$ ($St=0.2$)?","a":20},{"t":"mc","d":3,"q":"Takeoff endows wings with which vorticity?","o":["None","Bound plus starting pair","Random","Vertical"],"a":1},{"t":"sa","d":4,"q":"Lift for $2\\times$ speed (from 300)?","a":600},{"t":"mc","d":5,"q":"Chimneys fight shedding with which fix?","o":["Spiral strakes","Heat","Oil","Paint"],"a":0},{"t":"mc","d":1,"q":"Quantum circulation comes in units of which ratio?","o":["$e$","$h/m$","$h$","$m$"],"a":1},{"t":"sa","d":1,"q":"Lattice spacing in μm for the worked example?","a":223},{"t":"mc","d":2,"q":"Vortex lattices appear in which fluids?","o":["Oil","Water","Rotating superfluids","Air"],"a":2},{"t":"sa","d":2,"q":"$\\kappa=h/m$ for He-4 in $10^{-8}$ m²/s? (2 decimals)","a":9.97},{"t":"mc","d":3,"q":"Pulsar glitches come from which events?","o":["Mergers","Impacts","Vortex unpinning","Cooling"],"a":2}]}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      var isDark = next === 'dark';
+      try { localStorage.setItem('anthocyan_theme', next); } catch (e) {}
+      try { localStorage.setItem('omni_light_mode', isDark ? 'false' : 'true'); } catch (e) {}
+      sync();
+    });
+  });
+  var rp = document.getElementById('rp');
+  addEventListener('scroll', function () {
+    if (!rp) return;
+    var h = document.body.scrollHeight - innerHeight;
+    rp.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
+  /* MAIN SIM */
+  var running = true, t = 0;
+  function draw() {
+    var cv = document.getElementById('sim-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var A = Number(document.getElementById('sim-a').value);
+    var B = Number(document.getElementById('sim-b').value);
+    var dark = root.getAttribute('data-theme') === 'dark';
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+
+    var G1 = A * 2000, G2 = B * 2000;
+    document.getElementById('sim-a-v').textContent = (G1 / 2000).toFixed(0);
+    document.getElementById('sim-b-v').textContent = (G2 / 2000).toFixed(0);
+    var dt = 0.016, eps = 900;
+    if (!cv._v || cv._a !== A || cv._b !== B || (cv._lt !== undefined && cv._lt > t)) {
+      cv._v = [[330, 210], [470, 210]]; cv._a = A; cv._b = B;
+      cv._tr = [];
+      for (var i = 0; i < 220; i++) cv._tr.push([Math.random() * 800, Math.random() * 420, 0]);
+    }
+    cv._lt = t;
+    function vel(x, y, skip) {
+      var vx = 0, vy = 0;
+      var GS = [G1, G2];
+      for (var k = 0; k < 2; k++) {
+        if (k === skip) continue;
+        var dx = x - cv._v[k][0], dy = y - cv._v[k][1], r2 = dx * dx + dy * dy + eps;
+        vx += -GS[k] * dy / (2 * Math.PI * r2); vy += GS[k] * dx / (2 * Math.PI * r2);
+      }
+      return [vx, vy];
+    }
+    var v1 = vel(cv._v[0][0], cv._v[0][1], 0), v2 = vel(cv._v[1][0], cv._v[1][1], 1);
+    var c0x = (cv._v[0][0] + cv._v[1][0]) / 2, c0y = (cv._v[0][1] + cv._v[1][1]) / 2;
+    cv._v[0][0] += v1[0] * dt; cv._v[0][1] += v1[1] * dt;
+    cv._v[1][0] += v2[0] * dt; cv._v[1][1] += v2[1] * dt;
+    cv._v.forEach(function (q) {
+      if (q[0] < 10) q[0] = 10; if (q[0] > 790) q[0] = 790;
+      if (q[1] < 10) q[1] = 410; if (q[1] > 410) q[1] = 10;
+    });
+    var c1x = (cv._v[0][0] + cv._v[1][0]) / 2, c1y = (cv._v[0][1] + cv._v[1][1]) / 2;
+    var csp = Math.hypot(c1x - c0x, c1y - c0y) / dt;
+    cv._tr.forEach(function (q) {
+      var w = vel(q[0], q[1], -1);
+      q[0] += w[0] * dt; q[1] += w[1] * dt; q[2]++;
+      if (q[0] < 0 || q[0] > 800 || q[1] < 0 || q[1] > 420 || q[2] > 900) {
+        q[0] = Math.random() * 800; q[1] = Math.random() * 420; q[2] = 0;
+      }
+    });
+    var ink = dark ? '#e2e8f0' : '#0f172a', mut = dark ? '#94a3b8' : '#475569';
+    c.font = '13px Inter,sans-serif';
+    cv._tr.forEach(function (q, qi) {
+      c.fillStyle = qi % 2 ? 'rgba(56,189,248,0.7)' : 'rgba(13,148,136,0.7)';
+      c.fillRect(q[0], q[1], 2.4, 2.4);
+    });
+    var cols = [G1 >= 0 ? '#f59e0b' : '#38bdf8', G2 >= 0 ? '#f59e0b' : '#38bdf8'];
+    cv._v.forEach(function (q, qi) {
+      c.strokeStyle = cols[qi]; c.lineWidth = 2.5;
+      for (var rr = 8; rr <= 32; rr += 12) {
+        c.beginPath(); c.arc(q[0], q[1], rr + Math.sin(t * 3 + rr) * 1.5, 0, 7); c.stroke();
+      }
+      c.lineWidth = 1;
+      c.fillStyle = cols[qi]; c.beginPath(); c.arc(q[0], q[1], 5, 0, 7); c.fill();
+      c.fillStyle = ink; c.fillText('Γ' + (qi + 1), q[0] - 8, q[1] - 38);
+    });
+    var sep = Math.hypot(cv._v[0][0] - cv._v[1][0], cv._v[0][1] - cv._v[1][1]);
+    c.fillStyle = mut;
+    c.fillText(G1 * G2 > 0 ? 'co-rotating: orbiting pair' : (G1 * G2 < 0 ? 'counter-rotating: translating dipole' : 'single vortex drift'), 20, 24);
+    document.getElementById('sim-m1').textContent = sep.toFixed(1);
+    document.getElementById('sim-m2').textContent = csp.toFixed(1);
+
+    t += 0.016;
+  }
+  function loop() { if (running) draw(); requestAnimationFrame(loop); }
+  document.getElementById('sim-pause').addEventListener('click', function (e) {
+    running = !running;
+    e.target.textContent = running ? 'Pause' : 'Resume';
+  });
+  document.getElementById('sim-reset').addEventListener('click', function () { t = 0; draw(); });
+  draw();
+  loop();
+})();
+</script>
+<script src="../ai_hub.js"></script>
+<script src="../quiz_engine.js"></script>
+<script src="../ai_lesson.js"></script>
+<script src="../ai_help.js"></script>
+</body>
+</html>

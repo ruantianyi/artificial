@@ -404,6 +404,9 @@ strong { color: var(--ink); font-weight: 700; }
 }
 .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
 .hero-meta svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
+.library-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; font-size: 0.83rem; color: var(--muted); }
+.library-stat { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.library-stat b { color: var(--ink); font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .btn {
@@ -895,27 +898,26 @@ strong { color: var(--ink); font-weight: 700; }
 }
 .prose mjx-container { color: var(--ink); }
 
-/* Long equations scroll inside their own box instead of overflowing the page.
-   (Inline MathJax containers are display:inline, which ignores max-width and
-   overflow, so they must become inline-block first. Display math keeps its
-   block layout and just gains containment.) */
+/* Long equations auto-fit (JS scales them to the box width) instead of getting
+   their own horizontal scrollbar: the page scrolls vertically, never sideways.
+   (Inline MathJax containers are display:inline, which ignores max-width, so
+   they must become inline-block first.) */
 mjx-container[jax="CHTML"]:not([display="true"]) {
   display: inline-block;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: visible;
 }
 mjx-container[jax="CHTML"][display="true"] {
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: visible;
 }
 
 /* JS adds .math-scroll to equations that actually overflow, as a swipe cue. */
 mjx-container.math-scroll {
-  scrollbar-width: thin;
-  box-shadow: inset -22px 0 14px -12px rgba(13, 148, 136, 0.7);
-  border-radius: 6px;
+  /* Equations auto-fit via the loader; the old scroll-cue pill is retired. */
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 /* v8.1 end-of-lesson review set (reuses .check cards, no JS data needed). */
@@ -930,7 +932,7 @@ mjx-container.math-scroll {
   border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--accent-strong) 22%, var(--line));
   background: linear-gradient(120deg, var(--accent-softer), var(--surface) 62%);
-  overflow-x: auto;
+  overflow-x: visible;
   box-shadow: var(--shadow-xs);
 }
 .formula-card::before {
@@ -951,7 +953,7 @@ mjx-container.math-scroll {
   color: var(--accent);
   margin-bottom: 8px;
 }
-.formula-tex { font-size: 1.06rem; color: var(--ink); overflow-x: auto; padding: 2px 0; }
+.formula-tex { font-size: 1.06rem; color: var(--ink); overflow: visible; padding: 2px 0; }
 .formula-tex mjx-container { margin: 0 !important; }
 .formula-note { margin-top: 9px; font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
 

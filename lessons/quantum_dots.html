@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Dots · Anthocyan AI Lessons</title>
+<meta name="description" content="How nanoscale confinement turns semiconductors into tunable artificial atoms, from the Brus equation to QLEDs and single-photon sources.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lesson_builder/core.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.2</span><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main"><div class="reading-progress"><span id="rp"></span></div>
+<section class="hero lesson-hero"><div class="hero-inner">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../about.html">Home</a><span class="sep">/</span><a href="../lessons.html">Lessons</a><span class="sep">/</span><span class="current">Quantum Dots</span></nav>
+<div class="hero-badges"><span class="badge subject">Physics</span><span class="badge category">Quantum</span><span class="badge interactive">3 simulations</span></div>
+<h1 class="hero-title">Quantum Dots</h1>
+<p class="hero-sub">Shrink a semiconductor small enough and its color becomes a dial you turn with size. You will predict emission wavelengths with the Brus equation, read shell structure like an artificial periodic table, and see how dots light up displays, tag cells, and fire single photons.</p>
+<div class="library-stats"><span class="library-stat"><b>~53 min</b> estimated</span><span class="library-stat"><b>6 chapters</b></span><span class="library-stat"><b>3 simulations</b></span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#simulator">Try the simulator</a><a class="btn btn-ghost" href="#quiz">Skip to the test</a></div>
+</div></section>
+
+<section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>Dot size sets the color</h3><p>Drag the radius and watch the Brus band gap and emission color shift.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Dot radius (nm) <input type="range" id="sim-a" min="1" max="10" value="3" step="0.1"><b id="sim-a-v">3</b></label>
+<label>Bulk band gap (eV) <input type="range" id="sim-b" min="0.4" max="2.6" value="1.74" step="0.01"><b id="sim-b-v">1.74</b></label>
+</div>
+<div class="sim-metrics"><span>Material <b id="sim-mat">CdSe</b></span><span>Dot gap Eg <b id="sim-m1">–</b></span><span>Wavelength <b id="sim-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" data-mat="CdSe">CdSe</button><button type="button" class="btn btn-ghost" data-mat="InP">InP</button><button type="button" class="btn btn-ghost" data-mat="CdS">CdS</button><button type="button" class="btn btn-ghost" data-mat="PbS">PbS</button><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
+</section>
+
+<div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1 · Trapped in a Nanocrystal</a><a href="#chapter-2">2 · Box, Sphere, Brus</a><a href="#chapter-3">3 · Artificial Atoms</a><a href="#chapter-4">4 · Cooking Quantum Dots</a><a href="#chapter-5">5 · Light by Design</a><a href="#chapter-6">6 · One Photon at a Time</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
+<div class="lesson-body">
+
+<section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>Trapped in a Nanocrystal</h2></div></div>
+<div class="prose"><p>A <strong>quantum dot</strong> is a semiconductor crystal so tiny — typically $2$–$10\,\mathrm{nm}$ across, a few thousand atoms — that the electrons inside it feel the walls of the crystal itself. In a large <strong>bulk semiconductor</strong> the allowed electron energies form continuous bands, but squeezing the crystal down reshapes those bands into discrete, atom-like rungs. That is why one material, such as CdSe, can glow green, yellow, or red depending only on crystal size.</p><p>To see why size matters, picture what a photon does when it is absorbed: it kicks an electron up to the conduction band and leaves a hole behind, and the pair stays loosely bound by attraction. This bound pair is called an <strong>exciton</strong>, and in bulk material it orbits with a natural radius called the <strong>exciton Bohr radius</strong> $a_B$, which is about $5.4\,\mathrm{nm}$ in CdSe and $18\,\mathrm{nm}$ in PbS. The Bohr radius is the yardstick of this whole lesson: everything interesting happens when the dot is comparable to or smaller than it.</p><p>When the dot radius satisfies $R \ll a_B$, the exciton is crushed into a space smaller than it wants, and this <strong>strong confinement</strong> regime adds kinetic energy that grows roughly as $1/R^2$. Make the dot smaller and the emitted photon shifts blue; grow it larger and the color slides red toward the bulk band gap. The opposite limit $R \gg a_B$ is <strong>weak confinement</strong>, where the dot behaves almost like bulk with only small size corrections.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Exciton Bohr radius</div><div class="formula-tex">$$a_B = \varepsilon\,\frac{m_0}{\mu}\,a_0$$</div><div class="formula-note">$\varepsilon$ = dielectric constant, $\mu$ = exciton reduced mass, $m_0$ = free electron mass, $a_0 = 0.053\,\mathrm{nm}$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Bulk crystal with a large exciton orbit beside a small quantum dot squeezing the exciton" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><defs><marker id="ah1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0f172a"/></marker></defs><text x="200" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Bulk crystal</text><text x="600" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Quantum dot</text><g fill="#cbd5e1" stroke="#64748b" stroke-width="1"><circle cx="80" cy="120" r="10"/><circle cx="120" cy="120" r="10"/><circle cx="160" cy="120" r="10"/><circle cx="200" cy="120" r="10"/><circle cx="240" cy="120" r="10"/><circle cx="280" cy="120" r="10"/><circle cx="80" cy="160" r="10"/><circle cx="120" cy="160" r="10"/><circle cx="160" cy="160" r="10"/><circle cx="200" cy="160" r="10"/><circle cx="240" cy="160" r="10"/><circle cx="280" cy="160" r="10"/><circle cx="80" cy="200" r="10"/><circle cx="120" cy="200" r="10"/><circle cx="160" cy="200" r="10"/><circle cx="200" cy="200" r="10"/><circle cx="240" cy="200" r="10"/><circle cx="280" cy="200" r="10"/><circle cx="80" cy="240" r="10"/><circle cx="120" cy="240" r="10"/><circle cx="160" cy="240" r="10"/><circle cx="200" cy="240" r="10"/><circle cx="240" cy="240" r="10"/><circle cx="280" cy="240" r="10"/></g><ellipse cx="180" cy="300" rx="110" ry="55" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="8 5"/><circle cx="120" cy="300" r="14" fill="#3b82f6"/><text x="120" y="306" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">e</text><circle cx="240" cy="300" r="14" fill="#ef4444"/><text x="240" y="306" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">h</text><text x="180" y="380" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">free exciton, orbit ≈ a_B</text><line x1="120" y1="330" x2="240" y2="330" stroke="#0f172a" stroke-width="2" marker-start="url(#ah1)" marker-end="url(#ah1)"/><circle cx="600" cy="200" r="100" fill="#fde68a" stroke="#b45309" stroke-width="4"/><circle cx="575" cy="195" r="16" fill="#3b82f6"/><text x="575" y="201" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">e</text><circle cx="625" cy="205" r="16" fill="#ef4444"/><text x="625" y="211" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">h</text><ellipse cx="600" cy="200" rx="42" ry="30" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="8 5"/><line x1="600" y1="200" x2="600" y2="300" stroke="#0f172a" stroke-width="2" marker-end="url(#ah1)"/><text x="616" y="258" font-family="Inter,sans-serif" font-size="17" fill="#0f172a">R &lt;&lt; a_B</text><text x="600" y="380" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">squeezed exciton: strong confinement</text><line x1="360" y1="200" x2="470" y2="200" stroke="#0d9488" stroke-width="4" marker-end="url(#ah1)"/><text x="415" y="185" font-family="Inter,sans-serif" font-size="16" fill="#0d9488" text-anchor="middle">shrink</text></svg></div><figcaption><span class="fig-num">Figure 1.1</span> In bulk the exciton orbits freely at radius $a_B$; in a dot with $R \ll a_B$ it is squeezed, which raises its energy.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Bohr radius of CdSe</h3></div><div class="example-problem">CdSe has $\varepsilon = 10.2$, $m_e^* = 0.13\,m_0$, $m_h^* = 0.45\,m_0$. Compute the exciton Bohr radius $a_B$.</div><ol class="example-steps"><li>Reduced mass: $1/\mu = 1/0.13 + 1/0.45 = 7.69 + 2.22 = 9.91$, so $\mu = 0.101\,m_0$.</li><li>Mass ratio: $m_0/\mu = 1/0.101 = 9.90$.</li><li>Multiply out: $a_B = 10.2 \times 9.90 \times 0.053\,\mathrm{nm} = 5.35\,\mathrm{nm}$.</li></ol><div class="example-result">$a_B \approx 5.4\,\mathrm{nm}$ — dots smaller than this are strongly confined.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="2"><div class="check-q"><span class="check-num">1</span><span>CdSe has $a_B = 5.4$ nm. A dot of radius $2.7$ nm is smaller than $a_B$ by what factor?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;exciton&quot;,&quot;excitons&quot;]"><div class="check-q"><span class="check-num">2</span><span>What bound electron-hole pair is squeezed inside a quantum dot?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>Box, Sphere, Brus</h2></div></div>
+<div class="prose"><p>The simplest model of confinement is the <strong>particle in a box</strong>: a carrier trapped in a well of width $L$ can only occupy standing waves with energies $E_n = n^2 h^2 / 8m^*L^2$ for $n = 1, 2, 3, \dots$. Two lessons fall straight out of that formula: the levels are discrete rather than continuous, and every energy scales as $1/L^2$, so halving the size quadruples the confinement energy. The <strong>effective mass</strong> $m^*$ plays the role of the mass here, and because it is a small fraction of $m_0$ in semiconductors, the shifts land in the electron-volt range of visible light.</p><p>A real dot is closer to a sphere than a cube, so the refinement is the <strong>particle in a sphere</strong>, with states labeled by a radial number $n$ and angular momentum $l$ like atomic orbitals $1s$, $1p$, $1d$. The ground state is set by the first zero of a spherical Bessel function, but the punchline is unchanged: energies still grow as $1/R^2$ as the radius shrinks. Real barriers are finite rather than infinite, which lowers every level a little, yet the $1/R^2$ trend survives and matches experiment.</p><p>Louis Brus combined these ideas into the <strong>Brus equation</strong>: start from the bulk gap, add the electron and hole confinement energies, then subtract their Coulomb attraction, which scales only as $1/R$. For small dots the $1/R^2$ terms win and the gap climbs steeply; for large dots all corrections fade and the bulk gap returns. That single equation turns a transmission-electron-microscope radius into a predicted color, and the simulator at the top of this page evaluates exactly it.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Brus equation</div><div class="formula-tex">$$E_g(R) = E_g^{\mathrm{bulk}} + \frac{h^2}{8R^2}\left(\frac{1}{m_e^*}+\frac{1}{m_h^*}\right) - \frac{1.8\,e^2}{4\pi\varepsilon\varepsilon_0 R}$$</div><div class="formula-note">$E_g^{\mathrm{bulk}}$ = bulk gap; middle term = electron + hole confinement ($\propto 1/R^2$); last term = Coulomb attraction ($\propto 1/R$).</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Potential well with quantized levels n=1,2,3 and standing wave wavefunctions" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><defs><marker id="ah2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0f172a"/></marker></defs><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Particle in a box of width L</text><line x1="150" y1="80" x2="150" y2="380" stroke="#0f172a" stroke-width="5"/><line x1="650" y1="80" x2="650" y2="380" stroke="#0f172a" stroke-width="5"/><line x1="150" y1="380" x2="650" y2="380" stroke="#0f172a" stroke-width="5"/><line x1="150" y1="330" x2="650" y2="330" stroke="#0d9488" stroke-width="3"/><path d="M150,330 Q275,230 400,330 Q525,430 650,330" fill="none" stroke="#3b82f6" stroke-width="3"/><text x="670" y="335" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">n=1, E</text><line x1="150" y1="240" x2="650" y2="240" stroke="#0d9488" stroke-width="3"/><path d="M150,240 Q212,160 275,240 Q337,320 400,240 Q462,160 525,240 Q587,320 650,240" fill="none" stroke="#8b5cf6" stroke-width="3"/><text x="670" y="245" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">n=2, 4E</text><line x1="150" y1="140" x2="650" y2="140" stroke="#0d9488" stroke-width="3"/><path d="M150,140 Q191,80 233,140 Q275,200 316,140 Q358,80 400,140 Q441,200 483,140 Q525,80 566,140 Q608,200 650,140" fill="none" stroke="#ef4444" stroke-width="3"/><text x="670" y="145" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">n=3, 9E</text><line x1="150" y1="405" x2="650" y2="405" stroke="#0f172a" stroke-width="2" marker-start="url(#ah2)" marker-end="url(#ah2)"/><text x="400" y="432" font-family="Inter,sans-serif" font-size="18" fill="#0f172a" text-anchor="middle">width L, with E = h²/8m*L²</text><text x="150" y="110" font-family="Inter,sans-serif" font-size="16" fill="#64748b">V = ∞</text><text x="610" y="110" font-family="Inter,sans-serif" font-size="16" fill="#64748b">V = ∞</text></svg></div><figcaption><span class="fig-num">Figure 2.1</span> Standing waves in a box give $E_n = n^2E$ with $E = h^2/8m^*L^2$; tighter wells push every level up.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Brus gap of a 3 nm CdSe dot</h3></div><div class="example-problem">CdSe: $E_g^{\mathrm{bulk}} = 1.74\,\mathrm{eV}$, confinement constant $C = 3.73\,\mathrm{eV\,nm^2}$, Coulomb constant $D = 0.25\,\mathrm{eV\,nm}$. Find $E_g$ and $\lambda$ for $R = 3\,\mathrm{nm}$.</div><ol class="example-steps"><li>Confinement: $C/R^2 = 3.73/9 = 0.414\,\mathrm{eV}$.</li><li>Coulomb: $D/R = 0.25/3 = 0.083\,\mathrm{eV}$.</li><li>Gap: $E_g = 1.74 + 0.414 - 0.083 = 2.07\,\mathrm{eV}$, so $\lambda = 1240/2.07 = 599\,\mathrm{nm}$ (orange).</li></ol><div class="example-result">$E_g \approx 2.07\,\mathrm{eV}$, $\lambda \approx 599\,\mathrm{nm}$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="4"><div class="check-q"><span class="check-num">1</span><span>A dot shrinks from $R = 4$ nm to $R = 2$ nm. By what factor does the $1/R^2$ confinement energy grow?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;brus&quot;,&quot;brus equation&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which equation adds bulk gap, confinement, and Coulomb terms to predict the dot band gap?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block mini" id="sim2"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Sphere levels vs radius</h3><p>Shrink the sphere and watch the $1s$–$2p$ ladder spread apart.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage sim-stage-mini"><canvas id="sim2-main" width="800" height="320" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls"><label>Radius (nm) <input type="range" id="sim2-a" min="1" max="8" value="3" step="0.1"><b id="sim2-a-v">3</b></label></div>
+<div class="sim-metrics"><span>Ground level E(1s) <b id="sim2-m1">–</b></span><span>1p − 1s spacing <b id="sim2-m2">–</b></span></div>
+</section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>Artificial Atoms</h2></div></div>
+<div class="prose"><p>Confinement reshapes the <strong>density of states</strong>, the count of available electron states per unit energy: bulk 3D material has a smooth $\sqrt{E}$ curve, a quantum well has steps, a wire has spikes, and a dot — confined in all three directions — collapses to a comb of sharp delta-function lines. Each line is one discrete level, so absorption and emission happen at crisp wavelengths instead of broad bands. That sharpness is why dot displays reach purer colors than phosphor screens.</p><p>The levels themselves group into a <strong>shell structure</strong> borrowed from atomic physics: $1s$, $1p$, $1d$, $2s$, with each $(n, l)$ shell holding $g = 2(2l+1)$ electrons once spin is counted. Filling the shells gives total electron counts $2$, $8$, $18$, $20$, known as <strong>magic numbers</strong>, at which a dot is extra stable — the same idea as noble-gas atoms, but with spacings the chemist controls through size. Charging experiments can add electrons one by one and watch this artificial periodic table fill up.</p><p>Because the level spacing (often $0.1$–$0.5\,\mathrm{eV}$) dwarfs room-temperature thermal energy $k_BT \approx 0.026\,\mathrm{eV}$, the shell structure survives on the benchtop, not just in cryostats. Dots are therefore nicknamed <strong>artificial atoms</strong>: tunable, trappable, contactable atoms whose nucleus is the whole nanocrystal. Later chapters exploit this twice — displays use the sharp emission lines, and quantum hardware uses single electrons parked in single shells.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Shell capacity</div><div class="formula-tex">$$g_{nl} = 2(2l+1), \qquad C_n = 2n^2$$</div><div class="formula-note">$g_{nl}$ = electrons per $(n,l)$ shell ($l = 0, 1, 2$ for $s, p, d$); $C_n = 2n^2$ = capacity of atomic shell $n$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Density of states for 3D, 2D, 1D and 0D confinement" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Density of states g(E) vs confinement</text><g font-family="Inter,sans-serif" font-size="16" fill="#0f172a"><text x="110" y="100" text-anchor="middle" font-weight="bold">3D bulk</text><text x="305" y="100" text-anchor="middle" font-weight="bold">2D well</text><text x="500" y="100" text-anchor="middle" font-weight="bold">1D wire</text><text x="695" y="100" text-anchor="middle" font-weight="bold">0D dot</text></g><g stroke="#0f172a" stroke-width="2"><line x1="30" y1="360" x2="190" y2="360"/><line x1="30" y1="360" x2="30" y2="120"/><line x1="225" y1="360" x2="385" y2="360"/><line x1="225" y1="360" x2="225" y2="120"/><line x1="420" y1="360" x2="580" y2="360"/><line x1="420" y1="360" x2="420" y2="120"/><line x1="615" y1="360" x2="775" y2="360"/><line x1="615" y1="360" x2="615" y2="120"/></g><path d="M40,350 Q100,340 120,300 Q145,250 180,140" fill="none" stroke="#3b82f6" stroke-width="4"/><text x="110" y="395" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">√E curve</text><path d="M235,350 L235,300 L285,300 L285,240 L335,240 L335,180 L375,180" fill="none" stroke="#8b5cf6" stroke-width="4"/><text x="305" y="395" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">steps</text><path d="M440,350 L440,270 Q455,270 455,350 M485,350 L485,220 Q500,220 500,350 M530,350 L530,170 Q545,170 545,350" fill="none" stroke="#f59e0b" stroke-width="4"/><text x="500" y="395" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">spikes</text><g stroke="#0d9488" stroke-width="5"><line x1="650" y1="350" x2="650" y2="180"/><line x1="695" y1="350" x2="695" y2="150"/><line x1="740" y1="350" x2="740" y2="210"/></g><text x="695" y="395" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">delta lines</text><text x="400" y="430" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">energy E →</text></svg></div><figcaption><span class="fig-num">Figure 3.1</span> More confinement means sharper states: dots give delta lines, hence narrow, pure-color emission.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Filling through the 1d shell</h3></div><div class="example-problem">How many electrons does it take to fill the $1s$, $1p$, and $1d$ shells of a dot?</div><ol class="example-steps"><li>Capacities: $1s$ has $l = 0$, so $g = 2(2\cdot 0+1) = 2$ electrons.</li><li>$1p$ has $l = 1$, so $g = 2(2\cdot 1+1) = 6$; $1d$ has $l = 2$, so $g = 2(2\cdot 2+1) = 10$.</li><li>Total: $2 + 6 + 10 = 18$ electrons — the third magic number.</li></ol><div class="example-result">$18$ electrons fill the dot through $1d$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="10"><div class="check-q"><span class="check-num">1</span><span>How many electrons fit in the $1d$ shell ($l = 2$) with spin counted?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;artificial&quot;,&quot;artificial atom&quot;]"><div class="check-q"><span class="check-num">2</span><span>Dots with discrete shells are nicknamed ___ atoms. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>Cooking Quantum Dots</h2></div></div>
+<div class="prose"><p>The workhorse recipe is <strong>colloidal synthesis</strong> by <strong>hot injection</strong>: room-temperature precursors are squirted into solvent at roughly $300^\circ\mathrm{C}$, instantly supersaturating it so a burst of tiny nuclei appears all at once. Because every nucleus is born in the same moment, they all grow for the same time and end up nearly the same size. The <strong>LaMer model</strong> describes this in three stages — rising concentration, a nucleation burst that drains it, then slow growth without new nuclei.</p><p>Size control comes from stopping growth at the right moment: higher temperature and longer time grow bigger dots, while quenching (rapid cooling) freezes a chosen radius in place. Left too long, the batch suffers <strong>Ostwald ripening</strong>, where small dots dissolve and feed big ones, broadening the size spread and smearing the color. Chemists then narrow the batch with <strong>size-selective precipitation</strong>, adding a poor solvent drop by drop so the largest dots crash out first.</p><p>Bare dots glow weakly because surface atoms with dangling bonds trap carriers, so growers wrap each core in a wider-gap shell such as ZnS, forming a <strong>core-shell</strong> dot like CdSe/ZnS. The shell confines carriers away from surface traps and can push the <strong>quantum yield</strong> (emitted per absorbed photon) above $90\%$. Finally, <strong>ligand</strong> molecules cap the surface: long oily chains for solvents, or water-friendly ones for biology.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Core-shell diameter</div><div class="formula-tex">$$D = d_{\mathrm{core}} + 2\,N\,t_{\mathrm{ML}}$$</div><div class="formula-note">$D$ = total diameter; $d_{\mathrm{core}}$ = core diameter; $N$ = shell monolayers; $t_{\mathrm{ML}} \approx 0.31\,\mathrm{nm}$ per ZnS monolayer.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="LaMer diagram of concentration versus time with nucleation burst and growth" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><defs><marker id="ah4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0f172a"/></marker></defs><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">LaMer model of hot-injection growth</text><line x1="90" y1="380" x2="740" y2="380" stroke="#0f172a" stroke-width="3" marker-end="url(#ah4)"/><line x1="90" y1="380" x2="90" y2="70" stroke="#0f172a" stroke-width="3" marker-end="url(#ah4)"/><text x="740" y="405" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="end">time →</text><text x="60" y="90" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">conc.</text><line x1="90" y1="300" x2="740" y2="300" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 5"/><text x="730" y="290" font-family="Inter,sans-serif" font-size="15" fill="#64748b" text-anchor="end">solubility</text><line x1="90" y1="170" x2="740" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 5"/><text x="730" y="160" font-family="Inter,sans-serif" font-size="15" fill="#64748b" text-anchor="end">nucleation threshold</text><path d="M90,360 L220,360 L300,120 L360,230 L740,265" fill="none" stroke="#0d9488" stroke-width="5" stroke-linejoin="round"/><circle cx="300" cy="120" r="7" fill="#ef4444"/><text x="175" y="340" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">I · precursor</text><text x="175" y="360" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">build-up</text><text x="300" y="95" font-family="Inter,sans-serif" font-size="16" fill="#ef4444" text-anchor="middle">II · nucleation burst</text><text x="540" y="240" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">III · growth, no new nuclei</text><text x="540" y="330" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">quench here to freeze size ↓</text><line x1="540" y1="310" x2="540" y2="272" stroke="#0f172a" stroke-width="2" marker-end="url(#ah4)"/></svg></div><figcaption><span class="fig-num">Figure 4.1</span> LaMer stages: concentration climbs, a nucleation burst drains it, then uniform growth follows until quenched.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Sizing a core-shell dot</h3></div><div class="example-problem">A CdSe core has diameter $d_{\mathrm{core}} = 4.0\,\mathrm{nm}$. Growers add $N = 3$ monolayers of ZnS shell with $t_{\mathrm{ML}} = 0.31\,\mathrm{nm}$. What is the total diameter?</div><ol class="example-steps"><li>Shell thickness on one side: $N\,t_{\mathrm{ML}} = 3 \times 0.31 = 0.93\,\mathrm{nm}$.</li><li>Both sides add: $2 \times 0.93 = 1.86\,\mathrm{nm}$.</li><li>Total: $D = 4.0 + 1.86 = 5.86\,\mathrm{nm}$.</li></ol><div class="example-result">$D \approx 5.9\,\mathrm{nm}$ total diameter.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="5"><div class="check-q"><span class="check-num">1</span><span>A $3$ nm core gains a shell adding $1$ nm on each side. What is the total diameter in nm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;hot&quot;,&quot;hot injection&quot;]"><div class="check-q"><span class="check-num">2</span><span>Precursors squirted into $300^\circ$C solvent is ___ injection. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block mini" id="sim3"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Absorption and emission spectra</h3><p>Change dot size and Stokes shift to move the spectral peaks.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage sim-stage-mini"><canvas id="sim3-main" width="800" height="320" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls"><label>Dot radius (nm) <input type="range" id="sim3-a" min="2" max="6" value="3" step="0.1"><b id="sim3-a-v">3</b></label><label>Stokes shift (nm) <input type="range" id="sim3-b" min="5" max="40" value="15" step="1"><b id="sim3-b-v">15</b></label></div>
+<div class="sim-metrics"><span>Absorption peak <b id="sim3-m1">–</b></span><span>Emission peak <b id="sim3-m2">–</b></span></div>
+</section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Light by Design</h2></div></div>
+<div class="prose"><p>A dot absorbs any photon with energy above its gap, then the carrier relaxes to the band edge before emitting, so emission always sits slightly red of absorption. This red offset is the <strong>Stokes shift</strong> (typically $10$–$30\,\mathrm{nm}$), and the emission line itself is narrow — a full width of $25$–$35\,\mathrm{nm}$ — because every dot in a uniform batch shares nearly one gap. The converter you will use all chapter is $E = hc/\lambda$, or about $1240\,\mathrm{eV\,nm}$ divided by the wavelength in nanometers.</p><p>The flagship product is the <strong>QLED display</strong>: a blue backlight pumps red and green dot films, and their narrow lines mix with the blue to cover a wider <strong>color gamut</strong> than white-LED LCDs. Because the wavelengths are set by size, one chemistry serves every pixel color, and the films slot into existing LCD factories. Electroluminescent dots driven directly by current are the next step toward thinner, more efficient panels.</p><p>Beyond screens, dots tag biology and harvest sunlight: <strong>bioimaging</strong> uses bright, bleach-resistant dots (often near-infrared, where tissue is transparent) to track single molecules inside cells, while <strong>quantum-dot solar cells</strong> and luminescent concentrators exploit gaps tuned to slices of the solar spectrum. PbS dots with gaps near $1\,\mathrm{eV}$ catch infrared photons that silicon misses. In every case the selling point is the same: pick your wavelength by picking your radius.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Photon energy</div><div class="formula-tex">$$E = \frac{hc}{\lambda} \approx \frac{1240\,\mathrm{eV\,nm}}{\lambda}$$</div><div class="formula-note">$E$ = photon energy in eV; $\lambda$ = wavelength in nm; $hc \approx 1240\,\mathrm{eV\,nm}$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Five vials of quantum dots glowing from blue to red with matching spectrum peaks" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">One material, every color — set by size</text><g font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle"><rect x="60" y="120" width="70" height="130" rx="8" fill="#1e293b"/><rect x="68" y="160" width="54" height="82" rx="4" fill="#38bdf8"/><text x="95" y="275">2 nm</text><text x="95" y="295">blue</text><rect x="180" y="120" width="70" height="130" rx="8" fill="#1e293b"/><rect x="188" y="160" width="54" height="82" rx="4" fill="#4ade80"/><text x="215" y="275">3 nm</text><text x="215" y="295">green</text><rect x="300" y="120" width="70" height="130" rx="8" fill="#1e293b"/><rect x="308" y="160" width="54" height="82" rx="4" fill="#facc15"/><text x="335" y="275">4 nm</text><text x="335" y="295">yellow</text><rect x="420" y="120" width="70" height="130" rx="8" fill="#1e293b"/><rect x="428" y="160" width="54" height="82" rx="4" fill="#fb923c"/><text x="455" y="275">5 nm</text><text x="455" y="295">orange</text><rect x="540" y="120" width="70" height="130" rx="8" fill="#1e293b"/><rect x="548" y="160" width="54" height="82" rx="4" fill="#ef4444"/><text x="575" y="275">6 nm</text><text x="575" y="295">red</text></g><line x1="95" y1="310" x2="575" y2="310" stroke="#0f172a" stroke-width="2"/><text x="95" y="332" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">480</text><text x="215" y="332" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">530</text><text x="335" y="332" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">570</text><text x="455" y="332" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">600</text><text x="575" y="332" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">640 nm</text><path d="M95,305 Q95,220 95,220 Q95,220 95,305" fill="none" stroke="#38bdf8" stroke-width="5"/><ellipse cx="95" cy="245" rx="16" ry="60" fill="none" stroke="#38bdf8" stroke-width="5"/><ellipse cx="215" cy="245" rx="16" ry="60" fill="none" stroke="#4ade80" stroke-width="5"/><ellipse cx="335" cy="245" rx="16" ry="60" fill="none" stroke="#eab308" stroke-width="5"/><ellipse cx="455" cy="245" rx="16" ry="60" fill="none" stroke="#fb923c" stroke-width="5"/><ellipse cx="575" cy="245" rx="16" ry="60" fill="none" stroke="#ef4444" stroke-width="5"/><text x="680" y="200" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">bigger dot →</text><text x="680" y="222" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">smaller gap →</text><text x="680" y="244" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">redder light</text></svg></div><figcaption><span class="fig-num">Figure 5.1</span> Larger dots emit redder light: each vial holds the same material at a different radius, with a sharp matching peak.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Stokes shift in energy units</h3></div><div class="example-problem">A dot absorbs at $\lambda_{\mathrm{abs}} = 540\,\mathrm{nm}$ and emits at $\lambda_{\mathrm{em}} = 560\,\mathrm{nm}$. What is the Stokes shift in eV?</div><ol class="example-steps"><li>Absorbed photon: $E_{\mathrm{abs}} = 1240/540 = 2.296\,\mathrm{eV}$.</li><li>Emitted photon: $E_{\mathrm{em}} = 1240/560 = 2.214\,\mathrm{eV}$.</li><li>Shift: $\Delta E = 2.296 - 2.214 = 0.082\,\mathrm{eV}$ (about $82\,\mathrm{meV}$).</li></ol><div class="example-result">Stokes shift $\approx 0.082\,\mathrm{eV}$ for a $20\,\mathrm{nm}$ offset.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="2"><div class="check-q"><span class="check-num">1</span><span>A $620$ nm photon carries $1240/620$. How many eV is that?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;qled&quot;,&quot;qleds&quot;]"><div class="check-q"><span class="check-num">2</span><span>Displays using red/green dot films over a blue backlight are called ___.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>One Photon at a Time</h2></div></div>
+<div class="prose"><p>A single dot can only hold one exciton at a time, so after firing a photon it must be re-excited before it can fire again — it emits photons one by one, never in pairs. This <strong>antibunching</strong> is certified by the correlation dip $g^{(2)}(0) < 0.5$, the standard proof of a true <strong>single-photon source</strong>. Such sources are the light bulbs of quantum communication, where each photon carries one bit of secret key.</p><p>Two quirks complicate the picture: <strong>blinking</strong>, where a dot flickers between bright and dark as extra charges open nonradiative pathways, and <strong>Auger recombination</strong>, where the energy of one recombining pair is dumped into a third carrier instead of a photon. Auger decay is brutally fast in dots (picoseconds) because confinement forces carriers together, which is why biexcitons almost never emit two photons. Thick shells and graded interfaces suppress both effects and steady the stream.</p><p>The payoff is quantum hardware: dot photons feed <strong>quantum key distribution</strong> links, interfere in photonic circuits, and entangle with single spins trapped in the dot itself. A cavity boosts emission further through the <strong>Purcell effect</strong>, shortening the lifetime by the Purcell factor $F_P$ and funneling photons into one useful mode. From TV screens to hack-proof cryptography, the same $1/R^2$ physics runs the show.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Emission rate and Purcell boost</div><div class="formula-tex">$$R = \frac{1}{\tau}, \qquad R' = F_P\,R$$</div><div class="formula-note">$R$ = photons per second; $\tau$ = exciton lifetime; $F_P$ = Purcell factor in a cavity.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Photon pulse train from a single dot and the antibunching dip in g2" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><defs><marker id="ah6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0f172a"/></marker></defs><text x="400" y="40" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Single photons: regular stream, missing coincidences</text><text x="200" y="90" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle">pulse train (one photon per pulse)</text><text x="600" y="90" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="middle">antibunching dip</text><line x1="40" y1="200" x2="360" y2="200" stroke="#0f172a" stroke-width="2"/><g fill="#0d9488"><rect x="60" y="120" width="10" height="80"/><rect x="110" y="120" width="10" height="80"/><rect x="160" y="120" width="10" height="80"/><rect x="210" y="120" width="10" height="80"/><rect x="260" y="120" width="10" height="80"/><rect x="310" y="120" width="10" height="80"/></g><g font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle"><text x="65" y="220">γ</text><text x="115" y="220">γ</text><text x="165" y="220">γ</text><text x="215" y="220">γ</text><text x="265" y="220">γ</text><text x="315" y="220">γ</text></g><text x="200" y="260" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">never two at once</text><line x1="440" y1="300" x2="760" y2="300" stroke="#0f172a" stroke-width="2" marker-end="url(#ah6)"/><line x1="600" y1="300" x2="600" y2="120" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4"/><text x="760" y="322" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="end">delay τ</text><path d="M450,150 L540,150 Q600,150 600,270 Q600,150 660,150 L750,150" fill="none" stroke="#ef4444" stroke-width="4"/><text x="620" y="270" font-family="Inter,sans-serif" font-size="16" fill="#ef4444">g²(0) ≈ 0</text><text x="470" y="140" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">g² = 1</text><text x="200" y="360" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle">Auger decay kills the 2-photon state:</text><circle cx="120" cy="400" r="16" fill="#3b82f6"/><circle cx="160" cy="400" r="16" fill="#3b82f6"/><circle cx="200" cy="400" r="16" fill="#ef4444"/><text x="280" y="406" font-family="Inter,sans-serif" font-size="17" fill="#0f172a">→ one e–h pair recombines, third carrier heated, no photon</text><line x1="230" y1="400" x2="255" y2="400" stroke="#0f172a" stroke-width="2" marker-end="url(#ah6)"/></svg></div><figcaption><span class="fig-num">Figure 6.1</span> A single dot emits one photon per pulse, so coincidences vanish ($g^{(2)}(0) \approx 0$); Auger decay quenches multi-carrier states.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Photon rate with Purcell boost</h3></div><div class="example-problem">A dot has exciton lifetime $\tau = 20\,\mathrm{ns}$. What is its photon rate, and what does a cavity with $F_P = 5$ give?</div><ol class="example-steps"><li>Bare rate: $R = 1/\tau = 1/(20 \times 10^{-9}\,\mathrm{s}) = 50 \times 10^6\,\mathrm{s^{-1}} = 50\,\mathrm{MHz}$.</li><li>Cavity shortens the lifetime: $\tau' = \tau/F_P = 20/5 = 4\,\mathrm{ns}$.</li><li>Boosted rate: $R' = 1/(4\,\mathrm{ns}) = 250\,\mathrm{MHz}$.</li></ol><div class="example-result">$50\,\mathrm{MHz}$ bare, $250\,\mathrm{MHz}$ with $F_P = 5$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="100"><div class="check-q"><span class="check-num">1</span><span>A dot with $\tau = 10$ ns emits $1/\tau$ photons per second. How many MHz is that?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;antibunching&quot;,&quot;anti-bunching&quot;]"><div class="check-q"><span class="check-num">2</span><span>Photons arriving one by one, never in pairs, is called ___.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<div class="check" data-check data-answer="6"><div class="check-q"><span class="check-num">1</span><span>A dot of radius $3$ nm has what diameter in nm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;confinement&quot;,&quot;confinement energy&quot;]"><div class="check-q"><span class="check-num">2</span><span>The extra kinetic energy from squeezing carriers is ___ energy.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="8"><div class="check-q"><span class="check-num">3</span><span>How many electrons fill the $1s$ and $1p$ shells together ($2 + 6$)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;ligand&quot;,&quot;ligands&quot;]"><div class="check-q"><span class="check-num">4</span><span>Molecules capping the dot surface are called ___.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="20"><div class="check-q"><span class="check-num">5</span><span>Absorption at $500$ nm, emission at $520$ nm: Stokes shift in nm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;auger&quot;,&quot;auger recombination&quot;]"><div class="check-q"><span class="check-num">6</span><span>The nonradiative process quenching multiexcitons is ___ recombination.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</section>
+
+<section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.2 · Runs offline in your browser.</p></div></footer>
+<script id="lesson-data" type="application/json">{"meta":{"slug":"quantum_dots","title":"Quantum Dots","subject":"Physics","category":"Quantum","minutes":53},"content":{"slug":"quantum_dots","title":"Quantum Dots","sim":{"type":"generic","title":"Dot size sets the color","description":"Drag the radius and watch the Brus band gap and emission color shift.","config":{},"sliders":[{"key":"dot_radius_nm","label":"Dot radius (nm)","min":1,"max":10,"step":0.1,"value":3,"unit":""},{"key":"bulk_band_gap_ev","label":"Bulk band gap (eV)","min":0.4,"max":2.6,"step":0.01,"value":1.74,"unit":""},{"key":"radius_nm","label":"Radius (nm)","min":1,"max":8,"step":0.1,"value":3,"unit":""},{"key":"dot_radius_nm","label":"Dot radius (nm)","min":2,"max":6,"step":0.1,"value":3,"unit":""},{"key":"stokes_shift_nm","label":"Stokes shift (nm)","min":5,"max":40,"step":1,"value":15,"unit":""}]},"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"A dot of radius 19.6 nm in a material with exciton Bohr radius 12 nm sits in the ___ regime.","o":["strong confinement","weak confinement","Coulomb blockade","bulk-like with zero confinement shift"],"a":1},{"t":"mc","d":1,"q":"About how many atoms are in a R = 2 nm dot if each atom occupies 0.2 nm^3?","o":["252","84","336","168"],"a":3},{"t":"mc","d":1,"q":"For a 3 nm InP dot, the energy levels are discrete mainly because...","o":["the sample sits at absolute zero","the dot contains only one atom","dots are always perfectly spherical","carriers are confined in all three dimensions"],"a":3},{"t":"mc","d":1,"q":"If the dielectric constant decreases while other parameters stay fixed, the exciton Bohr radius... (material: InP)","o":["stays exactly the same","shrinks","grows","becomes imaginary"],"a":1},{"t":"mc","d":1,"q":"PbS dots show strong confinement even at R = 8 nm, while CdSe needs R below ~4 nm, because PbS has...","o":["much heavier charge carriers","a smaller exciton Bohr radius","an indirect band gap","a larger exciton Bohr radius (about 18 nm)"],"a":3},{"t":"mc","d":1,"q":"A CdS dot grows from 1.5 nm to 4.5 nm radius. Its emission...","o":["stays at exactly the same wavelength","shifts blue toward shorter wavelength","splits into two fixed colors","shifts red toward longer wavelength"],"a":3},{"t":"sa","d":1,"q":"The hydrogen-like pair whose squeezing in InP causes confinement energy is the ___.","a":["exciton","excitons"]},{"t":"sa","d":1,"q":"R = 6.7 nm, a_B = 12 nm. Give R/a_B.","a":0.558},{"t":"sa","d":1,"q":"A dot of radius 6.1 nm has what diameter in nm?","a":12.2},{"t":"sa","d":1,"q":"A 2.6 nm CdS dot has R much smaller than a_B. It is in the ___ confinement regime. (one word)","a":["strong"]},{"t":"mc","d":2,"q":"In InP, an exciton is...","o":["a free conduction electron","a lattice vibration (phonon)","a pair of entangled photons","a bound electron-hole pair"],"a":3},{"t":"mc","d":2,"q":"If the dielectric constant decreases while other parameters stay fixed, the exciton Bohr radius... (material: CdSe)","o":["stays exactly the same","shrinks","grows","becomes imaginary"],"a":1},{"t":"mc","d":2,"q":"PbS dots show strong confinement even at R = 6 nm, while CdSe needs R below ~5 nm, because PbS has...","o":["an indirect band gap","a smaller exciton Bohr radius","much heavier charge carriers","a larger exciton Bohr radius (about 18 nm)"],"a":3},{"t":"mc","d":2,"q":"Roughly what percent of atoms sit on the surface of a R = 6 nm dot? (shell 0.6 nm; fraction approx 1.8/R)","o":["43%","10%","30%","60%"],"a":2},{"t":"mc","d":2,"q":"A CdS dot shrinks from 6 nm to 2 nm radius. Its emission...","o":["shifts blue toward shorter wavelength","splits into two fixed colors","shifts red toward longer wavelength","stays at exactly the same wavelength"],"a":0},{"t":"mc","d":2,"q":"About how many atoms are in a R = 3 nm dot if each atom occupies 0.2 nm^3?","o":["188","1130","848","565"],"a":3},{"t":"sa","d":2,"q":"Surface fraction is about 1.8/R. For R = 3 nm give the surface percent.","a":60},{"t":"sa","d":2,"q":"A dot of radius 3.8 nm has what diameter in nm?","a":7.6},{"t":"sa","d":2,"q":"Compute a_B in nm for dielectric constant 10 and reduced mass 0.063 m0. (a0 = 0.053 nm)","a":8.41},{"t":"sa","d":2,"q":"A 2.7 nm PbS dot has R much smaller than a_B. It is in the ___ confinement regime. (one word)","a":["strong"]},{"t":"mc","d":3,"q":"For a 2 nm InP dot, the energy levels are discrete mainly because...","o":["dots are always perfectly spherical","the sample sits at absolute zero","the dot contains only one atom","carriers are confined in all three dimensions"],"a":3},{"t":"mc","d":3,"q":"About how many atoms are in a R = 7 nm dot if each atom occupies 0.2 nm^3?","o":["14400","7180","1030","10800"],"a":1},{"t":"mc","d":3,"q":"Roughly what percent of atoms sit on the surface of a R = 5.9 nm dot? (shell 0.6 nm; fraction approx 1.8/R)","o":["45%","62%","31%","10%"],"a":2},{"t":"mc","d":3,"q":"A InP dot shrinks from 4.5 nm to 1.5 nm radius. Its emission...","o":["shifts red toward longer wavelength","splits into two fixed colors","shifts blue toward shorter wavelength","stays at exactly the same wavelength"],"a":2},{"t":"mc","d":3,"q":"Squeezing carrier motion from 6 nm to 3 nm multiplies the confinement kinetic energy by about...","o":["3","2","8","4"],"a":3},{"t":"mc","d":3,"q":"A dot of radius 7.9 nm in a material with exciton Bohr radius 5.4 nm sits in the ___ regime.","o":["bulk-like with zero confinement shift","weak confinement","Coulomb blockade","strong confinement"],"a":1},{"t":"sa","d":3,"q":"R = 2.5 nm, a_B = 12 nm. Give R/a_B.","a":0.208},{"t":"sa","d":3,"q":"A 1.6 nm CdSe dot has R much smaller than a_B. It is in the ___ confinement regime. (one word)","a":["strong"]},{"t":"sa","d":3,"q":"Name the bound electron-hole pair confined in a PbS quantum dot.","a":["exciton","excitons"]},{"t":"sa","d":3,"q":"Surface fraction is about 1.8/R. For R = 6 nm give the surface percent.","a":30},{"t":"mc","d":4,"q":"A CdS dot shrinks from 9 nm to 3 nm radius. Its emission...","o":["shifts blue toward shorter wavelength","splits into two fixed colors","shifts red toward longer wavelength","stays at exactly the same wavelength"],"a":0},{"t":"mc","d":4,"q":"About how many atoms are in a R = 4 nm dot if each atom occupies 0.2 nm^3?","o":["2010","335","1340","2680"],"a":2},{"t":"mc","d":4,"q":"In CdS, an exciton is...","o":["a bound electron-hole pair","a lattice vibration (phonon)","a pair of entangled photons","a free conduction electron"],"a":0},{"t":"mc","d":4,"q":"If the dielectric constant increases while other parameters stay fixed, the exciton Bohr radius... (material: InP)","o":["shrinks","grows","becomes imaginary","stays exactly the same"],"a":1},{"t":"mc","d":4,"q":"For a 4 nm CdSe dot, the energy levels are discrete mainly because...","o":["the sample sits at absolute zero","dots are always perfectly spherical","the dot contains only one atom","carriers are confined in all three dimensions"],"a":3},{"t":"mc","d":4,"q":"A dot of radius 5.6 nm in a material with exciton Bohr radius 3.5 nm sits in the ___ regime.","o":["strong confinement","bulk-like with zero confinement shift","weak confinement","Coulomb blockade"],"a":2},{"t":"sa","d":4,"q":"A 18 nm CdS dot has R much larger than a_B. It is in the ___ confinement regime. (one word)","a":["weak"]},{"t":"sa","d":4,"q":"R = 7.1 nm, a_B = 12 nm. Give R/a_B.","a":0.592},{"t":"sa","d":4,"q":"Compute a_B in nm for dielectric constant 11 and reduced mass 0.218 m0. (a0 = 0.053 nm)","a":2.67},{"t":"sa","d":4,"q":"Surface fraction is about 1.8/R. For R = 7 nm give the surface percent.","a":25.7}]}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('anthocyan_theme', next); } catch (e) {}
+      sync();
+    });
+  });
+  var rp = document.getElementById('rp');
+  addEventListener('scroll', function () {
+    if (!rp) return;
+    var h = document.body.scrollHeight - innerHeight;
+    rp.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
+  var MATS = {
+    CdSe: { gap: 1.74, C: 3.73, D: 0.25 },
+    InP:  { gap: 1.34, C: 5.51, D: 0.21 },
+    CdS:  { gap: 2.42, C: 2.26, D: 0.29 },
+    PbS:  { gap: 0.41, C: 8.85, D: 0.15 }
+  };
+  var curMat = 'CdSe';
+  function brus(R, P, gapOverride) {
+    var gb = (gapOverride === undefined) ? P.gap : gapOverride;
+    return gb + P.C / (R * R) - P.D / R;
+  }
+  function waveRGB(w) {
+    var r = 0, g = 0, b = 0;
+    if (w < 380 || w > 780) { return [60, 60, 70]; }
+    if (w < 440) { r = (440 - w) / 60; b = 1; }
+    else if (w < 490) { g = (w - 440) / 50; b = 1; }
+    else if (w < 510) { g = 1; b = (510 - w) / 20; }
+    else if (w < 580) { r = (w - 510) / 70; g = 1; }
+    else if (w < 645) { r = 1; g = (645 - w) / 65; }
+    else { r = 1; }
+    var f = 1;
+    if (w < 420) f = 0.4 + 0.6 * (w - 380) / 40;
+    else if (w > 700) f = 0.4 + 0.6 * (780 - w) / 80;
+    return [Math.round(r * 255 * f), Math.round(g * 255 * f), Math.round(b * 255 * f)];
+  }
+  function css(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  var running = true, t = 0;
+  function drawMain() {
+    var cv = document.getElementById('sim-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var R = Number(document.getElementById('sim-a').value);
+    var gb = Number(document.getElementById('sim-b').value);
+    document.getElementById('sim-a-v').textContent = R.toFixed(1);
+    document.getElementById('sim-b-v').textContent = gb.toFixed(2);
+    var P = MATS[curMat];
+    var Eg = brus(R, P, gb);
+    var lam = 1240 / Eg;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var fg = dark ? '#e2e8f0' : '#0f172a', grid = dark ? '#1e293b' : '#e2e8f0';
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+    c.strokeStyle = grid; c.lineWidth = 1;
+    var i;
+    for (i = 1; i < 8; i++) { c.beginPath(); c.moveTo(i * W / 8, 0); c.lineTo(i * W / 8, H); c.stroke(); }
+    /* left: confinement energy diagram */
+    var x0 = 40, x1 = 330, yTop = 50, yBot = 340;
+    var Emax = Math.max(3.4, Eg + 0.6);
+    function yOf(E) { return yBot - (E / Emax) * (yBot - yTop); }
+    c.fillStyle = fg; c.font = 'bold 15px Inter,sans-serif'; c.textAlign = 'center';
+    c.fillText('Band diagram (eV)', (x0 + x1) / 2, 24);
+    c.fillStyle = dark ? '#164e63' : '#cffafe';
+    c.fillRect(x0, yOf(gb), x1 - x0, yBot - yOf(gb));
+    c.strokeStyle = fg; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x0, yOf(gb)); c.lineTo(x1, yOf(gb)); c.stroke();
+    c.beginPath(); c.moveTo(x0, yOf(0)); c.lineTo(x1, yOf(0)); c.stroke();
+    c.fillStyle = fg; c.font = '13px Inter,sans-serif'; c.textAlign = 'left';
+    c.fillText('bulk CB', x1 + 6, yOf(gb) + 4);
+    c.fillText('VB (0)', x1 + 6, yOf(0) + 4);
+    var eConf = P.C / (R * R) * 0.77, hConf = P.C / (R * R) * 0.23;
+    c.strokeStyle = '#3b82f6'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(x0 + 20, yOf(gb + eConf)); c.lineTo(x1 - 20, yOf(gb + eConf)); c.stroke();
+    c.strokeStyle = '#ef4444';
+    c.beginPath(); c.moveTo(x0 + 20, yOf(-hConf)); c.lineTo(x1 - 20, yOf(-hConf)); c.stroke();
+    c.fillStyle = '#3b82f6'; c.fillText('e- level', x0 + 24, yOf(gb + eConf) - 8);
+    c.fillStyle = '#ef4444'; c.fillText('hole level', x0 + 24, yOf(-hConf) + 20);
+    var ya = yOf(gb + eConf), yb2 = yOf(-hConf);
+    var pulse = 0.6 + 0.4 * Math.sin(t * 4);
+    c.strokeStyle = '#f59e0b'; c.lineWidth = 3;
+    c.globalAlpha = pulse;
+    c.beginPath(); c.moveTo((x0 + x1) / 2, ya); c.lineTo((x0 + x1) / 2, yb2); c.stroke();
+    c.globalAlpha = 1;
+    c.fillStyle = '#f59e0b'; c.fillText('Eg = ' + Eg.toFixed(2) + ' eV', (x0 + x1) / 2 + 8, (ya + yb2) / 2);
+    /* right: color swatch + spectrum */
+    var sx = 430, sw = 330;
+    c.fillStyle = fg; c.font = 'bold 15px Inter,sans-serif'; c.textAlign = 'center';
+    c.fillText('Emission', sx + sw / 2, 24);
+    var col = waveRGB(lam);
+    var glow = 20 + 14 * Math.sin(t * 4);
+    c.save();
+    c.shadowColor = css(col); c.shadowBlur = glow;
+    c.fillStyle = css(col);
+    c.beginPath(); c.arc(sx + 70, 130, 52, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.fillStyle = fg; c.font = '14px Inter,sans-serif';
+    c.fillText('R = ' + R.toFixed(1) + ' nm', sx + 70, 210);
+    c.fillText(Math.round(lam) + ' nm', sx + 70, 232);
+    var gx = sx, gw = sw, gy0 = 370, gy1 = 250;
+    c.strokeStyle = fg; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(gx, gy0); c.lineTo(gx + gw, gy0); c.stroke();
+    c.fillStyle = fg; c.font = '12px Inter,sans-serif'; c.textAlign = 'center';
+    var tick;
+    for (tick = 400; tick <= 750; tick += 100) {
+      var tx = gx + (tick - 380) / (780 - 380) * gw;
+      c.fillText(String(tick), tx, gy0 + 18);
+    }
+    c.fillText('wavelength (nm)', gx + gw / 2, gy0 + 36);
+    var sigma = 14;
+    c.beginPath();
+    var px;
+    for (px = 0; px <= gw; px += 2) {
+      var wl = 380 + px / gw * 400;
+      var inten = Math.exp(-Math.pow(wl - lam, 2) / (2 * sigma * sigma));
+      var py = gy0 - inten * (gy0 - gy1);
+      if (px === 0) c.moveTo(gx + px, py); else c.lineTo(gx + px, py);
+    }
+    c.strokeStyle = css(col); c.lineWidth = 4; c.stroke();
+    document.getElementById('sim-mat').textContent = curMat;
+    document.getElementById('sim-m1').textContent = Eg.toFixed(2) + ' eV';
+    document.getElementById('sim-m2').textContent = Math.round(lam) + ' nm';
+  }
+  var SPHERE = [
+    { n: '1s', a: Math.PI, g: 2 }, { n: '1p', a: 4.493, g: 6 },
+    { n: '1d', a: 5.763, g: 10 }, { n: '2s', a: 2 * Math.PI, g: 2 },
+    { n: '1f', a: 6.988, g: 14 }, { n: '2p', a: 7.725, g: 6 }
+  ];
+  function drawSim2() {
+    var cv = document.getElementById('sim2-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var R = Number(document.getElementById('sim2-a').value);
+    document.getElementById('sim2-a-v').textContent = R.toFixed(1);
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var fg = dark ? '#e2e8f0' : '#0f172a';
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+    var base = 0.5 * Math.pow(3 / R, 2);
+    var Emax = base * Math.pow(7.725 / Math.PI, 2) * 1.15;
+    var x0 = 120, x1 = W - 180, yTop = 30, yBot = H - 30;
+    function yOf(E) { return yBot - (E / Emax) * (yBot - yTop); }
+    c.strokeStyle = dark ? '#1e293b' : '#e2e8f0'; c.lineWidth = 1;
+    var i;
+    for (i = 0; i <= 4; i++) {
+      var gy = yTop + i * (yBot - yTop) / 4;
+      c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy); c.stroke();
+    }
+    var cols = ['#3b82f6', '#8b5cf6', '#0d9488', '#f59e0b', '#ef4444', '#ec4899'];
+    var E1s = 0, E1p = 0;
+    SPHERE.forEach(function (s, k) {
+      var E = base * Math.pow(s.a / Math.PI, 2);
+      if (s.n === '1s') E1s = E;
+      if (s.n === '1p') E1p = E;
+      var y = yOf(E);
+      c.strokeStyle = cols[k % cols.length]; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+      c.fillStyle = fg; c.font = 'bold 15px Inter,sans-serif'; c.textAlign = 'right';
+      c.fillText(s.n, x0 - 12, y + 5);
+      c.textAlign = 'left'; c.font = '14px Inter,sans-serif';
+      c.fillText(E.toFixed(2) + ' eV  (g=' + s.g + ')', x1 + 12, y + 5);
+    });
+    c.fillStyle = fg; c.font = '14px Inter,sans-serif'; c.textAlign = 'left';
+    c.fillText('R = ' + R.toFixed(1) + ' nm · levels scale as 1/R²', x0, H - 8);
+    document.getElementById('sim2-m1').textContent = E1s.toFixed(2) + ' eV';
+    document.getElementById('sim2-m2').textContent = (E1p - E1s).toFixed(2) + ' eV';
+  }
+  function drawSim3() {
+    var cv = document.getElementById('sim3-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var R = Number(document.getElementById('sim3-a').value);
+    var st = Number(document.getElementById('sim3-b').value);
+    document.getElementById('sim3-a-v').textContent = R.toFixed(1);
+    document.getElementById('sim3-b-v').textContent = st;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var fg = dark ? '#e2e8f0' : '#0f172a';
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+    var P = MATS.CdSe;
+    var lamA = 1240 / brus(R, P);
+    var lamE = lamA + st;
+    var gx = 70, gw = W - 140, gy0 = H - 50, gy1 = 40;
+    c.strokeStyle = fg; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(gx, gy0); c.lineTo(gx + gw, gy0); c.stroke();
+    c.beginPath(); c.moveTo(gx, gy0); c.lineTo(gx, gy1); c.stroke();
+    c.fillStyle = fg; c.font = '12px Inter,sans-serif'; c.textAlign = 'center';
+    var tick;
+    for (tick = 450; tick <= 750; tick += 50) {
+      var tx = gx + (tick - 430) / (770 - 430) * gw;
+      c.fillText(String(tick), tx, gy0 + 18);
+    }
+    c.fillText('wavelength (nm)', gx + gw / 2, gy0 + 36);
+    function gauss(wl, mu, sig) { return Math.exp(-Math.pow(wl - mu, 2) / (2 * sig * sig)); }
+    var px;
+    c.lineWidth = 4;
+    c.beginPath();
+    for (px = 0; px <= gw; px += 2) {
+      var w1 = 430 + px / gw * 340;
+      var py = gy0 - gauss(w1, lamA, 12) * (gy0 - gy1);
+      if (px === 0) c.moveTo(gx + px, py); else c.lineTo(gx + px, py);
+    }
+    c.strokeStyle = '#3b82f6'; c.stroke();
+    c.beginPath();
+    for (px = 0; px <= gw; px += 2) {
+      var w2 = 430 + px / gw * 340;
+      var py2 = gy0 - gauss(w2, lamE, 15) * (gy0 - gy1) * 0.85;
+      if (px === 0) c.moveTo(gx + px, py2); else c.lineTo(gx + px, py2);
+    }
+    c.strokeStyle = css(waveRGB(lamE)); c.stroke();
+    c.font = 'bold 14px Inter,sans-serif'; c.textAlign = 'left';
+    c.fillStyle = '#3b82f6';
+    c.fillText('absorption ' + Math.round(lamA) + ' nm', gx + 12, gy1 + 22);
+    c.fillStyle = css(waveRGB(lamE));
+    c.fillText('emission ' + Math.round(lamE) + ' nm', gx + 12, gy1 + 44);
+    c.fillStyle = fg; c.font = '13px Inter,sans-serif';
+    c.fillText('R = ' + R.toFixed(1) + ' nm · Stokes ' + st + ' nm', gx + 12, gy1 + 66);
+    document.getElementById('sim3-m1').textContent = Math.round(lamA) + ' nm';
+    document.getElementById('sim3-m2').textContent = Math.round(lamE) + ' nm';
+  }
+  function loop() {
+    if (running) { t += 0.016; drawMain(); drawSim2(); drawSim3(); }
+    requestAnimationFrame(loop);
+  }
+  document.getElementById('sim-pause').addEventListener('click', function (e) {
+    running = !running;
+    e.target.textContent = running ? 'Pause' : 'Resume';
+  });
+  document.getElementById('sim-reset').addEventListener('click', function () {
+    t = 0;
+    curMat = 'CdSe';
+    document.getElementById('sim-a').value = '3';
+    document.getElementById('sim-b').value = '1.74';
+    drawMain(); drawSim2(); drawSim3();
+  });
+  document.querySelectorAll('[data-mat]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      curMat = b.getAttribute('data-mat');
+      document.getElementById('sim-b').value = String(MATS[curMat].gap);
+      drawMain();
+    });
+  });
+  ['sim-a', 'sim-b', 'sim2-a', 'sim3-a', 'sim3-b'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function () { drawMain(); drawSim2(); drawSim3(); });
+  });
+  drawMain(); drawSim2(); drawSim3();
+  loop();
+})();
+</script>
+<script src="../ai_hub.js"></script>
+<script src="../quiz_engine.js"></script>
+<script src="../ai_lesson.js"></script>
+<script src="../ai_help.js"></script>
+</body>
+</html>

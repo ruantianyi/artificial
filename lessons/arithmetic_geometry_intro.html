@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic Geometry: From Circles to Elliptic Curves · Anthocyan AI Lessons</title>
+<meta name="description" content="An introduction to arithmetic geometry: rational points on conics, elliptic curves, the group law, BSD, Fermat's Last Theorem, and Faltings' theorem.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lesson_builder/core.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.2</span><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main"><div class="reading-progress"><span id="rp"></span></div>
+<section class="hero lesson-hero"><div class="hero-inner">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../about.html">Home</a><span class="sep">/</span><a href="../lessons.html">Lessons</a><span class="sep">/</span><span class="current">Arithmetic Geometry: From Circles to Elliptic Curves</span></nav>
+<div class="hero-badges"><span class="badge subject">Mathematics</span><span class="badge category">Number Theory</span><span class="badge interactive">3 simulations</span></div>
+<h1 class="hero-title">Arithmetic Geometry: From Circles to Elliptic Curves</h1>
+<p class="hero-sub">From the rational points on a circle to the proof of Fermat's Last Theorem, this lesson tours the central objects of arithmetic geometry. You will parametrize conics, compute on elliptic curves with the chord-and-tangent law, and meet the Birch–Swinnerton-Dyer conjecture and Faltings' theorem.</p>
+<div class="library-stats"><span class="library-stat"><b>~50 min</b> estimated</span><span class="library-stat"><b>6</b> chapters</span><span class="library-stat"><b>3</b> simulations</span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#simulator">Try the simulator</a><a class="btn btn-ghost" href="#quiz">Skip to the test</a></div>
+</div></section>
+<section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>Elliptic Curve Point Plotter</h3><p>Drag a and b to reshape $y^2=x^3+ax+b$; watch the discriminant and the integer points update.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Parameter a <input type="range" id="sim-a" min="-10" max="10" value="-2" step="1"><b id="sim-a-v">-2</b></label>
+<label>Parameter b <input type="range" id="sim-b" min="-10" max="10" value="1" step="1"><b id="sim-b-v">1</b></label>
+</div>
+<div class="sim-metrics"><span>Discriminant <b id="sim-m1">–</b></span><span>Integer points <b id="sim-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
+</section>
+<div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1 · Rational Points: Lines and Conics</a><a href="#chapter-2">2 · Enter Elliptic Curves</a><a href="#chapter-3">3 · The Group Law</a><a href="#chapter-4">4 · Rank and the Birch–Swinnerton-Dyer Conjecture</a><a href="#chapter-5">5 · Fermat's Last Theorem</a><a href="#chapter-6">6 · Heights and Faltings' Theorem</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
+<div class="lesson-body">
+<section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>Rational Points: Lines and Conics</h2></div></div>
+<div class="prose"><p>A <strong>Diophantine equation</strong> asks for integer or rational solutions to a polynomial equation, and a <strong>rational point</strong> is a solution $(x_1,\dots,x_n)$ with every coordinate in $\mathbb{Q}$. Clearing denominators turns rational solutions into integer ones, so the two viewpoints are nearly equivalent. The circle $x^2+y^2=1$ is the perfect first example because all of its rational points can be listed explicitly.</p><p>The trick is the <strong>line-through-point method</strong>: fix the known rational point $(-1,0)$ and draw a line of rational slope $t$ through it. That line meets the circle in exactly one more point, and because the line and the known point are both rational, the second intersection is rational too. Every rational point except $(-1,0)$ itself arises this way, giving the complete <strong>rational parametrization</strong> of the circle.</p><p>The same idea classifies all conics: a <strong>conic</strong> over $\mathbb{Q}$ either has no rational point at all or is parametrizable just like the circle. <strong>Legendre's theorem</strong> gives a concrete solubility test, and the <strong>Hasse principle</strong> says a conic has a rational point exactly when it has points over $\mathbb{R}$ and over every $p$-adic field $\mathbb{Q}_p$. This local-to-global success story fails for higher-degree curves, which is where arithmetic geometry truly begins.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · rational parametrization of the circle</div><div class="formula-tex">$$x=\frac{1-t^2}{1+t^2},\qquad y=\frac{2t}{1+t^2},\qquad t\in\mathbb{Q}$$</div><div class="formula-note">Slope-$t$ line through $(-1,0)$ meets $x^2+y^2=1$ again at $(x,y)$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Unit circle with lines of rational slope through (-1,0) hitting rational points" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><line x1="60" y1="225" x2="740" y2="225" stroke="#64748b" stroke-width="2"/><line x1="400" y1="30" x2="400" y2="420" stroke="#64748b" stroke-width="2"/><polygon points="740,225 726,219 726,231" fill="#64748b"/><polygon points="400,30 394,44 406,44" fill="#64748b"/><text x="748" y="229" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">x</text><text x="404" y="46" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">y</text><circle cx="400" cy="225" r="150" fill="none" stroke="#0d9488" stroke-width="3"/><line x1="250" y1="225" x2="640" y2="225" stroke="#dc2626" stroke-width="2"/><line x1="250" y1="225" x2="640" y2="30" stroke="#dc2626" stroke-width="2"/><line x1="250" y1="225" x2="340" y2="45" stroke="#dc2626" stroke-width="2"/><line x1="250" y1="225" x2="435" y2="40" stroke="#dc2626" stroke-width="2"/><circle cx="250" cy="225" r="7" fill="#dc2626"/><text x="180" y="250" font-family="Inter,sans-serif" font-size="16" fill="#0f172a">(−1, 0)</text><circle cx="550" cy="225" r="6" fill="#0d9488"/><text x="560" y="250" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">t = 0 → (1, 0)</text><circle cx="490" cy="105" r="6" fill="#0d9488"/><text x="500" y="100" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">t = 1/2 → (3/5, 4/5)</text><circle cx="400" cy="75" r="6" fill="#0d9488"/><text x="330" y="60" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">t = 1 → (0, 1)</text><circle cx="310" cy="105" r="6" fill="#0d9488"/><text x="120" y="92" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">t = 2 → (−3/5, 4/5)</text><text x="400" y="415" font-family="Inter,sans-serif" font-size="15" fill="#475569" text-anchor="middle">Lines of rational slope through (−1, 0) sweep out every rational point on the circle</text></svg></div><figcaption><span class="fig-num">Figure 1.1</span> Rational parametrization of $x^2+y^2=1$ by lines through $(-1,0)$.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Parametrizing the 3-4-5 point</h3></div><div class="example-problem">Use slope $t=\frac{1}{2}$ to find the corresponding rational point on $x^2+y^2=1$, and verify it lies on the circle.</div><ol class="example-steps"><li>Compute $x=\frac{1-t^2}{1+t^2}=\frac{1-1/4}{1+1/4}=\frac{3/4}{5/4}=\frac{3}{5}$.</li><li>Compute $y=\frac{2t}{1+t^2}=\frac{1}{5/4}=\frac{4}{5}$.</li><li>Verify: $x^2+y^2=\frac{9}{25}+\frac{16}{25}=\frac{25}{25}=1$.</li></ol><div class="example-result">The slope $t=1/2$ gives the point $(3/5,\,4/5)$, and indeed $(3/5)^2+(4/5)^2=1$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="10"><div class="check-q"><span class="check-num">1</span><span>For slope $t=3$, what is the value of the denominator $1+t^2$ in the circle parametrization?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for chapter 1 check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;line&quot;,&quot;lines&quot;]"><div class="check-q"><span class="check-num">2</span><span>The parametrization sweeps rational points using rational-slope ___ through $(-1,0)$. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for chapter 1 check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+<section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>Enter Elliptic Curves</h2></div></div>
+<div class="prose"><p>An <strong>elliptic curve</strong> over $\mathbb{Q}$ is a smooth projective curve of genus one with a specified rational point, concretely given by a <strong>Weierstrass equation</strong> $y^2=x^3+ax+b$ with $a,b\in\mathbb{Q}$. Despite the name, an elliptic curve is not an ellipse: the term comes from elliptic integrals, which arise when computing arc lengths on ellipses. The extra specified point becomes the identity of a group structure, as the next chapter explains.</p><p>Whether the equation really defines an elliptic curve is decided by the <strong>discriminant</strong> $\Delta=-16(4a^3+27b^2)$. When $\Delta\ne 0$ the cubic has three distinct roots and the curve is <strong>nonsingular</strong> (smooth everywhere). When $\Delta=0$ the cubic has a repeated root and the curve acquires a singularity: a <strong>node</strong> with two distinct tangent directions, or a <strong>cusp</strong> with a single tangent, as in $y^2=x^3$.</p><p>Two elliptic curves can look different yet be isomorphic over an extension field, and the <strong>$j$-invariant</strong> $j=1728\cdot 4a^3/(4a^3+27b^2)$ classifies them: equal $j$ means isomorphic over $\overline{\mathbb{Q}}$. For example $b=0$ gives $j=1728$ and $a=0$ gives $j=0$. Try the plotter above to see how $a$ and $b$ deform the real graph and when it turns singular.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · discriminant of a Weierstrass cubic</div><div class="formula-tex">$$\Delta=-16(4a^3+27b^2)$$</div><div class="formula-note">$\Delta\ne 0$: smooth elliptic curve; $\Delta=0$: singular (node or cusp).</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Real plot of y squared equals x cubed minus 2x plus 1 showing an oval and an unbounded component" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><line x1="40" y1="225" x2="760" y2="225" stroke="#64748b" stroke-width="2"/><line x1="347" y1="20" x2="347" y2="430" stroke="#64748b" stroke-width="2"/><polygon points="760,225 746,219 746,231" fill="#64748b"/><polygon points="347,20 341,34 353,34" fill="#64748b"/><text x="764" y="229" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">x</text><text x="351" y="36" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">y</text><text x="400" y="420" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">Real graph of E: y² = x³ − 2x + 1 (Δ = 80, smooth)</text><path d="M174,225 L176,202 197,153 219,134 240,126 261,124 293,129 347,155 379,179 411,216 L413,225 L411,234 379,271 347,295 293,321 261,326 240,324 219,316 197,297 176,248 Z" fill="none" stroke="#0d9488" stroke-width="3"/><path d="M453,225 L475,185 507,143 560,68 581,37" fill="none" stroke="#0d9488" stroke-width="3"/><path d="M453,225 L475,265 507,307 560,382 581,413" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="347" cy="155" r="6" fill="#dc2626"/><text x="300" y="140" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">(0, 1)</text><circle cx="347" cy="295" r="6" fill="#dc2626"/><text x="292" y="318" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">(0, −1)</text><circle cx="453" cy="225" r="6" fill="#dc2626"/><text x="458" y="250" font-family="Inter,sans-serif" font-size="15" fill="#0f172a">(1, 0)</text><text x="200" y="380" font-family="Inter,sans-serif" font-size="15" fill="#0d9488">oval (compact) component</text><text x="540" y="180" font-family="Inter,sans-serif" font-size="15" fill="#0d9488">unbounded component</text></svg></div><figcaption><span class="fig-num">Figure 2.1</span> The real points of $y^2=x^3-2x+1$: a compact oval plus an unbounded component.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Testing smoothness with the discriminant</h3></div><div class="example-problem">Compute $\Delta$ for $E: y^2=x^3-2x+1$ and decide whether $E$ is an elliptic curve.</div><ol class="example-steps"><li>Read off $a=-2$ and $b=1$ from the Weierstrass form.</li><li>Compute $4a^3+27b^2=4(-8)+27(1)=-32+27=-5$.</li><li>Multiply by $-16$: $\Delta=-16\cdot(-5)=80\ne 0$, so the curve is smooth.</li></ol><div class="example-result">$\Delta=80\ne 0$, so $y^2=x^3-2x+1$ is nonsingular: a genuine elliptic curve.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="-432"><div class="check-q"><span class="check-num">1</span><span>Compute the discriminant $\Delta=-16(4a^3+27b^2)$ for $y^2=x^3+1$ (so $a=0$, $b=1$).</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for chapter 2 check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;node&quot;]"><div class="check-q"><span class="check-num">2</span><span>A singular cubic whose double point has two distinct tangents is called a ___. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for chapter 2 check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+<section class="sim-block" id="m1-sim"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Chord-and-Tangent Visualizer</h3><p>Pick two x-coordinates on $y^2=x^3-2x+1$ and watch the line through $P,Q$ produce $R$ and $P+Q$.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="m1-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>x of P <input type="range" id="m1-a" min="-150" max="250" value="0" step="1"><b id="m1-a-v">0</b></label>
+<label>x of Q <input type="range" id="m1-b" min="-150" max="250" value="100" step="1"><b id="m1-b-v">1</b></label>
+</div>
+<div class="sim-metrics"><span>Third intersection R <b id="m1-m1">–</b></span><span>Sum P+Q <b id="m1-m2">–</b></span></div>
+</section>
+<section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>The Group Law</h2></div></div>
+<div class="prose"><p>A line meets a cubic in three points (counted with multiplicity), and this geometric fact defines the <strong>group law</strong> on an elliptic curve. Given $P$ and $Q$, draw the <strong>chord-and-tangent</strong> line through them, find its third intersection $R$, and reflect across the $x$-axis to get $P+Q$. If $P=Q$, use the tangent line instead, and a vertical line meets the curve twice plus the <strong>point at infinity</strong> $\mathcal{O}$.</p><p>The point $\mathcal{O}$ serves as the <strong>identity</strong>: $P+\mathcal{O}=P$ for every $P$, and inverses are reflections, $-(x,y)=(x,-y)$. Associativity is the hard part; it follows from the Riemann–Roch theorem or an explicit (long) algebraic verification. The resulting abelian group is denoted $E(\mathbb{Q})$ when we restrict to rational points.</p><p>Repeated addition gives <strong>doubling formulas</strong>: for $P=(x,y)$ on $y^2=x^3+ax+b$, the tangent slope is $\lambda=(3x^2+a)/(2y)$ and $2P$ has $x$-coordinate $\lambda^2-2x$. Points of finite order form the <strong>torsion subgroup</strong>: for instance $(1,0)$ on $y^2=x^3-2x+1$ satisfies $2P=\mathcal{O}$, while $(0,1)$ on $y^2=x^3+1$ has order $3$. Mazur's theorem bounds all possibilities over $\mathbb{Q}$ to order at most $16$.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · point doubling on $y^2=x^3+ax+b$</div><div class="formula-tex">$$\lambda=\frac{3x_P^2+a}{2y_P},\qquad x_{2P}=\lambda^2-2x_P,\qquad y_{2P}=\lambda(x_P-x_{2P})-y_P$$</div><div class="formula-note">Tangent slope $\lambda$ at $P$ gives the doubled point $2P$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Chord and tangent group law diagram with points P Q R and P plus Q" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><line x1="40" y1="300" x2="760" y2="300" stroke="#64748b" stroke-width="2"/><line x1="180" y1="20" x2="180" y2="430" stroke="#64748b" stroke-width="2"/><text x="764" y="304" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">x</text><text x="184" y="36" font-family="Inter,sans-serif" font-size="18" fill="#0f172a">y</text><path d="M120,300 C200,290 230,200 300,180 C400,150 430,220 500,200 C580,178 640,120 700,60" fill="none" stroke="#0d9488" stroke-width="3"/><path d="M120,302 C200,312 230,400 300,420 C400,448 430,380 500,400 C580,422 640,430 700,440" fill="none" stroke="#0d9488" stroke-width="3"/><line x1="90" y1="232" x2="710" y2="108" stroke="#dc2626" stroke-width="2"/><polygon points="710,108 696,108 702,118" fill="#dc2626"/><circle cx="252" cy="199" r="7" fill="#dc2626"/><text x="222" y="182" font-family="Inter,sans-serif" font-size="17" fill="#0f172a">P</text><circle cx="430" cy="164" r="7" fill="#dc2626"/><text x="436" y="152" font-family="Inter,sans-serif" font-size="17" fill="#0f172a">Q</text><circle cx="600" cy="131" r="7" fill="#7c3aed"/><text x="606" y="119" font-family="Inter,sans-serif" font-size="17" fill="#0f172a">R</text><line x1="600" y1="131" x2="600" y2="414" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/><polygon points="600,414 594,402 606,402" fill="#7c3aed"/><circle cx="600" cy="414" r="7" fill="#7c3aed"/><text x="606" y="436" font-family="Inter,sans-serif" font-size="17" fill="#0f172a">P + Q</text><text x="400" y="60" font-family="Inter,sans-serif" font-size="15" fill="#475569" text-anchor="middle">Line through P, Q meets E again at R; reflecting R gives P + Q</text></svg></div><figcaption><span class="fig-num">Figure 3.1</span> The chord-and-tangent rule: $P+Q$ is the reflection of the third intersection $R$.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Doubling a point</h3></div><div class="example-problem">On $E: y^2=x^3-2x+1$, double the point $P=(0,1)$ and verify the result lies on $E$.</div><ol class="example-steps"><li>Tangent slope: $\lambda=\frac{3(0)^2+(-2)}{2(1)}=\frac{-2}{2}=-1$.</li><li>New $x$: $x_{2P}=\lambda^2-2x_P=1-0=1$; new $y$: $y_{2P}=\lambda(0-1)-1=1-1=0$.</li><li>Verify: $0^2=0$ and $1^3-2(1)+1=0$, so $(1,0)$ is on $E$.</li></ol><div class="example-result">$2P=(1,0)$, and indeed $0=1-2+1$, confirming the doubling formula.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="1"><div class="check-q"><span class="check-num">1</span><span>On $y^2=x^3-2x+1$, doubling $P=(0,1)$ gives $2P=(1,0)$. What is the x-coordinate of $2P$?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for chapter 3 check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;infinity&quot;]"><div class="check-q"><span class="check-num">2</span><span>The identity element of the elliptic-curve group is the point at ___. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for chapter 3 check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+<section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>Rank and the Birch–Swinnerton-Dyer Conjecture</h2></div></div>
+<div class="prose"><p><strong>Mordell's theorem</strong> (1922) says the group of rational points is finitely generated: $E(\mathbb{Q})\cong\mathbb{Z}^r\times T$ with $T$ finite. The <strong>rank</strong> $r$ counts independent points of infinite order, while $T$ is the torsion subgroup classified by Mazur. For example $y^2=x^3-2$ has rank $1$ with generator $(3,5)$, whereas $y^2=x^3+1$ has rank $0$ with six torsion points.</p><p>Rank is notoriously hard to compute: no algorithm is proven to work in general, and ranks observed in practice reach past $28$. The <strong>Birch–Swinnerton-Dyer conjecture</strong> predicts the rank from analysis: the order of vanishing of the $L$-function $L(E,s)$ at $s=1$ should equal $r$. It refines this to an exact formula for the leading coefficient involving regulators, Tamagawa numbers, and the Tate–Shafarevich group.</p><p>BSD is one of the seven <strong>Millennium Prize</strong> problems, carrying a \$1M prize from the Clay Mathematics Institute. It is known when the analytic rank is $0$ or $1$ in many cases, through the work of Gross–Zagier, Kolyvagin, and Skinner–Urban among others. Settling it in general would unify the algebraic and analytic faces of elliptic curves.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Mordell structure and BSD</div><div class="formula-tex">$$E(\mathbb{Q})\cong\mathbb{Z}^r\times T,\qquad \mathrm{ord}_{s=1}\,L(E,s)\stackrel{?}{=}r$$</div><div class="formula-note">$r$ = rank, $T$ = finite torsion; BSD equates $r$ with the analytic vanishing order.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Plot comparing point counts up to height bound for rank 0 and rank 1 curves" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><line x1="80" y1="360" x2="740" y2="360" stroke="#0f172a" stroke-width="2"/><line x1="80" y1="360" x2="80" y2="40" stroke="#0f172a" stroke-width="2"/><polygon points="740,360 726,354 726,366" fill="#0f172a"/><polygon points="80,40 74,54 86,54" fill="#0f172a"/><text x="420" y="410" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">height bound B (max coordinate size)</text><text x="30" y="200" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle" transform="rotate(-90 30,200)"># points with H ≤ B</text><line x1="80" y1="330" x2="740" y2="330" stroke="#dc2626" stroke-width="3"/><circle cx="200" cy="330" r="5" fill="#dc2626"/><circle cx="350" cy="330" r="5" fill="#dc2626"/><circle cx="500" cy="330" r="5" fill="#dc2626"/><circle cx="650" cy="330" r="5" fill="#dc2626"/><text x="655" y="320" font-family="Inter,sans-serif" font-size="15" fill="#dc2626">rank 0: stays at 6</text><path d="M80,345 L200,320 350,280 500,210 650,120 720,70" fill="none" stroke="#0d9488" stroke-width="3"/><circle cx="200" cy="320" r="5" fill="#0d9488"/><circle cx="350" cy="280" r="5" fill="#0d9488"/><circle cx="500" cy="210" r="5" fill="#0d9488"/><circle cx="650" cy="120" r="5" fill="#0d9488"/><text x="560" y="100" font-family="Inter,sans-serif" font-size="15" fill="#0d9488">rank 1: grows ~ (log B)²</text><text x="420" y="60" font-family="Inter,sans-serif" font-size="15" fill="#475569" text-anchor="middle">y² = x³ + 1 (rank 0) vs y² = x³ − 2 (rank 1)</text></svg></div><figcaption><span class="fig-num">Figure 4.1</span> Point counts up to a height bound: flat for rank $0$, growing for rank $1$.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>A generator of infinite order</h3></div><div class="example-problem">Show that $P=(3,5)$ lies on $E: y^2=x^3-2$, and explain why it has infinite order.</div><ol class="example-steps"><li>Check: $5^2=25$ and $3^3-2=27-2=25$, so $P$ is on $E$.</li><li>Here $\Delta=-16\cdot 27\cdot 4=-1728$, and $5^2=25$ does not divide $1728$.</li><li>By Nagell–Lutz, a torsion point would have $y=0$ or $y^2\mid\Delta$; hence $P$ has infinite order.</li></ol><div class="example-result">$(3,5)$ is on $y^2=x^3-2$ with infinite order, so $E$ has rank at least $1$ (in fact exactly $1$).</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="25"><div class="check-q"><span class="check-num">1</span><span>On $y^2=x^3-2$, the point $(3,5)$ satisfies $3^3-2=25$. What is $5^2$?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for chapter 4 check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;millennium&quot;]"><div class="check-q"><span class="check-num">2</span><span>BSD is one of the seven ___ Prize problems of the Clay Institute. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for chapter 4 check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+<section class="sim-block" id="m2-sim"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Rational Points on the Circle</h3><p>Slide the slope $t$ (or jump between preset rational slopes) to sweep every rational point.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="m2-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Slope t <input type="range" id="m2-a" min="-300" max="300" value="50" step="1"><b id="m2-a-v">0.5</b></label>
+<label>Preset point <input type="range" id="m2-b" min="0" max="7" value="2" step="1"><b id="m2-b-v">t = 1/2</b></label>
+</div>
+<div class="sim-metrics"><span>Point (x, y) <b id="m2-m1">–</b></span><span>On circle? <b id="m2-m2">–</b></span></div>
+</section>
+<section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Fermat's Last Theorem</h2></div></div>
+<div class="prose"><p><strong>Fermat's Last Theorem</strong> states that $x^n+y^n=z^n$ has no nonzero integer solutions for $n>2$, a claim Fermat scribbled in a margin around 1637. Euler settled $n=4$ by infinite descent, and Sophie Germain handled many prime exponents, but the general case resisted three centuries of attacks. The breakthrough came from a surprising direction: elliptic curves.</p><p>In 1986 Gerhard Frey suggested that a counterexample $a^p+b^p=c^p$ would produce the semistable <strong>Frey curve</strong> $y^2=x(x-a^p)(x+b^p)$ with bizarre properties. <strong>Ribet's theorem</strong> (level lowering) proved this curve could not be modular, so Fermat's equation is impossible if every such curve is modular. The problem of Diophantus had become a problem about the <strong>modularity</strong> of elliptic curves.</p><p><strong>Wiles' proof</strong>, completed in 1994 with Taylor and published in 1995, established modularity for all semistable elliptic curves over $\mathbb{Q}$. The argument linked Galois representations to modular forms via deformation theory and an $R=T$ theorem. Fermat's Last Theorem follows as a corollary: the Frey curve cannot exist, so neither can the counterexample.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · the Frey curve of a hypothetical counterexample</div><div class="formula-tex">$$y^2=x(x-a^p)(x+b^p),\qquad a^p+b^p=c^p$$</div><div class="formula-note">Semistable with squarefree discriminant factor; Ribet showed it cannot be modular.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Timeline from Fermat 1637 through Frey and Ribet to Wiles 1995" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><line x1="60" y1="225" x2="740" y2="225" stroke="#0f172a" stroke-width="3"/><polygon points="740,225 726,219 726,231" fill="#0f172a"/><circle cx="120" cy="225" r="9" fill="#0d9488"/><text x="120" y="190" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">1637</text><text x="120" y="265" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">Fermat's</text><text x="120" y="284" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">margin note</text><circle cx="330" cy="225" r="9" fill="#0d9488"/><text x="330" y="190" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">1986</text><text x="330" y="265" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">Frey curve +</text><text x="330" y="284" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">Ribet's theorem</text><circle cx="540" cy="225" r="9" fill="#dc2626"/><text x="540" y="190" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">1994</text><text x="540" y="265" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">Wiles + Taylor</text><text x="540" y="284" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">close the gap</text><circle cx="700" cy="225" r="9" fill="#dc2626"/><text x="700" y="190" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">1995</text><text x="700" y="265" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">Annals papers:</text><text x="700" y="284" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="middle">FLT proved</text><text x="400" y="120" font-family="Inter,sans-serif" font-size="15" fill="#475569" text-anchor="middle">Modularity of semistable elliptic curves ⇒ no Frey curve ⇒ FLT</text><line x1="330" y1="140" x2="540" y2="140" stroke="#7c3aed" stroke-width="2"/><polygon points="540,140 528,134 528,146" fill="#7c3aed"/><text x="435" y="132" font-family="Inter,sans-serif" font-size="14" fill="#7c3aed" text-anchor="middle">Taniyama–Shimura–Weil</text></svg></div><figcaption><span class="fig-num">Figure 5.1</span> The road to FLT: Frey and Ribet reduced it to modularity, proved by Wiles (with Taylor).</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Ruling out a fourth-power triple by hand</h3></div><div class="example-problem">Show that $(x,y)=(1,2)$ cannot extend to a solution of $x^4+y^4=z^4$ in positive integers.</div><ol class="example-steps"><li>Compute $1^4+2^4=1+16=17$.</li><li>Compare with consecutive fourth powers: $2^4=16$ and $3^4=81$.</li><li>Since $16&lt;17&lt;81$, the sum $17$ is not a fourth power, so no integer $z$ works.</li></ol><div class="example-result">$1^4+2^4=17$ lies strictly between $2^4=16$ and $3^4=81$: no fourth-power $z^4$ fits.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="1995"><div class="check-q"><span class="check-num">1</span><span>In what year were the Wiles and Taylor–Wiles papers published in the Annals, completing the FLT proof?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for chapter 5 check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;modular&quot;,&quot;modularity&quot;]"><div class="check-q"><span class="check-num">2</span><span>Wiles proved that every semistable elliptic curve over $\mathbb{Q}$ is ___. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for chapter 5 check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+<section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>Heights and Faltings' Theorem</h2></div></div>
+<div class="prose"><p>To count rational points we need a notion of size: the <strong>naive height</strong> of $P=(p_1/q,\dots)$ in lowest terms is $H(P)=\max(|p_i|,|q|)$, with logarithmic height $h=\log H$. There are only finitely many points of bounded height, so height lets us ask how point counts grow with $B$. On $\mathbb{P}^1$ the count grows quadratically, while on an elliptic curve of rank $r$ it grows like $(\log B)^{r/2}$.</p><p>For curves of genus at least $2$, growth stops entirely: <strong>Faltings' theorem</strong> (1983), formerly the <strong>Mordell conjecture</strong> (1922), says such a curve has only finitely many rational points. The proof uses Arakelov geometry, $p$-adic Hodge theory ideas, and Vojta's simplification via Diophantine approximation. It is ineffective: it gives no bound on the size of the points.</p><p><strong>Integral points</strong> are even scarcer: <strong>Siegel's theorem</strong> (1929) says an elliptic curve (or any genus $\ge 1$ affine curve) has finitely many integer points. For instance $y^2=x^3-2$ has the single positive integral point $(3,5)$ up to sign. Bilu, Hanrot, and Voutier later made Siegel effective for many families via linear forms in logarithms.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · naive and logarithmic height</div><div class="formula-tex">$$H\!\left(\frac{p}{q}\right)=\max(|p|,|q|),\qquad h=\log H$$</div><div class="formula-note">$p/q$ in lowest terms; finitely many rationals lie below any height bound.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Staircase bar chart of reduced rationals by height bound" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#f1f5f9"/><line x1="80" y1="360" x2="740" y2="360" stroke="#0f172a" stroke-width="2"/><line x1="80" y1="360" x2="80" y2="40" stroke="#0f172a" stroke-width="2"/><polygon points="740,360 726,354 726,366" fill="#0f172a"/><polygon points="80,40 74,54 86,54" fill="#0f172a"/><text x="420" y="410" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle">height bound B</text><text x="30" y="200" font-family="Inter,sans-serif" font-size="16" fill="#0f172a" text-anchor="middle" transform="rotate(-90 30,200)">reduced rationals, H ≤ B</text><rect x="150" y="300" width="110" height="60" fill="#0d9488"/><text x="205" y="290" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">3</text><text x="205" y="382" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">B = 1</text><rect x="320" y="240" width="110" height="120" fill="#0d9488"/><text x="375" y="230" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">7</text><text x="375" y="382" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">B = 2</text><rect x="490" y="120" width="110" height="240" fill="#0d9488"/><text x="545" y="110" font-family="Inter,sans-serif" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">15</text><text x="545" y="382" font-family="Inter,sans-serif" font-size="15" fill="#0f172a" text-anchor="middle">B = 3</text><text x="420" y="60" font-family="Inter,sans-serif" font-size="15" fill="#475569" text-anchor="middle">Finitely many rationals below each height: 3, 7, 15, … (~12B²/π²)</text></svg></div><figcaption><span class="fig-num">Figure 6.1</span> Counting reduced rationals by naive height: $3$, $7$, $15$ for $B=1,2,3$.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Counting low-height points on the circle</h3></div><div class="example-problem">List all rational points on $x^2+y^2=1$ whose coordinates in lowest terms have height at most $5$, and count them.</div><ol class="example-steps"><li>Axis points: $(\pm 1,0)$ and $(0,\pm 1)$ have height $1$: $4$ points.</li><li>Slopes $t=\pm 1/2,\pm 2$ give $(\pm 3/5,\pm 4/5)$ and $(\pm 4/5,\pm 3/5)$: $8$ points, all of height $5$.</li><li>No other slope with numerator and denominator at most $5$ gives new lowest-terms points.</li></ol><div class="example-result">There are $4+8=12$ rational points on the circle with coordinate height at most $5$.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="11"><div class="check-q"><span class="check-num">1</span><span>What is the naive height $H(7/11)=\max(7,11)$?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for chapter 6 check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;faltings&quot;]"><div class="check-q"><span class="check-num">2</span><span>Who proved the Mordell conjecture in 1983, showing genus ≥ 2 curves have finitely many rational points? (surname)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for chapter 6 check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<div class="check" data-check data-answer="5"><div class="check-q"><span class="check-num">1</span><span>Chapter 1: slope $t=2$ gives $(-3/5,4/5)$. What is the denominator of the x-coordinate?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="80"><div class="check-q"><span class="check-num">2</span><span>Chapter 2: what is the discriminant of $y^2=x^3-2x+1$?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;identity&quot;]"><div class="check-q"><span class="check-num">3</span><span>Chapter 3: the point at infinity is the ___ element of the group law. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;mordell&quot;]"><div class="check-q"><span class="check-num">4</span><span>Chapter 4: whose theorem says $E(\mathbb{Q})$ is finitely generated? (surname)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;prime&quot;,&quot;primes&quot;]"><div class="check-q"><span class="check-num">5</span><span>Chapter 5: the Frey curve is built from $a^p+b^p=c^p$ where $p$ is an odd ___. (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="15"><div class="check-q"><span class="check-num">6</span><span>Chapter 6: how many reduced rationals $p/q$ have height $\max(|p|,q)\le 3$?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</section>
+<section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
+</div></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.2 · Runs offline in your browser.</p></div></footer>
+<script id="lesson-data" type="application/json">{"meta":{"slug":"arithmetic_geometry_intro","title":"Arithmetic Geometry: From Circles to Elliptic Curves","subject":"Mathematics","category":"Number Theory","minutes":50},"content":{"slug":"arithmetic_geometry_intro","title":"Arithmetic Geometry: From Circles to Elliptic Curves","sim":{"type":"generic","title":"Elliptic Curve Point Plotter","description":"Drag a and b to reshape $y^2=x^3+ax+b$; watch the discriminant and the integer points update.","config":{},"sliders":[{"key":"parameter_a","label":"Parameter a","min":-10,"max":10,"step":1,"value":-2,"unit":""},{"key":"parameter_b","label":"Parameter b","min":-10,"max":10,"step":1,"value":1,"unit":""},{"key":"x_of_p","label":"x of P","min":-150,"max":250,"step":1,"value":0,"unit":""},{"key":"x_of_q","label":"x of Q","min":-150,"max":250,"step":1,"value":100,"unit":""},{"key":"slope_t","label":"Slope t","min":-300,"max":300,"step":1,"value":50,"unit":""},{"key":"preset_point","label":"Preset point","min":0,"max":7,"step":1,"value":2,"unit":""}]},"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"The rational parametrization of $x^2+y^2=1$ draws lines through which fixed point?","o":["$(1,0)$","$(-1,0)$","$(0,1)$","$(0,0)$"],"a":1},{"t":"mc","d":1,"q":"Slope $t=0$ gives which point on $x^2+y^2=1$?","o":["$(0,1)$","$(-1,0)$","$(1,0)$","$(0,-1)$"],"a":2},{"t":"mc","d":1,"q":"Slope $t=1$ gives which point on $x^2+y^2=1$?","o":["$(1,0)$","$(-1,0)$","$(0,-1)$","$(0,1)$"],"a":3},{"t":"mc","d":1,"q":"In the circle parametrization, $x$ equals which expression in $t$?","o":["$2t/(1+t^2)$","$(1-t^2)/(1+t^2)$","$(1+t^2)/(1-t^2)$","$t/(1+t^2)$"],"a":1},{"t":"mc","d":1,"q":"Which of these is a rational point on $x^2+y^2=1$?","o":["$(1/2,1/2)$","$(3/5,4/5)$","$(1/3,1/3)$","$(2/3,2/3)$"],"a":1},{"t":"mc","d":1,"q":"Slope $t=-1$ gives which point on $x^2+y^2=1$?","o":["$(0,-1)$","$(0,1)$","$(1,0)$","$(-1,0)$"],"a":0},{"t":"sa","d":1,"q":"For slope $t=0$ the parametrized point is $(1,0)$. Enter its x-coordinate.","a":1},{"t":"sa","d":1,"q":"The pivot point of the parametrization is $(-1,0)$. Enter its x-coordinate.","a":-1},{"t":"sa","d":1,"q":"The curve $x^2+y^2=1$ is called a ___. (one word)","a":["circle"]},{"t":"sa","d":1,"q":"For slope $t=1$ the parametrized point is $(0,1)$. Enter its y-coordinate.","a":1},{"t":"mc","d":2,"q":"Slope $t=1/2$ gives which point on $x^2+y^2=1$?","o":["$(4/5,3/5)$","$(3/5,4/5)$","$(-3/5,4/5)$","$(5/13,12/13)$"],"a":1},{"t":"mc","d":2,"q":"Slope $t=2$ gives which point on $x^2+y^2=1$?","o":["$(3/5,4/5)$","$(4/5,3/5)$","$(-4/5,3/5)$","$(-3/5,4/5)$"],"a":3},{"t":"mc","d":2,"q":"Slope $t=1/3$ gives $(4/5,3/5)$. Which Pythagorean triple does this encode?","o":["5-12-13","3-4-5","8-15-17","7-24-25"],"a":1},{"t":"mc","d":2,"q":"The Hasse principle holds for which class of varieties?","o":["All cubic surfaces","Conics (plane quadrics)","All curves of genus 2","All cubic threefolds"],"a":1},{"t":"mc","d":2,"q":"Which statement about $x^2+y^2=z^2$ over $\\mathbb{Q}$ is true?","o":["Only the trivial solution exists","$(3,4,5)$ is a nontrivial integer solution","It needs $z=0$ always","It has solutions only over $\\mathbb{R}$"],"a":1},{"t":"mc","d":2,"q":"Slope $t=3$ gives which point on $x^2+y^2=1$?","o":["$(-3/5,4/5)$","$(-4/5,3/5)$","$(3/5,-4/5)$","$(4/5,-3/5)$"],"a":1},{"t":"sa","d":2,"q":"In the parametrization, the common denominator is $1+t^2$. For $t=2$ its value is 5. Enter it.","a":5},{"t":"sa","d":2,"q":"Slope $t=1/2$ gives $(3/5,4/5)$. Enter the numerator of the y-coordinate.","a":4},{"t":"sa","d":2,"q":"The sweeping curves through $(-1,0)$ must have rational ___. (one word)","a":["slope","slopes"]},{"t":"sa","d":2,"q":"For $t=3$ the denominator $1+t^2$ equals 10. Enter it.","a":10},{"t":"mc","d":3,"q":"Slope $t=3/4$ gives which point on $x^2+y^2=1$?","o":["$(7/25,24/25)$","$(24/25,7/25)$","$(5/13,12/13)$","$(9/25,16/25)$"],"a":0},{"t":"mc","d":3,"q":"Slope $t=2/3$ gives which point on $x^2+y^2=1$?","o":["$(12/13,5/13)$","$(5/13,12/13)$","$(3/5,4/5)$","$(8/13,9/13)$"],"a":1},{"t":"mc","d":3,"q":"Which statement about $x^2+y^2=3z^2$ over $\\mathbb{Q}$ is true?","o":["$(1,1,1)$ is a solution","It has infinitely many rational points","Only the trivial solution exists, by a mod 4 argument","It is parametrizable like the circle"],"a":2},{"t":"mc","d":3,"q":"Which statement about $x^2-2y^2=0$ over $\\mathbb{Q}$ is true?","o":["Only the trivial solution exists, since $\\sqrt{2}$ is irrational","$(1,1)$ is a solution","$(2,1)$ is a solution","It has a rational line of solutions"],"a":0},{"t":"mc","d":3,"q":"Which of these conics has a nontrivial rational point?","o":["$x^2+y^2=3z^2$","$x^2+y^2=7z^2$","$x^2+y^2=5z^2$, e.g. $(1,2,1)$","$x^2+y^2+z^2=0$ over $\\mathbb{Q}$"],"a":2},{"t":"mc","d":3,"q":"Slope $t=1/4$ gives which point on $x^2+y^2=1$?","o":["$(8/17,15/17)$","$(15/17,8/17)$","$(7/17,8/17)$","$(15/16,1/16)$"],"a":1},{"t":"sa","d":3,"q":"Slope $t=3/4$ gives $(7/25,24/25)$. Enter the denominator of the x-coordinate in lowest terms.","a":25},{"t":"sa","d":3,"q":"The local-to-global principle for conics is named after ___. (surname)","a":["hasse"]},{"t":"sa","d":3,"q":"Slope $t=2/3$ gives $(5/13,12/13)$. Enter the numerator of the x-coordinate.","a":5},{"t":"sa","d":3,"q":"Slope $t=3$ gives $(-4/5,3/5)$. Enter the numerator of the y-coordinate.","a":3},{"t":"mc","d":4,"q":"Slope $t=-1/2$ gives which point on $x^2+y^2=1$?","o":["$(3/5,-4/5)$","$(-3/5,-4/5)$","$(3/5,4/5)$","$(-3/5,4/5)$"],"a":0},{"t":"mc","d":4,"q":"Why does $x^2+y^2=7z^2$ have only the trivial rational solution?","o":["Squares mod 8 are 0,1,4, so $x^2+y^2\\equiv 7$ mod 8 is impossible","It has a rational point but no integral one","$7$ is prime","Fermat proved it directly"],"a":0},{"t":"mc","d":4,"q":"Which statement about $x^2+y^2=15z^2$ over $\\mathbb{Q}$ is true?","o":["$(1,1,1)$ is a solution","Only the trivial solution exists, by a mod 4 argument","$15$ is a sum of two squares so points exist","It is equivalent to the circle"],"a":1},{"t":"mc","d":4,"q":"Legendre's theorem gives a solubility criterion for which equations?","o":["Ternary quadratic forms $ax^2+by^2+cz^2=0$","Elliptic curves","Quartics in one variable","Linear equations mod $p$"],"a":0},{"t":"mc","d":4,"q":"Which statement about $x^2+y^2=6z^2$ over $\\mathbb{Q}$ is true?","o":["$(1,1,1)$ is a solution","Only the trivial solution exists, by mod 3 descent","$(2,2,2)$ is primitive","It parametrizes the circle"],"a":1},{"t":"mc","d":4,"q":"Slope $t=-2$ gives which point on $x^2+y^2=1$?","o":["$(3/5,4/5)$","$(-3/5,4/5)$","$(-3/5,-4/5)$","$(3/5,-4/5)$"],"a":2},{"t":"sa","d":4,"q":"Slope $t=5/12$ gives $(119/169,120/169)$. Enter the denominator in lowest terms.","a":169},{"t":"sa","d":4,"q":"Legendre's theorem tests ternary ___ forms. (one word)","a":["quadratic","ternary"]},{"t":"sa","d":4,"q":"Slope $t=1/4$ gives $(15/17,8/17)$. Enter the numerator of the y-coordinate.","a":8},{"t":"sa","d":4,"q":"Slope $t=-2$ gives $(-3/5,-4/5)$. Enter the numerator of the y-coordinate.","a":-4}]}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('anthocyan_theme', next); } catch (e) {}
+      sync(); drawMain(); drawM1(); drawM2();
+    });
+  });
+  var rp = document.getElementById('rp');
+  addEventListener('scroll', function () {
+    if (!rp) return;
+    var h = document.body.scrollHeight - innerHeight;
+    rp.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
+  function palette() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    return dark ? { bg: '#0a1322', grid: '#1e293b', axis: '#94a3b8', curve: '#2dd4bf', accent: '#f87171', gold: '#fbbf24', text: '#e2e8f0' }
+                : { bg: '#ffffff', grid: '#e2e8f0', axis: '#64748b', curve: '#0d9488', accent: '#dc2626', gold: '#b45309', text: '#0f172a' };
+  }
+  function isSquare(n) { if (n < 0) return -1; var r = Math.round(Math.sqrt(n)); return r * r === n ? r : -1; }
+  /* MAIN: Elliptic Curve Point Plotter */
+  var running = true, tAnim = 0;
+  function drawMain() {
+    var cv = document.getElementById('sim-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var a = Number(document.getElementById('sim-a').value);
+    var b = Number(document.getElementById('sim-b').value);
+    document.getElementById('sim-a-v').textContent = a;
+    document.getElementById('sim-b-v').textContent = b;
+    var P = palette();
+    c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
+    var x0 = -4, x1 = 4, y0 = -4.2, y1 = 4.2;
+    function X(x) { return (x - x0) / (x1 - x0) * W; }
+    function Y(y) { return H - (y - y0) / (y1 - y0) * H; }
+    c.strokeStyle = P.grid; c.lineWidth = 1;
+    for (var gx = -4; gx <= 4; gx++) { c.beginPath(); c.moveTo(X(gx), 0); c.lineTo(X(gx), H); c.stroke(); }
+    for (var gy = -4; gy <= 4; gy++) { c.beginPath(); c.moveTo(0, Y(gy)); c.lineTo(W, Y(gy)); c.stroke(); }
+    c.strokeStyle = P.axis; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(W, Y(0)); c.stroke();
+    c.beginPath(); c.moveTo(X(0), 0); c.lineTo(X(0), H); c.stroke();
+    c.fillStyle = P.curve;
+    for (var px = 0; px < W; px++) {
+      var x = x0 + (px + 0.5) / W * (x1 - x0);
+      var f = x * x * x + a * x + b;
+      if (f >= 0) {
+        var y = Math.sqrt(f);
+        if (y <= y1) c.fillRect(px, Y(y), 1.5, 1.5);
+        if (-y >= y0) c.fillRect(px, Y(-y), 1.5, 1.5);
+      }
+    }
+    var found = [];
+    for (var ix = -10; ix <= 10; ix++) {
+      var fv = ix * ix * ix + a * ix + b;
+      var r = isSquare(fv);
+      if (r >= 0) {
+        found.push([ix, r]);
+        if (r !== 0) found.push([ix, -r]);
+      }
+    }
+    c.fillStyle = P.accent;
+    found.forEach(function (pt) {
+      if (pt[0] >= x0 && pt[0] <= x1 && pt[1] >= y0 && pt[1] <= y1) {
+        c.beginPath(); c.arc(X(pt[0]), Y(pt[1]), 5, 0, 7); c.fill();
+      }
+    });
+    c.fillStyle = P.text; c.font = '13px Inter,sans-serif';
+    found.forEach(function (pt) {
+      if (pt[0] >= x0 && pt[0] <= x1 && pt[1] >= y0 && pt[1] <= y1) c.fillText('(' + pt[0] + ',' + pt[1] + ')', X(pt[0]) + 8, Y(pt[1]) - 6);
+    });
+    if (found.length && running) {
+      var k = Math.floor(tAnim * 2) % found.length, tp = found[k];
+      if (tp[0] >= x0 && tp[0] <= x1 && tp[1] >= y0 && tp[1] <= y1) {
+        c.strokeStyle = P.gold; c.lineWidth = 2;
+        c.beginPath(); c.arc(X(tp[0]), Y(tp[1]), 9 + 2 * Math.sin(tAnim * 5), 0, 7); c.stroke();
+      }
+    }
+    var D = -16 * (4 * a * a * a + 27 * b * b);
+    document.getElementById('sim-m1').textContent = 'Δ = ' + D + (D === 0 ? ' — SINGULAR' : ' — smooth');
+    document.getElementById('sim-m2').textContent = found.length + ' pts (|x|≤10)' + (found.length ? ': ' + found.slice(0, 6).map(function (p) { return '(' + p[0] + ',' + p[1] + ')'; }).join(' ') + (found.length > 6 ? ' …' : '') : '');
+  }
+  function loop() { if (running) { tAnim += 0.016; drawMain(); } requestAnimationFrame(loop); }
+  document.getElementById('sim-a').addEventListener('input', drawMain);
+  document.getElementById('sim-b').addEventListener('input', drawMain);
+  document.getElementById('sim-pause').addEventListener('click', function (e) {
+    running = !running;
+    e.target.textContent = running ? 'Pause' : 'Resume';
+  });
+  document.getElementById('sim-reset').addEventListener('click', function () {
+    document.getElementById('sim-a').value = -2;
+    document.getElementById('sim-b').value = 1;
+    tAnim = 0; drawMain();
+  });
+  /* MINI 1: Chord-and-Tangent Visualizer on y^2 = x^3 - 2x + 1 */
+  function fM1(x) { return x * x * x - 2 * x + 1; }
+  function snapM1(x) {
+    if (fM1(x) >= 0) return x;
+    for (var d = 0.01; d < 3; d += 0.01) {
+      if (fM1(x + d) >= 0) return x + d;
+      if (fM1(x - d) >= 0) return x - d;
+    }
+    return 0;
+  }
+  function drawM1() {
+    var cv = document.getElementById('m1-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var rawP = Number(document.getElementById('m1-a').value) / 100;
+    var rawQ = Number(document.getElementById('m1-b').value) / 100;
+    var xP = snapM1(rawP), xQ = snapM1(rawQ);
+    document.getElementById('m1-a-v').textContent = xP.toFixed(2);
+    document.getElementById('m1-b-v').textContent = xQ.toFixed(2);
+    var yP = Math.sqrt(fM1(xP)), yQ = Math.sqrt(fM1(xQ));
+    var lam;
+    if (Math.abs(xP - xQ) < 1e-9) lam = (3 * xP * xP - 2) / (2 * yP);
+    else lam = (yQ - yP) / (xQ - xP);
+    var xR = lam * lam - xP - xQ, yR = lam * (xR - xP) + yP;
+    var P = palette();
+    c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
+    var x0 = -2.2, x1 = 3.2, y0 = -3.4, y1 = 3.4;
+    function X(x) { return (x - x0) / (x1 - x0) * W; }
+    function Y(y) { return H - (y - y0) / (y1 - y0) * H; }
+    c.strokeStyle = P.grid; c.lineWidth = 1;
+    for (var gx = -2; gx <= 3; gx++) { c.beginPath(); c.moveTo(X(gx), 0); c.lineTo(X(gx), H); c.stroke(); }
+    for (var gy = -3; gy <= 3; gy++) { c.beginPath(); c.moveTo(0, Y(gy)); c.lineTo(W, Y(gy)); c.stroke(); }
+    c.strokeStyle = P.axis; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(W, Y(0)); c.stroke();
+    c.beginPath(); c.moveTo(X(0), 0); c.lineTo(X(0), H); c.stroke();
+    c.fillStyle = P.curve;
+    for (var px = 0; px < W; px += 1) {
+      var x = x0 + (px + 0.5) / W * (x1 - x0), f = fM1(x);
+      if (f >= 0) {
+        var y = Math.sqrt(f);
+        if (y <= y1) c.fillRect(px, Y(y), 1.6, 1.6);
+        if (-y >= y0) c.fillRect(px, Y(-y), 1.6, 1.6);
+      }
+    }
+    c.strokeStyle = P.accent; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(X(x0), Y(lam * (x0 - xP) + yP)); c.lineTo(X(x1), Y(lam * (x1 - xP) + yP)); c.stroke();
+    c.setLineDash([6, 5]); c.strokeStyle = '#7c3aed';
+    c.beginPath(); c.moveTo(X(xR), Y(yR)); c.lineTo(X(xR), Y(-yR)); c.stroke();
+    c.setLineDash([]);
+    function dot(x, y, col, lab) {
+      c.fillStyle = col; c.beginPath(); c.arc(X(x), Y(y), 6, 0, 7); c.fill();
+      c.fillStyle = P.text; c.font = 'bold 15px Inter,sans-serif'; c.fillText(lab, X(x) + 9, Y(y) - 8);
+    }
+    dot(xP, yP, P.accent, 'P(' + xP.toFixed(2) + ',' + yP.toFixed(2) + ')');
+    dot(xQ, yQ, P.accent, 'Q(' + xQ.toFixed(2) + ',' + yQ.toFixed(2) + ')');
+    dot(xR, yR, '#7c3aed', 'R(' + xR.toFixed(2) + ',' + yR.toFixed(2) + ')');
+    dot(xR, -yR, P.gold, 'P+Q(' + xR.toFixed(2) + ',' + (-yR).toFixed(2) + ')');
+    document.getElementById('m1-m1').textContent = 'R = (' + xR.toFixed(3) + ', ' + yR.toFixed(3) + '), slope ' + lam.toFixed(3);
+    document.getElementById('m1-m2').textContent = 'P+Q = (' + xR.toFixed(3) + ', ' + (-yR).toFixed(3) + ')';
+  }
+  /* MINI 2: Rational Points on the Circle */
+  var M2_PRESETS = [[0, 1, 't = 0'], [1, 3, 't = 1/3'], [1, 2, 't = 1/2'], [3, 4, 't = 3/4'], [1, 1, 't = 1'], [2, 1, 't = 2'], [-1, 2, 't = −1/2'], [2, 3, 't = 2/3']];
+  function drawM2() {
+    var cv = document.getElementById('m2-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var t = Number(document.getElementById('m2-a').value) / 100;
+    var pi = Number(document.getElementById('m2-b').value);
+    document.getElementById('m2-a-v').textContent = t.toFixed(2);
+    document.getElementById('m2-b-v').textContent = M2_PRESETS[pi][2];
+    var x = (1 - t * t) / (1 + t * t), y = 2 * t / (1 + t * t);
+    var P = palette();
+    c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2, S = 165;
+    function X(v) { return cx + v * S; }
+    function Y(v) { return cy - v * S; }
+    c.strokeStyle = P.grid; c.lineWidth = 1;
+    for (var g = -2; g <= 2; g++) {
+      c.beginPath(); c.moveTo(X(g), 0); c.lineTo(X(g), H); c.stroke();
+      c.beginPath(); c.moveTo(0, Y(g)); c.lineTo(W, Y(g)); c.stroke();
+    }
+    c.strokeStyle = P.axis; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(W, Y(0)); c.stroke();
+    c.beginPath(); c.moveTo(X(0), 0); c.lineTo(X(0), H); c.stroke();
+    c.strokeStyle = P.curve; c.lineWidth = 3;
+    c.beginPath(); c.arc(cx, cy, S, 0, 7); c.stroke();
+    c.strokeStyle = P.accent; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(X(-1.9), Y(t * -0.9)); c.lineTo(X(1.9), Y(t * 2.9)); c.stroke();
+    c.fillStyle = P.accent; c.beginPath(); c.arc(X(-1), Y(0), 6, 0, 7); c.fill();
+    c.fillStyle = P.text; c.font = '14px Inter,sans-serif'; c.fillText('(−1, 0)', X(-1) - 62, Y(0) + 22);
+    c.fillStyle = P.gold; c.beginPath(); c.arc(X(x), Y(x * 0 + y), 7, 0, 7); c.fill();
+    c.fillStyle = P.text; c.font = 'bold 15px Inter,sans-serif';
+    c.fillText('(' + x.toFixed(3) + ', ' + y.toFixed(3) + ')', Math.min(X(x) + 10, W - 170), Y(y) - 10);
+    c.font = '14px Inter,sans-serif';
+    c.fillText('line: y = ' + t.toFixed(2) + '(x+1)', 16, 26);
+    document.getElementById('m2-m1').textContent = '(' + x.toFixed(4) + ', ' + y.toFixed(4) + ')';
+    document.getElementById('m2-m2').textContent = 'x²+y² = ' + (x * x + y * y).toFixed(6) + ' ✓';
+  }
+  document.getElementById('m1-a').addEventListener('input', drawM1);
+  document.getElementById('m1-b').addEventListener('input', drawM1);
+  document.getElementById('m2-a').addEventListener('input', drawM2);
+  document.getElementById('m2-b').addEventListener('input', function () {
+    var pr = M2_PRESETS[Number(this.value)];
+    document.getElementById('m2-a').value = Math.round(pr[0] / pr[1] * 100);
+    drawM2();
+  });
+  drawMain(); drawM1(); drawM2();
+  loop();
+})();
+</script>
+<script src="../ai_hub.js"></script>
+<script src="../quiz_engine.js"></script>
+<script src="../ai_lesson.js"></script>
+<script src="../ai_help.js"></script>
+</body>
+</html>

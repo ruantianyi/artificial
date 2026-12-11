@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Engines: LSM-Trees and B-Trees · Anthocyan AI Lessons</title>
+<meta name="description" content="How databases store data on disk: B-tree fanout math, LSM memtables and compaction, amplification trade-offs, Bloom filters, MVCC, and engine selection.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lesson_builder/core.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.2</span><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main"><div class="reading-progress"><span id="rp"></span></div>
+<section class="hero lesson-hero"><div class="hero-inner">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../about.html">Home</a><span class="sep">/</span><a href="../lessons.html">Lessons</a><span class="sep">/</span><span class="current">Storage Engines: LSM-Trees and B-Trees</span></nav>
+<div class="hero-badges"><span class="badge subject">Computer Science</span><span class="badge category">Systems</span><span class="badge interactive">3 simulations</span></div>
+<h1 class="hero-title">Storage Engines: LSM-Trees and B-Trees</h1>
+<p class="hero-sub">Every database hides an engine that turns your reads and writes into bytes on disk. Learn how B-trees index billions of rows in three hops, how LSM-trees absorb millions of writes per second, and how to pick the right engine for your workload.</p>
+<div class="library-stats"><span class="library-stat"><b>~52 min</b> estimated</span><span class="library-stat"><b>6</b> chapters</span><span class="library-stat"><b>3</b> simulations</span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#simulator">Try the simulator</a><a class="btn btn-ghost" href="#quiz">Skip to the test</a></div>
+</div></section>
+
+<section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>LSM Write and Compaction Visualizer</h3><p>Writes stream into the memtable, flush to L0, and cascade down the levels. Grow the memtable or shrink the level factor and watch write amplification change.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Memtable size M <input type="range" id="sim-a" min="16" max="256" value="64" step="16"><b id="sim-a-v">64 MB</b></label>
+<label>Level factor T <input type="range" id="sim-b" min="2" max="10" value="10" step="1"><b id="sim-b-v">10</b></label>
+</div>
+<div class="sim-metrics"><span>Write amplification <b id="sim-m1">–</b></span><span>SSTables compacted <b id="sim-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
+</section>
+
+<div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1 · B-Tree Structure</a><a href="#chapter-2">2 · LSM-Trees</a><a href="#chapter-3">3 · Amplification</a><a href="#chapter-4">4 · Bloom Filters and WAL</a><a href="#chapter-5">5 · MVCC</a><a href="#chapter-6">6 · Engine Selection</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
+<div class="lesson-body">
+
+<section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>B-Trees: Structure and Fanout Math</h2></div></div>
+<div class="prose"><p>A <strong>storage engine</strong> is the component of a database that maps keys to bytes on persistent media, and for forty years its default data structure has been the <strong>B-tree</strong>: a balanced multiway search tree where every node fills one fixed-size <strong>page</strong> on disk (typically $4$–$16\,\mathrm{KB}$). Each internal node stores sorted separator keys with child pointers, each leaf stores key–value entries, and the tree rebalances on every insert so all leaves stay at exactly the same depth.</p><p>The magic number is the <strong>fanout</strong> $B$: the number of children per node, set by how many keys fit in one page. Because each level multiplies capacity by $B$, the <strong>height</strong> grows only logarithmically: a tree holding $N$ keys needs $h = \lceil \log_B N \rceil$ levels, and every point lookup costs exactly one random page read per level. With $B = 500$, a mere three levels address $500^3 = 125$ million entries — and the root usually sits pinned in memory, so real lookups cost even fewer disk reads.</p><p>Inserts walk to the correct leaf and add the key; when a node overflows it <strong>splits</strong> into two half-full nodes and promotes the middle key upward. Deletions merge underfull siblings, keeping every node at least half full — the <strong>occupancy invariant</strong> that guarantees the logarithmic height. Production engines use the <strong>B+tree</strong> variant, which keeps values only in leaves and links leaves together so range scans stream sequentially without revisiting parents.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · B-tree height</div><div class="formula-tex">$$h = \lceil \log_B N \rceil$$</div><div class="formula-note">$h$ = tree height (disk reads per lookup), $B$ = fanout, $N$ = number of entries.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="B-tree with root, internal nodes, and leaves showing fanout 3 and one lookup path" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">B-tree: fanout 3, height 3, one lookup path</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a"><g text-anchor="middle"><rect x="300" y="60" width="200" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="350" y="88" font-weight="bold">20 | 50</text><text x="400" y="52" font-size="12" fill="#64748b">root (1 page, cached)</text><rect x="110" y="150" width="160" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="190" y="178" font-weight="bold">8 | 14</text><rect x="320" y="150" width="160" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="400" y="178" font-weight="bold">30 | 42</text><rect x="530" y="150" width="160" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="610" y="178" font-weight="bold">61 | 77</text><text x="400" y="142" font-size="12" fill="#64748b">internal level: fanout B = 3 children each</text><rect x="290" y="240" width="110" height="42" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><text x="345" y="266" font-weight="bold">30, 33</text><rect x="410" y="240" width="110" height="42" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="3"/><text x="465" y="266" font-weight="bold">42, 47</text><text x="400" y="232" font-size="12" fill="#64748b">leaves hold values (B+tree)</text><rect x="620" y="240" width="110" height="42" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><text x="675" y="266">…</text></g><g stroke="#0f172a" stroke-width="2"><line x1="350" y1="106" x2="190" y2="150"/><line x1="430" y1="106" x2="610" y2="150"/></g><g stroke="#d97706" stroke-width="3.5"><line x1="392" y1="106" x2="380" y2="150"/><line x1="430" y1="196" x2="462" y2="240"/></g><text x="150" y="290" font-size="12" fill="#64748b">lookup(42): root → mid child → leaf</text><text x="150" y="310" font-size="12" fill="#64748b">3 page reads = height h</text><line x1="60" y1="340" x2="740" y2="340" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/><text x="400" y="372" text-anchor="middle" font-size="14">capacity = B^h: with B = 500, h = 3 → 125 million entries</text><text x="400" y="400" text-anchor="middle" font-size="13" fill="#64748b">each node = one disk page · every node ≥ half full · leaves linked for scans</text></g></svg></div><figcaption><span class="fig-num">Figure 1.1</span> One lookup descends one page per level; fanout 500 keeps billion-key trees three levels tall.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Height of a million-key tree</h3></div><div class="example-problem">A B-tree has fanout $B = 100$ and stores $N = 1{,}000{,}000$ keys. What is its height, and how many disk reads does a point lookup cost?</div><ol class="example-steps"><li>Apply the height formula: $h = \lceil \log_{100} 10^6 \rceil$.</li><li>Since $100^3 = 1{,}000{,}000$, the logarithm is exactly $3$.</li><li>One page read per level gives $3$ reads (fewer if the root is cached).</li></ol><div class="example-result">$h = 3$ levels, so $3$ disk reads per lookup.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">1</span><span>With fanout B = 100 and N = 1,000,000 keys, what is the tree height?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;fanout&quot;,&quot;fan-out&quot;,&quot;fan out&quot;]"><div class="check-q"><span class="check-num">2</span><span>What term names the number of children per B-tree node?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>LSM-Trees: Memtables, SSTables, Compaction</h2></div></div>
+<div class="prose"><p>The <strong>log-structured merge-tree (LSM-tree)</strong> trades read simplicity for write speed: instead of updating pages in place, every write lands in an in-memory sorted structure called the <strong>memtable</strong> (usually a skip list), making inserts pure memory operations. Each write is also appended to the <strong>write-ahead log (WAL)</strong> on disk first, so a crash loses nothing — recovery simply replays the log back into a fresh memtable.</p><p>When the memtable fills (tens to hundreds of megabytes), the engine freezes it as <strong>immutable</strong>, flushes it to disk as one sorted file called an <strong>SSTable</strong> (sorted string table), and opens a new memtable. SSTables pile up in level <strong>L0</strong> with overlapping key ranges; a background process called <strong>compaction</strong> then merge-sorts them into deeper levels <strong>L1…Ln</strong>, where each level is $T$ times bigger than the last ($T$ is the <strong>growth factor</strong>, usually $10$) and files within a level never overlap.</p><p>Compaction is also garbage collection: it drops overwritten values, and it finally deletes keys carrying a <strong>tombstone</strong> marker once the tombstone reaches the oldest level. Two strategies dominate: <strong>leveled compaction</strong> keeps one sorted run per level (fast reads, more rewrite work), while <strong>tiered compaction</strong> lets each level hold several overlapping runs (fast writes, slower reads). The main simulator above animates this whole pipeline.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · LSM level count</div><div class="formula-tex">$$L = \left\lceil \log_T \frac{S}{M} \right\rceil$$</div><div class="formula-note">$L$ = disk levels, $T$ = growth factor, $S$ = total data size, $M$ = memtable size.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="LSM-tree pipeline from memtable through L0 to sorted levels with compaction arrows" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">LSM-tree: from memory to sorted depths</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a"><defs><marker id="se2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker></defs><g text-anchor="middle"><rect x="60" y="70" width="180" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="150" y="94" font-weight="bold">memtable (RAM)</text><text x="150" y="114" font-size="12">sorted skip list, 64 MB</text><rect x="300" y="70" width="180" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text x="390" y="94" font-weight="bold">WAL (disk)</text><text x="390" y="114" font-size="12">append-only, fsync</text><rect x="540" y="70" width="200" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="640" y="94" font-weight="bold">L0: fresh SSTables</text><text x="640" y="114" font-size="12">overlapping ranges</text><line x1="240" y1="100" x2="298" y2="100" stroke="#0f172a" stroke-width="2" marker-end="url(#se2)"/><line x1="480" y1="100" x2="538" y2="100" stroke="#0f172a" stroke-width="2" marker-end="url(#se2)"/><text x="269" y="92" font-size="11">log</text><text x="509" y="92" font-size="11">flush</text><rect x="120" y="170" width="560" height="52" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="400" y="192" font-weight="bold">L1 · one sorted run · 10 × L0</text><text x="400" y="210" font-size="12">compaction merge-sorts L0 runs down here</text><rect x="80" y="250" width="640" height="52" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><text x="400" y="272" font-weight="bold">L2 · one sorted run · 10 × L1</text><text x="400" y="290" font-size="12">tombstones + old versions dropped during merge</text><line x1="400" y1="130" x2="400" y2="168" stroke="#7c3aed" stroke-width="3" marker-end="url(#se2)"/><line x1="400" y1="222" x2="400" y2="248" stroke="#059669" stroke-width="3" marker-end="url(#se2)"/></g><line x1="60" y1="330" x2="740" y2="330" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/><text x="400" y="362" text-anchor="middle" font-size="14">writes: RAM-speed always · reads: check memtable, then L0, then each level</text><text x="400" y="390" text-anchor="middle" font-size="13" fill="#64748b">T = 10, M = 64 MB, S = 64 GB → L = log₁₀(1000) = 3 disk levels</text></g></svg></div><figcaption><span class="fig-num">Figure 2.1</span> Writes flow down through flushes and compactions; each level is T times larger and fully sorted.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Counting LSM levels</h3></div><div class="example-problem">An LSM-tree uses $M = 64\,\mathrm{MB}$ memtables and growth factor $T = 10$ to store $S = 64\,\mathrm{GB}$. How many disk levels does it need?</div><ol class="example-steps"><li>Form the ratio: $S/M = 64\,\mathrm{GB} / 64\,\mathrm{MB} = 1000$.</li><li>Take the log: $\log_{10} 1000 = 3$.</li><li>The ceiling of exactly $3$ is $3$ levels (L1–L3 beyond L0).</li></ol><div class="example-result">$L = 3$ disk levels.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">1</span><span>With T = 10, M = 64 MB, S = 64 GB, how many disk levels?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;memtable&quot;,&quot;mem-table&quot;,&quot;mem table&quot;]"><div class="check-q"><span class="check-num">2</span><span>What is the in-memory sorted structure that absorbs LSM writes called?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block mini" id="sim2-block"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>B-Tree Lookup Cost Explorer</h3><p>Dial the fanout and the data size: watch the height — and your disk reads per lookup — shrink to single digits.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage sim-stage-mini"><canvas id="sim2-main" width="800" height="340" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Fanout B <input type="range" id="sim2-a" min="10" max="1000" value="100" step="10"><b id="sim2-a-v">100</b></label>
+<label>Entries N (log) <input type="range" id="sim2-b" min="3" max="9" value="6" step="1"><b id="sim2-b-v">10^6</b></label>
+</div>
+<div class="sim-metrics"><span>Tree height <b id="sim2-m1">–</b></span><span>Reads per lookup <b id="sim2-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim2-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim2-reset">Reset</button></div>
+</section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>Write and Read Amplification</h2></div></div>
+<div class="prose"><p>Not all bytes cost the same. <strong>Write amplification (WA)</strong> is the ratio of bytes physically written to disk to bytes the user asked to write — and it decides an engine's lifespan on flash, where every cell survives only thousands of erase cycles. A B-tree updating one $100$-byte row inside a $16\,\mathrm{KB}$ page rewrites the whole page, giving $\mathrm{WA} \approx 160$ for that write before the WAL is even counted — the price of in-place updates.</p><p>LSM-trees flip the trade: memtable writes cost nothing on disk, but each byte is rewritten by compaction at every level it passes through. With <strong>leveled compaction</strong>, merging one run into a level $T$ times its size rewrites about $T/2$ bytes per byte on average, so total write amplification is roughly $\mathrm{WA} \approx L \cdot T/2$. With $L = 4$ levels and $T = 10$, every user byte causes about $20$ bytes of disk writes — far better than $160$, paid back as background I/O.</p><p><strong>Read amplification (RA)</strong> is the mirror: disk pages read per user read. A B-tree point lookup reads exactly $h$ pages; an LSM lookup may probe the memtable, every L0 run, and one run per deeper level — worst case $L + 1$ or more I/Os, tamed in practice by <strong>Bloom filters</strong> and block caches. <strong>Space amplification (SA)</strong> completes the triangle: leveled LSMs waste only $\approx 1/T$ extra space on stale copies, while tiered designs waste far more. No engine minimizes all three — Chapter 6 turns this triangle into a buying guide.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Leveled write amplification</div><div class="formula-tex">$$\mathrm{WA}_{\mathrm{leveled}} \approx L \cdot \frac{T}{2}$$</div><div class="formula-note">$L$ = disk levels, $T$ = growth factor; each level rewrites each byte ~T/2 times.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Amplification comparison of B-tree and LSM-tree for writes reads and space" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">The amplification triangle: B-tree vs LSM</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a"><g text-anchor="middle"><text x="200" y="80" font-weight="bold">B-tree (16 KB pages)</text><rect x="80" y="100" width="240" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text x="200" y="127" font-weight="bold">WA ≈ 160 per small write</text><rect x="80" y="154" width="240" height="44" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><text x="200" y="181" font-weight="bold">RA = h ≈ 3 reads</text><rect x="80" y="208" width="240" height="44" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><text x="200" y="235" font-weight="bold">SA ≈ 1.0 (in place)</text><text x="600" y="80" font-weight="bold">LSM (L = 4, T = 10)</text><rect x="480" y="100" width="240" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="600" y="127" font-weight="bold">WA ≈ 4·10/2 = 20</text><rect x="480" y="154" width="240" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="600" y="181" font-weight="bold">RA ≈ L+1 ≈ 5 probes</text><rect x="480" y="208" width="240" height="44" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><text x="600" y="235" font-weight="bold">SA ≈ 1 + 1/10 = 1.1</text></g><line x1="60" y1="280" x2="740" y2="280" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/><text x="400" y="312" text-anchor="middle" font-size="14">B-tree: cheap reads, brutal small writes · LSM: cheap writes, pricier reads</text><text x="400" y="340" text-anchor="middle" font-size="14">tiered LSM: WA ≈ L (lower!) but RA and SA much worse</text><text x="400" y="368" text-anchor="middle" font-size="13" fill="#64748b">flash SSDs die by WA: 20× vs 160× decides drive lifetime</text></g></svg></div><figcaption><span class="fig-num">Figure 3.1</span> Pick your poison: B-trees amplify writes, LSM-trees amplify reads, tiering shifts the balance.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>How heavy is this LSM's writing?</h3></div><div class="example-problem">A leveled LSM-tree has $L = 4$ disk levels and growth factor $T = 10$. Estimate its write amplification, and the disk bytes written for $1\,\mathrm{GB}$ of user writes.</div><ol class="example-steps"><li>Apply the formula: $\mathrm{WA} \approx L \cdot T/2 = 4 \times 10/2$.</li><li>Compute: $4 \times 5 = 20$.</li><li>Scale the workload: $1\,\mathrm{GB} \times 20 = 20\,\mathrm{GB}$ of disk writes.</li></ol><div class="example-result">$\mathrm{WA} \approx 20$, so $20\,\mathrm{GB}$ of disk I/O.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="20"><div class="check-q"><span class="check-num">1</span><span>A leveled LSM has L = 4, T = 10. Estimate WA = L·T/2.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;read amplification&quot;,&quot;read-amplification&quot;,&quot;ra&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which amplification measures disk pages read per user read?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>Indexing Helpers: Bloom Filters and the WAL</h2></div></div>
+<div class="prose"><p>An LSM read that probed every level on disk would be unusably slow — so each SSTable carries a <strong>Bloom filter</strong>, a compact bit array recording which keys the file might contain. To test a key, the engine hashes it with $k$ independent <strong>hash functions</strong> and checks $k$ bit positions: any zero means the key is definitely absent, while all ones means only possibly present. Bloom filters never produce <strong>false negatives</strong>, so skipping a file on a zero is always safe.</p><p>The <strong>false-positive rate (FPR)</strong> $p$ is tunable: with $m$ bits, $n$ keys, and $k$ hashes, $p \approx (1 - e^{-kn/m})^k$, minimized at $k = (m/n)\ln 2$. At $10$ bits per key with $k = 7$, the FPR is about $0.8\%$ — so $99.2\%$ of useless level probes die in memory without touching the disk. The Bloom lab below lets you feel this trade-off directly.</p><p>The second helper is durability's backbone: the <strong>write-ahead log</strong>. Every mutation is appended to the WAL and <strong>fsync</strong>'d before the client is acknowledged, turning random writes into one sequential stream that disks absorb at full bandwidth. On crash, recovery replays the log; to keep fsync costs down, engines batch concurrent commits into one sync via <strong>group commit</strong>. WAL plus memtable is the whole LSM write path — everything else is background maintenance.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Bloom filter FPR</div><div class="formula-tex">$$p \approx \left(1 - e^{-kn/m}\right)^k$$</div><div class="formula-note">$p$ = false-positive rate, $k$ = hash functions, $n$ = keys, $m$ = bits; optimal $k = (m/n)\ln 2$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Bloom filter bit array with hash positions and WAL sequential append diagram" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Bloom filter gates the read; WAL guards the write</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a"><g text-anchor="middle"><text x="400" y="76" font-weight="bold">Bloom filter: key "ada" → 3 hashes → bits 2, 7, 11</text><g><rect x="110" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="148" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="186" y="95" width="34" height="34" rx="5" fill="#0369a1" stroke="#0369a1" stroke-width="2"/><rect x="224" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="262" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="300" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="338" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="376" y="95" width="34" height="34" rx="5" fill="#0369a1" stroke="#0369a1" stroke-width="2"/><rect x="414" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="452" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="490" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="528" y="95" width="34" height="34" rx="5" fill="#0369a1" stroke="#0369a1" stroke-width="2"/><rect x="566" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect x="604" y="95" width="34" height="34" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/></g><text x="203" y="150" font-size="12">bit 2</text><text x="393" y="150" font-size="12">bit 7</text><text x="545" y="150" font-size="12">bit 11</text><text x="400" y="176" font-size="12" fill="#64748b">all set → maybe present (check SSTable) · any zero → definitely absent (skip I/O)</text><text x="400" y="206" font-weight="bold">WAL: sequential append + fsync before ack</text><rect x="110" y="218" width="530" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text x="375" y="245">put(k1,v1) → put(k2,v2) → del(k9) → … ► fsync ► ack</text><text x="375" y="282" font-size="12" fill="#64748b">random user writes become one sequential disk stream</text></g><line x1="60" y1="308" x2="740" y2="308" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/><text x="400" y="340" text-anchor="middle" font-size="14">10 bits/key, k = 7 → FPR ≈ 0.8% · 99.2% of dead probes avoided</text><text x="400" y="368" text-anchor="middle" font-size="13" fill="#64748b">group commit: N concurrent commits share one fsync</text></g></svg></div><figcaption><span class="fig-num">Figure 4.1</span> Bloom filters kill doomed disk reads in memory; the WAL turns random writes into sequential ones.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Sizing a Bloom filter's hashes</h3></div><div class="example-problem">An SSTable Bloom filter budgets $m/n = 10$ bits per key. How many hash functions minimize the false-positive rate?</div><ol class="example-steps"><li>Use the optimum: $k = (m/n)\ln 2 = 10 \times 0.693$.</li><li>Compute: $k = 6.93$.</li><li>Round to a whole hash function: $k = 7$, giving FPR $\approx 0.8\%$.</li></ol><div class="example-result">$k = 7$ hash functions.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="7"><div class="check-q"><span class="check-num">1</span><span>At 10 bits per key, optimal hash count k = 10·ln2 rounds to?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;false negatives&quot;,&quot;false negative&quot;,&quot;no false negatives&quot;]"><div class="check-q"><span class="check-num">2</span><span>Bloom filters never produce which kind of error?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block mini" id="sim3-block"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>Bloom Filter FPR Lab</h3><p>Spend bits per key and hash functions: chase the false-positive rate toward zero and find the optimal k.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage sim-stage-mini"><canvas id="sim3-main" width="800" height="340" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Bits per key m/n <input type="range" id="sim3-a" min="2" max="20" value="10" step="1"><b id="sim3-a-v">10</b></label>
+<label>Hash functions k <input type="range" id="sim3-b" min="1" max="12" value="7" step="1"><b id="sim3-b-v">7</b></label>
+</div>
+<div class="sim-metrics"><span>False-positive rate <b id="sim3-m1">–</b></span><span>Optimal k <b id="sim3-m2">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim3-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim3-reset">Reset</button></div>
+</section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Transactions and MVCC in Storage Engines</h2></div></div>
+<div class="prose"><p>Real databases serve concurrent transactions, so engines keep multiple versions of each key in a scheme called <strong>multi-version concurrency control (MVCC)</strong>. Every write stamps a new version with a commit timestamp, and every read runs against a <strong>snapshot</strong>: it sees the newest version committed before its snapshot timestamp and ignores everything newer. Readers therefore never block writers and never see half-written data — the core of <strong>snapshot isolation</strong>.</p><p>B-trees and LSM-trees implement MVCC differently. <strong>InnoDB</strong> stores current rows in B+tree pages and older versions in <strong>undo logs</strong>, rebuilding a snapshot's view by rolling back through the chain. LSM engines like RocksDB stamp each key–value pair with a <strong>sequence number</strong> and simply keep all versions sorted together; snapshots pin the sequence numbers they need, and compaction garbage-collects versions invisible to every live snapshot.</p><p>MVCC is not magic: two transactions updating the same key still conflict, and engines resolve it with <strong>first-committer-wins</strong> (the loser aborts and retries) or locking. Long snapshots are costly — they pin old versions, bloat undo logs, and stall compaction — which is why operators hunt <strong>idle-in-transaction</strong> sessions. Checkpoints and vacuum-style passes bound the damage by reclaiming versions no snapshot can ever read.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Snapshot visibility</div><div class="formula-tex">$$\mathrm{visible}(v) \iff \mathrm{commit\_ts}(v) \le \mathrm{snapshot\_ts}$$</div><div class="formula-note">A read sees the newest version $v$ whose commit timestamp precedes its snapshot.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Key versions on a timeline with two snapshots seeing different values" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">MVCC: each snapshot sees its own past</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a"><g text-anchor="middle"><line x1="100" y1="200" x2="700" y2="200" stroke="#0f172a" stroke-width="2.5"/><text x="700" y="190" font-size="12">time →</text><circle cx="180" cy="200" r="10" fill="#0369a1"/><text x="180" y="170" font-weight="bold">ts 5: v=A</text><circle cx="380" cy="200" r="10" fill="#0369a1"/><text x="380" y="170" font-weight="bold">ts 9: v=B</text><circle cx="580" cy="200" r="10" fill="#0369a1"/><text x="580" y="170" font-weight="bold">ts 14: v=C</text><rect x="300" y="230" width="130" height="52" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/><text x="365" y="252" font-weight="bold">snapshot ts=10</text><text x="365" y="270" font-size="12">sees B (ts 9)</text><line x1="365" y1="230" x2="380" y2="206" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/><rect x="520" y="230" width="130" height="52" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><text x="585" y="252" font-weight="bold">snapshot ts=15</text><text x="585" y="270" font-size="12">sees C (ts 14)</text><line x1="585" y1="230" x2="580" y2="206" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/><text x="180" y="252" font-size="12" fill="#64748b">v=A: invisible to both</text><text x="180" y="270" font-size="12" fill="#64748b">→ GC once ts=10 ends</text></g><line x1="60" y1="315" x2="740" y2="315" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/><text x="400" y="347" text-anchor="middle" font-size="14">readers never block writers · writers create versions, never overwrite</text><text x="400" y="375" text-anchor="middle" font-size="13" fill="#64748b">InnoDB: undo-log chains · RocksDB: sequence numbers + compaction GC</text></g></svg></div><figcaption><span class="fig-num">Figure 5.1</span> Snapshot at ts=10 sees version B; snapshot at ts=15 sees C; A awaits garbage collection.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Which version does the snapshot see?</h3></div><div class="example-problem">Key $x$ has versions committed at timestamps $5$, $9$, and $14$. A transaction starts with snapshot timestamp $10$. Which version does it read?</div><ol class="example-steps"><li>List versions with $\mathrm{commit\_ts} \le 10$: timestamps $5$ and $9$ qualify; $14$ is too new.</li><li>Take the newest qualifying version: timestamp $9$.</li><li>The reader sees that value even while newer writers keep committing.</li></ol><div class="example-result">The version committed at ts 9.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="9"><div class="check-q"><span class="check-num">1</span><span>Versions at ts 5, 9, 14 with snapshot ts 10: which commit ts is read?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;mvcc&quot;,&quot;multi-version concurrency control&quot;,&quot;multiversion concurrency control&quot;]"><div class="check-q"><span class="check-num">2</span><span>What scheme lets readers see snapshots while writers add new versions?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>Engine Selection: RocksDB, InnoDB, and Beyond</h2></div></div>
+<div class="prose"><p>The two archetypes are <strong>InnoDB</strong> (MySQL's default: a B+tree engine with a giant in-memory <strong>buffer pool</strong>, adaptive hash indexes, and full ACID transactions) and <strong>RocksDB</strong> (Meta's LSM engine, forked from LevelDB: leveled compaction, per-level <strong>compression</strong>, and flash-optimized sequential writes). InnoDB updates rows in place, so point reads and short transactions are superb; RocksDB batches writes through memory, so ingest throughput is superb.</p><p>The selection rule follows the amplification triangle from Chapter 3. Write-heavy workloads (event ingestion, time series, messaging queues) favor <strong>LSM engines</strong>; read-heavy transactional workloads (OLTP order systems, account balances) favor <strong>B-tree engines</strong>. Hardware matters too: on spinning <strong>HDDs</strong> every random I/O seeks, punishing B-tree writes and LSM probes alike, while <strong>SSDs</strong> serve random reads well but wear out under write amplification — measure your WA before you commit.</p><p>Beyond the big two, the landscape keeps growing: <strong>WiredTiger</strong> (MongoDB) pairs B-trees with LSM optionality, <strong>Pebble</strong> (CockroachDB) reimplements RocksDB in Go, columnar formats like <strong>Parquet</strong> rule analytics, and <strong>learned indexes</strong> replace tree descent with model inference. Engines are Lego now — but whatever you assemble, the math of fanout, levels, and amplification still decides whether it flies.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · B-tree capacity</div><div class="formula-tex">$$N_{\max} = B^h$$</div><div class="formula-note">$N_{\max}$ = entries addressable with fanout $B$ and height $h$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Decision flowchart choosing between LSM and B-tree engines by workload" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">Which engine? Follow the workload</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a"><defs><marker id="se6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker></defs><g text-anchor="middle"><polygon points="400,60 560,110 400,160 240,110" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="400" y="104" font-weight="bold">writes dominate?</text><text x="400" y="124" font-size="12">ingest &gt; 10× reads</text><polygon points="180,190 310,240 180,290 50,240" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="180" y="234" font-weight="bold">need ACID</text><text x="180" y="252" font-size="12">transactions?</text><line x1="320" y1="110" x2="222" y2="196" stroke="#0f172a" stroke-width="2" marker-end="url(#se6)"/><text x="255" y="160" font-size="12">no</text><line x1="480" y1="110" x2="560" y2="200" stroke="#059669" stroke-width="3" marker-end="url(#se6)"/><text x="545" y="160" font-size="12" fill="#059669">yes</text><rect x="460" y="210" width="220" height="70" rx="8" fill="#dcfce7" stroke="#059669" stroke-width="3"/><text x="570" y="238" font-weight="bold">LSM: RocksDB</text><text x="570" y="258" font-size="12">Pebble · Cassandra</text><rect x="60" y="310" width="220" height="70" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><text x="170" y="338" font-weight="bold">B+tree: InnoDB</text><text x="170" y="358" font-size="12">Postgres · WiredTiger</text><rect x="330" y="310" width="220" height="70" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="440" y="338" font-weight="bold">analytics?</text><text x="440" y="358" font-size="12">Parquet · columnar</text><line x1="150" y1="290" x2="150" y2="308" stroke="#0f172a" stroke-width="2" marker-end="url(#se6)"/><text x="130" y="304" font-size="12">yes</text><line x1="230" y1="272" x2="340" y2="330" stroke="#0f172a" stroke-width="2" marker-end="url(#se6)"/><text x="300" y="300" font-size="12">no</text></g></g></svg></div><figcaption><span class="fig-num">Figure 6.1</span> Write-dominated ingestion points to LSM; transactional reads point to B+tree; scans point to columnar.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Sizing a B-tree for the catalog</h3></div><div class="example-problem">Your catalog holds $5$ million products and you want lookups within $h = 3$ levels. With fanout $B = 200$, does a height-$3$ B-tree suffice?</div><ol class="example-steps"><li>Compute capacity: $N_{\max} = B^h = 200^3$.</li><li>Evaluate: $200^3 = 8{,}000{,}000$ entries.</li><li>Compare: $8{,}000{,}000 \ge 5{,}000{,}000$, so height $3$ suffices with room to grow.</li></ol><div class="example-result">$N_{\max} = 8{,}000{,}000$ — yes, height 3 fits.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="8000000"><div class="check-q"><span class="check-num">1</span><span>With B = 200 and h = 3, what is N_max = B^h?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;rocksdb&quot;,&quot;rocks db&quot;,&quot;lsm&quot;,&quot;leveldb&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which LSM engine, forked from LevelDB, suits write-heavy ingestion?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">1</span><span>Chapter 1: height with B = 100, N = 1,000,000?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">2</span><span>Chapter 2: disk levels with T = 10, M = 64 MB, S = 64 GB?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="20"><div class="check-q"><span class="check-num">3</span><span>Chapter 3: leveled WA with L = 4, T = 10?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="7"><div class="check-q"><span class="check-num">4</span><span>Chapter 4: optimal k at 10 bits per key?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="9"><div class="check-q"><span class="check-num">5</span><span>Chapter 5: versions at ts 5, 9, 14, snapshot 10 — commit ts read?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="8000000"><div class="check-q"><span class="check-num">6</span><span>Chapter 6: N_max with B = 200, h = 3?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</section>
+
+<section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.2 · Runs offline in your browser.</p></div></footer>
+<script id="lesson-data" type="application/json">{"meta":{"slug":"storage_engines","title":"Storage Engines: LSM-Trees and B-Trees","subject":"Computer Science","category":"Systems","minutes":52},"content":{"slug":"storage_engines","title":"Storage Engines: LSM-Trees and B-Trees","sim":{"type":"generic","title":"LSM Write and Compaction Visualizer","description":"Writes stream into the memtable, flush to L0, and cascade down the levels. Grow the memtable or shrink the level factor and watch write amplification change.","config":{},"sliders":[{"key":"memtable_size_m","label":"Memtable size M","min":16,"max":256,"step":16,"value":64,"unit":""},{"key":"level_factor_t","label":"Level factor T","min":2,"max":10,"step":1,"value":10,"unit":""},{"key":"fanout_b","label":"Fanout B","min":10,"max":1000,"step":10,"value":100,"unit":""},{"key":"entries_n_log","label":"Entries N (log)","min":3,"max":9,"step":1,"value":6,"unit":""},{"key":"bits_per_key_m_n","label":"Bits per key m/n","min":2,"max":20,"step":1,"value":10,"unit":""},{"key":"hash_functions_k","label":"Hash functions k","min":1,"max":12,"step":1,"value":7,"unit":""}]},"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"In a B-tree, the fanout $B$ is","o":["the number of children per node","the number of levels in the tree","the number of keys in the whole tree","the page size in bytes"],"a":0},{"t":"mc","d":1,"q":"Each B-tree node is sized to match","o":["a CPU register","one disk page","one WAL segment","one memtable"],"a":1},{"t":"mc","d":1,"q":"All leaves of a B-tree sit at","o":["random depths","alternating depths","the same depth","depth $B$"],"a":2},{"t":"mc","d":2,"q":"What is the height $h$ for $B = 10$, $N = 1000$?","o":["2","4","5","3"],"a":3},{"t":"mc","d":2,"q":"A point lookup in a height-$h$ B-tree costs","o":["$h$ page reads","$B$ page reads","$N$ page reads","$\\log_2 B$ page reads"],"a":0},{"t":"mc","d":2,"q":"What is the height for $B = 100$, $N = 10^4$?","o":["3","2","4","1"],"a":1},{"t":"mc","d":2,"q":"When a B-tree node overflows it","o":["discards the oldest key","doubles the fanout","splits and promotes the middle key","deletes a sibling"],"a":2},{"t":"mc","d":3,"q":"What is the height for $B = 1000$, $N = 10^9$?","o":["2","4","5","3"],"a":3},{"t":"mc","d":3,"q":"A non-root node in a fanout-$B$ tree holds at least how many children?","o":["$B/2$","$B$","$B - 1$","1"],"a":0},{"t":"mc","d":3,"q":"A B+tree differs from a classic B-tree because it","o":["keeps values only in internal nodes","keeps values only in leaves","drops all separator keys","stores one key per tree"],"a":1},{"t":"mc","d":3,"q":"What is the capacity of a height-2 tree with $B = 500$?","o":["1,000,000","125,000","250,000","500"],"a":2},{"t":"mc","d":4,"q":"What is the height for $B = 50$, $N = 125{,}000$?","o":["2","4","5","3"],"a":3},{"t":"mc","d":4,"q":"Why do range scans prefer B+trees?","o":["leaves are linked for sequential scans","the root holds all values","fanout is always 2","splits never happen"],"a":0},{"t":"mc","d":4,"q":"A non-root node with $B = 200$ holds at least how many children?","o":["50","100","200","199"],"a":1},{"t":"mc","d":4,"q":"What fanout results from an 8 KB page with 16-byte entries?","o":["256","1024","512","128"],"a":2},{"t":"mc","d":5,"q":"What is the height for $B = 128$, $N = 2{,}000{,}000$?","o":["2","4","5","3"],"a":3},{"t":"mc","d":5,"q":"What is the height for $B = 10$, $N = 10^6$?","o":["6","3","5","10"],"a":0},{"t":"mc","d":5,"q":"A split that propagates all the way to the root","o":["halves the fanout","grows the height by one","deletes the root","rewrites every leaf"],"a":1},{"t":"mc","d":5,"q":"What is the height for $B = 1000$, $N = 10^{12}$?","o":["3","12","4","6"],"a":2},{"t":"mc","d":1,"q":"Which page is most commonly pinned in memory?","o":["a random leaf","an L0 SSTable","a tombstone record","the root page"],"a":3},{"t":"sa","d":1,"q":"With $B = 10$ and $N = 100$, what is the height?","a":2},{"t":"sa","d":1,"q":"Name the fixed-size disk unit that each B-tree node fills.","a":["page","disk page","pages"]},{"t":"sa","d":2,"q":"With $B = 20$ and $N = 8000$, what is the height?","a":3},{"t":"sa","d":2,"q":"With $B = 4$ and $N = 64$, what is the height?","a":3},{"t":"sa","d":2,"q":"With $B = 30$ and $N = 900$, what is the height?","a":2},{"t":"sa","d":3,"q":"With $B = 16$ and $N = 4096$, what is the height?","a":3},{"t":"sa","d":3,"q":"With $B = 7$ and $N = 343$, what is the height?","a":3},{"t":"sa","d":3,"q":"With $B = 5$ and $N = 125$, what is the height?","a":3},{"t":"sa","d":4,"q":"What is the capacity $B^h$ with $B = 30$, $h = 2$?","a":900},{"t":"sa","d":4,"q":"What is the capacity $B^h$ with $B = 10$, $h = 4$?","a":10000},{"t":"sa","d":4,"q":"A non-root node with $B = 7$ holds at least how many children?","a":4},{"t":"sa","d":5,"q":"A 4 KB page with 20-byte entries gives what fanout? (round down)","a":204},{"t":"sa","d":5,"q":"With $B = 100$ and $N = 10^8$, what is the height?","a":4},{"t":"ord","d":1,"q":"Order the steps of a B-tree point lookup.","a":["Start at the root page","Choose the child whose range holds the key","Repeat down to the leaf","Read the value from the leaf"]},{"t":"ord","d":2,"q":"Order the steps of an insert that overflows a leaf.","a":["Descend to the target leaf","Insert the key into the leaf","Split the full node and promote the middle key","Insert the promoted key into the parent"]},{"t":"ord","d":3,"q":"Order the steps of a B+tree range scan.","a":["Locate the first key of the range","Walk the leaf links","Collect keys until the end key","Return the collected range"]},{"t":"ord","d":4,"q":"Order the steps of a deletion that underfills a node.","a":["Remove the key from its leaf","Check the occupancy invariant","Merge with a sibling if underfull","Update the parent separator"]},{"t":"ord","d":5,"q":"Order the events when growth reaches the root.","a":["A leaf split promotes a key","Parent absorbs it and splits in turn","The split reaches a full root","A new root with two children is created"]},{"t":"mt","d":1,"q":"Match each B-tree part to its role.","a":[1,2,0]},{"t":"mt","d":2,"q":"Match each operation to its effect.","a":[2,0,1]}]}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('anthocyan_theme', next); } catch (e) {}
+      sync();
+    });
+  });
+  var rp = document.getElementById('rp');
+  addEventListener('scroll', function () {
+    if (!rp) return;
+    var h = document.body.scrollHeight - innerHeight;
+    rp.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
+  function el(id) { return document.getElementById(id); }
+  function theme() { return root.getAttribute('data-theme') === 'dark'; }
+  function mkBtn(id, get, set) {
+    el(id).addEventListener('click', function (e) {
+      set(!get());
+      e.target.textContent = get() ? 'Pause' : 'Resume';
+    });
+  }
+
+  /* MAIN SIM: LSM write + compaction visualizer */
+  var S = { mem: 0, l0: [], lv: [0, 0, 0, 0, 0], compacted: 0, flushed: 0, run: true, tick: 0 };
+  function lsmLevels(M, T) {
+    var ratio = 65536 / M;
+    return Math.max(1, Math.ceil(Math.log(ratio) / Math.log(T)));
+  }
+  function drawLSM() {
+    var cv = el('sim-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var M = Number(el('sim-a').value), T = Number(el('sim-b').value);
+    el('sim-a-v').textContent = M + ' MB';
+    el('sim-b-v').textContent = String(T);
+    var dark = theme();
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+    var ink = dark ? '#e2e8f0' : '#0f172a', mut = dark ? '#94a3b8' : '#64748b';
+    var L = lsmLevels(M, T);
+    var n = Math.min(L, 5);
+    /* step physics */
+    if (S.run) {
+      S.tick++;
+      S.mem += (64 / M) * 0.012;
+      if (S.mem >= 1) {
+        S.mem = 0; S.flushed++;
+        if (S.l0.length < 4) S.l0.push(1);
+      }
+      if (S.l0.length >= 4 && S.tick % 20 === 0) {
+        S.l0 = []; S.compacted += 4;
+        S.lv[0] = Math.min(1, S.lv[0] + 0.5);
+      }
+      for (var i = 0; i < 4; i++) {
+        if (S.lv[i] >= 1) { S.lv[i] = 0; S.lv[i + 1] = Math.min(1, S.lv[i + 1] + 1 / T); S.compacted++; }
+      }
+    }
+    function bar(x, y, w, h, frac, col, label) {
+      c.fillStyle = dark ? '#16233a' : '#f1f5f9';
+      c.fillRect(x, y, w, h);
+      c.fillStyle = col;
+      c.fillRect(x, y, w * Math.max(0, Math.min(1, frac)), h);
+      c.fillStyle = ink;
+      c.font = '600 13px Inter,sans-serif';
+      c.textAlign = 'left';
+      c.fillText(label, x + 8, y + h / 2 + 5);
+    }
+    c.textAlign = 'left';
+    c.fillStyle = ink;
+    c.font = '700 15px Inter,sans-serif';
+    c.fillText('writes stream in at top, compaction pushes data down', 24, 30);
+    var y = 52;
+    bar(24, y, W - 48, 40, S.mem, '#d97706', 'memtable (' + M + ' MB, RAM) ' + Math.round(S.mem * 100) + '%');
+    y += 56;
+    c.fillStyle = mut;
+    c.font = '600 13px Inter,sans-serif';
+    c.fillText('L0 SSTable runs (flush target): ' + S.l0.length + ' / 4', 24, y);
+    y += 8;
+    for (var r = 0; r < 4; r++) {
+      c.fillStyle = r < S.l0.length ? '#0284c7' : (dark ? '#16233a' : '#e2e8f0');
+      c.fillRect(24 + r * ((W - 48 - 30) / 4 + 10), y, (W - 48 - 30) / 4, 34);
+    }
+    y += 50;
+    var cols = ['#7c3aed', '#059669', '#0369a1', '#db2777', '#65a30d'];
+    for (var k = 0; k < n; k++) {
+      bar(24, y, W - 48, 30, S.lv[k], cols[k % cols.length], 'L' + (k + 1) + '  (x' + Math.pow(T, k + 1) + ' size)');
+      y += 40;
+    }
+    c.fillStyle = mut;
+    c.font = '13px Inter,sans-serif';
+    c.fillText('flushes: ' + S.flushed + '   levels used: ' + n + '   T = ' + T, 24, H - 14);
+    el('sim-m1').textContent = '≈ ' + (L * T / 2).toFixed(1) + '×';
+    el('sim-m2').textContent = String(S.compacted);
+  }
+  mkBtn('sim-pause', function () { return S.run; }, function (v) { S.run = v; });
+  el('sim-reset').addEventListener('click', function () {
+    S.mem = 0; S.l0 = []; S.lv = [0, 0, 0, 0, 0]; S.compacted = 0; S.flushed = 0; S.tick = 0; drawLSM();
+  });
+
+  /* MINI 2: B-tree lookup cost explorer */
+  var B2 = { run: true, t: 0 };
+  function drawB2() {
+    var cv = el('sim2-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var B = Number(el('sim2-a').value), e = Number(el('sim2-b').value);
+    el('sim2-a-v').textContent = String(B);
+    el('sim2-b-v').textContent = '10^' + e;
+    var dark = theme();
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+    var ink = dark ? '#e2e8f0' : '#0f172a', mut = dark ? '#94a3b8' : '#64748b';
+    var N = Math.pow(10, e);
+    var h = Math.max(1, Math.ceil(Math.log(N) / Math.log(B)));
+    if (B2.run) B2.t += 0.03;
+    var active = Math.floor(B2.t) % (h + 2);
+    c.textAlign = 'center';
+    c.fillStyle = ink;
+    c.font = '700 15px Inter,sans-serif';
+    c.fillText('B = ' + B + ', N = 10^' + e + ' → height ' + h, W / 2, 28);
+    var bw = Math.min(420, W - 120), bx = (W - bw) / 2, gap = (H - 120) / Math.max(h, 1);
+    for (var i = 0; i < h; i++) {
+      var y = 50 + i * gap;
+      var isA = (i === active - 1);
+      c.fillStyle = isA ? '#f59e0b' : (i === 0 ? '#0284c7' : (i === h - 1 ? '#059669' : '#7c3aed'));
+      c.globalAlpha = isA ? 1 : 0.85;
+      c.fillRect(bx, y, bw, 34);
+      c.globalAlpha = 1;
+      c.fillStyle = '#ffffff';
+      c.font = '600 13px Inter,sans-serif';
+      var cap = Math.pow(B, i + 1);
+      c.fillText((i === 0 ? 'root' : (i === h - 1 ? 'leaves' : 'level ' + i)) + ' · ≤ ' + (cap >= 1e9 ? (cap / 1e9) + 'B' : (cap >= 1e6 ? (cap / 1e6) + 'M' : String(Math.round(cap)))) + ' keys', W / 2, y + 22);
+      if (i < h - 1) {
+        c.strokeStyle = isA || i === active - 2 ? '#f59e0b' : mut;
+        c.lineWidth = isA || i === active - 2 ? 3 : 1.5;
+        c.beginPath();
+        c.moveTo(W / 2, y + 34);
+        c.lineTo(W / 2, y + gap);
+        c.stroke();
+      }
+    }
+    c.fillStyle = mut;
+    c.font = '13px Inter,sans-serif';
+    c.fillText(active === 0 ? 'probe starts at root…' : (active > h ? 'value found in leaf' : 'reading page ' + active + ' of ' + h + '…'), W / 2, H - 14);
+    el('sim2-m1').textContent = String(h);
+    el('sim2-m2').textContent = h + ' page reads';
+  }
+  mkBtn('sim2-pause', function () { return B2.run; }, function (v) { B2.run = v; });
+  el('sim2-reset').addEventListener('click', function () { B2.t = 0; drawB2(); });
+
+  /* MINI 3: Bloom filter FPR lab */
+  var B3 = { run: true, t: 0, keys: 0 };
+  function drawB3() {
+    var cv = el('sim3-main');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    var bpk = Number(el('sim3-a').value), k = Number(el('sim3-b').value);
+    el('sim3-a-v').textContent = String(bpk);
+    el('sim3-b-v').textContent = String(k);
+    var dark = theme();
+    c.fillStyle = dark ? '#0a1322' : '#ffffff';
+    c.fillRect(0, 0, W, H);
+    var ink = dark ? '#e2e8f0' : '#0f172a', mut = dark ? '#94a3b8' : '#64748b';
+    var p = Math.pow(1 - Math.exp(-k / bpk), k);
+    var kopt = Math.max(1, Math.round(bpk * Math.LN2));
+    if (B3.run) { B3.t += 0.05; if (Math.floor(B3.t * 10) !== B3.keys) B3.keys = Math.floor(B3.t * 10); }
+    var cells = 120, cw = (W - 48) / cells;
+    var frac = 1 - Math.exp(-k / bpk);
+    c.textAlign = 'center';
+    c.fillStyle = ink;
+    c.font = '700 15px Inter,sans-serif';
+    c.fillText('bit array: ' + Math.round(frac * 100) + '% of bits set · ' + B3.keys + ' keys inserted', W / 2, 30);
+    for (var i = 0; i < cells; i++) {
+      var pseudo = (Math.sin(i * 127.1 + B3.keys * 0.7) * 43758.5) % 1;
+      var set = (pseudo < 0 ? pseudo + 1 : pseudo) < frac;
+      var fresh = B3.run && (i === (B3.keys * k * 7 + 3) % cells || i === (B3.keys * k * 13 + 11) % cells);
+      c.fillStyle = fresh ? '#f59e0b' : (set ? '#0369a1' : (dark ? '#16233a' : '#e2e8f0'));
+      c.fillRect(24 + i * cw, 60, cw - 2, 60);
+    }
+    /* FPR curve over k */
+    var gx = 24, gw = W - 48, gy = 150, gh = H - 150 - 44;
+    c.strokeStyle = mut;
+    c.lineWidth = 1.5;
+    c.strokeRect(gx, gy, gw, gh);
+    c.fillStyle = mut;
+    c.font = '12px Inter,sans-serif';
+    c.textAlign = 'left';
+    c.fillText('FPR vs k (log scale)', gx + 8, gy + 18);
+    function xOf(kk) { return gx + (kk / 12) * gw; }
+    function yOf(pp) {
+      var lp = Math.log10(Math.max(pp, 1e-6));
+      return gy + gh - ((lp + 6) / 6) * (gh - 10) - 5;
+    }
+    c.strokeStyle = '#0369a1';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    for (var kk = 1; kk <= 12; kk++) {
+      var pp = Math.pow(1 - Math.exp(-kk / bpk), kk);
+      if (kk === 1) c.moveTo(xOf(kk), yOf(pp));
+      else c.lineTo(xOf(kk), yOf(pp));
+    }
+    c.stroke();
+    c.fillStyle = '#f59e0b';
+    c.beginPath();
+    c.arc(xOf(k), yOf(p), 6, 0, 7);
+    c.fill();
+    c.fillStyle = '#059669';
+    c.beginPath();
+    c.arc(xOf(kopt), yOf(Math.pow(1 - Math.exp(-kopt / bpk), kopt)), 4, 0, 7);
+    c.fill();
+    c.fillStyle = mut;
+    c.textAlign = 'center';
+    c.fillText('orange = your k · green = optimal k · more bits/key shifts the curve down', W / 2, H - 14);
+    el('sim3-m1').textContent = (p * 100).toFixed(p < 0.001 ? 3 : 2) + '%';
+    el('sim3-m2').textContent = 'k = ' + kopt;
+  }
+  mkBtn('sim3-pause', function () { return B3.run; }, function (v) { B3.run = v; });
+  el('sim3-reset').addEventListener('click', function () { B3.t = 0; B3.keys = 0; drawB3(); });
+
+  function loop() {
+    drawLSM();
+    drawB2();
+    drawB3();
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+<script src="../ai_hub.js"></script>
+<script src="../quiz_engine.js"></script>
+<script src="../ai_lesson.js"></script>
+<script src="../ai_help.js"></script>
+</body>
+</html>

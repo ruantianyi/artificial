@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Operating Systems · Anthocyan AI Lessons</title>
+<meta name="description" content="Learn how real-time operating systems guarantee deadlines through scheduling theory, priority protocols, RTOS kernels, WCET analysis, and real-time Linux.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lesson_builder/core.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.2</span><button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main"><div class="reading-progress"><span id="rp"></span></div>
+<section class="hero lesson-hero"><div class="hero-inner">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../about.html">Home</a><span class="sep">/</span><a href="../lessons.html">Lessons</a><span class="sep">/</span><span class="current">Real-Time Operating Systems</span></nav>
+<div class="hero-badges"><span class="badge subject">Computer Science</span><span class="badge category">Systems</span><span class="badge interactive">3 simulations</span></div>
+<h1 class="hero-title">Real-Time Operating Systems</h1>
+<p class="hero-sub">A late airbag signal is a wrong signal. In this lesson you will learn how real-time systems reason about deadlines, prove schedules correct before deployment, and build kernels that deliver determinism — then you will test schedulers yourself in three live labs.</p>
+<div class="library-stats"><span class="library-stat"><b>~53 min</b> estimated</span><span class="library-stat"><b>6</b> chapters</span><span class="library-stat"><b>3</b> simulations</span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#simulator">Try the simulator</a><a class="btn btn-ghost" href="#quiz">Skip to the test</a></div>
+</div></section>
+
+<section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow">Interactive lab</div><h3>RM vs EDF scheduler timeline</h3><p>Pick a scheduler, stretch the periods, and watch deadlines get met or missed.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Scheduler <input type="range" id="sim-a" min="0" max="1" value="0" step="1"><b id="sim-a-v">RM</b></label>
+<label>Period scale <input type="range" id="sim-b" min="60" max="150" value="100" step="5"><b id="sim-b-v">100%</b></label>
+<label>Task 3 load <input type="range" id="sim-c" min="1" max="5" value="2" step="1"><b id="sim-c-v">2 ms</b></label>
+</div>
+<div class="sim-metrics"><span>Utilization <b id="sim-m1">–</b></span><span>Liu–Layland bound <b id="sim-m2">–</b></span><span>Missed deadlines <b id="sim-m3">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
+</section>
+
+<div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1 · Hard vs soft real-time</a><a href="#chapter-2">2 · RM, EDF &amp; the Liu–Layland bound</a><a href="#chapter-3">3 · Priority inversion &amp; fixes</a><a href="#chapter-4">4 · RTOS kernels &amp; FreeRTOS</a><a href="#chapter-5">5 · Worst-case execution time</a><a href="#chapter-6">6 · Real-time Linux &amp; applications</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
+<div class="lesson-body">
+
+<section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>Hard vs soft real-time</h2></div></div>
+<div class="prose"><p>A <strong>real-time system</strong> is one whose correctness depends on both logical results and the time at which they are delivered. A flight controller that computes the right actuator command one second too late has failed just as surely as if it had computed the wrong command. The defining concept is the <strong>deadline</strong>: a point in time by which a computation called a <strong>job</strong> must complete, measured from its release.</p><p>Systems are classified by what a missed deadline costs. In a <strong>hard real-time system</strong> a single miss is a total failure that can cause catastrophe, so designers must guarantee every deadline analytically before deployment. A <strong>firm real-time system</strong> tolerates rare misses but gains zero value from late results, while a <strong>soft real-time system</strong> merely degrades — late video frames annoy viewers without endangering anyone.</p><p>What real-time systems demand above all is <strong>determinism</strong>: bounded, predictable timing rather than high average speed. A desktop OS optimizes throughput and may pause your task for hundreds of milliseconds, but an RTOS bounds <strong>jitter</strong> (timing variation) and interrupt latency so the worst case is known. That is why real-time design reasons about the worst case always, never the average.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · deadline constraint</div><div class="formula-tex">$$R_i \le D_i \quad \text{for every task } \tau_i$$</div><div class="formula-note">$R_i$ = worst-case response time, $D_i$ = relative deadline of task $\tau_i$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Value of a result versus completion time for hard, firm and soft deadlines" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Value of a result vs completion time</text><line x1="90" y1="370" x2="740" y2="370" stroke="#0f172a" stroke-width="2"/><line x1="90" y1="370" x2="90" y2="70" stroke="#0f172a" stroke-width="2"/><text x="740" y="395" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="end">completion time →</text><text x="30" y="80" font-family="Inter,sans-serif" font-size="14" fill="#0f172a">value</text><line x1="420" y1="70" x2="420" y2="370" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="8 5"/><text x="420" y="395" font-family="Inter,sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">deadline D</text><polyline points="90,140 420,140 420,370" fill="none" stroke="#dc2626" stroke-width="4"/><text x="150" y="125" font-family="Inter,sans-serif" font-size="15" font-weight="bold" fill="#dc2626">hard: value → −∞ (catastrophe)</text><polyline points="90,210 420,210 420,330 740,330" fill="none" stroke="#d97706" stroke-width="4"/><text x="150" y="195" font-family="Inter,sans-serif" font-size="15" font-weight="bold" fill="#d97706">firm: value → 0 after D</text><polyline points="90,280 420,280 540,305 660,335 740,355" fill="none" stroke="#0d9488" stroke-width="4"/><text x="150" y="265" font-family="Inter,sans-serif" font-size="15" font-weight="bold" fill="#0d9488">soft: value degrades gradually</text><circle cx="420" cy="140" r="6" fill="#dc2626"/><circle cx="420" cy="210" r="6" fill="#d97706"/><circle cx="420" cy="280" r="6" fill="#0d9488"/></svg></div><figcaption><span class="fig-num">Figure 1.1</span> Hard, firm, and soft deadlines differ in what a late result is worth.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Classifying real-time constraints</h3></div><div class="example-problem">Classify each as hard, firm, or soft real-time: (a) an airbag trigger, (b) a stock-quote display, (c) a video-conference frame decoder.</div><ol class="example-steps"><li>(a) A late airbag signal is useless and life-threatening: any miss is catastrophic.</li><li>(b) A late quote has zero trading value but causes no damage: misses merely waste the computation.</li><li>(c) A late frame slightly lowers quality while the call continues: graceful degradation.</li></ol><div class="example-result">(a) hard · (b) firm · (c) soft real-time.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="[&quot;determinism&quot;,&quot;deterministic&quot;,&quot;predictability&quot;]"><div class="check-q"><span class="check-num">1</span><span>What property — bounded, predictable timing — do real-time systems value over average speed?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;hard&quot;,&quot;hard real-time&quot;,&quot;hard real time&quot;]"><div class="check-q"><span class="check-num">2</span><span>An engine controller where one missed deadline can destroy the engine is which kind of real-time system?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>RM, EDF &amp; the Liu–Layland bound</h2></div></div>
+<div class="prose"><p>A <strong>periodic task</strong> $\tau_i$ releases a new job every period $T_i$, needs at most $C_i$ of CPU time, and must finish by its deadline $D_i$ (often $D_i = T_i$). The <strong>utilization</strong> $U = \sum C_i/T_i$ measures the fraction of CPU the task set demands: $U &gt; 1$ is trivially unschedulable on one core. A <strong>schedulability test</strong> decides before deployment whether every deadline will always be met.</p><p><strong>Rate-monotonic (RM)</strong> scheduling assigns fixed priorities by period — shorter period means higher priority — and is optimal among all fixed-priority schemes. <strong>Earliest-deadline-first (EDF)</strong> instead always runs the job whose absolute deadline is nearest, a dynamic rule that is optimal among all uniprocessor schedulers: EDF meets every deadline whenever $U \le 1$. RM is simpler to implement in hardware and kernels, while EDF squeezes out full CPU usage but is harder to analyze under overload.</p><p>The famous <strong>Liu–Layland bound</strong> gives a fast sufficient test for RM: a set of $n$ tasks is guaranteed schedulable if $U \le n(2^{1/n}-1)$, which falls from $1.0$ toward $\ln 2 \approx 0.69$ as $n$ grows. The bound is sufficient but not necessary — task sets above it may still pass the exact <strong>response-time analysis</strong> recurrence, which simulates worst-case interference iteratively. Try both schedulers in the lab above and the bound calculator below.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · Liu–Layland bound</div><div class="formula-tex">$$U = \sum_{i=1}^{n}\frac{C_i}{T_i} \le n\left(2^{1/n}-1\right) \Rightarrow \text{RM schedulable}$$</div><div class="formula-note">$C_i$ = worst-case cost, $T_i$ = period, $n$ = task count; limit is $\ln 2 \approx 0.69$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Gantt chart of a rate-monotonic schedule for three periodic tasks" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Rate-monotonic schedule: (C,T) = (1,4), (2,6), (2,8)</text><text x="30" y="100" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#0f172a">T1</text><text x="30" y="180" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#0f172a">T2</text><text x="30" y="260" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#0f172a">T3</text><text x="30" y="340" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#0f172a">t</text><g font-family="Inter,sans-serif" font-size="13" text-anchor="middle"><rect x="70" y="75" width="55" height="40" fill="#0d9488"/><text x="97" y="100" fill="#ffffff">T1</text><rect x="290" y="75" width="55" height="40" fill="#0d9488"/><text x="317" y="100" fill="#ffffff">T1</text><rect x="510" y="75" width="55" height="40" fill="#0d9488"/><text x="537" y="100" fill="#ffffff">T1</text><rect x="125" y="155" width="110" height="40" fill="#2563eb"/><text x="180" y="180" fill="#ffffff">T2</text><rect x="345" y="155" width="110" height="40" fill="#2563eb"/><text x="400" y="180" fill="#ffffff">T2</text><rect x="235" y="235" width="55" height="40" fill="#d97706"/><text x="262" y="260" fill="#ffffff">T3</text><rect x="455" y="235" width="55" height="40" fill="#d97706"/><text x="482" y="260" fill="#ffffff">T3</text><rect x="565" y="235" width="55" height="40" fill="#d97706"/><text x="592" y="260" fill="#ffffff">T3</text></g><g stroke="#94a3b8" stroke-width="1"><line x1="70" y1="310" x2="730" y2="310"/><line x1="70" y1="350" x2="730" y2="350"/></g><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a" text-anchor="middle"><text x="70" y="375">0</text><text x="180" y="375">2</text><text x="290" y="375">4</text><text x="400" y="375">6</text><text x="510" y="375">8</text><text x="620" y="375">10</text><text x="730" y="375">12</text></g><g stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"><line x1="290" y1="60" x2="290" y2="355"/><line x1="400" y1="60" x2="400" y2="355"/><line x1="510" y1="60" x2="510" y2="355"/></g><text x="640" y="100" font-family="Inter,sans-serif" font-size="13" fill="#dc2626">deadlines</text><text x="70" y="410" font-family="Inter,sans-serif" font-size="14" fill="#0f172a">T1 preempts T2 at t=4; T3 finishes at t=11, before its deadline at 12. U = 0.833.</text></svg></div><figcaption><span class="fig-num">Figure 2.1</span> RM Gantt chart: the shortest-period task preempts the rest and all deadlines hold.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Liu–Layland test on three tasks</h3></div><div class="example-problem">Tasks (C,T): A=(1,4), B=(2,6), C=(2,8). Is the set RM-schedulable by the Liu–Layland bound? By EDF?</div><ol class="example-steps"><li>Compute utilization: $U = 1/4 + 2/6 + 2/8 = 0.25 + 0.333 + 0.25 = 0.833$.</li><li>Bound for $n=3$: $3(2^{1/3}-1) \approx 3(0.2599) \approx 0.780$. Since $0.833 &gt; 0.780$, the test is inconclusive.</li><li>EDF needs only $U \le 1$: $0.833 \le 1$, so EDF provably schedules it (and the Gantt chart above shows RM happens to work too).</li></ol><div class="example-result">U = 0.833 &gt; 0.780 (RM bound inconclusive); EDF guaranteed since U ≤ 1.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="0.69"><div class="check-q"><span class="check-num">1</span><span>The Liu–Layland bound approaches ln 2 ≈ ? (two decimals) as task count grows.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;edf&quot;,&quot;earliest deadline first&quot;,&quot;earliest-deadline-first&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which scheduler — RM or EDF — guarantees all deadlines whenever total utilization is at most 1?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block" id="simulator-3"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Utilization-bound calculator</h3><p>Grow the task count and load, and watch the Liu–Layland verdict flip.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim3-main" width="800" height="300" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Tasks n <input type="range" id="sim3-a" min="1" max="10" value="3" step="1"><b id="sim3-a-v">3</b></label>
+<label>Utilization U <input type="range" id="sim3-b" min="10" max="100" value="83" step="1"><b id="sim3-b-v">0.83</b></label>
+</div>
+<div class="sim-metrics"><span>Bound B(n) <b id="sim3-m1">–</b></span><span>RM verdict <b id="sim3-m2">–</b></span><span>EDF verdict <b id="sim3-m3">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim3-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim3-reset">Reset</button></div>
+</section>
+
+<section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>Priority inversion &amp; fixes</h2></div></div>
+<div class="prose"><p>When tasks share a resource guarded by a <strong>mutex</strong>, fixed priorities can backfire. <strong>Priority inversion</strong> happens when a high-priority task waits on a mutex held by a low-priority task, while an unrelated medium-priority task preempts the low one — so the high task effectively waits for the medium task. The 1997 Mars Pathfinder resets were famously caused by exactly this unbounded delay.</p><p>The <strong>priority inheritance protocol</strong> fixes the unbounded case: a task holding a mutex that blocks a higher-priority task temporarily inherits that higher priority, so no medium task can preempt it inside the <strong>critical section</strong>. Blocking becomes bounded by the longest critical section, but chains of nested locks can still block repeatedly, and <strong>deadlock</strong> remains possible.</p><p>The stronger <strong>priority ceiling protocol</strong> assigns each mutex a <strong>ceiling</strong> equal to the highest priority of any task using it, and a task may lock a mutex only if its priority exceeds every locked ceiling. This bounds each job to at most one critical-section block and prevents deadlock entirely. The mini lab below replays the Pathfinder scenario with and without inheritance.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · response time with blocking</div><div class="formula-tex">$$R_i = C_i + B_i + \sum_{j \in hp(i)}\left\lceil\frac{R_i}{T_j}\right\rceil C_j$$</div><div class="formula-note">$B_i$ = worst-case blocking under ceiling protocol; $hp(i)$ = higher-priority tasks.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Timeline showing priority inversion: high task blocked while medium task runs" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Priority inversion: H waits while unrelated M runs</text><text x="30" y="105" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#dc2626">H</text><text x="30" y="190" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#2563eb">M</text><text x="30" y="275" font-family="Inter,sans-serif" font-size="16" font-weight="bold" fill="#0d9488">L</text><rect x="70" y="80" width="80" height="42" fill="#0d9488" opacity="0.55"/><text x="110" y="106" font-family="Inter,sans-serif" font-size="13" fill="#0f172a" text-anchor="middle">L: lock S</text><rect x="150" y="80" width="130" height="42" fill="#0d9488" opacity="0.28"/><rect x="150" y="165" width="320" height="42" fill="#2563eb"/><text x="310" y="191" font-family="Inter,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">M preempts L (long compute)</text><rect x="280" y="80" width="190" height="42" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 4"/><text x="375" y="106" font-family="Inter,sans-serif" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">H blocked on S</text><rect x="470" y="80" width="120" height="42" fill="#dc2626"/><text x="530" y="106" font-family="Inter,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">H runs</text><rect x="470" y="250" width="0" height="0" fill="#0d9488"/><rect x="150" y="250" width="320" height="42" fill="#0d9488" opacity="0.28"/><text x="180" y="276" font-family="Inter,sans-serif" font-size="13" fill="#0f172a">L ready but preempted…</text><rect x="590" y="250" width="90" height="42" fill="#0d9488"/><text x="635" y="276" font-family="Inter,sans-serif" font-size="13" fill="#ffffff">L done</text><rect x="140" y="330" width="340" height="44" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><text x="310" y="357" font-family="Inter,sans-serif" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">inversion window: H delayed by M, which needs no lock</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a" text-anchor="middle"><text x="70" y="405">t0: L locks S</text><text x="280" y="405">t1: H blocks</text><text x="480" y="405">t2: L unlocks</text><text x="660" y="405">t3: H done</text></g></svg></div><figcaption><span class="fig-num">Figure 3.1</span> Without inheritance, high-priority H waits for medium-priority M instead of just L.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Bounding H's wait with inheritance</h3></div><div class="example-problem">L holds mutex S for a 3 ms critical section. M's compute phase lasts 20 ms. How long can H wait for S with no protocol, versus with priority inheritance?</div><ol class="example-steps"><li>With no protocol, M preempts L for its whole 20 ms while H waits: delay up to $20 + 3 = 23$ ms, unbounded in general.</li><li>With inheritance, L runs at H's priority inside the critical section, so M cannot preempt it there.</li><li>H waits only for the remainder of the critical section: at most 3 ms.</li></ol><div class="example-result">No protocol: 23 ms (unbounded in general) · inheritance: ≤ 3 ms.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="[&quot;priority inversion&quot;,&quot;inversion&quot;]"><div class="check-q"><span class="check-num">1</span><span>What is it called when a high-priority task waits while a medium-priority task runs?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;priority ceiling&quot;,&quot;ceiling&quot;,&quot;priority ceiling protocol&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which protocol bounds blocking to one critical section and prevents deadlock?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="sim-block" id="simulator-2"><div class="sim-head"><div><div class="eyebrow">Mini lab</div><h3>Priority-inversion demo</h3><p>Stretch the critical section and flip the protocol to rescue task H.</p></div><span class="sim-live">Live</span></div>
+<div class="sim-stage"><canvas id="sim2-main" width="800" height="330" style="width:100%;height:auto;display:block"></canvas></div>
+<div class="sim-controls">
+<label>Protocol <input type="range" id="sim2-a" min="0" max="1" value="0" step="1"><b id="sim2-a-v">None</b></label>
+<label>Critical section <input type="range" id="sim2-b" min="1" max="8" value="3" step="1"><b id="sim2-b-v">3 ms</b></label>
+<label>M workload <input type="range" id="sim2-c" min="4" max="20" value="12" step="1"><b id="sim2-c-v">12 ms</b></label>
+</div>
+<div class="sim-metrics"><span>H blocked for <b id="sim2-m1">–</b></span><span>Inversion overhead <b id="sim2-m2">–</b></span><span>H meets deadline <b id="sim2-m3">–</b></span></div>
+<div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim2-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim2-reset">Reset</button></div>
+</section>
+
+<section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>RTOS kernels &amp; FreeRTOS</h2></div></div>
+<div class="prose"><p>An <strong>RTOS kernel</strong> is a tiny scheduler-first operating system: it multiplexes tasks, delivers interrupts with bounded latency, and offers deterministic IPC, with no virtual memory, files, or fair-share scheduler to add surprises. The kernel itself must be <strong>preemptible</strong> almost everywhere so a high-priority release never waits behind kernel bookkeeping. <strong>FreeRTOS</strong>, the most widely deployed RTOS, fits in a few kilobytes and runs the same API from tiny Cortex-M0 chips to large microcontrollers.</p><p>FreeRTOS models work as <strong>tasks</strong>, each an infinite loop with its own stack and a fixed priority from $0$ (idle) upward. A task is always in one of four <strong>task states</strong>: Running, Ready, Blocked (waiting on time or an event), or Suspended. The scheduler is priority-preemptive with round-robin time slicing among equal priorities, driven by a periodic <strong>system tick</strong> interrupt, typically 1 kHz.</p><p>Tasks communicate through thread-safe <strong>queues</strong>: FIFO message buffers where a send to a full queue or a receive from an empty one blocks the caller with a timeout instead of spinning. <strong>Semaphores</strong> (binary, counting) and mutexes with priority inheritance are built on the same mechanism. Because queue operations have bounded cost and wake the highest-priority waiter first, end-to-end timing stays analyzable.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · tick-driven wake-up latency</div><div class="formula-tex">$$L_{wake} \le T_{tick} + L_{isr} + L_{sched}$$</div><div class="formula-note">$T_{tick}$ = tick period; $L_{isr}$, $L_{sched}$ = bounded ISR and scheduler latencies.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="FreeRTOS task state diagram with Running Ready Blocked and Suspended states" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">FreeRTOS task states and transitions</text><rect x="300" y="70" width="200" height="70" rx="14" fill="#0d9488"/><text x="400" y="98" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">Running</text><text x="400" y="121" font-family="Inter,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">one task on the CPU</text><rect x="90" y="250" width="180" height="70" rx="14" fill="#2563eb"/><text x="180" y="278" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">Ready</text><text x="180" y="301" font-family="Inter,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">can run, waiting CPU</text><rect x="310" y="250" width="180" height="70" rx="14" fill="#d97706"/><text x="400" y="278" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">Blocked</text><text x="400" y="301" font-family="Inter,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">delay / queue / event</text><rect x="530" y="250" width="180" height="70" rx="14" fill="#64748b"/><text x="620" y="278" font-family="Inter,sans-serif" font-size="17" font-weight="bold" fill="#ffffff" text-anchor="middle">Suspended</text><text x="620" y="301" font-family="Inter,sans-serif" font-size="13" fill="#ffffff" text-anchor="middle">vTaskSuspend</text><g font-family="Inter,sans-serif" font-size="13" fill="#0f172a" stroke="#0f172a" stroke-width="2"><line x1="330" y1="140" x2="220" y2="245"/><line x1="400" y1="140" x2="400" y2="245"/><line x1="475" y1="140" x2="585" y2="245"/><line x1="250" y1="250" x2="350" y2="150"/><line x1="350" y1="250" x2="380" y2="150"/></g><g font-family="Inter,sans-serif" font-size="12" fill="#0f172a"><text x="230" y="195">preempt</text><text x="415" y="195">xQueueReceive / vTaskDelay</text><text x="540" y="195">suspend</text><text x="130" y="350">→ Running: highest-priority Ready</text><text x="130" y="375">→ Ready: timeout expires, queue data, xTaskResume</text><text x="130" y="400">equal priorities share CPU by round-robin time slice</text></g></svg></div><figcaption><span class="fig-num">Figure 4.1</span> A FreeRTOS task moves between four states; the scheduler always runs the highest-priority Ready task.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Sizing a queue between ISR and task</h3></div><div class="example-problem">A sensor ISR posts one sample every 2 ms; a priority-2 task drains up to 3 samples per 10 ms tick. How deep must the queue be to never drop a sample?</div><ol class="example-steps"><li>Arrival rate: 1 sample / 2 ms = 5 samples per 10 ms window.</li><li>Drain rate: 3 samples per 10 ms, so the backlog grows by $5 - 3 = 2$ per window while the pattern persists.</li><li>Worst case over one full drain cycle: $5$ arrivals queue before the task runs, and it removes 3, leaving 2 — so depth 5 covers any single window; for sustained overload add flow control or a faster consumer.</li></ol><div class="example-result">Depth ≥ 5 slots per window; sustained 5-vs-3 overload needs a faster consumer.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="[&quot;blocked&quot;]"><div class="check-q"><span class="check-num">1</span><span>A task waiting on an empty queue with a timeout is in which FreeRTOS state?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;queue&quot;,&quot;queues&quot;,&quot;message queue&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which FreeRTOS object passes messages between tasks with blocking sends and receives?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Worst-case execution time</h2></div></div>
+<div class="prose"><p>Every schedulability proof rests on knowing each task's <strong>worst-case execution time (WCET)</strong>: the longest time the code can take on the target hardware over all inputs and microarchitectural states. Underestimate it and the whole guarantee collapses; overestimate it wildly and you buy a faster chip than you need. WCET is a property of code plus hardware together, never of code alone.</p><p><strong>Measurement-based analysis</strong> runs the task on real hardware with stressful inputs, traces cycle counts, and adds a safety margin. It is cheap and handles complex chips, but testing can miss the true worst path, so the result is an optimistic lower bound. <strong>Static analysis</strong> instead models the pipeline, caches, and branch predictor over the control-flow graph and solves for the longest feasible path — safe by construction, but it needs a faithful hardware model that vendors rarely publish.</p><p>Modern hardware fights both approaches through <strong>timing anomalies</strong>: a cache miss can paradoxically shorten execution by changing pipeline alignment, so local worst cases do not compose. Practitioners therefore disable the wildest features in hard real-time partitions, lock critical code into <strong>scratchpad memory</strong>, and validate with hybrid methods that calibrate static models against measured traces.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · WCET as longest path</div><div class="formula-tex">$$\mathrm{WCET} = \max_{p \in \mathrm{paths}} \sum_{b \in p} t_b$$</div><div class="formula-note">$p$ = feasible control-flow path; $t_b$ = worst-case time of basic block $b$.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Histogram of measured execution times with WCET estimate and true worst case" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Measured times vs the true worst case</text><line x1="90" y1="360" x2="740" y2="360" stroke="#0f172a" stroke-width="2"/><line x1="90" y1="360" x2="90" y2="70" stroke="#0f172a" stroke-width="2"/><text x="740" y="385" font-family="Inter,sans-serif" font-size="14" fill="#0f172a" text-anchor="end">execution time (cycles) →</text><text x="30" y="80" font-family="Inter,sans-serif" font-size="14" fill="#0f172a">runs</text><g><rect x="120" y="300" width="40" height="60" fill="#0d9488"/><rect x="165" y="260" width="40" height="100" fill="#0d9488"/><rect x="210" y="200" width="40" height="160" fill="#0d9488"/><rect x="255" y="150" width="40" height="210" fill="#0d9488"/><rect x="300" y="130" width="40" height="230" fill="#0d9488"/><rect x="345" y="170" width="40" height="190" fill="#0d9488"/><rect x="390" y="230" width="40" height="130" fill="#0d9488"/><rect x="435" y="290" width="40" height="70" fill="#0d9488"/><rect x="480" y="330" width="40" height="30" fill="#0d9488"/></g><line x1="500" y1="70" x2="500" y2="360" stroke="#d97706" stroke-width="3"/><text x="500" y="55" font-family="Inter,sans-serif" font-size="14" font-weight="bold" fill="#d97706" text-anchor="middle">max observed + margin</text><line x1="620" y1="70" x2="620" y2="360" stroke="#dc2626" stroke-width="3"/><text x="620" y="55" font-family="Inter,sans-serif" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">true WCET (unknown)</text><rect x="520" y="250" width="80" height="40" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="560" y="275" font-family="Inter,sans-serif" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">unsafe gap</text><text x="120" y="410" font-family="Inter,sans-serif" font-size="14" fill="#0f172a">Static analysis must bound the red line; pure measurement only sees the green bars.</text></svg></div><figcaption><span class="fig-num">Figure 5.1</span> Measurement sees typical runs; the true worst case can hide far beyond the tallest bar.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Longest-path WCET by hand</h3></div><div class="example-problem">A loop body has two branches: a hit path costing 40 cycles taken at most 9 of 10 iterations, and a miss path costing 120 cycles taken at least once per 10 iterations. Bound the WCET of 10 iterations.</div><ol class="example-steps"><li>Constraint: at most 9 hits and at least 1 miss per 10 iterations.</li><li>Longest feasible mix: 9 hits + 1 miss → $9 \times 40 + 1 \times 120 = 360 + 120 = 480$ cycles.</li><li>Check: all-miss (1200) is infeasible by the constraint; all-hit (400) is feasible but shorter.</li></ol><div class="example-result">WCET = 480 cycles for 10 iterations.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="480"><div class="check-q"><span class="check-num">1</span><span>9 iterations at 40 cycles plus 1 at 120 cycles gives a WCET of how many cycles?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;static analysis&quot;,&quot;static&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which WCET approach — measurement-based or static — is safe by construction?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>Real-time Linux &amp; applications</h2></div></div>
+<div class="prose"><p>General-purpose Linux was long the opposite of real-time: giant non-preemptible critical sections, interrupt handlers that ran with preemption disabled, and unbounded priority inversion inside the kernel. The <strong>PREEMPT_RT</strong> patch set — merged into mainline Linux across the 5.x and 6.x series — attacks all three by making nearly the whole kernel preemptible, converting interrupt handlers into schedulable <strong>threaded IRQs</strong>, and replacing most spinlocks with priority-inheriting <strong>rt-mutexes</strong>.</p><p>With PREEMPT_RT plus careful tuning (CPU isolation with <strong>isolcpus</strong>, IRQ affinity, deadline or FIFO scheduling classes <strong>SCHED_DEADLINE</strong> and <strong>SCHED_FIFO</strong>), commodity x86 hardware reaches worst-case latencies in the tens of microseconds — good enough for robotics, software-defined radio, and industrial motion control. Hard deadlines still need measurement with tools like <strong>cyclictest</strong> under full load, since drivers and firmware (SMIs) can always surprise you.</p><p>The same theory scales from microcontrollers to cars and grids: <strong>AUTOSAR</strong> partitions vehicle software into runnables scheduled by an OSEK-derived RTOS, avionics flies on <strong>ARINC 653</strong> partitions with strict time-and-space isolation, and power-grid protection relays trip breakers within milliseconds. Wherever failure has a clock on it — surgical robots, drones, factory cells — an RTOS and a schedulability proof stand behind the guarantee.</p></div>
+<div class="formula-card"><div class="formula-label">KEY RELATION · EDF on SCHED_DEADLINE</div><div class="formula-tex">$$\sum_i \frac{\mathrm{runtime}_i}{\mathrm{period}_i} \le 1 \Rightarrow \text{deadlines met (one CPU)}$$</div><div class="formula-note">Linux admits SCHED_DEADLINE tasks only while total constrained bandwidth stays ≤ 1 per CPU.</div></div>
+<figure class="figure-card"><div class="figure-svg"><svg role="img" aria-label="Bar chart comparing worst-case wakeup latency of stock versus PREEMPT_RT Linux" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#ffffff"/><text x="400" y="36" font-family="Inter,sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Worst-case wake-up latency under load (illustrative)</text><line x1="90" y1="370" x2="740" y2="370" stroke="#0f172a" stroke-width="2"/><line x1="90" y1="370" x2="90" y2="70" stroke="#0f172a" stroke-width="2"/><text x="30" y="80" font-family="Inter,sans-serif" font-size="14" fill="#0f172a">µs</text><g font-family="Inter,sans-serif" font-size="14" text-anchor="middle"><rect x="170" y="120" width="110" height="250" fill="#dc2626"/><text x="225" y="105" font-weight="bold" fill="#dc2626">~1200 µs</text><text x="225" y="395" fill="#0f172a">stock kernel</text><rect x="345" y="240" width="110" height="130" fill="#d97706"/><text x="400" y="225" font-weight="bold" fill="#d97706">~250 µs</text><text x="400" y="395" fill="#0f172a">low-latency</text><rect x="520" y="305" width="110" height="65" fill="#0d9488"/><text x="575" y="290" font-weight="bold" fill="#0d9488">~45 µs</text><text x="575" y="395" fill="#0f172a">PREEMPT_RT</text></g><line x1="90" y1="305" x2="740" y2="305" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="8 5"/><text x="735" y="295" font-family="Inter,sans-serif" font-size="13" fill="#0d9488" text-anchor="end">100 µs control budget</text><text x="120" y="425" font-family="Inter,sans-serif" font-size="13" fill="#0f172a">Threaded IRQs + rt-mutexes + full preemption bring worst case inside the budget.</text></svg></div><figcaption><span class="fig-num">Figure 6.1</span> PREEMPT_RT cuts worst-case latency roughly 25× versus a stock kernel under load.</figcaption></figure>
+<div class="example-card"><div class="example-top"><span class="example-label">Worked example</span><h3>Admitting SCHED_DEADLINE tasks</h3></div><div class="example-problem">One CPU runs two SCHED_DEADLINE tasks: A with runtime 2 ms / period 10 ms, B with runtime 3 ms / period 15 ms. Can a third task C with runtime 4 ms / period 20 ms be admitted?</div><ol class="example-steps"><li>Current bandwidth: $2/10 + 3/15 = 0.2 + 0.2 = 0.4$.</li><li>C needs $4/20 = 0.2$; total would be $0.4 + 0.2 = 0.6 \le 1$.</li><li>Linux EDF admission control accepts: $0.6 \le 1$ on one CPU.</li></ol><div class="example-result">Yes — total bandwidth 0.6 ≤ 1, so C is admitted.</div></div>
+<div class="checks"><div class="checks-title">Check your understanding</div>
+<div class="check" data-check data-answer="[&quot;preempt_rt&quot;,&quot;preempt-rt&quot;,&quot;preempt rt&quot;]"><div class="check-q"><span class="check-num">1</span><span>Which Linux patch set made the kernel fully preemptible for real-time use?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;cyclictest&quot;]"><div class="check-q"><span class="check-num">2</span><span>Which tool measures worst-case wake-up latency on real-time Linux?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</div></section>
+
+<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<div class="check" data-check data-answer="[&quot;hard&quot;]"><div class="check-q"><span class="check-num">1</span><span>Ch.1 — A pacemaker pulse that must never be late is a ___ real-time constraint.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="0.78"><div class="check-q"><span class="check-num">2</span><span>Ch.2 — The Liu–Layland bound for n = 3 tasks is approximately ___ (two decimals).</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;inheritance&quot;,&quot;priority inheritance&quot;]"><div class="check-q"><span class="check-num">3</span><span>Ch.3 — Letting a lock holder run at the blocked task's priority is priority ___.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;ready&quot;]"><div class="check-q"><span class="check-num">4</span><span>Ch.4 — A FreeRTOS task that can run but has no CPU is in the ___ state.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;wcet&quot;,&quot;worst-case execution time&quot;,&quot;worst case execution time&quot;]"><div class="check-q"><span class="check-num">5</span><span>Ch.5 — The longest time code can take over all inputs and hardware states is the ___.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+<div class="check" data-check data-answer="[&quot;sched_deadline&quot;,&quot;sched-deadline&quot;,&quot;sched deadline&quot;]"><div class="check-q"><span class="check-num">6</span><span>Ch.6 — Linux schedules admitted real-time tasks with EDF via the ___ class.</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
+</section>
+
+<section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.6.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.2 · Runs offline in your browser.</p></div></footer>
+<script id="lesson-data" type="application/json">{"meta":{"slug":"realtime_operating_systems","title":"Real-Time Operating Systems","subject":"Computer Science","category":"Systems","minutes":53},"content":{"slug":"realtime_operating_systems","title":"Real-Time Operating Systems","sim":{"type":"generic","title":"RM vs EDF scheduler timeline","description":"Pick a scheduler, stretch the periods, and watch deadlines get met or missed.","config":{},"sliders":[{"key":"scheduler","label":"Scheduler","min":0,"max":1,"step":1,"value":0,"unit":""},{"key":"period_scale","label":"Period scale","min":60,"max":150,"step":5,"value":100,"unit":""},{"key":"task_3_load","label":"Task 3 load","min":1,"max":5,"step":1,"value":2,"unit":""},{"key":"tasks_n","label":"Tasks n","min":1,"max":10,"step":1,"value":3,"unit":""},{"key":"utilization_u","label":"Utilization U","min":10,"max":100,"step":1,"value":83,"unit":""},{"key":"protocol","label":"Protocol","min":0,"max":1,"step":1,"value":0,"unit":""}]},"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"A system whose correctness depends on delivery time as well as results is a ___ system.","o":["real-time","batch","best-effort","offline"],"a":0},{"t":"mc","d":1,"q":"A late result in a firm real-time system:","o":["keeps full value","has zero value but causes no harm","destroys the system","speeds up later jobs"],"a":1},{"t":"mc","d":1,"q":"An airbag trigger is an example of:","o":["soft real-time","firm real-time","hard real-time","non-real-time"],"a":2},{"t":"mc","d":1,"q":"A video-frame decoder is an example of:","o":["hard real-time","firm real-time","non-real-time","soft real-time"],"a":3},{"t":"mc","d":2,"q":"Jitter is best defined as:","o":["variation in timing from run to run","average execution speed","the value of a deadline","total CPU load"],"a":0},{"t":"mc","d":2,"q":"A deadline is best defined as:","o":["the release time of a job","the time by which a job must complete","the average execution time","the tick period"],"a":1},{"t":"mc","d":2,"q":"Why do hard real-time designs reason about the worst case, not the average?","o":["Averages cannot be computed","The worst case is always smaller","One miss can mean total failure","Customers prefer worst cases"],"a":2},{"t":"mc","d":2,"q":"Which of these is a firm real-time workload?","o":["airbag trigger","pacemaker pulse","brake controller","stock-quote display"],"a":3},{"t":"mc","d":3,"q":"The deadline constraint for every task is:","o":["$R_i \\le D_i$","$R_i \\ge D_i$","$R_i = C_i$","$R_i = T_i$"],"a":0},{"t":"mc","d":3,"q":"Hard real-time guarantees must be proven ___ deployment.","o":["after","before","during","instead of"],"a":1},{"t":"mc","d":3,"q":"Why is a desktop OS a poor fit for hard real-time?","o":["It lacks a file system","It uses too little memory","It pauses tasks unpredictably to maximize throughput","It cannot run compiled code"],"a":2},{"t":"mc","d":3,"q":"Which workload is soft real-time?","o":["engine ignition","ABS braking","radiation therapy dose","video streaming"],"a":3},{"t":"mc","d":4,"q":"How do firm and soft real-time differ after a miss?","o":["Firm late results are worthless; soft late results keep partial value","Firm systems never miss; soft systems always miss","Soft systems are safer than firm ones","They are identical concepts"],"a":0},{"t":"mc","d":4,"q":"Which metric matters most for hard real-time?","o":["average latency","worst-case latency","peak throughput","memory size"],"a":1},{"t":"mc","d":4,"q":"Why must interrupt latency be bounded?","o":["ISRs consume too much power","Compilers forbid slow interrupts","Unbounded ISR delay breaks every response-time guarantee","RAM is volatile"],"a":2},{"t":"mc","d":4,"q":"The value function of a hard deadline after D:","o":["stays constant","decays linearly","drops to zero only","drops to catastrophe (negative infinity)"],"a":3},{"t":"mc","d":5,"q":"Inputs to a schedulability proof include:","o":["WCETs, periods, and deadlines","source lines of code","disk size","team size"],"a":0},{"t":"mc","d":5,"q":"Why is real-time not the same as fast?","o":["Real-time hardware is slow","A slow system is correct if every deadline is met","Real-time forbids fast CPUs","Speed cannot be measured"],"a":1},{"t":"mc","d":5,"q":"Mixed-criticality means:","o":["every task is hard real-time","no deadlines exist","tasks of different criticality share one platform with isolation","Linux is forbidden"],"a":2},{"t":"mc","d":5,"q":"A job finishes 3 ms after its deadline. Its tardiness is ___ and the deadline is ___.","o":["0, met","3 ms, met","unknown, missed","3 ms, missed"],"a":3},{"t":"sa","d":1,"q":"A late result is worthless but harmless: ___ real-time.","a":["firm"]},{"t":"sa","d":1,"q":"Correctness depends on time as well as results: ___ system.","a":["real-time","realtime","real time"]},{"t":"sa","d":1,"q":"The time by which a job must finish is its ___.","a":["deadline"]},{"t":"sa","d":2,"q":"Bounded, predictable timing is called ___.","a":["determinism","deterministic"]},{"t":"sa","d":2,"q":"Run-to-run variation in timing is called ___.","a":["jitter"]},{"t":"sa","d":2,"q":"A single execution instance of a task is called a ___.","a":["job"]},{"t":"sa","d":3,"q":"An airbag controller is ___ real-time.","a":["hard"]},{"t":"sa","d":3,"q":"In $R_i \\le D_i$, $R_i$ is the worst-case ___ time.","a":["response"]},{"t":"sa","d":3,"q":"Hard deadlines must be guaranteed ___ (before/after) deployment.","a":["before"]},{"t":"sa","d":4,"q":"Video conferencing is ___ real-time.","a":["soft"]},{"t":"sa","d":4,"q":"A firm real-time result delivered after its deadline has value ___ (number).","a":0},{"t":"sa","d":5,"q":"A job released at t=4 with relative deadline 10 has absolute deadline ___.","a":14},{"t":"sa","d":5,"q":"Platforms mixing assurance levels with isolation are ___-criticality systems.","a":["mixed"]},{"t":"ord","d":1,"q":"Order deadline-miss consequences from mildest to worst.","a":["soft: degraded value","firm: zero value","hard: catastrophe"]},{"t":"ord","d":2,"q":"Order the hard real-time design workflow.","a":["identify deadlines","bound WCETs","prove schedulability","deploy"]},{"t":"ord","d":3,"q":"Order systems from least to most tolerant of lateness.","a":["hard: catastrophe","firm: zero value","soft: degraded value","non-real-time: no deadline"]},{"t":"ord","d":4,"q":"Order the schedulability analysis steps.","a":["model tasks (C,T,D)","compute utilization","apply Liu-Layland bound","run response-time analysis if inconclusive"]},{"t":"ord","d":5,"q":"Order timing-assurance methods from weakest to strongest.","a":["best-effort testing","measurement plus margin","static WCET analysis","certified proof"]},{"t":"mt","d":1,"q":"Match each system class to its late-result value.","a":[1,0]},{"t":"mt","d":2,"q":"Match each term to its meaning.","a":[2,0,1]}]}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(function (b) {
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('anthocyan_theme', next); } catch (e) {}
+      sync();
+    });
+  });
+  var rp = document.getElementById('rp');
+  addEventListener('scroll', function () {
+    if (!rp) return;
+    var h = document.body.scrollHeight - innerHeight;
+    rp.style.width = (h > 0 ? (scrollY / h * 100) : 0) + '%';
+  }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function theme() { return root.getAttribute('data-theme') === 'dark'; }
+  function ctx2d(id) { var cv = document.getElementById(id); return cv ? cv.getContext('2d') : null; }
+  function val(id, dflt) { var el = document.getElementById(id); return el ? Number(el.value) : dflt; }
+  function set(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  /* ---------- MAIN SIM: RM vs EDF Gantt timeline ---------- */
+  var S = { run: true, t: 0 };
+  function taskSet() {
+    var scale = val('sim-b', 100) / 100, c3 = val('sim-c', 2);
+    return [
+      { name: 'T1', C: 1, T: Math.max(2, Math.round(4 * scale)), col: '#0d9488' },
+      { name: 'T2', C: 2, T: Math.max(3, Math.round(6 * scale)), col: '#2563eb' },
+      { name: 'T3', C: c3, T: Math.max(4, Math.round(8 * scale)), col: '#d97706' }
+    ];
+  }
+  function simulate(tasks, mode, H) {
+    var n = tasks.length, rem = tasks.map(function () { return 0; });
+    var rel = tasks.map(function () { return 0; }), line = [], miss = 0;
+    for (var t = 0; t < H; t++) {
+      for (var i = 0; i < n; i++) {
+        if (t % tasks[i].T === 0) {
+          if (rem[i] > 0) miss++;
+          rem[i] = tasks[i].C; rel[i] = t;
+        }
+      }
+      var pick = -1;
+      if (mode === 0) {
+        var best = 1e9;
+        for (var j = 0; j < n; j++) if (rem[j] > 0 && tasks[j].T < best) { best = tasks[j].T; pick = j; }
+      } else {
+        var ed = 1e9;
+        for (var k = 0; k < n; k++) if (rem[k] > 0 && (rel[k] + tasks[k].T) < ed) { ed = rel[k] + tasks[k].T; pick = k; }
+      }
+      if (pick >= 0) rem[pick]--;
+      line.push(pick);
+    }
+    for (var m = 0; m < n; m++) if (rem[m] > 0 && H % tasks[m].T === 0) miss++;
+    return { line: line, miss: miss };
+  }
+  function drawMain() {
+    var c = ctx2d('sim-main'); if (!c) return;
+    var cv = document.getElementById('sim-main'), W = cv.width, Hh = cv.height;
+    var mode = val('sim-a', 0), tasks = taskSet(), H = 24;
+    set('sim-a-v', mode === 0 ? 'RM' : 'EDF');
+    set('sim-b-v', val('sim-b', 100) + '%');
+    set('sim-c-v', val('sim-c', 2) + ' ms');
+    var dark = theme();
+    c.fillStyle = dark ? '#0a1322' : '#ffffff'; c.fillRect(0, 0, W, Hh);
+    var sim = simulate(tasks, mode, H);
+    var U = tasks.reduce(function (s, x) { return s + x.C / x.T; }, 0);
+    var B = 3 * (Math.pow(2, 1 / 3) - 1);
+    var L = 60, R = W - 30, tw = (R - L) / H, top = 56, rh = 56;
+    c.font = '13px Inter,sans-serif';
+    tasks.forEach(function (tk, i) {
+      var y = top + i * (rh + 14);
+      c.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+      c.fillText(tk.name + ' C=' + tk.C + ' T=' + tk.T, 8, y + 30);
+      c.strokeStyle = dark ? '#334155' : '#cbd5e1'; c.strokeRect(L, y, R - L, 40);
+      for (var d = tk.T; d <= H; d += tk.T) {
+        var dx = L + d * tw;
+        c.strokeStyle = '#dc2626'; c.setLineDash([4, 3]);
+        c.beginPath(); c.moveTo(dx, y - 6); c.lineTo(dx, y + 46); c.stroke();
+        c.setLineDash([]);
+      }
+    });
+    var upto = Math.min(H, Math.floor(S.t * 3) % (H + 4));
+    if (upto > H) upto = H;
+    sim.line.forEach(function (p, t) {
+      if (p < 0 || t >= upto) return;
+      var y = top + p * (rh + 14);
+      c.fillStyle = tasks[p].col;
+      c.fillRect(L + t * tw + 1, y + 4, tw - 2, 32);
+    });
+    c.strokeStyle = '#f59e0b'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(L + upto * tw, top - 14); c.lineTo(L + upto * tw, top + 3 * (rh + 14)); c.stroke();
+    c.lineWidth = 1;
+    c.fillStyle = dark ? '#94a3b8' : '#475569';
+    c.fillText('Mode: ' + (mode === 0 ? 'Rate-Monotonic (fixed priority by period)' : 'Earliest-Deadline-First (dynamic)') + '  ·  horizon t=0..' + H, L, Hh - 14);
+    set('sim-m1', U.toFixed(3));
+    set('sim-m2', B.toFixed(3) + (U <= B ? ' (RM safe)' : U <= 1 ? ' (RM? / EDF safe)' : ' (overload)'));
+    set('sim-m3', String(sim.miss));
+  }
+  /* ---------- SIM 2: priority inversion ---------- */
+  var S2 = { run: true, t: 0 };
+  function drawSim2() {
+    var c = ctx2d('sim2-main'); if (!c) return;
+    var cv = document.getElementById('sim2-main'), W = cv.width, Hh = cv.height;
+    var proto = val('sim2-a', 0), cs = val('sim2-b', 3), mwork = val('sim2-c', 12);
+    set('sim2-a-v', proto === 0 ? 'None' : 'Inherit');
+    set('sim2-b-v', cs + ' ms'); set('sim2-c-v', mwork + ' ms');
+    var dark = theme();
+    c.fillStyle = dark ? '#0a1322' : '#ffffff'; c.fillRect(0, 0, W, Hh);
+    var H = 6 + mwork + cs + 6;
+    var segs = proto === 0
+      ? [{ w: 2, who: 'L', lock: 1 }, { w: mwork, who: 'M' }, { w: cs, who: 'L', lock: 1 }, { w: 4, who: 'H' }]
+      : [{ w: 2, who: 'L', lock: 1 }, { w: cs, who: 'L↑', lock: 1 }, { w: 4, who: 'H' }, { w: mwork, who: 'M' }];
+    var L = 60, R = W - 30, tw = (R - L) / H, y = 60;
+    var cols = { L: '#0d9488', 'L↑': '#10b981', M: '#2563eb', H: '#dc2626' };
+    c.font = '13px Inter,sans-serif';
+    c.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+    c.fillText('CPU', 10, y + 26);
+    c.strokeStyle = dark ? '#334155' : '#cbd5e1'; c.strokeRect(L, y, R - L, 40);
+    var upto = Math.floor(S2.t * 4) % (H + 3), x = L, t = 0;
+    segs.forEach(function (s) {
+      for (var k = 0; k < s.w; k++) {
+        if (t < upto) {
+          c.fillStyle = cols[s.who];
+          c.fillRect(x + 1, y + 4, tw - 2, 32);
+          if (s.lock && k === 0) { c.fillStyle = '#f59e0b'; c.fillRect(x + 1, y + 4, 4, 32); }
+        }
+        x += tw; t++;
+      }
+      c.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+      c.fillText(s.who, x - (s.w * tw) / 2 - 8, y + 62);
+    });
+    var blocked = proto === 0 ? mwork + cs : cs;
+    c.fillStyle = '#dc2626';
+    var bx = proto === 0 ? L + 2 * tw : L + 2 * tw;
+    var bw = blocked * tw;
+    c.fillRect(bx, y - 18, Math.min(bw, (upto - 2) * tw > 0 ? (upto - 2) * tw : 0), 8);
+    c.fillStyle = dark ? '#94a3b8' : '#475569';
+    c.fillText('H released at t=2, deadline t=12, needs 4 ms. Gold edge = holding mutex S. Red bar = H blocked.', L, y + 100);
+    c.fillText(proto === 0 ? 'No protocol: M preempts L while H waits (inversion).' : 'Inheritance: L runs at H priority, M waits; H blocks only for the critical section.', L, y + 122);
+    var hEnd = (proto === 0 ? 2 + mwork + cs + 4 : 2 + cs + 4);
+    set('sim2-m1', blocked + ' ms');
+    set('sim2-m2', (proto === 0 ? mwork : 0) + ' ms');
+    set('sim2-m3', hEnd <= 12 ? 'YES (ends t=' + hEnd + ')' : 'NO (ends t=' + hEnd + ' > 12)');
+  }
+  /* ---------- SIM 3: utilization bound ---------- */
+  var S3 = { run: true, t: 0 };
+  function drawSim3() {
+    var c = ctx2d('sim3-main'); if (!c) return;
+    var cv = document.getElementById('sim3-main'), W = cv.width, Hh = cv.height;
+    var n = val('sim3-a', 3), U = val('sim3-b', 83) / 100;
+    set('sim3-a-v', String(n)); set('sim3-b-v', U.toFixed(2));
+    var dark = theme();
+    c.fillStyle = dark ? '#0a1322' : '#ffffff'; c.fillRect(0, 0, W, Hh);
+    var B = n * (Math.pow(2, 1 / n) - 1);
+    var pulse = S3.run ? 0.5 + 0.5 * Math.sin(S3.t * 3) : 1;
+    var L = 90, base = Hh - 50, maxH = Hh - 110;
+    c.font = '14px Inter,sans-serif';
+    var bars = [
+      { label: 'Your U', v: U, col: U <= 1 ? '#2563eb' : '#dc2626' },
+      { label: 'Bound B(' + n + ')', v: B, col: '#0d9488' },
+      { label: 'EDF limit', v: 1.0, col: '#d97706' }
+    ];
+    bars.forEach(function (b, i) {
+      var x = L + i * 220, h = Math.min(b.v, 1.15) / 1.15 * maxH;
+      c.fillStyle = b.col; c.globalAlpha = i === 0 ? 0.75 + 0.25 * pulse : 1;
+      c.fillRect(x, base - h, 120, h);
+      c.globalAlpha = 1;
+      c.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+      c.fillText(b.label + ' = ' + b.v.toFixed(3), x - 10, base + 22);
+    });
+    c.strokeStyle = dark ? '#334155' : '#cbd5e1';
+    c.beginPath(); c.moveTo(60, base); c.lineTo(W - 30, base); c.stroke();
+    set('sim3-m1', B.toFixed(3));
+    set('sim3-m2', U <= B ? 'GUARANTEED' : 'inconclusive (try RTA)');
+    set('sim3-m3', U <= 1 ? 'GUARANTEED' : 'IMPOSSIBLE (U>1)');
+  }
+  function loop() {
+    if (S.run) { S.t += 0.016; drawMain(); }
+    if (S2.run) { S2.t += 0.016; drawSim2(); }
+    if (S3.run) { S3.t += 0.016; drawSim3(); }
+    requestAnimationFrame(loop);
+  }
+  function wire(pauseId, resetId, st, draw) {
+    var p = document.getElementById(pauseId), r = document.getElementById(resetId);
+    if (p) p.addEventListener('click', function (e) { st.run = !st.run; e.target.textContent = st.run ? 'Pause' : 'Resume'; });
+    if (r) r.addEventListener('click', function () { st.t = 0; draw(); });
+  }
+  ['sim-a', 'sim-b', 'sim-c'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('input', drawMain); });
+  ['sim2-a', 'sim2-b', 'sim2-c'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('input', drawSim2); });
+  ['sim3-a', 'sim3-b'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('input', drawSim3); });
+  wire('sim-pause', 'sim-reset', S, drawMain);
+  wire('sim2-pause', 'sim2-reset', S2, drawSim2);
+  wire('sim3-pause', 'sim3-reset', S3, drawSim3);
+  drawMain(); drawSim2(); drawSim3();
+  loop();
+})();
+</script>
+<script src="../ai_hub.js"></script>
+<script src="../quiz_engine.js"></script>
+<script src="../ai_lesson.js"></script>
+<script src="../ai_help.js"></script>
+</body>
+</html>
