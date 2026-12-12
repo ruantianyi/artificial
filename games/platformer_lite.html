@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platformer Lite — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--board:#87ceeb}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--board:#1e2a4a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(720px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#06130a;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pad button{min-width:68px;height:54px;font-size:1.05rem;touch-action:none;user-select:none}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>🏃 Platformer Lite</h1>
+<p class="how">How to play: run with <b>← →</b> or <b>A D</b>, jump with <b>Space</b>, <b>↑</b> or <b>W</b>. Grab every coin and reach the flag. Avoid spikes and pits. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Coins: 0/12 &nbsp; Lives: 3</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="720" height="420" aria-label="Platformer game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Restart to start running.</p>
+<div class="pad" aria-label="Touch controls">
+<button type="button" data-k="left" aria-label="Move left">◀ Left</button>
+<button type="button" data-k="right" aria-label="Move right">Right ▶</button>
+<button type="button" data-k="jump" aria-label="Jump">▲ Jump</button>
+</div>
+<small>Tip: hold jump a little longer to leap higher. Coins are worth 25 points — a full clear with all coins scores big.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=720,H=420,WORLD=2400;
+var player,platforms,coins,spikes,flagX,camX;
+var score,lives,coinsGot,totalCoins,paused,over,won,started,keys,lastT,rafId,best=0,jumpHeld,jumpTime;
+try{best=+localStorage.getItem('platformer_lite_best')||0;}catch(e){}
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best+'  Coins: '+coinsGot+'/'+totalCoins+'  Lives: '+Math.max(0,lives);}
+function addScore(v){
+  score+=v;
+  if(score>best){best=score;try{localStorage.setItem('platformer_lite_best',best);}catch(e){}}
+}
+function plat(x,y,w,h){return{x:x,y:y,w:w,h:h||26};}
+function buildLevel(){
+  platforms=[
+    plat(0,380,420,40),plat(470,380,300,40),plat(830,380,360,40),
+    plat(1250,380,340,40),plat(1650,380,380,40),plat(2090,380,310,40),
+    plat(140,300,110,20),plat(300,230,110,20),plat(500,290,100,20),
+    plat(700,220,120,20),plat(900,290,110,20),plat(1100,220,110,20),
+    plat(1330,290,110,20),plat(1530,225,120,20),plat(1730,295,110,20),
+    plat(1950,225,120,20),plat(2180,300,110,20),plat(620,130,100,18),
+    plat(1160,130,100,18),plat(1590,140,100,18)
+  ];
+  coins=[];
+  var coinSpots=[[180,262],[330,192],[530,252],[620,92],[730,182],[930,252],[1130,182],[1160,92],[1360,252],[1560,187],[1590,102],[1760,257],[1980,187],[2210,262]];
+  for(var i=0;i<coinSpots.length;i++)coins.push({x:coinSpots[i][0],y:coinSpots[i][1],taken:false,phase:i*0.7});
+  spikes=[
+    {x:560,y:364,w:44},{x:980,y:364,w:56},{x:1420,y:364,w:48},
+    {x:1820,y:364,w:56},{x:640,y:352,w:36},{x:1180,y:352,w:40}
+  ];
+  flagX=2280;
+  totalCoins=coins.length;
+}
+function resetPlayer(){
+  player={x:40,y:330,w:26,h:36,vx:0,vy:0,onGround:false,face:1,inv:0};
+  camX=0;
+}
+function reset(){
+  score=0;lives=3;coinsGot=0;paused=false;over=false;won=false;started=true;keys={};
+  jumpHeld=false;jumpTime=0;
+  buildLevel();resetPlayer();
+  pauseBtn.textContent='Pause';showScore();
+  msg.textContent='Go! Reach the flag on the right.';
+  lastT=performance.now();
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+function hurt(fromSpike){
+  if(player.inv>0||over||won)return;
+  lives--;player.inv=80;
+  if(lives<=0){
+    over=true;started=false;
+    msg.textContent='Game over! Score '+score+' with '+coinsGot+'/'+totalCoins+' coins. Press Restart to play again.';
+    showScore();return;
+  }
+  if(fromSpike){
+    player.x=Math.max(40,player.x-140);player.y=260;player.vy=-160;player.vx=0;
+    msg.textContent='Ouch, spikes! '+lives+' lives left.';
+  }else{
+    resetPlayer();
+    msg.textContent='You fell! '+lives+' lives left.';
+  }
+  showScore();
+}
+function step(dt){
+  if(player.inv>0)player.inv--;
+  var speed=245;
+  var move=0;
+  if(keys.left||keys.a)move-=1;
+  if(keys.right||keys.d)move+=1;
+  player.vx=move*speed;
+  if(move!==0)player.face=move;
+  var wantJump=keys.jump||keys.up||keys.w||keys.space;
+  if(wantJump&&player.onGround){
+    player.vy=-520;jumpHeld=true;jumpTime=0;player.onGround=false;
+  }
+  if(!wantJump)jumpHeld=false;
+  if(jumpHeld&&wantJump){
+    jumpTime+=dt;
+    if(jumpTime<0.16)player.vy-=380*dt;
+  }
+  player.vy+=1500*dt;
+  if(player.vy>720)player.vy=720;
+  player.x+=player.vx*dt;
+  player.y+=player.vy*dt;
+  if(player.x<0)player.x=0;
+  if(player.x>WORLD-player.w)player.x=WORLD-player.w;
+  var wasGround=player.onGround;
+  player.onGround=false;
+  var i,p;
+  for(i=0;i<platforms.length;i++){
+    p=platforms[i];
+    var overlapX=player.x+player.w>p.x&&player.x<p.x+p.w;
+    if(!overlapX)continue;
+    if(player.vy>=0&&player.y+player.h>=p.y&&player.y+player.h<=p.y+p.h+14){
+      if(player.y+player.h-p.y<22||wasGround||player.vy>0){
+        player.y=p.y-player.h;player.vy=0;player.onGround=true;
+      }
+    }else if(player.vy<0&&player.y<=p.y+p.h&&player.y>=p.y+p.h-14){
+      player.y=p.y+p.h;player.vy=60;
+    }
+  }
+  for(i=0;i<platforms.length;i++){
+    p=platforms[i];
+    var overlapY=player.y+player.h>p.y+3&&player.y<p.y+p.h-3;
+    if(!overlapY)continue;
+    if(player.vx>0&&player.x+player.w>=p.x&&player.x+player.w<=p.x+16){
+      player.x=p.x-player.w;
+    }else if(player.vx<0&&player.x<=p.x+p.w&&player.x>=p.x+p.w-16){
+      player.x=p.x+p.w;
+    }
+  }
+  if(player.y>H+80){player.y=H+80;hurt(false);return;}
+  for(i=0;i<spikes.length;i++){
+    var s=spikes[i];
+    if(player.x+player.w-4>s.x&&player.x+4<s.x+s.w&&player.y+player.h>s.y&&player.y+player.h<s.y+22){
+      hurt(true);return;
+    }
+  }
+  for(i=0;i<coins.length;i++){
+    var c=coins[i];
+    if(c.taken)continue;
+    var cx=c.x+11,cy=c.y+11;
+    var px=player.x+player.w/2,py=player.y+player.h/2;
+    if(Math.hypot(cx-px,cy-py)<30){
+      c.taken=true;coinsGot++;addScore(25);
+      msg.textContent='Coin! +25  ('+coinsGot+'/'+totalCoins+')';
+      showScore();
+    }
+  }
+  if(player.x+player.w>=flagX&&player.x<=flagX+40){
+    won=true;over=true;started=false;
+    var bonus=100+(totalCoins-coinsGot)*0+lives*100;
+    addScore(bonus);
+    msg.textContent='You reached the flag! +'+bonus+' bonus. Final score '+score+'. Press Restart to play again.';
+    showScore();
+  }
+  camX=Math.max(0,Math.min(WORLD-W,player.x+player.w/2-W/2));
+}
+function drawPlatform(p){
+  var x=p.x-camX;
+  if(x+p.w<-10||x>W+10)return;
+  ctx.fillStyle='#65a30d';ctx.fillRect(x,p.y,p.w,7);
+  ctx.fillStyle='#92400e';ctx.fillRect(x,p.y+7,p.w,p.h-7);
+  ctx.fillStyle='rgba(255,255,255,0.25)';ctx.fillRect(x,p.y,p.w,3);
+}
+function draw(){
+  ctx.fillStyle='#7dd3fc';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,0.85)';
+  for(var cl=0;cl<5;cl++){
+    var cx=((cl*420+90-camX*0.3)%(W+220)+(W+220))%(W+220)-110;
+    var cy=38+cl*26;
+    ctx.beginPath();ctx.arc(cx,cy,20,0,7);ctx.arc(cx+22,cy-6,16,0,7);ctx.arc(cx+42,cy,18,0,7);ctx.fill();
+  }
+  ctx.fillStyle='#86efac';
+  ctx.beginPath();ctx.moveTo(0,H);
+  for(var hx=0;hx<=W;hx+=60){
+    var wy=H-70-Math.abs(Math.sin((hx+camX*0.5)*0.01))*36;
+    ctx.lineTo(hx,wy);
+  }
+  ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  var i;
+  for(i=0;i<platforms.length;i++)drawPlatform(platforms[i]);
+  for(i=0;i<spikes.length;i++){
+    var s=spikes[i],sx=s.x-camX;
+    if(sx+s.w<-10||sx>W+10)continue;
+    ctx.fillStyle='#475569';
+    var n=Math.max(2,Math.round(s.w/14));
+    for(var k=0;k<n;k++){
+      var bx=sx+k*(s.w/n);
+      ctx.beginPath();ctx.moveTo(bx,s.y+16);ctx.lineTo(bx+s.w/n/2,s.y);ctx.lineTo(bx+s.w/n,s.y+16);ctx.closePath();ctx.fill();
+    }
+  }
+  for(i=0;i<coins.length;i++){
+    var c=coins[i];
+    if(c.taken)continue;
+    var ccx=c.x-camX+11;
+    if(ccx<-20||ccx>W+20)continue;
+    var bob=Math.sin(performance.now()/300+c.phase)*3;
+    ctx.beginPath();ctx.arc(ccx,c.y+11+bob,10,0,7);
+    ctx.fillStyle='#facc15';ctx.fill();
+    ctx.strokeStyle='#a16207';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#a16207';ctx.font='bold 12px system-ui';ctx.textAlign='center';
+    ctx.fillText('$',ccx,c.y+16+bob);
+  }
+  var fx=flagX-camX;
+  if(fx>-20&&fx<W+60){
+    ctx.fillStyle='#78350f';ctx.fillRect(fx,300,6,80);
+    ctx.beginPath();ctx.moveTo(fx+6,304);ctx.lineTo(fx+42,314);ctx.lineTo(fx+6,326);ctx.closePath();
+    ctx.fillStyle='#dc2626';ctx.fill();
+    ctx.fillStyle='#78350f';ctx.font='bold 12px system-ui';ctx.textAlign='left';
+    ctx.fillText('FINISH',fx-12,292);
+  }
+  if(!won){
+    var blink=player.inv>0&&(Math.floor(player.inv/7)%2===0);
+    if(!blink){
+      var px=player.x-camX;
+      ctx.fillStyle='#f97316';
+      ctx.fillRect(px,player.y+22,player.w,14);
+      ctx.fillStyle='#fbbf24';
+      ctx.beginPath();ctx.arc(px+13,player.y+10,10,0,7);ctx.fill();
+      ctx.fillStyle='#14213d';
+      var ex=player.face>0?px+17:px+8;
+      ctx.beginPath();ctx.arc(ex,player.y+9,2.2,0,7);ctx.fill();
+      ctx.fillStyle='#dc2626';ctx.fillRect(px+2,player.y+2,player.w-4,6);
+    }
+  }
+  ctx.fillStyle='rgba(20,33,61,0.75)';ctx.fillRect(10,10,250,26);
+  ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('Coins '+coinsGot+'/'+totalCoins+'  Lives '+Math.max(0,lives),18,23);
+  ctx.textBaseline='alphabetic';
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(won){
+    ctx.fillStyle='rgba(0,0,0,0.4)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Level Complete!',W/2,H/2-22);
+    ctx.font='19px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+14);
+  }else if(over){
+    ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Game Over',W/2,H/2-22);
+    ctx.font='19px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+14);
+  }
+}
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000||0.016);
+  lastT=now;
+  if(!paused&&!over)step(dt);
+  draw();
+  if(started)rafId=requestAnimationFrame(loop);
+}
+function togglePause(){
+  if(over||!started)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — keep running!';
+  lastT=performance.now();
+  if(!paused){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);}
+  draw();
+}
+var KEYMAP={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',a:'left',d:'right',w:'up',A:'left',D:'right',W:'up'};
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){if(started)togglePause();e.preventDefault();return;}
+  if(k===' '){e.preventDefault();if(!started||over)reset();else{if(paused)togglePause();keys.space=true;}return;}
+  var m=KEYMAP[k];
+  if(m){keys[m]=true;if(k==='ArrowUp')keys.jump=true;e.preventDefault();if(!started||over)reset();if(paused)togglePause();}
+});
+document.addEventListener('keyup',function(e){
+  var m=KEYMAP[e.key];
+  if(m)keys[m]=false;
+  if(e.key==='ArrowUp'||e.key==='w'||e.key==='W')keys.jump=false;
+  if(e.key===' ')keys.space=false;
+});
+pauseBtn.addEventListener('click',function(){if(!started)reset();else togglePause();});
+restartBtn.addEventListener('click',reset);
+document.querySelectorAll('[data-k]').forEach(function(b){
+  var name=b.getAttribute('data-k');
+  function press(ev){
+    ev.preventDefault();
+    if(!started||over)reset();
+    if(paused)togglePause();
+    if(name==='jump'){keys.jump=true;keys.space=true;}
+    else keys[name]=true;
+  }
+  function release(ev){
+    ev.preventDefault();
+    if(name==='jump'){keys.jump=false;keys.space=false;}
+    else keys[name]=false;
+  }
+  b.addEventListener('pointerdown',press);
+  b.addEventListener('pointerup',release);
+  b.addEventListener('pointerleave',release);
+  b.addEventListener('pointercancel',release);
+});
+score=0;lives=3;coinsGot=0;paused=false;over=false;won=false;started=false;keys={};jumpHeld=false;jumpTime=0;
+buildLevel();resetPlayer();showScore();draw();
+})();
+</script>
+</body>
+</html>

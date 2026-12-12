@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Puzzles: Mate in One — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+
+.chesscell.darksq{background:var(--cell2)}.chesscell.sel{background:var(--accent2)!important;color:#fff}
+.chesscell .wp{color:#fdfdfd;text-shadow:0 0 3px #000,0 1px 2px #000}
+.chesscell .bp{color:#141414;text-shadow:0 0 2px rgba(255,255,255,.7)}
+@media (prefers-color-scheme:dark){.chesscell .bp{color:#000}}
+</style>
+</head>
+<body>
+<main>
+<h1>Chess Puzzles: Mate in One</h1>
+<p class="how">How to play: you are shown a chess position. Click one of your pieces, then click its destination square. The move must be checkmate in one move. Solve all 8 puzzles to win.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Solved: 0 / 8</span><span>
+<button id="hintBtn" type="button" aria-label="Show a hint for this puzzle">Hint</button>
+<button id="nextBtn" type="button" aria-label="Go to next puzzle" disabled>Next puzzle</button>
+<button id="restartBtn" class="primary" type="button" aria-label="Restart with a fresh set of puzzles">New game</button></span></div>
+<p style="text-align:center;margin:4px 0"><b id="pname"></b> <span id="pturn" style="color:var(--muted)"></span></p>
+<div class="grid" id="board" role="grid" aria-label="Chess puzzle board. Click a piece, then click its destination square." style="grid-template-columns:repeat(8,44px)"></div>
+<p class="msg" id="msg" aria-live="polite">Click a piece, then click its destination square.</p>
+<small>Tip: use Tab to move between squares and Enter to select. Puzzles are shuffled each new game.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var GLYPH={K:'\u265A',Q:'\u265B',R:'\u265C',B:'\u265D',N:'\u265E',P:'\u265F'};
+var PUZZLES=[
+{fen:'6k1/5ppp/8/8/8/8/8/R6K',turn:'White to move',sol:'a1a8',name:'Back Rank Rook',hint:'The a-file is completely open for the rook.'},
+{fen:'k7/pp3p2/2B5/8/8/1Q6/8/7K',turn:'White to move',sol:'b3b7',name:'Protected Queen Capture',hint:'A bishop guards the square the queen captures on.'},
+{fen:'7k/3bN1pp/8/7Q/2B5/8/8/K7',turn:'White to move',sol:'e7g6',name:'Cornered King',hint:'The knight leaps to the edge — the h-pawn cannot capture it, and g8 is covered by the bishop.'},
+{fen:'3qk3/3ppp2/7p/7Q/2B5/8/8/4K3',turn:'White to move',sol:'h5f7',name:"Scholar's Mate",hint:'Capture on f7, guarded by the bishop on c4. The black queen blocks d8.'},
+{fen:'7k/6pp/7Q/8/8/8/8/4K1R1',turn:'White to move',sol:'h6g7',name:'Queen and Rook Corridor',hint:'The rook on the g-file protects the queen.'},
+{fen:'k7/pp6/2p5/8/Q7/8/8/R6K',turn:'White to move',sol:'a4a7',name:'Edge Capture',hint:'Take the a-pawn with the queen. The rook on a1 has your back.'},
+{fen:'kp6/P7/8/8/8/8/8/1R5K',turn:'White to move',sol:'a7b8',name:'Promotion Mate',hint:'Capture on the back rank and promote — the rook on b1 guards the new queen.'},
+{fen:'3qk3/8/8/4p3/6P1/5P2/PPPPP2P/3QKBN1',turn:'Black to move',sol:'d8h4',name:"Fool's Mate",hint:'The famous two-move mate: queen diagonal to h4, and the g-pawn can only move forward.'}
+];
+var boardEl=document.getElementById('board'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score');
+var pname=document.getElementById('pname'),pturn=document.getElementById('pturn'),nextBtn=document.getElementById('nextBtn');
+function parseFen(f){var rows=f.split('/'),b=[];for(var r=0;r<8;r++){var row=[],ch=f.split('/')[r];for(var i=0;i<ch.length;i++){var c=ch[i];if(c>='0'&&c<='9'){for(var k=0;k<+c;k++)row.push('');}else row.push(c);}b.push(row);}return b;}
+var order=[],pos=0,solved=0,sel=null,grid=[],done=false,cur=null;
+function sqName(r,c){return 'abcdefgh'[c]+(8-r);}
+function render(){
+ boardEl.innerHTML='';grid=[];
+ for(var r=0;r<8;r++){grid.push([]);
+  for(var c=0;c<8;c++){var p=cur.board[r][c];var b=document.createElement('button');b.type='button';
+   b.className='gcell chesscell'+(((r+c)%2)?' darksq':'');b.style.height='44px';b.style.fontSize='1.7rem';
+   b.setAttribute('role','gridcell');b.setAttribute('aria-label',sqName(r,c)+(p?': '+pieceName(p):': empty'));
+   if(sel&&sel.r===r&&sel.c===c)b.classList.add('sel');
+   if(p){var s=document.createElement('span');s.textContent=GLYPH[p.toUpperCase()];s.className=(p===p.toUpperCase())?'wp':'bp';s.setAttribute('aria-hidden','true');b.appendChild(s);}
+   (function(rr,cc){b.addEventListener('click',function(){clickSq(rr,cc);});})(r,c);
+   boardEl.appendChild(b);grid[r].push(b);}}
+ pname.textContent='Puzzle '+(pos+1)+' of 8: '+cur.name;pturn.textContent='— '+cur.turn+' and mate in one!';
+ scoreEl.textContent='Solved: '+solved+' / 8';
+}
+function pieceName(p){var n={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'};return ((p===p.toUpperCase())?'white ':'black ')+n[p.toUpperCase()];}
+function clickSq(r,c){
+ if(done)return;
+ if(sel){
+  var mv=sqName(sel.r,sel.c)+sqName(r,c);
+  if(mv===cur.sol){
+   var pc=cur.board[sel.r][sel.c];if(pc==='P'&&r===0)pc='Q';if(pc==='p'&&r===7)pc='q';cur.board[r][c]=pc;cur.board[sel.r][sel.c]='';sel=null;done=true;solved++;
+   msg.textContent='Checkmate! That is mate in one. Well played.';nextBtn.disabled=false;render();
+   if(solved>=8)msg.textContent='Checkmate! You solved all 8 puzzles. Press New game to play again.';
+   nextBtn.focus();return;
+  }
+  msg.textContent='That is not checkmate. Try again — select a piece and its target square.';sel=null;render();return;
+ }
+ var p=cur.board[r][c];
+ if(p){var mine=(cur.turn.indexOf('White')>=0)===(p===p.toUpperCase());
+  if(mine){sel={r:r,c:c};msg.textContent='Selected '+pieceName(p)+' on '+sqName(r,c)+'. Now click its destination square.';}
+  else msg.textContent='That is an enemy '+pieceName(p)+'. Select one of your own pieces first.';}
+ else msg.textContent='Select one of your own pieces first.';
+ render();
+}
+function load(i){
+ pos=i;cur=PUZZLES[order[i]];cur.board=parseFen(cur.fen);sel=null;done=false;nextBtn.disabled=true;
+ msg.textContent='White/Black to move: find the move that is checkmate in one.';render();
+}
+function shuffle(){order=[0,1,2,3,4,5,6,7];for(var i=7;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}solved=0;load(0);}
+nextBtn.addEventListener('click',function(){if(pos<7)load(pos+1);else{shuffle();msg.textContent='New set shuffled. Find the mate in one!';}});
+document.getElementById('restartBtn').addEventListener('click',function(){shuffle();msg.textContent='New game: puzzles shuffled. Mate in one!';});
+document.getElementById('hintBtn').addEventListener('click',function(){if(!done)msg.textContent='Hint: '+cur.hint;});
+boardEl.addEventListener('keydown',function(e){
+ var d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d)return;
+ var idx=document.activeElement;if(!idx||!idx.classList.contains('gcell'))return;e.preventDefault();
+ var n=boardEl.querySelectorAll('.gcell'),i=[].indexOf.call(n,idx),r=Math.floor(i/8),c=i%8;
+ var nr=Math.max(0,Math.min(7,r+d[0])),nc=Math.max(0,Math.min(7,c+d[1]));n[nr*8+nc].focus();
+});
+shuffle();
+
+})();
+</script>
+</body>
+</html>

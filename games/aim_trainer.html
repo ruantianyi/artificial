@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aim Trainer - Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#dc2626;--line:#d7dee8;--field:#111827}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#f87171;--field:#070d1d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(620px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stats{font-weight:800}button,select{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+#fieldWrap{position:relative}
+canvas{display:block;width:100%;height:auto;background:var(--field);border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
+.hud{position:absolute;top:10px;left:12px;color:#fff;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,0.6);pointer-events:none}
+.timebar{height:12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:12px 0}
+.timefill{height:100%;width:100%;background:var(--accent);transition:width 0.15s linear}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:4px 0 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎯 Aim Trainer</h1>
+<p class="how">How to play: click or tap each target as fast as you can before time runs out. Smaller, faster targets appear as your hit streak grows. Press <b>P</b> / <b>Esc</b> to pause.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Score: 0 · Hits: 0 · Misses: 0</span>
+<span>
+<label for="mode" aria-label="Game mode">Mode </label>
+<select id="mode"><option value="30" selected>30 seconds</option><option value="15">15 seconds</option><option value="60">60 seconds</option><option value="20t">20 targets</option></select>
+<button id="pauseBtn" type="button" aria-label="Pause or resume game">Pause</button>
+<button id="restartBtn" class="primary" type="button" aria-label="Restart game">Restart</button>
+</span></div>
+<div id="fieldWrap">
+<canvas id="board" width="600" height="400" tabindex="0" aria-label="Aim trainer field. Click or tap targets. Arrow keys aim, Space fires."></canvas>
+<div class="hud" id="hud">Press Restart to start</div>
+</div>
+<div class="timebar" aria-hidden="true"><div class="timefill" id="timefill"></div></div>
+<p class="msg" id="msg" aria-live="polite">Click Restart, then pop every target.</p>
+<small>Keyboard: move the crosshair with arrow keys, press Space to fire. Targets shrink as your streak climbs.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var stats=document.getElementById('stats'),msg=document.getElementById('msg'),hud=document.getElementById('hud');
+var timefill=document.getElementById('timefill'),modeSel=document.getElementById('mode');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=600,H=400,targets=[],cross={x:W/2,y:H/2},score=0,hits=0,misses=0,streak=0,bestStreak=0;
+var raf=null,last=0,playing=false,paused=false,totalTime=30,timeLeft=30,targetGoal=null,targetsHit=0,spawnAt=0;
+function showStats(){
+ var acc=(hits+misses)>0?Math.round(hits/(hits+misses)*100):100;
+ stats.textContent='Score: '+score+' \u00B7 Hits: '+hits+' \u00B7 Misses: '+misses+' \u00B7 Acc: '+acc+'%';
+ hud.textContent=targetGoal?('Targets: '+targetsHit+'/'+targetGoal+'  Streak: '+streak):('Time: '+Math.ceil(timeLeft)+'s  Streak: '+streak);
+ timefill.style.width=targetGoal?Math.min(100,targetsHit/targetGoal*100)+'%':Math.max(0,timeLeft/totalTime*100)+'%';
+}
+function targetRadius(){return Math.max(16,34-streak*1.2-Math.floor(hits/8)*2);}
+function spawn(){
+ var r=targetRadius();
+ var x=r+8+Math.random()*(W-2*r-16),y=r+8+Math.random()*(H-2*r-16);
+ for(var i=0;i<targets.length;i++){var t=targets[i];if(Math.hypot(t.x-x,t.y-y)<t.r+r+24)return;}
+ targets.push({x:x,y:y,r:r,born:performance.now(),gold:Math.random()<0.1});
+}
+function draw(now){
+ ctx.fillStyle='#111827';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(255,255,255,0.05)';
+ for(var gx=0;gx<=W;gx+=50){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+ for(var gy=0;gy<=H;gy+=50){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+ targets.forEach(function(t){
+  var age=(now-t.born)/1000;
+  if(age>2.2)t.dead=true;
+  var col=t.gold?'#f59e0b':'#ef4444';
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(t.x,t.y,t.r*0.62,0,7);ctx.fill();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(t.x,t.y,t.r*0.34,0,7);ctx.fill();
+ });
+ // crosshair (keyboard aim)
+ ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.arc(cross.x,cross.y,11,0,7);ctx.stroke();
+ ctx.beginPath();
+ ctx.moveTo(cross.x-17,cross.y);ctx.lineTo(cross.x-7,cross.y);
+ ctx.moveTo(cross.x+7,cross.y);ctx.lineTo(cross.x+17,cross.y);
+ ctx.moveTo(cross.x,cross.y-17);ctx.lineTo(cross.x,cross.y-7);
+ ctx.moveTo(cross.x,cross.y+7);ctx.lineTo(cross.x,cross.y+17);
+ ctx.stroke();
+ if(paused&&playing){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2);}
+ if(!playing){ctx.fillStyle='rgba(0,0,0,0.35)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.fillText(hits||misses?'Session over':'Aim Trainer',W/2,H/2-6);ctx.font='16px system-ui';ctx.fillText('Press Restart to start',W/2,H/2+22);}
+}
+function fireAt(x,y){
+ if(!playing||paused)return;
+ for(var i=targets.length-1;i>=0;i--){
+  var t=targets[i];
+  if(Math.hypot(t.x-x,t.y-y)<=t.r+3){
+   targets.splice(i,1);hits++;targetsHit++;streak++;bestStreak=Math.max(bestStreak,streak);
+   var reaction=(performance.now()-t.born)/1000;
+   var pts=(t.gold?30:10)+Math.max(0,Math.round(streak/3))+Math.max(0,Math.round(3-reaction));
+   score+=pts;
+   msg.textContent=(t.gold?'Golden target! +':'Hit! +')+pts+' points.'+(streak>=5?' Streak x'+streak+'!':'');
+   spawn();
+   showStats();
+   if(targetGoal&&targetsHit>=targetGoal){endGame();}
+   return;
+  }
+ }
+ misses++;streak=0;showStats();msg.textContent='Miss! Aim for the centre rings.';
+}
+function loop(t){
+ if(!playing||paused)return;
+ var dt=Math.min(0.1,(t-last)/1000||0.016);last=t;
+ if(!targetGoal){
+  timeLeft-=dt;
+  if(timeLeft<=0){timeLeft=0;showStats();endGame();return;}
+ }
+ targets=targets.filter(function(x){return !x.dead;});
+ if(t>=spawnAt){if(targets.length<3)spawn();spawnAt=t+420;}
+ draw(t);showStats();
+ raf=requestAnimationFrame(loop);
+}
+function endGame(){
+ playing=false;cancelAnimationFrame(raf);raf=null;
+ var acc=(hits+misses)>0?Math.round(hits/(hits+misses)*100):0;
+ msg.textContent='Session over! Score '+score+' \u00B7 '+hits+' hits \u00B7 '+acc+'% accuracy \u00B7 best streak '+bestStreak+'. Press Restart to shoot again.';
+ pauseBtn.textContent='Pause';paused=false;
+ showStats();draw(performance.now());
+}
+function start(){
+ cancelAnimationFrame(raf);
+ var m=modeSel.value;
+ targetGoal=(m==='20t')?20:null;
+ totalTime=targetGoal?30:(+m||30);timeLeft=totalTime;
+ targets=[];score=0;hits=0;misses=0;streak=0;bestStreak=0;targetsHit=0;
+ cross={x:W/2,y:H/2};playing=true;paused=false;pauseBtn.textContent='Pause';
+ spawn();spawn();
+ msg.textContent=targetGoal?'Hit 20 targets as fast as you can!':'Pop as many targets as you can in '+totalTime+' seconds!';
+ showStats();last=performance.now();raf=requestAnimationFrame(loop);draw(last);
+}
+function togglePause(){
+ if(!playing)return;
+ paused=!paused;pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Back in play!';
+ if(paused){cancelAnimationFrame(raf);raf=null;draw(performance.now());}
+ else{last=performance.now();raf=requestAnimationFrame(loop);}
+}
+function canvasPos(e){
+ var r=cv.getBoundingClientRect();
+ var cx=e.touches?e.touches[0].clientX:e.clientX;
+ var cy=e.touches?e.touches[0].clientY:e.clientY;
+ return{x:(cx-r.left)*(W/r.width),y:(cy-r.top)*(H/r.height)};
+}
+cv.addEventListener('mousemove',function(e){var p=canvasPos(e);cross.x=p.x;cross.y=p.y;});
+cv.addEventListener('mousedown',function(e){e.preventDefault();var p=canvasPos(e);cross.x=p.x;cross.y=p.y;fireAt(p.x,p.y);});
+cv.addEventListener('touchstart',function(e){e.preventDefault();var p=e.touches[0];var q=canvasPos({touches:[p]});cross.x=q.x;cross.y=q.y;fireAt(q.x,q.y);},{passive:false});
+document.addEventListener('keydown',function(e){
+ if(e.key==='p'||e.key==='P'||e.key==='Escape'){togglePause();return;}
+ var step=e.shiftKey?28:14,used=true;
+ if(e.key==='ArrowLeft')cross.x=Math.max(0,cross.x-step);
+ else if(e.key==='ArrowRight')cross.x=Math.min(W,cross.x+step);
+ else if(e.key==='ArrowUp')cross.y=Math.max(0,cross.y-step);
+ else if(e.key==='ArrowDown')cross.y=Math.min(H,cross.y+step);
+ else if(e.key===' '){if(!playing)start();else fireAt(cross.x,cross.y);}
+ else used=false;
+ if(used&&e.key!==' ')e.preventDefault();
+ if(e.key===' '&&document.activeElement!==cv)e.preventDefault();
+});
+pauseBtn.addEventListener('click',function(){if(!playing)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+modeSel.addEventListener('change',function(){if(!playing)hud.textContent='Press Restart to start';});
+showStats();draw(performance.now());
+})();
+</script>
+</body>
+</html>

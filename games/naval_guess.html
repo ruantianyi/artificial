@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval Guess — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--sea:#dbeafe}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff;--sea:#172554}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;user-select:none}
+.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--sea);font-size:1.15rem;display:flex;align-items:center;justify-content:center;padding:0;min-width:0}
+.cell:hover:not(:disabled),.cell:focus-visible{background:#bfdbfe}
+.cell.hit{background:#fecaca}
+.cell.miss{background:#e2e8f0;color:var(--muted)}
+.cell.sunk{background:#fca5a5}
+.cell:disabled{cursor:default;color:var(--ink)}
+.fleet{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fleet li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:650;font-size:.9rem}
+.fleet li.sunk{background:#fee2e2;text-decoration:line-through}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🚢 Naval Guess</h1>
+<p class="how">How to play: a hidden fleet sits on the 8×8 sea. Click a square to fire. <b>💥</b> is a hit, <b>·</b> is a miss. Sink all five ships to win. After a hit, fire next to it — ships run in straight lines.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Shots: 0 · Hits: 0 · Ships sunk: 0/5</span>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart game with a new fleet">Restart</button>
+</div>
+<div id="board" aria-label="Naval guess board, 8 by 8"></div>
+<ul class="fleet" id="fleet" aria-label="Fleet status"></ul>
+<p class="msg" id="msg" aria-live="polite">Pick a square to fire your first shot.</p>
+<small>Tip: corners and edges hide ships often — and hunting in a checkerboard pattern cannot miss a ship of length 2 or more.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var N=8;
+var SHIP_DEFS=[
+ {name:'Carrier',size:4},
+ {name:'Cruiser',size:3},
+ {name:'Destroyer',size:3},
+ {name:'Submarine',size:2},
+ {name:'Patrol Boat',size:2}
+];
+var boardEl=document.getElementById('board'),statsEl=document.getElementById('stats'),msg=document.getElementById('msg'),fleetEl=document.getElementById('fleet');
+var ships,shipAt,fired,shots,hits,over;
+function placeFleet(){
+ ships=[];shipAt=new Array(N*N).fill(-1);
+ SHIP_DEFS.forEach(function(def,si){
+  var placed=false,tries=0;
+  while(!placed&&tries<2000){
+   tries++;
+   var horiz=Math.random()<0.5;
+   var r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);
+   var cells=[];
+   for(var k=0;k<def.size;k++){
+    var rr=horiz?r:r+k,cc=horiz?c+k:c;
+    if(rr<0||rr>=N||cc<0||cc>=N){cells=null;break;}
+    cells.push(rr*N+cc);
+   }
+   if(!cells)continue;
+   var clash=false;
+   cells.forEach(function(i){if(shipAt[i]>=0)clash=true;});
+   if(clash)continue;
+   cells.forEach(function(i){shipAt[i]=si;});
+   ships.push({name:def.name,size:def.size,cells:cells,hits:0});
+   placed=true;
+  }
+ });
+}
+function updateStats(){
+ var sunk=ships.filter(function(s){return s.hits>=s.size;}).length;
+ var acc=shots?Math.round(hits/shots*100)+'%':'—';
+ statsEl.textContent='Shots: '+shots+' · Hits: '+hits+' ('+acc+') · Ships sunk: '+sunk+'/'+ships.length;
+ fleetEl.innerHTML='';
+ ships.forEach(function(s){
+  var li=document.createElement('li');
+  li.textContent=s.name+' ('+s.size+')'+(s.hits>=s.size?' — sunk':'');
+  if(s.hits>=s.size)li.className='sunk';
+  fleetEl.appendChild(li);
+ });
+}
+function render(){
+ boardEl.innerHTML='';
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  (function(r,c){
+   var i=r*N+c;
+   var b=document.createElement('button');
+   b.type='button';b.className='cell';
+   var si=shipAt[i];
+   var sunkShip=si>=0&&ships[si].hits>=ships[si].size;
+   var label='Square '+(String.fromCharCode(65+c))+(r+1);
+   if(fired[i]){
+    b.disabled=true;
+    if(si>=0){b.textContent='💥';b.classList.add(sunkShip?'sunk':'hit');label+=', hit on '+ships[si].name;}
+    else{b.textContent='·';b.classList.add('miss');label+=', miss';}
+   }else{
+    label+=', not fired';
+    if(over)b.disabled=true;
+   }
+   b.setAttribute('aria-label',label);
+   b.addEventListener('click',function(){fire(i);});
+   boardEl.appendChild(b);
+  })(r,c);
+ }
+ updateStats();
+}
+function fire(i){
+ if(over||fired[i])return;
+ fired[i]=true;shots++;
+ var si=shipAt[i];
+ if(si>=0){
+  hits++;ships[si].hits++;
+  if(ships[si].hits>=ships[si].size){
+   msg.textContent='💥 You sank the '+ships[si].name+'!';
+   if(ships.every(function(s){return s.hits>=s.size;})){
+    over=true;
+    msg.textContent='🎉 Fleet destroyed in '+shots+' shots with '+Math.round(hits/shots*100)+'% accuracy! Press Restart to play again.';
+   }
+  }else{
+   msg.textContent='💥 Hit on the '+ships[si].name+' ('+ships[si].hits+'/'+ships[si].size+'). Fire next to it!';
+  }
+ }else{
+  msg.textContent='Miss — splash! Try the next square.';
+ }
+ render();
+}
+function reset(){
+ placeFleet();
+ fired=new Array(N*N).fill(false);
+ shots=0;hits=0;over=false;
+ msg.textContent='Pick a square to fire your first shot.';
+ render();
+}
+document.getElementById('restartBtn').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lights Out — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#d97706;--line:#d7dee8;--board:#111827}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(540px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>💡 Lights Out</h1>
+<p class="how">How to play: click or tap a light to toggle it <b>and its neighbours</b>. Turn every light <b>off</b> to win. Use arrow keys and <b>Enter</b>, or keys <b>1–5</b> rows then <b>Q–E</b> style grid — simplest: arrows + Enter. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Moves: 0 &nbsp; Lit: 0 &nbsp; Best: —</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">New Puzzle</button></span></div>
+<canvas id="board" width="500" height="500" aria-label="Lights Out game board, 5 by 5 grid"></canvas>
+<p class="msg" id="msg" aria-live="polite">Click a light to start. Turn them all off!</p>
+<div class="pad" aria-label="Difficulty controls">
+<button type="button" data-diff="easy">Easy (3×3 pre-set)</button>
+<button type="button" data-diff="normal" class="primary" aria-current="true">Normal 5×5</button>
+<button type="button" data-diff="hint">Hint</button>
+</div>
+<small>Tip: work row by row. To turn off a light in the row above, press the light directly below it. The board is always solvable — it was built by undoing presses from all-off.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var N=5,CELL=100,W=N*CELL,H=N*CELL;
+var grid,solution,moves,paused,won,started,focusX,focusY,best=0,hintCells,diff='normal',presses;
+try{best=+localStorage.getItem('lights_out_best')||0;}catch(e){}
+function showScore(){
+  var lit=0;
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(grid[y][x])lit++;
+  scoreEl.textContent='Moves: '+moves+'  Lit: '+lit+'/25  '+(best?'Best win: '+best+' moves':'Best win: —');
+}
+function toggle(x,y){
+  var dirs=[[0,0],[1,0],[-1,0],[0,1],[0,-1]];
+  for(var i=0;i<dirs.length;i++){
+    var nx=x+dirs[i][0],ny=y+dirs[i][1];
+    if(nx>=0&&ny>=0&&nx<N&&ny<N)grid[ny][nx]=grid[ny][nx]?0:1;
+  }
+}
+function allOff(){
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(grid[y][x])return false;
+  return true;
+}
+function newPuzzle(){
+  grid=[];
+  for(var y=0;y<N;y++){var row=[];for(var x=0;x<N;x++)row.push(0);grid.push(row);}
+  solution=[];
+  for(var sy=0;sy<N;sy++){var srow=[];for(var sx=0;sx<N;sx++)srow.push(0);solution.push(srow);}
+  var scrambleCount=diff==='easy'?8:13+Math.floor(Math.random()*5);
+  presses=[];
+  var tries=0;
+  while(presses.length<scrambleCount&&tries<80){
+    tries++;
+    var px=Math.floor(Math.random()*N),py=Math.floor(Math.random()*N);
+    var dup=false;
+    for(var pi=0;pi<presses.length;pi++)if(presses[pi][0]===px&&presses[pi][1]===py){dup=true;break;}
+    if(dup)continue;
+    presses.push([px,py]);
+  }
+  for(var pi2=0;pi2<presses.length;pi2++){
+    toggle(presses[pi2][0],presses[pi2][1]);
+    solution[presses[pi2][1]][presses[pi2][0]]=1;
+  }
+  if(allOff()){
+    toggle(2,2);solution[2][2]=1;
+  }
+  moves=0;paused=false;won=false;started=true;focusX=2;focusY=2;hintCells=null;
+  pauseBtn.textContent='Pause';
+  msg.textContent='Puzzle ready — click a light. Turn them all off!';
+  showScore();draw();
+}
+function pressAt(x,y){
+  if(paused||won)return;
+  if(x<0||y<0||x>=N||y>=N)return;
+  focusX=x;focusY=y;
+  toggle(x,y);
+  moves++;
+  hintCells=null;
+  if(allOff()){
+    won=true;started=false;
+    if(!best||moves<best){best=moves;try{localStorage.setItem('lights_out_best',best);}catch(e){}}
+    msg.textContent='All lights out in '+moves+' moves! '+(moves===presses.length?'Perfect — that was the fewest possible presses.':'Nice solving!')+' Press New Puzzle to play again.';
+  }else{
+    var lit=0;
+    for(var yy=0;yy<N;yy++)for(var xx=0;xx<N;xx++)if(grid[yy][xx])lit++;
+    msg.textContent=lit+' lights still on. Keep going!';
+  }
+  showScore();draw();
+}
+function showHint(){
+  if(paused||won)return;
+  for(var y=0;y<N-1;y++){
+    for(var x=0;x<N;x++){
+      if(grid[y][x]){
+        hintCells=[x,y+1];
+        msg.textContent='Hint: press row '+(y+2)+', column '+(x+1)+' (below the lit light).';
+        draw();return;
+      }
+    }
+  }
+  for(var x2=0;x2<N;x2++){
+    if(grid[N-1][x2]){
+      hintCells=[x2,N-1];
+      msg.textContent='Last row lit: try pressing around column '+(x2+1)+' and use the pattern you know.';
+      draw();return;
+    }
+  }
+  msg.textContent='Row-by-row is nearly done — check the last row pattern.';
+}
+function draw(){
+  ctx.fillStyle='#111827';ctx.fillRect(0,0,W,H);
+  var x,y;
+  for(y=0;y<N;y++){
+    for(x=0;x<N;x++){
+      var on=grid[y][x]===1;
+      var px=x*CELL,py=y*CELL;
+      ctx.fillStyle=on?'#facc15':'#1f2937';
+      ctx.beginPath();
+      ctx.arc(px+CELL/2,py+CELL/2,on?34:30,0,7);
+      ctx.fill();
+      if(on){
+        var grad=ctx.createRadialGradient(px+50,py+50,4,px+50,py+50,38);
+        grad.addColorStop(0,'rgba(250,204,21,0.55)');
+        grad.addColorStop(1,'rgba(250,204,21,0)');
+        ctx.fillStyle=grad;
+        ctx.beginPath();ctx.arc(px+50,py+50,44,0,7);ctx.fill();
+        ctx.strokeStyle='#fef9c3';ctx.lineWidth=3;ctx.stroke();
+      }else{
+        ctx.strokeStyle='#4b5563';ctx.lineWidth=2;ctx.stroke();
+      }
+      ctx.fillStyle=on?'#854d0e':'#6b7280';
+      ctx.font='bold 13px system-ui';ctx.textAlign='center';
+      ctx.fillText((y+1)+','+(x+1),px+50,py+88);
+    }
+  }
+  ctx.strokeStyle='#374151';ctx.lineWidth=2;
+  for(x=0;x<=N;x++){ctx.beginPath();ctx.moveTo(x*CELL,0);ctx.lineTo(x*CELL,H);ctx.stroke();}
+  for(y=0;y<=N;y++){ctx.beginPath();ctx.moveTo(0,y*CELL);ctx.lineTo(W,y*CELL);ctx.stroke();}
+  if(!paused&&!won){
+    ctx.strokeStyle='#facc15';ctx.lineWidth=4;
+    ctx.strokeRect(focusX*CELL+4,focusY*CELL+4,CELL-8,CELL-8);
+  }
+  if(hintCells){
+    ctx.strokeStyle='#38bdf8';ctx.lineWidth=5;ctx.setLineDash([8,6]);
+    ctx.strokeRect(hintCells[0]*CELL+8,hintCells[1]*CELL+8,CELL-16,CELL-16);
+    ctx.setLineDash([]);
+    ctx.fillStyle='#38bdf8';ctx.font='bold 15px system-ui';ctx.textAlign='center';
+    ctx.fillText('PRESS HERE',hintCells[0]*CELL+50,hintCells[1]*CELL+22);
+  }
+  ctx.fillStyle='rgba(20,33,61,0.85)';ctx.fillRect(10,10,270,30);
+  ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('Moves '+moves+'  Cursor '+(focusY+1)+','+(focusX+1),16,25);
+  ctx.textBaseline='alphabetic';
+  if(paused&&!won){
+    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(won){
+    ctx.fillStyle='rgba(20,83,45,0.72)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 34px system-ui';ctx.textAlign='center';
+    ctx.fillText('Lights Out! 💡',W/2,H/2-26);
+    ctx.font='19px system-ui';
+    ctx.fillText('Solved in '+moves+' moves — press New Puzzle',W/2,H/2+10);
+  }
+}
+function togglePause(){
+  if(won)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+  draw();
+}
+function canvasCell(ev){
+  var r=cv.getBoundingClientRect();
+  var cx=ev.touches?ev.touches[0].clientX:ev.clientX;
+  var cy=ev.touches?ev.touches[0].clientY:ev.clientY;
+  return{x:Math.floor((cx-r.left)/r.width*N),y:Math.floor((cy-r.top)/r.height*N)};
+}
+cv.addEventListener('click',function(e){
+  if(paused){togglePause();return;}
+  var c=canvasCell(e);pressAt(c.x,c.y);
+});
+cv.addEventListener('touchstart',function(e){
+  e.preventDefault();
+  if(paused){togglePause();return;}
+  var c=canvasCell(e);pressAt(c.x,c.y);
+},{passive:false});
+cv.addEventListener('mousemove',function(e){
+  if(paused||won)return;
+  var c=canvasCell(e);
+  if(c.x!==focusX||c.y!==focusY){focusX=c.x;focusY=c.y;draw();}
+});
+document.querySelectorAll('[data-diff]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var d=b.getAttribute('data-diff');
+    if(d==='hint'){showHint();return;}
+    diff=d;
+    document.querySelectorAll('[data-diff]').forEach(function(x){
+      if(x.getAttribute('data-diff')!=='hint')x.removeAttribute('aria-current');
+    });
+    b.setAttribute('aria-current','true');
+    newPuzzle();
+  });
+});
+pauseBtn.addEventListener('click',function(){togglePause();});
+restartBtn.addEventListener('click',newPuzzle);
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+  if(k==='r'||k==='R'){newPuzzle();return;}
+  if(paused||won)return;
+  if(k==='ArrowLeft'){focusX=Math.max(0,focusX-1);e.preventDefault();}
+  else if(k==='ArrowRight'){focusX=Math.min(N-1,focusX+1);e.preventDefault();}
+  else if(k==='ArrowUp'){focusY=Math.max(0,focusY-1);e.preventDefault();}
+  else if(k==='ArrowDown'){focusY=Math.min(N-1,focusY+1);e.preventDefault();}
+  else if(k==='Enter'||k===' '){pressAt(focusX,focusY);e.preventDefault();return;}
+  else if(k==='h'||k==='H'){showHint();return;}
+  else{
+    var n=parseInt(k,10);
+    if(n>=1&&n<=5){focusX=n-1;msg.textContent='Column '+n+' targeted. Press Enter to toggle, arrows to move.';}
+  }
+  draw();
+});
+grid=[];solution=[];moves=0;paused=false;won=false;started=false;focusX=2;focusY=2;hintCells=null;presses=[];
+newPuzzle();
+})();
+</script>
+</body>
+</html>

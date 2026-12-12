@@ -266,10 +266,11 @@ function refreshSnippetSelect(keepName) {
 
 /* ---------- card construction ---------- */
 
-var IS87 = /8\.7\.html($|[?#])/.test(window.location.href) || (document.documentElement && document.documentElement.getAttribute('data-app-version') === '8.7');
+var APPVER87 = document.documentElement ? document.documentElement.getAttribute('data-app-version') : null;
+var IS87 = /8\.\d+\.html($|[?#])/.test(window.location.href) || (APPVER87 && APPVER87.indexOf('8.') === 0);
 var AGENT_HTML =
   '<div id="codelab-agent" class="mt-3 border border-indigo-200 dark:border-indigo-900 rounded-xl p-3 bg-indigo-50/50 dark:bg-indigo-950/30" style="display:none">' +
-  '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-robot text-indigo-600 dark:text-indigo-400"></i> Agentic coding <span class="font-normal text-slate-500 dark:text-slate-400">(v8.7 — uses the model routed for “Agentic coding” in Settings)</span></div>' +
+  '<div class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2"><i class="fa-solid fa-robot text-indigo-600 dark:text-indigo-400"></i> Agentic coding <span class="font-normal text-slate-500 dark:text-slate-400">(v' + (APPVER87 || '8.x') + ' — uses the model routed for “Agentic coding” in Settings)</span></div>' +
   '<p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Describe a coding task. The agent plans, edits the editor, runs the code, reads the output, and iterates up to the round limit. Every edit lands in the editor first, where you can read it before running again.</p>' +
   '<textarea id="codelab-agent-task" rows="2" placeholder="e.g. Write a function that returns the first n prime numbers and prints them" class="mt-2 w-full text-xs bg-white/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1.5 text-slate-800 dark:text-slate-100" aria-label="Agent task"></textarea>' +
   '<div class="flex flex-wrap items-center gap-2 mt-2">' +

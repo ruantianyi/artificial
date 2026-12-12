@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangman - Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#7c3aed;--line:#d7dee8;--good:#16a34a;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#a78bfa}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(600px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stats{font-weight:800}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:16px;align-items:start}
+@media (max-width:520px){.layout{grid-template-columns:1fr}}
+canvas{width:100%;max-width:210px;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.word{font-size:clamp(1.4rem,6vw,2rem);font-weight:800;letter-spacing:0.18em;text-align:center;margin:8px 0 4px;min-height:1.4em;word-break:break-all}
+.cat{text-align:center;color:var(--muted);font-weight:650;margin:0 0 10px}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.key{padding:10px 0;border-radius:10px;font-size:1rem}
+.key.hit{background:#dcfce7;border-color:var(--good);color:#14532d}
+.key.miss{background:#fee2e2;border-color:var(--bad);color:#7f1d1d}
+@media (prefers-color-scheme:dark){.key.hit{background:#14532d;color:#dcfce7}.key.miss{background:#7f1d1d;color:#fee2e2}}
+.key:disabled{cursor:default;opacity:0.85}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>🪢 Hangman</h1>
+<p class="how">How to play: guess the letters of the hidden word, one at a time. You have 6 wrong guesses before the picture is complete. Click, tap, or type letters.</p>
+<div class="bar"><span class="stats" id="stats" aria-live="polite">Wins: 0 · Losses: 0</span><button id="restartBtn" class="primary" type="button" aria-label="Start a new word">New Word</button></div>
+<div class="layout">
+<div><canvas id="gallows" width="210" height="240" aria-label="Hangman drawing"></canvas></div>
+<div>
+<p class="cat" id="cat">Category: -</p>
+<p class="word" id="word" aria-live="polite">_ _ _</p>
+<div class="keys" id="keys" role="group" aria-label="Letter choices"></div>
+</div>
+</div>
+<p class="msg" id="msg" aria-live="polite">Press New Word to start guessing.</p>
+<small id="wrongLine">Wrong guesses left: 6</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('gallows'),ctx=cv.getContext('2d');
+var wordEl=document.getElementById('word'),catEl=document.getElementById('cat'),msg=document.getElementById('msg');
+var stats=document.getElementById('stats'),wrongLine=document.getElementById('wrongLine'),keysEl=document.getElementById('keys');
+var restartBtn=document.getElementById('restartBtn');
+var BANK=[
+ {cat:'Animals',words:['ELEPHANT','GIRAFFE','PENGUIN','KANGAROO','OCTOPUS','DOLPHIN','RACCOON','SPARROW']},
+ {cat:'Food',words:['AVOCADO','BURRITO','PANCAKE','PRETZEL','LASAGNA','CROISSANT','MEATBALL','WAFFLE']},
+ {cat:'Places',words:['LIBRARY','HARBOR','CASTLE','MARKET','GARDEN','STATION','THEATRE','VILLAGE']},
+ {cat:'Space',words:['GALAXY','METEOR','NEBULA','ROCKET','SATURN','ECLIPSE','ASTRONAUT']},
+ {cat:'Music',words:['GUITAR','TRUMPET','MELODY','VIOLIN','HARMONY','KEYBOARD','FESTIVAL']},
+ {cat:'Everyday',words:['UMBRELLA','BACKPACK','NOTEBOOK','SUNGLASSES','TOOTHBRUSH','WALLET','SCISSORS','CALENDAR']}
+];
+var MAX_WRONG=6,wins=0,losses=0,word='',category='',guessed={},wrong=0,over=false,lastWord='';
+try{wins=+localStorage.getItem('hangman_wins')||0;losses=+localStorage.getItem('hangman_losses')||0;}catch(e){}
+function phrase(s){
+ // store with spaces; index mapping used below
+ return s;
+}
+function drawGallows(){
+ var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+ ctx.clearRect(0,0,210,240);
+ ctx.lineWidth=5;ctx.lineCap='round';
+ ctx.strokeStyle=dark?'#cbd5e1':'#475569';
+ ctx.beginPath();ctx.moveTo(15,225);ctx.lineTo(195,225);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(45,225);ctx.lineTo(45,20);ctx.lineTo(145,20);ctx.lineTo(145,48);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(45,60);ctx.lineTo(85,20);ctx.stroke();
+ if(wrong>=1){ctx.beginPath();ctx.arc(145,72,24,0,7);ctx.stroke();}          // head
+ if(wrong>=2){ctx.beginPath();ctx.moveTo(145,96);ctx.lineTo(145,150);ctx.stroke();} // body
+ if(wrong>=3){ctx.beginPath();ctx.moveTo(145,112);ctx.lineTo(118,134);ctx.stroke();} // left arm
+ if(wrong>=4){ctx.beginPath();ctx.moveTo(145,112);ctx.lineTo(172,134);ctx.stroke();} // right arm
+ if(wrong>=5){ctx.beginPath();ctx.moveTo(145,150);ctx.lineTo(122,186);ctx.stroke();} // left leg
+ if(wrong>=6){ctx.beginPath();ctx.moveTo(145,150);ctx.lineTo(168,186);ctx.stroke();} // right leg
+ if(over&&wrong>=MAX_WRONG){
+  ctx.fillStyle='#dc2626';
+  ctx.beginPath();ctx.arc(137,68,3,0,7);ctx.arc(153,68,3,0,7);ctx.fill();
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(145,86,11,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+ }
+}
+function spacedWord(revealAll){
+ var out='';
+ for(var i=0;i<word.length;i++){
+  var ch=word[i];
+  out+=(revealAll||guessed[ch]?ch:'_')+' ';
+ }
+ return out.trim();
+}
+function showStats(){
+ stats.textContent='Wins: '+wins+' \u00B7 Losses: '+losses;
+ var left=Math.max(0,MAX_WRONG-wrong);
+ wrongLine.textContent='Wrong guesses left: '+left+(wrong>0?' \u00B7 Wrong so far: '+wrong:'');
+}
+function syncKeys(){
+ var btns=keysEl.querySelectorAll('button');
+ btns.forEach(function(b){
+  var L=b.dataset.letter;
+  b.disabled=!!guessed[L]||over;
+  b.classList.toggle('hit',!!guessed[L]&&word.indexOf(L)>=0);
+  b.classList.toggle('miss',!!guessed[L]&&word.indexOf(L)<0);
+ });
+}
+function endGame(won){
+ over=true;
+ if(won){wins++;try{localStorage.setItem('hangman_wins',wins);}catch(e){}}
+ else{losses++;try{localStorage.setItem('hangman_losses',losses);}catch(e){}}
+ wordEl.textContent=spacedWord(true);
+ msg.textContent=won?('You win! The word was '+word+'. Press New Word to play again.'):('Out of guesses! The word was '+word+'. Press New Word to try again.');
+ showStats();syncKeys();drawGallows();
+}
+function guess(letter){
+ if(over||guessed[letter])return;
+ guessed[letter]=true;
+ if(word.indexOf(letter)>=0){
+  var won=true;
+  for(var i=0;i<word.length;i++)if(!guessed[word[i]]){won=false;break;}
+  wordEl.textContent=spacedWord(won);
+  if(won)endGame(true);
+  else msg.textContent='Good guess! '+letter+' is in the word.';
+ }else{
+  wrong++;
+  if(wrong>=MAX_WRONG){drawGallows();endGame(false);return;}
+  wordEl.textContent=spacedWord(false);
+  msg.textContent='No '+letter+'. '+Math.max(0,MAX_WRONG-wrong)+' wrong guesses left.';
+ }
+ showStats();syncKeys();drawGallows();
+}
+function buildKeys(){
+ keysEl.innerHTML='';
+ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(L){
+  var b=document.createElement('button');
+  b.type='button';b.className='key';b.textContent=L;b.dataset.letter=L;
+  b.setAttribute('aria-label','Guess letter '+L);
+  b.addEventListener('click',function(){guess(L);});
+  keysEl.appendChild(b);
+ });
+}
+function start(){
+ var entry=BANK[Math.floor(Math.random()*BANK.length)];
+ var pick;
+ do{pick=entry.words[Math.floor(Math.random()*entry.words.length)];}while(pick===lastWord&&entry.words.length>1);
+ lastWord=pick;word=phrase(pick);category=entry.cat;
+ guessed={};wrong=0;over=false;
+ catEl.textContent='Category: '+category+' \u00B7 '+word.length+' letters';
+ wordEl.textContent=spacedWord(false);
+ msg.textContent='Guess a letter to begin.';
+ buildKeys();showStats();syncKeys();drawGallows();
+}
+document.addEventListener('keydown',function(e){
+ if(e.key&&e.key.length===1){
+  var L=e.key.toUpperCase();
+  if(/^[A-Z]$/.test(L)){e.preventDefault();if(!word||over){if(over)start();guess(L);}}
+ }
+});
+restartBtn.addEventListener('click',start);
+// support two-word phrases: categories above are single words; phrase() keeps as-is
+start();
+})();
+</script>
+</body>
+</html>

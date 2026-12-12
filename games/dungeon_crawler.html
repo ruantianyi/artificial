@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Crawler — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#7c3aed;--line:#d7dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#a78bfa}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:#111827;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:8px;justify-content:center;margin-top:10px}
+.pad button{height:52px;font-size:1.25rem;padding:0}.pad .sp{visibility:hidden}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🏰 Dungeon Crawler</h1>
+<p class="how">How to play: move with arrow keys or WASD, the pad, or swipe. Grab the <b>gold key 🔑</b> to unlock the <b>door 🚪</b>, collect gems 💎 and hearts ❤️, and avoid (or bump-fight) the goblins 👺. Clear each floor to descend. Press <b>P</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="480" height="360" aria-label="Dungeon board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press an arrow key or tap Restart to enter.</p>
+<div class="pad" aria-label="On-screen controls">
+<button type="button" class="sp" tabindex="-1" aria-hidden="true">.</button>
+<button type="button" data-dir="up" aria-label="Move up">↑</button>
+<button type="button" class="sp" tabindex="-1" aria-hidden="true">.</button>
+<button type="button" data-dir="left" aria-label="Move left">←</button>
+<button type="button" data-dir="down" aria-label="Move down">↓</button>
+<button type="button" data-dir="right" aria-label="Move right">→</button>
+</div>
+<small>Tip: goblins move every other step — bait them, then slip past. Bump a goblin to fight it (3 HP).</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var COLS=16,ROWS=12,C=30;
+var grid,px,py,hp,hasKey,level,gemsLeft,score,best=0,paused=false,over=false,started=false,turns=0,foes=[];
+try{best=+localStorage.getItem('dungeon_best')||0;}catch(e){}
+function showScore(){scoreEl.textContent='Score: '+score+'  Floor '+level+'  ❤️'+hp+(hasKey?'  🔑':'')+'  Best: '+best;}
+function genLevel(){
+ grid=[];
+ for(var y=0;y<ROWS;y++){var row=[];
+  for(var x=0;x<COLS;x++){
+   var edge=(x===0||y===0||x===COLS-1||y===ROWS-1);
+   row.push(edge?1:(Math.random()<0.16?1:0));
+  }grid.push(row);}
+ // knock a few guaranteed-open paths by clearing a cross-ish maze feel: ensure border interior connectivity mostly open
+ px=1;py=1;grid[1][1]=0;
+ function randFree(){while(true){var x=1+Math.floor(Math.random()*(COLS-2)),y=1+Math.floor(Math.random()*(ROWS-2));if(grid[y][x]===0)return{x:x,y:y};}}
+ var key=randFree(),door=randFree();
+ while(door.x===key.x&&door.y===key.y)door=randFree();
+ grid[door.y][door.x]=3; // door tile marker kept in items instead
+ grid[door.y][door.x]=0;
+ // carve L-corridors start->key->door so the floor is always completable
+ function carve(ax,ay,bx,by){var cx=ax,cy=ay;
+  while(cx!==bx){grid[cy][cx]=0;cx+=bx>cx?1:-1;}
+  while(cy!==by){grid[cy][cx]=0;cy+=by>cy?1:-1;}
+  grid[cy][cx]=0;}
+ carve(px,py,key.x,key.y);carve(key.x,key.y,door.x,door.y);
+ var items={key:key,door:door,gems:[],hearts:[]};
+ var ng=3+level;
+ for(var i=0;i<ng;i++)items.gems.push(randFree());
+ if(level>=2)items.hearts.push(randFree());
+ foes=[];
+ var nf=2+level;
+ for(var f=0;f<nf;f++){var p=randFree();if(Math.abs(p.x-px)+Math.abs(p.y-py)<4){f--;continue;}foes.push({x:p.x,y:p.y,hp:2+(level>2?1:0)});}
+ return items;
+}
+var items;
+function draw(){
+ ctx.fillStyle='#111827';ctx.fillRect(0,0,480,360);
+ for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
+  if(grid[y][x]===1){ctx.fillStyle='#374151';ctx.fillRect(x*C,y*C,C,C);
+   ctx.fillStyle='#4b5563';ctx.fillRect(x*C,y*C,C,6);}
+  else{ctx.fillStyle=(x+y)%2?'#1f2937':'#1a2436';ctx.fillRect(x*C,y*C,C,C);}
+ }
+ function icon(t,ex,ey){ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,ex,ey);}
+ if(items){
+  icon('🚪',items.door.x*C+15,items.door.y*C+16);
+  if(!hasKey)icon('🔑',items.key.x*C+15,items.key.y*C+16);
+  for(var g=0;g<items.gems.length;g++)icon('💎',items.gems[g].x*C+15,items.gems[g].y*C+16);
+  for(var h=0;h<items.hearts.length;h++)icon('❤️',items.hearts[h].x*C+15,items.hearts[h].y*C+16);
+ }
+ for(var f=0;f<foes.length;f++){icon('👺',foes[f].x*C+15,foes[f].y*C+16);
+  ctx.fillStyle='#f87171';for(var b=0;b<foes[f].hp;b++)ctx.fillRect(foes[f].x*C+4+b*8,foes[f].y*C+2,6,3);}
+ icon('🧙',px*C+15,py*C+16);
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,480,360);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Paused',240,180);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,480,360);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Game over',240,165);ctx.font='18px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',240,200);}
+}
+function gameOver(){
+ over=true;
+ if(score>best){best=score;try{localStorage.setItem('dungeon_best',best);}catch(e){}}
+ msg.textContent='Game over! Final score '+score+'. Tap Restart to play again.';
+ showScore();draw();
+}
+function moveFoes(){
+ if(turns%2===1)return; // goblins move every other player step
+ for(var i=0;i<foes.length;i++){var f=foes[i];
+  // greedy step toward player through open tiles
+  var opts=[];
+  var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(var d=0;d<4;d++){var nx=f.x+dirs[d][0],ny=f.y+dirs[d][1];
+   if(nx<0||ny<0||nx>=COLS||ny>=ROWS||grid[ny][nx]===1)continue;
+   var dist=Math.abs(nx-px)+Math.abs(ny-py);
+   opts.push({x:nx,y:ny,dist:dist});}
+  if(!opts.length)continue;
+  opts.sort(function(a,b){return a.dist-b.dist;});
+  var pick=opts[0];
+  if(Math.random()<0.25&&opts.length>1)pick=opts[1]; // some unpredictability
+  f.x=pick.x;f.y=pick.y;
+  if(f.x===px&&f.y===py){hurt();if(over)return;}
+ }
+}
+function hurt(){
+ hp-=1;score=Math.max(0,score-10);
+ msg.textContent='Ouch! A goblin hits you. ❤️ '+hp;
+ if(hp<=0)gameOver();
+ showScore();
+}
+function tryMove(dx,dy){
+ if(paused||over||!started)return;
+ var nx=px+dx,ny=py+dy;
+ if(nx<0||ny<0||nx>=COLS||ny>=ROWS||grid[ny][nx]===1){draw();return;}
+ // goblin bump-fight
+ for(var i=0;i<foes.length;i++){var f=foes[i];
+  if(f.x===nx&&f.y===ny){
+   f.hp-=1;turns++;score+=5;
+   if(f.hp<=0){foes.splice(i,1);score+=40;msg.textContent='Goblin defeated! +40';px=nx;py=ny;}
+   else{msg.textContent='You hit the goblin! It has '+f.hp+' HP left.';hurtSilent();}
+   showScore();draw();return;
+  }}
+ px=nx;py=ny;turns++;
+ // pickups
+ if(!hasKey&&items.key.x===px&&items.key.y===py){hasKey=true;score+=50;msg.textContent='Got the key! 🔑 Head to the door 🚪';}
+ for(var g=items.gems.length-1;g>=0;g--){if(items.gems[g].x===px&&items.gems[g].y===py){items.gems.splice(g,1);score+=30;msg.textContent='Gem! +30 💎';}}
+ for(var h=items.hearts.length-1;h>=0;h--){if(items.hearts[h].x===px&&items.hearts[h].y===py){items.hearts.splice(h,1);hp=Math.min(5,hp+1);score+=20;msg.textContent='Heart! ❤️ +1';}}
+ if(items.door.x===px&&items.door.y===py){
+  if(hasKey){score+=100*(level);level+=1;hasKey=false;items=genLevel();px=1;py=1;hp=Math.min(5,hp+1);msg.textContent='Floor cleared! Welcome to floor '+level+'.';}
+  else msg.textContent='Locked! You need the 🔑 key first.';
+ }
+ showScore();draw();
+ if(!over)moveFoes();
+ showScore();draw();
+}
+function hurtSilent(){/* goblin retaliation chance handled in moveFoes */}
+function start(){
+ level=1;score=0;hp=3;hasKey=false;turns=0;
+ items=genLevel();px=1;py=1;
+ paused=false;over=false;started=true;
+ pauseBtn.textContent='Pause';msg.textContent='Find the 🔑, open the 🚪, grab gems!';
+ showScore();draw();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ draw();
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ var map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+ if(map[k]){e.preventDefault();if(!started||over)start();if(paused)togglePause(false);tryMove(map[k][0],map[k][1]);}
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+document.querySelectorAll('[data-dir]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var d=b.getAttribute('data-dir');var m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];
+  if(!started||over)start();if(paused)togglePause(false);tryMove(m[0],m[1]);});
+});
+var sx=0,sy=0;
+cv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',function(e){
+ var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)<24&&Math.abs(dy)<24)return;
+ if(!started||over)start();if(paused)togglePause(false);
+ if(Math.abs(dx)>Math.abs(dy))tryMove(dx>0?1:-1,0);else tryMove(0,dy>0?1:-1);
+},{passive:true});
+level=1;score=0;hp=3;hasKey=false;turns=0;items=genLevel();px=1;py=1;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highway Dodger — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#dc2626;--accent2:#2563eb;--line:#d7dee8;--board:#1f2937}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#f87171;--accent2:#5b8cff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pad button{min-width:86px;height:54px;font-size:1.05rem;touch-action:none;user-select:none}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>🏎️ Highway Dodger</h1>
+<p class="how">How to play: steer with <b>← →</b> or <b>A D</b>, accelerate with <b>↑</b> / <b>W</b>, brake with <b>↓</b> / <b>S</b>. Weave past traffic — near misses earn bonus points. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Speed: 0 km/h &nbsp; Near misses: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="480" height="560" aria-label="Highway dodger game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Restart or an arrow key to drive.</p>
+<div class="pad" aria-label="Touch controls">
+<button type="button" data-k="left" aria-label="Steer left">◀ Left</button>
+<button type="button" data-k="brake" aria-label="Brake">▼ Brake</button>
+<button type="button" data-k="gas" aria-label="Accelerate">▲ Gas</button>
+<button type="button" data-k="right" aria-label="Steer right">Right ▶</button>
+</div>
+<small>Tip: passing within a whisker of a car without touching it is a near miss worth 25 points. Speed climbs on its own — brake before a tight gap.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=480,H=560;
+var ROAD_X=70,ROAD_W=340;
+var LANES=[ROAD_X+ROAD_W*0.2,ROAD_X+ROAD_W*0.5,ROAD_X+ROAD_W*0.8];
+var CAR_COLORS=['#f97316','#22c55e','#eab308','#a855f7','#ec4899','#f8fafc'];
+var player,cars,particles,roadOff;
+var score,speedKmh,nearMisses,distM,paused,over,started,keys,lastT,rafId,spawnT,best=0,crashFlash=0;
+try{best=+localStorage.getItem('highway_dodger_best')||0;}catch(e){}
+function showScore(){
+  scoreEl.textContent='Score: '+score+'  Best: '+best+'  Speed: '+Math.round(speedKmh)+' km/h  Near misses: '+nearMisses+'  Dist: '+Math.round(distM)+'m';
+}
+function rand(a,b){return a+Math.random()*(b-a);}
+function reset(){
+  player={x:W/2,y:H-92,w:44,h:76,vx:0};
+  cars=[];particles=[];roadOff=0;
+  score=0;speedKmh=62;nearMisses=0;distM=0;
+  paused=false;over=false;started=true;keys={};spawnT=1.1;crashFlash=0;
+  pauseBtn.textContent='Pause';showScore();
+  msg.textContent='Engine on! Steer with arrows — dodge the traffic.';
+  lastT=performance.now();
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+function burst(x,y,color,n){
+  for(var i=0;i<n;i++)particles.push({x:x,y:y,vx:rand(-180,180),vy:rand(-180,180),life:rand(0.3,0.7),t:0,color:color,s:rand(2,4)});
+}
+function spawnCar(){
+  var lane=Math.floor(rand(0,3));
+  var x=LANES[lane]+rand(-8,8);
+  for(var i=0;i<cars.length;i++){
+    if(Math.abs(cars[i].x-x)<70&&cars[i].y<150)return;
+  }
+  var truck=Math.random()<0.22;
+  cars.push({
+    x:x,y:-90,w:truck?50:44,h:truck?112:76,
+    speed:rand(38,62),color:CAR_COLORS[Math.floor(rand(0,CAR_COLORS.length))],
+    counted:false,nearMissed:false,truck:truck
+  });
+}
+function gameOver(){
+  over=true;started=false;crashFlash=26;
+  burst(player.x,player.y,'#f87171',28);
+  burst(player.x,player.y,'#fb923c',18);
+  msg.textContent='Crash! Final score '+score+' — '+nearMisses+' near misses, '+Math.round(distM)+'m driven. Press Restart to drive again.';
+  showScore();
+}
+function step(dt){
+  if(keys.gas||keys.up||keys.w)speedKmh=Math.min(165,speedKmh+38*dt);
+  else if(keys.brake||keys.down||keys.s)speedKmh=Math.max(18,speedKmh-85*dt);
+  else speedKmh=Math.max(48,speedKmh-4*dt+ (speedKmh<95?6*dt:0));
+  var steer=0;
+  if(keys.left||keys.a)steer-=1;
+  if(keys.right||keys.d)steer+=1;
+  player.vx+=steer*720*dt;
+  player.vx*=Math.pow(0.02,dt);
+  if(Math.abs(player.vx)<2)player.vx=0;
+  player.x+=player.vx*dt;
+  var minX=ROAD_X+player.w/2+4,maxX=ROAD_X+ROAD_W-player.w/2-4;
+  if(player.x<minX){player.x=minX;player.vx=Math.abs(player.vx)*0.3;burst(player.x-player.w/2,player.y+20,'#facc15',3);}
+  if(player.x>maxX){player.x=maxX;player.vx=-Math.abs(player.vx)*0.3;burst(player.x+player.w/2,player.y+20,'#facc15',3);}
+  var roadSpeed=speedKmh*2.6;
+  roadOff=(roadOff+roadSpeed*dt)%72;
+  distM+=roadSpeed*dt*0.28;
+  spawnT-=dt;
+  if(spawnT<=0){
+    spawnCar();
+    spawnT=Math.max(0.75,1.7-speedKmh/220);
+  }
+  var i,c;
+  for(i=cars.length-1;i>=0;i--){
+    c=cars[i];
+    var rel=(speedKmh-c.speed)*2.6;
+    c.y+=rel*dt;
+    var overlapX=Math.abs(c.x-player.x)<(c.w+player.w)/2-8;
+    var overlapY=Math.abs(c.y-player.y)<(c.h+player.h)/2-10;
+    if(overlapX&&overlapY){gameOver();return;}
+    if(!c.nearMissed&&c.y>player.y-c.h&&c.y<player.y+player.h){
+      var dx=Math.abs(c.x-player.x);
+      var thresh=(c.w+player.w)/2+16;
+      if(dx>thresh-26&&dx<thresh+34){
+        c.nearMissed=true;nearMisses++;score+=25;
+        if(score>best){best=score;try{localStorage.setItem('highway_dodger_best',best);}catch(e){}}
+        msg.textContent='Near miss! +25 points.';
+        burst(player.x+player.vx*0.05,player.y,'#67e8f9',6);
+        showScore();
+      }
+    }
+    if(!c.counted&&c.y>H+90){
+      c.counted=true;score+=10;
+      if(score>best){best=score;try{localStorage.setItem('highway_dodger_best',best);}catch(e){}}
+    }
+    if(c.y>H+120)cars.splice(i,1);
+  }
+  for(i=particles.length-1;i>=0;i--){
+    var p=particles[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.t>=p.life)particles.splice(i,1);
+  }
+  var distPts=Math.floor(distM/40);
+  if(distPts>0){score+=distPts;distM-=distPts*40;
+    if(score>best){best=score;try{localStorage.setItem('highway_dodger_best',best);}catch(e){}}
+  }
+  showScore();
+}
+function drawCar(x,y,w,h,color,isTruck,isPlayer,tilt){
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt||0);
+  ctx.fillStyle='rgba(0,0,0,0.35)';
+  ctx.fillRect(-w/2+3,-h/2+6,w,h);
+  ctx.fillStyle=color;
+  ctx.fillRect(-w/2,-h/2,w,h);
+  ctx.strokeStyle='rgba(0,0,0,0.35)';ctx.lineWidth=2;ctx.strokeRect(-w/2,-h/2,w,h);
+  ctx.fillStyle='#111827';
+  if(!isTruck){
+    ctx.fillRect(-w/2+5,-h*0.22,w-10,h*0.18);
+    ctx.fillRect(-w/2+5,h*0.12,w-10,h*0.16);
+  }else{
+    ctx.fillRect(-w/2+5,-h/2+6,w-10,20);
+    ctx.fillStyle='rgba(255,255,255,0.85)';
+    ctx.font='bold 11px system-ui';ctx.textAlign='center';
+    ctx.fillText('HAUL',0,10);
+  }
+  ctx.fillStyle='#fef08a';
+  ctx.fillRect(-w/2+4,-h/2+3,9,6);ctx.fillRect(w/2-13,-h/2+3,9,6);
+  ctx.fillStyle='#dc2626';
+  ctx.fillRect(-w/2+4,h/2-9,9,6);ctx.fillRect(w/2-13,h/2-9,9,6);
+  if(isPlayer){
+    ctx.fillStyle='#111827';
+    ctx.fillRect(-w/2-3,-h/2+8,7,16);ctx.fillRect(w/2-4,-h/2+8,7,16);
+    ctx.fillRect(-w/2-3,h/2-24,7,16);ctx.fillRect(w/2-4,h/2-24,7,16);
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+function draw(){
+  ctx.fillStyle='#14532d';ctx.fillRect(0,0,W,H);
+  var i;
+  for(i=0;i<14;i++){
+    var tx=(i*83)%W;
+    var ty=(i*137+((performance.now()/30)%120))%H;
+    ctx.fillStyle='#166534';
+    ctx.beginPath();ctx.arc(tx,ty,17,0,7);ctx.fill();
+    ctx.fillStyle='#78350f';ctx.fillRect(tx-3,ty+6,6,16);
+  }
+  ctx.fillStyle='#374151';ctx.fillRect(ROAD_X,0,ROAD_W,H);
+  ctx.fillStyle='#facc15';ctx.fillRect(ROAD_X,0,5,H);ctx.fillRect(ROAD_X+ROAD_W-5,0,5,H);
+  ctx.fillStyle='#f8fafc';
+  for(i=0;i<2;i++){
+    var lx=ROAD_X+ROAD_W*(i+1)/3;
+    for(var y=-72+roadOff;y<H;y+=72){
+      ctx.fillRect(lx-3,y,6,38);
+    }
+  }
+  ctx.fillStyle='#9ca3af';
+  for(var yy=14;yy<H;yy+=72){
+    ctx.fillRect(ROAD_X-44,yy+roadOff%72,36,6);
+    ctx.fillRect(ROAD_X+ROAD_W+8,yy+roadOff%72,36,6);
+  }
+  for(i=0;i<cars.length;i++){
+    var c=cars[i];
+    drawCar(c.x,c.y,c.w,c.h,c.color,c.truck,false,0);
+  }
+  if(over){
+    if(crashFlash>0)crashFlash--;
+    ctx.save();ctx.translate(player.x,player.y);ctx.rotate(0.5);
+    drawCar(0,0,player.w,player.h,'#991b1b',false,true,0);
+    ctx.restore();
+  }else{
+    var tilt=Math.max(-0.09,Math.min(0.09,player.vx*0.00035));
+    drawCar(player.x,player.y,player.w,player.h,'#2563eb',false,true,tilt);
+  }
+  for(i=0;i<particles.length;i++){
+    var p=particles[i];
+    ctx.globalAlpha=Math.max(0,1-p.t/p.life);
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle='rgba(17,24,39,0.85)';ctx.fillRect(10,10,230,54);
+  ctx.strokeStyle='#f8fafc';ctx.lineWidth=1;ctx.strokeRect(10,10,230,54);
+  ctx.fillStyle='#fff';ctx.font='bold 17px system-ui';ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.fillText(Math.round(speedKmh)+' km/h',18,16);
+  ctx.font='13px system-ui';ctx.fillStyle='#d1d5db';
+  ctx.fillText('Score '+score+'  Near '+nearMisses,18,38);
+  ctx.fillStyle='#374151';ctx.fillRect(W-150,12,140,12);
+  ctx.fillStyle=speedKmh>130?'#f87171':speedKmh>95?'#facc15':'#4ade80';
+  ctx.fillRect(W-149,13,138*Math.min(1,speedKmh/165),10);
+  ctx.fillStyle='#e5e7eb';ctx.font='bold 12px system-ui';ctx.textAlign='right';
+  ctx.fillText('SPEED',W-12,30);
+  if(crashFlash>0){ctx.fillStyle='rgba(220,38,38,0.25)';ctx.fillRect(0,0,W,H);}
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(over){
+    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 34px system-ui';ctx.textAlign='center';
+    ctx.fillText('Crash!',W/2,H/2-34);
+    ctx.font='19px system-ui';ctx.fillText('Score '+score+' — press Restart to drive again',W/2,H/2+4);
+  }
+}
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000||0.016);
+  lastT=now;
+  if(!paused&&!over)step(dt);
+  else{
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.t>=p.life)particles.splice(i,1);
+    }
+  }
+  draw();
+  if(started||over)rafId=requestAnimationFrame(loop);
+  if(over&&particles.length===0&&crashFlash<=0){/* keep last frame */}
+}
+function togglePause(){
+  if(over||!started)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — eyes on the road!';
+  lastT=performance.now();
+  if(!paused){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);}
+  draw();
+}
+var KEYMAP={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'gas',ArrowDown:'brake',a:'left',d:'right',w:'gas',s:'brake',A:'left',D:'right',W:'gas',S:'brake'};
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){if(started)togglePause();e.preventDefault();return;}
+  if(k===' '){e.preventDefault();if(!started||over)reset();else if(paused)togglePause();return;}
+  var m=KEYMAP[k];
+  if(m){keys[m]=true;if(m==='up')keys.gas=true;e.preventDefault();if(!started||over)reset();if(paused)togglePause();}
+  if(k==='ArrowUp')keys.gas=true;
+  if(k==='ArrowDown')keys.brake=true;
+});
+document.addEventListener('keyup',function(e){
+  var m=KEYMAP[e.key];
+  if(m)keys[m]=false;
+  if(e.key==='ArrowUp'||e.key==='w'||e.key==='W')keys.gas=false;
+  if(e.key==='ArrowDown'||e.key==='s'||e.key==='S')keys.brake=false;
+});
+pauseBtn.addEventListener('click',function(){if(!started)reset();else togglePause();});
+restartBtn.addEventListener('click',reset);
+document.querySelectorAll('[data-k]').forEach(function(b){
+  var name=b.getAttribute('data-k');
+  function press(ev){
+    ev.preventDefault();
+    if(!started||over)reset();
+    if(paused)togglePause();
+    keys[name]=true;
+  }
+  function release(ev){ev.preventDefault();keys[name]=false;}
+  b.addEventListener('pointerdown',press);
+  b.addEventListener('pointerup',release);
+  b.addEventListener('pointerleave',release);
+  b.addEventListener('pointercancel',release);
+});
+var dragX=null;
+cv.addEventListener('pointerdown',function(e){
+  dragX=e.clientX;
+  if(!started||over)reset();
+  if(paused)togglePause();
+});
+cv.addEventListener('pointermove',function(e){
+  if(dragX===null||!started||over||paused)return;
+  var r=cv.getBoundingClientRect();
+  var nx=(e.clientX-r.left)/r.width*W;
+  player.x=Math.max(ROAD_X+player.w/2+4,Math.min(ROAD_X+ROAD_W-player.w/2-4,nx));
+  dragX=e.clientX;
+  e.preventDefault();
+});
+cv.addEventListener('pointerup',function(){dragX=null;});
+cv.addEventListener('pointerleave',function(){dragX=null;});
+player={x:W/2,y:H-92,w:44,h:76,vx:0};
+cars=[];particles=[];roadOff=0;
+score=0;speedKmh=0;nearMisses=0;distM=0;
+paused=false;over=false;started=false;keys={};spawnT=1;crashFlash=0;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

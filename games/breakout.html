@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakout - Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#7c3aed;--line:#d7dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#a78bfa}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(620px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:800}.lives{color:var(--muted);font-weight:650}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:#111827;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center}
+@media (prefers-color-scheme:dark){canvas{background:#070d1d}}
+</style>
+</head>
+<body>
+<main>
+<h1>🧱 Breakout</h1>
+<p class="how">How to play: move the paddle with your mouse, touch drag, or <b>←</b> / <b>→</b>. Click, tap, or press <b>Space</b> to launch. Clear every brick to advance. Press <b>P</b> / <b>Esc</b> to pause.</p>
+<div class="bar"><span><span class="score" id="score" aria-live="polite">Score: 0</span> &nbsp;<span class="lives" id="lives">Lives: 3</span></span><span><button id="pauseBtn" type="button" aria-label="Pause or resume game">Pause</button> <button id="restartBtn" class="primary" type="button" aria-label="Restart game">Restart</button></span></div>
+<canvas id="board" width="600" height="420" aria-label="Breakout game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Space, click, or tap to launch the ball.</p>
+<small>Mouse, touch, ← → or A/D all move the paddle.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=600,H=420,cols=8,rows=5,bw=66,bh=20,gap=6,top=52,left=27;
+var colors=['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6','#ec4899','#14b8a6'];
+var paddle,ball,bricks,score,lives,level,raf=null,paused=false,over=false,launched=false,keys={},last=0;
+function buildBricks(){
+ bricks=[];
+ for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)
+  bricks.push({x:left+c*(bw+gap),y:top+r*(bh+gap),w:bw,h:bh,color:colors[r%colors.length],alive:true,row:r});
+}
+function showHud(){scoreEl.textContent='Score: '+score+'  Level: '+level;livesEl.textContent='Lives: '+lives;}
+function resetBall(){
+ ball={x:paddle.x+paddle.w/2,y:paddle.y-10,vx:0,vy:0,r:8};
+ launched=false;
+}
+function draw(){
+ ctx.fillStyle='#111827';ctx.fillRect(0,0,W,H);
+ for(var i=0;i<bricks.length;i++){var b=bricks[i];if(!b.alive)continue;
+  ctx.fillStyle=b.color;ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,5);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.18)';ctx.fillRect(b.x+3,b.y+3,b.w-6,5);
+ }
+ ctx.fillStyle='#e5e7eb';ctx.beginPath();ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,8);ctx.fill();
+ ctx.fillStyle='#a78bfa';ctx.fillRect(paddle.x+paddle.w/2-14,paddle.y+3,28,5);
+ ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,7);ctx.fill();
+ if(!launched&&!over){ctx.fillStyle='#fff';ctx.font='600 16px system-ui';ctx.textAlign='center';ctx.fillText('Click, tap, or press Space to launch',W/2,H-70);}
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.textAlign='center';ctx.fillText(lives>0?'You cleared it!':'Game over',W/2,H/2-8);ctx.font='18px system-ui';ctx.fillText('Score '+score+'. Press Restart to play again.',W/2,H/2+28);}
+}
+function launch(){
+ if(launched||over||paused)return;
+ var sp=300+level*22;
+ ball.vx=sp*0.55*(Math.random()<0.5?-1:1)*0.7+sp*0.3;
+ ball.vy=-Math.sqrt(Math.max(10000,sp*sp-ball.vx*ball.vx));
+ launched=true;msg.textContent='Smash those bricks!';
+}
+function loseLife(){
+ lives--;showHud();
+ if(lives<0){over=true;cancelAnimationFrame(raf);raf=null;msg.textContent='Game over! Score '+score+'. Tap Restart to try again.';draw();return;}
+ resetBall();msg.textContent='Ball lost - '+lives+' '+(lives===1?'life':'lives')+' left. Click or press Space to launch.';
+}
+function step(t){
+ if(paused||over)return;
+ var dt=Math.min(0.033,(t-last)/1000||0.016);last=t;
+ var ps=560;
+ if(keys.ArrowLeft||keys.KeyA)paddle.x-=ps*dt;
+ if(keys.ArrowRight||keys.KeyD)paddle.x+=ps*dt;
+ paddle.x=Math.max(0,Math.min(W-paddle.w,paddle.x));
+ if(!launched){ball.x=paddle.x+paddle.w/2;ball.y=paddle.y-10;}
+ else{
+  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+  if(ball.x<ball.r){ball.x=ball.r;ball.vx=Math.abs(ball.vx);}
+  if(ball.x>W-ball.r){ball.x=W-ball.r;ball.vx=-Math.abs(ball.vx);}
+  if(ball.y<ball.r){ball.y=ball.r;ball.vy=Math.abs(ball.vy);}
+  // paddle bounce
+  if(ball.vy>0&&ball.y+ball.r>=paddle.y&&ball.y-ball.r<=paddle.y+paddle.h&&ball.x>paddle.x-ball.r&&ball.x<paddle.x+paddle.w+ball.r){
+   var rel=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+   var sp=Math.min(520,Math.hypot(ball.vx,ball.vy)*1.02);
+   var ang=rel*1.15;
+   ball.vx=Math.sin(ang)*sp;ball.vy=-Math.cos(ang)*sp;
+   ball.y=paddle.y-ball.r-1;
+  }
+  // bricks
+  var hit=false;
+  for(var i=0;i<bricks.length;i++){var b=bricks[i];if(!b.alive)continue;
+   if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){
+    b.alive=false;score+=10+(4-b.row)*2;hit=true;
+    // reflect on smallest penetration axis
+    var ox1=(ball.x+ball.r)-b.x,ox2=(b.x+b.w)-(ball.x-ball.r);
+    var oy1=(ball.y+ball.r)-b.y,oy2=(b.y+b.h)-(ball.y-ball.r);
+    var m=Math.min(ox1,ox2,oy1,oy2);
+    if(m===ox1||m===ox2)ball.vx=-ball.vx;else ball.vy=-ball.vy;
+    break;
+   }
+  }
+  if(hit){
+   showHud();
+   var remaining=0;for(var j=0;j<bricks.length;j++)if(bricks[j].alive)remaining++;
+   if(remaining===0){
+    level++;score+=250;showHud();buildBricks();resetBall();
+    msg.textContent='Level clear! +250. Level '+level+' - launch when ready.';
+   }
+  }
+  if(ball.y-ball.r>H)loseLife();
+ }
+ draw();
+ if(!over)raf=requestAnimationFrame(step);
+}
+function start(){
+ paddle={x:W/2-55,y:H-28,w:110,h:14};
+ score=0;lives=3;level=1;paused=false;over=false;pauseBtn.textContent='Pause';
+ buildBricks();resetBall();showHud();
+ msg.textContent='Press Space, click, or tap to launch the ball.';
+ cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(step);draw();
+}
+function togglePause(){
+ if(over)return;
+ paused=!paused;pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Back in play!';
+ if(paused){cancelAnimationFrame(raf);raf=null;draw();}
+ else{last=performance.now();raf=requestAnimationFrame(step);}
+}
+function pointerX(e){
+ var r=cv.getBoundingClientRect();
+ var cx=e.touches?e.touches[0].clientX:e.clientX;
+ return (cx-r.left)*(W/r.width);
+}
+cv.addEventListener('mousemove',function(e){paddle.x=Math.max(0,Math.min(W-paddle.w,pointerX(e)-paddle.w/2));});
+cv.addEventListener('touchstart',function(e){paddle.x=Math.max(0,Math.min(W-paddle.w,pointerX(e)-paddle.w/2));e.preventDefault();},{passive:false});
+cv.addEventListener('touchmove',function(e){paddle.x=Math.max(0,Math.min(W-paddle.w,pointerX(e)-paddle.w/2));e.preventDefault();},{passive:false});
+cv.addEventListener('mousedown',launch);
+cv.addEventListener('touchend',function(e){e.preventDefault();launch();},{passive:false});
+document.addEventListener('keydown',function(e){
+ keys[e.code]=true;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key===' ')e.preventDefault();
+ if(e.key==='p'||e.key==='P'||e.key==='Escape')togglePause();
+ if(e.key===' '){if(over)start();else launch();}
+});
+document.addEventListener('keyup',function(e){keys[e.code]=false;});
+pauseBtn.addEventListener('click',togglePause);
+restartBtn.addEventListener('click',start);
+paddle={x:W/2-55,y:H-28,w:110,h:14};score=0;lives=3;level=1;buildBricks();resetBall();showHud();draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Match - Omnibot Arcade</title>
+<style>
+:root{
+--bg:#eef2f7;
+--panel:#fff;
+--ink:#14213d;
+--muted:#5b6b82;
+--accent:#db2777;
+--line:#d7dee8;
+--card:#e0e7ff;
+--good:#16a34a}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#0b1020;
+--panel:#131a2e;
+--ink:#e8eefc;
+--muted:#9aa8c3;
+--line:#26324d;
+--accent:#f472b6;
+--card:#253254}
+}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,Segoe UI,Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+display:flex;
+justify-content:center;
+padding:16px}
+main{
+width:min(520px,100%);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px}
+h1{
+margin:0 0 4px;
+font-size:1.7rem}
+.how{
+color:var(--muted);
+margin:0 0 12px;
+line-height:1.4}
+.bar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+margin-bottom:12px}
+.stats{
+font-weight:800}
+button{
+font:inherit;
+font-weight:650;
+border-radius:999px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--ink);
+padding:9px 16px;
+cursor:pointer}
+button:hover,button:focus-visible{
+border-color:var(--accent);
+outline:2px solid var(--accent);
+outline-offset:2px}
+.primary{
+background:var(--accent);
+color:#fff;
+border-color:transparent}
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px}
+.card{
+aspect-ratio:1;
+border-radius:12px;
+font-size:clamp(1.6rem,7vw,2.4rem);
+background:var(--card);
+border:2px solid var(--line);
+padding:0}
+.card.flipped{
+background:var(--panel);
+border-color:var(--accent)}
+.card.matched{
+background:#dcfce7;
+border-color:var(--good);
+cursor:default}
+@media (prefers-color-scheme:dark){
+.card.matched{
+background:#14532d}
+}
+.card span{
+visibility:hidden}
+.card.flipped span,.card.matched span{
+visibility:visible}
+.msg{
+min-height:1.5em;
+text-align:center;
+font-weight:700;
+margin:12px 0 0}
+select{
+font:inherit;
+font-weight:650;
+border-radius:999px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--ink);
+padding:9px 12px}
+</style>
+</head>
+<body>
+<main>
+<h1>🃏 Memory Match</h1>
+<p class="how">How to play: flip two cards at a time and find every matching pair in as few moves as you can. Works with mouse, touch, and Tab + Enter.</p>
+<div class="bar"><span class="stats" id="stats" aria-live="polite">Moves: 0 · Pairs: 0/8 · 0:00</span><span><label class="visually" for="diff">Size </label><select id="diff" aria-label="Board size"><option value="8" selected>4 × 4 (8 pairs)</option><option value="6">3 × 4 (6 pairs)</option></select> <button id="restartBtn" class="primary" type="button" aria-label="Restart game">Restart</button></span></div>
+<div class="grid" id="grid" role="group" aria-label="Memory cards"></div>
+<p class="msg" id="msg" aria-live="polite">Pick a card to start.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var grid=document.getElementById('grid'),stats=document.getElementById('stats'),msg=document.getElementById('msg');
+var restartBtn=document.getElementById('restartBtn'),diff=document.getElementById('diff');
+var SYMBOLS=['\uD83C\uDF4E','\uD83D\uDE80','\u2605','\u2764\uFE0F','\uD83C\uDF89','\uD83D\uDC31','\uD83C\uDF38','\u26A1','\uD83C\uDF19','\uD83D\uDD25','\uD83C\uDF35','\uD83E\uDD84'];
+var first=null,lock=false,moves=0,pairs=0,total=8,seconds=0,timer=null,started=false;
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+function showStats(){stats.textContent='Moves: '+moves+' \u00B7 Pairs: '+pairs+'/'+total+' \u00B7 '+fmt(seconds);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startTimer(){if(timer)return;started=true;timer=setInterval(function(){seconds++;showStats();},1000);}
+function stopTimer(){clearInterval(timer);timer=null;}
+function start(){
+ total=+diff.value||8;
+ var deck=shuffle(SYMBOLS.slice(0,total).concat(SYMBOLS.slice(0,total)));
+ grid.innerHTML='';first=null;lock=false;moves=0;pairs=0;seconds=0;started=false;stopTimer();
+ grid.style.gridTemplateColumns=total===6?'repeat(3,1fr)':'repeat(4,1fr)';
+ deck.forEach(function(sym,idx){
+  var b=document.createElement('button');
+  b.type='button';b.className='card';b.dataset.symbol=sym;b.dataset.index=idx;
+  b.setAttribute('aria-label','Face-down card');
+  var s=document.createElement('span');s.textContent=sym;b.appendChild(s);
+  b.addEventListener('click',function(){flip(b);});
+  grid.appendChild(b);
+ });
+ msg.textContent='Pick a card to start.';
+ showStats();
+}
+function flip(card){
+ if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+ if(!started)startTimer();
+ card.classList.add('flipped');
+ card.setAttribute('aria-label','Card showing '+card.dataset.symbol);
+ if(!first){first=card;msg.textContent='Now pick its matching card.';return;}
+ moves++;showStats();
+ if(first.dataset.symbol===card.dataset.symbol){
+  first.classList.add('matched');card.classList.add('matched');
+  first.classList.remove('flipped');card.classList.remove('flipped');
+  first.setAttribute('aria-label','Matched card '+first.dataset.symbol);
+  card.setAttribute('aria-label','Matched card '+card.dataset.symbol);
+  first=null;pairs++;showStats();
+  if(pairs===total){
+   stopTimer();
+   msg.textContent='You win! All '+total+' pairs in '+moves+' moves and '+fmt(seconds)+'. Press Restart to play again.';
+  }else msg.textContent='Match! '+pairs+' of '+total+' pairs found.';
+ }else{
+  lock=true;
+  var a=first,b2=card;first=null;
+  msg.textContent='Not a match - watch carefully...';
+  setTimeout(function(){
+   a.classList.remove('flipped');b2.classList.remove('flipped');
+   a.setAttribute('aria-label','Face-down card');b2.setAttribute('aria-label','Face-down card');
+   lock=false;msg.textContent='Try again. Moves: '+moves+'.';
+  },750);
+ }
+}
+restartBtn.addEventListener('click',start);
+diff.addEventListener('change',start);
+start();
+})();
+</script>
+</body>
+</html>

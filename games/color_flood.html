@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Flood — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--board:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff;--board:#111827}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.palette{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.swatch{width:52px;height:52px;border-radius:14px;border:3px solid transparent;padding:0;cursor:pointer}
+.swatch:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.swatch.sel{border-color:var(--ink);transform:scale(1.08)}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>🎨 Color Flood</h1>
+<p class="how">How to play: your flood starts at the <b>top-left</b>. Pick a colour below (or press <b>1–6</b>) to absorb neighbouring squares. Flood the whole 14×14 board before your moves run out. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Moves: 0/25 &nbsp; Filled: 0% &nbsp; Score: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">New Board</button></span></div>
+<canvas id="board" width="560" height="560" aria-label="Color flood game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Choose a colour to start flooding.</p>
+<div class="palette" id="palette" aria-label="Colour choices"></div>
+<small>Tip: pick the colour that borders your region in the most places. Filling the board with moves to spare earns a big bonus.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),paletteEl=document.getElementById('palette');
+var N=14,CELL=40,W=N*CELL,H=N*CELL;
+var COLORS=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7'];
+var NAMES=['Red','Orange','Yellow','Green','Blue','Purple'];
+var grid,region,moves,maxMoves,paused,over,won,started,score,best=0,lastPick=-1;
+try{best=+localStorage.getItem('color_flood_best')||0;}catch(e){}
+function showScore(){
+  var filled=region?region.size:0;
+  var pct=Math.round(filled/(N*N)*100);
+  scoreEl.textContent='Moves: '+moves+'/'+maxMoves+'  Filled: '+pct+'%  Score: '+score+'  Best: '+best;
+}
+function computeRegion(){
+  region=new Set();
+  var startColor=grid[0][0];
+  var stack=[[0,0]];
+  region.add(0);
+  while(stack.length){
+    var cur=stack.pop();
+    var x=cur[0],y=cur[1];
+    var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    for(var i=0;i<dirs.length;i++){
+      var nx=x+dirs[i][0],ny=y+dirs[i][1];
+      if(nx<0||ny<0||nx>=N||ny>=N)continue;
+      var idx=ny*N+nx;
+      if(region.has(idx))continue;
+      if(grid[ny][nx]===startColor){
+        region.add(idx);
+        stack.push([nx,ny]);
+      }
+    }
+  }
+}
+function newBoard(){
+  grid=[];
+  for(var y=0;y<N;y++){
+    var row=[];
+    for(var x=0;x<N;x++)row.push(Math.floor(Math.random()*COLORS.length));
+    grid.push(row);
+  }
+  moves=0;maxMoves=25;paused=false;over=false;won=false;started=true;score=0;lastPick=-1;
+  computeRegion();
+  pauseBtn.textContent='Pause';
+  markSelected(-1);
+  msg.textContent='New board! Choose a colour to flood.';
+  showScore();draw();
+}
+function markSelected(idx){
+  var btns=paletteEl.querySelectorAll('.swatch');
+  btns.forEach(function(b,i){b.classList.toggle('sel',i===idx);});
+}
+function pickColor(c){
+  if(paused||over)return;
+  if(c<0||c>=COLORS.length)return;
+  var current=grid[0][0];
+  if(c===current){
+    msg.textContent='Already '+NAMES[c]+' — pick a different colour.';
+    return;
+  }
+  lastPick=c;
+  markSelected(c);
+  for(var i=0;i<region.size;i++){
+    var idx=Array.from(region)[i];
+    var x=idx%N,y=Math.floor(idx/N);
+    grid[y][x]=c;
+  }
+  moves++;
+  computeRegion();
+  var filledPct=Math.round(region.size/(N*N)*100);
+  score=Math.round(region.size*0.6);
+  if(score>best){best=score;try{localStorage.setItem('color_flood_best',best);}catch(e){}}
+  if(region.size>=N*N){
+    won=true;over=true;
+    var spare=maxMoves-moves;
+    var bonus=spare>=8?500:spare>=4?250:spare>=1?100:0;
+    score+=bonus;
+    if(score>best){best=score;try{localStorage.setItem('color_flood_best',best);}catch(e){}}
+    msg.textContent='Board flooded in '+moves+' moves! +'+bonus+' bonus. Final score '+score+'. Press New Board to play again.';
+  }else if(moves>=maxMoves){
+    over=true;
+    msg.textContent='Out of moves at '+filledPct+'% filled. Score '+score+'. Press New Board to try again.';
+  }else{
+    msg.textContent='Flooded to '+filledPct+'% in '+moves+' moves. '+(maxMoves-moves)+' moves left — keep going!';
+  }
+  showScore();draw();
+}
+function draw(){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  var x,y;
+  for(y=0;y<N;y++){
+    for(x=0;x<N;x++){
+      ctx.fillStyle=COLORS[grid[y][x]];
+      ctx.fillRect(x*CELL,y*CELL,CELL,CELL);
+    }
+  }
+  ctx.strokeStyle='rgba(0,0,0,0.18)';ctx.lineWidth=1;
+  for(x=0;x<=N;x++){ctx.beginPath();ctx.moveTo(x*CELL,0);ctx.lineTo(x*CELL,H);ctx.stroke();}
+  for(y=0;y<=N;y++){ctx.beginPath();ctx.moveTo(0,y*CELL);ctx.lineTo(W,y*CELL);ctx.stroke();}
+  if(region){
+    ctx.strokeStyle='#111827';ctx.lineWidth=4;
+    region.forEach(function(idx){
+      var rx=idx%N,ry=Math.floor(idx/N);
+      ctx.strokeRect(rx*CELL+2,ry*CELL+2,CELL-4,CELL-4);
+    });
+    ctx.fillStyle='#111827';ctx.font='bold 18px system-ui';ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('START',8,8);
+    ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';
+    ctx.fillText('▼ your flood',58,10);
+  }
+  ctx.fillStyle='rgba(20,33,61,0.82)';ctx.fillRect(10,H-38,300,28);
+  ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('Moves '+moves+'/'+maxMoves+'  Filled '+Math.round((region?region.size:0)/(N*N)*100)+'%',16,H-24);
+  ctx.textBaseline='alphabetic';
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(over){
+    ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText(won?'Flooded! 🎉':'Out of Moves',W/2,H/2-24);
+    ctx.font='18px system-ui';
+    ctx.fillText('Score '+score+' — press New Board to play again',W/2,H/2+12);
+  }
+}
+function togglePause(){
+  if(over)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — pick a colour.';
+  draw();
+}
+for(var ci=0;ci<COLORS.length;ci++){
+  (function(cidx){
+    var b=document.createElement('button');
+    b.type='button';b.className='swatch';
+    b.style.background=COLORS[cidx];
+    b.setAttribute('aria-label','Flood with '+NAMES[cidx]+' (key '+(cidx+1)+')');
+    b.title=NAMES[cidx]+' ('+(cidx+1)+')';
+    b.textContent=(cidx+1)+'';
+    b.style.color='#fff';b.style.fontWeight='800';b.style.fontSize='1.1rem';
+    b.style.textShadow='0 1px 3px rgba(0,0,0,0.5)';
+    b.addEventListener('click',function(){pickColor(cidx);});
+    paletteEl.appendChild(b);
+  })(ci);
+}
+pauseBtn.addEventListener('click',function(){togglePause();});
+restartBtn.addEventListener('click',newBoard);
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+  if(k==='r'||k==='R'){newBoard();return;}
+  var n=parseInt(k,10);
+  if(n>=1&&n<=COLORS.length)pickColor(n-1);
+});
+grid=[];region=null;moves=0;maxMoves=25;paused=false;over=false;won=false;started=false;score=0;
+newBoard();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Guess — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--good:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700}
+#board{display:grid;gap:6px;justify-content:center;margin:6px 0 12px}
+.row{display:grid;grid-template-columns:repeat(5,52px);gap:6px}
+.tile{width:52px;height:52px;border:2px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;text-transform:uppercase;background:var(--panel)}
+.tile.fill{border-color:var(--muted)}
+.tile.hit{background:var(--good);border-color:var(--good);color:#fff}
+.tile.near{background:#eab308;border-color:#eab308;color:#fff}
+.tile.miss{background:#64748b;border-color:#64748b;color:#fff}
+#kb{max-width:480px;margin:0 auto}
+.krow{display:flex;gap:5px;justify-content:center;margin-bottom:5px}
+.key{flex:1;height:48px;padding:0;border-radius:6px;font-size:.9rem;text-transform:uppercase;min-width:0}
+.key.wide{flex:1.6;font-size:.75rem}
+.key.hit{background:var(--good);border-color:var(--good);color:#fff}
+.key.near{background:#eab308;border-color:#eab308;color:#fff}
+.key.miss{background:#64748b;border-color:#64748b;color:#fff}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0 4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔤 Word Guess</h1>
+<p class="how">How to play: guess the secret <b>5-letter</b> word in 6 tries. Type with your keyboard or tap the keys. <b>Green</b> = right letter, right place. <b>Yellow</b> = right letter, wrong place. <b>Grey</b> = not in the word.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Guess 1 of 6</span>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart game with a new word">New word</button>
+</div>
+<div id="board" aria-label="Guess board"></div>
+<div id="kb" aria-label="On-screen keyboard"></div>
+<p class="msg" id="msg" aria-live="polite">Type a 5-letter word and press Enter.</p>
+<small>Enter submits, Backspace deletes.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var ANSWERS=["apple","brave","crane","delta","eagle","flame","grape","house","ivory","jolly","karma","lemon","mango","noble","ocean","piano","river","solar","tiger","ultra","vivid","water","yield","zebra","amber","blitz","cabin","dance","ember","frost","glint","haven","inlet","jewel","koala","lunar","maple","north","onion","pearl","quilt","ridge","sassy","tulip","umber","vapor","windy","yacht","coral","daisy","fjord","greet","hazel","inked","jumpy","kiosk","lotus","melon","nifty","quart","raven","salsa","topaz","verge","waltz","youth","zonal","quark","xenon","xylem","zesty"];
+var EXTRA=["about","above","actor","acute","admit","adopt","adult","after","again","agent","agree","ahead","alarm","album","alert","alike","alive","alone","aloud","alpha","altar","alter","amble","amend","ample","amuse","angel","anger","angle","angry","animal","ankle","annex","annoy","anvil","aorta","apex","apply","apron","arena","argue","arise","armed","armor","aroma","arose","array","arrow","aside","aspen","asset","atlas","atone","attic","audio","audit","aura","avail","avert","avoid","await","awake","award","aware","awful","axiom","azure","bacon","badge","bagel","baker","banal","banjo","banks","baron","basal","basic","basil","basin","basis","bathe","baton","bawdy","bayou","beach","beads","beard","beast","beats","bevel","bible","bidet","bigot","bilge","bilk","binge","bingo","birch","birth","bison","bite","black","blade","blame","blank","blast","blaze","bleak","bleed","bleep","blend","bless","blimp","blind","blink","blip","bliss","blitz","bloat","blob","block","blond","blood","bloom","blown","blues","bluff","blunt","blush","board","boast","boats","bobby","body","boggy","bogus","boils","bold","bolts","bonds","bonus","books","boom","booms","boon","boost","booth","boots","booze","bored","borne","boron","bossy","botch","bough","bound","bowed","bowel","bower","bowls","boxer","boxes","brace","braces","bragg","braided","braids","brain","brains","brake","brakes","branch","brand","brands","brandy","brash","brass","brats","brawl","brawls","brawn","bray","breach","bread","break","breaks","breath","bred","breed","breeds","breeze","brews","bribe","bribes","brick","bricks","bride","brides","bridge","brief","briefs","brine","bring","brings","brink","briny","brisk","broad","broch","broil","broiled","broiler","broils","broke","broken","broker","brokers","brook","brooks","broom","brooms","broth","broths","brow","brows","browse","bruised","bruiser","bruises","bruising","brunch","brush","brushes","brushed","brusher","brushers","brushing","brusk","brusque","brutal","brutally","brute","brutes","bubble","bubbles","bubbled","bubbler","bubblers","bubbling","bubbly","buck","bucks","bucked","bucket","buckets","buckle","buckled","buckles","buckling","buckskin","buckskins","bud","budded","budder","buddies","budding","buddy","budge","budged","budgerigar","budgerigars","budges","budging","budget","budgets","budgeted","budgeting","buff","buffed","buffer","buffers","buffet","buffeted","buffeting","buffets","buffo","buffoon","buffoonery","buffoonish","buffoons","buffs","buffy","bug","buggy","bugle","bugled","bugler","buglers","bugles","bugling","bugs","bugseed","bugseeds","bugspray","bugsprays","buhl","buhls","build","builder","builders","building","buildings","builds","built","built-in","built-up","builtup","builtups","built","bujoy","bujoys","buke","bukes","bula","bulas","bulb","bulba","bulbae","bulbal","bulbals","bulbar","bulbared","bulbaric","bulbatic","bulbb","bulbed","bulbel","bulbels","bulber","bulbers","bulbi","bulbiferous","bulbiform","bulbil","bulbils","bulbina","bulbine","bulbing","bulbini","bulbini","bulbin","bulbins","bulbip","bulbip","bulbip"];
+var VALID=new Set(ANSWERS.concat(EXTRA).filter(function(w){return /^[a-z]{5}$/.test(w);}));
+var boardEl=document.getElementById('board'),kbEl=document.getElementById('kb'),statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var answer,row,col,gameOver,keyState,guesses=[];
+function curWord(){return guesses[row]||'';}
+function scoreGuess(word){
+ var res=[],used=[false,false,false,false,false],i,j,k;
+ for(i=0;i<5;i++){
+  if(word[i]===answer[i]){res.push({ch:word[i],state:'hit'});used[i]=true;}
+  else res.push({ch:word[i],state:'miss'});
+ }
+ for(j=0;j<5;j++){
+  if(res[j].state==='hit')continue;
+  for(k=0;k<5;k++){
+   if(!used[k]&&word[j]===answer[k]){res[j].state='near';used[k]=true;break;}
+  }
+ }
+ return res;
+}
+function scoredRows(){
+ var out=[],r;
+ for(r=0;r<row;r++)out.push(scoreGuess(guesses[r]));
+ return out;
+}
+function renderBoard(){
+ var scored=scoredRows();
+ boardEl.innerHTML='';
+ for(var r=0;r<6;r++){
+  var rowEl=document.createElement('div');rowEl.className='row';
+  rowEl.setAttribute('aria-label','Guess row '+(r+1));
+  for(var c=0;c<5;c++){
+   var t=document.createElement('div');t.className='tile';
+   if(r<scored.length){
+    t.textContent=scored[r][c].ch;t.classList.add(scored[r][c].state);
+   }else if(r===row&&curWord()[c]){
+    t.textContent=curWord()[c];t.classList.add('fill');
+   }
+   rowEl.appendChild(t);
+  }
+  boardEl.appendChild(rowEl);
+ }
+}
+function rank(s){return s==='hit'?3:s==='near'?2:s==='miss'?1:0;}
+function renderKb(){
+ kbEl.innerHTML='';
+ var rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
+ rows.forEach(function(rstr,ri){
+  var rowEl=document.createElement('div');rowEl.className='krow';
+  if(ri===2){
+   var ent=document.createElement('button');ent.type='button';ent.className='key wide';ent.textContent='Enter';ent.setAttribute('aria-label','Enter, submit guess');
+   ent.addEventListener('click',submitGuess);rowEl.appendChild(ent);
+  }
+  rstr.split('').forEach(function(ch){
+   var b=document.createElement('button');b.type='button';b.className='key'+(keyState[ch]?' '+keyState[ch]:'');
+   b.textContent=ch;b.setAttribute('aria-label','Letter '+ch.toUpperCase());
+   b.addEventListener('click',function(){typeLetter(ch);});
+   rowEl.appendChild(b);
+  });
+  if(ri===2){
+   var del=document.createElement('button');del.type='button';del.className='key wide';del.textContent='⌫';del.setAttribute('aria-label','Backspace, delete letter');
+   del.addEventListener('click',backspace);rowEl.appendChild(del);
+  }
+  kbEl.appendChild(rowEl);
+ });
+}
+function typeLetter(ch){
+ if(gameOver)return;
+ var w=curWord();
+ if(w.length>=5)return;
+ guesses[row]=w+ch;col=w.length+1;
+ msg.textContent='Type a 5-letter word and press Enter.';
+ renderBoard();
+}
+function backspace(){
+ if(gameOver)return;
+ guesses[row]=curWord().slice(0,-1);col=guesses[row].length;
+ renderBoard();
+}
+function submitGuess(){
+ if(gameOver)return;
+ var w=curWord();
+ if(w.length<5){msg.textContent='Not enough letters — need 5.';return;}
+ if(!VALID.has(w)){msg.textContent='"'+w.toUpperCase()+'" is not in the word list. Try another.';return;}
+ var scored=scoreGuess(w);
+ scored.forEach(function(s){
+  var prev=keyState[s.ch];
+  if(!prev||rank(s.state)>rank(prev))keyState[s.ch]=s.state;
+ });
+ guesses[row]=w;
+ row++;col=0;
+ renderBoard();renderKb();
+ if(w===answer){
+  gameOver=true;
+  msg.textContent='🎉 You got it in '+row+' '+(row===1?'try':'tries')+': '+answer.toUpperCase()+'! Press New word to play again.';
+  statsEl.textContent='Solved in '+row+' of 6';
+ }else if(row>=6){
+  gameOver=true;
+  msg.textContent='Out of tries! The word was '+answer.toUpperCase()+'. Press New word to try again.';
+  statsEl.textContent='Game over';
+ }else{
+  statsEl.textContent='Guess '+(row+1)+' of 6';
+  msg.textContent='Guess '+(row+1)+' of 6 — keep going.';
+ }
+}
+function reset(){
+ answer=ANSWERS[Math.floor(Math.random()*ANSWERS.length)];
+ row=0;col=0;gameOver=false;keyState={};guesses=[];
+ msg.textContent='Type a 5-letter word and press Enter.';
+ statsEl.textContent='Guess 1 of 6';
+ renderBoard();renderKb();
+}
+document.addEventListener('keydown',function(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Enter'){e.preventDefault();submitGuess();}
+ else if(e.key==='Backspace'){e.preventDefault();backspace();}
+ else if(/^[a-zA-Z]$/.test(e.key)){typeLetter(e.key.toLowerCase());}
+});
+document.getElementById('restartBtn').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>

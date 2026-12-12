@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flappy Flight - Omnibot Arcade</title>
+<style>
+:root{
+--bg:#eef2f7;
+--panel:#fff;
+--ink:#14213d;
+--muted:#5b6b82;
+--accent:#0284c7;
+--line:#d7dee8;
+--sky:#7dd3fc}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#0b1020;
+--panel:#131a2e;
+--ink:#e8eefc;
+--muted:#9aa8c3;
+--line:#26324d;
+--accent:#38bdf8;
+--sky:#0c2233}
+}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,Segoe UI,Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+display:flex;
+justify-content:center;
+padding:16px}
+main{
+width:min(520px,100%);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px}
+h1{
+margin:0 0 4px;
+font-size:1.7rem}
+.how{
+color:var(--muted);
+margin:0 0 12px;
+line-height:1.4}
+.bar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+margin-bottom:12px}
+.score{
+font-weight:800}
+button{
+font:inherit;
+font-weight:650;
+border-radius:999px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--ink);
+padding:9px 16px;
+cursor:pointer}
+button:hover,button:focus-visible{
+border-color:var(--accent);
+outline:2px solid var(--accent);
+outline-offset:2px}
+.primary{
+background:var(--accent);
+color:#fff;
+border-color:transparent}
+canvas{
+display:block;
+width:100%;
+height:auto;
+border:1px solid var(--line);
+border-radius:12px;
+touch-action:none}
+.msg{
+min-height:1.5em;
+text-align:center;
+font-weight:700;
+margin:10px 0}
+small{
+color:var(--muted);
+display:block;
+text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>🐦 Flappy Flight</h1>
+<p class="how">How to play: press <b>Space</b>, <b>↑</b>, click, or tap to flap. Thread the gaps between pipes. Press <b>P</b> / <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button" aria-label="Pause or resume game">Pause</button> <button id="restartBtn" class="primary" type="button" aria-label="Restart game">Restart</button></span></div>
+<canvas id="board" width="480" height="560" aria-label="Flappy Flight game area"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Space or tap to start flapping.</p>
+<small>Each pipe you pass adds 1 point. Do not hit a pipe or the ground.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=480,H=560,bird,pipes,score,best=0,raf=null,paused=false,over=false,started=false,last=0,groundH=56;
+try{best=+localStorage.getItem('flappy_best')||0;}catch(e){}
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best;}
+function newPipe(x){var gap=150+Math.random()*30;var top=70+Math.random()*(H-groundH-gap-140);return{x:x,top:top,gap:gap,passed:false};}
+function drawBird(){
+ ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(Math.max(-0.45,Math.min(1.2,bird.vy/700)));
+ ctx.fillStyle='#facc15';ctx.beginPath();ctx.ellipse(0,0,20,15,0,0,7);ctx.fill();
+ ctx.fillStyle='#f97316';ctx.beginPath();ctx.moveTo(16,-2);ctx.lineTo(30,2);ctx.lineTo(16,7);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#111827';ctx.beginPath();ctx.arc(7,-5,3.2,0,7);ctx.fill();
+ ctx.fillStyle='#eab308';ctx.beginPath();ctx.ellipse(-5,2,11,7,-0.4,0,7);ctx.fill();
+ ctx.restore();
+}
+function draw(){
+ var g=ctx.createLinearGradient(0,0,0,H);
+ var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+ g.addColorStop(0,dark?'#0c2233':'#7dd3fc');g.addColorStop(1,dark?'#123050':'#e0f2fe');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,255,255,0.7)';
+ for(var i=0;i<5;i++){var cx=((i*137+180)%(W+120))-60,cy=50+i*38;ctx.beginPath();ctx.ellipse(cx,cy,34,13,0,0,7);ctx.ellipse(cx+24,cy+2,26,11,0,0,7);ctx.fill();}
+ for(var p=0;p<pipes.length;p++){var pipe=pipes[p];
+  ctx.fillStyle='#16a34a';ctx.fillRect(pipe.x,0,64,pipe.top);ctx.fillRect(pipe.x-4,pipe.top-24,72,24);
+  var by=pipe.top+pipe.gap;ctx.fillRect(pipe.x,by,64,H-groundH-by);ctx.fillRect(pipe.x-4,by,72,24);
+  ctx.fillStyle='rgba(0,0,0,0.12)';ctx.fillRect(pipe.x+12,0,10,pipe.top);ctx.fillRect(pipe.x+12,by+24,10,H-groundH-by-24);
+ }
+ ctx.fillStyle='#65a30d';ctx.fillRect(0,H-groundH,W,groundH);
+ ctx.fillStyle='#a16207';ctx.fillRect(0,H-groundH+16,W,groundH-16);
+ drawBird();
+ ctx.font='bold 40px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.95)';
+ ctx.strokeStyle='rgba(0,0,0,0.35)';ctx.lineWidth=5;
+ ctx.strokeText(score,W/2,64);ctx.fillText(score,W/2,64);
+ if(!started&&!over){ctx.fillStyle='rgba(0,0,0,0.35)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 26px system-ui';ctx.fillText('Tap, click, or press Space',W/2,H/2-10);ctx.font='17px system-ui';ctx.fillText('to flap',W/2,H/2+20);}
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.fillText('Paused',W/2,H/2);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.fillText('Game over',W/2,H/2-14);ctx.font='18px system-ui';ctx.fillText('Score '+score+' - press Space or Restart',W/2,H/2+22);}
+}
+function flap(){
+ if(over){start();return;}
+ if(paused){togglePause();}
+ if(!started){started=true;cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(step);msg.textContent='Flap through the gaps!';}
+ bird.vy=-430;
+}
+function gameOver(){
+ over=true;cancelAnimationFrame(raf);raf=null;
+ if(score>best){best=score;try{localStorage.setItem('flappy_best',best);}catch(e){}}
+ showScore();msg.textContent='Game over! Score '+score+'. Press Space or tap Restart to fly again.';draw();
+}
+function step(t){
+ if(paused||over)return;
+ var dt=Math.min(0.033,(t-last)/1000||0.016);last=t;
+ bird.vy+=1150*dt;bird.y+=bird.vy*dt;
+ var spd=175+Math.min(90,score*4);
+ for(var i=0;i<pipes.length;i++){
+  var p=pipes[i];p.x-=spd*dt;
+  if(!p.passed&&p.x+64<bird.x-18){p.passed=true;score++;showScore();}
+  var inX=bird.x+16>p.x&&bird.x-16<p.x+64;
+  var inGap=bird.y>p.top+4&&bird.y<p.top+p.gap-4;
+  if(inX&&!inGap){gameOver();return;}
+ }
+ if(pipes.length&&pipes[0].x<-80){pipes.shift();pipes.push(newPipe(pipes[pipes.length-1].x+230));}
+ if(bird.y+15>=H-groundH||bird.y-15<0){bird.y=Math.min(bird.y,H-groundH-15);gameOver();return;}
+ draw();
+ raf=requestAnimationFrame(step);
+}
+function start(){
+ bird={x:110,y:H/2,vy:0};pipes=[newPipe(340)];score=0;paused=false;over=false;started=false;
+ pauseBtn.textContent='Pause';
+ for(var i=1;i<3;i++)pipes.push(newPipe(340+i*230));
+ showScore();msg.textContent='Press Space or tap to start flapping.';
+ cancelAnimationFrame(raf);raf=null;draw();
+}
+function togglePause(){
+ if(over||!started)return;
+ paused=!paused;pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Back in play!';
+ if(paused){cancelAnimationFrame(raf);raf=null;draw();}
+ else{last=performance.now();raf=requestAnimationFrame(step);}
+}
+cv.addEventListener('mousedown',function(e){e.preventDefault();flap();});
+cv.addEventListener('touchstart',function(e){e.preventDefault();flap();},{passive:false});
+document.addEventListener('keydown',function(e){
+ if(e.key===' '||e.key==='ArrowUp'||e.key==='w'||e.key==='W'){
+  e.preventDefault();
+  if(e.key===' '&&over){start();return;}
+  flap();
+ }
+ if(e.key==='p'||e.key==='P'||e.key==='Escape')togglePause();
+});
+pauseBtn.addEventListener('click',function(e){e.stopPropagation();if(!started&&!over)start();else togglePause();});
+restartBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+bird={x:110,y:H/2,vy:0};pipes=[newPipe(340),newPipe(570)];score=0;showScore();draw();
+})();
+</script>
+</body>
+</html>

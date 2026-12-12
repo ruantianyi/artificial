@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Runner — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#db2777;--line:#d7dee8;--board:#111827}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#f472b6}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pad button{min-width:110px;height:54px;font-size:1.05rem;touch-action:none;user-select:none}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>◆ Geometry Runner</h1>
+<p class="how">How to play: press <b>Space</b>, <b>↑</b> or <b>W</b> to jump. Tap or click the board on mobile. The cube runs by itself — time your jumps over the spikes and collect diamonds. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0 &nbsp; Attempts: 1</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="700" height="360" aria-label="Geometry runner game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Space or tap Jump to start running.</p>
+<div class="pad" aria-label="Touch controls">
+<button type="button" id="jumpBtn" aria-label="Jump">▲ Jump</button>
+</div>
+<small>Tip: diamonds are worth 15 points, distance alone earns points too. Double spikes need a well-timed full jump — hold the key helps on the first rise.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),jumpBtn=document.getElementById('jumpBtn');
+var W=700,H=360,GROUND=300;
+var player,obstacles,diamonds,particles;
+var speed,score,attempts,paused,over,started,keys,lastT,rafId,best=0,distScore=0,spawnX,nextGap;
+try{best=+localStorage.getItem('geometry_runner_best')||0;}catch(e){}
+function rand(a,b){return a+Math.random()*(b-a);}
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best+'  Attempts: '+attempts+'  Speed: '+Math.round(speed/10)+'%';}
+function addScore(v){
+  score+=v;
+  if(score>best){best=score;try{localStorage.setItem('geometry_runner_best',best);}catch(e){}}
+}
+function resetAttempt(countIt){
+  if(countIt)attempts++;
+  player={x:110,y:GROUND-34,w:34,h:34,vy:0,rot:0,onGround:true};
+  obstacles=[];diamonds=[];particles=[];
+  speed=255;
+  spawnX=W+80;nextGap=420;
+  particles=[];
+  showScore();
+}
+function reset(){
+  score=0;attempts=1;distScore=0;paused=false;over=false;started=true;keys={};
+  resetAttempt(false);
+  pauseBtn.textContent='Pause';
+  msg.textContent='Running! Jump the spikes — good luck.';
+  lastT=performance.now();
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+function spawnObstacle(){
+  var roll=Math.random();
+  var kind=roll<0.55?'spike':roll<0.8?'double':'tall';
+  var w=kind==='double'?52:26;
+  var h=kind==='tall'?48:30;
+  obstacles.push({x:spawnX,y:GROUND-h,w:w,h:h,kind:kind});
+  if(Math.random()<0.55){
+    diamonds.push({x:spawnX+w/2,y:GROUND-h-44,taken:false,phase:rand(0,6)});
+  }
+  var gapBase=rand(300,430);
+  nextGap=gapBase+speed*0.35;
+}
+function jump(){
+  if(!started||over)return;
+  if(paused){togglePause();return;}
+  if(player.onGround){
+    player.vy=-640;player.onGround=false;
+  }
+}
+function die(){
+  for(var i=0;i<22;i++)particles.push({x:player.x+17,y:player.y+17,vx:rand(-220,220),vy:rand(-260,60),life:rand(0.35,0.8),t:0,color:'#f472b6',s:rand(3,7)});
+  over=true;
+  msg.textContent='Crashed! Score '+score+'. Press Space or Restart to try again.';
+  showScore();
+  setTimeout(function(){
+    if(over&&started!==false){
+      score=0;distScore=0;over=false;
+      resetAttempt(true);
+      msg.textContent='Attempt '+attempts+' — press Space when ready.';
+      draw();
+    }
+  },1100);
+}
+function step(dt){
+  if(over){
+    for(var pi=particles.length-1;pi>=0;pi--){
+      var pp=particles[pi];pp.t+=dt;pp.x+=pp.vx*dt;pp.y+=pp.vy*dt;pp.vy+=700*dt;
+      if(pp.t>=pp.life)particles.splice(pi,1);
+    }
+    return;
+  }
+  speed=Math.min(520,speed+9*dt);
+  player.vy+=1750*dt;
+  player.y+=player.vy*dt;
+  if(!player.onGround)player.rot+=dt*4.6;
+  if(player.y+player.h>=GROUND){
+    player.y=GROUND-player.h;player.vy=0;
+    if(!player.onGround){player.rot=0;}
+    player.onGround=true;
+  }
+  spawnX-=speed*dt;
+  nextGap-=speed*dt;
+  if(nextGap<=0){spawnObstacle();spawnX=W+60;}
+  var i,o;
+  for(i=obstacles.length-1;i>=0;i--){
+    o=obstacles[i];o.x-=speed*dt;
+    if(o.x+o.w<-20){obstacles.splice(i,1);continue;}
+    var padX=5,padY=6;
+    if(player.x+player.w-padX>o.x&&player.x+padX<o.x+o.w&&player.y+player.h-padY>o.y&&player.y+padY<o.y+o.h){
+      die();return;
+    }
+  }
+  for(i=diamonds.length-1;i>=0;i--){
+    var d=diamonds[i];d.x-=speed*dt;
+    if(d.x<-24){diamonds.splice(i,1);continue;}
+    if(!d.taken&&Math.hypot(d.x-(player.x+17),d.y-(player.y+17))<36){
+      d.taken=true;addScore(15);
+      msg.textContent='Diamond! +15 points.';
+      showScore();
+    }
+    if(d.taken)diamonds.splice(i,1);
+  }
+  distScore+=speed*dt;
+  var ds=Math.floor(distScore/25);
+  var prev=Math.floor(score/1);
+  if(ds>0){addScore(1);distScore-=25;showScore();}
+  for(i=particles.length-1;i>=0;i--){
+    var p=particles[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=700*dt;
+    if(p.t>=p.life)particles.splice(i,1);
+  }
+}
+function draw(){
+  ctx.fillStyle='#111827';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(244,114,182,0.16)';ctx.lineWidth=1;
+  var gridOff=(performance.now()/18)%48;
+  for(var gx=-gridOff;gx<W;gx+=48){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,GROUND);ctx.stroke();}
+  for(var gy=24;gy<GROUND;gy+=48){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+  ctx.fillStyle='#1f2937';ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle='#f472b6';ctx.fillRect(0,GROUND,W,4);
+  ctx.fillStyle='#9ca3af';
+  for(var tx=-(performance.now()/8%60);tx<W;tx+=60)ctx.fillRect(tx,GROUND+16,28,4);
+  var i,o;
+  for(i=0;i<diamonds.length;i++){
+    var d=diamonds[i];
+    if(d.taken)continue;
+    var bob=Math.sin(performance.now()/280+d.phase)*3;
+    ctx.save();ctx.translate(d.x,d.y+bob);ctx.rotate(0.78);
+    ctx.fillStyle='#67e8f9';ctx.fillRect(-9,-9,18,18);
+    ctx.strokeStyle='#ecfeff';ctx.lineWidth=2;ctx.strokeRect(-9,-9,18,18);
+    ctx.restore();
+  }
+  for(i=0;i<obstacles.length;i++){
+    o=obstacles[i];
+    ctx.fillStyle='#f8fafc';
+    var n=o.kind==='double'?2:1;
+    for(var k=0;k<n;k++){
+      var bx=o.x+k*(o.w/n);
+      ctx.beginPath();
+      ctx.moveTo(bx,o.y+o.h);ctx.lineTo(bx+o.w/n/2,o.y);ctx.lineTo(bx+o.w/n,o.y+o.h);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='#db2777';ctx.lineWidth=2;ctx.stroke();
+    }
+  }
+  if(!over){
+    ctx.save();ctx.translate(player.x+17,player.y+17);ctx.rotate(player.onGround?0:player.rot);
+    ctx.fillStyle='#f472b6';ctx.fillRect(-17,-17,34,34);
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(-17,-17,34,34);
+    ctx.fillStyle='#fff';ctx.fillRect(-6,-6,12,12);
+    ctx.fillStyle='#111827';ctx.fillRect(-2,-2,5,5);
+    ctx.restore();
+    if(player.onGround&&started){
+      ctx.fillStyle='rgba(244,114,182,0.35)';
+      ctx.fillRect(player.x+4,GROUND-2,26,3);
+    }
+  }
+  for(i=0;i<particles.length;i++){
+    var p=particles[i];
+    ctx.globalAlpha=Math.max(0,1-p.t/p.life);
+    ctx.fillStyle=p.color;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#f9fafb';ctx.font='bold 16px system-ui';ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.fillText('Score '+score+'  Attempts '+attempts,14,12);
+  ctx.font='13px system-ui';ctx.fillStyle='#f9a8d4';
+  ctx.fillText('Speed '+Math.round(speed)+' px/s — jump with Space',14,34);
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(over){
+    ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.textAlign='center';
+    ctx.fillText('Crashed!',W/2,120);
+    ctx.font='17px system-ui';ctx.fillText('Score '+score+' — restarting…',W/2,150);
+  }
+  if(!started){
+    ctx.fillStyle='rgba(0,0,0,0.35)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';
+    ctx.fillText('Press Space to Run',W/2,H/2-6);
+  }
+}
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000||0.016);
+  lastT=now;
+  if(!paused)step(dt);
+  draw();
+  if(started)rafId=requestAnimationFrame(loop);
+}
+function togglePause(){
+  if(!started)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — stay sharp!';
+  lastT=performance.now();
+  if(!paused){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);}
+  draw();
+}
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){if(started)togglePause();e.preventDefault();return;}
+  if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){
+    e.preventDefault();
+    if(!started||over){reset();}
+    else jump();
+  }
+});
+pauseBtn.addEventListener('click',function(){if(!started)reset();else togglePause();});
+restartBtn.addEventListener('click',reset);
+jumpBtn.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(!started||over)reset();else jump();
+});
+cv.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(!started||over)reset();else jump();
+});
+cv.addEventListener('touchstart',function(e){e.preventDefault();},{passive:false});
+score=0;attempts=1;distScore=0;paused=false;over=false;started=false;keys={};
+speed=255;
+player={x:110,y:GROUND-34,w:34,h:34,vy:0,rot:0,onGround:true};
+obstacles=[{x:520,y:GROUND-30,w:26,h:30,kind:'spike'}];
+diamonds=[{x:430,y:GROUND-70,taken:false,phase:0}];
+particles=[];spawnX=W+80;nextGap=520;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

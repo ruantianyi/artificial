@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Sprint — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Math Sprint</h1>
+<p class="how">How to play: solve each arithmetic problem before the 60-second timer runs out. Type your answer and press Enter. Every 10 correct answers raises the level and the points per answer. Choose a mode to practise one operation.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp;·&nbsp; Time: 60s</span><span>
+<label for="mode">Mode:</label> <select id="mode" aria-label="Question mode"><option value="mixed" selected>Mixed</option><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select>
+<button id="restartBtn" class="primary" type="button" aria-label="Start or restart the 60 second sprint">Start</button></span></div>
+<form id="quiz" style="text-align:center">
+<p style="font-size:2rem;font-weight:800;margin:14px 0" id="problem" aria-live="polite">Press Start to begin</p>
+<div class="row">
+<label for="answer" class="score">Your answer:</label>
+<input id="answer" type="number" step="any" inputmode="numeric" autocomplete="off" style="width:140px;text-align:center;font-size:1.2rem" aria-label="Type your answer and press Enter">
+<button id="checkBtn" class="primary" type="submit" aria-label="Check the answer">Check</button>
+</div>
+</form>
+<div style="height:10px;border:1px solid var(--line);border-radius:999px;margin-top:14px;overflow:hidden"><div id="tbar" style="height:100%;width:100%;background:var(--accent)"></div></div>
+<p class="msg" id="msg" aria-live="polite">You have 60 seconds. Correct answers score more as the level rises.</p>
+<small>Tip: press Enter to check. Every 10 correct answers raises the level (and the points). A wrong answer breaks your streak.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var problemEl=document.getElementById('problem'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score');
+var ansEl=document.getElementById('answer'),modeSel=document.getElementById('mode'),tbar=document.getElementById('tbar');
+var score,correct,wrong,streak,timeLeft,timer,answer,playing=false;
+function rnd(min,max){return min+Math.floor(Math.random()*(max-min+1));}
+function gen(){
+ var mode=modeSel.value,level=1+Math.floor(correct/10);
+ var kinds=mode==='mixed'?['+','-','x','/']:[{'add':'+','sub':'-','mul':'x','div':'/'}[mode]];
+ var op=kinds[Math.floor(Math.random()*kinds.length)],a,b,text;
+ if(op==='+'){a=rnd(2,20*level);b=rnd(2,20*level);answer=a+b;text=a+' + '+b+' = ?';}
+ else if(op==='-'){a=rnd(2,30*level);b=rnd(1,a);answer=a-b;text=a+' \u2212 '+b+' = ?';}
+ else if(op==='x'){a=rnd(2,6+4*level);b=rnd(2,12);answer=a*b;text=a+' \u00D7 '+b+' = ?';}
+ else{b=rnd(2,12);var q=rnd(2,6+4*level);a=b*q;answer=q;text=a+' \u00F7 '+b+' = ?';}
+ return text;
+}
+function nextProblem(){problemEl.textContent=gen();ansEl.value='';ansEl.focus();}
+function renderTimer(){scoreEl.textContent='Score: '+score+'   \u00B7   Correct: '+correct+'   \u00B7   Streak: '+streak+'   \u00B7   Time: '+timeLeft+'s';
+ tbar.style.width=Math.max(0,timeLeft/60*100)+'%';}
+function finish(){
+ playing=false;clearInterval(timer);
+ var total=correct+wrong,acc=total?Math.round(correct/total*100):0;
+ msg.textContent='Time up! Final score '+score+' — '+correct+' correct, '+wrong+' wrong ('+acc+'% accuracy). Press Start to sprint again.';
+ problemEl.textContent='Sprint over';
+ ansEl.disabled=true;document.getElementById('checkBtn').disabled=true;renderTimer();
+}
+function start(){
+ clearInterval(timer);score=0;correct=0;wrong=0;streak=0;timeLeft=60;playing=true;
+ ansEl.disabled=false;document.getElementById('checkBtn').disabled=false;
+ msg.textContent='Go! Type your answer and press Enter.';nextProblem();renderTimer();
+ timer=setInterval(function(){timeLeft--;renderTimer();if(timeLeft<=0)finish();},1000);
+}
+document.getElementById('quiz').addEventListener('submit',function(e){
+ e.preventDefault();if(!playing)return;
+ var v=parseFloat(ansEl.value);
+ if(ansEl.value.trim()===''||isNaN(v)){msg.textContent='Type an answer first.';return;}
+ var level=1+Math.floor(correct/10);
+ if(Math.abs(v-answer)<1e-9){correct++;streak++;var pts=10+level*2+Math.min(streak,5);
+  score+=pts;msg.textContent='Correct! +'+pts+' points.'+(correct%10===0?' Level up to '+(level+1)+'!':'');}
+ else{wrong++;msg.textContent='Wrong — the answer was '+answer+'. Streak broken.';streak=0;}
+ nextProblem();renderTimer();
+});
+document.getElementById('restartBtn').addEventListener('click',start);
+modeSel.addEventListener('change',function(){if(playing)nextProblem();});
+renderTimer0();
+function renderTimer0(){scoreEl.textContent='Score: 0   \u00B7   Correct: 0   \u00B7   Streak: 0   \u00B7   Time: 60s';tbar.style.width='100%';}
+
+})();
+</script>
+</body>
+</html>

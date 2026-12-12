@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Four — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--board:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff;--board:#1e3a8a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700;font-size:.95rem}
+#colBtns{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+#colBtns button{padding:8px 0;border-radius:8px;font-size:1rem}
+#board{background:var(--board);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.slot{aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center}
+.disc{width:82%;height:82%;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.disc.p1{background:#ef4444}.disc.p2{background:#eab308}
+.disc.win{outline:4px solid #fff;outline-offset:1px}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔴 Connect Four</h1>
+<p class="how">How to play: you are <b style="color:#dc2626">red</b>. Tap a column (or press <b>1–7</b>) to drop your disc. The computer is yellow. Get four in a row — across, down, or diagonally — before the computer does.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Your turn — red to move</span>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart game">Restart</button>
+</div>
+<div id="colBtns" role="group" aria-label="Choose a column to drop a disc"></div>
+<div id="board" aria-label="Connect Four board, 7 columns by 6 rows"></div>
+<p class="msg" id="msg" aria-live="polite">Pick a column to drop your first red disc.</p>
+<small>Keyboard: press 1–7 for columns, or Tab to a column button and press Enter.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var ROWS=6,COLS=7;
+var boardEl=document.getElementById('board'),btnsEl=document.getElementById('colBtns');
+var statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var grid,over,winLine,moveCount;
+function emptyRow(c){for(var r=ROWS-1;r>=0;r--)if(!grid[r][c])return r;return -1;}
+function checkWinFrom(r,c,p){
+ var dirs=[[0,1],[1,0],[1,1],[1,-1]],d;
+ for(var di=0;di<dirs.length;di++){
+  var dr=dirs[di][0],dc=dirs[di][1],cells=[[r,c]],k;
+  for(k=1;k<4;k++){var rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=ROWS||cc<0||cc>=COLS||grid[rr][cc]!==p)break;cells.push([rr,cc]);}
+  for(k=1;k<4;k++){var r2=r-dr*k,c2=c-dc*k;if(r2<0||r2>=ROWS||c2<0||c2>=COLS||grid[r2][c2]!==p)break;cells.unshift([r2,c2]);}
+  if(cells.length>=4)return cells.slice(0,4);
+ }
+ return null;
+}
+function wouldWin(c,p){
+ var r=emptyRow(c);if(r<0)return false;
+ var saved=grid.slice();
+ grid[r][c]=p;
+ var w=!!checkWinFrom(r,c,p);
+ // restore by rebuilding row ref
+ for(var i=0;i<ROWS;i++)grid[i]=saved[i];
+ return w;
+}
+function aiChoose(){
+ var c;
+ // 1. win if possible
+ for(c=0;c<COLS;c++)if(emptyRow(c)>=0&&wouldWin(c,2))return c;
+ // 2. block player win
+ for(c=0;c<COLS;c++)if(emptyRow(c)>=0&&wouldWin(c,1))return c;
+ // 3. centre-weighted random among non-full columns
+ var openCols=[];
+ for(c=0;c<COLS;c++)if(emptyRow(c)>=0)openCols.push(c);
+ if(!openCols.length)return -1;
+ var weights=[1,2,3,4,3,2,1],total=0,i;
+ for(i=0;i<openCols.length;i++)total+=weights[openCols[i]];
+ var roll=Math.random()*total;
+ for(i=0;i<openCols.length;i++){roll-=weights[openCols[i]];if(roll<=0)return openCols[i];}
+ return openCols[openCols.length-1];
+}
+function drop(c,p){
+ var r=emptyRow(c);if(r<0)return false;
+ grid[r][c]=p;moveCount++;
+ var w=checkWinFrom(r,c,p);
+ if(w){over=true;winLine=w;}
+ else if(moveCount>=ROWS*COLS){over=true;}
+ return true;
+}
+function render(previewCol){
+ boardEl.innerHTML='';
+ for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+  var slot=document.createElement('div');slot.className='slot';
+  var v=grid[r][c];
+  if(v){
+   var d=document.createElement('div');
+   d.className='disc '+(v===1?'p1':'p2');
+   if(winLine&&winLine.some(function(x){return x[0]===r&&x[1]===c;}))d.classList.add('win');
+   slot.appendChild(d);
+  }else if(!over&&previewCol===c&&emptyRow(c)===r){
+   var g=document.createElement('div');g.className='disc p1';g.style.opacity='0.35';
+   slot.appendChild(g);
+  }
+  slot.setAttribute('aria-label','Row '+(r+1)+' column '+(c+1)+(v?(v===1?', red disc':', yellow disc'):', empty'));
+  boardEl.appendChild(slot);
+ }
+ var btns=btnsEl.querySelectorAll('button');
+ btns.forEach(function(b,i){
+  var full=emptyRow(i)<0;
+  b.disabled=over||full;
+  b.setAttribute('aria-label','Drop red disc in column '+(i+1)+(full?' (full)':''));
+ });
+}
+function playerMove(c){
+ if(over)return;
+ if(emptyRow(c)<0){msg.textContent='Column '+(c+1)+' is full. Pick another column.';return;}
+ drop(c,1);
+ if(over){finish('You');render(-1);return;}
+ render(c);
+ statsEl.textContent='Computer thinking…';
+ msg.textContent='Computer is thinking…';
+ setTimeout(function(){
+  var ac=aiChoose();
+  if(ac>=0)drop(ac,2);
+  if(over){finish('Computer');}
+  else{
+   statsEl.textContent='Your turn — red to move';
+   msg.textContent='Computer dropped in column '+(ac+1)+'. Your turn.';
+  }
+  render(-1);
+ },350);
+}
+function finish(who){
+ if(winLine){
+  if(who==='You'){msg.textContent='🎉 You win with four in a row! Press Restart to play again.';statsEl.textContent='You win!';}
+  else{msg.textContent='Computer wins with four in a row. Press Restart to try again.';statsEl.textContent='Computer wins';}
+ }else{
+  msg.textContent='Draw — the board is full with no winner. Press Restart to play again.';
+  statsEl.textContent='Draw';
+ }
+}
+function reset(){
+ grid=[];
+ for(var r=0;r<ROWS;r++)grid.push(new Array(COLS).fill(0));
+ over=false;winLine=null;moveCount=0;
+ statsEl.textContent='Your turn — red to move';
+ msg.textContent='Pick a column to drop your first red disc.';
+ btnsEl.innerHTML='';
+ for(var c=0;c<COLS;c++){
+  (function(c){
+   var b=document.createElement('button');
+   b.type='button';b.textContent='▼ '+(c+1);
+   b.addEventListener('click',function(){playerMove(c);});
+   b.addEventListener('mouseenter',function(){if(!over)render(c);});
+   b.addEventListener('focus',function(){if(!over)render(c);});
+   btnsEl.appendChild(b);
+  })(c);
+ }
+ render(-1);
+}
+document.addEventListener('keydown',function(e){
+ var n=parseInt(e.key,10);
+ if(n>=1&&n<=7){e.preventDefault();playerMove(n-1);}
+});
+document.getElementById('restartBtn').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>

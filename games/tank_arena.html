@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tank Arena — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#ea580c;--line:#d7dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#fb923c}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:#1c1917;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pad button{min-height:52px;font-size:1rem;padding:4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🛡️ Tank Arena</h1>
+<p class="how">How to play: drive with <b>WASD</b> or arrow keys (hull follows your aim, turret aims at the nearest enemy), press <b>Space</b> or <b>F</b> to fire. Destroy enemy tanks for points. You have 3 hull hearts. Press <b>P</b> to pause. On touch, use the pad: arrows drive, FIRE shoots.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="520" height="400" aria-label="Tank Arena board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Restart to deploy.</p>
+<div class="pad" aria-label="Touch controls">
+<button type="button" data-k="up" aria-label="Drive up">▲ Up</button>
+<button type="button" data-k="left" aria-label="Drive left">◀ Left</button>
+<button type="button" data-k="fire" aria-label="Fire">● FIRE</button>
+<button type="button" data-k="right" aria-label="Drive right">Right ▶</button>
+<button type="button" data-k="down" aria-label="Drive down">▼ Down</button>
+<button type="button" data-k="pause" aria-label="Pause">❚❚ Pause</button>
+</div>
+<small>Tip: keep moving — stopped tanks take hits fast. Waves get tougher.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=520,H=400,raf=null,last=0,paused=false,over=false,started=false;
+var player,enemies=[],bullets=[],ebullets=[],walls=[],score,best=0,wave,spawnT,fireCd,hitCd,shake,spawnedThisWave=false;
+try{best=+localStorage.getItem('tank_best')||0;}catch(e){}
+var keys={};
+function showScore(){scoreEl.textContent='Score: '+score+'  Wave: '+wave+'  Best: '+best;}
+function rand(a,b){return a+Math.random()*(b-a);}
+walls=[{x:120,y:80,w:90,h:22},{x:310,y:80,w:90,h:22},{x:120,y:298,w:90,h:22},{x:310,y:298,w:90,h:22},{x:249,y:170,w:22,h:60},{x:60,y:180,w:70,h:20},{x:390,y:180,w:70,h:20}];
+function overlapsWall(x,y,r){
+ if(x-r<6||y-r<6||x+r>W-6||y+r>H-6)return true;
+ for(var i=0;i<walls.length;i++){var w=walls[i];
+  if(x+r>w.x&&x-r<w.x+w.w&&y+r>w.y&&y-r<w.y+w.h)return true;}
+ return false;
+}
+function moveTank(t,dx,dy){
+ var nx=t.x+dx,ny=t.y+dy;
+ if(!overlapsWall(nx,t.y,14))t.x=nx;
+ if(!overlapsWall(t.x,ny,14))t.y=ny;
+}
+function spawnEnemy(){
+ var side=Math.floor(Math.random()*4),x,y;
+ if(side===0){x=rand(30,W-30);y=26;}else if(side===1){x=rand(30,W-30);y=H-26;}
+ else if(side===2){x=26;y=rand(30,H-30);}else{x=W-26;y=rand(30,H-30);}
+ if(Math.hypot(x-player.x,y-player.y)<140){x=W-x;y=H-y;}
+ enemies.push({x:x,y:y,hp:2+Math.floor(wave/2),angle:Math.atan2(player.y-y,player.x-x),cool:rand(0.6,1.6),speed:55+wave*4});
+}
+function fire(fromX,fromY,ang,foe){
+ bullets0(fromX,fromY,ang,foe);
+}
+function bullets0(x,y,ang,foe){
+ var b={x:x+Math.cos(ang)*20,y:y+Math.sin(ang)*20,vx:Math.cos(ang)*330,vy:Math.sin(ang)*330,foe:foe};
+ if(foe)ebullets.push(b);else bullets.push(b);
+}
+function explode(x,y,n,color){
+ for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=rand(30,140);
+  bullets.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(0.2,0.5),spark:true,color:color});}
+}
+function drawTank(x,y,ang,hp,maxHp,col){
+ ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+ ctx.fillStyle='#334155';ctx.fillRect(-14,-11,28,22);
+ ctx.fillStyle=col;ctx.fillRect(-12,-9,26,18);
+ ctx.fillStyle='#0f172a';ctx.fillRect(8,-3,20,6); // barrel
+ ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.arc(0,0,6,0,7);ctx.fill();
+ ctx.restore();
+ ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(x-16,y-22,32,5);
+ ctx.fillStyle='#4ade80';ctx.fillRect(x-15,y-21,30*Math.max(0,hp)/maxHp,3);
+}
+function draw(){
+ ctx.fillStyle='#292524';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(255,255,255,0.05)';
+ for(var i=0;i<W;i+=26){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
+ for(var j=0;j<H;j+=26){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(W,j);ctx.stroke();}
+ ctx.strokeStyle='#78716c';ctx.lineWidth=3;ctx.strokeRect(3,3,W-6,H-6);ctx.lineWidth=1;
+ ctx.fillStyle='#57534e';
+ for(var w=0;w<walls.length;w++){ctx.fillRect(walls[w].x,walls[w].y,walls[w].w,walls[w].h);
+  ctx.fillStyle='#44403c';ctx.fillRect(walls[w].x,walls[w].y,walls[w].w,4);ctx.fillStyle='#57534e';}
+ // player
+ drawTank(player.x,player.y,player.angle,player.hp,3,'#2563eb');
+ // hearts
+ ctx.font='16px system-ui';ctx.textAlign='left';ctx.textBaseline='top';
+ var hearts='';for(var h=0;h<player.hp;h++)hearts+='❤ ';
+ ctx.fillStyle='#f87171';ctx.fillText(hearts||'💥',10,8);
+ for(var e=0;e<enemies.length;e++)drawTank(enemies[e].x,enemies[e].y,enemies[e].angle,enemies[e].hp,enemies[e].maxhp||enemies[e].hp,'#dc2626');
+ ctx.fillStyle='#fde68a';
+ for(var b=0;b<bullets.length;b++){var bb=bullets[b];ctx.beginPath();ctx.arc(bb.x,bb.y,bb.spark?3:4,0,7);ctx.fill();}
+ ctx.fillStyle='#fca5a5';
+ for(var b2=0;b2<ebullets.length;b2++){var eb=ebullets[b2];ctx.beginPath();ctx.arc(eb.x,eb.y,4,0,7);ctx.fill();}
+ if(shake>0){ctx.fillStyle='rgba(255,255,255,'+(shake*0.15)+')';ctx.fillRect(0,0,W,H);}
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Tank destroyed!',W/2,H/2-10);ctx.font='18px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+24);}
+}
+function step(dt,t){
+ if(over||paused)return;
+ // player move: WASD + arrows both work; aim = aim keys priority, else nearest enemy
+ var mx=0,my=0;
+ if(keys.up)my-=1; if(keys.down)my+=1; if(keys.left)mx-=1; if(keys.right)mx+=1;
+ var sp=170;
+ if(mx||my){var m=Math.hypot(mx,my);moveTank(player,mx/m*sp*dt,my/m*sp*dt);player.angle=Math.atan2(my,mx);}
+ // turret auto-aim: face nearest enemy (store visual angle separately)
+ var visA=player.angle,nearest=null,nd=1e9;
+ for(var i=0;i<enemies.length;i++){var d=Math.hypot(enemies[i].x-player.x,enemies[i].y-player.y);if(d<nd){nd=d;nearest=enemies[i];}}
+ player.turret=nearest?Math.atan2(nearest.y-player.y,nearest.x-player.x):player.angle;
+ fireCd-=dt;hitCd-=dt;
+ if(keys.fire&&fireCd<=0){fireCd=0.28;fire(player.x,player.y,player.turret,false);explode(player.x+Math.cos(player.turret)*26,player.y+Math.sin(player.turret)*26,2,'#fde68a');}
+ // spawn waves
+ spawnT-=dt;
+ if(spawnT<=0&&enemies.length<2+wave){spawnEnemy();spawnedThisWave=true;var en=enemies[enemies.length-1];en.maxhp=en.hp;spawnT=Math.max(0.7,2.2-wave*0.15);}
+ // enemies AI: chase, strafe around walls crudely, shoot in range
+ for(var e=enemies.length-1;e>=0;e--){var en2=enemies[e];
+  var dx=player.x-en2.x,dy=player.y-en2.y,dist=Math.hypot(dx,dy)||1;
+  en2.angle=Math.atan2(dy,dx);
+  var want=dist>150?1:(dist<90?-0.5:0.2);
+  moveTank(en2,dx/dist*en2.speed*want*dt,dy/dist*en2.speed*want*dt);
+  en2.cool-=dt;
+  if(dist<240&&en2.cool<=0){en2.cool=rand(1.1,2.0);fire(en2.x,en2.y,en2.angle+rand(-0.12,0.12),true);}
+ }
+ // bullets
+ var all=[bullets,ebullets];
+ for(var a=0;a<2;a++){var arr=all[a];
+  for(var k=arr.length-1;k>=0;k--){var b=arr[k];
+   b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.life!==undefined){b.life-=dt;if(b.life<=0)arr.splice(k,1);continue;}
+   if(b.x<8||b.x>W-8||b.y<8||b.y>H-8){arr.splice(k,1);continue;}
+   var hitWall=false;
+   for(var wi=0;wi<walls.length;wi++){var wl=walls[wi];if(b.x>wl.x&&b.x<wl.x+wl.w&&b.y>wl.y&&b.y<wl.y+wl.h){hitWall=true;break;}}
+   if(hitWall){explode(b.x,b.y,3,'#fde68a');arr.splice(k,1);continue;}
+   if(a===0){ // player bullet vs enemies
+    var hit=false;
+    for(var ei=enemies.length-1;ei>=0;ei--){var en3=enemies[ei];
+     if(Math.hypot(b.x-en3.x,b.y-en3.y)<17){hit=true;explode(b.x,b.y,6,'#fca5a5');en3.hp-=1;
+      if(en3.hp<=0){enemies.splice(ei,1);score+=150+wave*10;msg.textContent=enemies.length===0?'Wave '+wave+' cleared! +bonus incoming…':'Enemy down! +'+(150+wave*10);explode(en3.x,en3.y,14,'#fb923c');}
+      break;}}
+    if(hit)arr.splice(k,1);
+   } else { // enemy bullet vs player
+    if(Math.hypot(b.x-player.x,b.y-player.y)<16&&hitCd<=0){
+     player.hp-=1;hitCd=0.6;shake=1;explode(player.x,player.y,10,'#f87171');arr.splice(k,1);
+     msg.textContent=player.hp>0?'Hit! Hull at '+player.hp+'.':'';
+     if(player.hp<=0){gameOver();return;}
+    }
+   }
+  }
+ }
+ if(enemies.length===0&&spawnedThisWave){spawnedThisWave=false;wave+=1;score+=200;msg.textContent='Wave '+wave+'! New enemies incoming.';spawnT=0.5;}
+ if(shake>0)shake=Math.max(0,shake-dt*2);
+ showScore();
+}
+function loop(t){
+ if(!started)return;
+ var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+ step(dt,t);draw();
+ if(!over)raf=requestAnimationFrame(loop);else raf=null;
+}
+function gameOver(){
+ over=true;
+ if(score>best){best=score;try{localStorage.setItem('tank_best',best);}catch(e){}}
+ msg.textContent='Game over! Final score '+score+'. Tap Restart to play again.';
+ showScore();draw();
+}
+function start(){
+ player={x:W/2,y:H-60,hp:3,angle:-Math.PI/2,turret:-Math.PI/2};
+ enemies=[];bullets=[];ebullets=[];
+ score=0;wave=1;spawnT=0.4;fireCd=0;hitCd=0;shake=0;spawnedThisWave=false;
+ paused=false;over=false;started=true;
+ pauseBtn.textContent='Pause';msg.textContent='Deploy! Destroy the red tanks.';
+ showScore();
+ if(raf)cancelAnimationFrame(raf);
+ last=performance.now();raf=requestAnimationFrame(loop);draw();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ if(!paused){last=performance.now();}
+ draw();
+}
+function setKey(k,v){
+ var m={up:'up',down:'down',left:'left',right:'right',fire:'fire'};
+ if(m[k])keys[m[k]]=v;
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ var map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right',' ':'fire',f:'fire',F:'fire'};
+ if(map[k]){e.preventDefault();if(!started||over)start();if(paused)togglePause(false);setKey(map[k],true);}
+});
+document.addEventListener('keyup',function(e){
+ var map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right',' ':'fire',f:'fire',F:'fire'};
+ if(map[e.key])setKey(map[e.key],false);
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+document.querySelectorAll('[data-k]').forEach(function(b){
+ var k=b.getAttribute('data-k');
+ function dn(e){e.preventDefault();if(!started||over)start();if(paused&&k!=='pause')togglePause(false);
+  if(k==='pause'){togglePause();}else setKey(k,true);}
+ function up(e){e.preventDefault();if(k!=='pause')setKey(k,false);}
+ b.addEventListener('touchstart',dn,{passive:false});
+ b.addEventListener('touchend',up,{passive:false});
+ b.addEventListener('mousedown',dn);b.addEventListener('mouseup',up);b.addEventListener('mouseleave',up);
+});
+player={x:W/2,y:H-60,hp:3,angle:-Math.PI/2,turret:-Math.PI/2};enemies=[];bullets=[];ebullets=[];score=0;wave=1;spawnT=0;fireCd=0;hitCd=0;shake=0;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

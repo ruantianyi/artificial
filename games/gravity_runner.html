@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Flip Runner — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#9333ea;--line:#d7dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#c084fc}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:#17142b;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔃 Gravity Flip Runner</h1>
+<p class="how">How to play: you run automatically. Press <b>Space</b>, <b>↑ / ↓</b>, tap the board, or tap <b>Flip gravity</b> to swap floor and ceiling. Dodge the spikes ▼▲ on whichever surface you are running on. Distance = score. Press <b>P</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="520" height="320" aria-label="Gravity Flip Runner board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Space or tap Restart to run.</p>
+<div style="text-align:center;margin-top:6px"><button id="flipBtn" class="primary" type="button" aria-label="Flip gravity">🔃 Flip gravity (Space)</button></div>
+<small>Tip: flip early — gravity takes a moment to pull you across. Spikes only hurt on their own surface.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),flipBtn=document.getElementById('flipBtn');
+var W=520,H=320,FLOOR=H-44,CEIL=44;
+var RAF=null,last=0,paused=false,over=false,started=false;
+var px,py,vy,grav,spikes,score,best=0,distance,speed,spawnX;
+try{best=+localStorage.getItem('gravity_best')||0;}catch(e){}
+var PS=26; // player size
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best;}
+function spawnSpike(){
+ var onCeil=Math.random()<0.5;
+ var n=1+Math.floor(Math.random()*3);
+ spikes.push({x:W+30,surface:onCeil?'ceil':'floor',w:16*n});
+}
+function draw(){
+ ctx.fillStyle='#17142b';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,255,255,0.3)';
+ for(var i=0;i<36;i++){var sx=((i*97-distance*0.4)%W+W)%W;ctx.fillRect(sx,(i*47)%(H-90)+10,2,2);}
+ // floor & ceiling
+ ctx.fillStyle='#2e1065';ctx.fillRect(0,FLOOR,W,H-FLOOR);ctx.fillRect(0,0,W,CEIL);
+ ctx.fillStyle='#a855f7';ctx.fillRect(0,FLOOR,W,3);ctx.fillRect(0,CEIL-3,W,3);
+ ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillStyle='#d8b4fe';
+ ctx.fillText('▼ CEILING ▼',W/2,20);ctx.fillText('▲ FLOOR ▲',W/2,H-14);
+ // spikes
+ for(var s=0;s<spikes.length;s++){var sp=spikes[s];
+  ctx.fillStyle='#f43f5e';
+  var count=Math.round(sp.w/16);
+  for(var c=0;c<count;c++){
+   ctx.beginPath();
+   if(sp.surface==='floor'){var bx=sp.x+c*16;ctx.moveTo(bx,FLOOR);ctx.lineTo(bx+16,FLOOR);ctx.lineTo(bx+8,FLOOR-20);}
+   else{var bx2=sp.x+c*16;ctx.moveTo(bx2,CEIL);ctx.lineTo(bx2+16,CEIL);ctx.lineTo(bx2+8,CEIL+20);}
+   ctx.closePath();ctx.fill();
+  }
+ }
+ // player (runner box with eye)
+ ctx.fillStyle='#facc15';
+ ctx.beginPath();ctx.roundRect(px,py,PS,PS,6);ctx.fill();
+ ctx.fillStyle='#17142b';
+ var ex=px+17,ey=py+10;
+ ctx.beginPath();ctx.arc(ex,ey,3,0,7);ctx.fill();
+ ctx.fillRect(px+3,py+PS-7,14,4);
+ // gravity indicator arrow
+ ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='left';
+ ctx.fillText(grav>0?'▼ gravity':'▲ gravity',12,CEIL+22);
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Spiked!',W/2,H/2-10);ctx.font='18px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+24);}
+}
+function hitsSpike(){
+ for(var i=0;i<spikes.length;i++){var sp=spikes[i];
+  if(px+PS<sp.x+2||px>sp.x+sp.w-2)continue;
+  if(sp.surface==='floor'&&py+PS>=FLOOR-14)return true;
+  if(sp.surface==='ceil'&&py<=CEIL+14)return true;
+ }
+ return false;
+}
+function step(dt){
+ speed=230+Math.min(180,distance/18);
+ vy+=grav*2400*dt;
+ py+=vy*dt;
+ if(grav>0&&py>=FLOOR-PS){py=FLOOR-PS;vy=0;}
+ if(grav<0&&py<=CEIL){py=CEIL;vy=0;}
+ distance+=speed*dt;
+ score=Math.floor(distance/12);
+ for(var i=spikes.length-1;i>=0;i--){spikes[i].x-=speed*dt;
+  if(spikes[i].x<-60)spikes.splice(i,1);}
+ spawnX-=speed*dt;
+ if(spawnX<=0){spawnSpike();spawnX=Math.max(200,380-distance/25)+Math.random()*120;}
+ if(hitsSpike()){gameOver();return;}
+ showScore();
+}
+function loop(t){
+ if(!started)return;
+ var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+ if(!paused&&!over)step(dt);
+ draw();
+ if(!over)RAF=requestAnimationFrame(loop);else RAF=null;
+}
+function gameOver(){
+ over=true;
+ if(score>best){best=score;try{localStorage.setItem('gravity_best',best);}catch(e){}}
+ msg.textContent='Game over! Final score '+score+'. Tap Restart to play again.';
+ showScore();draw();
+}
+function flip(){
+ if(over||!started)return;
+ grav=-grav;
+ msg.textContent=grav>0?'Gravity down — floor!':'Gravity up — ceiling!';
+}
+function start(){
+ px=90;py=FLOOR-PS;vy=0;grav=1;spikes=[];distance=0;score=0;speed=230;
+ spawnX=420;
+ paused=false;over=false;started=true;
+ pauseBtn.textContent='Pause';msg.textContent='Run! Space flips gravity.';
+ showScore();
+ if(RAF)cancelAnimationFrame(RAF);
+ last=performance.now();RAF=requestAnimationFrame(loop);draw();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ if(!paused)last=performance.now();
+ draw();
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ if(k===' '||k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();
+  if(!started||over)start();else{if(paused)togglePause(false);flip();}}
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+flipBtn.addEventListener('click',function(){if(!started||over)start();else{if(paused)togglePause(false);flip();}});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();
+ if(!started||over)start();else{if(paused)togglePause(false);flip();}});
+px=90;py=FLOOR-PS;vy=0;grav=1;spikes=[];distance=0;score=0;speed=230;spawnX=9999;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

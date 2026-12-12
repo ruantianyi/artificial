@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Time - Omnibot Arcade</title>
+<style>
+:root{
+--bg:#eef2f7;
+--panel:#fff;
+--ink:#14213d;
+--muted:#5b6b82;
+--accent:#ea580c;
+--line:#d7dee8;
+--wait:#f59e0b;
+--go:#16a34a;
+--early:#dc2626}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#0b1020;
+--panel:#131a2e;
+--ink:#e8eefc;
+--muted:#9aa8c3;
+--line:#26324d;
+--accent:#fb923c}
+}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,Segoe UI,Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+display:flex;
+justify-content:center;
+padding:16px}
+main{
+width:min(540px,100%);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px}
+h1{
+margin:0 0 4px;
+font-size:1.7rem}
+.how{
+color:var(--muted);
+margin:0 0 12px;
+line-height:1.4}
+.bar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+margin-bottom:12px}
+.stats{
+font-weight:800}
+button{
+font:inherit;
+font-weight:650;
+border-radius:999px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--ink);
+padding:9px 16px;
+cursor:pointer}
+button:hover,button:focus-visible{
+border-color:var(--accent);
+outline:2px solid var(--accent);
+outline-offset:2px}
+.primary{
+background:var(--accent);
+color:#fff;
+border-color:transparent}
+#zone{
+width:100%;
+min-height:300px;
+border-radius:16px;
+border:2px solid var(--line);
+font-size:clamp(1.25rem,5vw,1.8rem);
+font-weight:800;
+line-height:1.35;
+padding:24px;
+cursor:pointer;
+color:#fff;
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:10px}
+#zone small{
+font-size:1rem;
+font-weight:600;
+color:#fff;
+opacity:0.92}
+#zone.ready{
+background:var(--wait)}
+#zone.go{
+background:var(--go)}
+#zone.early{
+background:var(--early)}
+#zone.idle{
+background:var(--panel);
+color:var(--ink)}
+#zone.idle small{
+color:var(--muted)}
+#zone.done{
+background:var(--accent)}
+.msg{
+min-height:1.5em;
+text-align:center;
+font-weight:700;
+margin:12px 0 0}
+.history{
+margin:12px 0 0;
+padding:0;
+list-style:none;
+color:var(--muted);
+text-align:center;
+font-weight:650}
+.history li{
+display:inline-block;
+margin:2px 6px;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:999px;
+padding:4px 12px}
+</style>
+</head>
+<body>
+<main>
+<h1>⚡ Reaction Time</h1>
+<p class="how">How to play: click <b>Start</b>, wait for the box to turn green, then click as fast as you can. Clicking early resets the round. Press <b>Space</b> or <b>Enter</b> too.</p>
+<div class="bar"><span class="stats" id="stats" aria-live="polite">Last: - · Best: -</span><span><button id="restartBtn" class="primary" type="button" aria-label="Start a new reaction round">Start</button></span></div>
+<button type="button" id="zone" class="idle" aria-label="Reaction test area. Click to start, wait for green, then click fast.">
+<span id="zoneMain">Ready?</span><small id="zoneSub">Click here or press Start. Wait for green...</small>
+</button>
+<p class="msg" id="msg" aria-live="polite">Your average human reaction time is about 250 ms.</p>
+<ul class="history" id="history" aria-label="Recent reaction times"></ul>
+</main>
+<script>
+(function(){
+"use strict";
+var zone=document.getElementById('zone'),main=document.getElementById('zoneMain'),sub=document.getElementById('zoneSub');
+var stats=document.getElementById('stats'),msg=document.getElementById('msg'),historyEl=document.getElementById('history');
+var restartBtn=document.getElementById('restartBtn');
+var state='idle',timer=null,goAt=0,best=null,lastMs=null,history=[];
+try{var b=localStorage.getItem('reaction_best');if(b!==null)best=+b;}catch(e){}
+function showStats(){
+ stats.textContent='Last: '+(lastMs===null?'\u2014':lastMs+' ms')+' \u00B7 Best: '+(best===null?'\u2014':best+' ms');
+ historyEl.innerHTML='';
+ history.slice(-8).forEach(function(v){
+  var li=document.createElement('li');li.textContent=v+' ms';historyEl.appendChild(li);
+ });
+}
+function setZone(cls,m,s){zone.className=cls;main.textContent=m;sub.textContent=s;}
+function arm(){
+ clearTimeout(timer);state='waiting';
+ setZone('ready','Wait for green...','Do not click yet. Patience!');
+ msg.textContent='Wait for it...';
+ var delay=1200+Math.random()*3800;
+ timer=setTimeout(function(){
+  state='go';goAt=performance.now();
+  setZone('go','Click!','Click now - as fast as you can!');
+ },delay);
+}
+function tooSoon(){
+ clearTimeout(timer);state='idle';
+ setZone('early','Too soon!','You clicked before green. Click to try again.');
+ msg.textContent='Too soon! Click the box to retry.';
+}
+function hit(){
+ var ms=Math.round(performance.now()-goAt);
+ lastMs=ms;history.push(ms);state='done';
+ if(best===null||ms<best){best=ms;try{localStorage.setItem('reaction_best',best);}catch(e){}}
+ showStats();
+ var verdict=ms<200?'Lightning fast!':(ms<280?'Great reflexes!':(ms<400?'Solid - keep practising.':'Room to improve. Try again!'));
+ setZone('done',ms+' ms',verdict+' Click to go again.');
+ msg.textContent=verdict+' Best so far: '+best+' ms.';
+}
+function zoneAction(){
+ if(state==='waiting'){tooSoon();return;}
+ if(state==='go'){hit();return;}
+ arm(); // idle, done, or early -> start a new round
+}
+zone.addEventListener('click',function(e){e.preventDefault();zoneAction();});
+zone.addEventListener('touchstart',function(e){e.preventDefault();zoneAction();},{passive:false});
+restartBtn.addEventListener('click',function(){arm();zone.focus();});
+document.addEventListener('keydown',function(e){
+ if(e.key===' '||e.key==='Enter'){
+  // avoid double-firing when the zone button itself is focused
+  if(document.activeElement===zone)return;
+  e.preventDefault();zoneAction();
+ }
+});
+showStats();
+})();
+</script>
+</body>
+</html>

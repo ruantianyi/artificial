@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastermind — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Mastermind</h1>
+<p class="how">How to play: a secret code of 4 colours (repeats allowed) is hidden. Click colours to fill the 4 slots, then submit. Black pegs mean right colour and place; white pegs mean right colour, wrong place. Crack it within 10 guesses.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Guess 1 of 10</span><span>
+<button id="submitBtn" class="primary" type="button" aria-label="Submit the current guess">Submit guess</button>
+<button id="restartBtn" type="button" aria-label="Start a new game">New game</button></span></div>
+<div class="row" id="slots" aria-label="Your current guess. Click a slot to clear it." style="margin-bottom:8px"></div>
+<div class="row" id="palette" aria-label="Colour palette. Click a colour to place it in the next empty slot." style="margin-bottom:8px"></div>
+<div id="hist" aria-label="Guess history"></div>
+<p class="msg" id="msg" aria-live="polite">Pick 4 colours, then press Submit guess.</p>
+<small>Black peg = right colour, right place. White peg = right colour, wrong place. Keys 1–6 pick a colour.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var COLORS=[['Red','#dc2626'],['Orange','#ea580c'],['Yellow','#eab308'],['Green','#16a34a'],['Blue','#2563eb'],['Purple','#9333ea']];
+var secret,guess,turn,over;
+var slotsEl=document.getElementById('slots'),palEl=document.getElementById('palette'),histEl=document.getElementById('hist');
+var msg=document.getElementById('msg'),scoreEl=document.getElementById('score'),submitBtn=document.getElementById('submitBtn');
+function peg(color,label,size){var s=document.createElement('span');s.style.cssText='display:inline-block;width:'+(size||34)+'px;height:'+(size||34)+'px;border-radius:50%;background:'+color+';border:2px solid rgba(0,0,0,.35);vertical-align:middle';s.setAttribute('role','img');s.setAttribute('aria-label',label);return s;}
+function renderSlots(){
+ slotsEl.innerHTML='';
+ for(var i=0;i<4;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Guess slot '+(i+1)+(guess[i]!=null?': '+COLORS[guess[i]][0]+'. Click to clear.':': empty'));
+  b.style.cssText='width:46px;height:46px;border-radius:50%;padding:0;background:var(--cell)';
+  if(guess[i]!=null)b.appendChild(peg(COLORS[guess[i]][1],COLORS[guess[i]][0],34));
+  (function(ii){b.addEventListener('click',function(){if(over)return;guess[ii]=null;renderSlots();});})(i);
+  slotsEl.appendChild(b);}
+ scoreEl.textContent=over?'Game over':'Guess '+turn+' of 10';
+ submitBtn.disabled=over||guess.some(function(g){return g==null;});
+}
+function feedback(g){
+ var black=0,sc=[],gc=g.slice();
+ for(var i=0;i<4;i++)if(g[i]===secret[i]){black++;}else sc.push(secret[i]);
+ var white=0,used={};
+ for(var j=0;j<4;j++){if(g[j]===secret[j])continue;if(sc.indexOf(g[j])>=0){var k=sc.indexOf(g[j]);sc.splice(k,1);white++;}}
+ return[black,white];
+}
+function addHist(g,fb){
+ var row=document.createElement('div');row.className='row';row.style.cssText='justify-content:flex-start;margin:4px 0';
+ row.setAttribute('aria-label','Guess '+turn+': '+g.map(function(x){return COLORS[x][0];}).join(', ')+'. Black pegs '+fb[0]+', white pegs '+fb[1]+'.');
+ g.forEach(function(x){row.appendChild(peg(COLORS[x][1],COLORS[x][0],26));});
+ var t=document.createElement('span');t.textContent='= '+fb[0]+' black, '+fb[1]+' white';
+ for(var i=0;i<fb[0];i++){var s=document.createElement('span');s.textContent='●';s.style.color='#111';t.appendChild(s);}
+ for(var j=0;j<fb[1];j++){var s2=document.createElement('span');s2.textContent='○';s2.style.color='var(--muted)';t.appendChild(s2);}
+ row.appendChild(t);histEl.insertBefore(row,histEl.firstChild);
+}
+function submit(){
+ if(over||guess.some(function(g){return g==null;}))return;
+ var fb=feedback(guess);addHist(guess.slice(),fb);
+ if(fb[0]===4){over=true;msg.textContent='Correct! You cracked the code in '+turn+' guess'+(turn>1?'es':'')+'. Press New game to play again.';}
+ else if(turn>=10){over=true;msg.textContent='Out of guesses. The code was '+secret.map(function(x){return COLORS[x][0];}).join(', ')+'. Press New game to try again.';}
+ else{turn++;msg.textContent='Black pegs: '+fb[0]+'. White pegs: '+fb[1]+'. Keep guessing.';}
+ guess=[null,null,null,null];renderSlots();
+ if(over)submitBtn.disabled=true;
+}
+function start(){
+ secret=[];for(var i=0;i<4;i++)secret.push(Math.floor(Math.random()*6));
+ guess=[null,null,null,null];turn=1;over=false;histEl.innerHTML='';
+ msg.textContent='Pick 4 colours, then press Submit guess.';renderSlots();
+}
+COLORS.forEach(function(col,idx){
+ var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Place '+col[0]+' colour');b.style.cssText='width:44px;height:44px;border-radius:50%;padding:0';
+ b.appendChild(peg(col[1],col[0],36));
+ b.addEventListener('click',function(){place(idx);});palEl.appendChild(b);
+});
+function place(idx){
+ if(over)return;var slot=guess.indexOf(null);
+ if(slot<0){msg.textContent='All 4 slots are full. Click a slot to clear it first.';return;}
+ guess[slot]=idx;renderSlots();
+}
+submitBtn.addEventListener('click',submit);
+document.getElementById('restartBtn').addEventListener('click',start);
+document.addEventListener('keydown',function(e){
+ var n=parseInt(e.key,10);if(n>=1&&n<=6)place(n-1);
+ if(e.key==='Enter'&&!submitBtn.disabled&&document.activeElement&&document.activeElement.tagName!=='BUTTON')submit();
+});
+start();
+
+})();
+</script>
+</body>
+</html>

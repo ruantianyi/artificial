@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower Defense Lite — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#d97706;--line:#d7dee8;--board:#14532d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(700px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#06130a;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.shop{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.shop button{min-width:118px;padding:11px 12px;line-height:1.25}
+.shop button.sel{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px;background:var(--accent);color:#06130a}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>🏰 Tower Defense Lite</h1>
+<p class="how">How to play: pick a tower below, then click a grass tile to build. Press <b>Start Wave</b> when ready. Stop every enemy before it reaches the castle. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Gold: 120 &nbsp; Lives: 20 &nbsp; Wave: 1</span><span><button id="pauseBtn" type="button">Pause</button> <button id="waveBtn" type="button">Start Wave</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="640" height="400" aria-label="Tower defense game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Build towers, then press Start Wave.</p>
+<div class="shop" aria-label="Tower shop">
+<button type="button" data-tower="arrow" class="sel">🏹 Arrow — 50g<br><small style="display:inline;color:inherit;margin:0">Fast shots</small></button>
+<button type="button" data-tower="cannon" >💣 Cannon — 100g<br><small style="display:inline;color:inherit;margin:0">Splash damage</small></button>
+<button type="button" data-tower="frost" >❄️ Frost — 80g<br><small style="display:inline;color:inherit;margin:0">Slows enemies</small></button>
+<button type="button" data-tower="sell" >💰 Sell mode<br><small style="display:inline;color:inherit;margin:0">Click a tower</small></button>
+</div>
+<small>Tip: arrows are cheap and reliable. Frost plus cannon near a bend is brutal. Click a built tower with Sell mode to refund most of its cost.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),waveBtn=document.getElementById('waveBtn');
+var COLS=16,ROWS=10,TILE=40,W=COLS*TILE,H=ROWS*TILE;
+var PATH=[[-1,2],[3,2],[3,7],[8,7],[8,2],[12,2],[12,8],[16,8]];
+var waypoints=[];
+for(var wi=0;wi<PATH.length;wi++)waypoints.push({x:PATH[wi][0]*TILE+TILE/2,y:PATH[wi][1]*TILE+TILE/2});
+var onPath={};
+for(var pi=0;pi<waypoints.length-1;pi++){
+  var a=waypoints[pi],b=waypoints[pi+1];
+  var steps=Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y))/TILE;
+  for(var si2=0;si2<=steps;si2++){
+    var gx=Math.round((a.x+(b.x-a.x)*(steps?si2/steps:0)-TILE/2)/TILE);
+    var gy=Math.round((a.y+(b.y-a.y)*(steps?si2/steps:0)-TILE/2)/TILE);
+    if(gx>=0&&gx<COLS&&gy>=0&&gy<ROWS)onPath[gx+','+gy]=true;
+  }
+}
+var TOWERS={
+  arrow:{cost:50,range:105,dmg:14,rate:0.45,color:'#fbbf24',icon:'🏹',projSpeed:340},
+  cannon:{cost:100,range:92,dmg:34,rate:1.0,color:'#f87171',icon:'💣',splash:52,projSpeed:260},
+  frost:{cost:80,range:98,dmg:6,rate:0.65,color:'#67e8f9',icon:'❄️',slow:0.45,slowDur:1.4,projSpeed:320}
+};
+var towers,enemies,projs,particles;
+var gold,lives,wave,score,selected,paused,over,won,started,waveActive,spawnLeft,spawnT,keys,lastT,rafId,best=0,hover={x:-1,y:-1};
+try{best=+localStorage.getItem('tower_defense_lite_best')||0;}catch(e){}
+function showScore(){
+  scoreEl.textContent='Gold: '+gold+'  Lives: '+Math.max(0,lives)+'  Wave: '+wave+'  Score: '+score+'  Best: '+best;
+}
+function enemyStats(w){
+  return{
+    hp:Math.round(34+ (w-1)*16 + Math.pow(w,1.35)*7),
+    speed:52+w*2.2,
+    reward:8+Math.floor(w/3),
+    leak:1
+  };
+}
+function reset(){
+  towers=[];enemies=[];projs=[];particles=[];
+  gold=130;lives=20;wave=1;score=0;
+  paused=false;over=false;won=false;started=true;waveActive=false;spawnLeft=0;spawnT=0;
+  selected='arrow';
+  document.querySelectorAll('[data-tower]').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-tower')===selected);});
+  waveBtn.textContent='Start Wave';waveBtn.disabled=false;
+  pauseBtn.textContent='Pause';showScore();
+  msg.textContent='Build towers on the grass, then press Start Wave.';
+  lastT=performance.now();
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+function startWave(){
+  if(waveActive||over||won)return;
+  waveActive=true;
+  spawnLeft=7+wave*3;
+  spawnT=0.2;
+  waveBtn.textContent='Wave '+wave+'…';waveBtn.disabled=true;
+  msg.textContent='Wave '+wave+' incoming! Hold the castle.';
+}
+function burst(x,y,color,n){
+  for(var i=0;i<n;i++)particles.push({x:x,y:y,vx:(Math.random()-0.5)*220,vy:(Math.random()-0.5)*220,life:0.35+Math.random()*0.3,t:0,color:color,s:1.5+Math.random()*2});
+}
+function towerAt(col,row){
+  for(var i=0;i<towers.length;i++)if(towers[i].col===col&&towers[i].row===row)return towers[i];
+  return null;
+}
+function tryBuild(col,row){
+  if(over||won)return;
+  if(col<0||col>=COLS||row<0||row>=ROWS)return;
+  var existing=towerAt(col,row);
+  if(selected==='sell'){
+    if(!existing){msg.textContent='No tower there to sell.';return;}
+    var refund=Math.floor(existing.def.cost*0.7);
+    gold+=refund;
+    towers.splice(towers.indexOf(existing),1);
+    burst(col*TILE+20,row*TILE+20,'#facc15',10);
+    msg.textContent='Sold '+existing.kind+' tower for '+refund+' gold.';
+    showScore();return;
+  }
+  if(onPath[col+','+row]){msg.textContent='Cannot build on the road! Pick a grass tile.';return;}
+  if(existing){msg.textContent='Tile occupied — try Sell mode to remove it.';return;}
+  var def=TOWERS[selected];
+  if(gold<def.cost){msg.textContent='Not enough gold. '+def.cost+'g needed — defeat enemies to earn more.';return;}
+  gold-=def.cost;
+  towers.push({col:col,row:row,x:col*TILE+20,y:row*TILE+20,kind:selected,def:def,cool:0,angle:-Math.PI/2,kills:0});
+  burst(col*TILE+20,row*TILE+20,def.color,10);
+  msg.textContent='Built '+selected+' tower for '+def.cost+'g.';
+  showScore();draw();
+}
+function spawnEnemy(){
+  var st=enemyStats(wave);
+  var tough=wave>=4&&Math.random()<0.14;
+  if(tough){st.hp*=2.4;st.speed*=0.72;st.reward+=14;}
+  enemies.push({
+    x:waypoints[0].x,y:waypoints[0].y,wp:1,hp:st.hp,maxHp:st.hp,
+    speed:st.speed,reward:st.reward,leak:tough?2:1,
+    slowT:0,slowFactor:1,tough:tough,dist:0,flash:0
+  });
+}
+function endWaveCheck(){
+  if(waveActive&&spawnLeft<=0&&enemies.length===0){
+    waveActive=false;
+    var bonus=20+wave*4;
+    gold+=bonus;score+=bonus*2;
+    if(score>best){best=score;try{localStorage.setItem('tower_defense_lite_best',best);}catch(e){}}
+    if(wave>=10){
+      won=true;over=true;started=false;
+      msg.textContent='Victory! You held all 10 waves. Final score '+score+'. Press Restart to play again.';
+    }else{
+      msg.textContent='Wave '+wave+' clear! +'+bonus+' gold bonus. Build up, then start wave '+(wave+1)+'.';
+      wave++;
+    }
+    waveBtn.textContent='Start Wave';waveBtn.disabled=false;
+    showScore();
+  }
+}
+function step(dt){
+  if(waveActive){
+    spawnT-=dt;
+    if(spawnT<=0&&spawnLeft>0){
+      spawnEnemy();spawnLeft--;
+      spawnT=Math.max(0.45,1.15-wave*0.05);
+    }
+  }
+  var i,t,e;
+  for(i=0;i<towers.length;i++){
+    t=towers[i];t.cool-=dt;
+    var bestE=null,bestD=-1;
+    for(var j=0;j<enemies.length;j++){
+      e=enemies[j];
+      var d=Math.hypot(e.x-t.x,e.y-t.y);
+      if(d<=t.def.range&&e.dist>bestD){bestD=e.dist;bestE=e;}
+    }
+    t.target=bestE;
+    if(bestE)t.angle=Math.atan2(bestE.y-t.y,bestE.x-t.x);
+    if(bestE&&t.cool<=0){
+      t.cool=t.def.rate;
+      projs.push({x:t.x,y:t.y-6,target:bestE,kind:t.kind,def:t.def,angle:t.angle});
+    }
+  }
+  for(i=projs.length-1;i>=0;i--){
+    var p=projs[i];
+    if(!p.target||p.target.dead){projs.splice(i,1);continue;}
+    var tx=p.target.x,ty=p.target.y;
+    var ang=Math.atan2(ty-p.y,tx-p.x);
+    p.x+=Math.cos(ang)*p.def.projSpeed*dt;
+    p.y+=Math.sin(ang)*p.def.projSpeed*dt;
+    p.angle=ang;
+    if(Math.hypot(tx-p.x,ty-p.y)<13){
+      if(p.kind==='cannon'){
+        burst(tx,ty,'#fb923c',10);
+        for(var k=enemies.length-1;k>=0;k--){
+          var ee=enemies[k];
+          if(Math.hypot(ee.x-tx,ee.y-ty)<=p.def.splash+10){
+            damage(ee,p.def.dmg,tx,ty);
+          }
+        }
+      }else{
+        if(p.kind==='frost'){p.target.slowT=p.def.slowDur;p.target.slowFactor=p.def.slow;}
+        damage(p.target,p.def.dmg,tx,ty);
+      }
+      projs.splice(i,1);
+    }
+  }
+  for(i=enemies.length-1;i>=0;i--){
+    e=enemies[i];
+    if(e.dead)continue;
+    if(e.flash>0)e.flash-=dt;
+    if(e.slowT>0){e.slowT-=dt;if(e.slowT<=0)e.slowFactor=1;}
+    var target=waypoints[e.wp];
+    if(!target)continue;
+    var dx=target.x-e.x,dy=target.y-e.y;
+    var dist=Math.hypot(dx,dy);
+    var sp=e.speed*e.slowFactor;
+    if(dist<sp*dt+2){
+      e.x=target.x;e.y=target.y;e.wp++;
+      if(e.wp>=waypoints.length){
+        e.dead=true;
+        lives-=e.leak;
+        burst(W-8,e.y,'#f87171',14);
+        msg.textContent='An enemy reached the castle! '+Math.max(0,lives)+' lives left.';
+        if(lives<=0){
+          over=true;started=false;
+          msg.textContent='The castle has fallen on wave '+wave+'! Final score '+score+'. Press Restart to play again.';
+        }
+        showScore();
+      }
+    }else{
+      e.x+=dx/dist*sp*dt;e.y+=dy/dist*sp*dt;e.dist+=sp*dt;
+    }
+  }
+  enemies=enemies.filter(function(x){return !x.dead;});
+  for(i=particles.length-1;i>=0;i--){
+    var pt=particles[i];pt.t+=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;
+    if(pt.t>=pt.life)particles.splice(i,1);
+  }
+  endWaveCheck();
+}
+function damage(e,dmg,x,y){
+  if(e.dead)return;
+  e.hp-=dmg;e.flash=0.08;
+  if(e.hp<=0){
+    e.dead=true;
+    gold+=e.reward;score+=e.reward*2;
+    if(score>best){best=score;try{localStorage.setItem('tower_defense_lite_best',best);}catch(e2){}}
+    burst(e.x,e.y,e.tough?'#f87171':'#fde68a',10);
+    showScore();
+  }
+}
+function draw(){
+  ctx.fillStyle='#166534';ctx.fillRect(0,0,W,H);
+  var gx,gy;
+  for(gy=0;gy<ROWS;gy++){
+    for(gx=0;gx<COLS;gx++){
+      if((gx+gy)%2===0){ctx.fillStyle='#15803d';ctx.fillRect(gx*TILE,gy*TILE,TILE,TILE);}
+      else{ctx.fillStyle='#16a34a';ctx.fillRect(gx*TILE,gy*TILE,TILE,TILE);}
+    }
+  }
+  ctx.fillStyle='#a16207';
+  ctx.beginPath();
+  ctx.moveTo(waypoints[0].x,waypoints[0].y-18);
+  for(var i=1;i<waypoints.length;i++){
+    var a=waypoints[i-1],b=waypoints[i];
+    var nx=b.x-a.x,ny=b.y-a.y;
+    var len=Math.hypot(nx,ny)||1;
+    var px=-ny/len*18,py=nx/len*18;
+    ctx.lineTo(a.x+px,a.y+py);ctx.lineTo(b.x+px,b.y+py);
+    ctx.lineTo(b.x-px,b.y-py);ctx.lineTo(a.x-px,a.y-py);
+  }
+  ctx.lineTo(waypoints[waypoints.length-1].x,waypoints[waypoints.length-1].y+18);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle='#713f12';
+  ctx.font='bold 15px system-ui';ctx.textAlign='center';
+  ctx.fillText('➤',waypoints[1].x,waypoints[1].y+5);
+  ctx.fillText('START',26,waypoints[0].y-24);
+  ctx.font='24px serif';ctx.fillText('🏰',W-16,waypoints[waypoints.length-1].y+8);
+  ctx.fillStyle='#fde68a';ctx.font='bold 11px system-ui';ctx.textAlign='center';
+  ctx.fillText('CASTLE',W-16,waypoints[waypoints.length-1].y-18);
+  if(hover.x>=0&&!over){
+    ctx.strokeStyle=selected==='sell'?'#facc15':'#fff';ctx.lineWidth=2;
+    ctx.strokeRect(hover.x*TILE+2,hover.y*TILE+2,TILE-4,TILE-4);
+    if(selected!=='sell'&&!onPath[hover.x+','+hover.y]&&!towerAt(hover.x,hover.y)){
+      ctx.beginPath();ctx.arc(hover.x*TILE+20,hover.y*TILE+20,TOWERS[selected].range,0,7);
+      ctx.strokeStyle='rgba(255,255,255,0.45)';ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+  var ti;
+  for(ti=0;ti<towers.length;ti++){
+    var t=towers[ti];
+    ctx.beginPath();ctx.arc(t.x,t.y,15,0,7);
+    ctx.fillStyle='#78350f';ctx.fill();ctx.strokeStyle=t.def.color;ctx.lineWidth=3;ctx.stroke();
+    ctx.save();ctx.translate(t.x,t.y-4);ctx.rotate(t.angle);
+    ctx.fillStyle='#e2e8f0';ctx.fillRect(8,-3,14,6);
+    ctx.restore();
+    ctx.font='17px serif';ctx.textAlign='center';ctx.fillText(t.def.icon,t.x,t.y+6);
+  }
+  for(ti=0;ti<projs.length;ti++){
+    var p2=projs[ti];
+    ctx.beginPath();ctx.arc(p2.x,p2.y,p2.kind==='cannon'?6:4,0,7);
+    ctx.fillStyle=p2.def.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();
+  }
+  for(ti=0;ti<enemies.length;ti++){
+    var e=enemies[ti];
+    ctx.beginPath();ctx.arc(e.x,e.y,e.tough?15:11,0,7);
+    ctx.fillStyle=e.flash>0?'#fff':e.tough?'#dc2626':'#b45309';ctx.fill();
+    ctx.strokeStyle=e.slowT>0?'#67e8f9':'#451a03';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.textAlign='center';
+    ctx.fillText(e.tough?'♥':'•',e.x,e.y+4);
+    var pct=Math.max(0,e.hp/e.maxHp);
+    ctx.fillStyle='#111827';ctx.fillRect(e.x-13,e.y-20,26,5);
+    ctx.fillStyle=pct>0.4?'#4ade80':'#f87171';ctx.fillRect(e.x-12,e.y-19,24*pct,3);
+  }
+  for(ti=0;ti<particles.length;ti++){
+    var pt=particles[ti];
+    ctx.globalAlpha=Math.max(0,1-pt.t/pt.life);
+    ctx.fillStyle=pt.color;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.s,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle='rgba(20,33,61,0.8)';ctx.fillRect(8,8,290,28);
+  ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  var selLabel=selected==='sell'?'Sell mode':'Placing: '+selected+' ('+TOWERS[selected].cost+'g)';
+  ctx.fillText('Wave '+wave+'  '+selLabel+'  Gold '+gold,14,22);
+  ctx.textBaseline='alphabetic';
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(over){
+    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 34px system-ui';ctx.textAlign='center';
+    ctx.fillText(won?'Victory!':'Defeat',W/2,H/2-30);
+    ctx.font='19px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+6);
+  }
+}
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000||0.016);
+  lastT=now;
+  if(!paused&&!over)step(dt);
+  draw();
+  if(started)rafId=requestAnimationFrame(loop);
+}
+function togglePause(){
+  if(over||!started)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — defend the castle!';
+  lastT=performance.now();
+  if(!paused){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);}
+  draw();
+}
+document.querySelectorAll('[data-tower]').forEach(function(b){
+  b.addEventListener('click',function(){
+    selected=b.getAttribute('data-tower');
+    document.querySelectorAll('[data-tower]').forEach(function(x){x.classList.toggle('sel',x===b);});
+    msg.textContent=selected==='sell'?'Sell mode: click a tower to refund 70%.':'Placing '+selected+' towers. Click a grass tile.';
+    draw();
+  });
+});
+function canvasPos(ev){
+  var r=cv.getBoundingClientRect();
+  var cx=(ev.touches?ev.touches[0].clientX:ev.clientX);
+  var cy=(ev.touches?ev.touches[0].clientY:ev.clientY);
+  return{x:Math.floor((cx-r.left)/r.width*COLS),y:Math.floor((cy-r.top)/r.height*ROWS)};
+}
+cv.addEventListener('click',function(e){
+  if(paused){togglePause();return;}
+  var p=canvasPos(e);
+  tryBuild(p.x,p.y);
+});
+cv.addEventListener('mousemove',function(e){
+  var p=canvasPos(e);hover=p;draw();
+});
+cv.addEventListener('touchstart',function(e){
+  e.preventDefault();
+  if(paused){togglePause();return;}
+  var p=canvasPos(e);tryBuild(p.x,p.y);
+},{passive:false});
+pauseBtn.addEventListener('click',function(){if(!started)reset();else togglePause();});
+restartBtn.addEventListener('click',reset);
+waveBtn.addEventListener('click',startWave);
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){if(started)togglePause();e.preventDefault();}
+  if(k===' '){e.preventDefault();if(!started||over)reset();else if(!waveActive)startWave();}
+  if(k==='1')document.querySelector('[data-tower="arrow"]').click();
+  if(k==='2')document.querySelector('[data-tower="cannon"]').click();
+  if(k==='3')document.querySelector('[data-tower="frost"]').click();
+});
+towers=[];enemies=[];projs=[];particles=[];gold=130;lives=20;wave=1;score=0;selected='arrow';
+paused=false;over=false;won=false;started=true;waveActive=false;spawnLeft=0;spawnT=0;
+showScore();draw();
+lastT=performance.now();rafId=requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

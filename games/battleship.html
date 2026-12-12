@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battleship — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Battleship</h1>
+<p class="how">How to play: your fleet is placed for you (use New fleet before your first shot to re-place it). Click a square on the enemy board to fire. Red means hit, blue dot means miss. Sink all five enemy ships before the computer sinks yours.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Shots: 0 &nbsp; Hits: 0</span><span>
+<button id="fleetBtn" type="button" aria-label="Re-place your fleet randomly before the first shot">New fleet</button>
+<button id="restartBtn" class="primary" type="button" aria-label="Restart the game">Restart</button></span></div>
+<p style="text-align:center;margin:4px 0"><b>Enemy waters</b> — click a square to fire</p>
+<div class="grid" id="enemy" role="grid" aria-label="Enemy board. Click a square to fire there." style="grid-template-columns:repeat(10,34px)"></div>
+<p style="text-align:center;margin:8px 0 4px"><b>Your fleet</b></p>
+<div class="grid" id="mine" aria-label="Your board showing your ships and enemy shots" style="grid-template-columns:repeat(10,34px)"></div>
+<p class="msg" id="msg" aria-live="polite">Your fleet is placed. Click an enemy square to fire.</p>
+<small>Ships: Carrier 5, Battleship 4, Cruiser 3, Submarine 3, Destroyer 2. The computer hunts your ships after each of your shots.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var SHIPS=[['Carrier',5],['Battleship',4],['Cruiser',3],['Submarine',3],['Destroyer',2]];
+var enemyEl=document.getElementById('enemy'),mineEl=document.getElementById('mine'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score');
+var fleetBtn=document.getElementById('fleetBtn');
+var pBoard,eBoard,pShots,eShots,pFleet,eFleet,shots,hits,over,started,busy;
+function blank(){var b=[];for(var r=0;r<10;r++){b.push(new Array(10).fill(0));}return b;}
+function placeFleet(){
+ var b=blank(),ships=[];
+ SHIPS.forEach(function(sh){
+  var placed=false,tries=0;
+  while(!placed&&tries<500){tries++;var horiz=Math.random()<0.5,len=sh[1];
+   var r=Math.floor(Math.random()*10),c=Math.floor(Math.random()*10),ok=true,cells=[];
+   for(var i=0;i<len;i++){var rr=horiz?r:r+i,cc=horiz?c+i:c;
+    if(rr>9||cc>9||b[rr][cc]){ok=false;break;}cells.push([rr,cc]);}
+   if(ok){cells.forEach(function(cell){b[cell[0]][cell[1]]=ships.length+1;});ships.push({name:sh[0],cells:cells,hits:0});placed=true;}}
+ });
+ return{board:b,ships:ships};
+}
+function sq(r,c){return 'ABCDEFGHIJ'[c]+(r+1);}
+function cellBtn(r,c,side){
+ var btn=document.createElement('button');btn.type='button';btn.className='gcell';btn.style.height='34px';btn.style.fontSize='0.85rem';
+ var shot=side==='e'?eShots[r][c]:pShots[r][c];
+ var shipId=side==='e'?eBoard[r][c]:pBoard[r][c];
+ var ship=shipId?(side==='e'?eFleet.ships[shipId-1]:pFleet.ships[shipId-1]):null;
+ var sunk=ship&&ship.hits>=ship.cells.length;
+ var label=sq(r,c)+': ';
+ if(shot===1)label+='hit'+(ship&&side==='m'?(' on your '+ship.name):'');
+ else if(shot===2)label+='miss';else label+=shipId&&side==='m'?'your '+(ship?ship.name:'ship'):'empty';
+ btn.setAttribute('aria-label',label);
+ if(shot===1){btn.textContent='\u25CF';btn.style.background=sunk?'var(--warn)':'var(--bad)';btn.style.color='#fff';}
+ else if(shot===2){btn.textContent='\u00B7';btn.style.background='#93a7c4';btn.style.color='#fff';}
+ else if(side==='m'&&shipId){btn.style.background='var(--accent2)';btn.style.color='#fff';btn.textContent='\u25A0';}
+ if(side==='e'){(function(rr,cc){btn.addEventListener('click',function(){fire(rr,cc);});})(r,c);}
+ return btn;
+}
+function render(){
+ function fill(el,side){el.innerHTML='';for(var r=0;r<10;r++)for(var c=0;c<10;c++)el.appendChild(cellBtn(r,c,side));}
+ fill(enemyEl,'e');fill(mineEl,'m');
+ var pa=pFleet.ships.filter(function(s){return s.hits<s.cells.length;}).length;
+ var ea=eFleet.ships.filter(function(s){return s.hits<s.cells.length;}).length;
+ scoreEl.textContent='Shots: '+shots+'  Hits: '+hits+'  Enemy ships left: '+ea+'  Your ships left: '+pa;
+ fleetBtn.disabled=started||over;
+}
+function wonGame(){return eFleet.ships.every(function(s){return s.hits>=s.cells.length;});}
+function lostGame(){return pFleet.ships.every(function(s){return s.hits>=s.cells.length;});}
+function aiPick(){
+ var candidates=[],unsunkHits=[];
+ for(var r=0;r<10;r++)for(var c=0;c<10;c++){if(pShots[r][c]===0)candidates.push([r,c]);
+  if(pShots[r][c]===1){var id=pBoard[r][c];if(id&&pFleet.ships[id-1].hits<pFleet.ships[id-1].cells.length)unsunkHits.push([r,c]);}}
+ if(unsunkHits.length){
+  var neigh=[];
+  unsunkHits.forEach(function(h){[[-1,0],[1,0],[0,-1],[0,1]].forEach(function(d){
+   var rr=h[0]+d[0],cc=h[1]+d[1];
+   if(rr>=0&&rr<10&&cc>=0&&cc<10&&pShots[rr][cc]===0)neigh.push([rr,cc]);});});
+  if(neigh.length)return neigh[Math.floor(Math.random()*neigh.length)];
+ }
+ // hunt mode: prefer checkerboard parity for efficiency
+ var parity=candidates.filter(function(cell){return (cell[0]+cell[1])%2===0;});
+ var pool=parity.length?parity:candidates;
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+function aiFire(){
+ if(over)return;
+ var pick=aiPick();if(!pick)return;
+ var r=pick[0],c=pick[1],id=pBoard[r][c];
+ if(id){pShots[r][c]=1;var sh=pFleet.ships[id-1];sh.hits++;
+  if(sh.hits>=sh.cells.length)msg.textContent='The computer sank your '+sh.name+' at '+sq(r,c)+'!';
+  else msg.textContent='Computer hit your '+sh.name+' at '+sq(r,c)+'. Your turn.';
+ }else{pShots[r][c]=2;msg.textContent='Computer missed at '+sq(r,c)+'. Your turn.';}
+ busy=false;
+ if(lostGame()){over=true;msg.textContent='Your fleet is sunk — the computer wins. Press Restart to play again.';}
+ render();
+}
+function fire(r,c){
+ if(over||busy)return;
+ if(eShots[r][c]){msg.textContent='You already fired at '+sq(r,c)+'. Pick a new square.';return;}
+ started=true;busy=true;shots++;
+ var id=eBoard[r][c];
+ if(id){eShots[r][c]=1;hits++;var sh=eFleet.ships[id-1];sh.hits++;
+  if(sh.hits>=sh.cells.length)msg.textContent='Hit — you sank the enemy '+sh.name+'!';
+  else msg.textContent='Hit at '+sq(r,c)+'! The computer fires back…';
+ }else{eShots[r][c]=2;msg.textContent='Miss at '+sq(r,c)+'. The computer fires back…';}
+ render();
+ if(wonGame()){over=true;busy=false;msg.textContent='All enemy ships sunk — you win in '+shots+' shots! Press Restart to play again.';render();return;}
+ setTimeout(aiFire,600);
+}
+function start(){
+ pFleet=placeFleet();eFleet=placeFleet();
+ pBoard=pFleet.board;eBoard=eFleet.board;
+ pShots=blank();eShots=blank();
+ shots=0;hits=0;over=false;started=false;busy=false;
+ msg.textContent='Your fleet is placed. Click an enemy square to fire.';render();
+}
+fleetBtn.addEventListener('click',function(){
+ if(started||over)return;pFleet=placeFleet();pBoard=pFleet.board;
+ msg.textContent='New fleet placed. Click an enemy square to fire.';render();
+});
+document.getElementById('restartBtn').addEventListener('click',start);
+start();
+
+})();
+</script>
+</body>
+</html>

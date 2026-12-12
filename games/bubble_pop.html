@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Pop — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#0891b2;--line:#d7dee8;--board:#082f49}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#22d3ee}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(620px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>🫧 Bubble Pop</h1>
+<p class="how">How to play: <b>click or tap</b> bubbles to pop them before they escape at the top. Chain quick pops for combo points. Golden bubbles are worth 50. You have 60 seconds. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Time: 60s &nbsp; Combo: ×1</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="600" height="470" aria-label="Bubble pop game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Restart to start popping.</p>
+<div class="pad" aria-label="Touch controls">
+<button type="button" id="bigBtn" aria-label="Pop biggest bubble">Pop Biggest Bubble</button>
+</div>
+<small>Tip: letting a bubble escape resets your combo. Pop bubbles of the same colour back-to-back within 1.2 seconds to build the multiplier up to ×5.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),bigBtn=document.getElementById('bigBtn');
+var W=600,H=470;
+var COLORS=[
+  {fill:'rgba(56,189,248,0.55)',line:'#38bdf8',name:'blue'},
+  {fill:'rgba(244,114,182,0.55)',line:'#f472b6',name:'pink'},
+  {fill:'rgba(74,222,128,0.55)',line:'#4ade80',name:'green'},
+  {fill:'rgba(250,204,21,0.55)',line:'#facc15',name:'yellow'}
+];
+var GOLD={fill:'rgba(251,191,36,0.75)',line:'#f59e0b',name:'gold'};
+var bubbles,particles;
+var score,timeLeft,combo,comboT,lastColor,paused,over,started,lastT,rafId,spawnT,best=0,popCount;
+try{best=+localStorage.getItem('bubble_pop_best')||0;}catch(e){}
+function showScore(){
+  scoreEl.textContent='Score: '+score+'  Best: '+best+'  Time: '+Math.max(0,Math.ceil(timeLeft))+'s  Combo: ×'+combo+(comboT>0?' ('+comboT.toFixed(1)+'s)':'')+'  Popped: '+popCount;
+}
+function reset(){
+  bubbles=[];particles=[];
+  score=0;timeLeft=60;combo=1;comboT=0;lastColor=-1;popCount=0;
+  paused=false;over=false;started=true;spawnT=0.3;
+  pauseBtn.textContent='Pause';showScore();
+  msg.textContent='Pop! Click or tap the bubbles.';
+  lastT=performance.now();
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+function spawnBubble(){
+  var gold=Math.random()<0.12;
+  var ci=gold?-1:Math.floor(Math.random()*COLORS.length);
+  var col=gold?GOLD:COLORS[ci];
+  var r=gold?rand(20,26):rand(20,46);
+  bubbles.push({
+    x:rand(r+8,W-r-8),y:H+r+6,r:r,
+    vy:rand(55,105)+Math.max(0,(60-timeLeft))*0.5,
+    vx:rand(-22,22),wob:rand(0,6.28),wobSpeed:rand(1.4,2.6),
+    ci:ci,col:col,gold:gold,born:performance.now()
+  });
+}
+function rand(a,b){return a+Math.random()*(b-a);}
+function burst(x,y,col,n){
+  for(var i=0;i<n;i++)particles.push({x:x,y:y,vx:rand(-170,170),vy:rand(-170,170),life:rand(0.25,0.6),t:0,color:col,s:rand(1.5,4)});
+}
+function popBubble(b){
+  var now=performance.now();
+  if(b.ci>=0&&b.ci===lastColor&&comboT>0){
+    combo=Math.min(5,combo+1);
+  }else if(b.gold){
+    combo=Math.min(5,Math.max(combo,2));
+  }else{
+    combo=1;
+  }
+  lastColor=b.ci;
+  comboT=1.2;
+  var base=b.gold?50:10+Math.round((46-b.r));
+  var pts=base*combo;
+  score+=pts;popCount++;
+  if(score>best){best=score;try{localStorage.setItem('bubble_pop_best',best);}catch(e){}}
+  burst(b.x,b.y,b.col.line,b.gold?18:12);
+  if(b.gold)msg.textContent='Golden pop! +'+pts+' (combo ×'+combo+')';
+  else if(combo>1)msg.textContent='Combo ×'+combo+'! +'+pts+' points.';
+  else msg.textContent='Pop! +'+pts+' points.';
+  showScore();
+}
+function step(dt){
+  timeLeft-=dt;
+  if(timeLeft<=0){
+    timeLeft=0;over=true;started=false;
+    msg.textContent='Time up! Final score '+score+' with '+popCount+' pops. Press Restart to play again.';
+    showScore();return;
+  }
+  spawnT-=dt;
+  if(spawnT<=0&&bubbles.length<26){
+    spawnBubble();
+    spawnT=rand(0.35,0.85);
+  }
+  if(comboT>0){
+    comboT-=dt;
+    if(comboT<=0){combo=1;lastColor=-1;}
+  }
+  var i,b;
+  for(i=bubbles.length-1;i>=0;i--){
+    b=bubbles[i];
+    b.wob+=b.wobSpeed*dt;
+    b.y-=b.vy*dt;
+    b.x+=b.vx*dt+Math.sin(b.wob)*14*dt;
+    if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);}
+    if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);}
+    if(b.y+b.r<-12){
+      bubbles.splice(i,1);
+      if(combo>1)msg.textContent='A bubble escaped — combo reset!';
+      combo=1;comboT=0;lastColor=-1;
+    }
+  }
+  for(i=particles.length-1;i>=0;i--){
+    var p=particles[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=60*dt;
+    if(p.t>=p.life)particles.splice(i,1);
+  }
+  showScore();
+}
+function draw(){
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#0c4a6e');grad.addColorStop(1,'#082f49');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(125,211,252,0.12)';ctx.lineWidth=1;
+  for(var gx=0;gx<W;gx+=60){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
+  var i,b;
+  for(i=0;i<bubbles.length;i++){
+    b=bubbles[i];
+    ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);
+    ctx.fillStyle=b.col.fill;ctx.fill();
+    ctx.strokeStyle=b.col.line;ctx.lineWidth=2.5;ctx.stroke();
+    ctx.beginPath();ctx.arc(b.x-b.r*0.32,b.y-b.r*0.34,b.r*0.22,0,7);
+    ctx.fillStyle='rgba(255,255,255,0.75)';ctx.fill();
+    if(b.gold){
+      ctx.fillStyle='#92400e';ctx.font='bold '+Math.round(b.r*0.9)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('★',b.x,b.y+2);
+      ctx.textBaseline='alphabetic';
+    }
+  }
+  for(i=0;i<particles.length;i++){
+    var p=particles[i];
+    ctx.globalAlpha=Math.max(0,1-p.t/p.life);
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle='rgba(8,47,73,0.85)';ctx.fillRect(0,0,W,34);
+  ctx.fillStyle='#e0f2fe';ctx.font='bold 15px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('Score '+score+'   Time '+Math.max(0,Math.ceil(timeLeft))+'s   Combo ×'+combo,12,17);
+  var frac=Math.max(0,timeLeft/60);
+  ctx.fillStyle='#334155';ctx.fillRect(W-170,10,158,12);
+  ctx.fillStyle=frac<0.2?'#f87171':'#38bdf8';
+  ctx.fillRect(W-169,11,156*frac,10);
+  ctx.textBaseline='alphabetic';
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 34px system-ui';ctx.textAlign='center';
+    ctx.fillText('Time Up!',W/2,H/2-30);
+    ctx.font='19px system-ui';
+    ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+8);
+  }
+}
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000||0.016);
+  lastT=now;
+  if(!paused&&started&&!over)step(dt);
+  draw();
+  if(started&&!over)rafId=requestAnimationFrame(loop);
+}
+function togglePause(){
+  if(over||!started)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — pop away!';
+  lastT=performance.now();
+  if(!paused){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);}
+  draw();
+}
+function tryPopAt(clientX,clientY){
+  if(!started||over)return;
+  var r=cv.getBoundingClientRect();
+  var x=(clientX-r.left)/r.width*W;
+  var y=(clientY-r.top)/r.height*H;
+  for(var i=bubbles.length-1;i>=0;i--){
+    var b=bubbles[i];
+    if(Math.hypot(x-b.x,y-b.y)<=b.r+6){
+      bubbles.splice(i,1);
+      popBubble(b);
+      draw();
+      return;
+    }
+  }
+  combo=1;comboT=0;lastColor=-1;
+  msg.textContent='Missed! Combo reset.';
+  showScore();
+}
+cv.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  if(paused){togglePause();return;}
+  if(!started||over){reset();return;}
+  tryPopAt(e.clientX,e.clientY);
+});
+pauseBtn.addEventListener('click',function(){if(!started)reset();else togglePause();});
+restartBtn.addEventListener('click',reset);
+bigBtn.addEventListener('click',function(){
+  if(!started||over){reset();return;}
+  if(paused){togglePause();return;}
+  if(!bubbles.length){msg.textContent='No bubbles yet — wait a moment.';return;}
+  var bestB=bubbles[0];
+  for(var i=1;i<bubbles.length;i++)if(bubbles[i].r>bestB.r)bestB=bubbles[i];
+  bubbles.splice(bubbles.indexOf(bestB),1);
+  popBubble(bestB);
+  draw();
+});
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){if(started)togglePause();e.preventDefault();return;}
+  if(k===' '){e.preventDefault();if(paused)togglePause();else if(!started||over)reset();}
+});
+bubbles=[];particles=[];
+score=0;timeLeft=60;combo=1;comboT=0;lastColor=-1;popCount=0;
+paused=false;over=false;started=false;spawnT=0.5;
+bubbles.push({x:150,y:330,r:34,vy:60,vx:8,wob:0,wobSpeed:2,ci:0,col:COLORS[0],gold:false,born:0});
+bubbles.push({x:320,y:260,r:40,vy:52,vx:-6,wob:1,wobSpeed:1.8,ci:1,col:COLORS[1],gold:false,born:0});
+bubbles.push({x:460,y:360,r:28,vy:70,vx:10,wob:2,wobSpeed:2.2,ci:-1,col:GOLD,gold:true,born:0});
+showScore();draw();
+})();
+</script>
+</body>
+</html>

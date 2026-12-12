@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacker — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#d97706;--line:#d7dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#451a03;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:#1c1917;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🧱 Stacker</h1>
+<p class="how">How to play: a block slides back and forth. Press <b>Space</b>, click/tap the board, or tap <b>Drop block</b> to stack it. Any part hanging off the block below is trimmed away! Build the tallest tower. Press <b>P</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="420" height="460" aria-label="Stacker board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Space or tap Restart to play.</p>
+<div style="text-align:center;margin-top:6px"><button id="dropBtn" class="primary" type="button" aria-label="Drop block">⬇ Drop block (Space)</button></div>
+<small>Tip: perfect drops (no overhang) give +5 bonus and the block speeds up as you climb.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),dropBtn=document.getElementById('dropBtn');
+var W=420,H=460,BH=26,BASEW=180;
+var RAF=null,last=0,paused=false,over=false,started=false;
+var stack,cur,curX,dir,speed,score,best=0,camY,falling=null;
+try{best=+localStorage.getItem('stacker_best')||0;}catch(e){}
+var COLORS=['#38bdf8','#818cf8','#a78bfa','#f472b6','#fb7185','#fb923c','#facc15','#4ade80','#2dd4bf'];
+function colorFor(i){return COLORS[i%COLORS.length];}
+function showScore(){scoreEl.textContent='Score: '+score+'  Height: '+Math.max(0,stack.length-1)+'  Best: '+best;}
+function draw(){
+ ctx.fillStyle='#1c1917';ctx.fillRect(0,0,W,H);
+ // masonry backdrop lines
+ ctx.strokeStyle='rgba(255,255,255,0.04)';
+ for(var gy=0;gy<H;gy+=BH){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+ var baseY=H-60+camY;
+ // base platform
+ ctx.fillStyle='#57534e';ctx.fillRect(20,H-58+camY,W-40,10);
+ // stack (index 0 = base block sitting on platform)
+ for(var i=0;i<stack.length;i++){var b=stack[i];
+  var y=H-58-BH*(i+1)+camY;
+  ctx.fillStyle=colorFor(i);
+  ctx.beginPath();ctx.roundRect(b.x,y,b.w,BH-3,4);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.25)';ctx.fillRect(b.x,y,b.w,5);
+ }
+ // falling trimmed piece
+ if(falling){
+  ctx.fillStyle=colorFor(stack.length);
+  ctx.globalAlpha=0.85;
+  ctx.beginPath();ctx.roundRect(falling.x,falling.y,falling.w,BH-3,4);ctx.fill();
+  ctx.globalAlpha=1;
+ }
+ // current sliding block
+ if(cur&&!over){
+  var cy=H-58-BH*(stack.length)+camY;
+  ctx.fillStyle=colorFor(stack.length);
+  ctx.beginPath();ctx.roundRect(curX,cy-34,cur.w,BH-3,4);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.fillRect(curX,cy-34,cur.w,5);
+  // guide lines
+  ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.setLineDash([4,5]);
+  ctx.beginPath();ctx.moveTo(curX,cy-34);ctx.lineTo(curX,H);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(curX+cur.w,cy-34);ctx.lineTo(curX+cur.w,H);ctx.stroke();
+  ctx.setLineDash([]);
+ }
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Tower toppled!',W/2,H/2-10);ctx.font='18px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+24);}
+}
+function step(dt){
+ if(cur){
+  curX+=dir*speed*dt;
+  var maxX=W-16-cur.w;
+  if(curX<16){curX=16;dir=1;}
+  if(curX>maxX){curX=maxX;dir=-1;}
+ }
+ if(falling){
+  if(typeof falling.vy!=='number')falling.vy=120;
+  falling.vy+=900*dt;
+  falling.y+=falling.vy*dt;
+  if(falling.y>H+40)falling=null;
+ }
+ // camera eases so tower top stays visible
+ var targetCam=0;
+ if(stack.length>9)targetCam=(stack.length-9)*BH;
+ camY+=(targetCam-camY)*Math.min(1,dt*5);
+}
+function loop(t){
+ if(!started)return;
+ var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+ if(!paused&&!over)step(dt);
+ draw();
+ if(!over)RAF=requestAnimationFrame(loop);else RAF=null;
+}
+function gameOver(){
+ over=true;cur=null;
+ if(score>best){best=score;try{localStorage.setItem('stacker_best',best);}catch(e){}}
+ msg.textContent='Game over! Final score '+score+'. Tap Restart to play again.';
+ showScore();draw();
+}
+function drop(){
+ if(over||!started||paused||!cur)return;
+ var top=stack[stack.length-1];
+ var left=Math.max(curX,top.x),right=Math.min(curX+cur.w,top.x+top.w);
+ var overlap=right-left;
+ var perfect=Math.abs(curX-top.x)<=3;
+ // trimmed falling piece(s)
+ var yForFall=H-58-BH*(stack.length)+camY;
+ if(overlap<=0){ // total miss
+  falling={x:curX,y:yForFall-34,w:cur.w,vy:120};
+  cur=null;gameOver();return;
+ }
+ if(curX<left){falling={x:curX,y:yForFall-34,w:left-curX,vy:120};}
+ else if(curX+cur.w>right){falling={x:right,y:yForFall-34,w:curX+cur.w-right,vy:120};}
+ stack.push({x:left,w:overlap});
+ score+=10;
+ if(perfect){score+=5;msg.textContent='Perfect! +15 🔥';}
+ else msg.textContent='Stacked! +10';
+ speed=Math.min(360,150+stack.length*9);
+ cur={w:overlap};
+ curX=16;dir=1;
+ if(Math.random()<0.5)dir=-1;
+ showScore();draw();
+ // auto-advance: keep sliding from left edge (or right if heading left handled by bounce)
+ if(dir<0)curX=W-16-cur.w;
+}
+function start(){
+ stack=[{x:(W-BASEW)/2,w:BASEW}];
+ cur={w:BASEW};curX=16;dir=1;speed=150;score=0;camY=0;falling=null;
+ paused=false;over=false;started=true;
+ pauseBtn.textContent='Pause';msg.textContent='Drop the block on the platform!';
+ showScore();
+ if(RAF)cancelAnimationFrame(RAF);
+ last=performance.now();RAF=requestAnimationFrame(loop);draw();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ if(!paused)last=performance.now();
+ draw();
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ if(k===' '||k==='Enter'){e.preventDefault();
+  if(!started||over)start();else{if(paused)togglePause(false);drop();}}
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+dropBtn.addEventListener('click',function(){if(!started||over)start();else{if(paused)togglePause(false);drop();}});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();
+ if(!started||over)start();else{if(paused)togglePause(false);drop();}});
+stack=[{x:(W-BASEW)/2,w:BASEW}];cur={w:BASEW};curX=16;dir=1;speed=150;score=0;camY=0;falling=null;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

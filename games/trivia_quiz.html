@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia Gauntlet — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(600px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default;opacity:.85}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700;font-variant-numeric:tabular-nums}
+#timerWrap{height:10px;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px;background:var(--bg)}
+#timerBar{height:100%;width:100%;background:var(--accent);transition:width .25s linear}
+#timerWrap.low #timerBar{background:var(--bad)}
+#question{font-size:1.25rem;font-weight:700;line-height:1.4;margin:0 0 4px}
+#category{color:var(--muted);font-weight:700;font-size:.9rem;margin:0 0 12px}
+#answers{display:grid;gap:10px}
+.answer{text-align:left;border-radius:12px;padding:12px 16px;font-weight:650}
+.answer .letter{display:inline-block;min-width:1.6em;font-weight:800;color:var(--accent)}
+.answer.correct{background:#dcfce7;border-color:var(--good)}
+.answer.wrongpick{background:#fee2e2;border-color:var(--bad)}
+.answer.correct .letter{color:var(--good)}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 8px}
+#finalBox{text-align:center}
+#finalBox .big{font-size:2rem;font-weight:800;margin:6px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+.streak{color:var(--accent);font-weight:800}
+</style>
+</head>
+<body>
+<main>
+<h1>🏆 Trivia Gauntlet</h1>
+<p class="how">How to play: answer <b>10 questions</b> from mixed categories. You have <b>20 seconds</b> per question — answer fast for bonus points. Press <b>1–4</b> or tap an answer. Consecutive correct answers build a streak bonus.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Question 1/10 · Score: 0</span>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart quiz">Restart</button>
+</div>
+<div id="timerWrap" aria-hidden="true"><div id="timerBar"></div></div>
+<p id="category" aria-live="polite">Category: —</p>
+<h2 id="question" aria-live="polite">Loading…</h2>
+<div id="answers" role="group" aria-label="Answer choices"></div>
+<div id="finalBox" hidden>
+<p class="big" id="finalScore"></p>
+<p id="finalMsg"></p>
+<button type="button" id="againBtn" class="primary" aria-label="Play again">Play again</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<small>Scoring: 100 points per correct answer, plus up to 50 speed bonus. Every 3-in-a-row streak adds 25 points.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var BANK=[
+ {cat:"Geography",q:"What is the capital of Australia?",opts:["Sydney","Canberra","Melbourne","Perth"],a:1},
+ {cat:"Science",q:"What is the chemical symbol for gold?",opts:["Gd","Go","Au","Ag"],a:2},
+ {cat:"History",q:"In which year did humans first land on the Moon?",opts:["1965","1969","1972","1959"],a:1},
+ {cat:"Literature",q:"Who wrote the play Romeo and Juliet?",opts:["Charles Dickens","William Shakespeare","Jane Austen","Mark Twain"],a:1},
+ {cat:"Geography",q:"Which is the longest river in the world?",opts:["Amazon","Yangtze","Nile","Mississippi"],a:2},
+ {cat:"Science",q:"How many legs does a spider have?",opts:["Six","Eight","Ten","Four"],a:1},
+ {cat:"Sports",q:"How many players from one team are on a football (soccer) pitch at kick-off?",opts:["Nine","Ten","Eleven","Twelve"],a:2},
+ {cat:"History",q:"The Great Wall is located in which country?",opts:["Japan","India","China","Mongolia"],a:2},
+ {cat:"Music",q:"How many strings does a standard violin have?",opts:["Three","Four","Five","Six"],a:1},
+ {cat:"Science",q:"What planet is known as the Red Planet?",opts:["Venus","Mars","Jupiter","Saturn"],a:1},
+ {cat:"Geography",q:"Mount Everest lies on the border of Nepal and which other region?",opts:["India","Tibet (China)","Pakistan","Bhutan"],a:1},
+ {cat:"Literature",q:"Who wrote Alice's Adventures in Wonderland?",opts:["Lewis Carroll","C.S. Lewis","J.R.R. Tolkien","Roald Dahl"],a:0},
+ {cat:"Science",q:"What is H2O more commonly known as?",opts:["Salt","Oxygen","Water","Hydrogen peroxide"],a:2},
+ {cat:"History",q:"Which ancient civilisation built the pyramids of Giza?",opts:["Romans","Greeks","Egyptians","Aztecs"],a:2},
+ {cat:"Sports",q:"In tennis, what is a score of zero called?",opts:["Nil","Love","Duck","Ace"],a:1},
+ {cat:"Music",q:"Which instrument has 88 keys?",opts:["Organ","Piano","Harpsichord","Accordion"],a:1},
+ {cat:"Geography",q:"Which ocean is the largest by area?",opts:["Atlantic","Indian","Arctic","Pacific"],a:3},
+ {cat:"Science",q:"At sea level, water boils at what temperature (Celsius)?",opts:["90 degrees","100 degrees","110 degrees","120 degrees"],a:1},
+ {cat:"History",q:"Who was the first President of the United States?",opts:["Abraham Lincoln","Thomas Jefferson","George Washington","John Adams"],a:2},
+ {cat:"Literature",q:"In which language was the novel Don Quixote originally written?",opts:["Spanish","Portuguese","Italian","French"],a:0}
+];
+var PER_Q=20,TOTAL=10;
+var statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var qEl=document.getElementById('question'),catEl=document.getElementById('category'),ansEl=document.getElementById('answers');
+var timerBar=document.getElementById('timerBar'),timerWrap=document.getElementById('timerWrap');
+var finalBox=document.getElementById('finalBox'),finalScore=document.getElementById('finalScore'),finalMsg=document.getElementById('finalMsg');
+var round,idx,score,correct,streak,bestStreak,timeLeft,timerId,answered,best=0;
+try{best=+localStorage.getItem('trivia_best')||0;}catch(e){}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function updateStats(){
+ statsEl.textContent='Question '+Math.min(idx+1,TOTAL)+'/'+TOTAL+' · Score: '+score+' · Correct: '+correct+' · Best: '+best;
+}
+function startTimer(){
+ stopTimer();
+ timerId=setInterval(function(){
+  timeLeft-=0.25;
+  if(timeLeft<=0){
+   timeLeft=0;drawTimer();
+   if(!answered)answer(-1);
+   return;
+  }
+  drawTimer();
+ },250);
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function drawTimer(){
+ var pct=Math.max(0,timeLeft/PER_Q*100);
+ timerBar.style.width=pct+'%';
+ timerWrap.classList.toggle('low',timeLeft<=5);
+}
+function showQuestion(){
+ answered=false;
+ var item=round[idx];
+ catEl.textContent='Category: '+item.cat;
+ qEl.textContent=item.q;
+ ansEl.innerHTML='';
+ item.opts.forEach(function(opt,oi){
+  var b=document.createElement('button');
+  b.type='button';b.className='answer';
+  b.innerHTML='<span class="letter">'+'ABCD'[oi]+'</span> '+opt;
+  b.setAttribute('aria-label','Answer '+'ABCD'[oi]+': '+opt);
+  b.addEventListener('click',function(){answer(oi);});
+  ansEl.appendChild(b);
+ });
+ timeLeft=PER_Q;drawTimer();
+ updateStats();
+ msg.textContent='Pick an answer (keys 1–4). '+Math.ceil(timeLeft)+' seconds left.';
+ startTimer();
+ var first=ansEl.querySelector('button');
+ if(first)first.focus();
+}
+function answer(choice){
+ if(answered)return;
+ answered=true;stopTimer();
+ var item=round[idx];
+ var timedOut=choice<0;
+ var isRight=!timedOut&&choice===item.a;
+ var gained=0;
+ if(isRight){
+  gained=100+Math.round(timeLeft/PER_Q*50);
+  streak++;bestStreak=Math.max(bestStreak,streak);
+  if(streak%3===0)gained+=25;
+  score+=gained;correct++;
+ }else{
+  streak=0;
+ }
+ // mark buttons
+ var btns=ansEl.querySelectorAll('button');
+ btns.forEach(function(b,oi){
+  b.disabled=true;
+  if(oi===item.a)b.classList.add('correct');
+  else if(oi===choice)b.classList.add('wrongpick');
+ });
+ if(timedOut){
+  msg.textContent='⏰ Time up! Correct answer: '+'ABCD'[item.a]+'. '+item.opts[item.a]+'.';
+ }else if(isRight){
+  msg.textContent='✅ Correct! +'+gained+' points.'+(streak>=3?' Streak bonus! Streak: '+streak+'.':streak>1?' Streak: '+streak+'.':'');
+ }else{
+  msg.textContent='❌ Not quite. Correct answer: '+'ABCD'[item.a]+'. '+item.opts[item.a]+'.';
+ }
+ updateStats();
+ setTimeout(next,1400);
+}
+function next(){
+ idx++;
+ if(idx>=TOTAL){finish();return;}
+ showQuestion();
+}
+function finish(){
+ stopTimer();
+ if(score>best){best=score;try{localStorage.setItem('trivia_best',best);}catch(e){}}
+ qEl.textContent='Quiz complete!';
+ catEl.textContent='Final results';
+ ansEl.innerHTML='';
+ timerWrap.classList.add('low');timerBar.style.width='0%';
+ var pct=Math.round(correct/TOTAL*100);
+ finalScore.textContent=score+' points';
+ finalMsg.textContent='You answered '+correct+' of '+TOTAL+' correctly ('+pct+'%). Best streak: '+bestStreak+'. Best score: '+best+'. '+(correct>=8?'Outstanding run!':correct>=5?'Well played — try for a perfect 10!':'Keep practising and the next run will be stronger.');
+ finalBox.hidden=false;
+ msg.textContent='Press Play again for a new set of questions.';
+ updateStats();
+ document.getElementById('againBtn').focus();
+}
+function reset(){
+ round=shuffle(BANK.slice()).slice(0,TOTAL).map(function(item){
+  var order=shuffle(item.opts.map(function(_,i){return i;}));
+  return {
+   cat:item.cat,q:item.q,
+   opts:order.map(function(i){return item.opts[i];}),
+   a:order.indexOf(item.a)
+  };
+ });
+ idx=0;score=0;correct=0;streak=0;bestStreak=0;answered=false;
+ finalBox.hidden=true;
+ timerWrap.classList.remove('low');
+ showQuestion();
+}
+document.addEventListener('keydown',function(e){
+ if(finalBox.hidden===false)return;
+ var n=parseInt(e.key,10);
+ if(n>=1&&n<=4){e.preventDefault();answer(n-1);}
+});
+document.getElementById('restartBtn').addEventListener('click',reset);
+document.getElementById('againBtn').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>

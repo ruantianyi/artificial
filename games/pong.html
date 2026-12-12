@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pong - Omnibot Arcade</title>
+<style>
+:root{
+--bg:#eef2f7;
+--panel:#fff;
+--ink:#14213d;
+--muted:#5b6b82;
+--accent:#2563eb;
+--line:#d7dee8;
+--good:#16a34a;
+--bad:#dc2626;
+--court:#0f2040;
+--courtink:#e8eefc}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#0b1020;
+--panel:#131a2e;
+--ink:#e8eefc;
+--muted:#9aa8c3;
+--line:#26324d;
+--accent:#5b8cff;
+--court:#060b18}
+}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,Segoe UI,Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
+display:flex;
+justify-content:center;
+padding:16px}
+main{
+width:min(640px,100%);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px}
+h1{
+margin:0 0 4px;
+font-size:1.7rem}
+.how{
+color:var(--muted);
+margin:0 0 12px;
+line-height:1.4}
+.bar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+margin-bottom:12px}
+.score{
+font-weight:800;
+font-size:1.15rem;
+letter-spacing:.02em}
+button{
+font:inherit;
+font-weight:650;
+border-radius:999px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--ink);
+padding:9px 16px;
+cursor:pointer}
+button:hover,button:focus-visible{
+border-color:var(--accent);
+outline:2px solid var(--accent);
+outline-offset:2px}
+.primary{
+background:var(--accent);
+color:#fff;
+border-color:transparent}
+canvas{
+display:block;
+width:100%;
+height:auto;
+background:var(--court);
+border:1px solid var(--line);
+border-radius:12px;
+touch-action:none;
+cursor:none}
+.msg{
+min-height:1.5em;
+text-align:center;
+font-weight:700;
+margin:10px 0}
+small{
+color:var(--muted);
+display:block;
+text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>🏓 Pong</h1>
+<p class="how">How to play: move your paddle (right side) with the mouse, touch drag, or <b>↑</b> / <b>↓</b> keys. First to 7 points wins. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">You 0 - 0 CPU</span><span><button id="pauseBtn" type="button" aria-label="Pause or resume game">Pause</button> <button id="restartBtn" class="primary" type="button" aria-label="Restart game">Restart</button></span></div>
+<canvas id="board" width="640" height="400" aria-label="Pong game court"></canvas>
+<p class="msg" id="msg" aria-live="polite">Click Restart or move to serve. First to 7 wins!</p>
+<small>Move your mouse over the court, drag on touch screens, or use arrow keys.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=640,H=400,pw=12,ph=84,ball,py,cy,me,cpu,raf=null,paused=false,over=false,keys={},last=0,serveDir=1;
+function showScore(){scoreEl.textContent='You '+me+' - '+cpu+' CPU';}
+function resetBall(dir){
+ ball={x:W/2,y:H/2,vx:320*dir,vy:(Math.random()*2-1)*180};
+ if(Math.abs(ball.vy)<120)ball.vy=ball.vy<0?-140:140;
+}
+function draw(){
+ ctx.fillStyle='#0f2040';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(255,255,255,0.25)';ctx.setLineDash([8,10]);ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.arc(W/2,H/2,52,0,7);ctx.stroke();
+ ctx.fillStyle='#fff';
+ ctx.beginPath();ctx.roundRect(W-pw-10,py,pw,ph,6);ctx.fill();
+ ctx.fillStyle='#7dd3fc';ctx.beginPath();ctx.roundRect(10,cy,pw,ph,6);ctx.fill();
+ ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(ball.x,ball.y,9,0,7);ctx.fill();
+ ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,0.85)';
+ ctx.fillText(me,W/2-70,52);ctx.fillText(cpu,W/2+70,52);
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.fillText('Paused',W/2,H/2);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.fillText(me>cpu?'You win!':'CPU wins',W/2,H/2-8);ctx.font='18px system-ui';ctx.fillText('Final '+me+' - '+cpu+'. Press Restart to play again.',W/2,H/2+28);}
+}
+function point(who){
+ if(who==='me')me++;else cpu++;
+ showScore();
+ if(me>=7||cpu>=7){over=true;cancelAnimationFrame(raf);raf=null;msg.textContent=(me>cpu?'You win!':'CPU wins')+' '+me+'-'+cpu+'. Tap Restart for a rematch.';draw();return;}
+ serveDir=who==='me'?1:-1;resetBall(serveDir);
+ msg.textContent=who==='me'?'Point to you! Serving again...':'Point to CPU. Serving again...';
+}
+function step(t){
+ if(paused||over)return;
+ var dt=Math.min(0.033,(t-last)/1000||0.016);last=t;
+ var speed=520;
+ if(keys.ArrowUp||keys.KeyW)py-=speed*dt;
+ if(keys.ArrowDown||keys.KeyS)py+=speed*dt;
+ py=Math.max(0,Math.min(H-ph,py));
+ // CPU tracks ball with a small imperfection that shrinks as rally goes on
+ var centre=cy+ph/2, target=ball.y+(Math.sin(t/700)*18);
+ var cpuSpeed=300+Math.min(160,(me+cpu)*8);
+ if(centre<target)cy+=cpuSpeed*dt;else if(centre>target)cy-=cpuSpeed*dt;
+ cy=Math.max(0,Math.min(H-ph,cy));
+ ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+ if(ball.y<9){ball.y=9;ball.vy=Math.abs(ball.vy);}
+ if(ball.y>H-9){ball.y=H-9;ball.vy=-Math.abs(ball.vy);}
+ var rightHit=ball.x+9>=W-pw-10&&ball.x<W-pw&&ball.vx>0&&ball.y>py&&ball.y<py+ph;
+ var leftHit=ball.x-9<=22&&ball.x>10&&ball.vx<0&&ball.y>cy&&ball.y<cy+ph;
+ if(rightHit||leftHit){
+   var paddleY=rightHit?py:cy;
+   var rel=(ball.y-(paddleY+ph/2))/(ph/2); // -1..1
+   var sp=Math.min(620,Math.hypot(ball.vx,ball.vy)*1.04);
+   var ang=rel*1.05; // radians-ish
+   ball.vx=(rightHit?-1:1)*Math.cos(ang)*sp;
+   ball.vy=Math.sin(ang)*sp;
+   ball.x=rightHit?(W-pw-19):31;
+ }
+ if(ball.x<-20)point('cpu');
+ else if(ball.x>W+20)point('me');
+ draw();
+ if(!over)raf=requestAnimationFrame(step);
+}
+function start(){
+ me=0;cpu=0;py=H/2-ph/2;cy=H/2-ph/2;serveDir=1;resetBall(1);
+ paused=false;over=false;pauseBtn.textContent='Pause';
+ showScore();msg.textContent='Serve! First to 7 wins.';
+ cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(step);draw();
+}
+function togglePause(){
+ if(over)return;
+ paused=!paused;pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Back in play!';
+ if(paused){cancelAnimationFrame(raf);raf=null;draw();}
+ else{last=performance.now();raf=requestAnimationFrame(step);}
+}
+function pointerY(e){
+ var r=cv.getBoundingClientRect();
+ var clientY=e.touches?e.touches[0].clientY:e.clientY;
+ return (clientY-r.top)*(H/r.height)-ph/2;
+}
+cv.addEventListener('mousemove',function(e){py=Math.max(0,Math.min(H-ph,pointerY(e)));if(!raf&&!over&&!paused)draw();});
+cv.addEventListener('touchstart',function(e){py=Math.max(0,Math.min(H-ph,pointerY(e)));e.preventDefault();},{passive:false});
+cv.addEventListener('touchmove',function(e){py=Math.max(0,Math.min(H-ph,pointerY(e)));e.preventDefault();},{passive:false});
+document.addEventListener('keydown',function(e){
+ keys[e.code]=true;
+ if(['ArrowUp','ArrowDown',' '].indexOf(e.key)>=0)e.preventDefault();
+ if(e.key==='p'||e.key==='P'||e.key==='Escape')togglePause();
+ if(e.key===' '&&over){start();}
+});
+document.addEventListener('keyup',function(e){keys[e.code]=false;});
+pauseBtn.addEventListener('click',togglePause);
+restartBtn.addEventListener('click',start);
+me=0;cpu=0;py=H/2-ph/2;cy=H/2-ph/2;resetBall(1);showScore();draw();
+})();
+</script>
+</body>
+</html>

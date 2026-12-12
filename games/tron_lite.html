@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tron Light Cycles — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#0891b2;--line:#d7dee8;--board:#0b1020}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#22d3ee;--board:#0b1020}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#04202b;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:8px;justify-content:center;margin-top:10px}
+.pad button{height:52px;font-size:1.25rem;padding:0}.pad .sp{visibility:hidden}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🏍️ Tron Light Cycles</h1>
+<p class="how">How to play: you are the <b style="color:#22d3ee">cyan</b> cycle, the AI is <b style="color:#fb7185">pink</b>. Steer with arrow keys or WASD, the on-screen pad, or swipe. Leave a wall behind you — trap the AI or survive longest. Press <b>P</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="480" height="336" aria-label="Tron game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press an arrow key or tap Restart to start.</p>
+<div class="pad" aria-label="On-screen controls">
+<button type="button" class="sp" tabindex="-1" aria-hidden="true">.</button>
+<button type="button" data-dir="up" aria-label="Turn up">↑</button>
+<button type="button" class="sp" tabindex="-1" aria-hidden="true">.</button>
+<button type="button" data-dir="left" aria-label="Turn left">←</button>
+<button type="button" data-dir="down" aria-label="Turn down">↓</button>
+<button type="button" data-dir="right" aria-label="Turn right">→</button>
+</div>
+<small>Tip: hug the walls to cut the arena in half, then box the AI into the small side.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=48,H=34,C=10; // canvas 480x336
+var occ,px,py,pd,ax,ay,ad,score,best=0,timer=null,paused=false,over=false,started=false,ticks=0;
+try{best=+localStorage.getItem('tron_best')||0;}catch(e){}
+var DIRS=[{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+function idx(x,y){return y*W+x;}
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best;}
+function free(x,y){return x>=0&&y>=0&&x<W&&y<H&&!occ[idx(x,y)];}
+function flood(x,y,limit){
+ var seen={},q=[[x,y]],n=0;seen[idx(x,y)]=1;
+ while(q.length&&n<limit){var c=q.shift();n++;
+  for(var i=0;i<4;i++){var nx=c[0]+DIRS[i].x,ny=c[1]+DIRS[i].y,k=idx(nx,ny);
+   if(free(nx,ny)&&!seen[k]){seen[k]=1;q.push([nx,ny]);}}}
+ return n;
+}
+function aiChoose(){
+ var opts=[];
+ for(var i=0;i<4;i++){if(ad.x===-DIRS[i].x&&ad.y===-DIRS[i].y)continue;
+  var nx=ax+DIRS[i].x,ny=ay+DIRS[i].y;
+  if(!free(nx,ny)){opts.push({d:DIRS[i],s:-9999});continue;}
+  var s=flood(nx,ny,400);
+  // mild preference to keep going straight + head toward open space
+  if(DIRS[i].x===ad.x&&DIRS[i].y===ad.y)s+=6;
+  opts.push({d:DIRS[i],s:s});
+ }
+ opts.sort(function(a,b){return b.s-a.s;});
+ return opts[0].d;
+}
+function draw(){
+ ctx.fillStyle='#0b1020';ctx.fillRect(0,0,480,336);
+ ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;
+ for(var i=0;i<=W;i+=4){ctx.beginPath();ctx.moveTo(i*C,0);ctx.lineTo(i*C,336);ctx.stroke();}
+ for(var j=0;j<=H;j+=4){ctx.beginPath();ctx.moveTo(0,j*C);ctx.lineTo(480,j*C);ctx.stroke();}
+ for(var y=0;y<H;y++)for(var x=0;x<W;x++){var v=occ[idx(x,y)];if(!v)continue;
+  ctx.fillStyle=v===1?'#22d3ee':(v===2?'#fb7185':'#94a3b8');
+  ctx.fillRect(x*C+1,y*C+1,C-2,C-2);}
+ ctx.strokeStyle='#22d3ee';ctx.strokeRect(px*C+0.5,py*C+0.5,C-1,C-1);
+ ctx.strokeStyle='#fb7185';ctx.strokeRect(ax*C+0.5,ay*C+0.5,C-1,C-1);
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,480,336);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Paused',240,168);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,480,336);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText(msg._t||'Game over',240,160);ctx.font='18px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',240,196);}
+}
+function endGame(playerWon,aiWon,label){
+ over=true;clearInterval(timer);
+ if(playerWon&&!aiWon){score+=100;ticksBonus();}
+ if(score>best){best=score;try{localStorage.setItem('tron_best',best);}catch(e){}}
+ msg._t=label;msg.textContent=label+' Final score '+score+'. Tap Restart to play again.';
+ showScore();draw();
+}
+function ticksBonus(){score+=Math.min(50,Math.floor(ticks/10));}
+function step(){
+ ticks++;
+ ad=aiChoose();
+ var pnx=px+pd.x,pny=py+pd.y,anx=ax+ad.x,any=ay+ad.y;
+ var pDead=!free(pnx,pny),aDead=!free(anx,any);
+ score+=1;
+ if(pDead||aDead){
+  if(!aDead)occ[idx(anx,any)]=2;
+  if(!pDead)occ[idx(pnx,pny)]=1;
+  px=pnx;py=pny;ax=anx;ay=any;
+  if(pDead&&aDead)endGame(false,false,'Draw!');
+  else if(aDead)endGame(true,false,'You win! AI crashed.');
+  else endGame(false,true,'AI wins! You crashed.');
+  return;
+ }
+ occ[idx(pnx,pny)]=1;occ[idx(anx,any)]=2;
+ px=pnx;py=pny;ax=anx;ay=any;
+ showScore();draw();
+}
+function start(){
+ occ=new Uint8Array(W*H);
+ px=8;py=17;pd={x:1,y:0};
+ ax=W-9;ay=17;ad={x:-1,y:0};
+ score=0;ticks=0;paused=false;over=false;started=true;
+ occ[idx(px,py)]=1;occ[idx(ax,ay)]=2;
+ // a few neutral blocks for interest
+ var blocks=[[24,6],[24,7],[24,26],[24,27],[12,8],[36,25]];
+ for(var i=0;i<blocks.length;i++)occ[idx(blocks[i][0],blocks[i][1])]=3;
+ pauseBtn.textContent='Pause';msg.textContent='Go! Corner the pink AI.';
+ msg._t='';showScore();
+ clearInterval(timer);timer=setInterval(step,70);draw();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ if(paused)clearInterval(timer);else{timer=setInterval(step,70);}
+ draw();
+}
+function tryTurn(x,y){
+ if(pd.x===-x&&pd.y===-y)return;
+ if(pd.x===x&&pd.y===y)return;
+ pd={x:x,y:y};
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ var map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+ if(map[k]){e.preventDefault();if(!started||over)start();if(paused)togglePause(false);tryTurn(map[k][0],map[k][1]);}
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+document.querySelectorAll('[data-dir]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var d=b.getAttribute('data-dir');var m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];
+  if(!started||over)start();if(paused)togglePause(false);tryTurn(m[0],m[1]);});
+});
+var sx=0,sy=0;
+cv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',function(e){
+ var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)<24&&Math.abs(dy)<24)return;
+ if(!started||over)start();if(paused)togglePause(false);
+ if(Math.abs(dx)>Math.abs(dy))tryTurn(dx>0?1:-1,0);else tryTurn(0,dy>0?1:-1);
+},{passive:true});
+occ=new Uint8Array(W*H);px=8;py=17;pd={x:1,y:0};ax=W-9;ay=17;ad={x:-1,y:0};score=0;
+occ[idx(px,py)]=1;occ[idx(ax,ay)]=2;showScore();draw();
+})();
+</script>
+</body>
+</html>

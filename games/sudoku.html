@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#475569;--accent:#5b8cff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700}
+#board{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 auto;max-width:450px}
+.cell{aspect-ratio:1;border:1px solid var(--line);background:var(--panel);font-size:clamp(1rem,4.5vw,1.35rem);font-weight:600;display:flex;align-items:center;justify-content:center;padding:0;min-width:0;border-radius:0}
+.cell.given{font-weight:800;background:var(--bg)}
+.cell.sel{background:#dbeafe}
+.cell.peer{background:rgba(37,99,235,.07)}
+.cell.same{background:#bfdbfe}
+.cell.err{background:#fee2e2;color:var(--bad)}
+.cell.br{border-right:3px solid var(--ink)}
+.cell.bb{border-bottom:3px solid var(--ink)}
+.pad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pad button{width:46px;height:46px;padding:0;font-size:1.1rem;border-radius:10px}
+.pad button:disabled{opacity:.4;cursor:default}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔢 Sudoku</h1>
+<p class="how">How to play: select a square, then tap a number (or type <b>1–9</b>). Each row, column, and 3×3 box needs the digits 1–9 exactly once. Use <b>←→↑↓</b> to move, <b>Backspace</b> to clear, <b>C</b> to check and <b>H</b> for a hint.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Puzzle 1 · Mistakes: 0 · Hints left: 3</span>
+<span><button type="button" id="newBtn" aria-label="Load a new puzzle">New puzzle</button>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart current puzzle">Restart</button></span>
+</div>
+<div id="board" role="grid" aria-label="Sudoku board"></div>
+<div class="pad" id="pad" aria-label="Number pad"></div>
+<div class="pad">
+<button type="button" id="checkBtn" aria-label="Check my answers">Check</button>
+<button type="button" id="hintBtn" aria-label="Use a hint to fill the selected square">Hint</button>
+<button type="button" id="clearBtn" aria-label="Clear the selected square">Clear</button>
+</div>
+<p class="msg" id="msg" aria-live="polite">Select a square and enter a number.</p>
+<small>Bold squares are givens and cannot be changed. You get 3 hints per puzzle.</small>
+</main>
+<script>
+(function(){
+"use strict";
+// Base puzzle (well-known example) and its unique solution. Variants are made
+// with validity-preserving transforms: digit relabel, band/stack swaps,
+// row/column swaps within a band/stack, and transpose.
+var BASE_PUZZLE="530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+var BASE_SOLUTION="534678912672195348198342567859761423426853791713924856961537284287419635345286179";
+var boardEl=document.getElementById('board'),padEl=document.getElementById('pad');
+var statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var puzzle,solution,values,given,sel,mistakes,hintsLeft,puzzleNo,won;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function transformPair(){
+ // Build one seeded transform and apply it to both puzzle and solution.
+ var digitPerm=shuffle([1,2,3,4,5,6,7,8,9]);
+ var bands=shuffle([0,1,2]);
+ var stacks=shuffle([0,1,2]);
+ var rowWithin=[shuffle([0,1,2]),shuffle([0,1,2]),shuffle([0,1,2])];
+ var colWithin=[shuffle([0,1,2]),shuffle([0,1,2]),shuffle([0,1,2])];
+ var transpose=Math.random()<0.5;
+ function apply(src){
+  var g=[];
+  for(var r=0;r<9;r++){g.push([]);for(var c=0;c<9;c++){var v=+src[r*9+c];g[r].push(v===0?0:digitPerm[v-1]);}}
+  var g2=[],b,o,k;
+  bands.forEach(function(bd){for(var rr=bd*3;rr<bd*3+3;rr++)g2.push(g[rr].slice());});
+  g=g2;g2=[];
+  for(b=0;b<3;b++){rowWithin[b].forEach(function(o2){g2.push(g[b*3+o2]);});}
+  g=g2;
+  for(var i=0;i<9;i++){
+   var nr=[];
+   stacks.forEach(function(st){for(k=0;k<3;k++)nr.push(g[i][st*3+k]);});
+   g[i]=nr;
+  }
+  for(var i2=0;i2<9;i2++){
+   var nr2=g[i2].slice();
+   for(var s2=0;s2<3;s2++){var co=colWithin[s2];for(k=0;k<3;k++)nr2[s2*3+k]=g[i2][s2*3+co[k]];}
+   g[i2]=nr2;
+  }
+  if(transpose){
+   var t=[];
+   for(var a=0;a<9;a++){t.push([]);for(var b2=0;b2<9;b2++)t[a].push(g[b2][a]);}
+   g=t;
+  }
+  var out="";
+  for(var x=0;x<9;x++)for(var y=0;y<9;y++)out+=g[x][y];
+  return out;
+ }
+ return {puzzle:apply(BASE_PUZZLE),solution:apply(BASE_SOLUTION)};
+}
+function isPeer(a,b){
+ if(a===b)return false;
+ var ra=Math.floor(a/9),ca=a%9,rb=Math.floor(b/9),cb=b%9;
+ return ra===rb||ca===cb||(Math.floor(ra/3)===Math.floor(rb/3)&&Math.floor(ca/3)===Math.floor(cb/3));
+}
+function conflicts(i,v){
+ if(v===0)return false;
+ for(var j=0;j<81;j++){
+  if(j!==i&&values[j]===v&&isPeer(i,j))return true;
+ }
+ return false;
+}
+function updateStats(){
+ statsEl.textContent='Puzzle '+puzzleNo+' · Mistakes: '+mistakes+' · Hints left: '+hintsLeft;
+}
+function render(){
+ boardEl.innerHTML='';
+ var selVal=sel>=0?values[sel]:0;
+ for(var i=0;i<81;i++){
+  (function(i){
+   var r=Math.floor(i/9),c=i%9;
+   var b=document.createElement('button');
+   b.type='button';b.className='cell';
+   if(given[i])b.classList.add('given');
+   if(c===2||c===5)b.classList.add('br');
+   if(r===2||r===5)b.classList.add('bb');
+   if(i===sel)b.classList.add('sel');
+   else if(sel>=0&&isPeer(i,sel))b.classList.add('peer');
+   if(selVal&&values[i]===selVal&&i!==sel)b.classList.add('same');
+   if(values[i]&&conflicts(i,values[i]))b.classList.add('err');
+   b.textContent=values[i]||'';
+   b.setAttribute('role','gridcell');
+   b.setAttribute('aria-label','Row '+(r+1)+' column '+(c+1)+(values[i]?(', value '+values[i]):', empty')+(given[i]?', given':''));
+   b.addEventListener('click',function(){select(i);});
+   boardEl.appendChild(b);
+  })(i);
+ }
+ updateStats();
+}
+function select(i){sel=i;render();}
+function setValue(v){
+ if(won||sel<0||given[sel])return;
+ if(v!==0&&v===+solution[sel]){
+  values[sel]=v;
+ }else{
+  values[sel]=v;
+  if(v!==0)mistakes++;
+ }
+ render();
+ checkWin();
+}
+function checkWin(){
+ for(var i=0;i<81;i++)if(values[i]!==+solution[i])return;
+ won=true;
+ msg.textContent='🎉 Puzzle solved! Mistakes: '+mistakes+'. Press New puzzle for another.';
+ render();
+}
+function doCheck(){
+ if(won)return;
+ var bad=0;
+ for(var i=0;i<81;i++)if(values[i]&&values[i]!==+solution[i])bad++;
+ if(bad===0){
+  var filled=values.some(function(v){return v===0;});
+  msg.textContent=filled?'No mistakes so far — keep going!':'🎉 Puzzle solved!';
+  if(!filled)checkWin();
+ }else{
+  msg.textContent=bad+' square'+(bad===1?' is':'s are')+' wrong (shown pink). Fix them to finish.';
+ }
+ render();
+}
+function doHint(){
+ if(won||sel<0)return;
+ if(hintsLeft<=0){msg.textContent='No hints left. You can do it — press Check to see mistakes.';return;}
+ if(given[sel]){msg.textContent='That square is a given. Pick an empty square for a hint.';return;}
+ values[sel]=+solution[sel];hintsLeft--;
+ msg.textContent='Hint used: row '+(Math.floor(sel/9)+1)+' filled in with '+solution[sel]+'.';
+ render();checkWin();
+}
+function loadPuzzle(no){
+ var pair=transformPair();
+ puzzle=pair.puzzle;solution=pair.solution;
+ values=[];given=[];
+ for(var i=0;i<81;i++){values.push(+puzzle[i]);given.push(puzzle[i]!=='0');}
+ sel=-1;mistakes=0;hintsLeft=3;puzzleNo=no;won=false;
+ msg.textContent='Select a square and enter a number.';
+ render();
+}
+function moveSel(dr,dc){
+ if(sel<0){select(0);return;}
+ var r=Math.floor(sel/9),c=sel%9;
+ r=Math.min(8,Math.max(0,r+dr));c=Math.min(8,Math.max(0,c+dc));
+ select(r*9+c);
+}
+document.addEventListener('keydown',function(e){
+ if(e.key>='1'&&e.key<='9'){e.preventDefault();setValue(+e.key);}
+ else if(e.key==='0'||e.key==='Backspace'||e.key==='Delete'){e.preventDefault();setValue(0);}
+ else if(e.key==='ArrowLeft'){e.preventDefault();moveSel(0,-1);}
+ else if(e.key==='ArrowRight'){e.preventDefault();moveSel(0,1);}
+ else if(e.key==='ArrowUp'){e.preventDefault();moveSel(-1,0);}
+ else if(e.key==='ArrowDown'){e.preventDefault();moveSel(1,0);}
+ else if(e.key==='c'||e.key==='C'){doCheck();}
+ else if(e.key==='h'||e.key==='H'){doHint();}
+});
+var padBtns={};
+for(var n=1;n<=9;n++){
+ (function(n){
+  var b=document.createElement('button');
+  b.type='button';b.textContent=n;
+  b.setAttribute('aria-label','Enter number '+n+' in selected square');
+  b.addEventListener('click',function(){setValue(n);});
+  padEl.appendChild(b);padBtns[n]=b;
+ })(n);
+}
+document.getElementById('checkBtn').addEventListener('click',doCheck);
+document.getElementById('hintBtn').addEventListener('click',doHint);
+document.getElementById('clearBtn').addEventListener('click',function(){setValue(0);});
+document.getElementById('newBtn').addEventListener('click',function(){loadPuzzle(puzzleNo+1);});
+document.getElementById('restartBtn').addEventListener('click',function(){loadPuzzle(puzzleNo);});
+puzzleNo=0;
+loadPuzzle(1);
+})();
+</script>
+</body>
+</html>

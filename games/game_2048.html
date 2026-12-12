@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--board:#bbada0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff;--board:#3a332a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700}
+#board{background:var(--board);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;touch-action:none;user-select:none}
+.tile{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(1.1rem,6vw,1.9rem);background:#cdc1b4;color:#776e65}
+.t2{background:#eee4da}.t4{background:#ede0c8}.t8{background:#f2b179;color:#fff}.t16{background:#f59563;color:#fff}.t32{background:#f67c5f;color:#fff}.t64{background:#f65e3b;color:#fff}.t128{background:#edcf72;color:#fff;font-size:clamp(.95rem,5vw,1.6rem)}.t256{background:#edcc61;color:#fff;font-size:clamp(.95rem,5vw,1.6rem)}.t512{background:#edc850;color:#fff;font-size:clamp(.95rem,5vw,1.6rem)}.t1024{background:#edc53f;color:#fff;font-size:clamp(.8rem,4.4vw,1.35rem)}.t2048{background:#edc22e;color:#fff;font-size:clamp(.8rem,4.4vw,1.35rem)}.tbig{background:#3c3a32;color:#fff;font-size:clamp(.7rem,4vw,1.1rem)}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 4px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin-top:10px}
+.pad button{height:52px;font-size:1.2rem;padding:0}.pad .sp{visibility:hidden}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🔢 2048</h1>
+<p class="how">How to play: slide all tiles with the arrow keys, WASD, a swipe, or the pad. Matching tiles merge and double. Reach <b>2048</b> to win. The game ends when no moves remain.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Score: 0 · Best: 0</span>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart game">Restart</button>
+</div>
+<div id="board" tabindex="0" role="application" aria-label="2048 board. Use arrow keys to slide tiles."></div>
+<p class="msg" id="msg" aria-live="polite">Slide tiles to merge matching numbers.</p>
+<div class="pad" aria-label="On-screen direction controls">
+<button type="button" class="sp" tabindex="-1" aria-hidden="true">.</button>
+<button type="button" data-dir="up" aria-label="Slide up">↑</button>
+<button type="button" class="sp" tabindex="-1" aria-hidden="true">.</button>
+<button type="button" data-dir="left" aria-label="Slide left">←</button>
+<button type="button" data-dir="down" aria-label="Slide down">↓</button>
+<button type="button" data-dir="right" aria-label="Slide right">→</button>
+</div>
+<small id="keepGoingWrap" hidden><button type="button" id="keepGoingBtn" aria-label="Keep playing after reaching 2048">Keep going past 2048</button></small>
+</main>
+<script>
+(function(){
+"use strict";
+var boardEl=document.getElementById('board'),statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var keepWrap=document.getElementById('keepGoingWrap');
+var grid,score,best=0,over,wonAnnounced,keepGoing;
+try{best=+localStorage.getItem('g2048_best')||0;}catch(e){}
+function emptyCells(){var out=[];for(var i=0;i<16;i++)if(!grid[i])out.push(i);return out;}
+function addRandom(){
+ var e=emptyCells();if(!e.length)return;
+ var i=e[Math.floor(Math.random()*e.length)];
+ grid[i]=Math.random()<0.9?2:4;
+}
+function slideLine(line){
+ var vals=line.filter(function(v){return v!==0;});
+ var gained=0;
+ for(var i=0;i<vals.length-1;i++){
+  if(vals[i]===vals[i+1]){vals[i]*=2;gained+=vals[i];vals[i+1]=0;i++;}
+ }
+ var merged=vals.filter(function(v){return v!==0;});
+ while(merged.length<4)merged.push(0);
+ return {line:merged,gained:gained};
+}
+function move(dir){
+ if(over)return false;
+ var moved=false,gained=0,next=new Array(16).fill(0);
+ for(var k=0;k<4;k++){
+  var idxs=[];
+  for(var j=0;j<4;j++){
+   var r,c;
+   if(dir==='left'){r=k;c=j;}
+   else if(dir==='right'){r=k;c=3-j;}
+   else if(dir==='up'){r=j;c=k;}
+   else {r=3-j;c=k;}
+   idxs.push(r*4+c);
+  }
+  var line=idxs.map(function(i){return grid[i];});
+  var res=slideLine(line);gained+=res.gained;
+  for(var j2=0;j2<4;j2++){next[idxs[j2]]=res.line[j2];if(res.line[j2]!==grid[idxs[j2]])moved=true;}
+ }
+ if(!moved)return false;
+ grid=next;score+=gained;
+ if(score>best){best=score;try{localStorage.setItem('g2048_best',best);}catch(e){}}
+ addRandom();
+ checkEnd();
+ render();
+ return true;
+}
+function canMove(){
+ if(emptyCells().length)return true;
+ for(var r=0;r<4;r++)for(var c=0;c<4;c++){
+  var v=grid[r*4+c];
+  if(c<3&&grid[r*4+c+1]===v)return true;
+  if(r<3&&grid[(r+1)*4+c]===v)return true;
+ }
+ return false;
+}
+function checkEnd(){
+ var has2048=false;for(var i=0;i<16;i++)if(grid[i]>=2048)has2048=true;
+ if(has2048&&!wonAnnounced&&!keepGoing){
+  wonAnnounced=true;
+  msg.textContent='🎉 You reached 2048! You can keep going for a bigger score.';
+  keepWrap.hidden=false;
+ }
+ if(!canMove()){
+  over=true;
+  msg.textContent='Game over — no moves left. Final score: '+score+'. Press Restart to play again.';
+  keepWrap.hidden=true;
+ }
+}
+function render(){
+ statsEl.textContent='Score: '+score+' · Best: '+best;
+ boardEl.innerHTML='';
+ for(var i=0;i<16;i++){
+  var d=document.createElement('div');
+  var v=grid[i];
+  d.className='tile'+(v?' t'+(v<=2048?v:'big'):'');
+  d.textContent=v||'';
+  d.setAttribute('aria-label',v?('Tile '+v):'Empty cell');
+  boardEl.appendChild(d);
+ }
+}
+function reset(){
+ grid=new Array(16).fill(0);score=0;over=false;wonAnnounced=false;keepGoing=false;
+ keepWrap.hidden=true;
+ addRandom();addRandom();
+ msg.textContent='Slide tiles to merge matching numbers.';
+ render();boardEl.focus();
+}
+document.addEventListener('keydown',function(e){
+ var map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',A:'left',D:'right',W:'up',S:'down'};
+ var dir=map[e.key];
+ if(dir){e.preventDefault();move(dir);}
+});
+var tx=0,ty=0;
+boardEl.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+boardEl.addEventListener('touchend',function(e){
+ var t=e.changedTouches[0];var dx=t.clientX-tx,dy=t.clientY-ty;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+},{passive:true});
+var mouseDown=false,mx=0,my=0;
+boardEl.addEventListener('mousedown',function(e){mouseDown=true;mx=e.clientX;my=e.clientY;});
+document.addEventListener('mouseup',function(e){
+ if(!mouseDown)return;mouseDown=false;
+ var dx=e.clientX-mx,dy=e.clientY-my;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+});
+document.querySelectorAll('[data-dir]').forEach(function(b){
+ b.addEventListener('click',function(){move(b.getAttribute('data-dir'));boardEl.focus();});
+});
+document.getElementById('keepGoingBtn').addEventListener('click',function(){
+ keepGoing=true;keepWrap.hidden=true;
+ msg.textContent='Chasing an even bigger tile. Good luck!';
+ boardEl.focus();
+});
+document.getElementById('restartBtn').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>

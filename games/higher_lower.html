@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higher or Lower Cards — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Higher or Lower Cards</h1>
+<p class="how">How to play: look at the current card, then guess whether the next card will be higher, lower, or the same rank (Ace is high). Every correct guess extends your streak; one wrong guess ends the game.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Streak: 0 &nbsp; Best: 0</span><span>
+<button id="restartBtn" class="primary" type="button" aria-label="Start a new game with a fresh deck">Restart</button></span></div>
+<div style="text-align:center;margin:10px 0">
+<div id="card" role="img" aria-label="Current card" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:150px;height:210px;border:2px solid var(--line);border-radius:14px;background:var(--panel);font-size:2.6rem;font-weight:800"></div>
+</div>
+<p style="text-align:center;margin:4px 0;color:var(--muted)">Deck: <b id="left">50</b> cards left</p>
+<div class="row">
+<button id="lowBtn" type="button" aria-label="Next card is lower">Lower &#9660;</button>
+<button id="sameBtn" type="button" aria-label="Next card is the same rank">Same rank</button>
+<button id="highBtn" type="button" aria-label="Next card is higher">Higher &#9650;</button>
+</div>
+<p class="msg" id="msg" aria-live="polite">Will the next card be higher, lower, or the same rank?</p>
+<small>Tip: ArrowUp = higher, ArrowDown = lower, S = same. Ace is high. A wrong guess ends the streak.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var RANKS=[['2',2],['3',3],['4',4],['5',5],['6',6],['7',7],['8',8],['9',9],['10',10],['J',11],['Q',12],['K',13],['A',14]];
+var SUITS=[['\u2660','black'],['\u2665','red'],['\u2666','red'],['\u2663','black']];
+var cardEl=document.getElementById('card'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score'),leftEl=document.getElementById('left');
+var highBtn=document.getElementById('highBtn'),lowBtn=document.getElementById('lowBtn'),sameBtn=document.getElementById('sameBtn');
+var deck,idx,streak,best=0,over=false;
+try{best=+localStorage.getItem('hl_best')||0;}catch(e){}
+function newDeck(){var d=[];SUITS.forEach(function(s){RANKS.forEach(function(r){d.push({label:r[0],val:r[1],suit:s[0],red:s[1]==='red'});});});
+ for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=d[i];d[i]=d[j];d[j]=t;}return d;}
+function cardName(c){return c.label+' of '+({'\u2660':'spades','\u2665':'hearts','\u2666':'diamonds','\u2663':'clubs'}[c.suit]);}
+function showCard(c){
+ cardEl.innerHTML='<span style="color:'+(c.red?'#dc2626':'var(--ink)')+'">'+c.suit+'</span><span style="color:'+(c.red?'#dc2626':'var(--ink)')+'">'+c.label+'</span>';
+ cardEl.setAttribute('aria-label','Current card: '+cardName(c));
+}
+function render(){
+ showCard(deck[idx]);
+ leftEl.textContent=deck.length-idx-1;
+ scoreEl.textContent='Streak: '+streak+'   Best: '+best;
+ var dis=over;
+ highBtn.disabled=lowBtn.disabled=sameBtn.disabled=dis;
+}
+function guess(kind){
+ if(over)return;
+ if(idx+1>=deck.length){deck=newDeck();idx=0;msg.textContent='Fresh deck shuffled. Will the next card be higher, lower, or the same?';render();return;}
+ var cur=deck[idx],nxt=deck[idx+1];
+ var actual=nxt.val>cur.val?'higher':nxt.val<cur.val?'lower':'same';
+ idx++;
+ if(actual===kind){streak++;if(streak>best){best=streak;try{localStorage.setItem('hl_best',best);}catch(e){}}
+  msg.textContent='Correct — '+cardName(nxt)+' is '+actual+'. Streak '+streak+'!';
+ }else{over=true;
+  msg.textContent='Wrong! '+cardName(nxt)+' is '+actual+', not '+kind+'. Streak ended at '+streak+'. Press Restart to play again.';}
+ render();
+}
+highBtn.addEventListener('click',function(){guess('higher');});
+lowBtn.addEventListener('click',function(){guess('lower');});
+sameBtn.addEventListener('click',function(){guess('same');});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowUp'){e.preventDefault();guess('higher');}
+ else if(e.key==='ArrowDown'){e.preventDefault();guess('lower');}
+ else if(e.key==='s'||e.key==='S')guess('same');
+});
+document.getElementById('restartBtn').addEventListener('click',start);
+function start(){deck=newDeck();idx=0;streak=0;over=false;msg.textContent='Will the next card be higher, lower, or the same rank?';render();}
+start();
+
+})();
+</script>
+</body>
+</html>

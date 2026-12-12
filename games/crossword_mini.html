@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Crossword — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--black:#14213d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff;--black:#5b6b82}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700}
+#board{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:420px;margin:0 auto}
+.slot{position:relative;aspect-ratio:1}
+.slot input{width:100%;height:100%;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-weight:800;font-size:1.15rem;text-align:center;text-transform:uppercase;padding:0}
+.slot input:focus{outline:none;border-color:var(--accent);background:#dbeafe}
+.slot input.sel{border-color:var(--accent)}
+.slot input.inword{background:rgba(37,99,235,.08)}
+.slot input.wrong{border-color:var(--bad);background:#fee2e2;color:var(--bad)}
+.slot input.right{border-color:var(--good)}
+.slot .num{position:absolute;top:2px;left:4px;font-size:.62rem;font-weight:700;color:var(--muted);pointer-events:none}
+.slot.black{background:var(--black);border-radius:6px}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:520px){.clues{grid-template-columns:1fr}}
+.clues h2{font-size:1.05rem;margin:0 0 6px}
+.clues ol{margin:0;padding-left:1.4em;line-height:1.5}
+.clues li{margin-bottom:4px}
+.clues li.active{font-weight:800;color:var(--accent)}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🧩 Mini Crossword</h1>
+<p class="how">How to play: click a square and type letters. Click the active clue to jump to it. Arrow keys move around. Fill every square correctly to win — use <b>Check</b> to mark mistakes, or <b>Reveal word</b> for help.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Progress: 0/24</span>
+<span><button type="button" id="dirBtn" aria-label="Toggle typing direction between across and down">Direction: Across</button>
+<button type="button" id="checkBtn" aria-label="Check answers">Check</button>
+<button type="button" id="revealBtn" aria-label="Reveal the current word">Reveal word</button>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart puzzle">Restart</button></span>
+</div>
+<div id="board" aria-label="Mini crossword grid, 7 by 7"></div>
+<div class="clues">
+<div><h2>Across</h2><ol id="acrossList"></ol></div>
+<div><h2>Down</h2><ol id="downList"></ol></div>
+</div>
+<p class="msg" id="msg" aria-live="polite">Click a square to start. 1-Across: like a feline pet.</p>
+<small>Tip: click a clue in the list to jump straight to that word. Clicking the square again switches direction.</small>
+</main>
+<script>
+(function(){
+"use strict";
+// 7x7 mini. '#' = black square. Every run of 3+ is a real word across and down.
+var GRID=[
+ "CAT#DOG",
+ "ARE#ONE",
+ "RED#GET",
+ "#######",
+ "SON#BED",
+ "ONE#END",
+ "WET#DOG"
+];
+var CLUES={
+ "0,0,A":"Like a feline pet",
+ "0,4,A":"Pet that barks",
+ "1,0,A":"Exist — as in \u201Cwe ___ here\u201D",
+ "1,4,A":"A single item",
+ "2,0,A":"Colour of a ripe tomato",
+ "2,4,A":"Fetch or receive",
+ "4,0,A":"Male child",
+ "4,4,A":"Where you sleep",
+ "5,0,A":"Single; not any",
+ "5,4,A":"The finish; opposite of start",
+ "6,0,A":"Soaked with water",
+ "6,4,A":"Loyal pet, generally",
+ "0,0,D":"Road vehicle",
+ "0,1,D":"Exist — \u201Cyou ___ ready\u201D",
+ "0,2,D":"Stuffed bear, casually",
+ "0,4,D":"Pet that barks",
+ "0,5,D":"Lone; a single one",
+ "0,6,D":"Fetch; obtain",
+ "4,0,D":"Female pig",
+ "4,1,D":"A single one",
+ "4,2,D":"Fishing mesh; also online",
+ "4,4,D":"Mattress's home",
+ "4,5,D":"Opposite of start",
+ "4,6,D":"Canine pet"
+};
+var N=7;
+var boardEl=document.getElementById('board'),statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var dirBtn=document.getElementById('dirBtn');
+var inputs={},numbers={},runs={A:[],D:[]};
+var dir='A',curRun=null,won=false;
+function isBlack(r,c){return GRID[r][c]==='#';}
+function computeRuns(){
+ var num=0;
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  if(isBlack(r,c))continue;
+  var startA=(c===0||isBlack(r,c-1))&&c+1<N&&!isBlack(r,c+1);
+  var startD=(r===0||isBlack(r-1,c))&&r+1<N&&!isBlack(r+1,c);
+  if(startA||startD){num++;numbers[r+','+c]=num;}
+  if(startA){
+   var cells=[],cc=c;
+   while(cc<N&&!isBlack(r,cc)){cells.push([r,cc]);cc++;}
+   runs.A.push({key:r+','+c,n:numbers[r+','+c],cells:cells});
+  }
+  if(startD){
+   var cells2=[],rr=r;
+   while(rr<N&&!isBlack(rr,c)){cells2.push([rr,c]);rr++;}
+   runs.D.push({key:r+','+c,n:numbers[r+','+c],cells:cells2});
+  }
+ }
+}
+function runFor(key,d){
+ var list=runs[d];
+ for(var i=0;i<list.length;i++)if(list[i].key===key)return list[i];
+ return null;
+}
+function findRunContaining(r,c,d){
+ var list=runs[d];
+ for(var i=0;i<list.length;i++){
+  var run=list[i];
+  for(var k=0;k<run.cells.length;k++)if(run.cells[k][0]===r&&run.cells[k][1]===c)return run;
+ }
+ return null;
+}
+function solutionAt(r,c){return GRID[r][c];}
+function totalCells(){
+ var n=0;
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!isBlack(r,c))n++;
+ return n;
+}
+function updateStats(){
+ var filled=0;
+ for(var k in inputs)if(inputs[k].value)filled++;
+ statsEl.textContent='Progress: '+filled+'/'+totalCells();
+}
+function setActiveRun(run,d){
+ curRun=run;dir=d;
+ dirBtn.textContent='Direction: '+(d==='A'?'Across':'Down');
+ // highlight inputs
+ for(var k in inputs){
+  var inp=inputs[k];
+  inp.classList.remove('inword','sel');
+ }
+ if(run)run.cells.forEach(function(cell){
+  var inp=inputs[cell[0]+','+cell[1]];
+  if(inp)inp.classList.add('inword');
+ });
+ // highlight clue li
+ document.querySelectorAll('.clues li').forEach(function(li){li.classList.remove('active');});
+ if(run){
+  var li=document.getElementById('clue-'+d+'-'+run.key.replace(',','-'));
+  if(li)li.classList.add('active');
+  msg.textContent=run.n+'-'+(d==='A'?'Across':'Down')+': '+CLUES[run.key];
+ }
+}
+function focusCell(r,c){
+ var inp=inputs[r+','+c];
+ if(inp){inp.focus();inp.select();}
+}
+function selectCell(r,c,fromClick){
+ var run=findRunContaining(r,c,dir);
+ if(fromClick&&run===curRun){
+  // toggle direction
+  var other=findRunContaining(r,c,dir==='A'?'D':'A');
+  if(other){setActiveRun(other,dir==='A'?'D':'A');}
+ }
+ if(!run)run=findRunContaining(r,c,dir==='A'?'D':'A');
+ if(run)setActiveRun(run,run===findRunContaining(r,c,'A')&&dir==='A'?'A':dir);
+ // ensure direction matches chosen run when switching
+ var inp=inputs[r+','+c];
+ if(inp){
+  document.querySelectorAll('.slot input').forEach(function(x){x.classList.remove('sel');});
+  inp.classList.add('sel');
+ }
+ focusCell(r,c);
+}
+function buildClueList(d){
+ var el=document.getElementById(d==='A'?'acrossList':'downList');
+ runs[d].forEach(function(run){
+  var li=document.createElement('li');
+  li.id='clue-'+d+'-'+run.key.replace(',','-');
+  li.textContent=CLUES[run.key]||'';
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.textContent=run.n;
+  btn.setAttribute('aria-label','Go to '+run.n+' '+(d==='A'?'Across':'Down')+': '+CLUES[run.key]);
+  btn.style.cssText='border-radius:999px;padding:2px 10px;margin-right:6px';
+  btn.addEventListener('click',function(){
+   setActiveRun(run,d);
+   var first=run.cells[0];
+   focusCell(first[0],first[1]);
+   var inp=inputs[first[0]+','+first[1]];
+   if(inp){document.querySelectorAll('.slot input').forEach(function(x){x.classList.remove('sel');});inp.classList.add('sel');}
+  });
+  li.insertBefore(btn,li.firstChild);
+  el.appendChild(li);
+ });
+}
+function checkWin(){
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  if(isBlack(r,c))continue;
+  var inp=inputs[r+','+c];
+  if(!inp.value||inp.value.toUpperCase()!==solutionAt(r,c))return false;
+ }
+ return true;
+}
+function doCheck(){
+ if(won)return;
+ var wrong=0;
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  if(isBlack(r,c))continue;
+  var inp=inputs[r+','+c];
+  inp.classList.remove('wrong','right');
+  if(inp.value){
+   if(inp.value.toUpperCase()===solutionAt(r,c)){inp.classList.add('right');}
+   else{inp.classList.add('wrong');wrong++;}
+  }
+ }
+ if(wrong===0){
+  if(checkWin()){win();}
+  else msg.textContent='All filled letters are correct — keep going!';
+ }else{
+  msg.textContent=wrong+' letter'+(wrong===1?'':'s')+' wrong (marked pink). Fix them up.';
+ }
+}
+function win(){
+ won=true;
+ msg.textContent='🎉 Crossword complete! Every word fits. Press Restart to play again.';
+ statsEl.textContent='Solved! Progress: '+totalCells()+'/'+totalCells();
+}
+function revealWord(){
+ if(won||!curRun)return;
+ curRun.cells.forEach(function(cell){
+  var inp=inputs[cell[0]+','+cell[1]];
+  inp.value=solutionAt(cell[0],cell[1]);
+  inp.classList.remove('wrong');inp.classList.add('right');
+ });
+ updateStats();
+ if(checkWin())win();
+ else msg.textContent='Word revealed. Keep going!';
+}
+function reset(){
+ won=false;inputs={};
+ boardEl.innerHTML='';
+ document.getElementById('acrossList').innerHTML='';
+ document.getElementById('downList').innerHTML='';
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+  var slot=document.createElement('div');slot.className='slot';
+  if(isBlack(r,c)){
+   slot.classList.add('black');
+   slot.setAttribute('aria-label','Black square');
+  }else{
+   var inp=document.createElement('input');
+   inp.type='text';inp.maxLength=1;inp.autocomplete='off';inp.autocapitalize='characters';inp.spellcheck=false;
+   inp.setAttribute('aria-label','Letter at row '+(r+1)+' column '+(c+1));
+   inp.dataset.r=r;inp.dataset.c=c;
+   if(numbers[r+','+c]){
+    var num=document.createElement('span');num.className='num';num.textContent=numbers[r+','+c];
+    slot.appendChild(num);
+   }
+   slot.appendChild(inp);
+   inputs[r+','+c]=inp;
+   (function(r,c,inp){
+    inp.addEventListener('click',function(){selectCell(r,c,true);});
+    inp.addEventListener('focus',function(){selectCell(r,c,false);});
+    inp.addEventListener('input',function(){
+     if(won)return;
+     inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'');
+     inp.classList.remove('wrong','right');
+     updateStats();
+     if(inp.value){
+      advance(r,c);
+      if(checkWin()){win();}
+     }
+    });
+    inp.addEventListener('keydown',function(e){
+     handleKey(e,r,c);
+    });
+   })(r,c,inp);
+  }
+  boardEl.appendChild(slot);
+ }
+ buildClueList('A');buildClueList('D');
+ var first=runs.A[0];
+ setActiveRun(first,'A');
+ updateStats();
+ msg.textContent=first.n+'-Across: '+CLUES[first.key];
+ focusCell(first.cells[0][0],first.cells[0][1]);
+}
+function advance(r,c){
+ if(!curRun)return;
+ var idx=-1;
+ curRun.cells.forEach(function(cell,i){if(cell[0]===r&&cell[1]===c)idx=i;});
+ if(idx>=0&&idx<curRun.cells.length-1){
+  var nxt=curRun.cells[idx+1];
+  focusCell(nxt[0],nxt[1]);
+  var inp=inputs[nxt[0]+','+nxt[1]];
+  if(inp)inp.classList.add('sel');
+ }
+}
+function handleKey(e,r,c){
+ if(e.key==='ArrowRight'){e.preventDefault();var c2=Math.min(N-1,c+1);if(!isBlack(r,c2))selectCell(r,c2,false);}
+ else if(e.key==='ArrowLeft'){e.preventDefault();var c3=Math.max(0,c-1);if(!isBlack(r,c3))selectCell(r,c3,false);}
+ else if(e.key==='ArrowDown'){e.preventDefault();var r2=Math.min(N-1,r+1);if(!isBlack(r2,c))selectCell(r2,c,false);}
+ else if(e.key==='ArrowUp'){e.preventDefault();var r3=Math.max(0,r-1);if(!isBlack(r3,c))selectCell(r3,c,false);}
+ else if(e.key==='Backspace'){
+  var inp=inputs[r+','+c];
+  if(inp.value){inp.value='';updateStats();}
+  else{
+   if(curRun){
+    var idx=-1;
+    curRun.cells.forEach(function(cell,i){if(cell[0]===r&&cell[1]===c)idx=i;});
+    if(idx>0){var prev=curRun.cells[idx-1];focusCell(prev[0],prev[1]);}
+   }
+  }
+ }
+ else if(e.key===' '){e.preventDefault();dirBtn.click();}
+}
+dirBtn.addEventListener('click',function(){
+ var nd=dir==='A'?'D':'A';
+ var active=document.activeElement;
+ var r=active&&active.dataset?+active.dataset.r:0;
+ var c=active&&active.dataset?+active.dataset.c:0;
+ var run=findRunContaining(r,c,nd)||runs[nd][0];
+ if(run)setActiveRun(run,nd);
+ focusCell(run.cells[0][0],run.cells[0][1]);
+});
+document.getElementById('checkBtn').addEventListener('click',doCheck);
+document.getElementById('revealBtn').addEventListener('click',revealWord);
+document.getElementById('restartBtn').addEventListener('click',reset);
+computeRuns();
+reset();
+})();
+</script>
+</body>
+</html>

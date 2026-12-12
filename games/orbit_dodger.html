@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Dodger — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#0284c7;--line:#d7dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#38bdf8}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:#0b1020;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🪐 Orbit Dodger</h1>
+<p class="how">How to play: your ship auto-orbits the planet. Press <b>Space</b>, <b>↑</b>, tap the board, or tap <b>Switch orbit</b> to hop between the inner and outer orbit ring. Asteroids spiral in and out — be on the other ring when they pass! Survive to score. Press <b>P</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="440" height="440" aria-label="Orbit Dodger board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Space or tap Restart to launch.</p>
+<div style="text-align:center;margin-top:6px"><button id="switchBtn" class="primary" type="button" aria-label="Switch orbit ring">⇄ Switch orbit (Space)</button></div>
+<small>Tip: watch the asteroid’s ring marker — rocks flash when they are about to cross your ring.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn'),switchBtn=document.getElementById('switchBtn');
+var W=440,H=440,CX=220,CY=220;
+var RAF=null,last=0,paused=false,over=false,started=false;
+var angle,ring,radiusCur,radiusTgt,rocks,score,best=0,spawnT,survived,invuln;
+try{best=+localStorage.getItem('orbit_best')||0;}catch(e){}
+var RINGS=[86,150];
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best;}
+function spawnRock(){
+ var a=Math.random()*Math.PI*2;
+ var fromRing=Math.random()<0.5?0:1;
+ rocks.push({ang:a,r:RINGS[fromRing],ring:fromRing,vr:(Math.random()<0.7?1:-1)*(18+Math.random()*22),va:(Math.random()*0.6-0.3),size:9+Math.random()*7,rot:Math.random()*6});
+}
+function draw(){
+ ctx.fillStyle='#0b1020';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,255,255,0.5)';
+ for(var i=0;i<50;i++)ctx.fillRect((i*83)%W,(i*61)%H,2,2);
+ // rings
+ ctx.strokeStyle='rgba(125,211,252,0.35)';ctx.setLineDash([6,6]);
+ RINGS.forEach(function(r){ctx.beginPath();ctx.arc(CX,CY,r,0,7);ctx.stroke();});
+ ctx.setLineDash([]);
+ // planet
+ var g=ctx.createRadialGradient(CX-10,CY-12,6,CX,CY,42);
+ g.addColorStop(0,'#7dd3fc');g.addColorStop(1,'#0369a1');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,38,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,0.25)';ctx.beginPath();ctx.arc(CX-13,CY-14,9,0,7);ctx.fill();
+ // rocks
+ for(var k=0;k<rocks.length;k++){var r=rocks[k];
+  var x=CX+Math.cos(r.ang)*r.r,y=CY+Math.sin(r.ang)*r.r;
+  var nearRing=Math.abs(r.r-RINGS[ring])<16;
+  ctx.save();ctx.translate(x,y);ctx.rotate(r.rot);
+  ctx.fillStyle=nearRing?'#fca5a5':'#94a3b8';
+  ctx.beginPath();
+  for(var p=0;p<7;p++){var pa=p/7*Math.PI*2,pr=r.size*(0.7+((p*37)%10)/22);
+   var px2=Math.cos(pa)*pr,py2=Math.sin(pa)*pr;
+   if(p===0)ctx.moveTo(px2,py2);else ctx.lineTo(px2,py2);}
+  ctx.closePath();ctx.fill();ctx.restore();
+ }
+ // ship
+ var sx=CX+Math.cos(angle)*radiusCur,sy=CY+Math.sin(angle)*radiusCur;
+ ctx.save();ctx.translate(sx,sy);ctx.rotate(angle+Math.PI/2);
+ ctx.fillStyle=invuln>0&&Math.floor(invuln*12)%2?'#fde68a':'#38bdf8';
+ ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(9,9);ctx.lineTo(-9,9);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-2,3.5,0,7);ctx.fill();
+ ctx.restore();
+ if(paused&&!over){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Paused',CX,CY);}
+ if(over){ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.fillText('Ship destroyed!',CX,CY-8);ctx.font='18px system-ui';ctx.fillText('Score '+score+' — press Restart to play again',CX,CY+26);}
+}
+function step(dt){
+ angle+=dt*1.55;
+ radiusCur+=(RINGS[ring]-radiusCur)*Math.min(1,dt*7);
+ spawnT-=dt;
+ if(spawnT<=0){spawnRock();spawnT=Math.max(0.55,1.5-survived/90);}
+ survived+=dt;
+ score=Math.floor(survived*10);
+ if(invuln>0)invuln-=dt;
+ var sx=CX+Math.cos(angle)*radiusCur,sy=CY+Math.sin(angle)*radiusCur;
+ for(var i=rocks.length-1;i>=0;i--){var r=rocks[i];
+  r.ang+=r.va*dt+dt*0.15;r.rot+=dt*1.5;
+  r.r+=r.vr*dt;
+  if(r.r<RINGS[0]-30||r.r>RINGS[1]+46){rocks.splice(i,1);continue;}
+  var x=CX+Math.cos(r.ang)*r.r,y=CY+Math.sin(r.ang)*r.r;
+  if(Math.hypot(x-sx,y-sy)<r.size+10){
+   if(invuln>0){rocks.splice(i,1);score+=5;continue;}
+   gameOver();return;
+  }
+ }
+ showScore();
+}
+function loop(t){
+ if(!started)return;
+ var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+ if(!paused&&!over)step(dt);
+ draw();
+ if(!over)RAF=requestAnimationFrame(loop);else RAF=null;
+}
+function gameOver(){
+ over=true;
+ if(score>best){best=score;try{localStorage.setItem('orbit_best',best);}catch(e){}}
+ msg.textContent='Game over! Final score '+score+'. Tap Restart to play again.';
+ showScore();draw();
+}
+function switchRing(){
+ if(over||!started)return;
+ ring=ring===0?1:0;
+ msg.textContent=ring===1?'Outer ring.':'Inner ring.';
+}
+function start(){
+ angle=-Math.PI/2;ring=0;radiusCur=RINGS[0];radiusTgt=RINGS[0];
+ rocks=[];score=0;survived=0;spawnT=0.9;invuln=1.2;
+ paused=false;over=false;started=true;
+ pauseBtn.textContent='Pause';msg.textContent='Launch! Space / tap switches ring.';
+ showScore();
+ if(RAF)cancelAnimationFrame(RAF);
+ last=performance.now();RAF=requestAnimationFrame(loop);draw();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ if(!paused)last=performance.now();
+ draw();
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ if(k===' '||k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();
+  if(!started||over)start();else{if(paused)togglePause(false);switchRing();}}
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+switchBtn.addEventListener('click',function(){if(!started||over)start();else{if(paused)togglePause(false);switchRing();}});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();
+ if(!started||over)start();else{if(paused)togglePause(false);switchRing();}});
+angle=-Math.PI/2;ring=0;radiusCur=RINGS[0];rocks=[];score=0;survived=0;spawnT=0;invuln=0;
+showScore();draw();
+})();
+</script>
+</body>
+</html>

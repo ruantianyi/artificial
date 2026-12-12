@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peg Solitaire — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Peg Solitaire</h1>
+<p class="how">How to play: click a peg, then click an empty hole two squares away in a straight line to jump over the peg between them — that peg is removed. Clear the board down to a single peg in the centre hole to win.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Pegs: 32</span><span>
+<button id="undoBtn" type="button" aria-label="Undo the last move">Undo</button>
+<button id="restartBtn" class="primary" type="button" aria-label="Restart the game">Restart</button></span></div>
+<div class="grid" id="board" role="grid" aria-label="Peg solitaire board. Click a peg, then click the empty hole two squares away to jump over it." style="grid-template-columns:repeat(7,48px)"></div>
+<p class="msg" id="msg" aria-live="polite">Click a peg, then click an empty hole two squares away.</p>
+<small>Goal: leave a single peg in the centre hole. Each jump removes the peg you leap over.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var boardEl=document.getElementById('board'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score');
+var b,sel=null,history=[],over=false;
+function valid(r,c){return (r>=2&&r<=4)||(c>=2&&c<=4);}
+function pegCount(){var n=0;for(var r=0;r<7;r++)for(var c=0;c<7;c++)if(b[r][c])n++;return n;}
+function movesLeft(){
+ for(var r=0;r<7;r++)for(var c=0;c<7;c++){if(!b[r][c])continue;
+  var dirs=[[2,0],[-2,0],[0,2],[0,-2]];
+  for(var d=0;d<4;d++){var mr=r+dirs[d][0]/2,mc=c+dirs[d][1]/2,tr=r+dirs[d][0],tc=c+dirs[d][1];
+   if(tr>=0&&tr<7&&tc>=0&&tc<7&&valid(tr,tc)&&b[mr][mc]&&!b[tr][tc])return true;}}
+ return false;
+}
+function render(){
+ boardEl.innerHTML='';
+ for(var r=0;r<7;r++)for(var c=0;c<7;c++){
+  if(!valid(r,c)){var sp=document.createElement('span');sp.style.height='48px';boardEl.appendChild(sp);continue;}
+  var btn=document.createElement('button');btn.type='button';btn.className='gcell';btn.style.height='48px';
+  btn.setAttribute('aria-label','Row '+(r+1)+' column '+(c+1)+': '+(b[r][c]?'peg':'empty hole'));
+  if(sel&&sel.r===r&&sel.c===c)btn.style.background='var(--accent2)';
+  if(b[r][c])btn.innerHTML='<span aria-hidden="true" style="display:block;width:26px;height:26px;border-radius:50%;background:var(--accent2);border:2px solid rgba(0,0,0,.3)"></span>';
+  else btn.innerHTML='<span aria-hidden="true" style="display:block;width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.25)"></span>';
+  (function(rr,cc){btn.addEventListener('click',function(){clickCell(rr,cc);});})(r,c);
+  boardEl.appendChild(btn);}
+ scoreEl.textContent='Pegs: '+pegCount()+'   Moves made: '+history.length;
+ document.getElementById('undoBtn').disabled=!history.length;
+}
+function clickCell(r,c){
+ if(over)return;
+ if(sel){
+  var dr=r-sel.r,dc=c-sel.c;
+  var straight=(dr===0&&Math.abs(dc)===2)||(dc===0&&Math.abs(dr)===2);
+  if(straight&&!b[r][c]){
+   var mr=sel.r+dr/2,mc=sel.c+dc/2;
+   if(b[mr][mc]){
+    history.push(b.map(function(row){return row.slice();}));
+    b[r][c]=1;b[mr][mc]=0;b[sel.r][sel.c]=0;sel=null;
+    var left=pegCount();
+    if(left===1){over=true;msg.textContent='Brilliant — one peg left in the centre. You win! Press Restart to play again.';}
+    else if(!movesLeft()){over=true;msg.textContent='No moves left with '+left+' pegs remaining. Press Restart (or Undo) to try again.';}
+    else msg.textContent=left+' pegs left. Click a peg to jump.';
+    render();return;
+   }
+  }
+  msg.textContent='You can only jump over an adjacent peg into an empty hole two squares away.';
+  sel=null;render();return;
+ }
+ if(b[r][c]){sel={r:r,c:c};msg.textContent='Peg selected. Click an empty hole two squares away, jumping over a neighbouring peg.';render();}
+ else msg.textContent='Click a peg first, then an empty hole two squares away.';
+}
+function start(){
+ b=[];for(var r=0;r<7;r++){var row=[];for(var c=0;c<7;c++)row.push(valid(r,c)?1:0);b.push(row);}
+ b[3][3]=0;sel=null;history=[];over=false;
+ msg.textContent='Click a peg, then click an empty hole two squares away.';render();
+}
+document.getElementById('undoBtn').addEventListener('click',function(){
+ if(!history.length)return;b=history.pop();sel=null;over=false;
+ msg.textContent='Move undone. '+pegCount()+' pegs on the board.';render();
+});
+document.getElementById('restartBtn').addEventListener('click',start);
+start();
+
+})();
+</script>
+</body>
+</html>

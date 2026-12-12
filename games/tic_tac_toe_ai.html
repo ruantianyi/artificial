@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-Tac-Toe vs AI — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Tic-Tac-Toe vs AI</h1>
+<p class="how">How to play: get three of your marks in a row, column, or diagonal. You play X by default and move first — switch the dropdown to play O. The computer never makes a mistake, so aim for a draw.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">X wins: 0 &nbsp; O wins: 0 &nbsp; Draws: 0</span><span>
+<label for="side">Play as:</label> <select id="side" aria-label="Choose your side"><option value="X" selected>X (first)</option><option value="O">O (second)</option></select>
+<button id="restartBtn" class="primary" type="button" aria-label="Start a new round">New round</button></span></div>
+<div class="grid" id="board" role="grid" aria-label="Tic-tac-toe board" style="grid-template-columns:repeat(3,72px);gap:8px"></div>
+<p class="msg" id="msg" aria-live="polite">Your turn as X. Click a square.</p>
+<small>Tip: press keys 1–9 to play a square. The computer plays perfectly — a draw is a good result.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+var boardEl=document.getElementById('board'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score');
+var sideSel=document.getElementById('side');
+var cells,me,ai,over,busy,tally={X:0,O:0,D:0};
+function winner(bd){for(var i=0;i<LINES.length;i++){var L=LINES[i];if(bd[L[0]]&&bd[L[0]]===bd[L[1]]&&bd[L[1]]===bd[L[2]])return bd[L[0]];}return bd.every(function(x){return x;})?'D':null;}
+function minimax(bd,turn,depth){
+ var w=winner(bd);
+ if(w===ai)return 10-depth;if(w===me)return depth-10;if(w==='D')return 0;
+ var moves=[];
+ for(var i=0;i<9;i++)if(!bd[i])moves.push(i);
+ if(turn===ai){var best=-1e9;for(var j=0;j<moves.length;j++){bd[moves[j]]=ai;var s=minimax(bd,me,depth+1);bd[moves[j]]='';if(s>best)best=s;}return best;}
+ var best2=1e9;for(var k=0;k<moves.length;k++){bd[moves[k]]=me;var s2=minimax(bd,ai,depth+1);bd[moves[k]]='';if(s2<best2)best2=s2;}return best2;
+}
+function aiMove(){
+ var best=-1e9,choice=-1;
+ for(var i=0;i<9;i++){if(cells[i])continue;cells[i]=ai;var s=minimax(cells,me,0);cells[i]='';if(s>best){best=s;choice=i;}}
+ if(choice>=0)cells[choice]=ai;
+}
+function render(){
+ boardEl.innerHTML='';
+ for(var i=0;i<9;i++){var b=document.createElement('button');b.type='button';b.className='gcell';b.style.height='72px';b.style.fontSize='2.2rem';b.style.background='var(--cell)';
+  b.textContent=cells[i]||'';b.setAttribute('aria-label','Square '+(i+1)+(cells[i]?': '+cells[i]:': empty'));
+  if(cells[i])b.disabled=true;
+  (function(ii){b.addEventListener('click',function(){play(ii);});})(i);
+  boardEl.appendChild(b);}
+ scoreEl.textContent='X wins: '+tally.X+'   O wins: '+tally.O+'   Draws: '+tally.D;
+}
+function checkEnd(){
+ var w=winner(cells);if(!w)return false;
+ over=true;
+ if(w==='D'){tally.D++;msg.textContent='Draw! Nobody wins. Press New round to play again.';}
+ else{tally[w]++;msg.textContent=(w===me?'You win! Well played.':'The computer wins.')+' Press New round to play again.';}
+ return true;
+}
+function maybeAI(){
+ if(over||busy)return;
+ if(cells.some(function(x){return !x;})&&winner(cells)===null&&cells.filter(function(x){return x;}).length%2===(me==='O'?0:1)&&me==='O'){
+  busy=true;msg.textContent='Computer is thinking…';render();
+  setTimeout(function(){aiMove();busy=false;if(!checkEnd())msg.textContent='Your turn as '+me+'. Click a square.';render();},400);
+ }
+}
+function play(i){
+ if(over||busy||cells[i])return;
+ if(me==='O'&&cells.filter(function(x){return x;}).length%2===0&&winner(cells)===null){msg.textContent='Computer moves first — wait a moment.';return;}
+ cells[i]=me;
+ if(checkEnd()){render();return;}
+ msg.textContent='Computer is thinking…';render();
+ busy=true;
+ setTimeout(function(){aiMove();busy=false;if(!checkEnd())msg.textContent='Your turn as '+me+'. Click a square.';render();},400);
+}
+function start(){
+ cells=['','','','','','','','',''];me=sideSel.value;ai=me==='X'?'O':'X';over=false;busy=false;
+ msg.textContent='Your turn as '+me+'. Click a square.';render();
+ if(me==='O'){busy=true;msg.textContent='Computer (X) moves first…';render();
+  setTimeout(function(){aiMove();busy=false;msg.textContent='Your turn as O. Click a square.';render();},500);}
+}
+sideSel.addEventListener('change',start);
+document.getElementById('restartBtn').addEventListener('click',start);
+document.addEventListener('keydown',function(e){
+ var n=parseInt(e.key,10);if(n>=1&&n<=9)play(n-1);
+});
+start();
+
+})();
+</script>
+</body>
+</html>

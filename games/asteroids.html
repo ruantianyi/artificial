@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asteroids — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--board:#0b1020}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.02rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+canvas{display:block;width:100%;height:auto;background:var(--board);border:1px solid var(--line);border-radius:12px;touch-action:none}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pad button{min-width:64px;height:52px;font-size:1.1rem;touch-action:none;user-select:none}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<h1>☄️ Asteroids</h1>
+<p class="how">How to play: rotate with <b>← →</b> or <b>A D</b>, thrust with <b>↑</b> or <b>W</b>, fire with <b>Space</b>. Blast every rock — big rocks split into smaller ones. You have 3 lives. Press <b>P</b> or <b>Esc</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Lives: 3 &nbsp; Wave: 1</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<canvas id="board" width="640" height="480" aria-label="Asteroids game board"></canvas>
+<p class="msg" id="msg" aria-live="polite">Press Restart or Space to launch.</p>
+<div class="pad" aria-label="Touch controls">
+<button type="button" data-k="left" aria-label="Rotate left">⟲</button>
+<button type="button" data-k="fire" aria-label="Fire">● Fire</button>
+<button type="button" data-k="thrust" aria-label="Thrust">▲ Thrust</button>
+<button type="button" data-k="right" aria-label="Rotate right">⟳</button>
+</div>
+<small>Tip: big rock 20 pts, medium 50, small 100. Clear a wave to advance. Drifting with no thrust still works — space has no friction.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var W=640,H=480;
+var ship,bullets,rocks,parts,particles,score,lives,wave,paused,over,started,keys,lastT,rafId,spawnShield,best=0;
+try{best=+localStorage.getItem('asteroids_best')||0;}catch(e){}
+function showScore(){scoreEl.textContent='Score: '+score+'  Best: '+best+'  Lives: '+Math.max(0,lives)+'  Wave: '+wave;}
+function rand(a,b){return a+Math.random()*(b-a);}
+function newShip(){
+  ship={x:W/2,y:H/2,vx:0,vy:0,a:-Math.PI/2,r:11,dead:0};
+  spawnShield=110;
+}
+function makeRock(x,y,size){
+  var r={x:x,y:y,vx:rand(-55,55),vy:rand(-55,55),a:rand(0,6.28),spin:rand(-1.4,1.4),size:size,n:9,off:[]};
+  r.r=size===3?46:size===2?26:14;
+  for(var i=0;i<r.n;i++)r.off.push(rand(0.72,1.12));
+  return r;
+}
+function spawnWave(){
+  rocks=[];
+  var n=3+wave;
+  for(var i=0;i<n;i++){
+    var x,y,tries=0;
+    do{x=rand(30,W-30);y=rand(30,H-30);tries++;}while(Math.hypot(x-ship.x,y-ship.y)<150&&tries<20);
+    rocks.push(makeRock(x,y,3));
+  }
+}
+function explode(x,y,color,n){
+  for(var i=0;i<n;i++)particles.push({x:x,y:y,vx:rand(-130,130),vy:rand(-130,130),life:rand(0.25,0.7),t:0,color:color,s:rand(1.5,3)});
+}
+function addScore(v){
+  score+=v;
+  if(score>best){best=score;try{localStorage.setItem('asteroids_best',best);}catch(e){}}
+}
+function reset(){
+  score=0;lives=3;wave=1;bullets=[];parts=[];particles=[];paused=false;over=false;started=true;keys={};
+  newShip();spawnWave();
+  pauseBtn.textContent='Pause';showScore();
+  msg.textContent='Wave '+wave+'! Blast all the rocks.';
+  lastT=performance.now();
+  if(rafId)cancelAnimationFrame(rafId);
+  rafId=requestAnimationFrame(loop);
+}
+function gameOver(){
+  over=true;started=false;
+  msg.textContent='Game over! Final score '+score+'. Press Restart or Space to play again.';
+  showScore();
+}
+function wrap(o){
+  if(o.x<-20)o.x=W+20; if(o.x>W+20)o.x=-20;
+  if(o.y<-20)o.y=H+20; if(o.y>H+20)o.y=-20;
+}
+function fire(){
+  if(!started||paused||over||ship.dead>0)return;
+  bullets.push({x:ship.x+Math.cos(ship.a)*14,y:ship.y+Math.sin(ship.a)*14,vx:Math.cos(ship.a)*340+ship.vx,vy:Math.sin(ship.a)*340+ship.vy,t:0});
+}
+function hitShip(){
+  if(spawnShield>0||ship.dead>0)return;
+  explode(ship.x,ship.y,'#fbbf24',26);
+  lives--;ship.dead=95;ship.vx=0;ship.vy=0;ship.x=W/2;ship.y=H/2;ship.a=-Math.PI/2;
+  spawnShield=130;
+  showScore();
+  if(lives<=0){gameOver();}
+  else msg.textContent='Ship lost! '+lives+' lives left. Shields recharging…';
+}
+function step(dt){
+  if(spawnShield>0)spawnShield--;
+  if(ship.dead>0)ship.dead--;
+  var rot=3.1,thrust=210;
+  if(keys.left)ship.a-=rot*dt;
+  if(keys.right)ship.a+=rot*dt;
+  if(keys.thrust){
+    ship.vx+=Math.cos(ship.a)*thrust*dt;
+    ship.vy+=Math.sin(ship.a)*thrust*dt;
+    if(Math.random()<0.6)particles.push({x:ship.x-Math.cos(ship.a)*12,y:ship.y-Math.sin(ship.a)*12,vx:-Math.cos(ship.a)*90+rand(-20,20),vy:-Math.sin(ship.a)*90+rand(-20,20),life:0.35,t:0,color:'#fb923c',s:2});
+  }
+  ship.x+=ship.vx*dt;ship.y+=ship.vy*dt;wrap(ship);
+  for(var i=bullets.length-1;i>=0;i--){
+    var b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt;wrap(b);
+    if(b.t>1.1){bullets.splice(i,1);continue;}
+    var hit=false;
+    for(var j=rocks.length-1;j>=0;j--){
+      var r=rocks[j];
+      if(Math.hypot(b.x-r.x,b.y-r.y)<r.r){
+        hit=true;bullets.splice(i,1);
+        var pts=r.size===3?20:r.size===2?50:100;
+        addScore(pts);
+        explode(r.x,r.y,'#cbd5e1',14);
+        rocks.splice(j,1);
+        if(r.size>1){
+          for(var k=0;k<2;k++){
+            var nr=makeRock(r.x,r.y,r.size-1);
+            nr.vx+=rand(-60,60);nr.vy+=rand(-60,60);
+            rocks.push(nr);
+          }
+        }
+        showScore();
+        break;
+      }
+    }
+    if(hit)continue;
+  }
+  for(var m=rocks.length-1;m>=0;m--){
+    var rk=rocks[m];
+    rk.x+=rk.vx*dt;rk.y+=rk.vy*dt;rk.a+=rk.spin*dt;wrap(rk);
+    if(Math.hypot(rk.x-ship.x,rk.y-ship.y)<rk.r+ship.r*0.8){
+      hitShip();
+      if(!over){explode(rk.x,rk.y,'#cbd5e1',16);rocks.splice(m,1);if(rk.size>1){rocks.push(makeRock(rk.x,rk.y,rk.size-1));}}
+    }
+  }
+  for(var p=particles.length-1;p>=0;p--){
+    var pt=particles[p];pt.t+=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;
+    if(pt.t>=pt.life)particles.splice(p,1);
+  }
+  if(rocks.length===0&&!over){
+    wave++;addScore(250);spawnWave();spawnShield=Math.max(spawnShield,90);
+    msg.textContent='Wave clear! +250 bonus. Wave '+wave+' incoming…';
+    showScore();
+  }
+}
+function drawRock(r){
+  ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.a);
+  ctx.beginPath();
+  for(var i=0;i<r.n;i++){
+    var ang=i/r.n*Math.PI*2,rad=r.r*r.off[i];
+    var px=Math.cos(ang)*rad,py=Math.sin(ang)*rad;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.fillStyle='#475569';ctx.fill();
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2;ctx.stroke();
+  ctx.restore();
+}
+function draw(){
+  ctx.fillStyle='#0b1020';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#94a3b8';
+  for(var s=0;s<70;s++){
+    var sx=(s*97+40)%W,sy=(s*57+30)%H;
+    ctx.globalAlpha=0.25+((s%5)/10);
+    ctx.fillRect(sx,sy,2,2);
+  }
+  ctx.globalAlpha=1;
+  var i;
+  for(i=0;i<rocks.length;i++)drawRock(rocks[i]);
+  ctx.fillStyle='#fde68a';
+  for(i=0;i<bullets.length;i++){ctx.beginPath();ctx.arc(bullets[i].x,bullets[i].y,3,0,7);ctx.fill();}
+  for(i=0;i<particles.length;i++){
+    var p=particles[i];ctx.globalAlpha=Math.max(0,1-p.t/p.life);
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(ship.dead<=0){
+    var blink=spawnShield>0&&(Math.floor(spawnShield/6)%2===0);
+    if(!blink){
+      ctx.save();ctx.translate(ship.x,ship.y);ctx.rotate(ship.a+Math.PI/2);
+      ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(10,10);ctx.lineTo(0,5);ctx.lineTo(-10,10);ctx.closePath();
+      ctx.fillStyle='#e2e8f0';ctx.fill();ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.stroke();
+      ctx.restore();
+      if(keys.thrust){
+        ctx.save();ctx.translate(ship.x,ship.y);ctx.rotate(ship.a+Math.PI/2);
+        ctx.beginPath();ctx.moveTo(-5,9);ctx.lineTo(0,20+Math.random()*8);ctx.lineTo(5,9);ctx.closePath();
+        ctx.fillStyle='#fb923c';ctx.fill();ctx.restore();
+      }
+    }
+    if(spawnShield>0){
+      ctx.beginPath();ctx.arc(ship.x,ship.y,22,0,7);
+      ctx.strokeStyle='rgba(56,189,248,0.7)';ctx.lineWidth=2;ctx.stroke();
+    }
+  }
+  ctx.fillStyle='#e8eefc';ctx.font='bold 15px system-ui';ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.fillText('Wave '+wave+'  Rocks: '+rocks.length,12,10);
+  if(paused&&!over){
+    ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 32px system-ui';ctx.textAlign='center';
+    ctx.fillText('Paused',W/2,H/2-10);
+    ctx.font='17px system-ui';ctx.fillText('Press P or Esc to resume',W/2,H/2+24);
+  }
+  if(over){
+    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 34px system-ui';ctx.textAlign='center';
+    ctx.fillText('Game Over',W/2,H/2-34);
+    ctx.font='19px system-ui';
+    ctx.fillText('Score '+score+' — press Restart to play again',W/2,H/2+4);
+  }
+}
+function loop(now){
+  var dt=Math.min(0.033,(now-lastT)/1000||0.016);
+  lastT=now;
+  if(!paused&&!over)step(dt);
+  draw();
+  if(!over)rafId=requestAnimationFrame(loop);
+  else{draw();}
+}
+function togglePause(){
+  if(over||!started)return;
+  paused=!paused;
+  pauseBtn.textContent=paused?'Resume':'Pause';
+  msg.textContent=paused?'Paused. Press P to resume.':'Resumed — good flying!';
+  lastT=performance.now();
+  if(!paused&&started){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);}
+  draw();
+}
+var KEYMAP={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'thrust',a:'left',d:'right',w:'thrust',A:'left',D:'right',W:'thrust'};
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='p'||k==='P'||k==='Escape'){if(started)togglePause();e.preventDefault();return;}
+  if(k===' '){e.preventDefault();if(!started||over){reset();}else if(paused){togglePause();}else fire();return;}
+  var m=KEYMAP[k];
+  if(m){keys[m]=true;e.preventDefault();if(!started||over)reset();if(paused)togglePause();}
+  if(k==='ArrowDown')e.preventDefault();
+});
+document.addEventListener('keyup',function(e){
+  var m=KEYMAP[e.key];
+  if(m)keys[m]=false;
+});
+pauseBtn.addEventListener('click',function(){if(!started)reset();else togglePause();});
+restartBtn.addEventListener('click',reset);
+document.querySelectorAll('[data-k]').forEach(function(b){
+  var name=b.getAttribute('data-k');
+  function press(e){
+    e.preventDefault();
+    if(!started||over)reset();
+    if(paused)togglePause();
+    if(name==='fire')fire();else keys[name]=true;
+  }
+  function release(e){e.preventDefault();if(name!=='fire')keys[name]=false;}
+  b.addEventListener('pointerdown',press);
+  b.addEventListener('pointerup',release);
+  b.addEventListener('pointerleave',release);
+  b.addEventListener('pointercancel',release);
+});
+score=0;lives=3;wave=1;bullets=[];rocks=[];particles=[];paused=false;over=false;started=false;keys={};spawnShield=0;
+newShip();
+for(var si=0;si<4;si++)rocks.push(makeRock(rand(50,W-50),rand(50,H-50),3));
+showScore();draw();
+})();
+</script>
+</body>
+</html>

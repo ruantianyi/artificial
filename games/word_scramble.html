@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Scramble — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#16a34a;--accent2:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a;--warn:#d97706;--cell:#dbe7d3;--cell2:#b9d3a5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#4ade80;--accent2:#5b8cff;--bad:#f87171;--good:#4ade80;--warn:#fbbf24;--cell:#1d2c3f;--cell2:#263a55}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(580px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.6rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:transparent}
+button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:transparent}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:10px 0}
+small{color:var(--muted);display:block;text-align:center;margin-top:10px}
+select,input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.grid{display:grid;gap:4px;justify-content:center;margin:8px 0}
+.gcell{border:1px solid var(--line);border-radius:8px;background:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-weight:700}
+.gcell:hover,.gcell:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.gcell:disabled{cursor:default;opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Word Scramble</h1>
+<p class="how">How to play: the letters of a word are jumbled. Type the correct word and press Enter before the 30-second clock runs out. You get 3 tries per word. Faster solves earn bonus points; a hint costs 15 points. Score as much as you can over 10 words.</p>
+
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp;·&nbsp; Word 1 of 10</span><span>
+<button id="hintBtn" type="button" aria-label="Show a hint: first letter and clue, costs 15 points">Hint (−15)</button>
+<button id="skipBtn" type="button" aria-label="Skip this word">Skip</button>
+<button id="restartBtn" class="primary" type="button" aria-label="Restart with new words">Restart</button></span></div>
+<p style="text-align:center;font-size:1.9rem;font-weight:800;letter-spacing:.35em;margin:12px 0" id="scrambled" aria-label="Scrambled word"></p>
+<p style="text-align:center;color:var(--muted);margin:4px 0">Time left: <b id="clock">30s</b> &nbsp;·&nbsp; Attempts: <b id="triesLeft">3</b></p>
+<form id="guessForm" class="row">
+<label for="guess" class="score">Your guess:</label>
+<input id="guess" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:200px;text-align:center;font-size:1.15rem;text-transform:uppercase" aria-label="Type the unscrambled word and press Enter">
+<button class="primary" type="submit" aria-label="Submit guess">Guess</button>
+</form>
+<p class="msg" id="msg" aria-live="polite">Unscramble the word before the clock runs out!</p>
+<small>Tip: press Enter to guess. A hint shows the clue and first letter but costs 15 points. You get 3 tries per word.</small>
+
+</main>
+<script>
+(function(){
+"use strict";
+
+var WORDS=[['banana','Yellow fruit'],['garden','Where flowers grow'],['planet','Earth is one'],['bridge','Crosses a river'],['window','Glass in a wall'],['rocket','Flies to space'],['tiger','Striped big cat'],['purple','Colour of grapes'],['hammer','Tool for nails'],['snowman','Built from snow'],['compass','Points north'],['volcano','Erupts with lava'],['penguin','Flightless Antarctic bird'],['treasure','Pirate gold'],['umbrella','Rain protection'],['wizard','Magic spell caster'],['carousel','Merry-go-round'],['chocolate','Sweet treat from cocoa'],['lighthouse','Guides ships at night'],['telescope','Sees stars up close'],['butterfly','Colourful winged insect'],['adventure','An exciting journey'],['rainbow','Arc after rain'],['fireworks','Explosive sky display'],['kangaroo','Hopping Australian animal'],['waterfall','Falling river water'],['dragonfly','Four-winged insect'],['mountain','Tall land peak'],['skyscraper','Very tall building'],['crocodile','Armoured river reptile'],['strawberry','Red seeded berry'],['orchestra','Group of musicians'],['snowflake','Unique ice crystal'],['laboratory','Science workspace'],['helicopter','Rotor aircraft']];
+var scrEl=document.getElementById('scrambled'),msg=document.getElementById('msg'),scoreEl=document.getElementById('score');
+var guessEl=document.getElementById('guess'),clockEl=document.getElementById('clock'),triesEl=document.getElementById('triesLeft');
+var pool,word,hint,scrambled,round,score,tries,timeLeft,timer,over,hintUsed;
+function shuffleStr(s){var a=s.split('');for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a.join('');}
+function makeScramble(w){var s,tries2=0;do{s=shuffleStr(w);tries2++;}while(s===w&&tries2<40);if(s===w)s=w.slice(1)+w[0];return s;}
+function render(){
+ scrEl.textContent=scrambled.split('').join(' ');
+ scrEl.setAttribute('aria-label','Scrambled word: '+scrambled.split('').join(', '));
+ clockEl.textContent=timeLeft+'s';triesEl.textContent=tries;
+ scoreEl.textContent='Score: '+score+'   \u00B7   Word '+Math.min(round+1,10)+' of 10';
+}
+function stopTimer(){clearInterval(timer);}
+function newWord(){
+ stopTimer();
+ if(round>=10){over=true;msg.textContent='Game over — final score '+score+'. Press Restart to play with new words.';
+  scrEl.textContent='###';guessEl.disabled=true;render();return;}
+ var pick=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+ word=pick[0];hint=pick[1];hintUsed=false;tries=3;timeLeft=30;
+ scrambled=makeScramble(word);
+ guessEl.value='';guessEl.disabled=false;guessEl.focus();
+ msg.textContent='Unscramble the word! ('+word.length+' letters)';
+ render();
+ timer=setInterval(function(){timeLeft--;clockEl.textContent=timeLeft+'s';
+  if(timeLeft<=0){stopTimer();msg.textContent='Time up! The word was '+word.toUpperCase()+'.';
+   word=null;round++;setTimeout(newWord,1600);}},1000);
+}
+function revealAndNext(prefix){
+ stopTimer();round++;
+ msg.textContent=prefix+' The word was '+word.toUpperCase()+'.';
+ word=null;
+ setTimeout(newWord,1600);
+}
+document.getElementById('guessForm').addEventListener('submit',function(e){
+ e.preventDefault();if(over||!word)return;
+ var g=guessEl.value.trim().toLowerCase();
+ if(!g)return;
+ if(g===word){stopTimer();var pts=50+word.length*5+timeLeft*2-(hintUsed?15:0);score+=pts;
+  msg.textContent='Correct! '+word.toUpperCase()+' — +'+pts+' points.';
+  round++;word=null;guessEl.value='';render();setTimeout(newWord,1400);}
+ else{tries--;render();
+  if(tries<=0)revealAndNext('Out of tries!');
+  else{msg.textContent='Not quite — '+tries+' tries left. Look at the letters again.';guessEl.value='';guessEl.focus();}}
+});
+document.getElementById('hintBtn').addEventListener('click',function(){
+ if(over||!word||hintUsed)return;hintUsed=true;score=Math.max(0,score-15);
+ msg.textContent='Clue: '+hint+'. First letter: '+word[0].toUpperCase()+'. (−15 points)';render();
+});
+document.getElementById('skipBtn').addEventListener('click',function(){if(!over&&word)revealAndNext('Skipped!');});
+document.getElementById('restartBtn').addEventListener('click',start);
+function start(){
+ pool=WORDS.slice();score=0;round=0;over=false;
+ guessEl.disabled=false;newWord();
+}
+start();
+
+})();
+</script>
+</body>
+</html>

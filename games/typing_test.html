@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Test — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#2563eb;--line:#d7dee8;--bad:#dc2626;--good:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#5b8cff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.stats{font-weight:700;font-variant-numeric:tabular-nums}
+#text{font-size:1.3rem;line-height:1.7;letter-spacing:.02em;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:7em;user-select:none}
+#text .ch{color:var(--muted)}
+#text .ch.ok{color:var(--good)}
+#text .ch.bad{color:#fff;background:var(--bad);border-radius:3px}
+#text .ch.cur{outline:2px solid var(--accent);outline-offset:1px;border-radius:3px;background:rgba(37,99,235,.12)}
+#input{width:100%;font:inherit;font-size:1rem;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+#input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.msg{min-height:1.5em;text-align:center;font-weight:700;margin:12px 0 4px}
+small{color:var(--muted);display:block;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>⌨️ Typing Test</h1>
+<p class="how">How to play: type the passage exactly as shown in the box below. You have <b>30 seconds</b>. Green letters are correct, red letters are mistakes. WPM counts correct words per minute.</p>
+<div class="bar">
+<span class="stats" id="stats" aria-live="polite">Time: 30s · WPM: 0 · Accuracy: —</span>
+<button type="button" id="restartBtn" class="primary" aria-label="Restart test">Restart</button>
+</div>
+<div id="text" aria-label="Text to type"></div>
+<label for="input" class="stats" style="font-size:.9rem">Type here:</label>
+<input id="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typing input. Type the passage shown above.">
+<p class="msg" id="msg" aria-live="polite">Click the box and start typing — the clock starts on your first keypress.</p>
+<small>Tip: keep a steady rhythm. Accuracy matters more than raw speed.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var TEXTS=[
+ "The quick brown fox jumps over the lazy dog near the river bank on a sunny morning.",
+ "Practice makes perfect when you type with care and focus on every single letter you press.",
+ "A journey of a thousand miles begins with a single step taken in the right direction today.",
+ "Reading books every day helps your mind grow stronger and opens doors to new ideas and places.",
+ "The early bird catches the worm while the second mouse gets the cheese at the end of the day."
+];
+var DURATION=30;
+var textEl=document.getElementById('text'),input=document.getElementById('input');
+var statsEl=document.getElementById('stats'),msg=document.getElementById('msg');
+var passage="",started=false,finished=false,timeLeft=DURATION,timerId=null,startStamp=0;
+function setStats(wpm,acc){
+ statsEl.textContent='Time: '+timeLeft+'s · WPM: '+wpm+' · Accuracy: '+acc;
+}
+function render(chars){
+ textEl.innerHTML='';
+ for(var i=0;i<passage.length;i++){
+  var sp=document.createElement('span');
+  sp.className='ch';
+  if(finished){/* final classes below */}
+  else if(i<chars.length){sp.classList.add(chars[i]===passage[i]?'ok':'bad');}
+  else if(i===chars.length){sp.classList.add('cur');}
+  if(finished&&i<chars.length)sp.classList.add(chars[i]===passage[i]?'ok':'bad');
+  sp.textContent=passage[i];
+  textEl.appendChild(sp);
+ }
+}
+function compute(chars){
+ var correct=0;
+ for(var i=0;i<chars.length&&i<passage.length;i++)if(chars[i]===passage[i])correct++;
+ var elapsed=started?((Date.now()-startStamp)/1000):0;
+ if(finished)elapsed=DURATION;
+ var minutes=elapsed/60;
+ var wpm=minutes>0?Math.round((correct/5)/minutes):0;
+ var acc=chars.length?Math.round(correct/chars.length*100)+'%':'—';
+ return {correct:correct,wpm:wpm,acc:acc};
+}
+function startTimer(){
+ if(timerId)return;
+ startStamp=Date.now();
+ timerId=setInterval(function(){
+  timeLeft--;
+  var c=compute(input.value);
+  setStats(c.wpm,c.acc);
+  if(timeLeft<=0){finish();}
+ },1000);
+}
+function finish(){
+ finished=true;
+ if(timerId){clearInterval(timerId);timerId=null;}
+ timeLeft=0;input.disabled=true;
+ var c=compute(input.value);
+ setStats(c.wpm,c.acc);
+ msg.textContent='⏱ Time up! You scored '+c.wpm+' WPM with '+c.acc+' accuracy ('+c.correct+' correct characters). Press Restart to try a new passage.';
+ render(input.value);
+}
+function reset(){
+ passage=TEXTS[Math.floor(Math.random()*TEXTS.length)];
+ started=false;finished=false;timeLeft=DURATION;startStamp=0;
+ if(timerId){clearInterval(timerId);timerId=null;}
+ input.value='';input.disabled=false;
+ setStats(0,'—');
+ msg.textContent='Click the box and start typing — the clock starts on your first keypress.';
+ render('');
+ input.focus();
+}
+input.addEventListener('input',function(){
+ if(finished)return;
+ if(!started&&input.value.length>0){started=true;startTimer();}
+ var v=input.value;
+ if(v.length>passage.length){v=v.slice(0,passage.length);input.value=v;}
+ render(v);
+ var c=compute(v);setStats(c.wpm,c.acc);
+ if(v===passage){finish();msg.textContent='🎉 Perfect! You finished the whole passage in time. Press Restart for a new one.';}
+});
+input.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&finished){e.preventDefault();reset();}
+});
+document.getElementById('restartBtn').addEventListener('click',reset);
+textEl.addEventListener('click',function(){input.focus();});
+reset();
+})();
+</script>
+</body>
+</html>

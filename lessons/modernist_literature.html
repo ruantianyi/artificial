@@ -113,6 +113,11 @@ aside.toc>b{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;
 <div class="check" data-check data-answer="13"><div class="check-q"><span class="check-num">5</span><span>How many stanzas circle the blackbird in Stevens's 1917 poem?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 <div class="check" data-check data-answer="[&quot;finnegans wake&quot;, &quot;wake&quot;]"><div class="check-q"><span class="check-num">6</span><span>Which 1939 Joyce work loops its last sentence into its first?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 </section>
+<section class="lang-lab" id="language-lab"><div class="checks-title">Writing lab: break the timeline</div><p class="review-lede">Three short writing exercises in the modernist manner. Write, press Check my writing, and revise until every criterion passes.</p>
+<div data-le-exercise="mod-stream-consciousness"></div>
+<div data-le-exercise="mod-identify-techniques"></div>
+<div data-le-exercise="mod-revise-timeline"></div>
+</section>
 <section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow">Assessment</div><h2>Final test</h2><p>Sampled across every chapter under time. Feedback arrives after you submit.</p></div></div><div id="quiz-list"></div></section>
 </div></div>
 </main>
@@ -238,5 +243,56 @@ aside.toc>b{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;
 <script src="../quiz_engine.js"></script>
 <script src="../ai_lesson.js"></script>
 <script src="../ai_help.js"></script>
+<script src="../language_engine.js"></script>
+<script>
+if (window.LE) {
+  LE.registerLesson('modernist_literature', { exercises: [
+    {
+      id: "mod-stream-consciousness",
+      kind: "respond",
+      title: "Stream of consciousness: one kitchen morning",
+      prompt: "<p>Write a stream-of-consciousness paragraph about an ordinary kitchen morning, in the manner of Joyce or Woolf: let thought move by free association from sight to memory to sensory detail, in fragments rather than tidy sentences.</p><p>Use association markers such as \"and then\", \"—\", \"suddenly\", \"oh\" or \"wait\", and ground the flow in the senses with words such as smell, sound, light, texture or taste. Aim for 120–180 words in 3–9 sentences — fragmented cadence, not smooth narration.</p>",
+      minWords: 120,
+      criteria: [
+        { id: "length", label: "120–180 words", test: "wordBand", arg: { min: 120, max: 180 }, weight: 2, hint: "Write 120–180 words. Count as you go: a vivid morning needs room for at least three sensory associations.", passHint: "Good length — the paragraph has room to wander and land." },
+        { id: "cadence", label: "Fragmented cadence (3–9 sentences)", test: "sentenceCountRange", arg: { min: 3, max: 9 }, weight: 2, hint: "Use 3–9 sentences. Break the flow into short bursts and fragments instead of a few long, balanced sentences.", passHint: "Fragmented cadence achieved — the sentences jump like thought does." },
+        { id: "association", label: "Free-association markers", test: "anyOf", arg: ["and then", "—", "suddenly", "oh", "wait"], weight: 2, hint: "Add free-association markers: \"and then\", a spaced dash \" — \", \"suddenly\", \"oh\" or \"wait\" to leap from thought to thought.", passHint: "The associations leap convincingly from one thought to the next." },
+        { id: "sensory", label: "Sensory grounding", test: "anyOf", arg: ["smell", "smells", "sound", "sounds", "light", "texture", "taste", "tastes"], weight: 2, hint: "Ground the paragraph in a sense using smell, sound, light, texture or taste — name the sense itself at least once.", passHint: "Sensory detail anchors the stream — thought stays in the body." }
+      ],
+      model: "The kettle is taking forever and the light through the kitchen window is all grey steam and November — suddenly mother humming in the hall, that tune from the wireless years ago, and then the smell of toast catching, burnt edge, butter, oh, the clock ticking too loud, socks cold on the lino, wait, did I lock the door or only dream it? Outside a bus sighs and somebody laughs with gravel in it, and the newspaper headline nobody reads, rent due, rain coming in sideways under the frame, my thumb aching where the ring bites. And then — yes — the thought of summer, bare feet on warm boards, plums split open, juice on the wrist, a name half remembered, Clara? Claire? gone. The kettle clicking itself off, silence after it, enormous silence. And I am still standing there with the cold cup, listening to the house tick, thinking nothing finished, everything beginning again — and then, oh, the toast."
+    },
+    {
+      id: "mod-identify-techniques",
+      kind: "identify",
+      title: "Identify two techniques and their effects",
+      prompt: "<p>Read the fragmented excerpt below. Identify TWO distinct modernist techniques in it and explain the effect of each. Name the technique, point to where it appears, and say what it does to the reader.</p><p>Useful terms from this lesson: fragmentation, stream of consciousness, interior monologue, sensory flux, allusion, the mythic method, repetition. Aim for 80–130 words.</p>",
+      passage: "Tram screech — sparks — metal on metal — bells, one, two, not hers, never yours — Penelope at the loom pretending not to wait — rain on hot stone, juniper, her mother’s kitchen gone — yes yes and the tide coming in coming in — fragment, glass under shoe, fragment. (Invented excerpt, in the modernist manner.)",
+      minWords: 80,
+      criteria: [
+        { id: "technique-a", label: "First technique named (fragmentation or stream of consciousness)", test: "anyOf", arg: ["fragmentation", "fragmented", "fragments", "fragment", "stream of consciousness", "interior monologue", "free association", "sensory flux"], weight: 2, hint: "Name a first technique from the form itself: fragmentation (the shards and dashes) or stream of consciousness (the sensory flux).", passHint: "First technique identified from the passage form." },
+        { id: "technique-b", label: "Second technique named (allusion or repetition)", test: "anyOf", arg: ["allusion", "alludes", "mythic method", "mythic", "penelope", "odyssey", "repetition", "repeated", "refrain", "refrains"], weight: 2, hint: "Name a second, different technique: allusion (Penelope at the loom) or repetition (the circling \"yes yes\").", passHint: "Second, distinct technique identified — two techniques, not one twice." },
+        { id: "effects", label: "Effects explained with effect verbs", test: "anyOf", arg: ["creates", "create", "reveals", "reveal", "suggests", "suggest", "mirrors", "mirror", "shows", "show", "forces", "produces", "emphasizes", "emphasises", "conveys", "leaves"], weight: 2, hint: "Explain what each technique does using an effect verb such as creates, reveals, suggests, mirrors or forces.", passHint: "Effects are argued, not just techniques listed." },
+        { id: "length", label: "80–130 words", test: "wordBand", arg: { min: 80, max: 130 }, weight: 1, hint: "Write 80–130 words: two techniques plus their effects need about 100 words.", passHint: "Length fits two techniques and their effects." }
+      ],
+      model: "The passage uses fragmentation, breaking the tram screech into shards separated by dashes, and this creates a broken, stunned rhythm rather than a smooth story. It also works through allusion, casting the waiting woman as Penelope, which suggests that ordinary waiting carries an ancient, epic weight. The effect is that the reader must assemble the scene from pieces, so meaning feels earned rather than handed over. Repetition in the closing yes shows consciousness circling back on itself, trapped in the moment it cannot leave."
+    },
+    {
+      id: "mod-revise-timeline",
+      kind: "revise",
+      title: "Rewrite the timeline: fragmented and achronological",
+      prompt: "<p>Rewrite the linear summary below as a fragmented, achronological telling in the modernist manner. Keep the facts — the suitcase, the train and the cottage must all survive — but abandon the orderly march of events.</p><p>Open in the middle or at the end, circle back, and let sensory fragments carry the story. Do not retell it with chronological openers such as \"then she\" or \"first, Mara\". Use 2–6 sentences.</p>",
+      passage: "First, Mara packed her suitcase the night before the move. Then she locked the flat, carried the suitcase downstairs, and caught the early train to the coast. Finally she reached the cottage, opened its blue door, and lit a fire in the cold room.",
+      minWords: 35,
+      criteria: [
+        { id: "facts", label: "All three facts kept (suitcase, train, cottage)", test: "contains", arg: ["suitcase", "train", "cottage"], weight: 3, hint: "Keep all three key facts from the summary: suitcase, train and cottage. Drop none of them.", passHint: "All three facts survive the rewrite." },
+        { id: "no-chronology", label: "No chronological openers", test: "notContains", arg: ["then she", "first she", "then mara", "first mara", "first, mara", "finally she"], weight: 2, hint: "Break the timeline: avoid \"then she\", \"first, Mara\" and \"finally she\" — start mid-scene instead.", passHint: "The timeline is broken — no step-by-step signposting." },
+        { id: "cadence", label: "2–6 sentences", test: "sentenceCountRange", arg: { min: 2, max: 6 }, weight: 1, hint: "Use 2–6 sentences. Fragmented tellings breathe in short bursts, not a long chain.", passHint: "Short, fragmented bursts — achronology feels right." }
+      ],
+      model: "Cold room, blue door, the cottage waiting dark at the end of the line — the fire Mara lit still seems to burn behind her eyes. Train smell, metal, rain on the window, and the suitcase heavy on her knee long after the journey ended. She had locked the flat so carefully, twice, as if care could stop the past leaking through. Now the coast light keeps coming in, sideways, ordinary, impossible."
+    }
+  ]});
+  if (LE.mountAll) LE.mountAll();
+}
+</script>
 </body>
 </html>

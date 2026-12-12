@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Gauntlet — Omnibot Arcade</title>
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--muted:#5b6b82;--accent:#4f46e5;--line:#d7dee8;--bad:#dc2626;--ok:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#131a2e;--ink:#e8eefc;--muted:#9aa8c3;--line:#26324d;--accent:#818cf8;--ok:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h1{margin:0 0 4px;font-size:1.7rem}.how{color:var(--muted);margin:0 0 12px;line-height:1.4}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.score{font-weight:700;font-size:1.05rem}button{font:inherit;font-weight:650;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#fff;border-color:transparent}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.meter>i{display:block;height:100%;background:var(--accent);width:100%;transition:width .2s linear}
+.q{font-size:1.25rem;font-weight:800;margin:6px 0 12px;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:13px 16px;font-size:1.02rem;border-radius:14px}
+.opt .k{opacity:.65;font-weight:800;margin-right:8px}
+.opt.right{border-color:var(--ok);background:#dcfce7;color:#14532d}
+.opt.wrong{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+@media(prefers-color-scheme:dark){.opt.right{background:#052e16;color:#bbf7d0}.opt.wrong{background:#450a0a;color:#fecaca}}
+.msg{min-height:1.5em;font-weight:700;margin:12px 0 0}
+small{color:var(--muted);display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>⚔️ Quiz Gauntlet</h1>
+<p class="how">How to play: answer each question before its timer bar empties. Keys <b>1–4</b> or tap an answer. Correct answers score 100 + time bonus + streak bonus. You have <b>3 lives</b> — survive as many questions as you can! Press <b>P</b> to pause.</p>
+<div class="bar"><span class="score" id="score" aria-live="polite">Score: 0 &nbsp; Best: 0</span><span><button id="pauseBtn" type="button">Pause</button> <button id="restartBtn" class="primary" type="button">Restart</button></span></div>
+<div class="meter" aria-hidden="true"><i id="timerBar"></i></div>
+<p class="q" id="question" aria-live="polite">Press Restart to enter the gauntlet.</p>
+<div class="opts" id="options"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<small>Tip: answer fast — the time bonus is worth up to 50 points every question.</small>
+</main>
+<script>
+(function(){
+"use strict";
+var BANK=[
+["What is the capital of France?",["London","Paris","Rome","Berlin"],1],
+["Which planet is closest to the Sun?",["Venus","Earth","Mercury","Mars"],2],
+["What is 15 × 8?",["110","120","125","115"],1],
+["Which gas do plants absorb for photosynthesis?",["Oxygen","Nitrogen","Carbon fixing","Carbon dioxide"],3],
+["Who wrote Romeo and Juliet?",["Charles Dickens","William Shakespeare","Jane Austen","Mark Twain"],1],
+["What is the chemical symbol for gold?",["Gd","Au","Ag","Go"],1],
+["How many sides does a hexagon have?",["5","6","7","8"],1],
+["Which ocean is the largest?",["Atlantic","Indian","Arctic","Pacific"],3],
+["What is the powerhouse of the cell?",["Nucleus","Ribosome","Mitochondrion","Golgi body"],2],
+["Which metal is liquid at room temperature?",["Iron","Mercury","Copper","Aluminium"],1],
+["What is 144 ÷ 12?",["10","12","14","11"],1],
+["Which continent is Egypt in?",["Asia","Europe","Africa","South America"],2],
+["What force keeps planets in orbit?",["Magnetism","Friction","Gravity","Inertia"],2],
+["How many minutes are in 2.5 hours?",["120","140","150","160"],2],
+["Which animal is known as man's best friend?",["Cat","Dog","Horse","Parrot"],1],
+["What is the largest mammal?",["African elephant","Blue whale","Giraffe","Hippopotamus"],1],
+["Which language has the most native speakers?",["English","Hindi","Spanish","Mandarin"],3],
+["What is H₂O commonly known as?",["Salt","Oxygen","Water","Hydrogen"],2],
+["Who painted the Mona Lisa?",["Van Gogh","Picasso","Da Vinci","Rembrandt"],2],
+["What is the square root of 169?",["11","12","13","14"],2],
+["Which instrument measures temperature?",["Barometer","Thermometer","Altimeter","Hygrometer"],1],
+["How many days are in a leap year?",["364","365","366","367"],2],
+["Which bird cannot fly?",["Eagle","Penguin","Sparrow","Swallow"],1],
+["What is the main source of energy for Earth?",["The Moon","Wind","The Sun","Oceans"],2],
+["Which shape has 3 sides?",["Square","Triangle","Pentagon","Circle"],1],
+["What do bees collect from flowers?",["Seeds","Nectar","Leaves","Water"],1],
+["Which country invented paper?",["Egypt","China","Greece","India"],1],
+["What is 7 squared?",["14","42","47","49"],3],
+["Which organ pumps blood through the body?",["Liver","Brain","Heart","Lung"],2],
+["What is the freezing point of water in °C?",["0","10","-10","32"],0],
+["Which of these is a prime number?",["21","29","39","51"],1],
+["Which planet is known as the Red Planet?",["Venus","Jupiter","Mars","Saturn"],2],
+["How many legs does a spider have?",["6","8","10","4"],1],
+["What is the currency of Japan?",["Won","Yuan","Yen","Ringgit"],2],
+["Which gas makes up most of Earth's atmosphere?",["Oxygen","Carbon dioxide","Argon","Nitrogen"],3]
+];
+var scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
+var qEl=document.getElementById('question'),optsEl=document.getElementById('options'),timerBar=document.getElementById('timerBar');
+var pauseBtn=document.getElementById('pauseBtn'),restartBtn=document.getElementById('restartBtn');
+var score,best=0,lives,streak,asked,qnum,current,timerInt,timeLeft,paused=false,over=false,started=false,locked=false,TIMER_MS=12000;
+try{best=+localStorage.getItem('quiz_best')||0;}catch(e){}
+function showScore(){scoreEl.textContent='Score: '+score+'  Q'+Math.max(1,qnum)+'  Lives: '+'❤️'.repeat(Math.max(0,lives))+'  Streak: '+streak+'  Best: '+best;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function nextQuestion(){
+ if(qnum>asked.length){endGame('You cleared the whole gauntlet! 🏆');return;}
+ current=asked[qnum-1];
+ var order=shuffle([0,1,2,3]);
+ // map display order -> original indices
+ qEl.textContent='Q'+qnum+'. '+current[0];
+ optsEl.innerHTML='';locked=false;
+ order.forEach(function(origIdx,pos){
+  var b=document.createElement('button');b.type='button';b.className='opt';
+  b.setAttribute('data-orig',origIdx);
+  var k=document.createElement('span');k.className='k';k.textContent=(pos+1);
+  b.appendChild(k);
+  b.appendChild(document.createTextNode(current[1][origIdx]));
+  b.addEventListener('click',function(){answer(origIdx,b);});
+  optsEl.appendChild(b);
+ });
+ timeLeft=TIMER_MS;
+ clearInterval(timerInt);
+ timerInt=setInterval(tick,100);
+ timerBar.style.width='100%';
+}
+function tick(){
+ if(paused||over||locked)return;
+ timeLeft-=100;
+ timerBar.style.width=Math.max(0,timeLeft/TIMER_MS*100)+'%';
+ if(timeLeft<=0){
+  clearInterval(timerInt);locked=true;
+  reveal(-1,null);
+  msg.textContent='⏰ Time up! Correct answer was: '+current[1][current[2]];
+  loseLife();
+ }
+}
+function reveal(pickedOrig,pickedBtn){
+ var btns=optsEl.querySelectorAll('.opt');
+ btns.forEach(function(b){
+  var o=+b.getAttribute('data-orig');
+  b.disabled=true;
+  if(o===current[2])b.classList.add('right');
+  else if(o===pickedOrig)b.classList.add('wrong');
+ });
+}
+function loseLife(){
+ lives-=1;streak=0;qnum+=1;showScore();
+ if(lives<=0){endGame('No lives left!');return;}
+ setTimeout(function(){if(!over)nextQuestion();},1400);
+}
+function answer(origIdx,btn){
+ if(over||paused||locked)return;
+ locked=true;clearInterval(timerInt);
+ if(origIdx===current[2]){
+  var timeBonus=Math.round(50*(timeLeft/TIMER_MS));
+  var streakBonus=Math.min(50,streak*10);
+  var pts=100+timeBonus+streakBonus;
+  score+=pts;streak+=1;
+  msg.textContent='✅ Correct! +'+pts+(streakBonus?' (streak +'+streakBonus+')':'');
+  reveal(origIdx,btn);
+ }else{
+  msg.textContent='❌ Wrong! Correct: '+current[1][current[2]];
+  reveal(origIdx,btn);
+  loseLife();return;
+ }
+ qnum+=1;showScore();
+ setTimeout(function(){if(!over)nextQuestion();},1100);
+}
+function endGame(why){
+ over=true;clearInterval(timerInt);
+ timerBar.style.width='0%';
+ if(score>best){best=score;try{localStorage.setItem('quiz_best',best);}catch(e){}}
+ msg.textContent=why+' Final score '+score+'. Tap Restart to play again.';
+ showScore();
+}
+function start(){
+ score=0;lives=3;streak=0;qnum=1;
+ asked=shuffle(BANK.slice());
+ paused=false;over=false;started=true;
+ pauseBtn.textContent='Pause';
+ msg.textContent='Go! Answer before the bar empties.';
+ showScore();nextQuestion();
+}
+function togglePause(force){
+ if(over||!started)return;
+ paused=(typeof force==='boolean')?force:!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ msg.textContent=paused?'Paused. Press P to resume.':'Resumed.';
+ if(!paused&&!locked){/* interval keeps running but tick() skips while paused */}
+}
+document.addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='p'||k==='P'||k==='Escape'){togglePause();e.preventDefault();return;}
+ if(!started||over)return;
+ if(paused)return;
+ var n=parseInt(k,10);
+ if(n>=1&&n<=4){
+  var btns=optsEl.querySelectorAll('.opt');
+  var b=btns[n-1];
+  if(b)answer(+b.getAttribute('data-orig'),b);
+ }
+});
+pauseBtn.addEventListener('click',function(){if(!started)start();else togglePause();});
+restartBtn.addEventListener('click',start);
+score=0;lives=3;streak=0;qnum=1;asked=[];
+showScore();
+})();
+</script>
+</body>
+</html>
