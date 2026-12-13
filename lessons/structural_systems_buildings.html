@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural Systems in Buildings · Anthocyan AI Lessons</title>
+<meta name="description" content="Every building is a load path: floors to beams to columns to foundations, wind to walls and diaphragms. This lesson sizes tributary loads, beam moments, column axial load, lateral drift, footing bearing pressure, and diaphragm chord forces with real numbers.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/png" href="../logo.png">
+<script>(function(){try{var t=localStorage.getItem('anthocyan_theme');if(t!=='dark'&&t!=='light'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script src="../ui_patch_loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* ==========================================================================
+   Anthocyan AI — Lesson design system v8
+   One stylesheet, two fully designed themes. No framework, no dark-mode hacks.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: light;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --bg: #f3f5fa;
+  --bg-2: #e9edf6;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f8;
+  --ink: #0a1220;
+  --ink-2: #263549;
+  --muted: #566579;
+  --faint: #5f7086;
+  --line: #e1e7f0;
+  --line-2: #cbd5e4;
+
+  --accent: #0f766e;
+  --accent-strong: #0d9488;
+  --accent-ink: #115e59;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --accent-softer: rgba(13, 148, 136, 0.055);
+
+  --indigo: #4f46e5;
+  --indigo-soft: rgba(79, 70, 229, 0.1);
+  --amber: #b45309;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --rose: #be123c;
+  --rose-soft: rgba(225, 29, 72, 0.1);
+  --sky: #0369a1;
+  --sky-soft: rgba(14, 165, 233, 0.1);
+  --violet: #6d28d9;
+
+  --ok: #15803d;
+  --ok-soft: rgba(22, 163, 74, 0.1);
+  --bad: #b91c1c;
+  --bad-soft: rgba(220, 38, 38, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(10, 18, 32, 0.05);
+  --shadow-sm: 0 2px 6px -2px rgba(10, 18, 32, 0.08), 0 1px 3px rgba(10, 18, 32, 0.06);
+  --shadow-md: 0 18px 40px -24px rgba(10, 18, 32, 0.28), 0 6px 14px -8px rgba(10, 18, 32, 0.1);
+  --shadow-lg: 0 42px 90px -42px rgba(10, 18, 32, 0.34);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --header-line: rgba(203, 213, 228, 0.8);
+
+  --canvas-bg: #ffffff;
+  --canvas-grid: #e6ecf5;
+  --canvas-ink: #0f172a;
+  --canvas-muted: #64748b;
+
+  --hero-a: rgba(13, 148, 136, 0.12);
+  --hero-b: rgba(79, 70, 229, 0.1);
+  --hero-c: rgba(14, 165, 233, 0.08);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --maxw: 1240px;
+  --readw: 48ch;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #060a12;
+  --bg-2: #0a101c;
+  --surface: #0d1524;
+  --surface-2: #111c2e;
+  --surface-3: #17243a;
+  --ink: #f2f6fc;
+  --ink-2: #d4dfee;
+  --muted: #a3b2c7;
+  --faint: #93a5bd;
+  --line: #1f2d46;
+  --line-2: #2c3d5b;
+
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-ink: #99f6e4;
+  --accent-soft: rgba(45, 212, 191, 0.13);
+  --accent-softer: rgba(45, 212, 191, 0.07);
+
+  --indigo: #a5b4fc;
+  --indigo-soft: rgba(129, 140, 248, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.13);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.13);
+  --violet: #c4b5fd;
+
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.12);
+  --bad: #fb7185;
+  --bad-soft: rgba(251, 113, 133, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 20px 44px -24px rgba(0, 0, 0, 0.7), 0 8px 18px -10px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 48px 100px -48px rgba(0, 0, 0, 0.9);
+
+  --header-bg: rgba(7, 11, 19, 0.8);
+  --header-line: rgba(44, 61, 91, 0.7);
+
+  --canvas-bg: #0a1322;
+  --canvas-grid: #18253c;
+  --canvas-ink: #e8eef8;
+  --canvas-muted: #93a5bd;
+
+  --hero-a: rgba(45, 212, 191, 0.11);
+  --hero-b: rgba(129, 140, 248, 0.1);
+  --hero-c: rgba(56, 189, 248, 0.07);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+strong { color: var(--ink); font-weight: 700; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 16px; text-decoration: none; }
+
+/* ---------- Reading progress ---------- */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 120;
+  background: transparent;
+  pointer-events: none;
+}
+.reading-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-strong), var(--indigo));
+  transition: width 0.12s linear;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-line);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.02rem;
+  text-decoration: none;
+  flex: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 48%, #4f46e5 100%);
+  box-shadow: 0 6px 16px -6px rgba(13, 148, 136, 0.6);
+}
+.brand-mark svg { width: 19px; height: 19px; }
+.brand-ai {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  margin-left: -3px;
+  transform: translateY(-5px);
+}
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.header-nav a {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 9px;
+  transition: color 0.15s, background-color 0.15s;
+  text-decoration: none;
+}
+.header-nav a:hover { color: var(--ink); background: var(--surface-3); text-decoration: none; }
+.header-nav a[aria-current="page"] { color: var(--ink); background: var(--surface-3); }
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  color: var(--accent-ink) !important;
+  background: var(--accent-soft) !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  margin-left: 6px;
+}
+.version-pill::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s, transform 0.15s;
+  box-shadow: var(--shadow-xs);
+}
+.theme-toggle:hover { border-color: var(--line-2); color: var(--ink); transform: translateY(-1px); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(900px 460px at 12% -10%, var(--hero-a), transparent 65%),
+    radial-gradient(760px 420px at 88% 0%, var(--hero-b), transparent 62%),
+    radial-gradient(520px 380px at 55% 120%, var(--hero-c), transparent 70%),
+    var(--bg);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.4;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 78%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 30px 24px 58px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--faint);
+  margin-bottom: 22px;
+}
+.breadcrumb a { color: var(--muted); font-weight: 600; text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); text-decoration: none; }
+.breadcrumb .sep { opacity: 0.55; }
+.breadcrumb .current { color: var(--ink-2); font-weight: 600; }
+
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: var(--shadow-xs);
+}
+.badge.subject { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+.badge.category { color: var(--indigo); background: var(--indigo-soft); border-color: transparent; }
+.badge.interactive { color: var(--amber); background: var(--amber-soft); border-color: transparent; }
+.badge i { font-size: 0.72rem; }
+
+.hero-title {
+  font-size: clamp(2.15rem, 5.1vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+  font-weight: 800;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.hero-lead {
+  display: block;
+  font-size: 0.42em;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.hero-main {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 55%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+:root[data-theme="dark"] .hero-main {
+  background: linear-gradient(100deg, #ffffff 0%, #e6edf8 48%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero-sub {
+  margin-top: 18px;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  color: var(--muted);
+  line-height: 1.7;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 24px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.hero-meta svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s, background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 17px; height: 17px; }
+.btn-primary {
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(13, 148, 136, 0.85);
+}
+.btn-primary:hover { box-shadow: 0 16px 30px -14px rgba(13, 148, 136, 0.9); }
+:root[data-theme="dark"] .btn-primary { color: #04211d; background: linear-gradient(135deg, #5eead4, #2dd4bf); }
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-xs);
+}
+.btn-ghost:hover { border-color: var(--line-2); background: var(--surface-2); }
+.btn-quiet { background: var(--surface-3); color: var(--ink-2); border-color: transparent; }
+.btn-quiet:hover { background: var(--line); }
+
+/* ---------- Page shell ---------- */
+.page-shell {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+/* ---------- Table of contents ---------- */
+.toc { position: sticky; top: 92px; min-width: 0; }
+.toc-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.toc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 12px;
+}
+.toc-title svg { width: 14px; height: 14px; color: var(--accent); }
+.toc-nav { display: flex; flex-direction: column; gap: 1px; }
+.toc-nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.12s, background-color 0.12s;
+}
+.toc-nav a:hover { color: var(--ink); background: var(--surface-3); text-decoration: none; }
+.toc-nav a.active { color: var(--accent-ink); background: var(--accent-soft); }
+.toc-nav .toc-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--faint);
+  min-width: 18px;
+  flex: none;
+}
+.toc-nav a.active .toc-num { color: var(--accent); }
+.toc-divider { height: 1px; background: var(--line); margin: 10px 0; }
+.toc-progress {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.toc-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--faint);
+  margin-bottom: 7px;
+}
+.toc-progress-label b { color: var(--accent); font-weight: 800; }
+.toc-bar { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.toc-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent-strong), var(--indigo)); transition: width 0.2s var(--ease); }
+.toc-tip {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  color: var(--faint);
+  line-height: 1.55;
+  display: flex;
+  gap: 7px;
+}
+.toc-tip svg { width: 14px; height: 14px; flex: none; margin-top: 2px; color: var(--accent); }
+
+/* ---------- Article ---------- */
+.lesson { min-width: 0; }
+
+.overview-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(500px 220px at 100% 0%, var(--accent-softer), transparent 70%),
+    var(--surface);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 34px;
+}
+.overview-card h2 {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 9px;
+}
+.overview-card p { color: var(--ink-2); font-size: 1rem; line-height: 1.7; max-width: 68ch; }
+.overview-stats { display: flex; gap: 22px; flex: none; }
+.overview-stat { text-align: center; }
+.overview-stat b {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.overview-stat span { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 18px;
+}
+.section-heading .eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.section-heading h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); letter-spacing: -0.025em; line-height: 1.15; }
+.section-heading p { color: var(--muted); font-size: 0.9rem; margin-top: 7px; max-width: 66ch; }
+
+/* ---------- Simulator ---------- */
+.sim-block {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.sim-head {
+  padding: 22px 26px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--accent-softer), transparent);
+}
+.sim-head .eyebrow {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sim-head .eyebrow svg { width: 14px; height: 14px; }
+.eyebrow svg {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 3px;
+  flex: none;
+}
+.sim-head h2, .sim-head h3 { font-size: 1.18rem; letter-spacing: -0.02em; line-height: 1.25; }
+.sim-head p { color: var(--muted); font-size: 0.86rem; margin-top: 5px; max-width: 68ch; }
+.sim-live {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ok);
+  background: var(--ok-soft);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.sim-live::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.sim-stage {
+  position: relative;
+  margin: 18px 22px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--canvas-bg);
+  overflow: hidden;
+}
+.sim-stage canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+.sim-stage-mini canvas { aspect-ratio: 16 / 8; }
+.sim-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--canvas-muted);
+  background: color-mix(in srgb, var(--canvas-bg) 82%, transparent);
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.sim-paused {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: color-mix(in srgb, var(--canvas-bg) 55%, transparent);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+.sim-stage.is-paused .sim-paused { display: grid; }
+.sim-paused span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sim-controls {
+  padding: 20px 26px 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px 22px;
+}
+.sim-control { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sim-control-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.sim-control-head output {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.sim-control input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.sim-control input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-soft), var(--surface-3));
+  border: 1px solid var(--line);
+}
+.sim-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--accent-strong);
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.35);
+  transition: transform 0.12s;
+}
+.sim-control input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+.sim-control input[type="range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+}
+.sim-control input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--accent-strong);
+}
+.sim-control input[type="range"]:focus-visible { outline-offset: 4px; }
+
+.sim-metrics {
+  margin: 8px 26px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+.metric {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: 9px 12px;
+  min-width: 0;
+}
+.metric-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.metric-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sim-actions {
+  padding: 14px 26px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.sim-btn:hover { border-color: var(--line-2); background: var(--surface-2); color: var(--ink); }
+.sim-btn svg { width: 14px; height: 14px; }
+.sim-btn[data-active="true"] { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+.sim-hint { margin-left: auto; font-size: 0.7rem; color: var(--faint); }
+
+/* mini simulator */
+.sim-block.mini { margin: 28px 0 8px; border-radius: var(--radius); box-shadow: var(--shadow-sm); background: var(--surface-2); }
+.sim-block.mini .sim-head { padding: 17px 20px 14px; }
+.sim-block.mini .sim-head h3 { font-size: 1.02rem; }
+.sim-block.mini .sim-head p { font-size: 0.8rem; }
+.sim-block.mini .sim-stage { margin: 14px 16px 0; }
+.sim-block.mini .sim-controls { padding: 16px 20px 4px; gap: 12px 18px; }
+.sim-block.mini .sim-metrics { margin: 6px 20px 0; }
+.sim-block.mini .sim-actions { padding: 10px 20px 16px; }
+
+/* ---------- Chapters ---------- */
+.chapter {
+  padding-top: 10px;
+  scroll-margin-top: 92px;
+}
+.chapter + .chapter { margin-top: 54px; padding-top: 48px; border-top: 1px solid var(--line); }
+.chapter-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.chapter-num {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 24%, transparent);
+}
+.chapter-head .eyebrow {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 4px;
+}
+.chapter-head h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.prose { max-width: var(--readw); }
+.prose p {
+  font-size: 1.04rem;
+  line-height: 1.82;
+  color: var(--ink-2);
+  margin-bottom: 1.05em;
+}
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { font-weight: 700; color: var(--ink); }
+.prose em { font-style: italic; }
+.prose code, .prose .inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.1em 0.36em;
+  border-radius: 5px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.prose mjx-container { color: var(--ink); }
+
+/* Long equations scroll inside their own box instead of overflowing the page.
+   (Inline MathJax containers are display:inline, which ignores max-width and
+   overflow, so they must become inline-block first. Display math keeps its
+   block layout and just gains containment.) */
+mjx-container[jax="CHTML"]:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+mjx-container[jax="CHTML"][display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* JS adds .math-scroll to equations that actually overflow, as a swipe cue. */
+mjx-container.math-scroll {
+  scrollbar-width: thin;
+  box-shadow: inset -22px 0 14px -12px rgba(13, 148, 136, 0.7);
+  border-radius: 6px;
+}
+
+/* v8.1 end-of-lesson review set (reuses .check cards, no JS data needed). */
+.review-section { margin: 30px 0; }
+.review-lede { color: var(--muted); margin: 2px 0 14px; font-size: 0.92rem; }
+
+/* formula card */
+.formula-card {
+  position: relative;
+  margin: 26px 0;
+  padding: 20px 24px 18px 26px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 22%, var(--line));
+  background: linear-gradient(120deg, var(--accent-softer), var(--surface) 62%);
+  overflow-x: auto;
+  box-shadow: var(--shadow-xs);
+}
+.formula-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--accent-strong), var(--indigo));
+}
+.formula-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.formula-tex { font-size: 1.06rem; color: var(--ink); overflow-x: auto; padding: 2px 0; }
+.formula-tex mjx-container { margin: 0 !important; }
+.formula-note { margin-top: 9px; font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+/* figure */
+.figure-card {
+  margin: 28px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.figure-svg { background: #ffffff; overflow: hidden; }
+.figure-svg svg { width: 100%; height: auto; display: block; }
+:root[data-theme="dark"] .figure-svg { background: #0a1322; }
+:root[data-theme="dark"] .figure-svg svg {
+  filter: invert(0.9) hue-rotate(180deg) saturate(1.05) brightness(0.98);
+}
+.figure-card figcaption {
+  display: flex;
+  gap: 9px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.fig-num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  height: fit-content;
+  margin-top: 1px;
+}
+
+/* worked example */
+.example-card {
+  margin: 28px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+}
+.example-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.example-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.example-label svg { width: 12px; height: 12px; }
+.example-card h3 { font-size: 1.02rem; letter-spacing: -0.015em; color: var(--ink); }
+.example-problem { font-size: 0.95rem; line-height: 1.7; color: var(--ink-2); margin-bottom: 14px; }
+.example-steps {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.example-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 34px;
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+  min-height: 24px;
+}
+.example-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.example-result {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 20%, transparent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-x: auto;
+}
+.example-result::before {
+  content: "Answer";
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--surface);
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+
+/* checks */
+.checks { margin: 30px 0 8px; }
+.checks-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.checks-title svg { width: 17px; height: 17px; color: var(--accent); }
+.check {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 15px 17px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.check[data-state="correct"] { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: var(--ok-soft); }
+.check[data-state="wrong"] { border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: var(--bad-soft); }
+.check-q {
+  display: flex;
+  gap: 9px;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  margin-bottom: 11px;
+}
+.check-num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--faint);
+  padding-top: 2px;
+}
+.check-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.check-input {
+  flex: 1 1 190px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.88rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.check-input::placeholder { color: var(--faint); }
+.check-input:focus { outline: none; border-color: var(--accent-strong); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+.check-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.check-btn:hover { opacity: 0.88; }
+.check-btn:active { transform: scale(0.98); }
+.check-reveal {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.check-reveal:hover { color: var(--ink); background: var(--surface-3); }
+.check-feedback {
+  display: none;
+  margin-top: 9px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  align-items: flex-start;
+  gap: 7px;
+}
+.check-feedback.show { display: flex; }
+.check-feedback::before { flex: none; font-weight: 800; }
+.check-feedback.ok { color: var(--ok); }
+.check-feedback.ok::before { content: "✓"; }
+.check-feedback.no { color: var(--bad); }
+.check-feedback.no::before { content: "✕"; }
+.check-feedback.hint { color: var(--amber); }
+.check-feedback.hint::before { content: "→"; }
+
+/* ---------- Quiz ---------- */
+.quiz-section {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 92px;
+}
+.quiz-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+.quiz-header .eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.quiz-header h2 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.12; }
+.quiz-header p { color: var(--muted); font-size: 0.92rem; margin-top: 8px; max-width: 62ch; }
+.quiz-score {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-xs);
+}
+.score-ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+.score-ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+.score-ring .ring-bg { fill: none; stroke: var(--surface-3); stroke-width: 5; }
+.score-ring .ring-fg { fill: none; stroke: var(--accent-strong); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 138.2; stroke-dashoffset: 138.2; transition: stroke-dashoffset 0.35s var(--ease); }
+.score-ring b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.score-text { line-height: 1.3; }
+.score-text b { display: block; font-size: 0.82rem; color: var(--ink); }
+.score-text span { font-size: 0.7rem; color: var(--faint); }
+
+.quiz-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+.quiz-filter {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: color 0.15s, background-color 0.15s;
+}
+.quiz-filter:hover { color: var(--ink); background: var(--surface-3); }
+.quiz-filter[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent-soft); }
+.quiz-toolbar .spacer { flex: 1; }
+.quiz-reset {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--faint);
+  border: 1px solid var(--line);
+}
+.quiz-reset:hover { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+
+.quiz-group { margin-bottom: 26px; }
+.quiz-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.quiz-group-head h3 { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.quiz-level {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.quiz-group-head .rule { flex: 1; height: 1px; background: var(--line); }
+.quiz-group-head .count { font-size: 0.7rem; color: var(--faint); font-weight: 600; }
+
+.quiz-q {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 20px 22px;
+  margin-bottom: 11px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.quiz-q:hover { box-shadow: var(--shadow-xs); }
+.quiz-q[data-state="correct"] { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.quiz-q[data-state="wrong"] { border-color: color-mix(in srgb, var(--bad) 38%, var(--line)); }
+.quiz-q-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.q-index {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-3);
+}
+.quiz-q[data-state="correct"] .q-index { color: var(--ok); background: var(--ok-soft); }
+.quiz-q[data-state="wrong"] .q-index { color: var(--bad); background: var(--bad-soft); }
+.q-text { font-size: 0.95rem; line-height: 1.65; color: var(--ink); padding-top: 1px; }
+.q-text mjx-container { font-size: 1em !important; }
+
+.q-options { display: flex; flex-direction: column; gap: 7px; }
+.q-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  transition: border-color 0.13s, background-color 0.13s, color 0.13s, transform 0.13s;
+}
+.q-option:hover:not(:disabled) { border-color: var(--accent-strong); background: var(--accent-softer); transform: translateX(2px); }
+.q-option:disabled { cursor: default; }
+.q-letter {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.q-option[data-picked="true"] { border-color: var(--accent-strong); background: var(--accent-soft); color: var(--ink); }
+.q-option[data-picked="true"] .q-letter { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--surface); }
+.q-option[data-correct="true"] { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); background: var(--ok-soft); color: var(--ink); }
+.q-option[data-correct="true"] .q-letter { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.q-option[data-wrong="true"] { border-color: color-mix(in srgb, var(--bad) 50%, var(--line)); background: var(--bad-soft); }
+.q-option[data-wrong="true"] .q-letter { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+
+.q-sa { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-sa input {
+  flex: 1 1 200px;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.q-sa input::placeholder { color: var(--faint); }
+.q-sa input:focus { outline: none; border-color: var(--accent-strong); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+.q-sa input:disabled { opacity: 0.8; }
+.q-check {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.q-check:hover { opacity: 0.88; }
+.q-check:disabled { opacity: 0.45; cursor: default; }
+
+.q-feedback {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: var(--ok-soft); color: var(--ok); }
+.q-feedback.no { background: var(--bad-soft); color: var(--bad); }
+.q-feedback b { font-weight: 800; }
+.q-feedback mjx-container { font-size: 1em !important; }
+
+.quiz-summary {
+  display: none;
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(500px 200px at 100% 0%, var(--accent-softer), transparent 70%),
+    var(--surface);
+  padding: 28px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-summary.show { display: block; }
+.quiz-summary h3 { font-size: 1.35rem; letter-spacing: -0.025em; margin-bottom: 6px; }
+.quiz-summary p { color: var(--muted); font-size: 0.9rem; max-width: 52ch; margin: 0 auto; }
+.quiz-summary .summary-score {
+  font-family: var(--font-mono);
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  margin: 12px 0 4px;
+}
+.quiz-summary .summary-actions { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+/* ---------- Lesson nav ---------- */
+.lesson-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 56px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.lesson-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  min-width: 0;
+}
+.lesson-nav a:hover { border-color: var(--line-2); transform: translateY(-2px); box-shadow: var(--shadow-sm); text-decoration: none; }
+.lesson-nav .dir {
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--faint);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lesson-nav .dir svg { width: 13px; height: 13px; }
+.lesson-nav .next { text-align: right; align-items: flex-end; }
+.lesson-nav .next .dir { justify-content: flex-end; }
+.lesson-nav .name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.lesson-nav .back { grid-column: 1 / -1; align-items: center; text-align: center; background: var(--surface-2); }
+.lesson-nav .back .name { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+.lesson-nav .placeholder { visibility: hidden; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 34px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+.footer-inner .brand { font-size: 0.9rem; }
+.footer-inner .brand-mark { width: 28px; height: 28px; border-radius: 9px; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); font-weight: 600; text-decoration: none; }
+.footer-links a:hover { color: var(--accent); text-decoration: none; }
+.footer-note { width: 100%; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.73rem; color: var(--faint); line-height: 1.6; }
+
+/* ---------- No-JS / noscript ---------- */
+.noscript-note {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--line));
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .page-shell { grid-template-columns: 1fr; gap: 26px; padding-top: 26px; }
+  .toc { position: static; }
+  .toc-card { padding: 14px 16px; }
+  .toc-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2px 12px; }
+  .toc-progress, .toc-tip { display: none; }
+  .toc-title { margin-bottom: 8px; }
+  .overview-card { grid-template-columns: 1fr; gap: 18px; }
+  .overview-stats { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .header-inner { height: 60px; padding: 0 16px; gap: 10px; }
+  .header-nav a:not(.version-pill) { display: none; }
+  .header-nav .mobile-keep { display: inline-flex !important; }
+  .hero-inner { padding: 22px 18px 42px; }
+  .hero-title { max-width: none; }
+  .hero-meta { gap: 8px 14px; }
+  .page-shell { padding: 22px 16px 60px; }
+  .overview-card { padding: 20px; }
+  .overview-stats { gap: 18px; flex-wrap: wrap; }
+  .sim-head { padding: 17px 18px 14px; }
+  .sim-stage { margin: 14px 14px 0; }
+  .sim-stage canvas { aspect-ratio: 4 / 3; }
+  .sim-stage-mini canvas { aspect-ratio: 4 / 3; }
+  .sim-controls { padding: 16px 18px 4px; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .sim-metrics { margin: 6px 18px 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-actions { padding: 12px 18px 16px; }
+  .sim-hint { display: none; }
+  .chapter-num { width: 40px; height: 40px; border-radius: 11px; }
+  .formula-card { padding: 17px 18px 15px 20px; }
+  .example-card { padding: 18px; }
+  .check { padding: 13px 14px; }
+  .quiz-header { grid-template-columns: 1fr; align-items: start; }
+  .quiz-score { justify-self: start; }
+  .quiz-q { padding: 17px 16px; }
+  .quiz-toolbar { gap: 4px; padding: 8px; }
+  .quiz-filter { padding: 0 9px; }
+  .lesson-nav { grid-template-columns: 1fr; }
+  .lesson-nav .next { text-align: left; align-items: flex-start; }
+  .lesson-nav .next .dir { justify-content: flex-start; }
+  .footer-inner { padding: 26px 18px; }
+}
+@media (max-width: 430px) {
+  .sim-controls { grid-template-columns: 1fr; }
+  .sim-metrics { grid-template-columns: 1fr 1fr; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .toc-nav { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --surface-3: #f2f2f2;
+    --ink: #000; --ink-2: #111; --muted: #333; --faint: #444;
+    --line: #ccc; --line-2: #bbb; --canvas-bg: #fff; --canvas-ink: #000;
+  }
+  body { background: #fff; font-size: 11pt; }
+  .site-header, .reading-progress, .toc, .hero-actions, .sim-controls, .sim-actions,
+  .theme-toggle, .lesson-nav, .site-footer, .quiz-toolbar, .quiz-score, .sim-hint,
+  .sim-live, .check-form, .q-sa, .skip-link { display: none !important; }
+  .hero { border: 0; background: #fff; }
+  .hero-inner { padding: 0 0 16pt; }
+  .hero-title { font-size: 26pt; }
+  .page-shell { display: block; padding: 0; max-width: none; }
+  .overview-card, .sim-block, .figure-card, .example-card, .check, .quiz-q, .formula-card { box-shadow: none; break-inside: avoid; }
+  .chapter { break-inside: auto; }
+  .chapter + .chapter { margin-top: 22pt; padding-top: 18pt; }
+  .sim-stage { border: 1px solid #999; }
+  .figure-svg svg { filter: none !important; }
+  .figure-svg { background: #fff !important; }
+  .quiz-q[data-state] .q-feedback { display: block !important; }
+  a { color: #000; }
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to lesson content</a>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="header-nav" aria-label="Primary"><a href="../about.html">Home</a><a class="mobile-keep" href="../lessons.html">Lessons</a><a href="../8.7.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><span class="version-pill">v8.1</span><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4 1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 9 0 0 0 9.8 9.8Z"/></svg></button></div></header>
+<main id="main">
+<section class="hero"><div class="hero-inner"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../lessons.html">Lessons</a><span class="sep">/</span><a href="../lessons.html?category=Structures">Structures</a><span class="sep">/</span><span class="current">Structural Systems in Buildings</span></nav><div class="hero-badges"><span class="badge subject">Architecture &amp; Design</span><span class="badge category">Structures</span><span class="badge interactive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg> 1 sim</span></div><h1 class="hero-title"><span class="hero-lead">Load paths for</span><span class="hero-main">Structural Systems in Buildings</span></h1><p class="hero-sub">Every building is a load path: floors to beams to columns to foundations, wind to walls and diaphragms. This lesson sizes tributary loads, beam moments, column axial load, lateral drift, footing pressure, and diaphragm chords with real numbers.</p><div class="hero-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg> 6 chapters</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg> 1 simulation</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 40 questions</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> ~50 min</span></div><div class="hero-actions"><a class="btn btn-primary" href="#simulator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg> Open the simulator</a><a class="btn btn-ghost" href="#quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> Take the quiz</a></div></div></section><div class="page-shell"><aside class="toc" aria-label="Lesson contents"><div class="toc-card"><div class="toc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg> On this page</div><nav class="toc-nav"><a href="#overview"><span class="toc-num">00</span>Overview</a><a href="#simulator"><span class="toc-num">01</span>Interactive simulator</a><a href="#chapter-1"><span class="toc-num">02</span>Loads, Load Paths and Tributary Area</a><a href="#chapter-2"><span class="toc-num">03</span>Beams and Slabs: Bending, Shear and Deflection</a><a href="#chapter-3"><span class="toc-num">04</span>Columns and Girders: Axial Load and Slenderness</a><a href="#chapter-4"><span class="toc-num">05</span>Frames, Shear Walls and Bracing: Resisting Wind</a><a href="#chapter-5"><span class="toc-num">06</span>Foundations: Bearing Pressure and Footing Size</a><a href="#chapter-6"><span class="toc-num">07</span>Diaphragms, Stability and Choosing the System</a><a href="#quiz"><span class="toc-num">08</span>Check your understanding</a></nav><div class="toc-divider"></div><div class="toc-progress"><div class="toc-progress-label">Reading progress <b>0%</b></div><div class="toc-bar"><span></span></div></div><div class="toc-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span>Every simulation and quiz runs locally in your browser. No account, no uploads.</span></div></div></aside><article class="lesson"><noscript><div class="noscript-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg> This lesson needs JavaScript for the interactive simulations, checks and quiz. The written chapters and figures remain readable.</div></noscript><section class="overview-card" id="overview"><div><h2>Lesson overview</h2><p>A good structure is a continuous, legible load path from roof and facade to soil. This lesson follows one five-storey office throughout: tributary areas and floor loads, beam moment and deflection, accumulating column load and buckling, wind shear walls and drift, footing bearing pressure, and floor diaphragms with chord forces, ending with how to choose between frames, cores and braces on honest total cost.</p></div><div class="overview-stats"><div class="overview-stat"><b>6</b><span>chapters</span></div><div class="overview-stat"><b>1</b><span>simulation</span></div><div class="overview-stat"><b>40</b><span>quiz questions</span></div></div></section><section class="sim-block" id="simulator"><div class="sim-head"><div><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg> Interactive laboratory</div><h2>Frame Lab: span, load and wind on one bay</h2><p>Sag the beams with gravity load and sway the frame with gusts. Stretch the span and watch moment, deflection and drift react, exactly as Chapters 2 and 4 predict.</p></div><span class="sim-live">Live</span></div><div class="sim-stage"><canvas id="struct-sim-canvas" width="880" height="495"></canvas><span class="sim-tag">FRAME LAB</span></div><div class="sim-controls"><div class="sim-control"><div class="sim-control-head"><label for="struct-span">Beam span</label><output id="struct-span-out">6.0 m</output></div><input type="range" id="struct-span" min="4" max="10" step="0.5" value="6" aria-label="Beam span in metres"></div><div class="sim-control"><div class="sim-control-head"><label for="struct-load">Line load w</label><output id="struct-load-out">22.5 kN/m</output></div><input type="range" id="struct-load" min="10" max="50" step="2.5" value="22.5" aria-label="Line load in kilonewtons per metre"></div><div class="sim-control"><div class="sim-control-head"><label for="struct-wind">Wind pressure</label><output id="struct-wind-out">0.8 kPa</output></div><input type="range" id="struct-wind" min="0" max="1.6" step="0.1" value="0.8" aria-label="Wind pressure in kilopascals"></div></div><div class="sim-metrics"><div class="metric"><span class="metric-label">Midspan moment</span><span class="metric-value" id="struct-m1">101.3 kN.m</span></div><div class="metric"><span class="metric-label">End reaction</span><span class="metric-value" id="struct-m2">67.5 kN</span></div><div class="metric"><span class="metric-label">Deflection (model)</span><span class="metric-value" id="struct-m3">12.0 mm</span></div><div class="metric"><span class="metric-label">Top drift (model)</span><span class="metric-value" id="struct-m4">36 mm</span></div></div><div class="sim-actions"><button class="sim-btn" type="button" id="struct-play">Pause</button><button class="sim-btn" type="button" id="struct-step">Step</button><button class="sim-btn" type="button" id="struct-reset">Reset</button><span class="sim-hint" id="struct-status">Gravity sags the beams; wind gusts sway the frame. Drag a slider and watch the metrics.</span></div></section><section class="chapter" id="chapter-1"><div class="chapter-head"><div class="chapter-num">01</div><div><div class="eyebrow">Chapter one</div><h2>Loads, Load Paths and Tributary Area</h2></div></div><div class="prose"><p>Every structural system is a <strong>load path</strong>. Gravity load starts on a slab, passes to beams, then to girders and columns, and ends in the foundation and soil. Wind load starts on the facade, passes to floors acting as diaphragms, then to shear walls or braced frames, and again to the foundation. If any link in the path is missing, soft, or eccentric, forces detour and distress follows, so the first design task is to draw the path before sizing anything.</p><p>The working quantity is <strong>tributary area</strong>: the floor area whose load drains to one member. Boundaries sit halfway to the next column in each direction. Throughout this lesson one building recurs: a five-storey office with 7.5 m by 6.0 m bays and a service floor load of 7.5 kN/m$^{2}$ (5.0 dead plus 2.5 live). An interior column on that grid carries a $7.5\times 6.0 = 45$ m$^{2}$ tributary, hence $45\times 7.5 = 337.5$ kN at each floor. Edge columns carry half, corner columns a quarter, and the same halving logic gives beam line loads from pressure times tributary width.</p><p>Two warnings keep tributary arithmetic honest. First, <strong>dead load belongs to the structure itself</strong> (slab, finishes, partitions, services), so it must be counted member by member, not guessed from the live load. Second, codes combine loads: a member rarely sees dead plus full live plus wind at their maxima together, and factored combinations such as $1.2D+1.6L$ govern strength while unfactored $D+L$ governs settlement and deflection checks. This lesson sizes with service values and says so, which is the right level for comparing systems.</p></div><div class="formula-card"><div class="formula-label">KEY RELATION · tributary load</div><div class="formula-tex">$$A_{trib}=\frac{L_1}{2}\times\frac{L_2}{2}\times 4= L_1L_2\ \text{(interior)},\qquad P_{floor}=q\,A_{trib}$$</div><div class="formula-note">Interior tributary area equals the full bay area, edge is one half and corner one quarter. Multiply by pressure $q$ in kN/m$^{2}$ for the load delivered to the column each floor.</div></div><figure class="figure-card"><div class="figure-svg"><svg role="img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp1.1" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#ffffff"/><rect width="800" height="450" fill="url(#gp1.1)"/><text x="400" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#0f172a">Tributary area of an interior column: 7.5 m by 6.0 m bay</text><text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748b">dashed half-distances to neighbouring columns give 45 m2 at 7.5 kN/m2 = 337.5 kN per floor</text><rect x="180" y="120" width="440" height="220" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/><rect x="290" y="175" width="220" height="110" fill="#0f766e" opacity="0.18" stroke="#0f766e" stroke-width="2.5"/><circle cx="180" cy="120" r="9" fill="#0f172a"/><circle cx="400" cy="120" r="9" fill="#0f172a"/><circle cx="620" cy="120" r="9" fill="#0f172a"/><circle cx="180" cy="340" r="9" fill="#0f172a"/><circle cx="400" cy="340" r="9" fill="#0f172a"/><circle cx="620" cy="340" r="9" fill="#0f172a"/><circle cx="290" cy="175" r="9" fill="#0f172a"/><circle cx="510" cy="175" r="9" fill="#0f172a"/><circle cx="290" cy="285" r="9" fill="#0f172a"/><circle cx="510" cy="285" r="9" fill="#0f172a"/><circle cx="400" cy="230" r="11" fill="#b45309"/><text x="400" y="235" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#ffffff">C</text><text x="400" y="322" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#115e59">tributary 45 m2</text><text x="290" y="162" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">A</text><text x="400" y="398" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">half of 7.5 m each way and half of 6.0 m each way: 7.5 x 6.0 = 45 m2</text><text x="400" y="424" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#334155">service floor load 337.5 kN per floor reaches column C</text></svg></div><figcaption><span class="fig-num">Figure 1.1</span> Plan of a 7.5 m by 6.0 m bay. The dashed tributary rectangle of the interior column is 45 m2, so a 7.5 kN/m2 floor puts 337.5 kN on that column at each floor.</figcaption></figure><div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>One column, one floor: how much load arrives?</h3></div><div class="example-problem">An interior column serves a 7.5 m by 6.0 m bay. The floor load is 7.5 kN/m$^{2}$. How much service load does the column receive from one floor?</div><ol class="example-steps"><li>Tributary width each way is half the bay: $7.5$ m by $6.0$ m in total, so $A_{trib}=7.5\times 6.0=45.0$ m$^{2}$.</li><li>Multiply by pressure: $P=45.0\times 7.5=337.5$ kN per floor.</li><li>An edge column on the same grid would receive half, $168.8$ kN, and a corner column a quarter, $84.4$ kN.</li></ol><div class="example-result">Interior floor load 337.5 kN; edge 168.8 kN; corner 84.4 kN.</div></div><div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="30"><div class="check-q"><span class="check-num">1</span><span>Bay 6.0 m by 5.0 m, floor load 6.0 kN/m2. Interior tributary area in m2?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;structure&quot;]"><div class="check-q"><span class="check-num">2</span><span>Dead load is found by weighing what? (one word: itself, structure)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div></section><section class="chapter" id="chapter-2"><div class="chapter-head"><div class="chapter-num">02</div><div><div class="eyebrow">Chapter two</div><h2>Beams and Slabs: Bending, Shear and Deflection</h2></div></div><div class="prose"><p>A <strong>beam</strong> carries load by bending: top fibres shorten, bottom fibres stretch, and internal moment peaks where the curvature is greatest. For a uniform line load $w$ on a simply supported span $L$, reactions are $wL/2$ and the midspan moment is <strong>$M_{max}=wL^{2}/8$</strong>. Span therefore punishes quadratically: doubling the span quadruples the moment, which is why long spans force deeper beams, trusses, or intermediate columns rather than merely stronger material.</p><p>Slabs choose the direction of that bending. A <strong>one-way slab</strong> spans to beams in one direction when the long-to-short span ratio exceeds about 2; a <strong>two-way slab</strong> shares load in both directions below that ratio and needs support on all sides. Either way the floor pressure $q$ becomes a beam line load by multiplying by tributary width. In our building a 3.0 m tributary width under 7.5 kN/m$^{2}$ gives $w=22.5$ kN/m on a 6.0 m beam, hence $M_{max}=101.3$ kN.m and end shear $67.5$ kN, the numbers drawn in Figure 1.2.</p><p>Strength is only half the check. <strong>Deflection</strong> governs feel and cracking: floors are commonly limited near $L/360$ under live load (16.7 mm on 6.0 m) and walls near $L/240$. Because deflection grows with $L^{4}$, span efficiency is won by depth and continuity, not by adding steel alone. A beam can be strong enough and still bounce, crack partitions, or pond water, so both $M=wL^{2}/8$ and a deflection limit must pass before the size is chosen.</p></div><div class="formula-card"><div class="formula-label">KEY RELATION · beam moment and shear</div><div class="formula-tex">$$M_{max}=\frac{wL^{2}}{8},\qquad R=\frac{wL}{2},\qquad \delta_{lim}\approx \frac{L}{360}\ \text{(live load)}$$</div><div class="formula-note">Uniform load on a simply supported beam peaks at midspan. Moment grows with $L^{2}$ and deflection with $L^{4}$, so span control beats material upgrade.</div></div><figure class="figure-card"><div class="figure-svg"><svg role="img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp1.2" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#ffffff"/><rect width="800" height="450" fill="url(#gp1.2)"/><text x="400" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#0f172a">One simply supported beam: span 6.0 m under 22.5 kN/m</text><text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748b">Mmax = wL2/8 = 101.3 kN.m at midspan, support shear reaction 67.5 kN</text><line x1="140" y1="300" x2="660" y2="300" stroke="#0f172a" stroke-width="5"/><path d="M 140 300 Q 400 385 660 300" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6"/><path d="M 110 300 l30 -22 l30 22 Z" fill="none" stroke="#0f172a" stroke-width="2"/><path d="M 630 300 h60 M660 282 v36" fill="none" stroke="#0f172a" stroke-width="2"/><line x1="140" y1="190" x2="140" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 134 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="205" y1="190" x2="205" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 199 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="270" y1="190" x2="270" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 264 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="335" y1="190" x2="335" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 329 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="400" y1="190" x2="400" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 394 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="465" y1="190" x2="465" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 459 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="530" y1="190" x2="530" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 524 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="595" y1="190" x2="595" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 589 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="660" y1="190" x2="660" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 654 232 l6 10 l6 -10 Z" fill="#0369a1"/><line x1="140" y1="175" x2="660" y2="175" stroke="#0369a1" stroke-width="2"/><text x="400" y="165" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#0369a1">w = 22.5 kN/m</text><text x="400" y="360" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#b45309">sagging deflection (exaggerated)</text><text x="140" y="345" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">67.5 kN</text><text x="660" y="345" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">67.5 kN</text><text x="400" y="422" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">Mmax = 22.5 x 6.0^2 / 8 = 101.3 kN.m</text></svg></div><figcaption><span class="fig-num">Figure 1.2</span> A 6.0 m beam carrying a 22.5 kN/m line load. End reactions are 67.5 kN and the midspan moment is 101.3 kN.m, the values the worked example checks.</figcaption></figure><div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>Moment and reaction on one beam</h3></div><div class="example-problem">A beam spans 6.0 m and carries $w=22.5$ kN/m (7.5 kN/m$^{2}$ on a 3.0 m tributary width). Find the reactions, the midspan moment, and the $L/360$ deflection limit.</div><ol class="example-steps"><li>Reactions: $R=wL/2=22.5\times 6.0/2=67.5$ kN at each end.</li><li>Midspan moment: $M_{max}=wL^{2}/8=22.5\times 36/8=101.3$ kN.m.</li><li>Deflection limit: $6000/360=16.7$ mm under live load.</li></ol><div class="example-result">Reactions 67.5 kN each; moment 101.3 kN.m; deflection limit 16.7 mm.</div></div><div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="56.25"><div class="check-q"><span class="check-num">1</span><span>w = 18 kN/m, L = 5 m. Midspan moment in kN.m (wL2/8)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="20"><div class="check-q"><span class="check-num">2</span><span>Span 7.2 m. L/360 deflection limit in mm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div></section><section class="chapter" id="chapter-3"><div class="chapter-head"><div class="chapter-num">03</div><div><div class="eyebrow">Chapter three</div><h2>Columns and Girders: Axial Load and Slenderness</h2></div></div><div class="prose"><p>Columns collect the beam reactions floor by floor, so axial load <strong>accumulates downward</strong>. The ground-storey interior column in our building receives four floors at 337.5 kN plus a lighter 180 kN roof, totalling $P=1530$ kN service. On a 400 by 400 mm section ($A=0.16$ m$^{2}$) the average stress is $1530/0.16=9563$ kPa, about 9.6 MPa, comfortably inside ordinary reinforced concrete when load factors and eccentricity are later allowed for. Girders differ from beams only in that they carry beam reactions as concentrated loads, often the largest moments in the floor.</p><p>Axial capacity is not stress alone. A <strong>slender</strong> column buckles sideways long before it crushes, and buckling load falls with the square of unbraced length (Euler: $P_{cr}\propto 1/L^{2}$). Storey height, bracing points, and end restraint therefore set column size as much as $P/A$ does. Load also arrives with eccentricity from beam framing and lateral sway, turning pure compression into combined compression plus bending, which codes check as an interaction rather than two separate passes.</p><p>Sizing logic follows the accumulation. Work down from the roof adding tributary loads storey by storey, keep edge and corner reductions, then check stress, slenderness, and minimum sizes for robustness and fire. A column that is adequate at roof level because it carries 180 kN may be wholly inadequate three floors below at over 1100 kN, so column schedules step up in size toward the ground, never down.</p></div><div class="formula-card"><div class="formula-label">KEY RELATION · axial load accumulation</div><div class="formula-tex">$$P_{base}=\sum q_i A_{trib,i},\qquad \sigma = P/A,\qquad P_{cr}\propto \frac{EI}{L^{2}}$$</div><div class="formula-note">Sum each floor tributary load down the height. Average stress $P/A$ must stay modest, and unbraced length cuts buckling capacity with $1/L^{2}$.</div></div><figure class="figure-card"><div class="figure-svg"><svg role="img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp1.3" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#ffffff"/><rect width="800" height="450" fill="url(#gp1.3)"/><text x="400" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#0f172a">Interior column load stacking up five storeys</text><text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748b">P = 4 floors at 337.5 kN plus roof 180 kN = 1530 kN service</text><rect x="370" y="110" width="60" height="240" fill="#4f46e5" opacity="0.85"/><rect x="250" y="110" width="300" height="16" fill="#94a3b8"/><text x="190" y="123" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#334155">floor 337.5 kN</text><rect x="250" y="158" width="300" height="16" fill="#94a3b8"/><text x="190" y="171" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#334155">floor 337.5 kN</text><rect x="250" y="206" width="300" height="16" fill="#94a3b8"/><text x="190" y="219" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#334155">floor 337.5 kN</text><rect x="250" y="254" width="300" height="16" fill="#94a3b8"/><text x="190" y="267" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#334155">floor 337.5 kN</text><rect x="250" y="302" width="300" height="16" fill="#94a3b8"/><text x="190" y="315" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#334155">roof 180 kN</text><text x="400" y="240" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#ffffff">400 x 400 mm</text><text x="400" y="415" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">stress = 1530 / 0.16 = 9.6 MPa service (before load factors)</text></svg></div><figcaption><span class="fig-num">Figure 1.3</span> Each floor adds its tributary load to the same column. Four floors at 337.5 kN plus a 180 kN roof give 1530 kN in the ground-storey column.</figcaption></figure><div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>Ground-storey column load</h3></div><div class="example-problem">Four office floors each deliver 337.5 kN to an interior column; the roof delivers 180 kN. The column is 400 by 400 mm. Find the base load and service stress.</div><ol class="example-steps"><li>Accumulate: $P=4\times 337.5+180=1350+180=1530$ kN.</li><li>Area: $A=0.40\times 0.40=0.16$ m$^{2}$.</li><li>Stress: $\sigma=1530/0.16=9563$ kPa $\approx 9.6$ MPa.</li></ol><div class="example-result">Base load 1530 kN; service stress about 9.6 MPa on 0.16 m2.</div></div><div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="1120"><div class="check-q"><span class="check-num">1</span><span>Five floors at 200 kN plus roof 120 kN. Base column load in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="4.8"><div class="check-q"><span class="check-num">2</span><span>Column load 1200 kN on 0.25 m2. Stress in MPa?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div></section><section class="chapter" id="chapter-4"><div class="chapter-head"><div class="chapter-num">04</div><div><div class="eyebrow">Chapter four</div><h2>Frames, Shear Walls and Bracing: Resisting Wind</h2></div></div><div class="prose"><p>Gravity systems want weight straight down; <strong>lateral systems</strong> want wind sideways without racking. Three families dominate. A <strong>moment frame</strong> resists through rigid beam-column joints and lets the whole skeleton sway a little. A <strong>braced frame</strong> adds diagonals that work axially like a truss standing on edge. A <strong>shear wall</strong> system uses wall panels as deep vertical cantilevers fixed at the foundation. Real buildings mix them, often walls at the core plus frames at the perimeter.</p><p>Wind force is pressure times exposed area. Our 30 m wide, 18 m tall face at 0.8 kN/m$^{2}$ collects $V=0.8\times 540=432$ kN base shear, delivered floor by floor to the lateral system. Overturning moment, roughly $V$ times two-thirds of the height for uniform pressure, is $432\times 12=5184$ kN.m and must be resisted by a tension-compression couple in the foundations or walls, not by friction alone. Drift limits (often $H/500$, here 36 mm under service wind) usually size the lateral system before strength does, because a strong but flexible tower cracks facades and lifts elevator rails.</p><p>Placement matters as much as member size. Walls only resist strongly <strong>in their own plane</strong>, so walls in both directions, or a closed core, are needed for wind from any side, and eccentric placement twists the plan (torsion). Stiffness draws load: in a rigid-diaphragm building the share each wall takes follows its relative stiffness, so one very stiff short wall can attract more shear than a longer flexible one. The design question is therefore not only how strong is the wall, but how stiff, where placed, and how the floor delivers load to it, which is Chapter 6.</p></div><div class="formula-card"><div class="formula-label">KEY RELATION · base shear, overturning and drift</div><div class="formula-tex">$$V=pA,\qquad M_{OT}\approx V\cdot\tfrac{2H}{3}\ \text{(uniform }p),\qquad \Delta_{lim}\approx H/500$$</div><div class="formula-note">Pressure times area gives base shear. Uniform pressure puts the resultant near two-thirds height, and drift limits near $H/500$ usually size the lateral system.</div></div><figure class="figure-card"><div class="figure-svg"><svg role="img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp1.4" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#ffffff"/><rect width="800" height="450" fill="url(#gp1.4)"/><text x="400" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#0f172a">Wind on a 30 m by 18 m face: base shear 432 kN</text><text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748b">0.8 kN/m2 on 540 m2; drift limit H/500 = 36 mm</text><rect x="280" y="130" width="240" height="220" fill="#0f766e" opacity="0.14" stroke="#0f172a" stroke-width="2.5"/><line x1="280" y1="130" x2="520" y2="130" stroke="#94a3b8" stroke-width="1.5"/><line x1="280" y1="174" x2="520" y2="174" stroke="#94a3b8" stroke-width="1.5"/><line x1="280" y1="218" x2="520" y2="218" stroke="#94a3b8" stroke-width="1.5"/><line x1="280" y1="262" x2="520" y2="262" stroke="#94a3b8" stroke-width="1.5"/><line x1="280" y1="306" x2="520" y2="306" stroke="#94a3b8" stroke-width="1.5"/><line x1="280" y1="130" x2="520" y2="130" stroke="#0f172a" stroke-width="3"/><line x1="520" y1="130" x2="560" y2="130" stroke="#0f172a" stroke-width="3"/><line x1="150" y1="150" x2="235" y2="150" stroke="#0369a1" stroke-width="2.5"/><path d="M 227 144 l10 6 l-10 6 Z" fill="#0369a1"/><line x1="150" y1="195" x2="235" y2="195" stroke="#0369a1" stroke-width="2.5"/><path d="M 227 189 l10 6 l-10 6 Z" fill="#0369a1"/><line x1="150" y1="240" x2="235" y2="240" stroke="#0369a1" stroke-width="2.5"/><path d="M 227 234 l10 6 l-10 6 Z" fill="#0369a1"/><line x1="150" y1="285" x2="235" y2="285" stroke="#0369a1" stroke-width="2.5"/><path d="M 227 279 l10 6 l-10 6 Z" fill="#0369a1"/><line x1="150" y1="330" x2="235" y2="330" stroke="#0369a1" stroke-width="2.5"/><path d="M 227 324 l10 6 l-10 6 Z" fill="#0369a1"/><text x="180" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0369a1">wind 0.8 kN/m2</text><text x="400" y="385" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#0f172a">V = 0.8 x 540 = 432 kN</text><text x="400" y="412" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#334155">overturning M = 432 x 12 = 5184 kN.m</text></svg></div><figcaption><span class="fig-num">Figure 1.4</span> Wind pressure on the 540 m2 elevation gives a 432 kN base shear. Lateral walls and frames carry it to the foundation and resist the 5184 kN.m overturning moment.</figcaption></figure><div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>Wind base shear and overturning</h3></div><div class="example-problem">Wind pressure is 0.8 kN/m$^{2}$ on a 30 m by 18 m face. Find base shear, overturning moment for uniform pressure, and the $H/500$ drift limit.</div><ol class="example-steps"><li>Area: $A=30\times 18=540$ m$^{2}$; base shear $V=0.8\times 540=432$ kN.</li><li>Resultant acts near $2H/3=12$ m: $M_{OT}=432\times 12=5184$ kN.m.</li><li>Drift limit: $18000/500=36$ mm.</li></ol><div class="example-result">Base shear 432 kN; overturning 5184 kN.m; drift limit 36 mm.</div></div><div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="400"><div class="check-q"><span class="check-num">1</span><span>Pressure 1.0 kN/m2 on 400 m2. Base shear in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="48"><div class="check-q"><span class="check-num">2</span><span>Height 24 m. H/500 drift limit in mm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div></section><section class="chapter" id="chapter-5"><div class="chapter-head"><div class="chapter-num">05</div><div><div class="eyebrow">Chapter five</div><h2>Foundations: Bearing Pressure and Footing Size</h2></div></div><div class="prose"><p>The foundation is where the load path meets the soil, and soil fails by <strong>bearing</strong> and by <strong>uneven settlement</strong> more often than by crushing. The sizing rule is disarmingly simple: required area $A=P/q_a$, where $q_a$ is allowable bearing pressure from the geotechnical report. Our 1530 kN column on soil allowing 150 kPa needs $10.2$ m$^{2}$, met by a 3.2 by 3.2 m footing at 149 kPa actual pressure. Depth, groundwater, frost, and eccentricity then move that first rectangle up or down.</p><p>Eccentricity deserves respect. Lateral overturning and frame moments shift the resultant off centre, raising pressure on one edge ($q_{max}=P/A\pm M/S$) and causing <strong>rocking and differential settlement</strong> if the resultant leaves the middle third. Even concentric footings settle, and adjacent footings settling by different amounts crack frames; uniform total settlement is tolerable, differential settlement is not. Where soil is weak or loads merge, footings combine or become a raft (mat) spreading the whole building, trading excavation for uniformity.</p><p>Foundations also complete the lateral path. Shear walls and braced frames deliver overturning as uplift on one side and extra compression on the other, so footings and pile caps must be tied together with grade beams that share load, resist sliding, and prevent one support settling away from its neighbour. A building with perfect columns on isolated unconnected footings has a broken load path exactly where forces are largest.</p></div><div class="formula-card"><div class="formula-label">KEY RELATION · bearing pressure</div><div class="formula-tex">$$A_{req}=P/q_a,\qquad q=P/A,\qquad q_{max,min}=P/A\pm M/S$$</div><div class="formula-note">Divide load by allowable pressure for area, then check edge pressures under eccentricity. Uniform settlement is acceptable; differential settlement is the damage driver.</div></div><figure class="figure-card"><div class="figure-svg"><svg role="img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp1.5" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#ffffff"/><rect width="800" height="450" fill="url(#gp1.5)"/><text x="400" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#0f172a">Spread footing sized by allowable bearing pressure</text><text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748b">A = P / qa = 1530 / 150 = 10.2 m2, so use 3.2 m by 3.2 m</text><rect x="250" y="150" width="300" height="150" fill="#b45309" opacity="0.18" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 5"/><rect x="330" y="190" width="140" height="70" fill="#0f172a"/><text x="400" y="232" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#ffffff">column</text><text x="400" y="330" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#b45309">3.2 m</text><line x1="250" y1="345" x2="550" y2="345" stroke="#b45309" stroke-width="2"/><text x="400" y="395" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">pressure = 1530 / 10.24 = 149 kPa &lt; 150 kPa allowed</text></svg></div><figcaption><span class="fig-num">Figure 1.5</span> A 3.2 m square footing spreads the 1530 kN column load over 10.24 m2, giving 149 kPa, just inside the 150 kPa allowable bearing pressure.</figcaption></figure><div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>Sizing the spread footing</h3></div><div class="example-problem">A column delivers 1530 kN service to soil with allowable bearing pressure 150 kPa. Size a square footing and check the actual pressure.</div><ol class="example-steps"><li>Required area: $A=1530/150=10.2$ m$^{2}$, side $\sqrt{10.2}=3.19$ m, so use 3.2 m.</li><li>Provided area: $3.2\times 3.2=10.24$ m$^{2}$.</li><li>Actual pressure: $q=1530/10.24=149$ kPa, inside the 150 kPa allowance.</li></ol><div class="example-result">Use 3.2 by 3.2 m; bearing pressure 149 kPa against 150 kPa allowed.</div></div><div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="9"><div class="check-q"><span class="check-num">1</span><span>Load 1800 kN, allowable 200 kPa. Required area in m2?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="150"><div class="check-q"><span class="check-num">2</span><span>Load 900 kN on 6 m2. Bearing pressure in kPa?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div></section><section class="chapter" id="chapter-6"><div class="chapter-head"><div class="chapter-num">06</div><div><div class="eyebrow">Chapter six</div><h2>Diaphragms, Stability and Choosing the System</h2></div></div><div class="prose"><p>Floors do triple duty: they carry gravity, they brace columns, and as <strong>diaphragms</strong> they collect wind from the facade and deliver it to walls and frames. A diaphragm behaves like a deep horizontal beam: the slab web carries shear, and the edge beams or chords carry tension and compression with force $T=M/d$. Span 24 m between core walls under 18 kN/m gives $M=1296$ kN.m; with an 18 m building depth the chord force is only $72$ kN, but the collectors that drag that force into the walls and around openings are often the most congested steel in the building.</p><p>Stability is the system-level check. <strong>Redundancy</strong> means alternate load paths if one wall, brace, or connection is lost; a <strong>soft storey</strong> (an open ground floor under stiff walls above) concentrates drift and has caused repeated earthquake collapses. Transfers, cantilevers, and setbacks interrupt the path and must be designed as explicit transfer structures with their own deflection control, because the floor above cannot quietly hang from a flexible transfer beam. Continuity of the path from roof to soil, inspected on a single marked-up load-path diagram, catches most system errors before member sizing begins.</p><p>Choosing the system is an economic decision made with the architect. Moment frames free the facade and plan but need deep beams and drift control; shear-wall cores free floors but fix cores and resist torsion only if placed thoughtfully; braced frames are efficient and stiff but diagonals fight openings. Span, storey height, soil, seismicity, and construction sequence all vote. The honest comparison prices steel or concrete tonnage, foundation size from overturning, floor-to-floor height lost to structure, and programme risk, then picks the path that stays continuous and buildable, not merely the one with the lightest members on paper.</p></div><div class="formula-card"><div class="formula-label">KEY RELATION · diaphragm chord force</div><div class="formula-tex">$$M=\frac{wL^{2}}{8},\qquad T=C=M/d$$</div><div class="formula-note">Treat the floor as a deep beam spanning between lateral elements. Edge chord force is moment divided by diaphragm depth.</div></div><figure class="figure-card"><div class="figure-svg"><svg role="img" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp1.6" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#ffffff"/><rect width="800" height="450" fill="url(#gp1.6)"/><text x="400" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#0f172a">Floor diaphragm as a deep beam: chord force 72 kN</text><text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748b">span 24 m, w = 18 kN/m, depth 18 m: T = M / depth</text><rect x="170" y="150" width="460" height="150" fill="#4f46e5" opacity="0.12" stroke="#0f172a" stroke-width="2.5"/><rect x="145" y="140" width="25" height="170" fill="#0f172a"/><rect x="630" y="140" width="25" height="170" fill="#0f172a"/><line x1="170" y1="175" x2="630" y2="175" stroke="#be123c" stroke-width="3.5"/><line x1="170" y1="275" x2="630" y2="275" stroke="#0369a1" stroke-width="3.5"/><text x="400" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#be123c">top chord compression</text><text x="400" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#0369a1">bottom chord tension 72 kN</text><text x="400" y="360" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0f172a">M = 18 x 24^2 / 8 = 1296 kN.m;  T = 1296 / 18 = 72 kN</text><text x="400" y="225" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#334155">diaphragm plate</text></svg></div><figcaption><span class="fig-num">Figure 1.6</span> The floor plate spans 24 m between shear walls like a deep beam. Edge chords carry tension and compression of 72 kN, from M divided by the 18 m depth.</figcaption></figure><div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>Diaphragm chord force</h3></div><div class="example-problem">A floor diaphragm spans 24 m under a uniform 18 kN/m lateral load collector. Building depth between chords is 18 m. Find the diaphragm moment and chord force.</div><ol class="example-steps"><li>Moment: $M=wL^{2}/8=18\times 576/8=1296$ kN.m.</li><li>Chord force: $T=M/d=1296/18=72$ kN tension in one chord, compression in the other.</li><li>Collectors must still drag 72 kN into the end walls past any openings.</li></ol><div class="example-result">Moment 1296 kN.m; chord force 72 kN.</div></div><div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="60"><div class="check-q"><span class="check-num">1</span><span>Diaphragm moment 900 kN.m, depth 15 m. Chord force in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;diaphragm&quot;]"><div class="check-q"><span class="check-num">2</span><span>A floor collecting wind to walls acts as a what? (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div></section><section class="review-section" id="review"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Review questions</div><p class="review-lede">Ten questions revisiting every chapter. Answer from memory, then check.</p><div class="check" data-check data-answer="336"><div class="check-q"><span class="check-num">1</span><span>Bay 8.0 m by 6.0 m at 7.0 kN/m2. Interior load per floor in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="147"><div class="check-q"><span class="check-num">2</span><span>w = 24 kN/m, L = 7 m. Moment wL2/8 in kN.m?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="84"><div class="check-q"><span class="check-num">3</span><span>w = 24 kN/m, L = 7 m. End reaction in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="1320"><div class="check-q"><span class="check-num">4</span><span>Four floors at 280 kN plus roof 200 kN. Base load in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="54"><div class="check-q"><span class="check-num">5</span><span>Height 27 m. H/500 drift limit in mm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="495"><div class="check-q"><span class="check-num">6</span><span>Wind 1.1 kN/m2 on 450 m2. Base shear in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="10"><div class="check-q"><span class="check-num">7</span><span>Load 1600 kN, allowable 160 kPa. Footing area in m2?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 7"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="60"><div class="check-q"><span class="check-num">8</span><span>Diaphragm moment 1080 kN.m, depth 18 m. Chord in kN?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 8"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;soil&quot;]"><div class="check-q"><span class="check-num">9</span><span>Load path starts at the slab. Ends at the what? (one word)</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 9"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="30"><div class="check-q"><span class="check-num">10</span><span>Span 10.8 m. L/360 in mm?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 10"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></section><section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Assessment</div><h2>Check your understanding</h2><p>40 questions across five difficulty levels. Multiple-choice answers mark instantly; short answers accept numbers within ±5%. Your progress is saved in this browser.</p></div><div class="quiz-score"><div class="score-ring"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="22"></circle><circle class="ring-fg" cx="26" cy="26" r="22"></circle></svg><b>0/40</b></div><div class="score-text"><b>0 correct</b><span>0 of 40 answered</span></div></div></div><div class="quiz-toolbar"><button class="quiz-filter" type="button" data-level="all" aria-pressed="true">All levels</button><button class="quiz-filter" type="button" data-level="1" aria-pressed="false">Level 1</button><button class="quiz-filter" type="button" data-level="2" aria-pressed="false">Level 2</button><button class="quiz-filter" type="button" data-level="3" aria-pressed="false">Level 3</button><button class="quiz-filter" type="button" data-level="4" aria-pressed="false">Level 4</button><button class="quiz-filter" type="button" data-level="5" aria-pressed="false">Level 5</button><span class="spacer"></span><button class="quiz-reset" type="button" id="quiz-reset">Reset quiz</button></div><div id="quiz-list"></div><div class="quiz-summary" id="quiz-summary"><h3>Keep building</h3><p>Answer every question to see your summary. Review the chapters and simulations, then retry.</p><div class="summary-score">0 / 40</div><div class="summary-actions"><a class="btn btn-ghost" href="#simulator">Review the simulator</a><button class="btn btn-primary" type="button" id="quiz-retake">Retake quiz</button></div></div></section><nav class="lesson-nav" aria-label="Lesson navigation"><a class="prev" href="../lessons.html"><span class="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Previous lesson</span><span class="name">Lesson library</span></a><a class="next" href="../lessons.html"><span class="dir">Next lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="name">Lesson library</span></a><a class="back" href="../lessons.html"><span class="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> All lessons</span><span class="name">Browse the full library</span></a></nav>
+</article></div></main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand" href="../about.html" aria-label="Anthocyan AI home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 20 6.7v9L12 21.8 4 15.7v-9L12 2.2Z"/><path d="M12 6.6 16 9v5l-4 2.4L8 14V9l4-2.4Z"/></svg></span><span>Anthocyan<span class="brand-ai">AI</span></span></a><nav class="footer-links" aria-label="Footer"><a href="../about.html">Home</a><a href="../lessons.html">Lesson library</a><a href="../8.7.html">Workspace</a><a href="../builder.html">Builder</a><a href="../manual.html">Manual</a></nav><p class="footer-note">Anthocyan AI v8.0 · Interactive physics and mathematics. Everything on this page runs offline in your browser. Local AI models are still in development; the workspace uses a cloud provider only when you add your own API key.</p></div></footer>
+
+<script id="lesson-data" type="application/json">{"meta":{"slug":"structural_systems_buildings","title":"Structural Systems in Buildings","subject":"Architecture & Design","category":"Structures","minutes":50},"content":{"slug":"structural_systems_buildings","title":"Structural Systems in Buildings","sim":null,"chapters":[{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null},{"miniSim":null}]},"quiz":[{"t":"mc","d":1,"q":"Interior column, bay 8.0 m by 5.0 m. Tributary area?","o":["40 m2","13 m2","20 m2","65 m2"],"a":0},{"t":"mc","d":1,"q":"Edge column on an 8.0 m by 5.0 m grid vs interior: it carries which fraction?","o":["One quarter","One half","The same","One third"],"a":1},{"t":"mc","d":1,"q":"Floor load 9.0 kN/m2 on a 40 m2 tributary. Load per floor?","o":["49 kN","180 kN","360 kN","90 kN"],"a":2},{"t":"mc","d":1,"q":"Dead load of a floor is mainly the weight of what?","o":["Furniture","Wind","People only","The structure itself"],"a":3},{"t":"mc","d":1,"q":"Which path is correct for gravity load?","o":["Slab to beam to column to foundation","Facade to roof","Soil to slab","Column to beam"],"a":0},{"t":"sa","d":1,"q":"Bay 7.0 m by 4.0 m. Interior tributary area in m2?","a":28},{"t":"sa","d":1,"q":"Tributary 32 m2 at 8.0 kN/m2. Load per floor in kN?","a":256},{"t":"sa","d":1,"q":"Dead 4.5 plus live 3.0 kN/m2. Total floor load in kN/m2?","a":7.5},{"t":"mc","d":2,"q":"Beam w = 20 kN/m, L = 6 m. Midspan moment wL2/8?","o":["30 kN.m","90 kN.m","60 kN.m","120 kN.m"],"a":1},{"t":"mc","d":2,"q":"Beam w = 20 kN/m, L = 6 m. End reaction?","o":["120 kN","20 kN","60 kN","90 kN"],"a":2},{"t":"mc","d":2,"q":"Live-load deflection limit L/360 on 9.0 m span?","o":["9 mm","36 mm","15 mm","25 mm"],"a":3},{"t":"mc","d":2,"q":"Doubling beam span at same w multiplies moment by?","o":["Four","Two","Eight","One half"],"a":0},{"t":"mc","d":2,"q":"Two-way slab action needs spans with long/short ratio about?","o":["Over 4","Under 2","Exactly 10","Any ratio"],"a":1},{"t":"sa","d":2,"q":"w = 16 kN/m, L = 5 m. End reaction in kN?","a":40},{"t":"sa","d":2,"q":"Span 5.4 m. L/360 in mm?","a":15},{"t":"sa","d":2,"q":"w = 27 kN/m, L = 4 m. Moment wL2/8 in kN.m?","a":54},{"t":"mc","d":3,"q":"Four floors at 300 kN plus roof 160 kN. Base column load?","o":["1200 kN","1520 kN","1360 kN","460 kN"],"a":2},{"t":"mc","d":3,"q":"Load 1600 kN on 0.20 m2 column. Average stress?","o":["3.2 MPa","16 MPa","0.8 MPa","8.0 MPa"],"a":3},{"t":"mc","d":3,"q":"Buckling capacity when unbraced length doubles? (Euler)","o":["Falls to one quarter","Halves","Doubles","Unchanged"],"a":0},{"t":"mc","d":3,"q":"Corner column vs interior on same grid carries?","o":["One half","One quarter","The same","Three quarters"],"a":1},{"t":"mc","d":3,"q":"Girders mainly differ from beams by carrying?","o":["No load","Only wind","Concentrated reactions","Soil pressure"],"a":2},{"t":"sa","d":3,"q":"Three floors at 250 kN plus roof 150 kN. Base load in kN?","a":900},{"t":"sa","d":3,"q":"Load 900 kN on 0.30 m2. Stress in MPa?","a":3},{"t":"sa","d":3,"q":"Unbraced length 3.6 m. H/500 analogy not needed: 3600/360 in mm (L/360)?","a":10},{"t":"mc","d":4,"q":"Wind 1.2 kN/m2 on 500 m2 face. Base shear?","o":["500 kN","1200 kN","240 kN","600 kN"],"a":3},{"t":"mc","d":4,"q":"Height 20 m. H/500 drift limit?","o":["40 mm","20 mm","100 mm","10 mm"],"a":0},{"t":"mc","d":4,"q":"Uniform wind, height 30 m: resultant acts near?","o":["15 m up","20 m up (2H/3)","30 m up","Ground"],"a":1},{"t":"mc","d":4,"q":"Shear walls resist wind strongest in which direction?","o":["Out of plane","Vertically only","In their own plane","Torsionally only"],"a":2},{"t":"mc","d":4,"q":"Stiff wall in rigid-diaphragm building attracts shear in proportion to?","o":["Its colour","Floor finish","Roof load only","Its stiffness"],"a":3},{"t":"sa","d":4,"q":"Pressure 0.9 kN/m2, area 600 m2. Base shear in kN?","a":540},{"t":"sa","d":4,"q":"Base shear 500 kN, resultant 14 m up. Overturning in kN.m?","a":7000},{"t":"sa","d":4,"q":"Height 15 m. H/500 in mm?","a":30},{"t":"mc","d":5,"q":"Load 2000 kN, allowable 180 kPa. Required footing area?","o":["11.1 m2","9.0 m2","360 m2","18.0 m2"],"a":0},{"t":"mc","d":5,"q":"Eccentric load on footing mainly raises?","o":["Slab strength","Edge bearing pressure","Column stress","Wind drift"],"a":1},{"t":"mc","d":5,"q":"Diaphragm moment 1200 kN.m, depth 12 m. Chord force?","o":["60 kN","14400 kN","100 kN","200 kN"],"a":2},{"t":"mc","d":5,"q":"Open ground floor under stiff walls above is a?","o":["Transfer beam","Raft","Core","Soft storey"],"a":3},{"t":"sa","d":5,"q":"Load 1200 kN, allowable 240 kPa. Required area in m2?","a":5},{"t":"sa","d":5,"q":"Load 1350 kN on 9 m2. Pressure in kPa?","a":150},{"t":"sa","d":5,"q":"Diaphragm w = 15 kN/m, span 20 m. Moment in kN.m?","a":750},{"t":"sa","d":5,"q":"Moment 750 kN.m, depth 10 m. Chord force in kN?","a":75}]}</script>
+<script>
+(function(){
+'use strict';
+var canvas=document.getElementById('struct-sim-canvas'); if(!canvas) return;
+var ctx=canvas.getContext('2d'); var W=canvas.width,Hh=canvas.height;
+var sSpan=document.getElementById('struct-span'),sLoad=document.getElementById('struct-load'),sWind=document.getElementById('struct-wind');
+var oSpan=document.getElementById('struct-span-out'),oLoad=document.getElementById('struct-load-out'),oWind=document.getElementById('struct-wind-out');
+var btnPlay=document.getElementById('struct-play'),btnStep=document.getElementById('struct-step'),btnReset=document.getElementById('struct-reset');
+var statusEl=document.getElementById('struct-status');
+var m1=document.getElementById('struct-m1'),m2=document.getElementById('struct-m2'),m3=document.getElementById('struct-m3'),m4=document.getElementById('struct-m4');
+var playing=true,phase=0,rafId=null,lastT=0;
+function pal(){var cs=getComputedStyle(document.documentElement);function v(n,f){var x=cs.getPropertyValue(n);x=x?x.trim():'';return x||f;}return{bg:v('--canvas-bg','#ffffff'),grid:v('--canvas-grid','#e6ecf5'),ink:v('--canvas-ink','#0f172a'),muted:v('--canvas-muted','#64748b'),accent:v('--accent-strong','#0f766e'),indigo:v('--indigo','#4f46e5'),amber:v('--amber','#b45309'),sky:v('--sky','#0369a1'),rose:v('--rose','#be123c')};}
+function vals(){return{L:parseFloat(sSpan.value),w:parseFloat(sLoad.value),p:parseFloat(sWind.value)};}
+function metrics(v){var M=v.w*v.L*v.L/8,R=v.w*v.L/2;var delta=12*(v.w/22.5)*Math.pow(v.L/6,4);var drift=v.p*45;return{M:M,R:R,delta:delta,drift:drift};}
+function draw(now){var c=pal(),v=vals(),mt=metrics(v);
+ ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,Hh);
+ ctx.strokeStyle=c.grid;ctx.lineWidth=1;ctx.beginPath();for(var gx=0;gx<=W;gx+=44){ctx.moveTo(gx,0);ctx.lineTo(gx,Hh);}for(var gy=0;gy<=Hh;gy+=44){ctx.moveTo(0,gy);ctx.lineTo(W,gy);}ctx.stroke();
+ var sway=Math.sin(phase*1.7)*v.p*16;var gust=0.7+0.3*Math.sin(phase*0.9);
+ var baseY=430,topY=120,x0=240,x1=640,storeys=3,sh=(baseY-topY)/storeys;
+ var spanPx=180+v.L*28; var cx0=(W-spanPx)/2,cx1=cx0+spanPx;
+ ctx.strokeStyle=c.ink;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(80,baseY);ctx.lineTo(W-80,baseY);ctx.stroke();
+ ctx.fillStyle=c.muted;for(var hx=100;hx<W-60;hx+=36){ctx.fillRect(hx,baseY+4,18,3);}
+ var sag=Math.min(34,mt.delta*0.9)*(0.92+0.08*Math.sin(phase*2.2));
+ for(var s=0;s<=storeys;s++){var yy=baseY-s*sh;var off=sway*Math.pow(s/storeys,2);
+  ctx.strokeStyle=c.accent;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx0+(s===0?0:sway*Math.pow((s-1)/storeys,2)),yy+sh);ctx.lineTo(cx1+(s===0?0:sway*Math.pow((s-1)/storeys,2)),yy+sh);ctx.stroke();
+  ctx.strokeStyle=c.ink;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx0+off,yy);
+  for(var iStep=0;iStep<=24;iStep++){var t=iStep/24;var bx=cx0+off+t*spanPx;var by=yy+sag*4*t*(1-t)*(s<storeys?1:0);ctx.lineTo(bx,by);}
+  ctx.stroke();
+  if(s<storeys){var off2=sway*Math.pow((s+1)/storeys,2);ctx.strokeStyle=c.indigo;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cx0+off,yy);ctx.lineTo(cx0+off2,yy-sh);ctx.moveTo(cx1+off,yy);ctx.lineTo(cx1+off2,yy-sh);ctx.stroke();}}
+ ctx.fillStyle=c.sky;for(var a=0;a<5;a++){var ay=160+a*62;var ax=90+((phase*36+a*150)%560);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+44,ay);ctx.lineTo(ax+36,ay-6);ctx.moveTo(ax+44,ay);ctx.lineTo(ax+36,ay+6);ctx.strokeStyle=c.sky;ctx.lineWidth=2.5;ctx.stroke();}
+ ctx.fillStyle=c.amber;for(var b=0;b<7;b++){var bx2=cx0+30+b*((spanPx-60)/6);var bob=Math.sin(phase*3+b)*2;ctx.beginPath();ctx.moveTo(bx2,topY-44+bob);ctx.lineTo(bx2,topY-16+bob);ctx.strokeStyle=c.amber;ctx.lineWidth=2.5;ctx.stroke();ctx.beginPath();ctx.moveTo(bx2-6,topY-24+bob);ctx.lineTo(bx2,topY-14+bob);ctx.lineTo(bx2+6,topY-24+bob);ctx.fill();}
+ ctx.fillStyle=c.ink;ctx.font='600 20px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Three-storey frame: sag below, sway with wind',W/2,52);
+ ctx.font='15px system-ui,sans-serif';ctx.fillStyle=c.muted;ctx.fillText('Span '+v.L.toFixed(1)+' m  -  w '+v.w.toFixed(1)+' kN/m  -  wind '+v.p.toFixed(1)+' kPa',W/2,76);
+ ctx.fillStyle=c.amber;ctx.fillText('M = '+mt.M.toFixed(1)+' kN.m',W/2,baseY+34);
+ m1.textContent=mt.M.toFixed(1)+' kN.m';m2.textContent=mt.R.toFixed(1)+' kN';m3.textContent=mt.delta.toFixed(1)+' mm';m4.textContent=Math.round(mt.drift)+' mm';
+ oSpan.textContent=v.L.toFixed(1)+' m';oLoad.textContent=v.w.toFixed(1)+' kN/m';oWind.textContent=v.p.toFixed(1)+' kPa';
+ statusEl.textContent='Moment '+mt.M.toFixed(1)+' kN.m on a '+v.L.toFixed(1)+' m span; drift model '+Math.round(mt.drift)+' mm at '+v.p.toFixed(1)+' kPa.';
+}
+function loop(ts){var dt=lastT?Math.min(80,ts-lastT):16;lastT=ts;if(playing){phase+=dt/1000;}draw(ts);rafId=requestAnimationFrame(loop);}
+function setPlay(p){playing=p;btnPlay.textContent=p?'Pause':'Play';}
+btnPlay.addEventListener('click',function(){setPlay(!playing);draw(0);});
+btnStep.addEventListener('click',function(){setPlay(false);phase+=0.35;draw(0);});
+btnReset.addEventListener('click',function(){sSpan.value='6';sLoad.value='22.5';sWind.value='0.8';phase=0;lastT=0;setPlay(true);draw(0);});
+[sSpan,sLoad,sWind].forEach(function(el){el.addEventListener('input',function(){draw(0);});});
+draw(0);rafId=requestAnimationFrame(loop);
+window.__structSim={draw:draw,metrics:metrics,getPhase:function(){return phase;},isPlaying:function(){return playing;}};
+})();
+</script><script src="../quiz_engine.js"></script><script src="../ai_hub.js"></script><script src="../ai_lesson.js"></script><script src="../ai_help.js"></script>
+</body>
+</html>
