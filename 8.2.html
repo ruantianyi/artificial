@@ -916,11 +916,11 @@ window.webllm = webllm;
                     class="relative flex items-center flex-grow overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/50">
                     <button id="nav-scroll-left" title="Scroll tabs left" aria-label="Scroll tabs left"
                         onclick="document.getElementById('top-nav-scroll').scrollBy({left: -220, behavior: 'smooth'})"
-                        class="absolute left-0 z-10 w-9 h-full bg-gradient-to-r from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent flex items-center justify-start text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
+                        class="absolute left-0 z-10 w-9 h-full bg-gradient-to-r from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent hidden lg:flex items-center justify-start text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
                         <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[10px]"></i></span>
                     </button>
                     <nav id="top-nav-scroll"
-                        class="flex p-1.5 w-full items-center justify-start gap-1 overflow-x-auto whitespace-nowrap scroll-smooth custom-scrollbar"
+                        class="flex flex-wrap lg:flex-nowrap p-1.5 w-full items-center justify-start gap-1 overflow-x-visible lg:overflow-x-auto whitespace-nowrap scroll-smooth custom-scrollbar"
                         style="-ms-overflow-style: none; scrollbar-width: none;">
                         <style>
                             #top-nav-scroll::-webkit-scrollbar {
@@ -966,7 +966,7 @@ window.webllm = webllm;
                     </nav>
                     <button id="nav-scroll-right" title="Scroll tabs right" aria-label="Scroll tabs right"
                         onclick="document.getElementById('top-nav-scroll').scrollBy({left: 220, behavior: 'smooth'})"
-                        class="absolute right-0 z-10 w-9 h-full bg-gradient-to-l from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent flex items-center justify-end text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
+                        class="absolute right-0 z-10 w-9 h-full bg-gradient-to-l from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent hidden lg:flex items-center justify-end text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
                         <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
                     </button>
                 </div>
@@ -6007,8 +6007,9 @@ window.webllm = webllm;
                     if (!nav || !l || !r) return;
                     function upd() {
                         const over = nav.scrollWidth > nav.clientWidth + 4;
-                        l.style.display = over && nav.scrollLeft > 4 ? 'flex' : 'none';
-                        r.style.display = over && nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4 ? 'flex' : 'none';
+                        const wide = window.innerWidth >= 1024;
+                        l.style.display = wide && over && nav.scrollLeft > 4 ? 'flex' : 'none';
+                        r.style.display = wide && over && nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4 ? 'flex' : 'none';
                     }
                     nav.addEventListener('scroll', upd, { passive: true });
                     window.addEventListener('resize', upd);
