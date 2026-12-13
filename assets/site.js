@@ -46,6 +46,62 @@
 
   /* The default theme is dark and stays put until the reader picks one. */
 
+  /* Back-to-top: the loader's floating '^' button sits fixed at the
+     top-right over the theme toggle. Claim it here (this script loads on
+     every page): move it to the bottom-right, hide it at scroll top,
+     show it only after scrolling, and make its click return to top. */
+  (function () {
+    var claimed = false;
+    var btn = null;
+    function updateVisibility() {
+      if (!btn) return;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      btn.style.display = y > 0 ? '' : 'none';
+    }
+    function claim(el) {
+      if (claimed || !el) return;
+      claimed = true;
+      btn = el;
+      btn.textContent = '\u2191';
+      btn.title = 'Back to top';
+      btn.setAttribute('aria-label', 'Back to top');
+      try {
+        if (!document.getElementById('anthocyan-backtop-css')) {
+          var st = document.createElement('style');
+          st.id = 'anthocyan-backtop-css';
+          st.textContent = '#anthocyan-topbar-toggle{position:fixed!important;top:auto!important;bottom:22px!important;right:22px!important;}';
+          (document.head || document.documentElement).appendChild(st);
+        }
+      } catch (e) {}
+      window.addEventListener('scroll', updateVisibility, { passive: true });
+      updateVisibility();
+    }
+    function init() {
+      try { claim(document.getElementById('anthocyan-topbar-toggle')); } catch (e) {}
+    }
+    document.addEventListener('click', function (event) {
+      var t = event.target && event.target.closest ? event.target.closest('#anthocyan-topbar-toggle') : null;
+      if (!t) return;
+      event.preventDefault();
+      event.stopPropagation();
+      try { window.scrollTo(0, 0); } catch (e) {}
+      updateVisibility();
+    }, true);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+    try {
+      var mo = new MutationObserver(function () {
+        if (claimed) { mo.disconnect(); return; }
+        init();
+      });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+      window.addEventListener('load', function () { init(); mo.disconnect(); }, { once: true });
+    } catch (e) {}
+  })();
+
   /* ------------------------------------------------------------------
      Lesson library
      ------------------------------------------------------------------ */
@@ -94,6 +150,12 @@
       if (found) state.category = cat;
     }
     if (sortBy === 'az' || sortBy === 'za' || sortBy === 'shortest' || sortBy === 'longest' || sortBy === 'recommended') state.sort = sortBy;
+    var topics = params.get('topics');
+    if (topics && String(topics).trim().toLowerCase() === 'all') {
+      state.subject = 'all';
+      state.category = 'all';
+      state.explicitAll = true;
+    }
   }
 
   function writeUrl() {
@@ -181,7 +243,42 @@
     grid.parentElement.appendChild(showMoreBtn);
   }
 
+  /* Keep the static tab counts and hero stats pills honest: recount from
+     the lesson-card DOM on every render, never hardcode numbers. */
+  function recountLabels() {
+    var all = document.querySelectorAll('.lesson-card');
+    if (!all.length) return;
+    var bySubject = {};
+    var i, s;
+    for (i = 0; i < all.length; i++) {
+      s = all[i].getAttribute('data-subject') || '';
+      if (s) bySubject[s] = (bySubject[s] || 0) + 1;
+    }
+    for (var t = 0; t < tabs.length; t++) {
+      var subj = tabs[t].getAttribute('data-subject') || 'all';
+      var n = subj === 'all' ? all.length : (bySubject[subj] || 0);
+      var span = tabs[t].querySelector('span');
+      if (span) { span.textContent = String(n); }
+      else { tabs[t].textContent = (subj === 'all' ? 'All' : subj) + ' ' + n; }
+    }
+    var subjects = Object.keys(bySubject);
+    var pills = document.querySelectorAll('.library-stat');
+    for (var p = 0; p < pills.length; p++) {
+      var text = pills[p].textContent || '';
+      var low = ' ' + text.toLowerCase() + ' ';
+      var best = null;
+      for (var k = 0; k < subjects.length; k++) {
+        if (low.indexOf(subjects[k].toLowerCase()) !== -1 && (!best || subjects[k].length > best.length)) best = subjects[k];
+      }
+      if (!best) continue;
+      var b = pills[p].querySelector('b');
+      if (b) { b.textContent = String(bySubject[best]); }
+      else { pills[p].textContent = text.replace(/[\d,]+/, String(bySubject[best])); }
+    }
+  }
+
   function render() {
+    recountLabels();
     ensureShowMoreBtn();
     var ord = orderedProfiles();
     var matched = [];

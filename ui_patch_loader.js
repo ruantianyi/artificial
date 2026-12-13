@@ -64,7 +64,7 @@
       if (document.getElementById('anthocyan-topbar-toggle')) return;
       var css = 'html.topbar-collapsed header.site-header,html.topbar-collapsed body>header,html.topbar-collapsed header#workspace-topbar{display:none!important;}'
         + '#anthocyan-topbar-toggle,#anthocyan-topbar-reopen{position:fixed;z-index:9999;cursor:pointer;border-radius:9999px;font-family:inherit;}'
-        + '#anthocyan-topbar-toggle{top:10px;right:12px;width:30px;height:30px;background:rgba(15,23,42,.82);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:13px;line-height:1;}'
+        + '#anthocyan-topbar-toggle{top:76px;right:12px;width:30px;height:30px;background:rgba(15,23,42,.82);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:13px;line-height:1;}'
         + '#anthocyan-topbar-reopen{top:10px;left:50%;transform:translateX(-50%);padding:6px 16px;background:rgba(15,23,42,.88);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:700;display:none;}'
         + 'html.topbar-collapsed #anthocyan-topbar-toggle{display:none;}'
         + 'html.topbar-collapsed #anthocyan-topbar-reopen{display:block;}';
@@ -151,17 +151,58 @@
   function boot() {
     arm();
     try {
-      if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
-        window.MathJax.startup.promise.then(function () { fit(); }).catch(function () {});
-      } else {
+      /* Never typeset while MathJax startup is pending: a poll-fired
+       * typesetPromise racing MathJax's own startup typeset reuses stale
+       * text-node offsets and throws IndexSizeError in splitText. Wait for
+       * BOTH typesetPromise and startup.promise (a seeded startup.promise
+       * alone may be a placeholder resolved before the CDN bundle loads,
+       * so typesetPromise must also exist), then chain this typeset onto
+       * startup completion. Any rejection/throw is swallowed. */
+      var chained = false;
+      function chainOnStartup() {
+        if (chained) return;
+        chained = true;
+        try {
+          var mj = window.MathJax;
+          var start = mj.startup.promise.then(function () {
+            try {
+              var p = mj.typesetPromise();
+              if (p && typeof p.then === 'function') {
+                p.then(function () { fit(); }).catch(function () {});
+              } else fit();
+            } catch (e) { try { fit(); } catch (e2) {} }
+          });
+          if (start && typeof start.catch === 'function') start.catch(function () {});
+        } catch (e) {}
+      }
+      function ready() {
+        try {
+          var mj = window.MathJax;
+          return !!(mj && mj.typesetPromise && mj.startup && mj.startup.promise);
+        } catch (e) { return false; }
+      }
+      if (ready()) chainOnStartup();
+      else {
         var n = 0;
         var timer = setInterval(function () {
           n++;
-          if (window.MathJax && window.MathJax.typesetPromise) {
+          if (ready()) {
             clearInterval(timer);
-            try { window.MathJax.typesetPromise().then(function () { fit(); }).catch(function () {}); }
-            catch (e) {}
-          } else if (n > 40) clearInterval(timer);
+            chainOnStartup();
+          } else if (n > 40) {
+            clearInterval(timer);
+            /* Startup never appeared but a typeset API does (MathJax
+             * without a startup phase): last-resort typeset, guarded. */
+            try {
+              var mj2 = window.MathJax;
+              if (mj2 && mj2.typesetPromise && !mj2.startup) {
+                var p2 = mj2.typesetPromise();
+                if (p2 && typeof p2.then === 'function') {
+                  p2.then(function () { fit(); }).catch(function () {});
+                } else fit();
+              }
+            } catch (e) {}
+          }
         }, 250);
       }
     } catch (e) {}

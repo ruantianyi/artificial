@@ -698,12 +698,14 @@ window.webllm = webllm;
                The footer is last in flow and visible only at the very bottom. */
             body {
                 height: auto !important;
+                min-height: 100vh !important;
                 overflow-x: clip !important;
                 overflow-y: auto !important;
             }
 
                 main {
                     height: auto !important;
+                    flex: 1 0 auto !important;
                     overflow: visible !important;
                     padding-top: 1rem !important;
                     padding-bottom: 1rem !important;
@@ -751,7 +753,37 @@ window.webllm = webllm;
                 /* Specific scrollable inner cards */
                 #chat-messages {
                     flex-grow: 1 !important;
+                    min-height: 0 !important;
                     overflow-y: auto !important;
+                }
+
+                /* Chat column: fixed-height panel (beats .tab-content>div auto height)
+                   so the input row stays in the viewport; messages shrink first,
+                   the tool chips scroll inside their own capped row. */
+                #tab-chat > div {
+                    height: min(720px, calc(100vh - 200px)) !important;
+                    overflow: hidden !important;
+                }
+
+                #omnitools-buttons {
+                    max-height: 120px !important;
+                    overflow-y: auto !important;
+                }
+
+                #omnitools-panel {
+                    min-height: 0 !important;
+                    flex-shrink: 0 !important;
+                    overflow-y: auto !important;
+                }
+
+                @media (max-height: 700px) {
+                    #omnitools-panel {
+                        flex-shrink: 1 !important;
+                    }
+                }
+
+                #chat-form {
+                    flex-shrink: 0 !important;
                 }
 
                 #essay-paper,
@@ -911,7 +943,7 @@ window.webllm = webllm;
         </div>
 
         <header id="workspace-topbar" data-chrome-collapse
-            class="border-b border-indigo-900/10 dark:border-indigo-900/40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 px-4 py-2 md:px-8 flex flex-row items-center justify-between gap-4 font-sans shadow-sm dark:shadow-none h-14 min-h-[3.5rem] overflow-hidden"
+            class="border-b border-indigo-900/10 dark:border-indigo-900/40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 px-4 py-2 md:px-8 flex flex-row flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 gap-y-1 font-sans shadow-sm dark:shadow-none h-auto lg:h-14 min-h-[3.5rem] overflow-hidden"
             style="box-shadow: 0 4px 24px rgba(0,0,0,0.05);">
             <a href="about.html" class="flex items-center gap-3 shrink-0 hover:opacity-90 transition rounded-xl" title="Back to homepage" aria-label="Anthocyan AI home">
                 <div class="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shadow-lg shadow-teal-500/30 bg-white/10 dark:bg-slate-900/40">
@@ -931,16 +963,16 @@ window.webllm = webllm;
                 </div>
             </a>
 
-            <div class="flex items-center gap-2 w-auto min-w-0 flex-nowrap">
+            <div class="flex items-center gap-2 w-full lg:w-auto min-w-0 flex-nowrap">
                 <div
                     class="relative flex items-center flex-grow overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/50">
                     <button id="nav-scroll-left" title="Scroll tabs left" aria-label="Scroll tabs left"
                         onclick="document.getElementById('top-nav-scroll').scrollBy({left: -220, behavior: 'smooth'})"
-                        class="absolute left-0 z-10 w-9 h-full bg-gradient-to-r from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent flex items-center justify-start text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
+                        class="absolute left-0 z-10 w-9 h-full bg-gradient-to-r from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent hidden lg:flex items-center justify-start text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
                         <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[10px]"></i></span>
                     </button>
                     <nav id="top-nav-scroll"
-                        class="flex p-1.5 w-full items-center justify-start gap-1 overflow-x-auto whitespace-nowrap scroll-smooth custom-scrollbar"
+                        class="flex p-1.5 w-full items-center justify-start gap-1 overflow-x-auto whitespace-nowrap flex-wrap lg:flex-nowrap scroll-smooth custom-scrollbar"
                         style="-ms-overflow-style: none; scrollbar-width: none;">
                         <style>
                             #top-nav-scroll::-webkit-scrollbar {
@@ -992,7 +1024,7 @@ window.webllm = webllm;
                     </nav>
                     <button id="nav-scroll-right" title="Scroll tabs right" aria-label="Scroll tabs right"
                         onclick="document.getElementById('top-nav-scroll').scrollBy({left: 220, behavior: 'smooth'})"
-                        class="absolute right-0 z-10 w-9 h-full bg-gradient-to-l from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent flex items-center justify-end text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
+                        class="absolute right-0 z-10 w-9 h-full bg-gradient-to-l from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent hidden lg:flex items-center justify-end text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
                         <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
                     </button>
                 </div>
@@ -8066,6 +8098,25 @@ window.webllm = webllm;
         </script>
         <script src="./offline_kb_v89.js"></script>
         <script src="./tools_v89.js"></script>
+        <script>
+            /* v8.9 fix: tools_v89.js appends a second set of tool chips into
+               #omnitools-buttons for tools the v8.8 panel already built
+               (same names, duplicate rows). Keep the first chip per tool. */
+            (function () {
+                function dedupeOmniChips() {
+                    var host = document.getElementById('omnitools-buttons');
+                    if (!host) return;
+                    var seen = {};
+                    Array.prototype.slice.call(host.children).forEach(function (b) {
+                        var name = b.getAttribute('data-tool') || b.getAttribute('data-tool89') || (b.textContent || '').trim().toLowerCase();
+                        if (seen[name]) { host.removeChild(b); }
+                        else { seen[name] = true; }
+                    });
+                }
+                document.addEventListener('DOMContentLoaded', dedupeOmniChips);
+                window.addEventListener('load', dedupeOmniChips);
+            })();
+        </script>
         <script src="./sandbox_v89.js"></script>
         <script src="./humanize_toggle_v89.js"></script>
         </body>

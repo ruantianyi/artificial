@@ -290,6 +290,7 @@
     '#ai-lesson-panel{position:absolute;right:0;bottom:62px;width:min(360px,calc(100vw - 48px));max-height:min(480px,calc(100vh - 140px));',
     'display:flex;flex-direction:column;border-radius:16px;background:var(--surface,#fff);',
     'border:1px solid var(--line,#e1e7f0);box-shadow:var(--shadow-lg,0 42px 90px -42px rgba(10,18,32,.34));overflow:hidden;}',
+    '#ai-lesson-menu[hidden],#ai-lesson-panel[hidden]{display:none;}',
     '.ail-panel-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line,#e1e7f0);',
     'background:var(--surface-2,#f8fafc);font-size:.85rem;font-weight:800;color:var(--ink,#0a1220);}',
     '.ail-panel-head button{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--line,#e1e7f0);',
