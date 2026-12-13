@@ -1,6 +1,6 @@
 window.QUIZ_EXTRA = window.QUIZ_EXTRA || [];
 window.QUIZ_EXTRA.push(
-{"section":1,"d":1,"t":"mc","q":"A magma chamber roof at 2.5 km depth under rock of density 2700 kg/m3 (g = 9.81): lithostatic pressure in MPa is closest to...","o":["66.2 MPa","33.1 MPa","132.4 MPa","92.7 MPa"],"a":0},
+{"section":1,"d":1,"t":"sa","q":"Pressure in MPa at 2.5 km depth (rho = 2,700 kg/m3, g = 9.81)?","a":66.2},
 {"section":1,"d":1,"t":"mc","q":"Mauna Loa in Hawaii is a broad cone with gentle slopes built by fluid lava flows. It is a...","o":["cinder cone","shield volcano","lava dome","steep stratovolcano"],"a":1},
 {"section":1,"d":1,"t":"sa","q":"Pressure in MPa at 3.5 km depth (rho = 2,700 kg/m3, g = 9.81)?","a":92.7},
 {"section":1,"d":1,"t":"mc","q":"Along the Andes, volcanoes sit above a sinking slab because slab water fluxes melting in the mantle wedge. This setting is called...","o":["mid-ocean ridge","hotspot chain","subduction-zone arc","continental flood basalt province"],"a":2},
@@ -65,7 +65,7 @@ window.QUIZ_EXTRA.push(
 {"section":2,"d":2,"t":"sa","q":"Lesson model: log10 viscosity = 3.5. Invert to SiO2 percent (48 + (log-2) x 28/9)?","a":52.7},
 {"section":2,"d":2,"t":"mc","q":"During ascent, exsolved water vapour speeds the magma mainly because the pockets lower its bulk density. The pockets are called...","o":["bubbles","phenocrysts","xenoliths","lapilli clasts"],"a":0},
 {"section":2,"d":2,"t":"ms","q":"Which statements about gas and viscosity are correct (scenario scale 247)?","o":["Bubbles make magma denser and slower","Basalt is stickier than rhyolite","Bubbles lower bulk density and speed ascent","Rising magma exsolves gas as pressure falls","More silica always means lower viscosity","Rhyolite is far more viscous than basalt"],"a":[2,3,5]},
-{"section":2,"d":2,"t":"mc","q":"If water solubility scales with sqrt(pressure), raising pressure 4-fold multiplies dissolved water by about...","o":["4 times","2 times","16 times","0.5 times"],"a":1},
+{"section":2,"d":2,"t":"sa","q":"If water solubility scales with sqrt(pressure), raising pressure 4-fold multiplies dissolved water by what factor?","a":2},
 {"section":2,"d":2,"t":"mc","q":"2 km3 magma (rho = 2,600) loses 2 wt% dissolved water on ascent. Exsolved mass in units of 10^10 kg is...","o":["5.2","20.8","10.4","12.4"],"a":2},
 {"section":2,"d":2,"t":"sa","q":"Mass of magma 1000000000 m3 x 2600 kg/m3, water share 4 wt% initially. Initial dissolved water in units of 10^10 kg?","a":10.4},
 {"section":2,"d":2,"t":"ms","q":"Which statements about gas and viscosity are correct (scenario scale 264)?","o":["Fragmentation occurs near 70-80 percent bubbles","Bubbles make magma denser and slower","Water raises melt viscosity","Dissolved water lowers melt viscosity before exsolution","Fragmentation needs only 5 percent bubbles","Carbon dioxide tends to exsolve deeper than water vapour"],"a":[0,3,5]},
