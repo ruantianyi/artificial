@@ -5613,6 +5613,29 @@
       return answerCard('Calculus — antiderivative', '<p class="font-mono">∫(' + escHtml(expr) + ') dx</p>', '<p class="text-sm"><strong class="text-emerald-600 dark:text-emerald-400">Answer: <span class="font-mono">' + escHtml(anti) + ' + C</span></strong></p>');
     } catch (e) { return null; }
   }
+  function tryArith(text) {
+    if (typeof window.math === 'undefined') return null;
+    var t = String(text || '').trim().toLowerCase();
+    t = t.replace(/[,;]?\s*(answer briefly|briefly|in short|short answer)\.?$/, '').trim();
+    t = t.replace(/[?.!]+$/, '').trim();
+    t = t.replace(/\bmultiplied by\b/g, '*').replace(/\btimes\b/g, '*')
+      .replace(/\bdivided by\b/g, '/').replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-');
+    t = t.replace(/\bsquare root of\s*([-+]?[0-9]*\.?[0-9]+(?:\s*[-+*/^]\s*[-+]?[0-9]*\.?[0-9]+)*)/g, 'sqrt($1)');
+    t = t.replace(/^(please\s+)?(what\s+is|whats|calculate|compute|evaluate|solve|find|how\s+much\s+is|how\s+many\s+is)\b\s*(the\s+|a\s+|an\s+)?/, '');
+    t = t.trim();
+    if (!t || t.length < 2 || t.indexOf('=') !== -1) return null;
+    if (!/\d/.test(t)) return null;
+    if (!/[+\-*/^%!]/.test(t) && !/\b(sqrt|sin|cos|tan|log|ln|exp|abs|pow)\s*\(/.test(t)) return null;
+    if (!/^[\d\s+\-*/^().,%!a-z]+$/.test(t)) return null;
+    var toks = t.match(/[a-z]+/g) || [];
+    var OKW = { sqrt: 1, sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1, sinh: 1, cosh: 1, tanh: 1, log: 1, log10: 1, ln: 1, exp: 1, abs: 1, pow: 1, pi: 1, e: 1 };
+    for (var i = 0; i < toks.length; i++) { if (!OKW[toks[i]]) return null; }
+    try {
+      var v = window.math.evaluate(t);
+      if (typeof v !== 'number' || !isFinite(v)) return null;
+      return answerCard('Calculator', '<p class="font-mono">' + escHtml(t) + ' = <b>' + escHtml(fmtN(v)) + '</b></p>', finalRow('result', fmtN(v)));
+    } catch (e) { return null; }
+  }
   /* ---- multi-formula chaining over the merged table ---- */
   function chainSolve(knowns, target, maxIter) {
     var formulas = [];
@@ -6358,6 +6381,7 @@
     hit = tryLinearSystem(text); if (hit) return hit;
     hit = tryConvert(text); if (hit) return hit;
     hit = tryCalc(text); if (hit) return hit;
+    hit = tryArith(text); if (hit) return hit;
     if (typeof window.extractPhysicsVariables !== 'function') return null;
     var parsed;
     try { parsed = window.extractPhysicsVariables(text); } catch (e) { return null; }
@@ -6398,6 +6422,8 @@
         var fixed = text;
         try { fixed = typoFix(text); } catch (e) { /* ignore */ }
         var out = null;
+        try { out = tryArith(fixed); } catch (e) { out = null; }
+        if (out) return out;
         try { out = origSolve(fixed); } catch (e) { out = null; }
         if (out) return out;
         try { out = fallbackSolve(fixed); } catch (e) { out = null; }

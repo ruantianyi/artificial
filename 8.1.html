@@ -4353,6 +4353,38 @@ window.webllm = webllm;
                     .replace(/\bminus\b/gi, '-')
                     .replace(/\bdivided by\b/gi, '/');
 
+                // Natural-language arithmetic (mirrors offline tryArith): tolerate a
+                // trailing brief clause or "?", convert remaining word operators,
+                // rewrite "square root of N", strip a leading verb phrase, then
+                // accept only digits, operators and known functions. Anything
+                // else (units, word problems) falls through to physics handling.
+                const arithText = lowercaseText
+                    .replace(/[,;]?\s*(answer briefly|briefly|in short|short answer)\.?$/, '')
+                    .replace(/[?.!]+$/, '')
+                    .replace(/\bmultiplied by\b/g, '*')
+                    .replace(/\bsquare root of\s*([-+]?[0-9]*\.?[0-9]+(?:\s*[-+*/^]\s*[-+]?[0-9]*\.?[0-9]+)*)/g, 'sqrt($1)')
+                    .replace(/^(please\s+)?(what\s+is|whats|calculate|compute|evaluate|solve|find|how\s+much\s+is|how\s+many\s+is)\b\s*(the\s+|a\s+|an\s+)?/, '')
+                    .trim();
+                const arithToks = arithText.match(/[a-z]+/g) || [];
+                const arithOk = arithText.length >= 2 && arithText.indexOf('=') === -1 && /\d/.test(arithText)
+                    && (/[+\-*/^%!]/.test(arithText) || /\b(sqrt|sin|cos|tan|log|ln|exp|abs|pow)\s*\(/.test(arithText))
+                    && /^[\d\s+\-*/^().,%!a-z]+$/.test(arithText)
+                    && arithToks.every(w => ['sqrt', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'log', 'log10', 'ln', 'exp', 'abs', 'pow', 'pi', 'e'].includes(w));
+                if (arithOk) {
+                    try {
+                        const arithVal = math.evaluate(arithText);
+                        if (typeof arithVal === 'number' && isFinite(arithVal)) {
+                            return `
+                            <div class="space-y-3 no-humanize">
+                                <h4 class="text-teal-600 dark:text-teal-400 font-bold text-sm"><i class="fa-solid fa-calculator"></i> Math.js Algebra Solver</h4>
+                                <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded border border-slate-200 dark:border-slate-800 text-xs">
+                                    <p>$ ${arithText} = ${arithVal} $</p>
+                                </div>
+                            </div>`;
+                        }
+                    } catch (e) { }
+                }
+
                 // Try Natural Language Formula Chaining first
                 const nlpVars = extractPhysicsVariables(text);
                 const conceptNotes = nlpVars.conceptNotes || [];
