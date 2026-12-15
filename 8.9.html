@@ -19,8 +19,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anthocyan AI 8.8 Workspace — Physics, Math & Writing Studio</title>
-    <meta name="description" content="Anthocyan AI 8.8 — a fast study workspace with cloud AI, deterministic physics and math tools, and 638 interactive lessons.">
+    <title>Anthocyan AI 8.9 Workspace — Physics, Math & Writing Studio</title>
+    <meta name="description" content="Anthocyan AI 8.9 — a fast study workspace with cloud AI, deterministic physics and math tools, and 638 interactive lessons.">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
     <link rel="manifest" href="manifest.json">
@@ -412,7 +412,7 @@ window.webllm = webllm;
 
             /* Gemini-style chat sidebar + collapsible chrome (v8.8) */
             #tab-chat.chat-side-collapsed { grid-template-columns: 1fr !important; }
-            @media (min-width: 768px) { #tab-chat, #tab-essay, #tab-humanizer, #tab-solver, #tab-sandbox { align-items: start !important; } }
+            @media (min-width: 768px) { #tab-essay, #tab-humanizer, #tab-solver, #tab-sandbox { align-items: start !important; } }
             #tab-chat.chat-side-collapsed #chat-sidebar { display: none; }
             details.side-details summary { list-style: none; }
             details.side-details summary::-webkit-details-marker { display: none; }
@@ -737,10 +737,6 @@ window.webllm = webllm;
                     #tab-solver>div {
                         max-height: none !important;
                     }
-                    #chat-sidebar {
-                        max-height: none !important;
-                        overflow: visible !important;
-                    }
                     #essay-paper {
                         min-height: 200px !important;
                     }
@@ -760,9 +756,47 @@ window.webllm = webllm;
                 /* Chat column: fixed-height panel (beats .tab-content>div auto height)
                    so the input row stays in the viewport; messages shrink first,
                    the tool chips scroll inside their own capped row. */
+                #tab-chat {
+                    height: calc(100vh - 10rem) !important;
+                    height: calc(100dvh - 10rem) !important;
+                    align-items: stretch !important;
+                }
+
                 #tab-chat > div {
-                    height: min(720px, calc(100vh - 200px)) !important;
+                    height: 100% !important;
+                    min-height: 0 !important;
                     overflow: hidden !important;
+                }
+
+                #chat-sidebar {
+                    height: 100% !important;
+                    min-height: 0 !important;
+                    overflow-y: auto !important;
+                }
+
+                @media (max-width: 1023px) {
+                    #tab-chat {
+                        height: calc(100vh - 11.75rem) !important;
+                        height: calc(100dvh - 11.75rem) !important;
+                    }
+                }
+
+                @media (max-width: 767px) {
+                    #tab-chat {
+                        height: calc(100vh - 13.5rem) !important;
+                        height: calc(100dvh - 13.5rem) !important;
+                    }
+
+                    #chat-sidebar {
+                        height: auto !important;
+                        max-height: 42% !important;
+                        flex: none !important;
+                    }
+
+                    #tab-chat > div {
+                        height: auto !important;
+                        flex: 1 1 auto !important;
+                    }
                 }
 
                 #omnitools-buttons {
@@ -772,7 +806,7 @@ window.webllm = webllm;
 
                 #omnitools-panel {
                     min-height: 0 !important;
-                    flex-shrink: 0 !important;
+                    flex-shrink: 1 !important;
                     overflow-y: auto !important;
                 }
 
@@ -943,7 +977,7 @@ window.webllm = webllm;
         </div>
 
         <header id="workspace-topbar" data-chrome-collapse
-            class="border-b border-indigo-900/10 dark:border-indigo-900/40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 px-4 py-2 md:px-8 flex flex-row flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 gap-y-1 font-sans shadow-sm dark:shadow-none h-auto lg:h-14 min-h-[3.5rem] overflow-hidden"
+            class="border-b border-indigo-900/10 dark:border-indigo-900/40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50 px-4 py-2 md:px-8 flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 font-sans shadow-sm dark:shadow-none h-auto min-h-[3.5rem]"
             style="box-shadow: 0 4px 24px rgba(0,0,0,0.05);">
             <a href="about.html" class="flex items-center gap-3 shrink-0 hover:opacity-90 transition rounded-xl" title="Back to homepage" aria-label="Anthocyan AI home">
                 <div class="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shadow-lg shadow-teal-500/30 bg-white/10 dark:bg-slate-900/40">
@@ -952,7 +986,7 @@ window.webllm = webllm;
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span
-                            class="font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-indigo-800 to-violet-800 dark:from-white dark:via-indigo-200 dark:to-indigo-400">ANTHOCYAN AI.7</span>
+                            class="font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-indigo-800 to-violet-800 dark:from-white dark:via-indigo-200 dark:to-indigo-400">ANTHOCYAN AI 8.9</span>
                         <span id="engine-mode-badge"
                             class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-200 dark:text-emerald-400 dark:bg-emerald-500/10 dark:border-emerald-500/20 rounded-full flex items-center gap-1.5 shadow-sm">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Cloud + Fallback
@@ -966,36 +1000,30 @@ window.webllm = webllm;
             <div class="flex items-center gap-2 w-full lg:w-auto min-w-0 flex-nowrap">
                 <div
                     class="relative flex items-center flex-grow overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/50">
-                    <button id="nav-scroll-left" title="Scroll tabs left" aria-label="Scroll tabs left"
-                        onclick="document.getElementById('top-nav-scroll').scrollBy({left: -220, behavior: 'smooth'})"
-                        class="absolute left-0 z-10 w-9 h-full bg-gradient-to-r from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent hidden lg:flex items-center justify-start text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
-                        <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center"><i class="fa-solid fa-chevron-left text-[10px]"></i></span>
-                    </button>
+                    
                     <nav id="top-nav-scroll"
-                        class="flex p-1.5 w-full items-center justify-start gap-1 overflow-x-auto whitespace-nowrap flex-wrap lg:flex-nowrap scroll-smooth custom-scrollbar"
-                        style="-ms-overflow-style: none; scrollbar-width: none;">
-                        <style>
-                            #top-nav-scroll::-webkit-scrollbar {
-                                display: none;
-                            }
-                        </style>
-                        <a href="lessons.html" id="tab-btn-lessons" title="Open the lesson library"
-                            class="tab-btn side-lessons-nav flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/40 text-emerald-800 dark:text-emerald-200 hover:from-emerald-500/30 hover:to-teal-500/30 transition-all duration-200">
-                            <i class="fa-solid fa-book text-emerald-600 dark:text-emerald-300"></i> Lessons <i class="fa-solid fa-star text-[9px] text-emerald-500"></i>
-                        </a>
-                        <a href="about.html" id="tab-btn-home" title="Back to homepage"
+                        class="flex p-1.5 w-full items-center justify-start gap-1 flex-wrap">
+                        
+                                                <a href="about.html" id="tab-btn-home" title="Back to homepage"
                             class="tab-btn flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-900 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:shadow-sm transition-all duration-200 shrink-0">
                             <i class="fa-solid fa-house text-emerald-500 dark:text-emerald-400"></i> Home
                         </a>
-                        
-                        <a href="manual.html" id="tab-btn-manual" title="Open the user's manual"
-                            class="tab-btn flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-900 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:shadow-sm transition-all duration-200 shrink-0">
-                            <i class="fa-solid fa-circle-question text-teal-500 dark:text-teal-400"></i> Manual
+                        <a href="lessons.html" id="tab-btn-lessons" title="Open the lesson library"
+                            class="tab-btn side-lessons-nav flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/40 text-emerald-800 dark:text-emerald-200 hover:from-emerald-500/30 hover:to-teal-500/30 transition-all duration-200">
+                            <i class="fa-solid fa-book text-emerald-600 dark:text-emerald-300"></i> Lessons <i class="fa-solid fa-star text-[9px] text-emerald-500"></i>
                         </a>
                         <button onclick="switchTab('chat')" id="tab-btn-chat"
                             class="tab-btn flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-500/20 shrink-0">
                             <i class="fa-regular fa-comment text-indigo-200"></i> Chat Bot
                         </button>
+                        <a href="builder.html" id="tab-btn-builder" title="Open the lesson builder"
+                            class="tab-btn flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-900 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:shadow-sm transition-all duration-200 shrink-0">
+                            <i class="fa-solid fa-hammer text-sky-500 dark:text-sky-400"></i> Builder
+                        </a>
+                        <a href="manual.html" id="tab-btn-manual" title="Open the user's manual"
+                            class="tab-btn flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-900 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:shadow-sm transition-all duration-200 shrink-0">
+                            <i class="fa-solid fa-circle-question text-teal-500 dark:text-teal-400"></i> Manual
+                        </a>
                         <button onclick="switchTab('essay')" id="tab-btn-essay"
                             class="tab-btn flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-900 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:shadow-sm transition-all duration-200 shrink-0">
                             <i class="fa-solid fa-pen-nib text-violet-500 dark:text-violet-400"></i> Compose
@@ -1022,11 +1050,7 @@ window.webllm = webllm;
                         </button>
 
                     </nav>
-                    <button id="nav-scroll-right" title="Scroll tabs right" aria-label="Scroll tabs right"
-                        onclick="document.getElementById('top-nav-scroll').scrollBy({left: 220, behavior: 'smooth'})"
-                        class="absolute right-0 z-10 w-9 h-full bg-gradient-to-l from-white dark:from-slate-900 via-white/95 dark:via-slate-900/95 to-transparent hidden lg:flex items-center justify-end text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white transition px-2">
-                        <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
-                    </button>
+                    
                 </div>
 
                 <!-- Fixed action buttons isolated from scrollable area -->
@@ -1073,7 +1097,7 @@ window.webllm = webllm;
                         <section id="tab-chat" class="tab-content active-tab w-full flex flex-col md:grid md:grid-cols-[280px_minmax(0,1fr)] gap-3 flex-grow scroll-mt-24 mb-16 border-b border-slate-200 dark:border-slate-800 pb-12">
                 <!-- Gemini-style sidebar: tools/docs/engine expandable, chats at bottom -->
                 <aside id="chat-sidebar"
-                    class="bg-white/40 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-4 flex flex-col gap-3 md:h-auto md:overflow-visible custom-scrollbar">
+                    class="bg-white/40 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-4 flex flex-col gap-3 min-h-0 overflow-y-auto custom-scrollbar">
                     <button onclick="createNewChat()"
                         class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-md shadow-indigo-600/20 shrink-0">
                         <i class="fa-solid fa-plus"></i> New chat
@@ -1097,10 +1121,6 @@ window.webllm = webllm;
                             <button onclick="switchTab('essay')" data-side-tab="essay"
                                 class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
                                 <i class="fa-solid fa-pen-nib text-violet-500 w-4 text-center"></i> Compose
-                            </button>
-                            <button onclick="switchTab('humanizer')" data-side-tab="humanizer"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-wand-magic-sparkles text-pink-500 w-4 text-center"></i> Rephrase
                             </button>
                             <button onclick="switchTab('solver')" data-side-tab="solver"
                                 class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
@@ -1220,7 +1240,7 @@ window.webllm = webllm;
                 </aside>
 
                 <div
-                    class="bg-white/30 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/30 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl flex flex-col h-[560px] max-h-[75vh] shadow-xl relative overflow-hidden">
+                    class="bg-white/30 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/30 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl flex flex-col h-full min-h-0 shadow-xl relative overflow-hidden">
                     <div
                         class="p-4 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between bg-white/40 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/40 rounded-t-2xl z-10">
                         <div class="flex items-center gap-2">
@@ -1285,15 +1305,16 @@ window.webllm = webllm;
                             Math"</button>
                     </div>
 
-                                        <div id="omnitools-panel"
-                        class="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800/80 bg-indigo-500/5 dark:bg-indigo-950/20 z-10">
-                        <div class="flex flex-wrap items-center gap-2">
+                                        <details id="omnitools-panel"
+                        class="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800/80 bg-indigo-500/5 dark:bg-indigo-950/20 z-10 side-details">
+                        <summary class="flex flex-wrap items-center gap-2 cursor-pointer list-none select-none">
                             <span class="text-xs font-bold text-slate-800 dark:text-slate-100"><i
                                     class="fa-solid fa-screwdriver-wrench text-indigo-600 dark:text-indigo-400"></i>
                                 Agent tools <span class="font-normal text-slate-500 dark:text-slate-400">(v8.8 · 10 tools)</span></span>
                             <span id="omnitools-status"
-                                class="ml-auto text-[10px] text-slate-600 dark:text-slate-300">Direct mode — pick a tool below</span>
-                        </div>
+                                class="ml-auto text-[10px] text-slate-600 dark:text-slate-300">Direct mode — open to pick a tool</span>
+                            <i class="fa-solid fa-chevron-right text-[10px] chev opacity-60"></i>
+                        </summary>
                         <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">With a model routed for
                             “Agentic coding” in Settings, chat can call these tools on its own (tool fences, max 6
                             steps). Without a model, run any tool directly here — all ten work offline and post a
@@ -1307,7 +1328,7 @@ window.webllm = webllm;
                                 class="shrink-0 px-3 py-2 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition">Run tool</button>
                         </div>
                         <div id="omnitools-last" class="text-[11px] text-slate-600 dark:text-slate-300 mt-1.5" aria-live="polite"></div>
-                    </div>
+                    </details>
 
 <form id="chat-form"
                         class="p-4 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col gap-2 bg-white/20 backdrop-blur-xl dark:backdrop-blur-md dark:bg-slate-900/20 rounded-b-2xl z-10 font-sans">
@@ -2298,7 +2319,6 @@ window.webllm = webllm;
 
         <footer
             class="mt-4 border-t border-slate-900 bg-slate-50 dark:bg-slate-950 px-4 py-4 md:px-8 text-center text-xs text-slate-700 dark:text-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3">
-            <p>&copy; 2026 Anthocyan AI AI Suite. Crafted with client-side mathematical and linguistic compilers.</p>
             <div class="flex gap-4">
                 <span class="flex items-center gap-1"><i class="fa-solid fa-bolt text-amber-500"></i> Hybrid Engine
                     Active</span>
@@ -2911,7 +2931,7 @@ window.webllm = webllm;
                 }
 
                 document.querySelectorAll('.tab-btn').forEach(btn => {
-                    if (btn.id === 'tab-btn-home' || btn.id === 'tab-btn-lessons' || btn.id === 'tab-btn-manual') return;
+                    if (btn.id === 'tab-btn-home' || btn.id === 'tab-btn-lessons' || btn.id === 'tab-btn-manual' || btn.id === 'tab-btn-builder') return;
                     btn.className = "tab-btn flex items-center gap-2 px-3 py-1.5 text-xs md:text-sm font-semibold rounded-lg text-slate-800 hover:text-slate-800 dark:text-slate-100 dark:hover:text-slate-200 transition-all duration-200 shrink-0 font-bold";
                 });
                 if (typeof markSideTool === 'function') { try { markSideTool(tabId); } catch (e) {} }
