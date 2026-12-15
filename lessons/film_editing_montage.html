@@ -1721,6 +1721,226 @@ mjx-container.math-scroll {
 <div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">1</span><span>A 90-second short-form video holds 30 shots. What is its ASL in seconds?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 <div class="check" data-check data-answer="[&quot;nonlinear&quot;]"><div class="check-q"><span class="check-num">2</span><span>What kind of timeline allows random access to any clip (one word)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 </div></section>
+<section class="sim-block art-studio" id="film-studio">
+<style>
+.art-studio canvas{touch-action:none;cursor:crosshair}
+.art-studio .art-studio-palette{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.art-studio .art-studio-swatch{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff;outline:1px solid var(--line);cursor:pointer;padding:0}
+.art-studio .art-studio-swatch:hover{outline:2px solid var(--accent)}
+.art-studio .art-studio-task{margin:14px 22px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);font-size:0.86rem;line-height:1.5}
+.art-studio .art-studio-actions{flex-wrap:wrap}
+.art-studio .art-studio-file{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.art-studio .art-studio-notes{padding:14px 22px 20px}
+.art-studio .art-studio-notes label{display:block;font-size:0.66rem;font-weight:800;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.art-studio .art-studio-notes textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:10px 12px;font:inherit;font-size:0.88rem;resize:vertical}
+.art-studio .sim-btn[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+</style>
+<div class="sim-head"><div><div class="eyebrow">Art Studio</div><h2>Art Studio: Edit Timeline</h2><p>Sketch your sequence on the printed timeline. Six shot boxes sit on the picture track, with sound and music tracks below - mark cuts, J and L overlaps and arrows.</p></div><span class="sim-live">Studio</span></div>
+<div class="sim-stage"><canvas id="film-studio-canvas" width="880" height="495" aria-label="Edit Timeline drawing canvas"></canvas><span class="sim-tag">ART STUDIO</span></div>
+<div class="sim-controls">
+<div class="sim-control"><div class="sim-control-head"><label for="film-studio-brush">Brush size</label><output id="film-studio-brush-out">6 px</output></div><input type="range" id="film-studio-brush" min="2" max="36" step="1" value="6" aria-label="Brush size"></div>
+<div class="art-studio-palette" role="group" aria-label="Brush colour"><button type="button" class="art-studio-swatch" data-studio-color="#0f172a" style="background:#0f172a" aria-label="Brush colour #0f172a"></button><button type="button" class="art-studio-swatch" data-studio-color="#b91c1c" style="background:#b91c1c" aria-label="Brush colour #b91c1c"></button><button type="button" class="art-studio-swatch" data-studio-color="#d97706" style="background:#d97706" aria-label="Brush colour #d97706"></button><button type="button" class="art-studio-swatch" data-studio-color="#16a34a" style="background:#16a34a" aria-label="Brush colour #16a34a"></button><button type="button" class="art-studio-swatch" data-studio-color="#2563eb" style="background:#2563eb" aria-label="Brush colour #2563eb"></button><button type="button" class="art-studio-swatch" data-studio-color="#7c3aed" style="background:#7c3aed" aria-label="Brush colour #7c3aed"></button><button type="button" class="art-studio-swatch" data-studio-color="#db2777" style="background:#db2777" aria-label="Brush colour #db2777"></button><button type="button" class="art-studio-swatch" data-studio-color="#ffffff" style="background:#ffffff" aria-label="Brush colour #ffffff"></button></div>
+</div>
+<div class="art-studio-task studio-task"><strong>Studio task - Chapter 3, the Kuleshov effect:</strong> Build a three-shot Kuleshov unit from Chapter 3 (Montage and the Kuleshov Effect): sketch the same neutral face shot, then a different context shot after it, then the face again. Label the emotion the viewer reads each time - hungry, grieving, desiring - even though the face shot never changed. Mark each cut on the timeline and note how long (in seconds) each shot lasts, so the unit also has a clear average shot length.</div>
+<div class="sim-actions art-studio-actions">
+<button class="sim-btn" type="button" id="film-studio-eraser" aria-pressed="false">Eraser</button>
+<button class="sim-btn" type="button" id="film-studio-undo">Undo</button>
+<button class="sim-btn" type="button" id="film-studio-clear">Clear</button>
+<label class="sim-btn" for="film-studio-upload">Upload reference image</label>
+<input class="art-studio-file" type="file" id="film-studio-upload" accept="image/*">
+<button class="sim-btn" type="button" id="film-studio-camera">Use camera</button>
+<button class="sim-btn" type="button" id="film-studio-download">Download sketch (PNG)</button>
+<span class="sim-hint" id="film-studio-status" role="status">Draw on the canvas, or load a reference photo to trace over.</span>
+</div>
+<video id="film-studio-video" hidden muted playsinline></video>
+<div class="art-studio-notes"><label for="film-studio-notes">Studio notes</label><textarea id="film-studio-notes" rows="3" placeholder="Name the emotion each neighbour shot creates, and note each shot length in seconds."></textarea></div>
+<script>
+(function(){
+var root=document.getElementById('film-studio'); if(!root) return;
+var canvas=document.getElementById('film-studio-canvas'); if(!canvas) return;
+var ctx=null; try{ ctx=canvas.getContext('2d'); }catch(e){}
+if(!ctx) return;
+var status=document.getElementById('film-studio-status');
+var brush=document.getElementById('film-studio-brush');
+var brushOut=document.getElementById('film-studio-brush-out');
+var eraserBtn=document.getElementById('film-studio-eraser');
+var upload=document.getElementById('film-studio-upload');
+var video=document.getElementById('film-studio-video');
+var W=canvas.width, H=canvas.height;
+var color='#0f172a'; var eraser=false; var strokes=[]; var current=null; var refImg=null;
+function setStatus(m){ if(status) status.textContent=m; }
+function txt(s,x,y,c,size,align){ ctx.save(); ctx.fillStyle=c||'#64748b'; ctx.font='600 '+(size||13)+'px system-ui, sans-serif'; ctx.textAlign=align||'left'; ctx.fillText(s,x,y); ctx.restore(); }
+function drawBackground(){
+var bg='timeline';
+ctx.save();
+if(bg==='lighting'){
+ctx.strokeStyle='#dbe4f0'; ctx.lineWidth=1; ctx.beginPath();
+for(var gx=0;gx<=W;gx+=44){ ctx.moveTo(gx,0); ctx.lineTo(gx,H); }
+for(var gy=0;gy<=H;gy+=44){ ctx.moveTo(0,gy); ctx.lineTo(W,gy); }
+ctx.stroke();
+ctx.strokeStyle='#94a3b8'; ctx.setLineDash([8,6]); ctx.beginPath(); ctx.moveTo(36,H/2); ctx.lineTo(W-36,H/2); ctx.stroke(); ctx.setLineDash([]);
+txt('LIGHTING PLAN - TOP VIEW',150,34,'#475569',14);
+ctx.strokeStyle='rgba(217,119,6,0.55)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(W/2,H/2+10); ctx.lineTo(150,105); ctx.stroke();
+ctx.strokeStyle='rgba(79,70,229,0.55)'; ctx.beginPath(); ctx.moveTo(W/2,H/2+10); ctx.lineTo(W-170,150); ctx.stroke();
+ctx.fillStyle='rgba(245,158,11,0.20)'; ctx.strokeStyle='#92400e'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(W/2,H/2+10,34,0,Math.PI*2); ctx.fill(); ctx.stroke();
+ctx.fillStyle='#92400e'; ctx.beginPath(); ctx.arc(W/2,H/2+10,4,0,Math.PI*2); ctx.fill();
+txt('SUBJECT',W/2,H/2+64,'#92400e',13,'center');
+ctx.fillStyle='#d97706'; ctx.beginPath(); ctx.arc(150,105,15,0,Math.PI*2); ctx.fill();
+txt('KEY 45 deg',150,72,'#b45309',14,'center');
+ctx.fillStyle='#4f46e5'; ctx.beginPath(); ctx.arc(W-170,150,13,0,Math.PI*2); ctx.fill();
+txt('FILL (softer, weaker)',W-170,118,'#4f46e5',13,'center');
+ctx.fillStyle='#16a34a'; ctx.beginPath(); ctx.arc(W/2,H-72,13,0,Math.PI*2); ctx.fill();
+txt('RIM / BACK',W/2,H-96,'#15803d',13,'center');
+txt('CAMERA SIDE',36,H-24,'#64748b',12);
+} else if(bg==='timeline'){
+txt('EDIT TIMELINE SKETCH',300,34,'#475569',14);
+var bw=132, bx=36, by=70;
+for(var i=0;i<6;i++){
+ctx.fillStyle=(i%2===0)?'rgba(79,70,229,0.14)':'rgba(217,119,6,0.14)';
+ctx.strokeStyle='#64748b'; ctx.lineWidth=1.5;
+ctx.fillRect(bx+i*bw,by,bw-8,96); ctx.strokeRect(bx+i*bw,by,bw-8,96);
+txt('SHOT '+(i+1),bx+i*bw+12,by+52,'#334155',15);
+txt('about 4 s each',bx+i*bw+12,by+78,'#64748b',12);
+}
+ctx.strokeStyle='#be123c'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(168,52); ctx.lineTo(168,392); ctx.stroke();
+txt('PLAYHEAD',168,44,'#be123c',12,'center');
+var rows=[['SOUND (voice / music starts early = J cut)',196,'rgba(22,163,74,0.12)'],['PICTURE TRACK notes',276,'rgba(37,99,235,0.10)'],['MUSIC / silence',356,'rgba(219,39,119,0.10)']];
+for(var r=0;r<rows.length;r++){
+txt(rows[r][0],36,rows[r][1]-10,'#475569',12);
+ctx.fillStyle=rows[r][2]; ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1.5;
+ctx.fillRect(36,rows[r][1],804,44); ctx.strokeRect(36,rows[r][1],804,44);
+}
+for(var vx=36;vx<=840;vx+=134){ ctx.strokeStyle='rgba(100,116,139,0.6)'; ctx.beginPath(); ctx.moveTo(vx,196); ctx.lineTo(vx,400); ctx.stroke(); }
+txt('Draw your cuts, arrows and meaning changes along the tracks.',36,432,'#64748b',13);
+} else {
+txt('WAVEFORM SKETCH - STEM LANES',150,34,'#475569',14);
+var lanes=[['DX dialogue',92,'#16a34a',34],['FX effects',182,'#4f46e5',24],['AMBIENCE',272,'#0369a1',13],['MX music',362,'#d97706',20]];
+ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=1; ctx.beginPath();
+for(var gx2=110;gx2<=W-30;gx2+=55){ ctx.moveTo(gx2,52); ctx.lineTo(gx2,410); }
+ctx.stroke();
+for(var li=0;li<lanes.length;li++){
+var cy=lanes[li][1]+22, amp=lanes[li][3], col=lanes[li][2];
+txt(lanes[li][0],36,cy+4,'#334155',13);
+ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(110,cy); ctx.lineTo(W-30,cy); ctx.stroke();
+ctx.strokeStyle=col; ctx.globalAlpha=0.45; ctx.lineWidth=2; ctx.beginPath();
+for(var x=110;x<=W-30;x+=8){
+var env=0.35+0.65*Math.abs(Math.sin(x*0.021+li*1.7));
+var yy=cy+Math.sin(x*0.11+li*2.1)*amp*env;
+if(x===110) ctx.moveTo(x,yy); else ctx.lineTo(x,yy);
+}
+ctx.stroke(); ctx.globalAlpha=1;
+}
+txt('Draw your dialogue spikes clear of the music lane (duck music under lines).',36,452,'#64748b',13);
+}
+ctx.restore();
+}
+function redraw(){
+ctx.clearRect(0,0,W,H);
+ctx.save(); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H); ctx.restore();
+if(refImg){
+try{
+var iw=refImg.width||W, ih=refImg.height||H, s=Math.max(W/iw,H/ih), dw=iw*s, dh=ih*s;
+ctx.save(); ctx.globalAlpha=0.9; ctx.drawImage(refImg,(W-dw)/2,(H-dh)/2,dw,dh); ctx.restore();
+}catch(e){}
+}
+drawBackground();
+for(var i=0;i<strokes.length;i++){
+var st=strokes[i]; if(!st.points.length) continue;
+ctx.save();
+ctx.globalCompositeOperation=st.erase?'destination-out':'source-over';
+ctx.strokeStyle=st.color; ctx.lineWidth=st.size; ctx.lineCap='round'; ctx.lineJoin='round';
+ctx.beginPath(); ctx.moveTo(st.points[0][0],st.points[0][1]);
+for(var j=1;j<st.points.length;j++) ctx.lineTo(st.points[j][0],st.points[j][1]);
+if(st.points.length===1) ctx.lineTo(st.points[0][0]+0.1,st.points[0][1]+0.1);
+ctx.stroke(); ctx.restore();
+}
+}
+function pos(ev){
+var r=canvas.getBoundingClientRect(); if(!r.width||!r.height) return [0,0];
+return [(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height];
+}
+canvas.addEventListener('pointerdown',function(ev){
+try{ canvas.setPointerCapture(ev.pointerId); }catch(e){}
+var p=pos(ev);
+current={color:color,size:brush?(parseInt(brush.value,10)||6):6,erase:eraser,points:[p]};
+strokes.push(current); redraw();
+});
+canvas.addEventListener('pointermove',function(ev){ if(!current) return; current.points.push(pos(ev)); redraw(); });
+function endStroke(){ current=null; }
+canvas.addEventListener('pointerup',endStroke);
+canvas.addEventListener('pointercancel',endStroke);
+canvas.addEventListener('pointerleave',function(){});
+if(brush) brush.addEventListener('input',function(){ if(brushOut) brushOut.textContent=brush.value+' px'; });
+var swatches=root.querySelectorAll('[data-studio-color]');
+for(var si=0;si<swatches.length;si++){
+(function(btn){
+btn.addEventListener('click',function(){
+color=btn.getAttribute('data-studio-color')||color;
+eraser=false; if(eraserBtn){ eraserBtn.setAttribute('aria-pressed','false'); }
+setStatus('Brush colour set. Draw on the canvas.');
+});
+})(swatches[si]);
+}
+if(eraserBtn) eraserBtn.addEventListener('click',function(){
+eraser=!eraser; eraserBtn.setAttribute('aria-pressed',eraser?'true':'false');
+setStatus(eraser?'Eraser on. Drag over a stroke to remove it.':'Eraser off. Brush ready.');
+});
+var undoBtn=document.getElementById('film-studio-undo');
+if(undoBtn) undoBtn.addEventListener('click',function(){ strokes.pop(); redraw(); setStatus('Last stroke removed.'); });
+var clearBtn=document.getElementById('film-studio-clear');
+if(clearBtn) clearBtn.addEventListener('click',function(){ strokes=[]; current=null; redraw(); setStatus('Sketch cleared. Background and reference image kept.'); });
+if(upload) upload.addEventListener('change',function(){
+var f=upload.files&&upload.files[0]; if(!f) return;
+var url=null; try{ url=URL.createObjectURL(f); }catch(e){ setStatus('That image could not be opened. Try a PNG or JPG file.'); return; }
+var img=new Image();
+img.onload=function(){ refImg=img; redraw(); setStatus('Reference image loaded as a layer. Sketch over it, then download.'); };
+img.onerror=function(){ setStatus('That image could not be loaded. Try a PNG or JPG file.'); };
+img.src=url;
+});
+var cameraBtn=document.getElementById('film-studio-camera');
+var downloadBtn=document.getElementById('film-studio-download');
+if(downloadBtn) downloadBtn.addEventListener('click',function(){
+try{
+var a=document.createElement('a');
+a.href=canvas.toDataURL('image/png'); a.download='film-sketch.png';
+document.body.appendChild(a); a.click(); a.remove();
+setStatus('Sketch downloaded as PNG.');
+}catch(e){ setStatus('Download failed in this browser. Keep the sketch on screen or take a screenshot.'); }
+});
+async function useCamera(){
+setStatus('Opening camera...');
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+setStatus('Camera is not available in this browser view. Upload a reference image instead, or sketch straight on the background.');
+return;
+}
+var stream=null;
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+if(video){ video.hidden=false; video.muted=true; video.playsInline=true; video.srcObject=stream; try{ await video.play(); }catch(e){} }
+var tc=document.createElement('canvas'); tc.width=W; tc.height=H;
+var tctx=tc.getContext('2d');
+if(tctx&&video&&video.videoWidth){
+var vw=video.videoWidth, vh=video.videoHeight, ss=Math.max(W/vw,H/vh), dw2=vw*ss, dh2=vh*ss;
+try{ tctx.drawImage(video,(W-dw2)/2,(H-dh2)/2,dw2,dh2); }catch(e){}
+}
+var img2=new Image();
+img2.onload=function(){ refImg=img2; redraw(); setStatus('Camera photo added as a reference layer. Sketch over it below.'); };
+img2.onerror=function(){ setStatus('Camera opened, but the photo could not be used. Upload an image instead.'); };
+img2.src=tc.toDataURL('image/png');
+}catch(e){
+setStatus('Camera unavailable or permission denied. No problem: upload a reference image, or keep sketching on the background.');
+}finally{
+try{ if(stream) stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+if(video){ try{ if(video.srcObject) video.srcObject=null; }catch(e){} video.hidden=true; }
+}
+}
+if(cameraBtn) cameraBtn.addEventListener('click',function(){
+useCamera().catch(function(){ setStatus('Camera unavailable or permission denied. Upload a reference image instead, or keep sketching.'); });
+});
+redraw();
+})();
+</script>
+</section>
 <section class="review-section" id="review"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Review questions</div><p class="review-lede">Ten questions revisiting every chapter. Answer from memory, then check.</p><div class="check" data-check data-answer="6"><div class="check-q"><span class="check-num">1</span><span>48 seconds across 8 shots. ASL in seconds?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="96"><div class="check-q"><span class="check-num">2</span><span>Frames in 4 seconds at 24 fps?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="12"><div class="check-q"><span class="check-num">3</span><span>Camera move 18 degrees against a 30-degree guideline. Shortfall?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="9"><div class="check-q"><span class="check-num">4</span><span>Kuleshov-style unit of 3, 2 and 4 seconds. Total seconds?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 4"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="150"><div class="check-q"><span class="check-num">5</span><span>Metric shots 60, 45, 30 and 15 frames total?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 5"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="12"><div class="check-q"><span class="check-num">6</span><span>Shots per minute at ASL 5 seconds?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 6"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">7</span><span>J overlap 1 s plus L overlap 2 s. Combined seconds?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 7"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;collision&quot;]"><div class="check-q"><span class="check-num">8</span><span>Eisenstein built meaning by shot what, against mere linkage (one word)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 8"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;diegetic&quot;]"><div class="check-q"><span class="check-num">9</span><span>Sound belonging to the story world is called what (one word)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 9"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="30"><div class="check-q"><span class="check-num">10</span><span>A 120-second video at ASL 4 seconds holds how many shots?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Review question 10"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></section>
 <section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Assessment</div><h2>Check your understanding</h2><p>40 questions across five difficulty levels. Multiple-choice answers mark instantly; short answers accept numbers within ±5%. Your progress is saved in this browser.</p></div><div class="quiz-score"><div class="score-ring"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="22"></circle><circle class="ring-fg" cx="26" cy="26" r="22"></circle></svg><b>0/40</b></div><div class="score-text"><b>0 correct</b><span>0 of 40 answered</span></div></div></div><div class="quiz-toolbar"><button class="quiz-filter" type="button" data-level="all" aria-pressed="true">All levels</button><button class="quiz-filter" type="button" data-level="1" aria-pressed="false">Level 1</button><button class="quiz-filter" type="button" data-level="2" aria-pressed="false">Level 2</button><button class="quiz-filter" type="button" data-level="3" aria-pressed="false">Level 3</button><button class="quiz-filter" type="button" data-level="4" aria-pressed="false">Level 4</button><button class="quiz-filter" type="button" data-level="5" aria-pressed="false">Level 5</button><span class="spacer"></span><button class="quiz-reset" type="button" id="quiz-reset">Reset quiz</button></div><div id="quiz-list"></div><div class="quiz-summary" id="quiz-summary"><h3>Keep building</h3><p>Answer every question to see your summary. Review the chapters and simulations, then retry.</p><div class="summary-score">0 / 40</div><div class="summary-actions"><a class="btn btn-ghost" href="#simulator">Review the simulator</a><button class="btn btn-primary" type="button" id="quiz-retake">Retake quiz</button></div></div></section>
 <nav class="lesson-nav" aria-label="Lesson navigation"><a class="prev" href="../lessons.html"><span class="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Previous lesson</span><span class="name">Lesson library</span></a><a class="next" href="../lessons.html"><span class="dir">Next lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="name">Lesson library</span></a><a class="back" href="../lessons.html"><span class="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> All lessons</span><span class="name">Browse the full library</span></a></nav>

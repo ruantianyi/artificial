@@ -1655,6 +1655,243 @@ mjx-container.math-scroll {
 <div class="example-card"><div class="example-top"><span class="example-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Worked example</span><h3>Evening homework scene</h3></div><div class="example-problem">Kitchen light gives $300\,\text{lx}$ at full output. An evening scene dims it to $40$ percent. Find the scene level.</div><ol class="example-steps"><li>Write $E_{dim} = f \cdot E_{full} = 0.4 \times 300$.</li><li>Evaluate: $0.4 \times 300 = 120\,\text{lx}$.</li><li>Task zones can stay full while this zone dims; the scene is a zoning preset, not one global switch.</li></ol><div class="example-result">$E_{dim} = 120\,\text{lx}$ in the evening scene.</div></div>
 <div class="checks"><div class="checks-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Check your understanding</div><div class="check" data-check data-answer="300"><div class="check-q"><span class="check-num">1</span><span>Full output 500 lx dimmed to 60 percent. Scene level in lux?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div><div class="check" data-check data-answer="[&quot;scene&quot;]"><div class="check-q"><span class="check-num">2</span><span>A preset of zoned light levels recalled together is a ___ (one word).</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div></div>
 </section>
+<section class="sim-block art-studio" id="ldi-art-studio">
+<style>
+.art-studio .studio-stage{position:relative;margin:18px 22px 0;border:1px solid var(--line);border-radius:var(--radius);background:#ffffff;overflow:hidden;aspect-ratio:16/9}
+.art-studio .studio-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art-studio .studio-canvas-draw{touch-action:none;cursor:crosshair}
+.art-studio .studio-ref{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.art-studio .studio-swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.art-studio .studio-swatch{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;flex:none}
+.art-studio .studio-swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.art-studio .sim-btn[aria-pressed="true"]{background:var(--accent);color:#ffffff;border-color:var(--accent)}
+.art-studio .studio-upload-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.art-studio .studio-upload-wrap{position:relative}
+.art-studio .studio-notes{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);padding:10px 12px;font:inherit;font-size:0.9rem;resize:vertical}
+.art-studio .studio-notes-label{display:block;font-size:0.78rem;font-weight:700;margin:0 0 8px;color:var(--ink-2)}
+</style>
+<div class="sim-head"><div><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><path d="M12 21c-2.2-.6-3-1.8-3-3.2 0-1.2.9-2 2.1-2H13"/></svg> Art Studio</div><h2>Art Studio: layer ambient, task and accent light</h2><p>Studio task &mdash; Chapter 1, Three Layers: Ambient, Task and Accent: ambient light is the general wash, task light concentrates on the work (about 300 lx at the page), and accent light aims at one feature at roughly three to five times the ambient around it, and the layers add where they overlap. Mark the ambient wash over the room, draw a bright task pool at the reading chair, and place one accent spot on the picture; daylight from the window crosses all three. Upload a photo of a lit room to work over. In the notes, give your ambient level, your task total at the chair (ambient plus task), and what your accent picks out.</p></div><span class="sim-live">Hands-on</span></div>
+<div class="studio-stage">
+<canvas class="studio-canvas-guide" id="ldi-studio-guide" width="880" height="495" aria-hidden="true"></canvas>
+<img class="studio-ref" id="ldi-studio-ref" alt="Reference layer" hidden>
+<canvas class="studio-canvas-draw" id="ldi-studio-canvas" width="880" height="495" aria-label="Art Studio drawing canvas: layer ambient, task and accent light"></canvas>
+<span class="sim-tag">ART STUDIO</span>
+</div>
+<video id="ldi-studio-video" playsinline muted hidden style="display:none"></video>
+<div class="sim-controls">
+<div class="sim-control"><div class="sim-control-head"><label for="ldi-studio-brush">Brush size</label><output id="ldi-studio-brush-out">6 px</output></div><input type="range" id="ldi-studio-brush" min="1" max="40" step="1" value="6" aria-label="Brush size"></div>
+<div class="sim-control"><div class="sim-control-head"><span>Color</span><output id="ldi-studio-colour-out">Ink</output></div><div class="studio-swatches" id="ldi-studio-palette"></div></div>
+<div class="sim-control"><div class="sim-control-head"><span>Reference layer</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="studio-upload-wrap"><label class="sim-btn" for="ldi-studio-upload">Upload reference</label><input class="studio-upload-input" type="file" id="ldi-studio-upload" accept="image/*" aria-label="Upload reference image"></span><button class="sim-btn" type="button" id="ldi-studio-camera">Use camera</button></div></div>
+</div>
+<div class="sim-actions"><button class="sim-btn" type="button" id="ldi-studio-eraser" aria-pressed="false">Eraser</button><button class="sim-btn" type="button" id="ldi-studio-undo">Undo</button><button class="sim-btn" type="button" id="ldi-studio-clear">Clear</button><button class="sim-btn" type="button" id="ldi-studio-download">Download sketch (PNG)</button><span class="sim-hint" id="ldi-studio-status" role="status">Draw on the canvas. Mark ambient wash, a task pool at the chair and one accent spot, and upload a reference photo to work over.</span></div>
+<div style="padding:0 26px 22px"><label class="studio-notes-label" for="ldi-studio-notes">Studio notes</label><textarea class="studio-notes" id="ldi-studio-notes" rows="3" placeholder="Ambient lx, task total at the chair in lx (ambient + task), and the feature your accent spot picks out..."></textarea></div>
+</section>
+<script>
+(function(){
+'use strict';
+var P='ldi';
+var guide=document.getElementById(P+'-studio-guide');
+var canvas=document.getElementById(P+'-studio-canvas');
+var refImg=document.getElementById(P+'-studio-ref');
+var video=document.getElementById(P+'-studio-video');
+var brush=document.getElementById(P+'-studio-brush');
+var brushOut=document.getElementById(P+'-studio-brush-out');
+var colourOut=document.getElementById(P+'-studio-colour-out');
+var paletteEl=document.getElementById(P+'-studio-palette');
+var eraserBtn=document.getElementById(P+'-studio-eraser');
+var undoBtn=document.getElementById(P+'-studio-undo');
+var clearBtn=document.getElementById(P+'-studio-clear');
+var uploadInput=document.getElementById(P+'-studio-upload');
+var cameraBtn=document.getElementById(P+'-studio-camera');
+var downloadBtn=document.getElementById(P+'-studio-download');
+var statusEl=document.getElementById(P+'-studio-status');
+if(!guide||!canvas||!refImg||!brush||!paletteEl||!eraserBtn||!undoBtn||!clearBtn||!uploadInput||!cameraBtn||!downloadBtn||!statusEl){return;}
+function setStatus(msg){try{statusEl.textContent=msg;}catch(e){}}
+var PALETTE=[{"hex":"#111827","name":"Ink"},{"hex":"#4f46e5","name":"Indigo"},{"hex":"#0f766e","name":"Teal"},{"hex":"#c2410c","name":"Terracotta"},{"hex":"#b45309","name":"Ochre"},{"hex":"#be123c","name":"Rose"},{"hex":"#15803d","name":"Green"},{"hex":"#2563eb","name":"Blue"},{"hex":"#000000","name":"Black"},{"hex":"#64748b","name":"Slate"}];
+var colour=PALETTE[0].hex, colourName=PALETTE[0].name, size=parseInt(brush.value,10)||6;
+var eraser=false, drawing=false, last=null, undoStack=[];
+var ctx=canvas.getContext('2d');
+function drawGuide(){
+var g=guide.getContext('2d'); if(!g)return;
+g.fillStyle='#ffffff'; g.fillRect(0,0,880,495);
+g.font='12px sans-serif'; g.textAlign='left'; g.textBaseline='alphabetic';
+
+g.strokeStyle='rgba(100,116,139,0.20)'; g.lineWidth=1;
+for(var gx=18;gx<880;gx+=18){g.beginPath();g.moveTo(gx,0);g.lineTo(gx,495);g.stroke();}
+for(var gy=18;gy<495;gy+=18){g.beginPath();g.moveTo(0,gy);g.lineTo(880,gy);g.stroke();}
+g.strokeStyle='rgba(71,85,105,0.45)'; g.lineWidth=1.5;
+for(var hx=287;hx<683;hx+=90){g.beginPath();g.moveTo(hx,58);g.lineTo(hx,436);g.stroke();}
+for(var hy=148;hy<436;hy+=90){g.beginPath();g.moveTo(197,hy);g.lineTo(683,hy);g.stroke();}
+g.strokeStyle='#0f172a'; g.lineWidth=3; g.strokeRect(197,58,486,378);
+g.fillStyle='#ffffff'; g.fillRect(466,52,128,12);
+g.fillStyle='#38bdf8'; g.fillRect(470,53,56,10); g.fillRect(534,53,56,10);
+g.strokeStyle='#0369a1'; g.lineWidth=1.5; g.strokeRect(470,53,56,10); g.strokeRect(534,53,56,10);
+g.fillStyle='#ffffff'; g.fillRect(228,430,74,12);
+g.strokeStyle='#64748b'; g.lineWidth=1.5; g.setLineDash([5,4]);
+g.beginPath(); g.arc(230,436,72,Math.PI,Math.PI*1.55); g.stroke();
+g.beginPath(); g.moveTo(230,436); g.lineTo(230,364); g.stroke(); g.setLineDash([]);
+g.fillStyle='#0369a1'; g.font='11px sans-serif'; g.textAlign='center'; g.fillText('WINDOW',530,48);
+g.fillStyle='#475569'; g.fillText('DOOR',265,462);
+g.fillStyle='#111827'; g.font='bold 14px sans-serif'; g.textAlign='left'; g.fillText('Room plan lighting layers - heavy grid lines are 1 m apart (Chapter 1)',118,30);
+
+g.strokeStyle='rgba(217,119,6,0.55)'; g.lineWidth=2.5;
+g.beginPath(); g.moveTo(500,66); g.lineTo(432,214); g.stroke();
+g.beginPath(); g.moveTo(545,66); g.lineTo(482,214); g.stroke();
+g.beginPath(); g.moveTo(590,66); g.lineTo(532,214); g.stroke();
+g.fillStyle='rgba(245,158,11,0.85)';
+[[287,150],[407,150],[527,150]].forEach(function(c){g.beginPath(); g.arc(c[0],c[1],10,0,Math.PI*2); g.fill();});
+g.strokeStyle='rgba(15,23,42,0.7)'; g.lineWidth=2; g.strokeRect(556,296,84,46);
+g.fillStyle='#ef4444'; g.beginPath(); g.arc(658,292,11,0,Math.PI*2); g.fill();
+g.fillStyle='#92400e'; g.strokeStyle='#92400e'; g.fillRect(662,176,14,72);
+g.fillStyle='rgba(245,158,11,0.22)'; g.beginPath(); g.moveTo(655,212); g.lineTo(560,300); g.lineTo(675,300); g.closePath(); g.fill();
+g.fillStyle='rgba(15,23,42,0.75)'; g.font='bold 12px sans-serif'; g.textAlign='center';
+g.fillText('AMBIENT wash',407,182); g.fillText('reading chair',598,322); g.fillText('TASK lamp',650,272); g.fillText('ACCENT picture',618,166);
+g.fillStyle='#0369a1'; g.fillText('DAYLIGHT',470,245);
+g.fillStyle='#92400e'; g.font='12px sans-serif'; g.textAlign='left';
+g.fillText('Mark ambient wash, a brighter task pool at the chair, and one accent spot. Layers add where they overlap.',24,478);
+
+}
+function posOf(e){
+var r=canvas.getBoundingClientRect();
+var sx=canvas.width/Math.max(r.width,1), sy=canvas.height/Math.max(r.height,1);
+return {x:(e.clientX-r.left)*sx, y:(e.clientY-r.top)*sy};
+}
+function applyStyle(){
+ctx.globalCompositeOperation=eraser?'destination-out':'source-over';
+ctx.strokeStyle=eraser?'rgba(0,0,0,1)':colour;
+ctx.fillStyle=eraser?'rgba(0,0,0,1)':colour;
+ctx.lineWidth=size; ctx.lineCap='round'; ctx.lineJoin='round';
+}
+function strokeTo(p){
+if(!last)return;
+applyStyle(); ctx.beginPath();
+if(last.x===p.x&&last.y===p.y){ctx.arc(p.x,p.y,Math.max(size/2,0.5),0,Math.PI*2);ctx.fill();}
+else{ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();}
+last=p;
+}
+function pushUndo(){
+try{undoStack.push(canvas.toDataURL('image/png')); if(undoStack.length>30)undoStack.shift();}catch(e){}
+}
+canvas.addEventListener('pointerdown',function(e){
+try{
+if(e.button!==undefined&&e.button>0)return;
+if(e.preventDefault)e.preventDefault();
+pushUndo(); drawing=true; last=posOf(e); strokeTo({x:last.x,y:last.y});
+try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+}catch(err2){drawing=false;}
+});
+canvas.addEventListener('pointermove',function(e){if(!drawing)return; try{strokeTo(posOf(e));}catch(err){}});
+function endStroke(){drawing=false; last=null;}
+canvas.addEventListener('pointerup',endStroke);
+canvas.addEventListener('pointercancel',endStroke);
+canvas.addEventListener('pointerleave',function(){});
+brush.addEventListener('input',function(){
+size=parseInt(brush.value,10)||6;
+if(brushOut)brushOut.textContent=size+' px';
+});
+function markPalette(){
+var btns=paletteEl.querySelectorAll('button');
+for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-hex')===colour&&!eraser?'true':'false');}
+if(colourOut)colourOut.textContent=eraser?'Eraser':colourName;
+}
+function setEraser(on){
+eraser=on;
+eraserBtn.setAttribute('aria-pressed',on?'true':'false');
+markPalette();
+setStatus(on?'Eraser on. Drag over strokes to erase them; the guide and reference stay visible underneath.':'Brush on. Pick a color and drag on the canvas to draw.');
+}
+eraserBtn.addEventListener('click',function(){setEraser(!eraser);});
+PALETTE.forEach(function(item){
+var b=document.createElement('button');
+b.type='button'; b.className='studio-swatch'; b.style.background=item.hex;
+b.setAttribute('data-hex',item.hex); b.setAttribute('aria-label',item.name); b.title=item.name;
+b.setAttribute('aria-pressed',item.hex===colour?'true':'false');
+b.addEventListener('click',function(){
+colour=item.hex; colourName=item.name; eraser=false;
+eraserBtn.setAttribute('aria-pressed','false'); markPalette();
+});
+paletteEl.appendChild(b);
+});
+undoBtn.addEventListener('click',function(){
+try{
+var url=undoStack.pop();
+if(!url){setStatus('Nothing to undo yet. Draw a stroke first.');return;}
+var img=new Image();
+img.onload=function(){
+try{ctx.save();ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();setStatus('Last stroke undone.');}catch(e){setStatus('Undo could not finish in this browser.');}
+};
+img.onerror=function(){setStatus('Undo could not finish in this browser.');};
+img.src=url;
+}catch(err){setStatus('Undo could not finish in this browser.');}
+});
+clearBtn.addEventListener('click',function(){
+try{pushUndo(); ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.clearRect(0,0,canvas.width,canvas.height); ctx.restore(); setStatus('Canvas cleared. The guide and reference layer are unchanged; use Undo to bring strokes back.');}
+catch(e){setStatus('Clear could not finish in this browser.');}
+});
+uploadInput.addEventListener('change',function(){
+try{
+var f=uploadInput.files&&uploadInput.files[0];
+if(!f)return;
+var url=URL.createObjectURL(f);
+refImg.onload=function(){refImg.hidden=false; setStatus('Reference loaded under your strokes. Draw over it, or use Clear to wipe strokes only.');};
+refImg.onerror=function(){setStatus('That file could not be read as an image. Try a JPG or PNG photo.');};
+refImg.src=url;
+}catch(e){setStatus('That file could not be read as an image. Try a JPG or PNG photo.');}
+});
+cameraBtn.addEventListener('click',function(){
+var failMsg='Camera unavailable. Your browser may have denied permission, or no camera was found. Nothing was changed - try Upload reference instead, or allow camera access and click again.';
+try{
+if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){setStatus(failMsg);return;}
+setStatus('Opening camera...');
+var req;
+try{req=navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});}
+catch(syncErr){setStatus(failMsg);return;}
+Promise.resolve(req).then(function(stream){
+var tracks=[];
+try{tracks=stream.getTracks()||[];}catch(e0){tracks=[];}
+function stopAll(){tracks.forEach(function(t){try{t.stop();}catch(e){}}); try{video.srcObject=null;}catch(e){}}
+try{
+video.srcObject=stream;
+var played=video.play();
+var ready=Promise.resolve(played).then(function(){return true;});
+ready.then(function(){
+try{
+var vw=video.videoWidth||880, vh=video.videoHeight||495;
+var off=document.createElement('canvas'); off.width=880; off.height=495;
+var oc=off.getContext('2d');
+var sc=Math.max(880/Math.max(vw,1),495/Math.max(vh,1)), dw=vw*sc, dh=vh*sc;
+oc.drawImage(video,(880-dw)/2,(495-dh)/2,dw,dh);
+refImg.src=off.toDataURL('image/png'); refImg.hidden=false;
+setStatus('Camera photo placed as the reference layer. Draw over it, or upload a different reference at any time.');
+}catch(e1){setStatus(failMsg);}
+stopAll();
+},function(){setStatus(failMsg); stopAll();});
+}catch(e2){setStatus(failMsg); stopAll();}
+}).catch(function(){setStatus(failMsg);});
+}catch(err){setStatus(failMsg);}
+});
+downloadBtn.addEventListener('click',function(){
+try{
+var out=document.createElement('canvas'); out.width=880; out.height=495;
+var c=out.getContext('2d');
+c.fillStyle='#ffffff'; c.fillRect(0,0,880,495);
+c.drawImage(guide,0,0);
+if(!refImg.hidden&&refImg.complete&&refImg.naturalWidth>0){
+var iw=refImg.naturalWidth, ih=refImg.naturalHeight;
+var sc2=Math.min(880/Math.max(iw,1),495/Math.max(ih,1)), dw2=iw*sc2, dh2=ih*sc2;
+c.drawImage(refImg,(880-dw2)/2,(495-dh2)/2,dw2,dh2);
+}
+c.drawImage(canvas,0,0);
+var a=document.createElement('a');
+a.href=out.toDataURL('image/png'); a.download='lighting-three-layers-sketch.png';
+document.body.appendChild(a); a.click();
+try{a.remove();}catch(e){if(a.parentNode)a.parentNode.removeChild(a);}
+setStatus('Sketch downloaded as PNG with guide, reference and strokes combined.');
+}catch(err){setStatus('Download failed in this browser. Try drawing one stroke and downloading again.');}
+});
+try{drawGuide(); markPalette();}catch(e){setStatus('Studio guides could not be drawn, but the canvas is ready to draw on.');}
+})();
+</script>
 <section class="quiz-section" id="quiz"><div class="quiz-header"><div><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Assessment</div><h2>Check your understanding</h2><p>40 questions across five difficulty levels. Multiple-choice answers mark instantly; short answers accept numbers within ±5%. Your progress is saved in this browser.</p></div><div class="quiz-score"><div class="score-ring"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-bg" cx="26" cy="26" r="22"></circle><circle class="ring-fg" cx="26" cy="26" r="22"></circle></svg><b>0/40</b></div><div class="score-text"><b>0 correct</b><span>0 of 40 answered</span></div></div></div><div class="quiz-toolbar"><button class="quiz-filter" type="button" data-level="all" aria-pressed="true">All levels</button><button class="quiz-filter" type="button" data-level="1" aria-pressed="false">Level 1</button><button class="quiz-filter" type="button" data-level="2" aria-pressed="false">Level 2</button><button class="quiz-filter" type="button" data-level="3" aria-pressed="false">Level 3</button><button class="quiz-filter" type="button" data-level="4" aria-pressed="false">Level 4</button><button class="quiz-filter" type="button" data-level="5" aria-pressed="false">Level 5</button><span class="spacer"></span><button class="quiz-reset" type="button" id="quiz-reset">Reset quiz</button></div><div id="quiz-list"></div><div class="quiz-summary" id="quiz-summary"><h3>Keep building</h3><p>Answer every question to see your summary. Review the chapters and simulations, then retry.</p><div class="summary-score">0 / 40</div><div class="summary-actions"><a class="btn btn-ghost" href="#simulator">Review the simulator</a><button class="btn btn-primary" type="button" id="quiz-retake">Retake quiz</button></div></div></section>
 <nav class="lesson-nav" aria-label="Lesson navigation"><a class="prev" href="../lessons.html"><span class="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Previous lesson</span><span class="name">Lesson library</span></a><a class="next" href="../lessons.html"><span class="dir">Next lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="name">Lesson library</span></a><a class="back" href="../lessons.html"><span class="dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> All lessons</span><span class="name">Browse the full library</span></a></nav>
 </article>

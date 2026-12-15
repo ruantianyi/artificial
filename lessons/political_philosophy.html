@@ -5337,19 +5337,19 @@ mjx-container.math-scroll {
         Qe = clamp(Qe, 0, 100); Pe = clamp(Pe, 0, 30);
         var X2 = function (q) { return ox + q / 100 * pw; };
         var Y2 = function (pr) { return oy - clamp(pr / 30, 0, 1.05) * ph; };
-        text(s, 'quantity', ox + pw, oy + 16, P.muted, 10, 'right');
-        text(s, 'price', ox - 8, oy - ph - 4, P.muted, 10, 'right');
+        text(s, 'position', ox + pw, oy + 16, P.muted, 10, 'right');
+        text(s, 'level', ox - 8, oy - ph - 4, P.muted, 10, 'right');
         var pd = [], ps = [];
         for (var q = 0; q <= 100; q += 2) { pd.push([X2(q), Y2(Pd(q))]); ps.push([X2(q), Y2(Ps(q))]); }
         poly(s, pd, P.indigo, 2.4);
         poly(s, ps, P.amber, 2.4);
-        text(s, 'demand', X2(6), Y2(Pd(6)) - 10, P.indigo, 11, 'left', 700);
-        text(s, 'supply', X2(94), Y2(Ps(94)) - 10, P.amber, 11, 'right', 700);
+        text(s, 'equality claim', X2(6), Y2(Pd(6)) - 10, P.indigo, 11, 'left', 700);
+        text(s, 'liberty claim', X2(94), Y2(Ps(94)) - 10, P.amber, 11, 'right', 700);
         line(s, X2(Qe), oy, X2(Qe), Y2(Pe), P.muted, 1, [3, 4]);
         line(s, ox, Y2(Pe), X2(Qe), Y2(Pe), P.muted, 1, [3, 4]);
         var pulse = 4.5 + Math.sin(s.t * 3) * 1.2;
         dot(s, X2(Qe), Y2(Pe), pulse, P.rose, true);
-        text(s, 'E (' + fmt(Qe, 0) + ', $' + fmt(Pe, 2) + ')', clamp(X2(Qe) + 10, 8, w - 120), Y2(Pe) - 12, P.ink, 11, 'left', 700);
+        text(s, 'settlement (' + fmt(Qe, 0) + ', ' + fmt(Pe, 2) + ')', clamp(X2(Qe) + 10, 8, w - 120), Y2(Pe) - 12, P.ink, 11, 'left', 700);
       }
     },
     metrics: function (s) {
@@ -5367,10 +5367,10 @@ mjx-container.math-scroll {
       var Sd = (clamp(p.demand, 0, 100) - 50) * 0.15, Ss = (clamp(p.supply, 0, 100) - 50) * 0.1;
       var Qe = clamp((20 + Sd + Ss) / 0.3, 0, 100), Pe = clamp(22 - 0.18 * Qe + Sd, 0, 30);
       return [
-        metric('Eq. price', '$' + fmt(Pe, 2)),
-        metric('Eq. quantity', fmt(Qe, 0)),
-        metric('Demand shift', fmt(Sd, 1)),
-        metric('Supply shift', fmt(Ss, 1))
+        metric('Settlement level', fmt(Pe, 2)),
+        metric('Settlement position', fmt(Qe, 0)),
+        metric('Equality pull', fmt(Sd, 1)),
+        metric('Liberty pull', fmt(Ss, 1))
       ];
     }
   };

@@ -117,6 +117,82 @@
 <div class="check" data-check data-answer="[&quot;absolute pitch&quot;,&quot;perfect pitch&quot;]"><div class="check-q"><span class="check-num">2</span><span>What is the ability to name a musical note without any reference tone called?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 </div></section>
 
+<section class="sim-block" id="art-studio-mc-studio">
+<div class="sim-head"><div><div class="eyebrow">Listening sketchpad</div><h3>Art Studio</h3><p>Task - Chapter 1: From Sound to Pitch (pitch contour and the fundamental frequency f0). Hum or imagine a short melody, then sketch its pitch contour on the staff lines of this listening sketchpad: draw higher on the page for higher pitch and lower for lower pitch. Make one leap big (try an octave leap, where the frequency doubles) and other moves small steps of a semitone each. In the notes below, write which part of your line was the biggest jump.</p></div><span class="sim-live">Studio</span></div>
+<div class="sim-controls">
+<label>Brush size <input type="range" id="mc-studio-size" min="1" max="40" value="6" step="1"><b id="mc-studio-size-v">6</b></label>
+<span>Color <span id="mc-studio-palette"><button type="button" class="studio-sw" data-color="#1f2937" title="Slate" aria-label="Slate" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#1f2937"></button> <button type="button" class="studio-sw" data-color="#0d9488" title="Teal" aria-label="Teal" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#0d9488"></button> <button type="button" class="studio-sw" data-color="#2456C8" title="Cobalt blue" aria-label="Cobalt blue" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#2456C8"></button> <button type="button" class="studio-sw" data-color="#dc2626" title="Red" aria-label="Red" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#dc2626"></button> <button type="button" class="studio-sw" data-color="#d97706" title="Amber" aria-label="Amber" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#d97706"></button> <button type="button" class="studio-sw" data-color="#7048c8" title="Violet" aria-label="Violet" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#7048c8"></button> <button type="button" class="studio-sw" data-color="#2f9e44" title="Green" aria-label="Green" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#2f9e44"></button> <button type="button" class="studio-sw" data-color="#111827" title="Black" aria-label="Black" style="width:26px;height:26px;border-radius:50%;border:2px solid #94a3b8;padding:0;vertical-align:middle;cursor:pointer;background:#111827"></button></span> <input type="color" id="mc-studio-color" value="#1f2937" aria-label="Custom color" style="vertical-align:middle;width:36px;height:28px;padding:0"></span>
+<button type="button" class="btn btn-ghost" id="mc-studio-eraser" aria-pressed="false">Eraser</button>
+<button type="button" class="btn btn-ghost" id="mc-studio-undo">Undo</button>
+<button type="button" class="btn btn-ghost" id="mc-studio-clear">Clear</button>
+</div>
+<div class="sim-stage"><canvas id="mc-studio-canvas" width="880" height="495" style="width:100%;height:auto;display:block;touch-action:none;background:#ffffff;border-radius:8px" aria-label="Drawing canvas"></canvas></div>
+<div class="sim-controls">
+<label>Reference image <input type="file" id="mc-studio-upload" accept="image/*" style="max-width:100%"></label>
+<button type="button" class="btn btn-ghost" id="mc-studio-camera">Use camera</button>
+<button type="button" class="btn btn-ghost" id="mc-studio-download">Download sketch (PNG)</button>
+</div>
+<p id="mc-studio-cam-msg" role="status" style="margin:8px 0 0"></p>
+<video id="mc-studio-video" playsinline muted style="display:none;max-width:100%;border-radius:8px;margin-top:8px"></video>
+<img id="mc-studio-ref" alt="Reference image" style="display:none;max-width:100%;height:auto;border-radius:8px;margin-top:8px">
+<label style="display:block;margin-top:12px">What I tried / what changed<textarea id="mc-studio-notes" rows="3" placeholder="What I tried / what changed" style="display:block;width:100%;box-sizing:border-box;margin-top:6px"></textarea></label>
+</section>
+<script>
+(function(){
+var P='mc-studio';
+var cv=document.getElementById(P+'-canvas');if(!cv)return;
+var ctx=cv.getContext('2d');if(!ctx)return;
+var msg=document.getElementById(P+'-cam-msg');
+var ref=document.getElementById(P+'-ref');
+var video=document.getElementById(P+'-video');
+var strokes=[];var drawing=false;var cur=null;
+var color='#1f2937';var size=6;var erasing=false;
+var STAFF=true;
+function bg(){ctx.globalCompositeOperation='source-over';ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);
+if(STAFF){ctx.strokeStyle='#9aa5b5';ctx.lineWidth=1;var tops=[64,296];
+for(var s=0;s<tops.length;s++){var top=tops[s];for(var i=0;i<5;i++){var y=top+i*14;ctx.beginPath();ctx.moveTo(24,y);ctx.lineTo(856,y);ctx.stroke();}
+for(var bx=128;bx<856;bx+=104){ctx.beginPath();ctx.moveTo(bx,top);ctx.lineTo(bx,top+56);ctx.stroke();}}
+ctx.fillStyle='#64748b';ctx.font='13px sans-serif';ctx.fillText('higher pitch',28,52);ctx.fillText('lower pitch',28,382);}}
+function drawStroke(s){ctx.strokeStyle=s.erase?'#ffffff':s.color;ctx.lineWidth=s.size;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+if(s.points.length===1){ctx.moveTo(s.points[0][0],s.points[0][1]);ctx.lineTo(s.points[0][0]+0.01,s.points[0][1]+0.01);}
+else{ctx.moveTo(s.points[0][0],s.points[0][1]);for(var i=1;i<s.points.length;i++){ctx.lineTo(s.points[i][0],s.points[i][1]);}}ctx.stroke();}
+function render(){bg();for(var i=0;i<strokes.length;i++){drawStroke(strokes[i]);}}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+cv.addEventListener('pointerdown',function(e){drawing=true;try{cv.setPointerCapture(e.pointerId);}catch(err){}cur={color:color,size:size,erase:erasing,points:[pos(e)]};strokes.push(cur);render();});
+cv.addEventListener('pointermove',function(e){if(!drawing||!cur)return;cur.points.push(pos(e));render();});
+function endStroke(){drawing=false;cur=null;}
+cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);
+var sizeEl=document.getElementById(P+'-size');var sizeV=document.getElementById(P+'-size-v');
+if(sizeEl){sizeEl.addEventListener('input',function(){size=parseInt(sizeEl.value,10)||6;if(sizeV)sizeV.textContent=size;});}
+var eraserBtn=document.getElementById(P+'-eraser');
+function setErase(v){erasing=v;if(eraserBtn){eraserBtn.setAttribute('aria-pressed',v?'true':'false');eraserBtn.style.fontWeight=v?'800':'';}}
+var sws=document.querySelectorAll('#'+P+'-palette .studio-sw');
+sws.forEach(function(b){b.addEventListener('click',function(){color=b.getAttribute('data-color');setErase(false);});});
+var colEl=document.getElementById(P+'-color');
+if(colEl){colEl.addEventListener('input',function(){color=colEl.value;setErase(false);});}
+if(eraserBtn){eraserBtn.addEventListener('click',function(){setErase(!erasing);});}
+var undoBtn=document.getElementById(P+'-undo');if(undoBtn){undoBtn.addEventListener('click',function(){strokes.pop();render();});}
+var clearBtn=document.getElementById(P+'-clear');if(clearBtn){clearBtn.addEventListener('click',function(){strokes=[];render();});}
+var up=document.getElementById(P+'-upload');
+if(up){up.addEventListener('change',function(){var f=up.files&&up.files[0];if(!f)return;try{ref.src=URL.createObjectURL(f);ref.style.display='block';if(msg)msg.textContent='Reference image loaded. Trace or copy from it, then download your sketch when ready.';}catch(err){if(msg)msg.textContent='That image could not be loaded. Please try a different file.';}});}
+var camBtn=document.getElementById(P+'-camera');
+if(camBtn){camBtn.addEventListener('click',function(){
+if(msg)msg.textContent='';
+if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){if(msg)msg.textContent='Camera is not available here (this page may be open from a file or without camera permission). Upload a reference image instead - your sketch canvas still works below.';return;}
+navigator.mediaDevices.getUserMedia({video:true}).then(function(stream){
+video.srcObject=stream;video.style.display='block';var done=false;
+function stopCam(){try{stream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}video.style.display='none';}
+function capture(){if(done)return;done=true;try{var t=document.createElement('canvas');t.width=video.videoWidth||640;t.height=video.videoHeight||360;var tc=t.getContext('2d');tc.drawImage(video,0,0,t.width,t.height);ref.src=t.toDataURL('image/png');ref.style.display='block';if(msg)msg.textContent='Camera photo captured below as your reference image. Trace or copy from it.';}catch(e){if(msg)msg.textContent='Camera opened but the photo could not be captured. You can upload a reference image instead.';}stopCam();}
+var pr=null;try{pr=video.play();}catch(e){pr=null;}
+if(pr&&pr.catch){pr.catch(function(){});}
+if(video.readyState>=2){capture();}else{video.addEventListener('loadedmetadata',capture,{once:true});setTimeout(function(){if(!done){capture();}},1800);}
+}).catch(function(){if(msg)msg.textContent='Camera access was denied or unavailable. Upload a reference image instead - your sketch canvas still works.';});
+});}
+var dl=document.getElementById(P+'-download');
+if(dl){dl.addEventListener('click',function(){var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='music-cognition-listening-sketch.png';document.body.appendChild(a);a.click();a.remove();});}
+render();
+})();
+</script>
 <section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
 <div class="check" data-check data-answer="200"><div class="check-q"><span class="check-num">1</span><span>Harmonics at 400, 600, and 800 Hz with missing fundamental. Perceived pitch in Hz?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for review 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 <div class="check" data-check data-answer="[&quot;critical band&quot;,&quot;critical bands&quot;]"><div class="check-q"><span class="check-num">2</span><span>Within what cochlear bandwidth must two partials fall to produce roughness?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for review 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>

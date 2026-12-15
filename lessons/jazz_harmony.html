@@ -114,7 +114,131 @@
 <div class="check" data-check data-answer="3"><div class="check-q"><span class="check-num">1</span><span>How many notes are in a shell voicing (root, 3rd, 7th)?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a number" aria-label="Answer for check 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 <div class="check" data-check data-answer="[&quot;octave&quot;,&quot;8ve&quot;,&quot;8&quot;,&quot;an octave&quot;]"><div class="check-q"><span class="check-num">2</span><span>In drop-2, the second voice from the top moves down by what interval?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Answer for check 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 </div></section>
-<section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
+<section class="sim-block" id="art-studio-jaz"><div class="sim-head"><div><div class="eyebrow">Art Studio</div><h3>Art Studio - Lead-Sheet Sketchpad</h3><p>Studio task - Chapter 2: The ii-V-I Progression. Write a short melody on this lead-sheet sketchpad over Dm7 - G7 - Cmaj7 in C, then circle the guide tones of G7 (its 3rd B and 7th F) and draw arrows showing B rising to C and F falling to E as the tritone resolves. Chord symbols are printed above the first staff; your melody notes go on the staff lines.</p></div><span class="sim-live">Live</span></div><div class="sim-stage"><div style="position:relative;line-height:0"><canvas id="jaz-ref" width="880" height="495" style="width:100%;height:auto;display:block;background:#ffffff"></canvas><canvas id="jaz-cv" width="880" height="495" aria-label="Drawing canvas" style="width:100%;height:auto;display:block;position:absolute;left:0;top:0;touch-action:none;cursor:crosshair"></canvas></div><video id="jaz-video" playsinline muted style="display:none;width:100%;height:auto;margin-top:10px;background:#000000"></video></div><div class="sim-controls"><label>Brush size <input type="range" id="jaz-size" min="1" max="40" value="6" step="1"><b id="jaz-size-v">6</b></label><span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap" aria-label="Color palette"><button type="button" data-jaz-color="#111111" aria-label="Ink black" title="Ink black" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#111111;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#dc2626" aria-label="Red" title="Red" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#dc2626;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#2563eb" aria-label="Blue" title="Blue" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#2563eb;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#0d9488" aria-label="Teal" title="Teal" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#0d9488;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#7c3aed" aria-label="Violet" title="Violet" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#7c3aed;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#d97706" aria-label="Amber" title="Amber" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#d97706;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#64748b" aria-label="Pencil gray" title="Pencil gray" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#64748b;cursor:pointer;padding:0"></button><button type="button" data-jaz-color="#ffffff" aria-label="White" title="White" style="width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,23,42,.35);background:#ffffff;cursor:pointer;padding:0"></button></span></div><div class="sim-actions"><button type="button" class="btn btn-ghost" id="jaz-eraser" aria-pressed="false">Eraser</button><button type="button" class="btn btn-ghost" id="jaz-undo">Undo</button><button type="button" class="btn btn-ghost" id="jaz-clear">Clear</button><label class="btn btn-ghost" style="cursor:pointer">Upload reference image <input type="file" id="jaz-file" accept="image/*"></label><button type="button" class="btn btn-ghost" id="jaz-camera">Use camera</button><button type="button" class="btn btn-ghost" id="jaz-capture" style="display:none">Capture photo</button><button type="button" class="btn btn-primary" id="jaz-download">Download sketch (PNG)</button></div><p id="jaz-status" role="status" style="margin:8px 0 0"></p><label style="display:block;margin-top:10px">What I tried / what changed<textarea id="jaz-notes" rows="3" placeholder="What I tried / what changed" style="width:100%;box-sizing:border-box;margin-top:6px"></textarea></label></section>
+<script>
+(function(){
+'use strict';
+var rootEl=document.getElementById('art-studio-jaz'); if(!rootEl) return;
+function el(id){return document.getElementById(id);}
+var drawCv=el('jaz-cv'), refCv=el('jaz-ref'), video=el('jaz-video'), statusEl=el('jaz-status');
+if(!drawCv||!refCv) return;
+var dctx=drawCv.getContext('2d'), rctx=refCv.getContext('2d');
+var W=drawCv.width, H=drawCv.height;
+var color='#111111', size=6, erasing=false, drawing=false, cur=null, strokes=[], stream=null;
+function say(m){ if(statusEl) statusEl.textContent=m; }
+function paintBase(){
+  rctx.globalCompositeOperation='source-over'; rctx.globalAlpha=1;
+  var variant='jazz';
+  if(variant==='jazz'){
+    rctx.fillStyle='#ffffff'; rctx.fillRect(0,0,W,H);
+    rctx.strokeStyle='#0f172a'; rctx.lineWidth=1.4;
+    var tops=[92,232,372], i, j, x;
+    for(i=0;i<tops.length;i++){
+      for(j=0;j<5;j++){ var y=tops[i]+j*10; rctx.beginPath(); rctx.moveTo(36,y); rctx.lineTo(844,y); rctx.stroke(); }
+      rctx.beginPath(); rctx.moveTo(36,tops[i]); rctx.lineTo(36,tops[i]+40); rctx.stroke();
+      rctx.beginPath(); rctx.moveTo(293,tops[i]); rctx.lineTo(293,tops[i]+40); rctx.stroke();
+      rctx.beginPath(); rctx.moveTo(569,tops[i]); rctx.lineTo(569,tops[i]+40); rctx.stroke();
+      rctx.beginPath(); rctx.moveTo(844,tops[i]); rctx.lineTo(844,tops[i]+40); rctx.stroke();
+    }
+    rctx.fillStyle='#0f172a'; rctx.font='bold 21px sans-serif'; rctx.textAlign='left';
+    rctx.fillText('Dm7',64,72); rctx.fillText('G7',321,72); rctx.fillText('Cmaj7',597,72);
+    rctx.font='13px sans-serif'; rctx.fillStyle='#475569';
+    rctx.fillText('ii',72,158); rctx.fillText('V  (3rd B, 7th F)',329,158); rctx.fillText('I',605,158);
+    rctx.fillText('Lead-sheet sketchpad: melody on the lines, guide tones circled',36,482);
+  } else if(variant==='sculpture'){
+    rctx.fillStyle='#f7f2e7'; rctx.fillRect(0,0,W,H);
+    rctx.strokeStyle='rgba(90,70,40,0.35)'; rctx.lineWidth=1.4; rctx.setLineDash([7,6]);
+    rctx.beginPath(); rctx.moveTo(W/2,24); rctx.lineTo(W/2,H-32); rctx.stroke(); rctx.setLineDash([]);
+    rctx.strokeStyle='rgba(90,70,40,0.55)';
+    rctx.beginPath(); rctx.moveTo(28,H-32); rctx.lineTo(W-28,H-32); rctx.stroke();
+    var top=34, bot=H-32, step=(bot-top)/7, k;
+    rctx.fillStyle='rgba(90,70,40,0.8)'; rctx.font='13px sans-serif'; rctx.textAlign='left';
+    for(k=0;k<=7;k++){ var yy=top+k*step; rctx.beginPath(); rctx.moveTo(16,yy); rctx.lineTo(44,yy); rctx.stroke(); if(k<7) rctx.fillText(String(k+1),48,yy+16); }
+    rctx.fillText('7 head units',58,26);
+  } else {
+    rctx.fillStyle='#fffdf4'; rctx.fillRect(0,0,W,H);
+    rctx.strokeStyle='rgba(15,23,42,0.08)'; rctx.lineWidth=1;
+    var gx, gy;
+    for(gx=0;gx<=W;gx+=44){ rctx.beginPath(); rctx.moveTo(gx,0); rctx.lineTo(gx,H); rctx.stroke(); }
+    for(gy=0;gy<=H;gy+=44){ rctx.beginPath(); rctx.moveTo(0,gy); rctx.lineTo(W,gy); rctx.stroke(); }
+  }
+}
+function drawStroke(s){
+  if(!s||!s.pts||!s.pts.length) return;
+  dctx.lineCap='round'; dctx.lineJoin='round'; dctx.lineWidth=s.size;
+  dctx.globalCompositeOperation=s.erase?'destination-out':'source-over';
+  dctx.strokeStyle=s.color; dctx.fillStyle=s.color;
+  dctx.beginPath();
+  if(s.pts.length===1){ dctx.arc(s.pts[0].x,s.pts[0].y,Math.max(0.5,s.size/2),0,Math.PI*2); dctx.fill(); }
+  else { dctx.moveTo(s.pts[0].x,s.pts[0].y); for(var i=1;i<s.pts.length;i++) dctx.lineTo(s.pts[i].x,s.pts[i].y); dctx.stroke(); }
+  dctx.globalCompositeOperation='source-over';
+}
+function redraw(){ dctx.clearRect(0,0,W,H); strokes.forEach(drawStroke); if(cur) drawStroke(cur); }
+function pos(e){ var r=drawCv.getBoundingClientRect(); return { x:(e.clientX-r.left)*(W/r.width), y:(e.clientY-r.top)*(H/r.height) }; }
+drawCv.addEventListener('pointerdown',function(e){ try{ drawCv.setPointerCapture(e.pointerId); }catch(err){} drawing=true; cur={color:color,size:size,erase:erasing,pts:[pos(e)]}; drawStroke(cur); e.preventDefault(); });
+drawCv.addEventListener('pointermove',function(e){ if(!drawing||!cur) return; cur.pts.push(pos(e)); drawStroke({color:cur.color,size:cur.size,erase:cur.erase,pts:cur.pts.slice(-2)}); });
+function endStroke(){ if(cur&&cur.pts.length){ strokes.push(cur); if(strokes.length>60) strokes.shift(); } cur=null; drawing=false; }
+drawCv.addEventListener('pointerup',endStroke);
+drawCv.addEventListener('pointercancel',endStroke);
+var sizeEl=el('jaz-size'), sizeV=el('jaz-size-v');
+sizeEl.addEventListener('input',function(){ size=parseInt(sizeEl.value,10)||6; sizeV.textContent=String(size); });
+var swatches=rootEl.querySelectorAll('[data-jaz-color]');
+function markSwatches(){ swatches.forEach(function(b){ var on=!erasing&&b.getAttribute('data-jaz-color')===color; b.style.boxShadow=on?'0 0 0 2px #ffffff,0 0 0 4px #0f172a':'none'; b.setAttribute('aria-pressed',on?'true':'false'); }); }
+swatches.forEach(function(b){ b.addEventListener('click',function(){ color=b.getAttribute('data-jaz-color'); erasing=false; el('jaz-eraser').textContent='Eraser'; el('jaz-eraser').setAttribute('aria-pressed','false'); markSwatches(); }); });
+el('jaz-eraser').addEventListener('click',function(){ erasing=!erasing; this.textContent=erasing?'Eraser on':'Eraser'; this.setAttribute('aria-pressed',erasing?'true':'false'); markSwatches(); });
+el('jaz-undo').addEventListener('click',function(){ strokes.pop(); redraw(); say('Undid the last stroke.'); });
+el('jaz-clear').addEventListener('click',function(){ strokes=[]; cur=null; drawing=false; redraw(); say('Sketch cleared. The reference layer underneath is kept.'); });
+function fit(img,canvas){
+  var target=canvas.getContext('2d');
+  var tw=canvas.width, th=canvas.height, iw=img.videoWidth||img.naturalWidth||img.width, ih=img.videoHeight||img.naturalHeight||img.height;
+  if(!iw||!ih) return;
+  var scale=Math.max(tw/iw,th/ih), dw=iw*scale, dh=ih*scale;
+  target.globalCompositeOperation='source-over'; target.globalAlpha=1;
+  target.drawImage(img,(tw-dw)/2,(th-dh)/2,dw,dh);
+}
+el('jaz-file').addEventListener('change',function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var url=URL.createObjectURL(f);
+  var img=new Image();
+  img.onload=function(){ try{ fit(img,refCv); say('Reference image placed under your sketch layer. Draw over it, or clear the sketch to see it alone.'); }finally{ URL.revokeObjectURL(url); } };
+  img.onerror=function(){ URL.revokeObjectURL(url); say('That image could not be opened. Try a PNG or JPEG file.'); };
+  img.src=url;
+});
+function stopCam(){ if(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} stream=null; } video.style.display='none'; el('jaz-capture').style.display='none'; var s=video.srcObject; if(s){ video.srcObject=null; } }
+el('jaz-camera').addEventListener('click',function(){
+  var friendly='Camera is not available here (permission may be denied, or this page was opened as a local file). Nothing was captured - upload a reference image instead; it uses the same layer.';
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext){ say(friendly); return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(st){
+      stream=st; video.srcObject=st; video.style.display='block'; el('jaz-capture').style.display='';
+      return video.play();
+    }).then(function(){ say('Camera live. Frame your subject, then press Capture photo to place it on the reference layer.'); })
+    .catch(function(){ stopCam(); say(friendly); });
+  }catch(e){ say(friendly); }
+});
+el('jaz-capture').addEventListener('click',function(){
+  try{
+    if(video.readyState<2){ say('Camera is not ready yet. Wait a moment, then capture again.'); return; }
+    fit(video,refCv); stopCam(); say('Camera photo placed on the reference layer. Draw over it, or clear the sketch to see it alone.');
+  }catch(e){ stopCam(); say('The camera photo could not be captured. Upload a reference image instead.'); }
+});
+el('jaz-download').addEventListener('click',function(){
+  try{
+    var out=document.createElement('canvas'); out.width=W; out.height=H;
+    var octx=out.getContext('2d'); octx.drawImage(refCv,0,0); octx.drawImage(drawCv,0,0);
+    function done(blob){
+      if(!blob){ say('Download failed in this browser. Try a current Chrome or Edge.'); return; }
+      var u=URL.createObjectURL(blob); var a=document.createElement('a');
+      a.href=u; a.download='art-studio-sketch.png'; document.body.appendChild(a); a.click();
+      setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); },400);
+      say('Sketch downloaded as art-studio-sketch.png.');
+    }
+    if(out.toBlob) out.toBlob(done,'image/png'); else done(null);
+  }catch(e){ say('Download failed in this browser. Try a current Chrome or Edge.'); }
+});
+paintBase(); markSwatches(); say('Sketch on the top layer. Upload or capture a reference to draw over it.');
+})();
+</script><section class="review-section" id="review"><div class="checks-title">Review questions</div><p class="review-lede">One per chapter. Answer from memory, then check.</p>
 <div class="check" data-check data-answer="[&quot;dominant seventh&quot;,&quot;dominant&quot;]"><div class="check-q"><span class="check-num">1</span><span>Chapter 1: E G# B D spells which seventh-chord quality on E?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 1"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 <div class="check" data-check data-answer="[&quot;D&quot;,&quot;Dm7&quot;]"><div class="check-q"><span class="check-num">2</span><span>Chapter 2: In C major, what is the root of the ii chord?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 2"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
 <div class="check" data-check data-answer="[&quot;mixolydian&quot;]"><div class="check-q"><span class="check-num">3</span><span>Chapter 3: Which mode fits the V7 chord in a major ii-V-I?</span></div><form class="check-form" autocomplete="off"><input class="check-input" type="text" placeholder="Enter a keyword" aria-label="Review question 3"><button class="check-btn" type="submit">Check</button><button class="check-reveal" type="button">Show answer</button></form><div class="check-feedback" role="status"></div></div>
