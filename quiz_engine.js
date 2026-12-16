@@ -38,10 +38,17 @@
     } catch (e) { /* ignore */ }
     return (location.pathname.split('/').pop() || 'lesson').replace(/\.html$/, '');
   }
+  var __qeTypesetChain = Promise.resolve();
   function typeset(root) {
-    try {
-      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise(root ? [root] : undefined);
-    } catch (e) { /* ignore */ }
+    __qeTypesetChain = __qeTypesetChain.then(function () {
+      try {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          return window.MathJax.typesetPromise(root ? [root] : undefined).catch(function () { /* MathJax race: queued re-typeset below covers it */ });
+        }
+      } catch (e) { /* ignore */ }
+      return null;
+    }).catch(function () { return null; });
+    return __qeTypesetChain;
   }
   /* Fallback grader (used only when the page has no inline checkAnswer). */
   function gradeAnswer(input, answer) {
