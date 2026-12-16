@@ -12,7 +12,7 @@ window.QUIZ_EXTRA.push(
 {"section":2,"d":2,"t":"mc","q":"Which amine is the strongest base in water?","o":["Aniline (pKaH 4.6)","Methylamine (pKaH 10.6)","Trifluoroethylamine (pKaH 5.7)","Acetamide (pKaH -0.5)"],"a":1},
 {"section":2,"d":2,"t":"sa","q":"Aniline (pKaH 4.6) vs methylamine (pKaH 10.6): how many pKa units apart are they?","a":6},
 {"section":2,"d":3,"t":"mc","q":"Why is aniline much less basic than cyclohexylamine?","o":["Steric hindrance","Sp2 nitrogen is larger","Hydrogen bonding to solvent","The lone pair delocalizes into the ring"],"a":3},
-{"section":2,"d":3,"t":"sa","q":"What is the aqueous basicity order trend called when 2° > 1° �?3° differs from the gas phase? (one word: which effect explains it?)","a":["solvation","solvent"]},
+{"section":2,"d":3,"t":"sa","q":"What is the aqueous basicity order trend called when 2° > 1° > 3° differs from the gas phase? (one word: which effect explains it?)","a":["solvation","solvent"]},
 {"section":2,"d":4,"t":"mc","q":"At pH = pKaH, what fraction of the amine is protonated?","o":["0%","25%","50%","100%"],"a":2},
 {"section":2,"d":4,"t":"sa","q":"For methylamine (pKaH 10.6) at pH 7.4, log([B]/[BH+]) equals what value?","a":-3.2},
 {"section":2,"d":5,"t":"mc","q":"p-Nitroaniline is less basic than aniline because the nitro group is:","o":["electron-donating by resonance","sterically small","electron-withdrawing","a hydrogen-bond donor"],"a":2},
