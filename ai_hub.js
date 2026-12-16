@@ -65,28 +65,83 @@
     } catch (e) { return fb; }
   }
 
-  /* ---- one-time import of the legacy single-key settings ---- */
-  function migrateLegacy() {
-    if (lsGet('anthocyan_ai_migrated', null)) return;
-    lsSet('anthocyan_ai_migrated', '1');
+  /* ---- legacy single-key sync (idempotent; runs on every load) ---- */
+  function emitKeysChanged() {
+    try { window.dispatchEvent(new CustomEvent('anthocyan-keys-changed')); } catch (e) { /* ignore */ }
+  }
+  function removeLegacyMirror() {
+    lsDel('omni_api_key');
+    lsDel('omni_api_provider');
+    lsDel('omni_api_model');
+    lsDel('omni_api_model_custom');
+    lsDel('omni_api_endpoint');
+  }
+  function addCloudKeyRecord(rec) {
+    const list = cloudKeys();
+    rec.id = 'key-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    rec.enabled = true;
+    if (!Array.isArray(rec.models) || !rec.models.length) {
+      rec.models = (rec.model || '').trim() ? [rec.model.trim()] : [];
+    }
+    rec.model = rec.models[0] || '';
+    list.push(rec);
+    saveCloudKeys(list);
+    emitKeysChanged();
+    return rec;
+  }
+  function removeRoutesForIds(ids) {
+    if (!ids || !ids.length) return;
+    const r = routes();
+    let changed = false;
+    Object.keys(r || {}).forEach(f => {
+      const v = r[f];
+      if (ids.some(id => v === id || (typeof v === 'string' && v.indexOf(id + '##') === 0))) {
+        delete r[f];
+        changed = true;
+      }
+    });
+    if (changed) saveRoutes(r);
+  }
+  function clearKeyByValue(keyValue) {
+    let removed = 0;
+    if (keyValue) {
+      const keys = cloudKeys();
+      const gone = keys.filter(k => k.key === keyValue);
+      removed = gone.length;
+      if (removed) {
+        saveCloudKeys(keys.filter(k => k.key !== keyValue));
+        removeRoutesForIds(gone.map(k => k.id));
+        if (lsGet('omni_api_key', '') === keyValue) removeLegacyMirror();
+      }
+    }
+    emitKeysChanged();
+    return removed;
+  }
+  function syncFromLegacy() {
     const key = lsGet('omni_api_key', '');
-    if (!key) return;
-    const keys = readJSON(KEYS_KEY, []);
-    if (keys.length) return;
-    var legacyModel = lsGet('omni_api_model_custom', '') || lsGet('omni_api_model', '');
-    keys.push({
-      id: 'key-' + Date.now().toString(36),
+    if (!key || !String(key).trim()) return false;
+    if (cloudKeys().some(k => k.key === key)) return false;
+    const legacyModel = lsGet('omni_api_model_custom', '') || lsGet('omni_api_model', '');
+    const rec = addCloudKeyRecord({
       provider: lsGet('omni_api_provider', 'gemini') || 'gemini',
       label: 'Primary key',
       key: key,
       model: legacyModel,
       models: legacyModel ? [legacyModel] : [],
-      endpoint: lsGet('omni_api_endpoint', ''),
-      enabled: true
+      endpoint: lsGet('omni_api_endpoint', '')
     });
-    lsSet(KEYS_KEY, JSON.stringify(keys));
+    // Default-route every feature that has no explicit route yet, so a key
+    // saved through the legacy Settings works in hub features immediately.
+    // Explicit user choices (including 'off') are never clobbered.
+    try {
+      const r = routes();
+      let changed = false;
+      FEATURES.forEach(function (f) { if (!(f.id in r)) { r[f.id] = rec.id; changed = true; } });
+      if (changed) saveRoutes(r);
+    } catch (e) { /* ignore */ }
+    return true;
   }
-  migrateLegacy();
+  syncFromLegacy();
 
   function cloudKeys() { return readJSON(KEYS_KEY, []); }
   function saveCloudKeys(list) { lsSet(KEYS_KEY, JSON.stringify(list)); emitRoutes(); }
@@ -291,8 +346,13 @@
   async function fetchRetry(url, options, tries) {
     let delay = 900, lastErr = null;
     for (let i = 0; i < (tries || 3); i++) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) { /* ignore */ } }, 30000) : null;
       try {
-        const res = await fetch(url, options);
+        const opts = Object.assign({}, options || {});
+        if (ctrl) opts.signal = ctrl.signal;
+        const res = await fetch(url, opts);
+        if (timer) clearTimeout(timer);
         if (res.ok) return await res.json();
         const txt = await res.text().catch(() => '');
         if (res.status >= 400 && res.status < 500 && res.status !== 429) {
@@ -300,8 +360,11 @@
         }
         lastErr = new Error('Server busy (' + res.status + '), retrying…');
       } catch (e) {
-        lastErr = e;
+        if (timer) clearTimeout(timer);
         if (e.message && e.message.indexOf('Request failed') === 0) throw e;
+        lastErr = (e && e.name === 'AbortError')
+          ? new Error('Request timed out after 30 seconds.')
+          : e;
       }
       await sleep(delay);
       delay *= 2;
@@ -364,7 +427,15 @@
       });
       payload = { model: model, messages: [{ role: 'system', content: system }, { role: 'user', content: userContent.length > 1 ? userContent : user }] };
       if (opts.maxTokens) payload.max_tokens = opts.maxTokens;
-      const data = await fetchRetry(url, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
+      let data;
+      try {
+        data = await fetchRetry(url, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
+      } catch (e) {
+        if (e instanceof TypeError || (e && e.name === 'TypeError')) {
+          throw new Error('Browser/CORS blocked — api.openai.com does not allow direct browser calls; use Gemini/Anthropic, a CORS-enabled endpoint, or a local model. (' + ((e && e.message) || e) + ')');
+        }
+        throw e;
+      }
       out = (((data.choices || [])[0] || {}).message || {}).content || '';
     }
     out = String(out || '').trim();
@@ -373,7 +444,7 @@
   }
   async function localComplete(cred, system, user, opts) {
     const mm = window.modelManager;
-    if (!mm || typeof mm.generateText !== 'function') throw new Error('Local engine is only available on the Workspace page (8.3.html).');
+    if (!mm || typeof mm.generateText !== 'function') throw new Error('Local engine is only available on the Workspace page.');
     let text = user;
     const atts = (opts.attachments || []).filter(a => a && (a.description || a.dataUrl));
     if (atts.length) {
@@ -440,19 +511,17 @@
     listCredentials: listCredentials, findCredential: findCredential,
     listEndpoints: listEndpoints, listModelsLive: listModelsLive,
     cloudKeys: cloudKeys, saveCloudKeys: saveCloudKeys,
-    addCloudKey: function (rec) {
-      const list = cloudKeys();
-      rec.id = 'key-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-      rec.enabled = true;
-      if (!Array.isArray(rec.models) || !rec.models.length) {
-        rec.models = (rec.model || '').trim() ? [rec.model.trim()] : [];
-      }
-      rec.model = rec.models[0] || '';
-      list.push(rec);
-      saveCloudKeys(list);
-      return rec;
+    addCloudKey: function (rec) { return addCloudKeyRecord(rec); },
+    removeCloudKey: function (id) {
+      const rec = cloudKeyById(id);
+      const val = rec ? rec.key : null;
+      saveCloudKeys(cloudKeys().filter(k => k.id !== id));
+      removeRoutesForIds([id]);
+      if (val && lsGet('omni_api_key', '') === val) removeLegacyMirror();
+      emitKeysChanged();
     },
-    removeCloudKey: function (id) { saveCloudKeys(cloudKeys().filter(k => k.id !== id)); },
+    syncFromLegacy: syncFromLegacy,
+    clearKeyByValue: clearKeyByValue,
     setCredentialEnabled: function (id, on) {
       if (String(id).indexOf('local:') === 0) {
         const tog = localToggles();

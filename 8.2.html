@@ -87,7 +87,8 @@ class ModelManager {
         this.state = this.loadState();
         this.activeEngines = {};
         this.progressCallbacks = {};
-        this.autoResumeDownloads();
+        for (const _mrKey in this.state) { if (this.state[_mrKey] && this.state[_mrKey].status === 'downloading') this.state[_mrKey].status = 'paused'; }
+        try { this.saveState(); } catch (e) {}
         this.syncToCookies();
         setTimeout(() => {
             window.dispatchEvent(new CustomEvent('modelManagerReady'));
@@ -2390,6 +2391,15 @@ window.webllm = webllm;
                 renderLocalModels();
                 window.addEventListener('modelManagerReady', renderLocalModels, { once: true });
             }
+            window.addEventListener('anthocyan-keys-changed',function(){
+                apiKey=localStorage.getItem('omni_api_key')||"";
+                apiProvider=localStorage.getItem('omni_api_provider')||"gemini";
+                apiModel=localStorage.getItem('omni_api_model')||"";
+                apiModelCustom=localStorage.getItem('omni_api_model_custom')||"";
+                apiEndpoint=localStorage.getItem('omni_api_endpoint')||"";
+                try{syncSettingsUI&&syncSettingsUI();}catch(e){}
+                try{checkAPIConnection&&checkAPIConnection();}catch(e){}
+            });
 
             function saveAPIKey() {
                 const inputKey = document.getElementById('api-key-input').value.trim();
@@ -2410,6 +2420,7 @@ window.webllm = webllm;
                 apiModel = inputModel;
                 apiModelCustom = inputCustom;
                 apiEndpoint = inputEp;
+                try{if(window.AIHub&&AIHub.syncFromLegacy)AIHub.syncFromLegacy();}catch(e){}
                 document.querySelector('#settings-modal > div').dataset.keySaved = 'true';
                 checkAPIConnection();
                 showToast("API Key Saved & Applied!");
@@ -2436,7 +2447,14 @@ window.webllm = webllm;
             }
 
             function clearAPIKey() {
+                var _oldKey = apiKey || localStorage.getItem('omni_api_key') || "";
                 localStorage.removeItem('omni_api_key');
+                localStorage.removeItem('omni_api_provider');
+                localStorage.removeItem('omni_api_model');
+                localStorage.removeItem('omni_api_model_custom');
+                localStorage.removeItem('omni_api_endpoint');
+                try{if(window.AIHub&&AIHub.clearKeyByValue&&_oldKey)AIHub.clearKeyByValue(_oldKey);}catch(e){}
+                apiProvider = "gemini"; apiModel = ""; apiModelCustom = ""; apiEndpoint = "";
                 document.getElementById('api-key-input').value = "";
                 apiKey = "";
                 document.querySelector('#settings-modal > div').dataset.keySaved = 'true';
@@ -2445,6 +2463,7 @@ window.webllm = webllm;
             }
 
             async function testAPIConnection() {
+                try{var _ki=document.getElementById('api-key-input');if(_ki&&_ki.value.trim()){apiKey=_ki.value.trim();var _kp=document.getElementById('api-provider');if(_kp)apiProvider=_kp.value;var _km=document.getElementById('api-model');if(_km)apiModel=_km.value;var _kc=document.getElementById('api-model-custom');if(_kc)apiModelCustom=_kc.value.trim();var _ke=document.getElementById('api-endpoint-input');if(_ke)apiEndpoint=_ke.value.trim();}}catch(e){}
                 showToast("Testing " + providerDef(apiProvider).label + " / " + (activeModel() || "?") + "...");
                 try {
                     const reply = await processQueryOnGemini("Reply with exactly: OK", "You are a connectivity probe. Reply with exactly: OK");
@@ -4676,12 +4695,25 @@ window.webllm = webllm;
             async function fetchWithRetry(url, options, maxRetries = 5) {
                 let delay = 1000;
                 for (let i = 0; i < maxRetries; i++) {
+                    const ac = new AbortController();
+                    const timer = setTimeout(function () { try { ac.abort(); } catch (e) {} }, 30000);
                     try {
-                        const response = await fetch(url, options);
+                        if (options && options.signal && options.signal !== ac.signal) {
+                            if (options.signal.aborted) ac.abort();
+                            else options.signal.addEventListener('abort', function () { try { ac.abort(); } catch (e) {} }, { once: true });
+                        }
+                        const reqOpts = Object.assign({}, options || {}, { signal: ac.signal });
+                        const response = await fetch(url, reqOpts);
                         if (response.ok) return await response.json();
-                        else if (response.status >= 400 && response.status < 500 && response.status !== 429) throw new Error(`Client Error: ${response.status}`);
+                        else if (response.status >= 400 && response.status < 500 && response.status !== 429) {
+                            let bodyText = "";
+                            try { bodyText = (await response.text()).slice(0, 200); } catch (e) {}
+                            throw new Error(`Client Error: ${response.status}` + (bodyText ? " - " + bodyText : ""));
+                        }
                     } catch (e) {
                         if (e.message && e.message.startsWith('Client Error')) throw e;
+                    } finally {
+                        clearTimeout(timer);
                     }
                     await new Promise(resolve => setTimeout(resolve, delay));
                     delay *= 2;

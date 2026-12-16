@@ -206,11 +206,23 @@
       b.addEventListener('click', () => {
         if (!confirm('Delete this key? Features using it will switch off.')) return;
         const id = b.getAttribute('data-ah-del');
+        const rec = H.cloudKeys().find(k => k.id === id);
+        const val = rec ? rec.key : null;
         H.FEATURES.forEach(f => {
           const r = H.getRoute(f.id);
           if (r === id || (r && r.indexOf(id + '##') === 0)) H.setRoute(f.id, 'off');
         });
         H.removeCloudKey(id);
+        try {
+          if (val && localStorage.getItem('omni_api_key') === val) {
+            localStorage.removeItem('omni_api_key');
+            localStorage.removeItem('omni_api_provider');
+            localStorage.removeItem('omni_api_model');
+            localStorage.removeItem('omni_api_model_custom');
+            localStorage.removeItem('omni_api_endpoint');
+          }
+        } catch (e) { /* ignore */ }
+        try { window.dispatchEvent(new CustomEvent('anthocyan-keys-changed')); } catch (e) { /* ignore */ }
         render();
       });
     });
@@ -319,8 +331,13 @@
         localStorage.setItem('omni_api_key', key);
         localStorage.setItem('omni_api_provider', provider);
         if (rec.models[0]) localStorage.setItem('omni_api_model_custom', rec.models[0]);
+        else localStorage.removeItem('omni_api_model_custom');
+        if (rec.models[0]) localStorage.setItem('omni_api_model', rec.models[0]);
+        else localStorage.removeItem('omni_api_model');
         if (endpoint) localStorage.setItem('omni_api_endpoint', endpoint);
+        else localStorage.removeItem('omni_api_endpoint');
       } catch (e) { /* ignore */ }
+      try { window.dispatchEvent(new CustomEvent('anthocyan-keys-changed')); } catch (e) { /* ignore */ }
       toast('Key added with ' + rec.models.length + ' model(s) — AI features are now available.');
       render();
     });
