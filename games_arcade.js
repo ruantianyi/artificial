@@ -101,7 +101,7 @@
     stopLoop();
     const arena = el('arcade-arena');
     if (arena) arena.innerHTML = '<p class="text-sm opacity-70">Pick a game above. Scores save per game in this browser. Keyboard and touch supported.</p>';
-    setHud('<p class="text-xs opacity-70">10 games · canvas arcade · progress autosaves</p>');
+    setHud('<p class="text-xs opacity-70">' + Object.keys(GAMES).length + ' games · canvas arcade · progress autosaves · keys 1-4 switch modes in many games</p>');
     renderPicker();
   }
   function renderPicker() {
