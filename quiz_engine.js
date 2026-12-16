@@ -79,6 +79,7 @@
       '.qe-btn:hover{filter:brightness(1.08)}',
       '.qe-btn.secondary{background:var(--surface-3);color:var(--ink);border:1px solid var(--line-2)}',
       '.qe-btn:disabled{opacity:.55;cursor:wait}',
+      'html[data-theme="dark"] .qe-btn:not(.secondary){color:#171321}',
       '.qe-meta{font-size:.82rem;color:var(--muted)}',
       '.qe-hidden{display:none!important}',
       '.qe-timer{font-family:var(--font-mono);font-weight:700;font-size:1rem;padding:6px 14px;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-2)}',
