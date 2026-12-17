@@ -144,7 +144,7 @@
     cvx.font = '12px Inter,sans-serif'; cvx.fillStyle = dk ? '#94a3b8' : '#64748b'; cvx.textAlign = 'left';
     cvx.fillText('index', gx - 52, gy + 14);
     cvx.fillText('1920', gx, gy + gh + 22);
-    cvx.fillText(yearLabel(yr), gx + (yr / YEARS) * gw - 16, gy + gh + 22);
+    if (yr < YEARS) cvx.fillText(yearLabel(yr), gx + (yr / YEARS) * gw - 16, gy + gh + 22);
     cvx.fillText('1947', gx + gw - 30, gy + gh + 22);
     function xy(y, v, max) { return [gx + (y / YEARS) * gw, gy + gh - Math.min(1, v / max) * gh]; }
     var marks = [[10, '1930 Salt'], [22, '1942 Quit India']];
@@ -152,14 +152,21 @@
       var mx = gx + (mk[0] / YEARS) * gw;
       cvx.strokeStyle = dk ? '#475569' : '#94a3b8'; cvx.lineWidth = 1; cvx.setLineDash([4, 4]);
       cvx.beginPath(); cvx.moveTo(mx, gy); cvx.lineTo(mx, gy + gh); cvx.stroke(); cvx.setLineDash([]);
-      cvx.fillStyle = dk ? '#94a3b8' : '#64748b';
-      cvx.fillText(mk[1], mx + 4, gy + 16);
     });
     var series = [[tr.M, 100, '#ea580c'], [tr.C, 60, '#16a34a']];
     series.forEach(function (s) {
       cvx.strokeStyle = s[2]; cvx.lineWidth = 3; cvx.beginPath();
       for (var y = 0; y <= YEARS; y++) { var p = xy(y, s[0][y], s[1]); if (y === 0) cvx.moveTo(p[0], p[1]); else cvx.lineTo(p[0], p[1]); }
       cvx.stroke();
+    });
+    marks.forEach(function (mk) {
+      var mx = gx + (mk[0] / YEARS) * gw;
+      cvx.font = '12px Inter,sans-serif';
+      var tw = cvx.measureText(mk[1]).width;
+      cvx.fillStyle = dk ? 'rgba(10,19,34,0.88)' : 'rgba(255,255,255,0.88)';
+      cvx.fillRect(mx + 2, gy + 3, tw + 6, 17);
+      cvx.fillStyle = dk ? '#cbd5e1' : '#475569';
+      cvx.fillText(mk[1], mx + 5, gy + 16);
     });
     var cx = gx + (yr / YEARS) * gw;
     cvx.strokeStyle = dk ? '#e2e8f0' : '#0f172a'; cvx.lineWidth = 1.5; cvx.setLineDash([5, 4]);

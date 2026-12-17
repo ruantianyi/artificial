@@ -674,7 +674,7 @@ strong { color: var(--ink); font-weight: 700; }
 .sim-stage-mini canvas { aspect-ratio: 16 / 8; }
 .sim-tag {
   position: absolute;
-  left: 12px;
+  right: 12px;
   top: 12px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -692,8 +692,7 @@ strong { color: var(--ink); font-weight: 700; }
   inset: 0;
   display: none;
   place-items: center;
-  background: color-mix(in srgb, var(--canvas-bg) 55%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas-bg) 38%, transparent);
   pointer-events: none;
 }
 .sim-stage.is-paused .sim-paused { display: grid; }
@@ -5383,13 +5382,21 @@ mjx-container.math-scroll {
         var ex = X(e2.y), ey = up ? midY - 58 : midY + 58;
         line(s, ex, midY, ex, ey, P.accent, 1.4);
         dot(s, ex, midY, d < half / 8 ? 6 : 4, d < half / 8 ? P.rose : P.accent, d < half / 8);
-        text(s, trimLabel(e2.label || ('' + Math.round(e2.y)), 26), clamp(ex, 70, w - 70), up ? ey - 12 : ey + 12, P.ink, 11, 'center', 700);
-        text(s, '' + Math.round(e2.y), clamp(ex, 70, w - 70), up ? ey + 3 : ey - 3, P.muted, 10, 'center');
+        var lab2 = e2.label || ('' + Math.round(e2.y));
+        var lx2 = clamp(ex, 86, w - 86), lns = null;
+        if (lab2.length > 26) { var mid2 = lab2.indexOf(' ', Math.floor(lab2.length / 2)); if (mid2 < 0) mid2 = lab2.indexOf(' '); if (mid2 > 0) lns = [lab2.slice(0, mid2), lab2.slice(mid2 + 1)]; }
+        if (lns) {
+          if (up) { text(s, lns[0], lx2, ey - 26, P.ink, 11, 'center', 700); text(s, lns[1], lx2, ey - 12, P.ink, 11, 'center', 700); }
+          else { text(s, lns[0], lx2, ey + 12, P.ink, 11, 'center', 700); text(s, lns[1], lx2, ey + 26, P.ink, 11, 'center', 700); }
+        } else {
+          text(s, lab2, lx2, up ? ey - 12 : ey + 12, P.ink, 11, 'center', 700);
+        }
+        text(s, '' + Math.round(e2.y), lx2, up ? ey + 3 : ey - 3, P.muted, 10, 'center');
       });
       line(s, X(cursor), 26, X(cursor), h - 26, P.rose, 1.6, [5, 4]);
       text(s, '◀ ' + Math.round(cursor) + ' ▶', clamp(X(cursor), 80, w - 80), 18, P.rose, 11, 'center', 700);
       if (nearest) {
-        text(s, 'nearest: ' + trimLabel(nearest.label || '', 34) + ' (' + Math.round(nearest.y) + ')',
+        text(s, 'nearest: ' + trimLabel(nearest.label || '', 60) + ' (' + Math.round(nearest.y) + ')',
           w / 2, h - 16, P.muted, 11, 'center');
       }
       s.state.shown = shown; s.state.nearest = nearest;

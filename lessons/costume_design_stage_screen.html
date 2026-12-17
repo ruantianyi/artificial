@@ -673,7 +673,7 @@ strong { color: var(--ink); font-weight: 700; }
 .sim-stage-mini canvas { aspect-ratio: 16 / 8; }
 .sim-tag {
   position: absolute;
-  left: 12px;
+  right: 12px;
   top: 12px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -691,8 +691,7 @@ strong { color: var(--ink); font-weight: 700; }
   inset: 0;
   display: none;
   place-items: center;
-  background: color-mix(in srgb, var(--canvas-bg) 55%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas-bg) 38%, transparent);
   pointer-events: none;
 }
 .sim-stage.is-paused .sim-paused { display: grid; }
@@ -1849,7 +1848,8 @@ paintBG();
     ctx.fillStyle = 'rgba(250, 204, 21, ' + washA.toFixed(3) + ')'; ctx.fill();
     var inset = 26 + ((s.dist - 2) / 28) * 150;
     ctx.save(); ctx.setLineDash([8, 6]); ctx.strokeStyle = P.accent; ctx.lineWidth = 2;
-    ctx.strokeRect(inset, inset * 0.55, W - inset * 2, Hh - inset * 1.15); ctx.restore();
+    var fTop = Math.max(inset * 0.55, 94);
+    ctx.strokeRect(inset, fTop, W - inset * 2, Hh - inset * 0.6 - fTop); ctx.restore();
     var walkPhase = now / 1000;
     var ax = 440 + Math.sin(phase * 1.9) * 210;
     var swing = Math.sin(walkPhase * 5.2) * 22;
@@ -1867,14 +1867,14 @@ paintBG();
     ctx.fillText('Scene ' + (idx + 1) + ': ' + sc.name, 92, 52);
     ctx.font = '15px "JetBrains Mono", monospace'; ctx.fillStyle = P.muted;
     ctx.fillText('distance ' + s.dist + ' m | wash ' + s.wash + '% | readability ' + readability(s.dist, s.wash) + '%', 92, 78);
-    var barW = 230, barX = W - 92 - barW, barY = 40;
+    var barW = 230, barX = W - 128 - barW, barY = 40;
     ctx.fillStyle = P.grid; ctx.fillRect(barX, barY, barW, 14);
     var frac = s.gap > 0 ? Math.min(1, sc.need / s.gap) : 1;
     var prog = Math.min(1, phase / 1.4);
     ctx.fillStyle = (sc.need <= s.gap) ? P.accent : P.rose;
     ctx.fillRect(barX, barY, barW * frac * prog, 14);
     ctx.fillStyle = P.ink; ctx.font = '700 13px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
-    ctx.fillText('change ' + sc.need + ' s / gap ' + s.gap + ' s', W - 92, barY + 34);
+    ctx.fillText('change ' + sc.need + ' s / gap ' + s.gap + ' s', W - 128, barY + 34);
     ctx.textAlign = 'center';
     for (var i = 0; i < SCENES.length; i++) {
       ctx.beginPath(); ctx.arc(150 + i * 86, Hh - 34, i === idx ? 11 : 7, 0, Math.PI * 2);

@@ -674,7 +674,7 @@ strong { color: var(--ink); font-weight: 700; }
 .sim-stage-mini canvas { aspect-ratio: 16 / 8; }
 .sim-tag {
   position: absolute;
-  left: 12px;
+  right: 12px;
   top: 12px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -692,8 +692,7 @@ strong { color: var(--ink); font-weight: 700; }
   inset: 0;
   display: none;
   place-items: center;
-  background: color-mix(in srgb, var(--canvas-bg) 55%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas-bg) 38%, transparent);
   pointer-events: none;
 }
 .sim-stage.is-paused .sim-paused { display: grid; }
@@ -4130,13 +4129,15 @@ mjx-container.math-scroll {
       var minE = -13.6, maxE = -0.3;
       var lx = 90, lw = w - 200;
       var mapY = function (E2) { return 50 + (1 - (E2 - minE) / (maxE - minE)) * (h - 130); };
-      for (var i3 = 0; i3 < 6; i3++) {
+      var prevLy = -100;
+      for (var i3 = 5; i3 >= 0; i3--) {
         var E3 = levels[i3];
         var yy3 = mapY(E3);
+        var ly3 = Math.max(yy3, prevLy + 16); prevLy = ly3;
         var active = (i3 + 1) === n2;
         line(s, lx, yy3, lx + lw, yy3, active ? P.accent : P.line, active ? 3 : 1.5);
-        text(s, 'n=' + (i3 + 1), lx - 12, yy3, active ? P.accent : P.muted, 10, 'right', active ? 800 : 600);
-        text(s, fmt(E3, 2) + ' eV', lx + lw + 10, yy3, active ? P.accent : P.muted, 9, 'left');
+        text(s, 'n=' + (i3 + 1), lx - 12, ly3, active ? P.accent : P.muted, 10, 'right', active ? 800 : 600);
+        text(s, fmt(E3, 2) + ' eV', lx + lw + 10, ly3, active ? P.accent : P.muted, 9, 'left');
       }
       // transition n -> 1
       var En2 = levels[n2 - 1];

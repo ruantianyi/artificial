@@ -673,7 +673,7 @@ strong { color: var(--ink); font-weight: 700; }
 .sim-stage-mini canvas { aspect-ratio: 16 / 8; }
 .sim-tag {
   position: absolute;
-  left: 12px;
+  right: 12px;
   top: 12px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -691,8 +691,7 @@ strong { color: var(--ink); font-weight: 700; }
   inset: 0;
   display: none;
   place-items: center;
-  background: color-mix(in srgb, var(--canvas-bg) 55%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas-bg) 38%, transparent);
   pointer-events: none;
 }
 .sim-stage.is-paused .sim-paused { display: grid; }
@@ -1641,6 +1640,7 @@ mjx-container.math-scroll {
 .art-ref{flex:1 1 200px;max-width:300px;min-width:0;border:1px dashed var(--line-2,#94a3b8);border-radius:12px;padding:10px;background:var(--surface-2,#f8fafc)}
 .art-ref p{margin:0;font-size:.82rem;color:var(--muted,#475569);line-height:1.5}
 .art-ref img,.art-ref video{display:block;width:100%;height:auto;max-width:100%;border-radius:8px;margin-top:8px}
+.art-ref img[hidden],.art-ref video[hidden]{display:none!important}
 .art-status{min-height:1.4em;margin:10px 0 0;font-size:.85rem;color:var(--muted,#475569);line-height:1.5}
 .art-notes{margin-top:14px}
 .art-notes label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink,#0f172a)}
@@ -1770,8 +1770,8 @@ if(downloadBtn){ downloadBtn.addEventListener('click', function(){ function fall
   var PLAZA = { x0: 260, y0: 138, x1: 620, y1: 358 };
   var CENTRE = { x: 440, y: 248 };
   var ENTRIES = [
-    { x: 84, y: 72 }, { x: 796, y: 72 },
-    { x: 84, y: 424 }, { x: 796, y: 424 }
+    { x: 296, y: 174 }, { x: 584, y: 174 },
+    { x: 296, y: 322 }, { x: 584, y: 322 }
   ];
 
   function mulberry(seed) {
@@ -1966,9 +1966,7 @@ if(downloadBtn){ downloadBtn.addEventListener('click', function(){ function fall
     ctx.strokeStyle = p.amber; ctx.lineWidth = 7; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(CENTRE.x - ledgePx / 2, PLAZA.y0 + 16); ctx.lineTo(CENTRE.x + ledgePx / 2, PLAZA.y0 + 16); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(CENTRE.x - ledgePx / 2, PLAZA.y1 - 16); ctx.lineTo(CENTRE.x + ledgePx / 2, PLAZA.y1 - 16); ctx.stroke();
-    ctx.fillStyle = p.amber; ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('sittable ledge', CENTRE.x, PLAZA.y0 + 36);
-    ctx.fillText('sittable ledge', CENTRE.x, PLAZA.y1 - 24);
+    ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'center';
 
     // Afternoon shade wash from the west, proportional to canopy slider.
     if (shadePct > 0) {
@@ -1987,6 +1985,15 @@ if(downloadBtn){ downloadBtn.addEventListener('click', function(){ function fall
       ctx.globalAlpha = 1;
     });
 
+    // Ledge labels drawn after canopy so trees cannot cover them.
+    ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.strokeStyle = p.bg; ctx.lineWidth = 4;
+    ctx.strokeText('sittable ledge', CENTRE.x, PLAZA.y0 + 36);
+    ctx.strokeText('sittable ledge', CENTRE.x, PLAZA.y1 - 24);
+    ctx.fillStyle = p.amber;
+    ctx.fillText('sittable ledge', CENTRE.x, PLAZA.y0 + 36);
+    ctx.fillText('sittable ledge', CENTRE.x, PLAZA.y1 - 24);
+
     // Fountain with a gentle ripple.
     var ripple = 21 + Math.sin(tSec * 1.4) * 2.5;
     ctx.fillStyle = p.sky; ctx.globalAlpha = 0.85;
@@ -2000,6 +2007,8 @@ if(downloadBtn){ downloadBtn.addEventListener('click', function(){ function fall
     // Walkers.
     agents.forEach(function (a) {
       var pos = agentPosAt(a, tSec);
+      pos.x = clamp(pos.x, PLAZA.x0 + 8, PLAZA.x1 - 8);
+      pos.y = clamp(pos.y, PLAZA.y0 + 8, PLAZA.y1 - 8);
       ctx.beginPath(); ctx.arc(pos.x, pos.y, pos.seated ? 7 : 6, 0, Math.PI * 2);
       ctx.fillStyle = pos.seated ? p.amber : p.rose;
       ctx.fill();

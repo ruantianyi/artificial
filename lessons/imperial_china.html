@@ -33,7 +33,7 @@
 <div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
 <div class="sim-controls">
 <label>Year cursor <input type="range" id="sim-a" min="-221" max="1912" value="700" step="1"><b id="sim-a-v">700</b></label>
-<label>Dynasty selector <input type="range" id="sim-b" min="0" max="7" value="4" step="1"><b id="sim-b-v">Tang</b></label>
+<label>Dynasty selector <input type="range" id="sim-b" min="0" max="7" value="3" step="1"><b id="sim-b-v">Sui–Tang</b></label>
 </div>
 <div class="sim-metrics"><span>Ruling dynasty <b id="sim-m1">–</b></span><span>Years remaining <b id="sim-m2">–</b></span></div>
 <div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
@@ -160,9 +160,15 @@
     c.fillStyle = dark ? '#0a1322' : '#ffffff';
     c.fillRect(0, 0, W, H);
     var yBar = 150, hBar = 70;
+    var cur0 = null;
+    DYN.concat(EXTRA).forEach(function (d) { if (a >= d.s && a < d.e) cur0 = d; });
+    if (!cur0 && a >= 1912) cur0 = DYN[DYN.length - 1];
+    var selEff = cur0 ? cur0 : sel;
+    var selIdx = DYN.indexOf(selEff);
+    if (selIdx >= 0) document.getElementById('sim-b').value = selIdx;
     DYN.concat(EXTRA).forEach(function (d) {
       var x0 = xPos(d.s, W), x1 = xPos(d.e, W);
-      c.globalAlpha = (d.n === sel.n) ? 1 : 0.55;
+      c.globalAlpha = (d.n === selEff.n) ? 1 : 0.55;
       c.fillStyle = d.c;
       c.fillRect(x0, yBar, Math.max(2, x1 - x0), hBar);
       c.globalAlpha = 1;
@@ -172,6 +178,8 @@
     c.font = 'bold 12px sans-serif'; c.textAlign = 'center';
     DYN.forEach(function (d) {
       var xm = (xPos(d.s, W) + xPos(d.e, W)) / 2;
+      var tw = c.measureText(d.n).width;
+      xm = Math.max(60 + tw / 2 + 2, Math.min(W - 60 - tw / 2 - 2, xm));
       c.fillStyle = '#ffffff';
       c.save();
       c.fillText(d.n, xm, yBar + hBar / 2 + 4);
@@ -198,7 +206,7 @@
       document.getElementById('sim-m2').textContent = '–';
     }
     c.fillStyle = dark ? '#f2f6fc' : '#0a1220'; c.font = 'bold 15px sans-serif';
-    c.fillText('Selected: ' + sel.n + ' — ' + sel.fact, W / 2, H - 48);
+    c.fillText('Selected: ' + selEff.n + ' — ' + selEff.fact, W / 2, H - 48);
     c.fillStyle = dark ? '#a3b2c7' : '#566579'; c.font = '13px sans-serif';
     c.fillText('Span 221 BCE – 1912 CE · ' + (MAX - MIN) + ' years of empire', W / 2, H - 24);
   }
@@ -207,10 +215,15 @@
     running = !running;
     e.target.textContent = running ? 'Pause' : 'Resume';
   });
+  document.getElementById('sim-b').addEventListener('input', function () {
+    var d = DYN[Math.max(0, Math.min(DYN.length - 1, Number(document.getElementById('sim-b').value) || 0))];
+    document.getElementById('sim-a').value = Math.round((d.s + d.e) / 2);
+    draw();
+  });
   document.getElementById('sim-reset').addEventListener('click', function () {
     t = 0;
     document.getElementById('sim-a').value = 700;
-    document.getElementById('sim-b').value = 4;
+    document.getElementById('sim-b').value = 3;
     draw();
   });
   draw();

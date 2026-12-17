@@ -673,7 +673,7 @@ strong { color: var(--ink); font-weight: 700; }
 .sim-stage-mini canvas { aspect-ratio: 16 / 8; }
 .sim-tag {
   position: absolute;
-  left: 12px;
+  right: 12px;
   top: 12px;
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -691,8 +691,7 @@ strong { color: var(--ink); font-weight: 700; }
   inset: 0;
   display: none;
   place-items: center;
-  background: color-mix(in srgb, var(--canvas-bg) 55%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--canvas-bg) 38%, transparent);
   pointer-events: none;
 }
 .sim-stage.is-paused .sim-paused { display: grid; }
@@ -1935,7 +1934,7 @@ function draw(){
   ctx.textAlign='left';
   ctx.fillStyle=ink;ctx.font='bold 12px sans-serif';
   ctx.fillText('POLEWARD (NORTH)',px+12,py+20);
-  ctx.fillText('EQUATORWARD (SOUTH)',px+12,pb-10);
+  ctx.fillText('EQUATORWARD (SOUTH)',px+12,pb-48);
   ctx.strokeStyle=muted;ctx.lineWidth=2;ctx.setLineDash([8,6]);
   ctx.beginPath();ctx.moveTo(px,cy);ctx.lineTo(px+pw,cy);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle=muted;ctx.font='11px sans-serif';
@@ -1966,12 +1965,12 @@ function draw(){
   ctx.beginPath();ctx.moveTo(b0,by);ctx.lineTo(b1,by);ctx.moveTo(b0,by-6);ctx.lineTo(b0,by+6);ctx.moveTo(b1,by-6);ctx.lineTo(b1,by+6);ctx.stroke();
   ctx.fillStyle=dark?'#fbbf24':'#92400e';ctx.font='bold 12px sans-serif';ctx.textAlign='center';
   ctx.fillText('one wavelength L = '+Math.round(a.L6/1000)+' km (60 degrees of longitude)',(b0+b1)/2,by+20);ctx.textAlign='left';
-  var ay=py+34,arrLen=Math.max(14,Math.min(150,Math.abs(a.c)*7));
+  var ay=py+14,arrLen=Math.max(14,Math.min(150,Math.abs(a.c)*7));
   ctx.strokeStyle=warn;ctx.lineWidth=3;
   if(a.c<-0.5){ctx.beginPath();ctx.moveTo(px+pw-24,ay);ctx.lineTo(px+pw-24-arrLen,ay);ctx.stroke();ctx.beginPath();ctx.moveTo(px+pw-24-arrLen,ay);ctx.lineTo(px+pw-24-arrLen+12,ay-6);ctx.lineTo(px+pw-24-arrLen+12,ay+6);ctx.closePath();ctx.fillStyle=warn;ctx.fill();}
   else if(a.c>0.5){ctx.beginPath();ctx.moveTo(px+pw-24-arrLen,ay);ctx.lineTo(px+pw-24,ay);ctx.stroke();ctx.beginPath();ctx.moveTo(px+pw-24,ay);ctx.lineTo(px+pw-24-12,ay-6);ctx.lineTo(px+pw-24-12,ay+6);ctx.closePath();ctx.fillStyle=warn;ctx.fill();}
   ctx.fillStyle=dark?'#fda4af':'#be123c';ctx.font='bold 12px sans-serif';ctx.textAlign='right';
-  ctx.fillText('pattern c = '+a.c.toFixed(1)+' m/s'+dirOf(a.c),px+pw-24,ay-12);ctx.textAlign='left';
+  ctx.fillText('pattern c = '+a.c.toFixed(1)+' m/s'+dirOf(a.c),px+pw-24-(Math.abs(a.c)>0.5?arrLen+10:0),ay+4);ctx.textAlign='left';
   ctx.fillStyle=muted;ctx.font='12.5px sans-serif';ctx.textAlign='center';
   ctx.fillText('Regime: '+regimeOf(a.c)+' - long stationary wave near '+Math.round(a.Ls/1000)+' km (n about '+(a.Ls>0?(a.circ/a.Ls).toFixed(1):'-')+').',440,462);
   ctx.fillText('Short waves race east with U; long waves stall or retrograde when beta/k2 beats U.',440,482);

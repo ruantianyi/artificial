@@ -152,20 +152,22 @@
       if (first) { c.moveTo(px, py); first = false; } else c.lineTo(px, py);
     }
     c.stroke();
-    c.fillStyle = '#92400e'; c.textAlign = 'left'; c.font = 'bold 12px Inter,sans-serif';
-    c.fillText('aridity line P = 20(T+7)', X(8), Y(20 * 15) - 10);
+    c.fillStyle = dk ? '#fcd34d' : '#92400e'; c.textAlign = 'left'; c.font = 'bold 12px Inter,sans-serif';
+    c.fillText('aridity line P = 20(T+7)', X(1), Y(20 * 11) - 26);
     var cities = [['Cairo 22/25', 22, 25], ['London 11/600', 11, 600], ['Singapore 27/2300', 27, 2300], ['Moscow 6/700', 6, 700], ['Vostok −55/50', -8, 50]];
     c.font = '11px Inter,sans-serif';
     cities.forEach(function (ct) {
       c.fillStyle = dk ? '#7dd3fc' : '#0369a1';
       c.beginPath(); c.arc(X(ct[1]), Y(ct[2]), 4, 0, Math.PI * 2); c.fill();
-      c.fillText(ct[0], X(ct[1]) + 7, Y(ct[2]) - 7);
+      var cxp = X(ct[1]), cyp = Y(ct[2]);
+      if (cxp > W - 175) { c.textAlign = 'right'; c.fillText(ct[0], cxp - 7, cyp - 7); c.textAlign = 'left'; }
+      else c.fillText(ct[0], cxp + 7, cyp - 7);
     });
     var pulse = running ? 1 + 0.12 * Math.sin(t * 4) : 1;
     c.fillStyle = '#e11d48';
     c.beginPath(); c.arc(X(T), Y(P), 9 * pulse, 0, Math.PI * 2); c.fill();
     c.fillStyle = dk ? '#fecaca' : '#b91c1c'; c.font = 'bold 14px Inter,sans-serif';
-    c.fillText('YOU: ' + r.g, Math.min(X(T) + 14, x1 - 190), Math.max(Y(P) - 12, yT + 14));
+    c.fillText('YOU: ' + r.g, Math.min(X(T) + 14, x1 - 190), Math.max(Y(P) - 30, yT + 14));
   }
   function loop() { if (running) { t += 0.016; draw(); } requestAnimationFrame(loop); }
   el('sim-pause').addEventListener('click', function (ev) { running = !running; ev.target.textContent = running ? 'Pause' : 'Resume'; draw(); });
