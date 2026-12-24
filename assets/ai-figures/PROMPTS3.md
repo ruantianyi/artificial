@@ -35,7 +35,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Anatomy of a royal cartouche with phonetic signs, determinative, and reading direction marked.".
 Meaning: Anatomy of a royal cartouche with phonetic signs, determinative, and reading direction mar
-Must show (exact spelling, values, and units): "Anatomy of a Royal Cartouche"; "reading direction"; "p"; "t"; "o (reed)"; "l (lion)"; "m (owl)"; "y (reeds)"; "phonograms: each sign spells a sound"; "final signs fix the name"; "cartouche ring = this is a royal name (here: Ptolemy)"; "hieroglyphs mix logograms, phonograms, and determinatives".
+Must show (exact spelling, values, and units): "Anatomy of a Royal Cartouche"; "reading direction"; "p"; "t"; "i (reed)"; "l (lion)"; "m (owl)"; "y (reeds)"; "phonograms: each sign spells a sound"; "final signs fix the name"; "cartouche ring = this is a royal name (here: Ptolemy)"; "hieroglyphs mix logograms, phonograms, and determinatives".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### ancient_egypt-fig4 → `ancient_egypt-fig4.png`
@@ -49,7 +49,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Map of the New Kingdom empire at its height, from Nubia to the Levant, with Megiddo and Qadesh marked.".
 Meaning: Map of the New Kingdom empire at its height, from Nubia to the Levant, with Megiddo and Qa
-Must show (exact spelling, values, and units): "The New Kingdom Empire, c. 1450 BCE"; "Mediterranean Sea"; "Nile"; "Thebes"; "Megiddo 1457"; "Qadesh 1274"; "Nubia (gold)"; "Libyan Desert"; "Hittite lands"; "dashed boundary = maximum extent; arrows of tribute ran south and north to Thebe".
+Must show (exact spelling, values, and units): "The New Kingdom Empire, c. 1450 BCE"; "Mediterranean Sea"; "Nile"; "Thebes"; "Megiddo 1457"; "Qadesh 1274"; "Nubia (gold)"; "Libyan Desert"; "Hittite lands"; "dashed boundary = maximum extent; arrows of tribute ran south and north to Thebes".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### ancient_egypt-fig6 → `ancient_egypt-fig6.png`
