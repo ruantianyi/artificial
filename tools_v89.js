@@ -32,7 +32,7 @@
       if (!doc || !doc.documentElement || typeof doc.documentElement.getAttribute !== 'function') return true;
       var v = doc.documentElement.getAttribute('data-app-version');
       if (v === null || v === undefined) return true;
-      return String(v) === '8.9';
+      return String(v) === '8.9' || parseFloat(v) >= 9;
     } catch (e) { return true; }
   }
   if (!gateOpen()) {

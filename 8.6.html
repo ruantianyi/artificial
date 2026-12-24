@@ -6,10 +6,10 @@
         /* Apply the saved theme before first paint to avoid a flash. */
         (function () {
             var theme = null;
-            try { theme = localStorage.getItem('anthocyan_theme'); } catch (e) {}
+            try { theme = localStorage.getItem('anthocyan_theme_8.6'); } catch (e) {}
             if (theme !== 'light' && theme !== 'dark') {
-                /* Light is the default theme on 8.x; the toggle in the header/Settings opts into dark. */
-                theme = 'light';
+                /* Dark is the default theme. A saved choice for this version wins. */
+                theme = 'dark';
             }
             document.documentElement.classList.toggle('dark', theme === 'dark');
             document.documentElement.setAttribute('data-theme', theme);
@@ -782,7 +782,8 @@ window.webllm = webllm;
                 overflow-y: auto !important;
             }
         </style>
-    </head>
+    <style>/*v91-settings*/#settings-modal{padding:0!important}#settings-modal>div{position:absolute!important;inset:0!important;margin:0!important;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important}</style>
+</head>
     <body class="text-slate-800 dark:text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-200">
         
         <!-- Settings Modal (Polished & Accessible) -->
@@ -1032,44 +1033,7 @@ window.webllm = webllm;
                         class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-md shadow-indigo-600/20 shrink-0">
                         <i class="fa-solid fa-plus"></i> New chat
                     </button>
-                    <details id="side-tools" class="side-details group" open>
-                        <summary
-                            class="flex items-center gap-2 px-2 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 cursor-pointer select-none rounded-lg hover:bg-slate-100/60 dark:hover:bg-slate-800/60">
-                            <i class="fa-solid fa-layer-group text-indigo-500"></i> Tools
-                            <i class="fa-solid fa-chevron-right text-[10px] ml-auto chev opacity-60"></i>
-                        </summary>
-                        <div class="mt-1 space-y-1">
-                            <a href="lessons.html" data-side-tab="lessons"
-                                class="side-tool side-lessons-special flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/40 text-emerald-800 dark:text-emerald-200 hover:from-emerald-500/30 hover:to-teal-500/30 transition">
-                                <i class="fa-solid fa-book text-emerald-600 dark:text-emerald-300"></i> Lessons
-                                <i class="fa-solid fa-star text-[9px] ml-auto text-emerald-500"></i>
-                            </a>
-                            <button onclick="switchTab('chat')" data-side-tab="chat"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-regular fa-comment text-indigo-500 w-4 text-center"></i> Chat
-                            </button>
-                            <button onclick="switchTab('essay')" data-side-tab="essay"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-pen-nib text-violet-500 w-4 text-center"></i> Compose
-                            </button>
-                            <button onclick="switchTab('humanizer')" data-side-tab="humanizer"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-wand-magic-sparkles text-pink-500 w-4 text-center"></i> Rephrase
-                            </button>
-                            <button onclick="switchTab('solver')" data-side-tab="solver"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-calculator text-teal-500 w-4 text-center"></i> Math
-                            </button>
-                            <button onclick="switchTab('sandbox')" data-side-tab="sandbox"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-laptop-code text-emerald-500 w-4 text-center"></i> Sandbox
-                            </button>
-                            <button onclick="switchTab('game')" data-side-tab="game"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-gamepad text-amber-500 w-4 text-center"></i> Game
-                            </button>
-                        </div>
-                    </details>
+                    
                     <details id="side-docs" class="side-details group">
                         <summary
                             class="flex items-center gap-2 px-2 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 cursor-pointer select-none rounded-lg hover:bg-slate-100/60 dark:hover:bg-slate-800/60">
@@ -2368,7 +2332,7 @@ window.webllm = webllm;
                 }
                 if (headerIcon) headerIcon.className = dark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
                 if (persist) {
-                    try { localStorage.setItem('anthocyan_theme', theme); } catch (e) {}
+                    try { localStorage.setItem('anthocyan_theme_8.6', theme); } catch (e) {}
                     try { localStorage.setItem('omni_light_mode', dark ? 'false' : 'true'); } catch (e) {}
                 }
             }
@@ -6934,7 +6898,9 @@ window.webllm = webllm;
                 });
             }
         </script>
-        </body>
+        <script src="./hf_models.js"></script>
+<script src="./playground_v91.js"></script>
+</body>
     </html>
 
 

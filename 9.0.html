@@ -6,10 +6,10 @@
         /* Apply the saved theme before first paint to avoid a flash. */
         (function () {
             var theme = null;
-            try { theme = localStorage.getItem('anthocyan_theme'); } catch (e) {}
+            try { theme = localStorage.getItem('anthocyan_theme_9.0'); } catch (e) {}
             if (theme !== 'light' && theme !== 'dark') {
-                /* Light is the default theme on 8.x; the toggle in the header/Settings opts into dark. */
-                theme = 'light';
+                /* Dark is the default theme. A saved choice for this version wins. */
+                theme = 'dark';
             }
             document.documentElement.classList.toggle('dark', theme === 'dark');
             document.documentElement.setAttribute('data-theme', theme);
@@ -846,7 +846,8 @@ window.webllm = webllm;
                 overflow-y: auto !important;
             }
         </style>
-    <style>/*ui-fix-90*/#tab-chat{height:calc(100dvh - 5.25rem)!important}body.topbar-collapsed #tab-chat{height:calc(100dvh - 1.5rem)!important}#tab-chat>div{height:100%!important;min-height:0!important;overflow:hidden!important}#chat-form{position:absolute;left:0;right:0;bottom:0;z-index:30;box-shadow:0 -14px 36px -14px rgba(2,6,23,.45)}#chat-messages{padding-bottom:210px!important}#chat-form.composer-hidden{transform:translateY(calc(100% - 36px))}#composer-handle{touch-action:none;cursor:ns-resize;user-select:none}#settings-modal>div{max-height:none!important;height:100%!important}</style></head>
+    <style>/*ui-fix-90*/#tab-chat{height:calc(100dvh - 5.25rem)!important}body.topbar-collapsed #tab-chat{height:calc(100dvh - 1.5rem)!important}#tab-chat>div{height:100%!important;min-height:0!important;overflow:hidden!important}#chat-form{position:absolute;left:0;right:0;bottom:0;z-index:30;box-shadow:0 -14px 36px -14px rgba(2,6,23,.45)}#chat-messages{padding-bottom:210px!important}#chat-form.composer-hidden{transform:translateY(calc(100% - 36px))}#composer-handle{touch-action:none;cursor:ns-resize;user-select:none}#settings-modal>div{max-height:none!important;height:100%!important}</style><style>/*v91-settings*/#settings-modal{padding:0!important}#settings-modal>div{position:absolute!important;inset:0!important;margin:0!important;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important}</style>
+</head>
     <body class="text-slate-800 dark:text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-200">
         
         <!-- Settings Modal (Polished & Accessible) -->
@@ -1103,40 +1104,7 @@ window.webllm = webllm;
                         class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-md shadow-indigo-600/20 shrink-0">
                         <i class="fa-solid fa-plus"></i> New chat
                     </button>
-                    <details id="side-tools" class="side-details group" open>
-                        <summary
-                            class="flex items-center gap-2 px-2 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 cursor-pointer select-none rounded-lg hover:bg-slate-100/60 dark:hover:bg-slate-800/60">
-                            <i class="fa-solid fa-layer-group text-indigo-500"></i> Tools
-                            <i class="fa-solid fa-chevron-right text-[10px] ml-auto chev opacity-60"></i>
-                        </summary>
-                        <div class="mt-1 space-y-1">
-                            <a href="lessons.html" data-side-tab="lessons"
-                                class="side-tool side-lessons-special flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/40 text-emerald-800 dark:text-emerald-200 hover:from-emerald-500/30 hover:to-teal-500/30 transition">
-                                <i class="fa-solid fa-book text-emerald-600 dark:text-emerald-300"></i> Lessons
-                                <i class="fa-solid fa-star text-[9px] ml-auto text-emerald-500"></i>
-                            </a>
-                            <button onclick="switchTab('chat')" data-side-tab="chat"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-regular fa-comment text-indigo-500 w-4 text-center"></i> Chat
-                            </button>
-                            <button onclick="switchTab('essay')" data-side-tab="essay"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-pen-nib text-violet-500 w-4 text-center"></i> Compose
-                            </button>
-                            <button onclick="switchTab('solver')" data-side-tab="solver"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-calculator text-teal-500 w-4 text-center"></i> Math
-                            </button>
-                            <button onclick="switchTab('sandbox')" data-side-tab="sandbox"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-laptop-code text-emerald-500 w-4 text-center"></i> Sandbox
-                            </button>
-                            <button onclick="switchTab('game')" data-side-tab="game"
-                                class="side-tool w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
-                                <i class="fa-solid fa-gamepad text-amber-500 w-4 text-center"></i> Game
-                            </button>
-                        </div>
-                    </details>
+                    
                     <details id="side-docs" class="side-details group">
                         <summary
                             class="flex items-center gap-2 px-2 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 cursor-pointer select-none rounded-lg hover:bg-slate-100/60 dark:hover:bg-slate-800/60">
@@ -1266,7 +1234,7 @@ window.webllm = webllm;
                             </div>
                             <div
                                 class="bg-slate-50/60 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 p-3.5 rounded-2xl rounded-bl-none text-sm leading-relaxed border border-slate-200/40 dark:border-slate-800/40 shadow-inner">
-                                Welcome to <strong class="text-indigo-600 dark:text-indigo-300">Anthocyan AI 8.8
+                                Welcome to <strong class="text-indigo-600 dark:text-indigo-300">Anthocyan AI 9.0
                                     Nexus</strong> — a fast, honest study workspace. 🚀<br><br>Powered by an
                                 expanded knowledge graph, a procedural creative fiction engine, and real Math.js
                                 calculus. Add an API key, download a local model, or just ask — 65 offline tools work with no setup.
@@ -1311,7 +1279,7 @@ window.webllm = webllm;
                         <summary class="flex flex-wrap items-center gap-2 cursor-pointer list-none select-none">
                             <span class="text-xs font-bold text-slate-800 dark:text-slate-100"><i
                                     class="fa-solid fa-screwdriver-wrench text-indigo-600 dark:text-indigo-400"></i>
-                                Agent tools <span class="font-normal text-slate-500 dark:text-slate-400">(v8.8 · 10 tools)</span></span>
+                                Agent tools <span class="font-normal text-slate-500 dark:text-slate-400">(v9.0 · 10 tools)</span></span>
                             <span id="omnitools-status"
                                 class="ml-auto text-[10px] text-slate-600 dark:text-slate-300">Direct mode — open to pick a tool</span>
                             <i class="fa-solid fa-chevron-right text-[10px] chev opacity-60"></i>
@@ -2494,7 +2462,7 @@ window.webllm = webllm;
                 }
                 if (headerIcon) headerIcon.className = dark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
                 if (persist) {
-                    try { localStorage.setItem('anthocyan_theme', theme); } catch (e) {}
+                    try { localStorage.setItem('anthocyan_theme_9.0', theme); } catch (e) {}
                     try { localStorage.setItem('omni_light_mode', dark ? 'false' : 'true'); } catch (e) {}
                 }
             }
@@ -4875,7 +4843,7 @@ window.webllm = webllm;
 
                 if (intent === "GREETING") {
                     setCognitiveMode('CONVERSATIONAL');
-                    return humanizeHTMLSafe("Hello! I am Anthocyan AI 8.8. I can solve advanced math using Math.js, generate complex academic essays from a global database, or chat about specific concepts. How can I help you today?");
+                    return humanizeHTMLSafe("Hello! I am Anthocyan AI 9.0. I can solve advanced math using Math.js, generate complex academic essays from a global database, or chat about specific concepts. How can I help you today?");
                 }
 
                 // Removed the old CHITCHAT fallback rejection. 
@@ -6569,7 +6537,7 @@ window.webllm = webllm;
                 URL.revokeObjectURL(url);
             }
 
-            // --- Anthocyan AI 8.8 History Features Controller ---
+            // --- Anthocyan AI 9.0 History Features Controller ---
             window.currentChatId = null;
 
             function generateUUID() {
@@ -7121,6 +7089,7 @@ window.webllm = webllm;
         <script src="./lessons_engine_data.js"></script>
         <script src="./humanizer_pro.js"></script>
         <script src="./games/games_library.js"></script>
+        <script src="./games_physics_xl.js"></script>
                 <script>
 /* ================= v8.8 agent tools =================
  * Ten deterministic local tools for the workspace chat.
@@ -8249,7 +8218,9 @@ window.webllm = webllm;
         <script src="./sandbox_v89.js"></script>
         <script src="./humanize_toggle_v89.js"></script>
         <script src="./feature_chooser_v90.js"></script>
-        <script>/*composer-ui*/(function(){var f=document.getElementById("chat-form");if(!f||document.getElementById("composer-handle"))return;var pane=f.parentElement;var msgs=document.getElementById("chat-messages");var handle=document.createElement("div");handle.id="composer-handle";handle.className="flex items-center justify-between px-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300";handle.innerHTML="<span><i class=\"fa-solid fa-grip-lines\" aria-hidden=\"true\"></i> Drag to resize input</span><button type=\"button\" id=\"composer-hide\" class=\"px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/70 hover:bg-slate-300 dark:hover:bg-slate-600\">Hide input</button>";f.insertBefore(handle,f.firstChild);function sync(){if(msgs)msgs.style.paddingBottom=(f.classList.contains("composer-hidden")?44:f.offsetHeight+14)+"px";}new ResizeObserver(sync).observe(f);sync();handle.addEventListener("click",function(e){if(e.target.id==="composer-hide"){f.classList.toggle("composer-hidden");var b=document.getElementById("composer-hide");if(b)b.textContent=f.classList.contains("composer-hidden")?"Show input":"Hide input";sync();}});var drag=null;handle.addEventListener("pointerdown",function(e){if(e.target.id==="composer-hide")return;drag={y:e.clientY,h:f.offsetHeight};handle.setPointerCapture(e.pointerId);});handle.addEventListener("pointermove",function(e){if(!drag)return;var maxH=Math.max(160,pane.clientHeight*0.6);var nh=Math.min(maxH,Math.max(110,drag.h+(drag.y-e.clientY)));f.style.height=nh+"px";var inp=document.getElementById("chat-input");if(inp)inp.style.maxHeight=Math.max(70,nh-120)+"px";sync();});handle.addEventListener("pointerup",function(){drag=null;});})();</script></body>
+        <script>/*composer-ui*/(function(){var f=document.getElementById("chat-form");if(!f||document.getElementById("composer-handle"))return;var pane=f.parentElement;var msgs=document.getElementById("chat-messages");var handle=document.createElement("div");handle.id="composer-handle";handle.className="flex items-center justify-between px-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300";handle.innerHTML="<span><i class=\"fa-solid fa-grip-lines\" aria-hidden=\"true\"></i> Drag to resize input</span><button type=\"button\" id=\"composer-hide\" class=\"px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/70 hover:bg-slate-300 dark:hover:bg-slate-600\">Hide input</button>";f.insertBefore(handle,f.firstChild);function sync(){if(msgs)msgs.style.paddingBottom=(f.classList.contains("composer-hidden")?44:f.offsetHeight+14)+"px";}new ResizeObserver(sync).observe(f);sync();handle.addEventListener("click",function(e){if(e.target.id==="composer-hide"){f.classList.toggle("composer-hidden");var b=document.getElementById("composer-hide");if(b)b.textContent=f.classList.contains("composer-hidden")?"Show input":"Hide input";sync();}});var drag=null;handle.addEventListener("pointerdown",function(e){if(e.target.id==="composer-hide")return;drag={y:e.clientY,h:f.offsetHeight};handle.setPointerCapture(e.pointerId);});handle.addEventListener("pointermove",function(e){if(!drag)return;var maxH=Math.max(160,pane.clientHeight*0.6);var nh=Math.min(maxH,Math.max(110,drag.h+(drag.y-e.clientY)));f.style.height=nh+"px";var inp=document.getElementById("chat-input");if(inp)inp.style.maxHeight=Math.max(70,nh-120)+"px";sync();});handle.addEventListener("pointerup",function(){drag=null;});})();</script><script src="./hf_models.js"></script>
+<script src="./playground_v91.js"></script>
+</body>
     </html>
 
 
