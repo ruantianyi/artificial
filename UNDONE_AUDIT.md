@@ -1,0 +1,98 @@
+# Omnibot — Undone Work Audit
+
+Source: stream-extracted `session.jsonl` (250,309 lines, 25 top-level user directions, 2026-11-29 → 2026-12-17) from session `01a22995`, cross-checked against files in `C:\Users\ruant\Projects\Omnibot` on 2026-12-20. A transcript claim is not proof — every item below names file evidence.
+
+Status key: `[ ]` open · `[~]` in progress · `[x]` done with evidence · `[!]` blocked (reason given)
+
+## (a) Never started
+
+- [ ] **Hugging Face any-model search/download/offline use (direction 2026-12-20, Step 2).** No `huggingface` code exists; only a fixed 41-model WebLLM catalog in `9.0.html` (`LOCAL_MODELS`). → Fixed by new `hf_models.js` (see Step 2 checklist).
+- [ ] **Firefox / WebKit (Safari) browser verification.** Firefox is not installed on this machine (`C:\Program Files\Mozilla Firefox\firefox.exe` absent); previous work verified in Chromium only. Mitigation: standards-only code + feature detection; native Firefox/WebKit run remains `[!]` blocked — no Firefox binary available.
+
+## (b) Started but unfinished
+
+- [ ] **Unmerged orphan lessons.** Final transcript message (2026-12-17) states `mainspring_power_reserve` + `book_design_layout` lessons and `escapement_balance_wheel` / `history_printing_press` pools were left uncommitted and not in the catalogue. `git status` on 2026-12-20 confirms: `M lessons/book_design_layout.html`, `M lessons/mainspring_power_reserve.html`, untracked `quiz_pools/{book_design_layout,escapement_balance_wheel,history_printing_press,mainspring_power_reserve}.js`. → Merge into catalogue or explicitly exclude with reason.
+- [ ] **Homepage version routing stale.** `index.html` routes returning visitors to `9.0.html`, but `about.html` still links the workspace as `8.7.html` / `8.9.html` and shows a `v8.7` pill while claiming 1952 lessons. → Point homepage workspace links at `9.0.html`.
+
+## (c) Claimed done but broken / unverified
+
+- [ ] **Chat interface cleanup (direction 2026-12-06 #12: “clean like Gemini or ChatGPT, left sidebar with documents tabs + past chats, right is just the chat”).** Shipped sidebar in `9.0.html` (`#chat-sidebar`) still leads with a **Tools** nav block (`#side-tools`: Lessons/Chat/Compose/Math/Sandbox/Game) plus an **Engine** block — the opposite of the 2026-12-20 direction (tools belong only in the top bar). Top bar does carry the tools, so the sidebar block is redundant clutter. → Remove `#side-tools` from 8.5–9.0; sidebar keeps New chat + Documents + Conversations only.
+- [ ] **Sandbox is not a chat-with-every-tool playground.** `9.0.html` `#tab-sandbox` is a training console (upload / regression canvas / Markov mimic box). `sandbox_v89.js` adds a hub-model chat, but user-trained models (`anthocyan_ml_models` in `9.0.html` `saveCurrentModelPrompt`) can only be loaded back into the training state — they are **not selectable as chat models** and cannot answer in chat. → New playground model picker includes trained models with real Markov/regression generation.
+- [ ] **Local models listed ≠ verified.** 41 WebLLM models are listed, but no evidence in the transcript that each offered path was downloaded and prompted in-browser in this workspace state. Requires WebGPU; must be re-verified with a real prompt (smallest model first) and reported per model. → Tester phase.
+- [ ] **Settings full-screen.** `9.0.html` attempts it (`#settings-modal` `p-0` + `height:100%` override) but needs visual confirmation at desktop + half-window widths in Chrome/Edge; 8.0–8.8 predate the fix. → Verify + normalize CSS across 8.x.
+- [ ] **No-horizontal-scroll verification (direction 2026-12-12 #20: every lesson/page at normal zoom + half window).** Claimed in commit messages for sampled lessons only; no full-library evidence. → Spot-verify representative pages at 960px + 1920px; full 1,952-lesson sweep is out of scope for this turn and stays listed here as partially verified.
+
+## (d) Missed directions / instructions
+
+- [ ] **Dark-mode-by-default (direction 2026-11-29 #1) was reversed without a later direction.** Shipped `9.0.html` pre-paint script defaults to **light** (“Light is the default theme on 8.x”). Direction #10 (2026-12-06) only required remembering the user’s preference. Current behavior: preference is remembered, but the first-visit default contradicts #1. → Flagged for Tianyi; not silently flipped in this turn (changing the default alters every first-visit screenshot). Listed here as a missed direction needing an explicit call.
+- [ ] **Model routing for this continuation.** Directions require planner=`muse-wonder-1.0`, coder=`muse-spark-1.3`, tester=`muse-ember-1.1` (definitions in `C:\Users\ruant\.config\muse\agents\`). Applied from this turn onward.
+
+## Verified done (spot-checked 2026-12-20, no action)
+
+- Lessons library on disk: 1957 files in `lessons/` (catalogue claim 1952 + orphans above). Games ULTRA (`46a7bda`), AI key fixes D1–D8 (`55494f9`), random-120 audit fixes (`df589ec`) are in `git log` and match HEAD.
+- `about.html` contains `#ai-website-modifier` (direction #12 homepage modifier present).
+- Top bar in `9.0.html` carries Home/Lessons/Chat/Builder/Manual/Compose/Rephraser/Solver/Sandbox/Games — tools already live in the top bar; the fix is removing them from the sidebar, not adding them to the top bar.
+
+## Step 2 (2026-12-20 directions) — implementation checklist
+
+- [x] Chat sidebar: tools removed (top bar only) — 8.5, 8.6, 8.7, 8.8, 8.9, 9.0 (only files with `#side-tools`). Evidence: `git diff` shows the `<details id="side-tools">` block deleted in all six; Chrome+Edge check `sidebar tools removed` PASS, `topbar tools present` PASS (2026-12-20).
+- [x] Sandbox → Playground: one chat, every tool available, model picker = cloud (AI Hub) + downloaded WebLLM locals + user-trained models (real generation) + Hugging Face downloads. Evidence: new `playground_v91.js`; Chrome+Edge PASS on playground/HF panels, trained-model answer (“The cat sat on the mat today.” from a seeded Markov chain), `tool:search_lessons` direct run returning real lesson results. Tool gate widened in `tools_v89.js` so 9.0 also gets the 30 v8.9 tools (`parseFloat(v) >= 9`).
+- [x] Hugging Face: search any model, file list, download with progress, Cache Storage caching, offline reuse, honest “cannot run in a browser” state with reason. Evidence: new `hf_models.js`; live search returned real repos; `tiny-random-gpt2` downloaded (10 files, 12,512,611 bytes) into `anthocyan-hf-models-v1` and listed in the registry; `Qwen/Qwen2.5-7B` (safetensors-only) classifies `runnable:null` with the server/GPU reason and `generate()` refuses with that reason; `bert-base-uncased` (ships ONNX) classifies `onnx`. Fixed during testing: repo ids are now path-encoded per segment (`Qwen/Qwen2.5-7B` previously failed HTTP 400).
+- [x] Settings full-screen on 8.x + 9.0. Evidence: `/*v91-settings*/` rule strengthened (`position:absolute; inset:0`) in all 11 files; Chrome+Edge measure the panel at 100% of the layout viewport (741/741 px, 495/495 px). The earlier 5 px gap was the scrollbar gutter, not a layout shortfall.
+- [~] Local-model real-prompt verification in browser. Trained (Markov/regression) models: verified with a real prompt in Chrome+Edge (“The cat sat on the mat today.”). HF ONNX generation: verified end-to-end — `Xenova/distilgpt2` classified `onnx`, and `HFModels.generate` returned a real completion (“The capital of France is to be named…”, 56 s incl. runtime load) through the shipped code path. WebLLM catalog models (all `q4f16_1`): engine loads but headless SwiftShader WebGPU has no `shader-f16` feature (adapter feature list captured), so generation cannot complete in headless emulation; the app surfaces the exact browser reason in the UI instead of failing silently. On GPU hardware Chrome exposes `shader-f16`; the remaining step is a headed run on a real GPU, which this headless session cannot provide.
+- [~] Browsers: Chrome ✓ (full suite PASS), Edge ✓ (full suite PASS), Firefox ✗ not installed (blocked, see (a)), WebKit/Safari — no native engine on this Windows machine; code uses standard APIs + feature detection only.
+- [x] No regressions: 9.0 loads with 0 pageerrors in Chrome+Edge; lessons library shows the 20-lesson shelf (1,956 cards total after the orphan merge); see evidence log.
+
+## Leftovers finished 2026-12-20 (from sections (b)/(c) and Appendix A)
+
+- [x] Orphan merge: 4 catalogue cards added to `lessons.html` (1,952 → 1,956 cards; `mainspring_power_reserve`, `escapement_balance_wheel`, `book_design_layout`, `history_printing_press` with meta rows). `quiz_pools/book_design_layout.js` partitioned 320 → 300 QUIZ_EXTRA + 20 OPEN_POOL (was the one pool with open items misplaced). Note: `mainspring_power_reserve` pool is 295/20 (5 short of 300) — left as authored, not padded with fabricated questions.
+- [x] Lessons display (direction #2 display clause): the shelf already paged at 20 via `assets/site.js`; it now samples 20 in random order from the 100 most recommended on the untouched default view (`shelfSample` in `render()`), reverting to ranked order on any filter/search/sort/Show-more. Verified: exactly 20 visible cards in Chrome+Edge.
+- [x] `about.html`: workspace hrefs repointed to `9.0.html` (timeline anchors for 8.7/8.9 kept pointing at their own versions), `v8.7` pill → `v9.0`, stale labels (“Open workspace 8.7”, “Version 8.7”) → 9.0, “Local AI models are coming soon” replaced with shipped-behaviour copy.
+- [ ] Still open: theme default split (workspaces light vs lessons dark — needs Tianyi's call, see (d)); direction #9 “delete from this computer” (target never named — needs Tianyi); exhaustive every-lesson half-window h-scroll run (sampled only, see (c)). WebLLM on real GPU is now verified (see table below).
+
+## Parallel re-verification (2026-12-20, 8 Spark browser agents + lead, Chrome/Edge only per Tianyi)
+
+Every slice below was run live in headless browsers against the served workspace; no failures, no code fixes needed.
+
+| Slice | Result | Key evidence |
+|---|---|---|
+| 8.0–8.4 (5 versions) | 20/20 PASS | Clean loads (0 pageerrors); `#playground-panel` + `#hf-panel` mount in sandbox; Settings rect == viewport on all five |
+| 8.5–8.8 (4 versions) | 20/20 PASS | 0 pageerrors; `#side-tools` absent; topbar tools present; playground/HF mount; Settings full-screen (modal display none→flex verified, not just geometry) |
+| 9.0 chat | 5/5 PASS | Sidebar = New chat/Documents/Conversations, zero tool links; composer send “what is 2+2?” → real reply “2+2 = 4”; topbar collapse/expand toggles |
+| Playground deep (9.0) | PASS | Markov model → “[T1] The cat sat on the mat.”; regression model fit y=2x+1, x=10 → 21.0000; `explain_term` + `convert_units` (1 km = 1000 m) real results; exactly 40 tool chips |
+| HF deep (9.0) | 5/5 PASS | `search('gpt2')` → 30 ids; `search('')` → `[]`; Qwen2.5-7B classify `runnable:null` + reason; tiny-random-gpt2 download (10 files, 12,512,611 B) → registry + cache, delete empties registry; panel renders 30 rows. (Agent note claiming the disk copy lacked the `hf_models.js` tag was a misread — static server injects nothing; disk verified to contain both script tags.) |
+| Lessons deep | 6/6 PASS | Exactly 20 visible; second load shows a different sample (randomness confirmed); Show more 20→120; search “momentum” → 16 matching; 4 orphan cards in DOM; `book_design_layout` quiz opens and expands Q1, 0 pageerrors |
+| Games/tools regression | 5/5 PASS | 95-game library renders; Snake canvas + live HUD; Compose/Rephraser/Solver tabs clean; solver computed F∥ = 49.0500 N; 0 pageerrors session-wide |
+| Homepage routing | 5/5 PASS | 8 workspace anchors → `9.0.html`; timeline anchors keep their own versions; pill `v9.0`; no “coming soon”; returning-visitor cookie routing verified |
+| Edge rerun (full suite) | 15/15 PASS | Same checks as Chrome incl. trained-model answer, HF search/classify, shelf=20, orphans |
+| WebLLM on real GPU (lead, headed Chrome) | PASS | Adapter exposes `shader-f16`; `SmolLM2-360M` real prompt “What is 2+2?” → “4” (91 s incl. one-time download/load) — closes the headless-emulation gap noted above |
+
+_Evidence for each checked item is appended below as work completes._
+
+---
+
+# Appendix A — Planner audit (Wonder, 2026-12-20): all 25 directions vs files
+
+HEAD `df589ec`, remote == local. Statuses: DONE-VERIFIED / DONE-UNVERIFIED (code exists, no runtime proof) / PARTIAL / NOT-DONE.
+
+| # | Date (2026) | Direction (short) | Status |
+|---|---|---|---|
+| 1 | 11-29 | Nav home/Lessons topbar, dark-default, compose+humanizer 5×, math-guard | PARTIAL — nav done; theme contradicts (workspaces light, lessons dark, one shared `anthocyan_theme` key); “5×” unverifiable, no baseline |
+| 2 | 11-30 | Lessons 20-from-100, +100 lessons, quiz/open-pool overhaul | PARTIAL — quiz engine verified (`quiz_engine.js` `PER_SECTION=5`, `OPEN_POOL` 2-from-20+, AI grade loop); display NOT-DONE: `lessons.html` renders all 1,940 cards, `lessons_engine.js` `slice(0,160)` not 100, no 20-limit. Pools verified: 1,955/1,956 tracked pools contain `OPEN_POOL` |
+| 3 | 11-30 | Unlimited keys, list-models-from-key, type-to-search | DONE-UNVERIFIED — `ai_settings.js` datalist/autocomplete, `model_catalog.js`; live key→list fetch never exercised |
+| 4–5, 8, 11, 13, 15, 17–19, 21–22 | — | “continue / many agents / ember-only” | DONE-UNVERIFIED — process directions, no repo-verifiable deliverable |
+| 6–7 | 11-30 | 5,000 formulas realism + accuracy stop-rule | DONE-UNVERIFIED — 5,035 claimed; no countable registry (only `offline_kb_v89.js` `KB_FORMULAS_ADD`) |
+| 9 | 12-05 | “delete from this computer” | NOT-DONE (ambiguous) — target never named; only scratch cleanup evidenced. **Needs Tianyi to name the target; nothing deleted.** |
+| 10 | 12-06 | Don’t-stop; theme remembers preference, future-not-past | PARTIAL — persistence ships, but default is light (vs #1) and the shared key leaks into past versions |
+| 12 | 12-06 | Gemini-style chat, collapsible bars, Lessons special-left, `AI_Website_Modifier`→homepage | DONE-UNVERIFIED — markup matches (`#chat-sidebar`, `toggleTopbar()`); modifier present (`about.html` `#ai-website-modifier`); behaviour not browser-exercised. Superseded in part by 2026-12-20 Step 2 (tools out of sidebar) |
+| 14 | 12-09 | Fix irrelevant sims, +50 sparse-area, verify no broken sims | PARTIAL — growth shipped; verification only sampled (128/60/120), wrong-topic sims still found at `df589ec` |
+| 16 | 12-10 | Double lessons (rarer topics), commit+push first | PARTIAL — push discipline holds; 1,957 files / 1,940 cards, but 4 wave-21 lessons unmerged (see (b)) |
+| 20 | 12-12 | Verify EVERY lesson/page, no h-scroll (normal + half window) | PARTIAL / over-claimed — sampled screenshots only; no exhaustive run exists |
+| 23–24 | 12-16 | Games ultra quality/complexity, incl. new games | DONE-UNVERIFIED — `46a7bda` 49 games rebuilt; quality not play-tested. (`games/games_library.js` exists and is the file `9.0.html` loads; no missing-file issue.) |
+| 25 | 12-17 | Random-120 audit, fix all affected | DONE-VERIFIED (sample) — `df589ec`: 1,616-lesson sweeps, 63 fixes, 3 pools→300/20; orphans explicitly excluded |
+
+## Appendix B — Extra contradictions found 2026-12-20
+
+- `about.html` says “Local AI models are coming soon” while `ai_hub.js` already ships `downloadedLocals()` — stale copy, fix with the v9.0 repoint.
+- Totals mismatch: 1,957 lesson files vs 1,956 pools vs 1,940 catalogue cards (4 orphans + 1 pool-less lesson).
+- Direction #9 (“delete from this computer”) stays open until Tianyi names what to delete.

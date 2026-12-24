@@ -184,13 +184,15 @@
     return true;
   }
 
-  /* Recommendation engine + paging. Default shelf: first 20 of the
-     engine order; "Show more" reveals 100 at a time. Choosing All topics
-     explicitly (subject + category) shows everything at once. */
+  /* Recommendation engine + paging. Default shelf: 20 lessons randomly
+     sampled from the 100 most recommended (see render()); "Show more"
+     reveals 100 at a time in ranked order. Choosing All topics explicitly
+     (subject + category) shows everything at once. */
   var showMoreBtn = null;
   var orderCache = null;
+  var shelfSample = null;
   var engineReady = false;
-  function invalidateOrder() { orderCache = null; }
+  function invalidateOrder() { orderCache = null; shelfSample = null; }
   function orderedProfiles() {
     if (orderCache) { return orderCache; }
     var engine = window.LessonEngine || null;
@@ -284,7 +286,25 @@
     var matched = [];
     var i, card;
     for (i = 0; i < ord.els.length; i++) { if (cardMatches(ord.els[i])) { matched.push(ord.els[i]); } }
-    var visible = state.explicitAll ? matched : matched.slice(0, state.visibleCount);
+    /* Default shelf (direction 2026-11-30): 20 lessons in random order,
+       randomly sampled from the 100 most recommended. Any filter, search,
+       sort change or Show-more click returns to the ranked order. */
+    var isDefaultShelf = !state.explicitAll && !state.q && state.subject === 'all' &&
+      state.category === 'all' && state.sort === 'recommended' && state.visibleCount === 20;
+    var visible;
+    if (isDefaultShelf) {
+      if (!shelfSample) {
+        var pool = matched.slice(0, 100);
+        for (var s = pool.length - 1; s > 0; s--) {
+          var r = Math.floor(Math.random() * (s + 1));
+          var tmp = pool[s]; pool[s] = pool[r]; pool[r] = tmp;
+        }
+        shelfSample = pool.slice(0, 20);
+      }
+      visible = shelfSample.filter(function (c) { return matched.indexOf(c) !== -1; });
+    } else {
+      visible = state.explicitAll ? matched : matched.slice(0, state.visibleCount);
+    }
     for (i = 0; i < ord.els.length; i++) {
       card = ord.els[i];
       card.hidden = visible.indexOf(card) === -1;
