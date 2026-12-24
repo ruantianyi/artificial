@@ -33,9 +33,9 @@
 <div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
 <div class="sim-controls">
 <label>Flow speed (yrs/s) <input type="range" id="sim-a" min="1" max="60" value="12" step="1"><b id="sim-a-v">12</b></label>
-<label>Trail span (yrs) <input type="range" id="sim-b" min="5" max="120" value="40" step="1"><b id="sim-b-v">40</b></label>
+<label>Trail span (yrs) <input type="range" id="sim-b" min="5" max="120" value="40" step="1"><b id="sim-b-v">40</b></label> <label>Plantation demand <input type="range" id="sim-c" min="0" max="100" value="70" step="1"><b id="sim-c-v">70</b></label> <label>Abolition patrol pressure <input type="range" id="sim-d" min="0" max="100" value="30" step="1"><b id="sim-d-v">30</b></label> <label>Voyage mortality <input type="range" id="sim-e" min="5" max="30" value="15" step="1"><b id="sim-e-v">15</b></label>
 </div>
-<div class="sim-metrics"><span>Sim year <b id="sim-m1">&ndash;</b></span><span>Events reached <b id="sim-m2">&ndash;</b></span></div>
+<div class="sim-metrics"><span>Sim year <b id="sim-m1">&ndash;</b></span><span>Events reached <b id="sim-m2">&ndash;</b></span><span>Crossings index <b id="sim-m3">–</b></span><span>Landed per voyage <b id="sim-m4">–</b></span></div>
 <div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
 </section>
 <div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1. African Kingdoms and First Contacts</a><a href="#chapter-2">2. The Triangular Trade Machine</a><a href="#chapter-3">3. The Middle Passage</a><a href="#chapter-4">4. Plantation Americas</a><a href="#chapter-5">5. Resistance and Rebellion</a><a href="#chapter-6">6. Abolition and Aftermath</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
@@ -117,6 +117,12 @@
     var speed = Number(el('sim-a').value), trail = Number(el('sim-b').value);
     el('sim-a-v').textContent = speed;
     el('sim-b-v').textContent = trail;
+    var demand=Number(el('sim-c').value), patrol=Number(el('sim-d').value), mort=Number(el('sim-e').value);var M3=Math.round(80*(demand/70)*(1-patrol/150)); var M4=Math.round(400*(1-mort/100));var SH={3: Math.round((70-demand)*0.3-patrol*0.15)};var NOTE='High demand fills ships; patrols after 1807 squeeze the trade; mortality decides how many land.';
+    el('sim-m3').textContent = String(M3); el('sim-m4').textContent = String(M4);
+    el('sim-c-v').textContent = el('sim-c').value;
+    el('sim-d-v').textContent = el('sim-d').value;
+    el('sim-e-v').textContent = el('sim-e').value;
+    var NOTE_T = NOTE;
     var c = cv.getContext('2d'), W = cv.width, H = cv.height;
     var dk = isDark();
     c.fillStyle = dk ? '#0a1322' : '#ffffff';
@@ -129,9 +135,9 @@
     c.font = '11px Inter,sans-serif';
     for (i = 0; i < EVENTS.length; i++) {
       e = EVENTS[i];
-      var done = simYear >= e[1];
+      var ey = e[1] + (SH[i] || 0); var done = simYear >= ey;
       if (done) reached++;
-      var x = X(e[1]), y = 60 + (i % 4) * 62;
+      var x = X(ey), y = 60 + (i % 4) * 62;
       c.strokeStyle = done ? '#16a34a' : (dk ? '#475569' : '#94a3b8');
       c.lineWidth = 2;
       c.beginPath(); c.moveTo(x, H - 90); c.lineTo(x, y + 18); c.stroke();
@@ -140,7 +146,7 @@
       c.fillStyle = done ? (dk ? '#e2e8f0' : '#0f172a') : (dk ? '#64748b' : '#94a3b8');
       c.textAlign = 'center';
       c.fillText(e[0], x, y);
-      c.fillText(String(e[1]), x, y + 14);
+      c.fillText(String(ey), x, y + 14);
     }
     var mx = X(Math.min(simYear, Y1));
     c.fillStyle = 'rgba(79,70,229,0.15)';
@@ -151,6 +157,8 @@
     c.fillStyle = dk ? '#e2e8f0' : '#0f172a';
     c.font = 'bold 15px Inter,sans-serif';
     c.textAlign = 'left';
+    c.font = '12px Inter,sans-serif'; c.fillStyle = dk ? '#94a3b8' : '#64748b'; c.fillText(NOTE_T, 70, H - 56);
+    c.fillStyle = dk ? '#e2e8f0' : '#0f172a'; c.font = 'bold 15px Inter,sans-serif';
     c.fillText('Year ' + Math.floor(simYear) + ' of ' + Y0 + '–' + Y1, 70, H - 30);
     el('sim-m1').textContent = String(Math.floor(simYear));
     el('sim-m2').textContent = reached + ' / ' + EVENTS.length;
@@ -172,6 +180,9 @@
   el('sim-reset').addEventListener('click', function () { simYear = Y0; draw(); });
   el('sim-a').addEventListener('input', draw);
   el('sim-b').addEventListener('input', draw);
+  el('sim-c').addEventListener('input', draw);
+  el('sim-d').addEventListener('input', draw);
+  el('sim-e').addEventListener('input', draw);
   draw();
   loop();
 })();

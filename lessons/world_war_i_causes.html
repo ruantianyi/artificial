@@ -33,9 +33,9 @@
 <div class="sim-stage"><canvas id="sim-main" width="800" height="420" style="width:100%;height:auto;display:block"></canvas></div>
 <div class="sim-controls">
 <label>Flow speed (days/s) <input type="range" id="sim-a" min="1" max="10" value="3" step="1"><b id="sim-a-v">3</b></label>
-<label>Trail span (days) <input type="range" id="sim-b" min="1" max="20" value="7" step="1"><b id="sim-b-v">7</b></label>
+<label>Trail span (days) <input type="range" id="sim-b" min="1" max="20" value="7" step="1"><b id="sim-b-v">7</b></label> <label>Alliance tension <input type="range" id="sim-c" min="0" max="100" value="65" step="1"><b id="sim-c-v">65</b></label> <label>Mobilization speed <input type="range" id="sim-d" min="1" max="10" value="7" step="1"><b id="sim-d-v">7</b></label>
 </div>
-<div class="sim-metrics"><span>Sim year <b id="sim-m1">&ndash;</b></span><span>Events reached <b id="sim-m2">&ndash;</b></span></div>
+<div class="sim-metrics"><span>Sim year <b id="sim-m1">&ndash;</b></span><span>Events reached <b id="sim-m2">&ndash;</b></span><span>War risk by 1914 <b id="sim-m3">–</b></span><span>Escalation days <b id="sim-m4">–</b></span></div>
 <div class="sim-actions"><button type="button" class="btn btn-ghost" id="sim-pause">Pause</button><button type="button" class="btn btn-ghost" id="sim-reset">Reset</button></div>
 </section>
 <div class="lesson-layout"><aside class="toc"><b>On this page</b><nav id="toc-nav"><a href="#chapter-1">1. Two Armed Camps</a><a href="#chapter-2">2. Arms and Naval Races</a><a href="#chapter-3">3. The Balkan Tinderbox</a><a href="#chapter-4">4. Sarajevo</a><a href="#chapter-5">5. The July Crisis</a><a href="#chapter-6">6. Why No One Stopped It</a><a href="#review">Review</a><a href="#quiz">Final test</a></nav></aside>
@@ -117,6 +117,11 @@
     var speed = Number(el('sim-a').value), trail = Number(el('sim-b').value);
     el('sim-a-v').textContent = speed;
     el('sim-b-v').textContent = trail;
+    var ten=Number(el('sim-c').value), mob=Number(el('sim-d').value);var M3=Math.max(0,Math.min(100,Math.round(0.5*ten+5*mob-20))); var M4=Math.max(5,Math.round(55-2.5*mob-0.15*ten));var SH={};var NOTE='Rigid alliances plus fast mobilization timetables turn a Balkan crisis into a general war.';
+    el('sim-m3').textContent = String(M3); el('sim-m4').textContent = String(M4);
+    el('sim-c-v').textContent = el('sim-c').value;
+    el('sim-d-v').textContent = el('sim-d').value;
+    var NOTE_T = NOTE;
     var c = cv.getContext('2d'), W = cv.width, H = cv.height;
     var dk = isDark();
     c.fillStyle = dk ? '#0a1322' : '#ffffff';
@@ -129,9 +134,9 @@
     c.font = '11px Inter,sans-serif';
     for (i = 0; i < EVENTS.length; i++) {
       e = EVENTS[i];
-      var done = simYear >= e[1];
+      var ey = e[1] + (SH[i] || 0); var done = simYear >= ey;
       if (done) reached++;
-      var x = X(e[1]), y = 60 + (i % 4) * 62;
+      var x = X(ey), y = 60 + (i % 4) * 62;
       c.strokeStyle = done ? '#16a34a' : (dk ? '#475569' : '#94a3b8');
       c.lineWidth = 2;
       c.beginPath(); c.moveTo(x, H - 90); c.lineTo(x, y + 18); c.stroke();
@@ -140,7 +145,7 @@
       c.fillStyle = done ? (dk ? '#e2e8f0' : '#0f172a') : (dk ? '#64748b' : '#94a3b8');
       c.textAlign = 'center';
       c.fillText(e[0], x, y);
-      c.fillText(String(e[1]), x, y + 14);
+      c.fillText(String(ey), x, y + 14);
     }
     var mx = X(Math.min(simYear, Y1));
     c.fillStyle = 'rgba(79,70,229,0.15)';
@@ -151,6 +156,8 @@
     c.fillStyle = dk ? '#e2e8f0' : '#0f172a';
     c.font = 'bold 15px Inter,sans-serif';
     c.textAlign = 'left';
+    c.font = '12px Inter,sans-serif'; c.fillStyle = dk ? '#94a3b8' : '#64748b'; c.fillText(NOTE_T, 70, H - 56);
+    c.fillStyle = dk ? '#e2e8f0' : '#0f172a'; c.font = 'bold 15px Inter,sans-serif';
     c.fillText('Year ' + Math.floor(simYear) + ' of ' + Y0 + '–' + Y1, 70, H - 30);
     el('sim-m1').textContent = String(Math.floor(simYear));
     el('sim-m2').textContent = reached + ' / ' + EVENTS.length;
@@ -172,6 +179,8 @@
   el('sim-reset').addEventListener('click', function () { simYear = Y0; draw(); });
   el('sim-a').addEventListener('input', draw);
   el('sim-b').addEventListener('input', draw);
+  el('sim-c').addEventListener('input', draw);
+  el('sim-d').addEventListener('input', draw);
   draw();
   loop();
 })();
