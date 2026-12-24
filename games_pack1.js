@@ -19,7 +19,8 @@
   // ---------------------- SHARED: synth SFX (guarded) ----------------------
   // Created/resumed only on first input (keydown/pointerdown call sfxEnsure);
   // every path is try/catch guarded so missing WebAudio never throws.
-  let AC = null, sfxMuted = false;
+  let AC = null, sfxMuted = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+  window.addEventListener('gamesaudiochange', function (e) { sfxMuted = !(e.detail && e.detail.sfx); });
   function sfxEnsure() {
     try {
       if (!AC) {

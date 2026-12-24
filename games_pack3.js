@@ -8,7 +8,8 @@
   // Local WebAudio blips only; every call is try/caught so a blocked or
   // absent AudioContext never breaks a game. Press M to mute/unmute
   // (typing only toggles when its input is not focused, so 'm' still types).
-  let sfxCtx = null, sfxMuted = false;
+  let sfxCtx = null, sfxMuted = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+  window.addEventListener('gamesaudiochange', function (e) { sfxMuted = !(e.detail && e.detail.sfx); });
   function sfx(freq, dur, type, gain, slideTo) {
     if (sfxMuted) return;
     try {

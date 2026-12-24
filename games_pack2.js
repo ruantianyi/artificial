@@ -3,7 +3,8 @@
   'use strict';
 
   // --------------------- SHARED: synth SFX + particles ---------------------
-  let muted = false;
+  let muted = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+  window.addEventListener('gamesaudiochange', function (e) { muted = !(e.detail && e.detail.sfx); });
   let actx = null;
   function tone(freq, dur, type, vol, delay, slide) {
     if (muted) return;

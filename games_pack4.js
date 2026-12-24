@@ -52,7 +52,8 @@
       let comboChain, maxCombo, b2bActive, b2bCount;
       let lastAction, pendingClear;
       let popups, particles, levelFlashT, levelFlashText;
-      let muted = false, audioCtx = null, lastMoveSfxAt = 0, overSfxPlayed = false;
+      let muted = !(window.GamesAudio && window.GamesAudio.sfxEnabled()), audioCtx = null, lastMoveSfxAt = 0, overSfxPlayed = false;
+      window.addEventListener('gamesaudiochange', function (e) { muted = !(e.detail && e.detail.sfx); });
       const game = {
         paused: false,
         onKey(key, down) { onKey(key, down); },

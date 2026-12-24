@@ -34,7 +34,8 @@
   function keyName(key) { return key.length === 1 ? key.toLowerCase() : key; }
 
   // ---- ULTRA shared: particles, sfx, mute, level hooks ----
-  let AC = null, MUTED = false;
+  let AC = null, MUTED = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+window.addEventListener('gamesaudiochange', function (e) { MUTED = !(e.detail && e.detail.sfx); });
   function sfx(kind) {
     if (MUTED) return;
     try {

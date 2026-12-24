@@ -22,7 +22,8 @@
 
   // Shared guarded synth SFX (WebAudio, created on first gesture; M mutes).
   const SFX = (() => {
-    let ac = null, muted = false;
+    let ac = null, muted = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+    window.addEventListener('gamesaudiochange', function (e) { muted = !(e.detail && e.detail.sfx); });
     function ensure() {
       if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
       if (ac && ac.state === 'suspended') { try { ac.resume().catch(() => {}); } catch (e) { /* ignore */ } }

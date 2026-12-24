@@ -36,7 +36,8 @@
     return a;
   }
   // Shared tiny synth (guarded WebAudio). M toggles mute in every game.
-  let AC = null, MUTED = false;
+  let AC = null, MUTED = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+window.addEventListener('gamesaudiochange', function (e) { MUTED = !(e.detail && e.detail.sfx); });
   function ac() {
     if (MUTED) return null;
     try {

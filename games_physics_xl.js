@@ -45,7 +45,8 @@ function hintBar(c, P, text, W) {
 }
 function starsTxt(n) { let s = ''; for (let i = 0; i < 3; i++) s += i < n ? '★' : '☆'; return s; }
 // ---- guarded synth SFX (M mutes) ----
-let XLAC = null, XLMUT = false;
+let XLAC = null, XLMUT = !(window.GamesAudio && window.GamesAudio.sfxEnabled());
+window.addEventListener('gamesaudiochange', function (e) { XLMUT = !(e.detail && e.detail.sfx); });
 function xsfx(kind) {
   if (XLMUT) return;
   try {
