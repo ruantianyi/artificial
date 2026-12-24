@@ -1150,7 +1150,7 @@
           if (key === 'z' || key === 'Z' || key === 'ArrowLeft') flipL = down;
           else if (key === 'Shift' || key === 'ArrowRight' || key === '/' || key === 'm' || key === 'M') flipR = down;
           else if (key === ' ') {
-            if (down && !ball.launched) { charging = true; charge = 0; }
+            if (down && !ball.launched && !charging) { charging = true; charge = 0; }
             else if (!down && charging) launch();
           }
         },

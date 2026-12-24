@@ -58,7 +58,7 @@ function drawFlipper(x,y,ang,side){
  ctx.fillStyle='#f8fafc';
  ctx.beginPath();
  if(side<0){ctx.roundRect(-6,-6,FLIP_LEN,12,6);}
- else{ctx.roundRect(-FLIP_LEN+6,-6,FLIP_LEN,12,6);}
+ else{ctx.roundRect(-6,-6,FLIP_LEN,12,6);}
  ctx.fill();
  ctx.fillStyle='#e11d48';ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();
  ctx.restore();
@@ -126,7 +126,7 @@ function flipperHit(px,py,active,side){
  // compute tip properly:
  var dirx,diry;
  if(side<0){dirx=Math.cos(ang);diry=Math.sin(ang);}
- else{dirx=-Math.cos(ang);diry=-Math.sin(ang);}
+ else{dirx=Math.cos(ang);diry=Math.sin(ang);}
  // closest point on segment pivot..pivot+dir*LEN
  var t=((ball.x-px)*dirx+(ball.y-py)*diry);
  t=Math.max(0,Math.min(FLIP_LEN,t));
@@ -155,7 +155,7 @@ function step(dt){
  ball.vy+=900*dt;
  // cap speed
  var sp=Math.hypot(ball.vx,ball.vy);
- if(sp>620){ball.vx=ball.vx/sp*620;ball.vy=ball.vy/sp*620;}
+ if(sp>980){ball.vx=ball.vx/sp*980;ball.vy=ball.vy/sp*980;}
  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
  // launch lane walls
  if(launchReady&&!ball.inPlay){
@@ -219,7 +219,7 @@ function loop(t){
 function doLaunch(){
  if(!launchReady||!ball.inPlay&&launchReady===false)return;
  if(!launchReady)return;
- var power=140+charge*430;
+ var power=860+charge*290;
  ball.vy=-power;ball.vx=0;ball.x=330;
  ball.inPlay=true;launchReady=false;charging=false;charge=0;
  msg.textContent='Launched! Flippers: ← → or Z / /';
