@@ -383,7 +383,7 @@ File: `lessons/american_civil_war_history.html` · Subject: History · Static fi
 
 ### american_civil_war_history-fig1 → `american_civil_war_history-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Bars compare 23 Union states with 11 seceded states in April 1861. Four slave states stayed, so secession was a Southern choice, not a unanimous South.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Bars compare 23 Union states with 11 seceded states by June 1861. Four slave states stayed, so secession was a Southern choice, not a unanimous South.".
 Meaning: Bars compare 23 Union states with 11 seceded states of 34 in April 1861
 Must show (exact spelling, values, and units): "Eleven states seceded of thirty-four"; "southern declarations named slavery and its protection as the cause"; "23 states"; "stayed in Union"; "11 states"; "seceded by Apr 1861"; "11 / 34 ≈ 32% left · 23 / 34 ≈ 68% stayed · Fort Sumter: 12 April 1861".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
