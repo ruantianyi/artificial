@@ -256,6 +256,44 @@ function blankModel() {
     checks: [], quiz: { poolSize: 300, openCount: 20, perSection: 5, secPerQ: 90, seed: '' },
     template: '', templateName: '' };
 }
+function sampleModel() {
+  var m = blankModel();
+  m.title = 'Pendulum Motion: Why Period Depends on Length';
+  m.subject = 'Physics';
+  m.category = 'Mechanics';
+  m.minutes = 45;
+  m.hook = 'Swing a pendulum, time it, and predict how the period changes when you shorten the string. By the end you will measure g from a stopwatch and a ruler.';
+  m.chapters = [
+    { heading: 'What sets the swing?',
+      body: 'A pendulum is a mass on a string that swings under gravity. For small release angles the motion repeats with a steady period that depends on length and gravity, not on the mass or the exact release angle.\n\nThat independence is why pendulum clocks keep time: the bob weight can change a little without changing the tick. What does change the tick is the string length — longer strings swing more slowly.',
+      formulaLabel: 'PERIOD', formulaTex: 'T = 2\\pi\\sqrt{L/g}',
+      formulaNote: 'T period (s), L length (m), g = 9.81 m/s^2.',
+      exTitle: 'Timing a 1 m pendulum', exProblem: 'A pendulum has length L = 1.00 m. Find its period.',
+      exSteps: 'Write T = 2*pi*sqrt(L/g).\nSubstitute L = 1.00 and g = 9.81: sqrt(1.00/9.81) = 0.319 s.\nMultiply by 2*pi.',
+      exSolution: 'T = 2.01 s', figCaption: 'Figure 1.1 Period grows with the square root of length.' },
+    { heading: 'Measuring g with a stopwatch',
+      body: 'Time ten full swings and divide by ten. Averaging shrinks human reaction error and gives a period precise enough to solve for gravity.\n\nRearranging the period formula gives g = 4*pi^2*L/T^2, so one length and one careful timing run yield a lab value for g you can compare with 9.81 m/s^2.',
+      formulaLabel: 'GRAVITY FROM TIMING', formulaTex: 'g = 4\\pi^2 L / T^2',
+      formulaNote: 'Same symbols as before; T is the mean period.',
+      exTitle: 'Finding g from 20 swings', exProblem: 'A 0.80 m pendulum completes 20 swings in 35.9 s. Find g.',
+      exSteps: 'Period T = 35.9 / 20 = 1.795 s.\nWrite g = 4*pi^2*L/T^2.\nSubstitute L = 0.80 and T = 1.795.',
+      exSolution: 'g = 9.79 m/s^2', figCaption: 'Figure 2.1 Ten-swing averaging tames stopwatch error.' }
+  ];
+  m.sim = { type: 'pendulum', minis: true,
+    a: { label: 'Length L (m)', min: 0.3, max: 2, step: 0.05, def: 1 },
+    b: { label: 'Release angle (deg)', min: 5, max: 60, step: 1, def: 25 } };
+  m.checks = autoChecks(m.chapters.map(function (c) {
+    return { heading: c.heading, body: c.body, exTitle: c.exTitle,
+      exProblem: c.exProblem, exSolution: c.exSolution };
+  }));
+  return m;
+}
+function refreshEmptyState() {
+  var empty = $('v91-empty');
+  if (!empty) return;
+  var title = $('v91-title') ? ($('v91-title').value || '').trim() : '';
+  empty.style.display = title ? 'none' : '';
+}
 function loadStore() {
   try {
     var raw = localStorage.getItem(LS_KEY);
@@ -325,15 +363,26 @@ function simOptions(sel) {
   }).join('');
 }
 function buildShell() {
-  var anchor = $('editor-card');
+  var mount = $('v91-mount');
+  var anchor = mount || $('editor-card');
   if (!anchor || $('v91-card')) return false;
   var sec = document.createElement('section');
   sec.className = 'builder-card';
   sec.id = 'v91-card';
   sec.setAttribute('aria-labelledby', 'v91-title-h');
+  sec.setAttribute('data-studio-primary', '1');
   sec.innerHTML =
-    '<h2 id="v91-title-h" style="margin-top:0">Full lesson studio <span class="hint" style="font-weight:400;font-size:.85rem">v9.1 · skeleton-convention output</span></h2>' +
-    '<p class="export-note">Structured chapters, a parameterized simulator, checks, quiz-pool settings, .html upload, live preview and drafts. Generating emits a lesson page, a quiz-pool file and a catalogue card.</p>' +
+    '<h2 id="v91-title-h" style="margin-top:0">Lesson studio <span class="hint" style="font-weight:400;font-size:.85rem">v9.1 · primary builder</span></h2>' +
+    '<p class="export-note">Work top to bottom: 1 Basics → 2 Chapters → 3 Sim → 4 Checks &amp; Quiz → 5 Import → 6 Generate &amp; Preview. The bar below stays put while you work.</p>' +
+    '<div class="v91-actionbar" id="v91-actionbar"><span class="v91-actionbar-label">Studio</span>' +
+    '<button class="btn btn-ghost" type="button" id="v91-save">Save draft</button>' +
+    '<button class="btn btn-primary" type="button" id="v91-preview-btn">Preview</button>' +
+    '<button class="btn btn-ghost" type="button" id="v91-dl-lesson" disabled>Download lesson</button>' +
+    '<button class="btn btn-ghost" type="button" id="v91-dl-pool" disabled>Download pool</button>' +
+    '<span class="ai-status" id="v91-status" role="status"></span></div>' +
+    '<div id="v91-empty"><p><strong>Start here:</strong> give the lesson a title in step 1, or load the sample to see a filled-in studio.</p>' +
+    '<button class="btn btn-primary" type="button" id="v91-load-sample">Load sample lesson</button></div>' +
+    '<section class="v91-step" data-step="1" data-step-name="basics"><h3>1 · Basics</h3>' +
     '<div class="builder-grid">' +
     '<div class="field full"><label for="v91-title">Lesson title</label>' +
     '<input type="text" id="v91-title" autocomplete="off" placeholder="e.g. Pendulum Motion and Timekeeping"></div>' +
@@ -345,11 +394,11 @@ function buildShell() {
     '<input type="number" id="v91-minutes" min="5" max="600" step="5" value="60"></div>' +
     '<div class="field full"><label for="v91-hook">Hook <span class="hint">(2-3 sentences, hero subtitle)</span></label>' +
     '<textarea id="v91-hook" rows="2" placeholder="What the learner will be able to do."></textarea></div>' +
-    '</div>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Chapters</h3>' +
+    '</div></section>' +
+    '<section class="v91-step" data-step="2" data-step-name="chapters"><h3>2 · Chapters</h3>' +
     '<div id="v91-chapters"></div>' +
-    '<button class="btn btn-ghost" type="button" id="v91-add-ch">+ Add chapter</button>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Simulator</h3>' +
+    '<button class="btn btn-ghost" type="button" id="v91-add-ch">+ Add chapter</button></section>' +
+    '<section class="v91-step" data-step="3" data-step-name="sim"><h3>3 · Sim</h3>' +
     '<div class="builder-grid"><div class="field"><label for="v91-simtype">Sim type</label>' +
     '<select id="v91-simtype">' + simOptions('pendulum') + '</select></div>' +
     '<div class="field"><label class="ed-opt" style="flex-direction:row;align-items:center;gap:.5rem">' +
@@ -370,45 +419,43 @@ function buildShell() {
     '<input type="number" id="v91-sb-step" step="any" style="flex:1;min-width:4rem" aria-label="Slider B step">' +
     '<input type="number" id="v91-sb-def" step="any" style="flex:1;min-width:4rem" aria-label="Slider B default"></span>' +
     '<span class="hint">label · min · max · step · default</span></div>' +
-    '</div><p class="export-note" id="v91-siminfo"></p>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Checks <span class="hint" style="font-weight:400">(2 per chapter, auto-built from chapter text)</span></h3>' +
+    '</div><p class="export-note" id="v91-siminfo"></p></section>' +
+    '<section class="v91-step" data-step="4" data-step-name="checks-quiz"><h3>4 · Checks &amp; Quiz <span class="hint" style="font-weight:400">(checks 2 per chapter, auto-built from chapter text)</span></h3>' +
     '<div id="v91-checks"></div>' +
     '<div class="builder-actions"><button class="btn btn-ghost" type="button" id="v91-autochecks">Regenerate checks from chapters</button></div>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Final quiz settings</h3>' +
+    '<h4 style="margin:1rem 0 .4rem">Quiz settings</h4>' +
     '<div class="builder-grid">' +
     '<div class="field"><label for="v91-pool">Pool questions <span class="hint">(300+ target)</span></label><input type="number" id="v91-pool" min="12" max="2000" step="1" value="300"></div>' +
     '<div class="field"><label for="v91-open">Open-response items <span class="hint">(20+ target)</span></label><input type="number" id="v91-open" min="0" max="200" step="1" value="20"></div>' +
     '<div class="field"><label for="v91-persec">Sampled per chapter</label><input type="number" id="v91-persec" min="1" max="20" step="1" value="5"></div>' +
     '<div class="field"><label for="v91-secperq">Seconds per question</label><input type="number" id="v91-secperq" min="15" max="600" step="5" value="90"></div>' +
     '<div class="field full"><label for="v91-seed">Pool seed <span class="hint">(blank = derived from title; same seed = same pool)</span></label><input type="text" id="v91-seed" autocomplete="off" placeholder="optional"></div>' +
-    '</div>' +
-    '<h3 style="margin:1.2rem 0 .2rem">HTML upload</h3>' +
+    '</div></section>' +
+    '<section class="v91-step" data-step="5" data-step-name="import"><h3>5 · Import (HTML upload)</h3>' +
     '<div class="builder-actions" style="margin-top:0">' +
     '<label class="btn btn-ghost" for="v91-file" style="cursor:pointer">Upload lesson .html…</label>' +
     '<input type="file" id="v91-file" accept=".html,.htm,text/html" hidden>' +
     '<label class="ed-opt" style="flex-direction:row;align-items:center;gap:.5rem;font-weight:400">' +
     '<input type="checkbox" id="v91-astemplate"> Keep upload as generation template</label>' +
     '<span class="ai-status" id="v91-upstatus" role="status"></span></div>' +
-    '<p class="export-note">Parsed uploads fill the editor above (title, chapters, sim presence, checks). “Keep as template” instead reuses the uploaded file verbatim for download, with title/meta swapped — the pool, card and preview still come from the editor model.</p>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Drafts</h3>' +
-    '<div class="builder-actions" style="margin-top:0">' +
-    '<button class="btn btn-ghost" type="button" id="v91-save">Save draft</button>' +
+    '<p class="export-note">Parsed uploads fill the editor above (title, chapters, sim presence, checks). “Keep as template” instead reuses the uploaded file verbatim for download, with title/meta swapped — the pool, card and preview still come from the editor model.</p></section>' +
+    '<section class="v91-step" data-step="6" data-step-name="generate-preview"><h3>6 · Generate &amp; Preview</h3>' +
+    '<div class="builder-actions" style="margin-top:0" id="v91-drafts-row">' +
+    '<span style="font-weight:600">Drafts</span>' +
     '<select id="v91-drafts" aria-label="Saved drafts" style="font:inherit;padding:.55rem .8rem;border-radius:.6rem;border:1px solid var(--border,#cbd5e1)"></select>' +
     '<button class="btn btn-ghost" type="button" id="v91-load">Load</button>' +
-    '<button class="btn btn-ghost" type="button" id="v91-del">Delete</button>' +
-    '<span class="ai-status" id="v91-status" role="status"></span></div>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Generate</h3>' +
-    '<div class="builder-actions" style="margin-top:0">' +
+    '<button class="btn btn-ghost" type="button" id="v91-del">Delete</button></div>' +
+    '<div class="builder-actions" style="margin-top:.5rem">' +
     '<button class="btn btn-primary" type="button" id="v91-generate">Generate lesson + pool + card</button>' +
-    '<button class="btn btn-ghost" type="button" id="v91-dl-lesson" disabled>Download lesson .html</button>' +
-    '<button class="btn btn-ghost" type="button" id="v91-dl-pool" disabled>Download pool .js</button>' +
     '<button class="btn btn-ghost" type="button" id="v91-copy-card" disabled>Copy catalogue card</button></div>' +
-    '<div class="field full" style="margin-top:1rem"><label for="v91-card">Catalogue card <span class="hint">(paste into #lesson-grid in lessons.html — see instructions below)</span></label>' +
-    '<textarea id="v91-card" rows="6" readonly spellcheck="false"></textarea></div>' +
+    '<div class="field full" style="margin-top:1rem"><label for="v91-card-out">Catalogue card <span class="hint">(paste into #lesson-grid in lessons.html — see instructions below)</span></label>' +
+    '<textarea id="v91-card-out" rows="6" readonly spellcheck="false"></textarea></div>' +
     '<p class="export-note" id="v91-append">Append instructions appear here after generation.</p>' +
-    '<h3 style="margin:1.2rem 0 .2rem">Live preview</h3>' +
-    '<div id="v91-preview-host"><div class="preview-empty" id="v91-preview-empty">Generate to render the lesson here in a sandboxed frame.</div></div>';
-  anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    '<h4 style="margin:1rem 0 .4rem">Live preview</h4>' +
+    '<div id="v91-preview-host"><div class="preview-empty" id="v91-preview-empty">Generate to render the lesson here in a sandboxed frame.</div></div></section>';
+  sec.setAttribute('data-mount', mount ? 'top' : 'after-editor-card');
+  if (mount) mount.appendChild(sec);
+  else anchor.parentNode.insertBefore(sec, anchor.nextSibling);
   return true;
 }
 
@@ -639,6 +686,7 @@ function setModel(m) {
   $('v91-persec').value = (m.quiz && m.quiz.perSection) || 5;
   $('v91-secperq').value = (m.quiz && m.quiz.secPerQ) || 90;
   $('v91-seed').value = (m.quiz && m.quiz.seed) || '';
+  refreshEmptyState();
 }
 
 /* ------------------------------------------------------------------ *
@@ -1165,7 +1213,7 @@ function doGenerate() {
   var card = buildCard(m, lesson.slug, pool.mc, pool.openCount);
   generated = { slug: lesson.slug, html: lesson.html, pool: pool.js,
     card: card, mc: pool.mc, openCount: pool.openCount, fromTemplate: !!(m.template && $('v91-astemplate').checked) };
-  $('v91-card').value = card;
+  $('v91-card-out').value = card;
   var host = $('v91-preview-host');
   host.innerHTML = '';
   var fr = document.createElement('iframe');
@@ -1216,6 +1264,18 @@ function wire() {
       exProblem: c.exProblem, exSolution: c.exSolution };
   })));
   refreshDraftSelect();
+  refreshEmptyState();
+  $('v91-title').addEventListener('input', refreshEmptyState);
+  $('v91-load-sample').addEventListener('click', function () {
+    setModel(sampleModel());
+    setStatus('Sample lesson loaded — edit it, then Generate.');
+    $('v91-title').focus();
+  });
+  $('v91-preview-btn').addEventListener('click', function () {
+    doGenerate();
+    var host = $('v91-preview-host');
+    if (host && generated) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('v91-add-ch').addEventListener('click', function () {
     collectModelInto();
     model.chapters.push(blankChapter(model.chapters.length));
@@ -1329,7 +1389,7 @@ function wire() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(generated.card).then(done, fail);
       } else {
-        $('v91-card').select();
+        $('v91-card-out').select();
         if (document.execCommand('copy')) done(); else fail();
       }
     } catch (e) { fail(); }
