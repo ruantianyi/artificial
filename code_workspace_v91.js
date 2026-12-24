@@ -12,6 +12,16 @@
  * (a) AIHub cloud endpoints, (b) downloaded WebLLM via modelManager,
  * (c) an offline fallback explaining setup. AI replies get an Insert button
  * that drops generated code into the active editor.
+ * Agent mode (toggle in the AI pane, off by default): when ON, the assistant
+ * may propose multi-step tool actions in ```tool fences (JSON such as
+ * {"tool":"fs_write","args":{"path":"a.js","content":"..."}}). Up to 6 steps
+ * run in order via window.OmniToolsRun (tools_v89) with a local virtual-FS
+ * fallback, each step + result is logged, file writes refresh the explorer
+ * and open the written file, and execution stops on the first error. When
+ * OFF, replies only insert on demand, exactly as before.
+ * Self-mounts on any page with the workspace chrome (#top-nav-scroll /
+ * #tab-sandbox when present; degrades gracefully without them), so it works
+ * in both 9.1.html and 9.0.html. A #codews hash opens this tab on load.
  * Files + open tabs persist in localStorage. Never throws at load.
  */
 (function () {
@@ -324,7 +334,13 @@
     '#tab-codews .cws-btn.danger{color:#b91c1c;}' +
     '#tab-codews .cws-ai-msg{border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;' +
     'font-size:12px;line-height:1.5;background:rgba(255,255,255,.7);white-space:pre-wrap;word-break:break-word;}' +
-    '.dark #tab-codews .cws-ai-msg{border-color:#334155;background:rgba(2,6,23,.6);color:#e2e8f0;}';
+    '.dark #tab-codews .cws-ai-msg{border-color:#334155;background:rgba(2,6,23,.6);color:#e2e8f0;}' +
+    '#tab-codews .cws-agent-row{display:flex;align-items:flex-start;gap:8px;border:1px solid #c7d2fe;' +
+    'border-radius:8px;padding:7px 9px;background:rgba(99,102,241,.08);}' +
+    '.dark #tab-codews .cws-agent-row{border-color:#3730a3;background:rgba(49,46,129,.35);}' +
+    '#tab-codews .cws-agent-row input{margin-top:2px;accent-color:#4f46e5;}' +
+    '#tab-codews .cws-step{border-left:3px solid #4f46e5;}' +
+    '#tab-codews .cws-step.err{border-left-color:#dc2626;}';
 
   /* ---------- skeleton ---------- */
 
@@ -372,6 +388,10 @@
         '<button type="button" id="cws-ai-status" class="cws-btn" title="Re-check AI routes">Check route</button>' +
       '</div>' +
       '<div id="cws-route" class="text-[11px] text-slate-500 dark:text-slate-400">Checking AI routes…</div>' +
+      '<label class="cws-agent-row" for="cws-agent">' +
+        '<input type="checkbox" id="cws-agent">' +
+        '<span class="text-[11px] leading-snug text-slate-600 dark:text-slate-300"><b>Agent mode</b> — let the assistant run multi-step tool actions (fs_write / fs_read / fs_list / eval_js, up to 6 steps, stops on error). Off: replies only insert when you press Insert.</span>' +
+      '</label>' +
       '<div id="cws-ailog" class="flex flex-col gap-2 overflow-y-auto" style="max-height:44vh"></div>' +
       '<div class="flex gap-2 mt-auto">' +
         '<input id="cws-aiin" placeholder="Ask about the active file…" class="flex-1 min-w-0 text-xs border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-2 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100">' +
@@ -434,6 +454,15 @@
     renderFiles();
     openFile(activePath);
     refreshRoute();
+    /* Deep link: 9.1.html#codews (or 9.0.html#codews) opens this tab. */
+    var openFromHash = function () {
+      try {
+        if (window.location && window.location.hash === '#codews' &&
+            typeof window.switchTab === 'function') { window.switchTab('codews'); }
+      } catch (e) { /* hash is a nicety only */ }
+    };
+    openFromHash();
+    try { window.addEventListener('hashchange', openFromHash); } catch (e) { /* ignore */ }
   }
 
   /* ---------- editor ---------- */
@@ -855,6 +884,222 @@
     printLine('Inserted AI suggestion into "' + activePath + '" (unsaved — Ctrl+S to save).');
   }
 
+  /* ---------- Agent mode (multi-step tool actions, opt-in) ---------- */
+
+  var AGENT_KEY = 'anthocyan_codews_agent';
+  var MAX_AGENT_STEPS = 6;
+  var AGENT_TOOLS = { fs_write: 1, fs_read: 1, fs_list: 1, eval_js: 1 };
+
+  function agentOn() {
+    var c = document.getElementById('cws-agent');
+    if (c) { return !!c.checked; }
+    try { return lsGet(AGENT_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function addInsertButton(wrap, text) {
+    if (!wrap || wrap.querySelector('.cws-btn')) { return; }
+    var row = document.createElement('div');
+    row.style.cssText = 'margin-top:6px;';
+    var ins = document.createElement('button');
+    ins.type = 'button';
+    ins.className = 'cws-btn primary';
+    ins.textContent = 'Insert into editor';
+    ins.addEventListener('click', function () { insertIntoEditor(text); });
+    row.appendChild(ins);
+    wrap.appendChild(row);
+  }
+
+  /* Parse ```tool fences, each holding JSON {"tool":"fs_write","args":{...}}.
+     Unknown tools and unparsable fences are reported, never executed. */
+  function parseAgentSteps(text) {
+    var steps = [], bad = [];
+    var re = /```tool[^\n]*\n([\s\S]*?)```/g, m;
+    while ((m = re.exec(String(text))) !== null) {
+      var raw = String(m[1] || '').trim();
+      try {
+        var obj = JSON.parse(raw);
+        var name = obj && (obj.tool || obj.name);
+        var args = (obj && obj.args && typeof obj.args === 'object') ? obj.args : {};
+        if (!name || !AGENT_TOOLS[name]) { bad.push('Skipped unsupported tool: ' + String(name || '(missing)')); continue; }
+        steps.push({ tool: name, args: args });
+      } catch (e) { bad.push('Skipped unparsable tool fence: ' + (e && e.message ? e.message : String(e))); }
+    }
+    return { steps: steps.slice(0, MAX_AGENT_STEPS), total: steps.length, bad: bad };
+  }
+
+  function resultText(res) {
+    if (res === null || res === undefined) { return '(no result)'; }
+    if (typeof res === 'string') { return res.slice(0, 2000); }
+    if (res.summaryText) { return String(res.summaryText).slice(0, 2000); }
+    try { return JSON.stringify(res, null, 2).slice(0, 2000); }
+    catch (e) { return String(res); }
+  }
+
+  /* Local fallback when tools_v89 (window.OmniToolsRun) is not loaded:
+     fs_* act on this workspace's own virtual-FS view; eval_js captures
+     console output from a Function, mirroring tools_v89's eval_js. */
+  function runAgentToolLocal(name, args) {
+    args = args || {};
+    if (name === 'fs_list') {
+      var names = Object.keys(files).sort();
+      return Promise.resolve({ ok: true, text: 'Files (' + names.length + '):\n' +
+        names.map(function (p) { return '  ' + p + ' (' + byteLen(files[p]) + ' bytes)'; }).join('\n') });
+    }
+    if (name === 'fs_read') {
+      var rp; try { rp = cleanPath(args.path || args.name); } catch (e) { return Promise.resolve({ ok: false, text: e.message }); }
+      if (typeof files[rp] !== 'string') { return Promise.resolve({ ok: false, text: 'No file at "' + rp + '".' }); }
+      return Promise.resolve({ ok: true, text: String(files[rp]).slice(0, 4000) });
+    }
+    if (name === 'fs_write') {
+      var wp; try { wp = cleanPath(args.path || args.name); } catch (e2) { return Promise.resolve({ ok: false, text: e2.message }); }
+      if (args.content === undefined || args.content === null) { return Promise.resolve({ ok: false, text: 'fs_write needs content.' }); }
+      files[wp] = String(args.content);
+      delete dirty[wp];
+      persistFiles(files);
+      return Promise.resolve({ ok: true, text: 'Wrote "' + wp + '" (' + byteLen(files[wp]) + ' bytes).' });
+    }
+    if (name === 'eval_js') {
+      var code = String(args.code !== undefined ? args.code : (args.text || ''));
+      if (!code.trim()) { return Promise.resolve({ ok: false, text: 'eval_js needs code.' }); }
+      var lines = [];
+      var fake = {};
+      ['log', 'info', 'warn', 'error', 'debug'].forEach(function (lv) {
+        fake[lv] = function () {
+          var parts = [];
+          for (var i = 0; i < arguments.length; i++) {
+            try { parts.push(typeof arguments[i] === 'string' ? arguments[i] : JSON.stringify(arguments[i])); }
+            catch (e) { parts.push(String(arguments[i])); }
+          }
+          lines.push((lv === 'log' ? '' : lv + ': ') + parts.join(' '));
+        };
+      });
+      try {
+        var ret = new Function('console', '"use strict";\n' + code)(fake);
+        if (ret && typeof ret.then === 'function') {
+          return ret.then(function (v) {
+            return { ok: true, text: (lines.join('\n') || '(no console output)') + (typeof v === 'undefined' ? '' : '\nreturn: ' + String(v)) };
+          }, function (e) { return { ok: false, text: String((e && e.message) || e) }; });
+        }
+        return Promise.resolve({ ok: true, text: (lines.join('\n') || '(no console output)') + (typeof ret === 'undefined' ? '' : '\nreturn: ' + String(ret)) });
+      } catch (e3) { return Promise.resolve({ ok: false, text: String((e3 && e3.message) || e3) }); }
+    }
+    return Promise.resolve({ ok: false, text: 'Unsupported tool "' + name + '".' });
+  }
+
+  function runAgentTool(name, args) {
+    if (typeof window.OmniToolsRun === 'function') {
+      return Promise.resolve()
+        .then(function () { return window.OmniToolsRun(name, args || {}); })
+        .then(function (res) {
+          if (res && typeof res.ok === 'boolean') {
+            return res.ok ? { ok: true, text: resultText(res.result !== undefined ? res.result : res) }
+                          : { ok: false, text: String(res.error || 'Tool failed.') };
+          }
+          if (res && res.error && !res.result) { return { ok: false, text: String(res.error) }; }
+          return { ok: true, text: resultText(res) };
+        })
+        .catch(function (e) { return { ok: false, text: String((e && e.message) || e) }; });
+    }
+    return runAgentToolLocal(name, args);
+  }
+
+  /* After a tool touches the shared store, mirror it into the explorer and
+     open the affected file so the user sees the change in a tab. */
+  function syncAfterWrite(path) {
+    files = loadFiles();
+    if (path) { delete dirty[path]; }
+    renderFiles();
+    if (path && typeof files[path] === 'string') { openFile(path); }
+    else { renderTabs(); }
+  }
+
+  function executeAgentSteps(parsed) {
+    var chain = Promise.resolve();
+    parsed.bad.forEach(function (b) { aiMsg('Agent · skipped', b, false); });
+    if (parsed.total > MAX_AGENT_STEPS) {
+      aiMsg('Agent · note', 'Proposed ' + parsed.total + ' steps; running only the first ' + MAX_AGENT_STEPS + '.', false);
+    }
+    parsed.steps.forEach(function (step, idx) {
+      chain = chain.then(function (state) {
+        if (state && state.stopped) { return state; }
+        var body = aiMsg('Agent step ' + (idx + 1) + '/' + parsed.steps.length + ' · ' + step.tool,
+          JSON.stringify(step.args).slice(0, 600) + '\nRunning…', false);
+        if (body && body.parentNode) { body.parentNode.classList.add('cws-step'); }
+        return runAgentTool(step.tool, step.args).then(function (res) {
+          if (body) { body.textContent = JSON.stringify(step.args).slice(0, 600) + '\n' + (res.ok ? 'Result: ' : 'ERROR: ') + res.text; }
+          if (body && body.parentNode && !res.ok) { body.parentNode.classList.add('err'); }
+          printLine('[agent] ' + step.tool + ' → ' + (res.ok ? 'ok' : 'ERROR: ' + res.text));
+          if (!res.ok) {
+            aiMsg('Agent · stopped', 'Stopping after step ' + (idx + 1) + ' (' + step.tool + ') failed. Remaining steps were not run.', false);
+            return { stopped: true };
+          }
+          if (step.tool === 'fs_write') { syncAfterWrite(step.args.path || step.args.name); }
+          if (step.tool === 'fs_list' || step.tool === 'fs_read') { files = loadFiles(); renderFiles(); }
+          return {};
+        });
+      });
+    });
+    return chain.then(function (state) {
+      if (state && state.stopped) { return; }
+      aiMsg('Agent · done', 'Finished. Review the steps above; files changed by fs_write are open in tabs (Ctrl+S is not needed — tool writes are already saved to the virtual FS).', false);
+    });
+  }
+
+  /* Full-text completion for agent mode, reusing the same cloud → on-device
+     routing as manual mode. Resolves null when no route is available. */
+  function getAIText(prompt, context, system) {
+    var route = codeRoute();
+    function viaLocal() {
+      var locals = downloadedLocals();
+      if (!window.modelManager || typeof window.modelManager.generateText !== 'function' || !locals.length) {
+        return Promise.resolve(null);
+      }
+      var pick = null, i;
+      for (i = 0; i < locals.length; i++) { if (/coder/i.test(locals[i].name)) { pick = locals[i]; break; } }
+      pick = pick || locals[0];
+      var acc = '';
+      return window.modelManager.generateText(pick.key, [
+        { role: 'system', content: system },
+        { role: 'user', content: prompt + '\n\n' + context }
+      ], function (piece) { acc += String(piece || ''); })
+        .then(function (out) { return String(out || acc || '') || null; })
+        .catch(function () { return acc || null; });
+    }
+    if (window.AIHub && typeof window.AIHub.complete === 'function' && route) {
+      return window.AIHub.complete('code', { user: prompt + '\n\n' + context, system: system })
+        .then(function (out) { return String(out || '') || null; })
+        .catch(function (e) {
+          var msg = String((e && e.message) || e);
+          if (msg === 'NO_AI' || /route|key|credential/i.test(msg)) { return viaLocal(); }
+          return viaLocal().then(function (t) { return t || ('AI failed: ' + msg); });
+        });
+    }
+    return viaLocal();
+  }
+
+  function sendAIAgent(prompt, context) {
+    var system = 'You are an autonomous coding agent inside a browser IDE. ' +
+      'Work in small steps. To act, emit one ```tool fence per step containing JSON ' +
+      '{"tool":"fs_write","args":{"path":"file.js","content":"..."}} — allowed tools: ' +
+      'fs_write {path,content}, fs_read {path}, fs_list {}, eval_js {code}. ' +
+      'Use at most ' + MAX_AGENT_STEPS + ' steps, in order. Explain briefly outside the fences. ' +
+      'Put any final code also in a normal fenced block.';
+    var card = aiMsg('Agent', '…', false);
+    getAIText(prompt, context, system).then(function (out) {
+      if (!out) { card.textContent = offlineFallback(prompt); return; }
+      card.textContent = String(out);
+      var parsed = parseAgentSteps(out);
+      if (!parsed.steps.length && !parsed.bad.length) {
+        card.textContent += '\n\n(No tool steps proposed — nothing was executed. Press Insert to use the code manually.)';
+        addInsertButton(card.parentNode, String(out));
+        return;
+      }
+      executeAgentSteps(parsed);
+    }).catch(function (e) {
+      card.textContent = 'Agent failed: ' + String((e && e.message) || e) + '\n\n' + offlineFallback(prompt);
+    });
+  }
+
   function offlineFallback(prompt) {
     void prompt;
     return 'No AI route is available right now, so here is how to switch me on:\n' +
@@ -875,6 +1120,7 @@
       : '(no file open)';
     var system = 'You are a concise coding assistant inside a browser IDE. ' +
       'Help with the user request about the active file. Put code in one fenced block.';
+    if (agentOn()) { sendAIAgent(prompt, context); return; }
     var route = codeRoute();
 
     /* (a) AIHub route (cloud or local, per the user's Settings). */
@@ -954,6 +1200,16 @@
   }
 
   function wireAI() {
+    var agentBox = document.getElementById('cws-agent');
+    if (agentBox) {
+      try { agentBox.checked = lsGet(AGENT_KEY) === '1'; } catch (e) { agentBox.checked = false; }
+      agentBox.addEventListener('change', function () {
+        lsSet(AGENT_KEY, agentBox.checked ? '1' : '0');
+        aiMsg('Agent mode', agentBox.checked
+          ? 'Agent mode ON — the assistant may run up to ' + MAX_AGENT_STEPS + ' tool steps per reply (fs_write / fs_read / fs_list / eval_js) and stops on the first error.'
+          : 'Agent mode OFF — replies only insert when you press Insert.', false);
+      });
+    }
     document.getElementById('cws-aisend').addEventListener('click', sendAI);
     el.aiin.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAI(); }
