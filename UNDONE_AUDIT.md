@@ -67,6 +67,25 @@ Every slice below was run live in headless browsers against the served workspace
 | Edge rerun (full suite) | 15/15 PASS | Same checks as Chrome incl. trained-model answer, HF search/classify, shelf=20, orphans |
 | WebLLM on real GPU (lead, headed Chrome) | PASS | Adapter exposes `shader-f16`; `SmolLM2-360M` real prompt “What is 2+2?” → “4” (91 s incl. one-time download/load) — closes the headless-emulation gap noted above |
 
+## Wave 2/3 (2026-12-20 → 12-24): games, v9.1, lessons, brain, audio — incremental commits on `main`
+
+| Item | Commit(s) | Verification |
+|---|---|---|
+| 9.1 Games trio + library filter | `e94c79a2` | Edge: exactly 3 panels (classifier, RPS Markov, 4D TTT); library 295 games, chips ≥5 only + “More categories (56)” |
+| 200 physics XL | `e94c79a2` | 20 engines × 10 variants; sampled games play levels, 0 errors. Caveat: variants share archetype engines (tuning/themes differ) — not 200 bespoke mechanics |
+| Pinball fix | `1ca3a709` | 2 root causes, 5 lines: Space auto-repeat wiped charge; Lite launch 570 < 846 needed + mirrored right flipper. Autoplay: launches/strikes/scores/drains, 0 pageerrors |
+| Game audio | `e7e19552` (games_audio.js) | Defaults `{sfx:false,music:false}`; per-game seeded loops 365–427 s; toggles persist; Fullscreen/Maximize in all 295 wrappers; Chrome probe PASS (silent defaults, real-click music run) |
+| Code WS (VS Code-like + Agent mode) | `cd34dab0`, `c4b64509` | Virtual-FS shared with `fs_*` tools; 13/13 stub smoke; Agent-mode tool-fence steps; homepage tab parity |
+| Builder studio | `5e9ee1eb`, `f83091cb` | Studio primary (6 steps, sticky bar, sample), legacy demoted; skeleton-true generation (lesson + 300/20 pool + card); HTML upload parse/template |
+| Topbar + Offline/Mode badge | `d79adbf6` | Home/Builder/Manual removed; Lessons far-left plain; manual in Settings; `fa-sliders` vs sun/moon; two-line badge (Edge-verified) |
+| Theme | `04719dec` | Per-version keys, dark default, saved wins, 9.1 legacy fallback only; Edge fresh=dark, saved-light wins |
+| Brain/compose | `03f11df7`, `bd9049c9` | compose 2.0 MB (pools 38/36/50, distinct openers, dedupe, math guard), offline KB 2,530 intents, humanizer SYN 1,809; harnesses 17+13 PASS. Ambition honesty: 90–95 MB/45–50 MB raw-text targets NOT met — real combinatorial content, not padding |
+| Lessons growth | `bd9049c9`, `517220f8`, `28a30e4f`, `3c1cc38d`, `298ea4a8` | Files 2,470, cards 2,469 (parity exact excl. `template.html`); +513 over baseline. Generated batches validated 300/20; browser sample 7/8 PASS (ac pool 264/61 pre-existing bespoke = known exception) |
+| AI figures | `4bef188e`, `c30ca0da` | Inventory: 13,539 static figures (all `<figure>`s static; sims live outside figures); manifest-driven swap with HTML fallback; 4 generated PNGs live; 94-prompt batch written; remainder staged via PROMPTS.md |
+| Homepage | `fc650a23` | Tangent horizontal through point; 9.1 current + More versions; counts synced (2,294 at sync time; lessons now 2,469 — re-sync needed after F1) |
+
+Still open: exhaustive every-lesson half-window h-scroll run; theme default needs no action (implemented per reconfirmation); Dec 5 “delete” target still unnamed; full 13,539-figure AI rollout staged (mechanism + first batch done); 90 MB corpus ambition (see honesty note).
+
 _Evidence for each checked item is appended below as work completes._
 
 ---
