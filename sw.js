@@ -11,6 +11,8 @@ const urlsToCache = [
   './manifest.json',
   './compose_data.js',
   './humanizer_data.js',
+  './humanizer_data_xl.js',
+  './humanizer_data_xl2.js',
   './humanizer.js',
   './offline_data.js',
   './offline_words.js',
