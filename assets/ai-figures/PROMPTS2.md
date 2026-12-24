@@ -166,7 +166,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 8.1 The lift equation at work: lift rising with the square of airspeed.".
 Meaning: The lift equation at work: lift rising with the square of airspeed.
-Must show (exact spelling, values, and units): "Lift grows with speed squared"; "airspeed (m/s)"; "L (N)"; "0"; "30"; "60"; "8820"; "17640"; "30 m/s: 5292 N"; "60 m/s: 17640 N"; "double speed, quadruple lift"; "S 16 m2, CL 0.5, sea level".
+Must show (exact spelling, values, and units): "Lift grows with speed squared"; "airspeed (m/s)"; "L (N)"; "0"; "30"; "60"; "8820"; "17640"; "30 m/s: 4410 N"; "60 m/s: 17640 N"; "double speed, quadruple lift"; "S 16 m2, CL 0.5, sea level".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -179,7 +179,7 @@ File: `lessons/agatha_christie_mystery.html` · Subject: Literature · Static fi
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 From Styles (1920) to Curtain (1975): Poirot's life brackets the Queen's reign.".
 Meaning: Timeline of Christie's career milestones
-Must show (exact spelling, values, and units): "Fifty-six years of murder: the Christie arc"; "1920"; "Styles: Poirot"; "debuts"; "1926"; "Roger Ackroyd"; "+ disappearance"; "1934–39"; "Orient Express,"; "And Then None"; "1952"; "Mousetrap"; "opens"; "1975"; "Curtain:"; "Poirot dies"; "66 novels · 14 collections · 2B+ copies · Dame Commander 1971".
+Must show (exact spelling, values, and units): "Fifty-five years of murder: the Christie arc"; "1920"; "Styles: Poirot"; "debuts"; "1926"; "Roger Ackroyd"; "+ disappearance"; "1934–39"; "Orient Express,"; "And Then None"; "1952"; "Mousetrap"; "opens"; "1975"; "Curtain:"; "Poirot dies"; "66 novels · 14 collections · 2B+ copies · Dame Commander 1971".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### agatha_christie_mystery-fig2 → `agatha_christie_mystery-fig2.png`
