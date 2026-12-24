@@ -78,30 +78,40 @@
     var b = Number(document.getElementById('sim-b').value);
     document.getElementById('sim-a-v').textContent = a;
     document.getElementById('sim-b-v').textContent = b;
-    var rate = a / 100, cap = 40 + b * 3;
-    if (running) { acc += rate * 4; if (acc > cap * 3) acc = cap * 3; }
-    var m1 = Math.round(acc), m2 = Math.round(rate * b);
-    document.getElementById('sim-m1').textContent = String(m1);
-    document.getElementById('sim-m2').textContent = String(m2);
+    var Y0 = 1526, Y1 = 1707;
+    var year = Y0 + Math.floor(tick / 4);
+    if (year > Y1) year = Y1;
+    var out = Math.round(a * 0.6 + b * 0.4);
+    var strain = Math.round(Math.abs(a - b) * 0.5 + (100 - b) * 0.3);
+    if (strain > 100) strain = 100;
+    document.getElementById('sim-m1').textContent = String(out);
+    var m2v = 100 - strain;
+    document.getElementById('sim-m2').textContent = String(m2v);
+    var EV = [[1526,"Babur wins at Panipat"],[1556,"Akbar takes the throne"],[1571,"Fatehpur Sikri rises"],[1600,"the East India Company charters"],[1658,"Aurangzeb expands the empire"],[1707,"empire at its widest - and strained"]];
+    var ev = '';
+    for (var e = 0; e < EV.length; e++) { if (year >= EV[e][0]) ev = EV[e][1]; }
+    var ytxt = year < 0 ? (-year) + ' BCE' : String(year);
     var c = cv.getContext('2d'), W = cv.width, H = cv.height;
     var dk = root.getAttribute('data-theme') === 'dark';
-    c.fillStyle = dk ? '#0a1322' : '#ffffff';
-    c.fillRect(0, 0, W, H);
-    var n = 24, gw = W - 120, bw = gw / n;
-    c.font = 'bold 14px Inter,sans-serif'; c.textAlign = 'left';
-    c.fillStyle = '#4f46e5'; c.fillText('era tracker · year ' + (1 + Math.floor(tick / 10)), 60, 46);
-    c.fillStyle = dk ? '#94a3b8' : '#64748b'; c.fillText('left slider feeds growth · right slider raises the ceiling', 60, 70);
-    for (var i = 0; i < n; i++) {
-      var ph = (i / n) * Math.PI * 2;
-      var v = (0.5 + 0.5 * Math.sin(ph + tick / 12)) * (0.35 + 0.65 * rate);
-      var bh = 40 + v * (H - 200) * (cap / 340);
-      var x = 60 + i * bw, y = H - 60 - bh;
-      c.fillStyle = i % 4 === 0 ? '#d97706' : '#4f46e5';
-      c.fillRect(x + 2, y, bw - 5, bh);
-      if (i % 4 === 0) { c.fillStyle = dk ? '#e2e8f0' : '#0f172a'; c.font = '11px Inter,sans-serif'; c.fillText('E' + (i / 4 + 1), x + 2, H - 42); c.font = 'bold 14px Inter,sans-serif'; }
+    c.fillStyle = dk ? '#0a1322' : '#ffffff'; c.fillRect(0, 0, W, H);
+    c.font = 'bold 15px Inter,sans-serif'; c.textAlign = 'left';
+    c.fillStyle = '#4f46e5'; c.fillText('Ranks and revenue: run the empire - ' + ytxt, 40, 38);
+    c.font = '13px Inter,sans-serif'; c.fillStyle = dk ? '#e2e8f0' : '#0f172a';
+    c.fillText(ev || 'the era opens', 40, 62);
+    function bar(y, label, val, color) {
+      c.fillStyle = dk ? '#94a3b8' : '#475569'; c.font = 'bold 13px Inter,sans-serif';
+      c.fillText(label, 40, y + 16);
+      c.fillStyle = dk ? '#1e293b' : '#e2e8f0'; c.fillRect(210, y, W - 260, 20);
+      c.fillStyle = color; c.fillRect(210, y, (W - 260) * Math.max(0, Math.min(100, val)) / 100, 20);
+      c.fillStyle = dk ? '#e2e8f0' : '#0f172a'; c.fillText(String(Math.round(val)), 216 + (W - 260) * Math.max(0, Math.min(100, val)) / 100, y + 16);
     }
-    c.fillStyle = dk ? '#e2e8f0' : '#0f172a';
-    c.fillText('stock ' + m1 + ' / cap ' + cap + ' · flow ' + m2, 60, H - 20);
+    bar(92, 'Mansab grants', a, '#2563eb');
+    bar(132, 'Land revenue', b, '#d97706');
+    bar(172, 'Cavalry muster', out, '#059669');
+    bar(212, 'Surplus', m2v, '#dc2626');
+    c.font = '13px Inter,sans-serif'; c.fillStyle = dk ? '#94a3b8' : '#64748b';
+    c.fillText('Mansab grants and Land revenue pull against each other: fund one, starve the other, and surplus falls.', 40, 268);
+    c.fillText('Step through the dated turning points and watch which lever each crisis rewards.', 40, 292);
   }
   function loop() { if (running) { tick++; draw(); } requestAnimationFrame(loop); }
   document.getElementById('sim-pause').addEventListener('click', function (ev) {
