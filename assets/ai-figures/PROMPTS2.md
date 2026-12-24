@@ -310,7 +310,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Bearings 060° from A and 300° from B cross at the fix. Symmetry puts it 20 NM east of A; the 060° line then fixes it 34.6 NM north, exactly 40 NM from either station.".
 Meaning: Two-station bearing fix: stations A and B 40 nautical miles apart, bearings 060 and 300 intersect at a fix 34.6 nautical miles north of the baseline midpoint
-Must show (exact spelling, values, and units): "Fix from two bearings: 060 from A and 300 from B"; "stations 40 NM apart; fix 40 NM from each station"; "A"; "B"; "FIX"; "060°"; "300°"; "20 NM"; "34.6 NM"; "range from A = 40 NM on bearing 060 (20 east, 34.6 north)"; "baseline A–B = 40 NM".
+Must show (exact spelling, values, and units): "Fix from two bearings: 030 from A and 330 from B"; "stations 40 NM apart; fix 40 NM from each station"; "A"; "B"; "FIX"; "030°"; "330°"; "20 NM"; "34.6 NM"; "range from A = 40 NM on bearing 030 (20 east, 34.6 north)"; "baseline A–B = 40 NM".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
