@@ -84,7 +84,13 @@ Every slice below was run live in headless browsers against the served workspace
 | AI figures | `4bef188e`, `c30ca0da` | Inventory: 13,539 static figures (all `<figure>`s static; sims live outside figures); manifest-driven swap with HTML fallback; 4 generated PNGs live; 94-prompt batch written; remainder staged via PROMPTS.md |
 | Homepage | `fc650a23` | Tangent horizontal through point; 9.1 current + More versions; counts synced (2,294 at sync time; lessons now 2,469 — re-sync needed after F1) |
 
-Still open: exhaustive every-lesson half-window h-scroll run; theme default needs no action (implemented per reconfirmation); Dec 5 “delete” target still unnamed; full 13,539-figure AI rollout staged (mechanism + first batch done); 90 MB corpus ambition (see honesty note).
+Still open: exhaustive every-lesson half-window h-scroll run; theme default needs no action (implemented per reconfirmation); Dec 5 “delete” target still unnamed; full 13,539-figure AI rollout staged (mechanism + prompts + first 6 PNGs done).
+
+## Corpus expansion close-out (2026-12-24)
+
+- Chatbot corpus: **96,086,125 bytes / 261,290 entries** (`a60a44f6`): 16 lesson-mined shards (slots G–V), 9% dedupe, idle-deferred load (chat answers from baseline 2,530 first; full count in ~27 s local), prefix-indexed matcher 38–82 ms; harness 10/10, browser-verified 9.0/9.1 0 errors. Caveats: ~1.1 GB heap with all shards resident (low-end devices unverified).
+- Humanizer: **543,488 bytes** (`41c64396`): SYN 2,847 / TELLS 6,550, stoplist-protected, harness 5/5. The 45–50 MB target is documented unreachable from real attested variation in this corpus (~7,300 supportable entries) — no padding applied.
+- Figures: 6 generated PNGs live in the manifest (AC circuits ×4, acids/bases ×2); 94-prompt batch covers 12 lessons; the remaining ~13.4k figures swap automatically as PNGs are generated into `assets/ai-figures/` (HTML fallback otherwise).
 
 _Evidence for each checked item is appended below as work completes._
 
