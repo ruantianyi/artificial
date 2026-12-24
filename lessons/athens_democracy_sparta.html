@@ -74,34 +74,46 @@
   function draw() {
     var cv = document.getElementById('sim-main');
     if (!cv) return;
-    var a = Number(document.getElementById('sim-a').value);
-    var b = Number(document.getElementById('sim-b').value);
+    var a = Number(document.getElementById('sim-a').value); // Fleet funding
+    var b = Number(document.getElementById('sim-b').value); // Grain reserves
     document.getElementById('sim-a-v').textContent = a;
     document.getElementById('sim-b-v').textContent = b;
-    var rate = a / 100, cap = 40 + b * 3;
-    if (running) { acc += rate * 4; if (acc > cap * 3) acc = cap * 3; }
-    var m1 = Math.round(acc), m2 = Math.round(rate * b);
-    document.getElementById('sim-m1').textContent = String(m1);
-    document.getElementById('sim-m2').textContent = String(m2);
+    var year = 510 - Math.floor(tick / 8);
+    if (year < 404) year = 404;
+    var naval = a;
+    var phalanx = Math.round(b * 0.7 + (100 - a) * 0.3);
+    var strength = Math.round(naval * 0.55 + phalanx * 0.45);
+    var tension = Math.round(Math.abs(a - b) * 0.6 + (b < 25 ? 25 : 0) + (a > 80 ? 12 : 0));
+    if (tension > 100) tension = 100;
+    document.getElementById('sim-m1').textContent = String(strength);
+    document.getElementById('sim-m2').textContent = String(tension);
+    var events = [[490, 'Marathon 490: hoplites win on land'], [480, 'Salamis 480: the fleet saves Greece'], [431, '431: Peloponnesian War begins'], [430, '430: plague in the crowded city'], [413, '413: Syracuse disaster, fleet lost'], [405, '405: Aegospotami, grain route cut'], [404, '404: Athens surrenders to Sparta']];
+    var ev = '510-490: Athens builds its fleet and democracy';
+    for (var e = 0; e < events.length; e++) { if (year <= events[e][0]) ev = events[e][1]; }
+    if (year <= 405 && a < 30) ev += ' - fleet too weak to guard the grain ships';
+    if (year <= 430 && b < 25) ev += ' - low grain: hunger feeds the plague';
     var c = cv.getContext('2d'), W = cv.width, H = cv.height;
     var dk = root.getAttribute('data-theme') === 'dark';
-    c.fillStyle = dk ? '#0a1322' : '#ffffff';
-    c.fillRect(0, 0, W, H);
-    var n = 24, gw = W - 120, bw = gw / n;
-    c.font = 'bold 14px Inter,sans-serif'; c.textAlign = 'left';
-    c.fillStyle = '#4f46e5'; c.fillText('era tracker · year ' + (1 + Math.floor(tick / 10)), 60, 46);
-    c.fillStyle = dk ? '#94a3b8' : '#64748b'; c.fillText('left slider feeds growth · right slider raises the ceiling', 60, 70);
-    for (var i = 0; i < n; i++) {
-      var ph = (i / n) * Math.PI * 2;
-      var v = (0.5 + 0.5 * Math.sin(ph + tick / 12)) * (0.35 + 0.65 * rate);
-      var bh = 40 + v * (H - 200) * (cap / 340);
-      var x = 60 + i * bw, y = H - 60 - bh;
-      c.fillStyle = i % 4 === 0 ? '#d97706' : '#4f46e5';
-      c.fillRect(x + 2, y, bw - 5, bh);
-      if (i % 4 === 0) { c.fillStyle = dk ? '#e2e8f0' : '#0f172a'; c.font = '11px Inter,sans-serif'; c.fillText('E' + (i / 4 + 1), x + 2, H - 42); c.font = 'bold 14px Inter,sans-serif'; }
+    c.fillStyle = dk ? '#0a1322' : '#ffffff'; c.fillRect(0, 0, W, H);
+    c.font = 'bold 15px Inter,sans-serif'; c.textAlign = 'left';
+    c.fillStyle = '#4f46e5'; c.fillText('Athens vs Sparta - year ' + year + ' BCE', 40, 38);
+    c.font = '13px Inter,sans-serif'; c.fillStyle = dk ? '#e2e8f0' : '#0f172a';
+    c.fillText(ev, 40, 62);
+    function bar(y, label, val, color) {
+      c.fillStyle = dk ? '#94a3b8' : '#475569'; c.font = 'bold 13px Inter,sans-serif';
+      c.fillText(label, 40, y + 16);
+      c.fillStyle = dk ? '#1e293b' : '#e2e8f0'; c.fillRect(190, y, W - 240, 20);
+      c.fillStyle = color; c.fillRect(190, y, (W - 240) * val / 100, 20);
+      c.fillStyle = dk ? '#e2e8f0' : '#0f172a'; c.fillText(String(Math.round(val)), 196 + (W - 240) * val / 100, y + 16);
     }
-    c.fillStyle = dk ? '#e2e8f0' : '#0f172a';
-    c.fillText('stock ' + m1 + ' / cap ' + cap + ' · flow ' + m2, 60, H - 20);
+    bar(92, 'Fleet (triremes)', naval, '#2563eb');
+    bar(132, 'Phalanx (fed ranks)', phalanx, '#d97706');
+    bar(172, 'City strength', strength, '#059669');
+    bar(212, 'Civic tension', tension, '#dc2626');
+    c.font = '13px Inter,sans-serif'; c.fillStyle = dk ? '#94a3b8' : '#64748b';
+    c.fillText('Fleet funding feeds the navy; grain feeds the phalanx and the city.', 40, 268);
+    c.fillText('Starve either one and tension climbs - Sparta is watching.', 40, 292);
+    c.fillText('Watch 480 (fleet saves Greece) and 413-404 (a lost fleet starves Athens).', 40, 316);
   }
   function loop() { if (running) { tick++; draw(); } requestAnimationFrame(loop); }
   document.getElementById('sim-pause').addEventListener('click', function (ev) {
