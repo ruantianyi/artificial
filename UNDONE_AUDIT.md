@@ -90,7 +90,7 @@ Still open: exhaustive every-lesson half-window h-scroll run; theme default need
 
 - Chatbot corpus: **96,086,125 bytes / 261,290 entries** (`a60a44f6`): 16 lesson-mined shards (slots G–V), 9% dedupe, idle-deferred load (chat answers from baseline 2,530 first; full count in ~27 s local), prefix-indexed matcher 38–82 ms; harness 10/10, browser-verified 9.0/9.1 0 errors. Caveats: ~1.1 GB heap with all shards resident (low-end devices unverified).
 - Humanizer: **543,488 bytes** (`41c64396`): SYN 2,847 / TELLS 6,550, stoplist-protected, harness 5/5. The 45–50 MB target is documented unreachable from real attested variation in this corpus (~7,300 supportable entries) — no padding applied.
-- Figures: 6 generated PNGs live in the manifest (AC circuits ×4, acids/bases ×2); 94-prompt batch covers 12 lessons; the remaining ~13.4k figures swap automatically as PNGs are generated into `assets/ai-figures/` (HTML fallback otherwise).
+- Figures: 9 generated PNGs live (AC circuits ×4, acids/bases ×5) (`2509e2bf`); swap verified PASS in Chrome+Edge incl. blocked-PNG fallback (HTML figure kept, 0 pageerrors, no broken images). Lessons now 2,517 cards (batch G `d3ad706a`: Bryophytes, Plankton, Herpetology). The remaining ~13.4k figures swap automatically as PNGs are generated into `assets/ai-figures/` (HTML fallback otherwise); the exhaustive half-window scroll sweep is running (`.qa_tmp/scroll_sweep.json`).
 
 _Evidence for each checked item is appended below as work completes._
 
