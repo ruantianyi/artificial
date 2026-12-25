@@ -500,9 +500,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### animal_nutrition_feeding-fig6 → `animal_nutrition_feeding-fig6.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure Nitrogen balance of the worked cow: 607 g in, 166 g out in milk, 442 g to manure, with the 37 g daily saving from a 1-point CP cut.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure Nitrogen balance of the worked cow: 607 g in, 166 g out in milk, 441 g to manure, with the 37 g daily saving from a 1-point CP cut.".
 Meaning: Where eaten nitrogen goes: the dairy cow nitrogen balance
-Must show (exact spelling, values, and units): "Where eaten nitrogen goes: the dairy cow nitrogen balance"; "grams of N per day at 23 kg DMI and 16.5% CP, milk held"; "Intake 607 g N/d"; "23 kg DM at 16.5% CP, divided by 6.25"; "Milk 166 g"; "32 kg milk at 3.3% protein"; "Manure 442 g"; "the remainder to manage"; "cut CP to 15.5%: save 37 g/d"; "Only about 27% of eaten nitrogen leaves in milk; manure carries the rest.".
+Must show (exact spelling, values, and units): "Where eaten nitrogen goes: the dairy cow nitrogen balance"; "grams of N per day at 23 kg DMI and 16.5% CP, milk held"; "Intake 607 g N/d"; "23 kg DM at 16.5% CP, divided by 6.25"; "Milk 166 g"; "32 kg milk at 3.3% protein"; "Manure 441 g"; "the remainder to manage"; "cut CP to 15.5%: save 37 g/d"; "Only about 27% of eaten nitrogen leaves in milk; manure carries the rest.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
