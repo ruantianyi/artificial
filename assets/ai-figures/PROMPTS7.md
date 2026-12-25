@@ -563,7 +563,7 @@ File: `lessons/architectural_drawing_scale.html` · Subject: Architecture &amp; 
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The same 10 metre wall drawn at 1:20 (500 mm), 1:50 (200 mm) and 1:100 (100 mm), showing how the denominator alone sets the paper size.".
 Meaning: Bars show one 10 metre wall drawn at 1 to 20 as 500 millimetres, at 1 to 50 as 200 millimetres, and at 1 to 100 as 100 millimetres
-Must show (exact spelling, values, and units): "One 10 m wall at three scales"; "paper lengths drawn true to the millimetre (1 px = 1 mm); all three bars are the"; "1:20"; "500 mm"; "1:50"; "200 mm"; "1:100"; "100 mm"; "10,000 mm / 20 = 500 &nbsp;&middot;&nbsp; 10,000 / 50 = 200 &nbsp;&middot;&nbsp;"; "halving the denominator doubles the drawing: 1:20 is 5x longer on paper than 1:1".
+Must show (exact spelling, values, and units): "One 10 m wall at three scales"; "paper lengths drawn true to the millimetre (1 px = 1 mm); all three bars are the"; "1:20"; "500 mm"; "1:50"; "200 mm"; "1:100"; "100 mm"; "10,000 mm / 20 = 500 &nbsp;&middot;&nbsp; 10,000 / 50 = 200 &nbsp;&middot;&nbsp;"; "halving the denominator doubles the drawing: 1:20 is 5x longer on paper than 1:100".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### architectural_drawing_scale-fig2 → `architectural_drawing_scale-fig2.png`
