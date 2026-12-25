@@ -117,7 +117,7 @@ File: `lessons/augustine_confessions.html` · Subject: Philosophy · Static figu
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Three philosophies in, one conversion out: Manichean, sceptic, Platonist, Christian.".
 Meaning: Augustine timeline with three worldviews
-Must show (exact spelling, values, and units): "Thirty-two years restless, forty-four a bishop"; "354"; "Thagaste"; "373"; "Manichean,"; "9 years"; "386"; "tolle lege,"; "age 32"; "395"; "bishop of"; "Hippo"; "430"; "dies 76"; "MANICHEAN"; "two gods"; "SCEPTIC"; "doubt all"; "PLATONIST"; "then Christian".
+Must show (exact spelling, values, and units): "Thirty-two years restless, thirty-five a bishop"; "354"; "Thagaste"; "373"; "Manichean,"; "9 years"; "386"; "tolle lege,"; "age 32"; "395"; "bishop of"; "Hippo"; "430"; "dies 76"; "MANICHEAN"; "two gods"; "SCEPTIC"; "doubt all"; "PLATONIST"; "then Christian".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### augustine_confessions-fig2 → `augustine_confessions-fig2.png`
@@ -193,7 +193,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Each loop around the cycle converts ice loss into extra absorbed heat and further warming.".
 Meaning: Ice-albedo feedback loop and amplification chart
-Must show (exact spelling, values, and units): "Ice-albedo positive feedback loop"; "Warming +1 C"; "initial forcing"; "Ice melts"; "extent + thickness fall"; "Albedo falls 0.7 to 0.1"; "dark ocean exposed"; "+204 W/m2 absorbed"; "more melt: loop closes"; "Amplification factor ~ 4x: Arctic ~0.6 C/decade vs global ~0.2 C/decade"; "global"; "arctic"; "relative warming rate".
+Must show (exact spelling, values, and units): "Ice-albedo positive feedback loop"; "Warming +1 C"; "initial forcing"; "Ice melts"; "extent + thickness fall"; "Albedo falls 0.7 to 0.1"; "dark ocean exposed"; "+204 W/m2 absorbed"; "more melt: loop closes"; "Amplification factor ~ 3x: Arctic ~0.6 C/decade vs global ~0.2 C/decade"; "global"; "arctic"; "relative warming rate".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### arctic_ocean_systems-fig6 → `arctic_ocean_systems-fig6.png`
@@ -344,7 +344,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Point counts up to a height bound: flat for rank $0$, growing for rank $1$.".
 Meaning: Plot comparing point counts up to height bound for rank 0 and rank 1 curves
-Must show (exact spelling, values, and units): "height bound B (max coordinate size)"; "# points with H ≤ B"; "rank 0: stays at 6"; "rank 1: grows ~ (log B)²"; "y² = x³ + 1 (rank 0) vs y² = x³ − 2 (rank 1)".
+Must show (exact spelling, values, and units): "height bound B (max coordinate size)"; "# points with H ≤ B"; "rank 0: stays at 6"; "rank 1: grows ~ (log B)^{1/2}"; "y² = x³ + 1 (rank 0) vs y² = x³ − 2 (rank 1)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### arithmetic_geometry_intro-fig5 → `arithmetic_geometry_intro-fig5.png`
@@ -370,8 +370,8 @@ File: `lessons/augmented_reality_systems.html` · Subject: Computer Science · S
 ### augmented_reality_systems-fig1 → `augmented_reality_systems-fig1.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The AR pipeline as five stages with sample millisecond costs summing to 30 ms against a 20 ms comfort target. Tracking and rendering dominate the budget, which is why Chapters 2 and 4 matter.".
-Meaning: Pipeline diagram: capture 4 ms, track 6 ms, register 2 ms, render 9 ms, display 8 ms, totalling 30 ms versus a 20 ms comfort target line
-Must show (exact spelling, values, and units): "The AR pipeline sums to 30 ms against a 20 ms comfort target"; "capture, track, register, render, display: every stage adds motion-to-photon del"; "CAPTURE"; "4 ms"; "TRACK"; "6 ms"; "REGISTER"; "2 ms"; "RENDER"; "9 ms"; "DISPLAY"; "8 ms"; "4"; "6"; "9"; "8"; "20 ms comfort target"; "0 ms"; "30 ms total"; "Cutting render 9 to 4 ms and tracking 6 to 3 ms lands at 22 ms (Chapter 1 exampl".
+Meaning: Pipeline diagram: capture 4 ms, track 6 ms, readout 3 ms, render 9 ms, display 8 ms, totalling 30 ms versus a 20 ms comfort target line
+Must show (exact spelling, values, and units): "The AR pipeline sums to 30 ms against a 20 ms comfort target"; "capture, track, register, render, display: every stage adds motion-to-photon del"; "CAPTURE"; "4 ms"; "TRACK"; "6 ms"; "READOUT"; "3 ms"; "RENDER"; "9 ms"; "DISPLAY"; "8 ms"; "4"; "6"; "9"; "8"; "20 ms comfort target"; "0 ms"; "30 ms total"; "Cutting render 9 to 4 ms and tracking 6 to 3 ms lands at 22 ms (Chapter 1 exampl".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### augmented_reality_systems-fig2 → `augmented_reality_systems-fig2.png`
@@ -513,9 +513,9 @@ File: `lessons/athletics_running_events.html` · Subject: Sports & Exercise Scie
 
 ### athletics_running_events-fig1 → `athletics_running_events-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Segment average speeds for a model 10.07 s sprinter rise through acceleration, peak at 12.2 m/s over 60-80 m, then decay slightly as fatigue and air drag bite. The race average (9.9 m/s) sits well below the peak.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Segment average speeds for a model 10.07 s sprinter rise through acceleration, peak at 12.2 m/s over 50-70 m, then decay slightly as fatigue and air drag bite. The race average (9.9 m/s) sits well below the peak.".
 Meaning: ch1seg
-Must show (exact spelling, values, and units): "Speed builds, peaks, then fades slightly"; "average speed in each 10 m segment (m/s), model 10.07 s sprinter"; "5.3"; "0-10m"; "8.3"; "10-20m"; "10.0"; "20-30m"; "11.1"; "30-40m"; "11.8"; "40-50m"; "12.2"; "50-60m"; "60-70m"; "11.9"; "70-80m"; "11.6"; "80-90m"; "11.4"; "90-100m"; "peak segment speed 12.2 m/s = 43.9 km/h over 60-80 m; race average is only 9.9 m".
+Must show (exact spelling, values, and units): "Speed builds, peaks, then fades slightly"; "average speed in each 10 m segment (m/s), model 10.07 s sprinter"; "5.3"; "0-10m"; "8.3"; "10-20m"; "10.0"; "20-30m"; "11.1"; "30-40m"; "11.8"; "40-50m"; "12.2"; "50-60m"; "60-70m"; "11.9"; "70-80m"; "11.6"; "80-90m"; "11.4"; "90-100m"; "peak segment speed 12.2 m/s = 43.9 km/h over 50-70 m; race average is only 9.9 m".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### athletics_running_events-fig2 → `athletics_running_events-fig2.png`
@@ -543,7 +543,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Standard 400 m track geometry: two 84.39 m straights and two semicircles. The running-line radius of 36.80 m makes lane 1 exactly 400.00 m, and the 7.67 m per-lap stagger previews Chapter 4 hurdle distances.".
 Meaning: ch5trk
-Must show (exact spelling, values, and units): "Why a 400 m lap needs lane stagger"; "outer lanes are longer, so 400 m starters line up ahead"; "finish"; "400 m standard track"; "straights 84.39 m + 2 x semicircles r = 36.50 m (36.80 m running line)"; "r"; "lane 1 running line = 400.00 m; each lane out adds 2pi x 1.22 = 7.67 m per lap"; "stagger = (r + 1.22) - r per semicircle, doubled per lap".
+Must show (exact spelling, values, and units): "Why a 400 m lap needs lane stagger"; "outer lanes are longer, so 400 m starters line up ahead"; "finish"; "400 m standard track"; "straights 84.39 m + 2 x semicircles r = 36.50 m (36.80 m running line)"; "r"; "lane 1 running line = 400.00 m; each lane out adds 2pi x 1.22 = 7.67 m per lap"; "stagger = 2pi x ((r + 1.22) - r) per lap".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### athletics_running_events-fig6 → `athletics_running_events-fig6.png`
