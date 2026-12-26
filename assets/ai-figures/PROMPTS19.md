@@ -1,4 +1,4 @@
-# AI figure prompts �?batch 16
+# AI figure prompts �?batch 19
 
 How to use: generate one PNG per prompt, exactly 1600x900 px (16:9, matches the 800x450 figure frame at 2x).
 Save it as `assets/ai-figures/<key>.png` using the key under each heading, then add `"key": "<key>.png"`
@@ -54,9 +54,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### atmospheric_chemistry_aerosols-fig6 �?`atmospheric_chemistry_aerosols-fig6.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Greenhouse gases force about +3.3 W/m2, aerosols about -1.3 W/m2, for net anthropogenic forcing near +2.7 W/m2. Aerosols mask roughly 40 percent of greenhouse forcing.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Greenhouse gases force about +3.3 W/m2, aerosols about -1.3 W/m2 and other agents about +0.7 W/m2, for net anthropogenic forcing near +2.7 W/m2. Aerosols mask roughly 40 percent of greenhouse forcing.".
 Meaning: Aerosols mask part of greenhouse warming
-Must show (exact spelling, values, and units): "Aerosols mask part of greenhouse warming"; "effective radiative forcing since 1750, W/m2 (IPCC AR6 scale)"; "Greenhouse gases"; "3.3"; "long-lived, well mixed, positive"; "Aerosols (net)"; "-1.3"; "short-lived, regional, mostly scattering (negative)"; "Net anthropogenic"; "2.7"; "aerosols hide roughly 40% of GHG forcing"; "cleaning the air removes the mask faster than CO2 falls: plan for both".
+Must show (exact spelling, values, and units): "Aerosols mask part of greenhouse warming"; "effective radiative forcing since 1750, W/m2 (IPCC AR6 scale)"; "Greenhouse gases"; "3.3"; "long-lived, well mixed, positive"; "Aerosols (net)"; "-1.3"; "short-lived, regional, mostly scattering (negative)"; "Net anthropogenic"; "2.7"; "others +0.7"; "aerosols hide roughly 40% of GHG forcing"; "cleaning the air removes the mask faster than CO2 falls: plan for both".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -95,9 +95,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### atomic_clocks_standards-fig5 �?`atomic_clocks_standards-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Chain from worldwide clocks through the BIPM weighted mean (TAI) to steered UTC and civil time; TAI - UTC equals 37 s, with 27 leap seconds inserted 1972-2016 and GPS time 18 s behind TAI.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Chain from worldwide clocks through the BIPM weighted mean (TAI) to steered UTC and civil time; TAI - UTC equals 37 s, with 27 leap seconds inserted 1972-2016 and GPS time 19 s behind TAI.".
 Meaning: Chain from worldwide atomic clocks to BIPM weighted mean TAI, steered UTC, and civil time, with TAI minus UTC equals 37 seconds and 27 leap seconds.
-Must show (exact spelling, values, and units): "From laboratory clocks to civil time: TAI into UTC"; "about 400 atomic clocks in 80 laboratories feed one weighted mean"; "Clocks worldwide"; "Cs, Rb, optical"; "BIPM mean"; "TAI scale"; "Steered UTC"; "TAI minus leap offset"; "Civil time"; "everywhere"; "TAI runs ahead of UTC by the leap-second count: 37 s since 2017"; "UTC inserts a leap second (23:59:60) to stay within 0.9 s of Earth rotation"; "27 leap seconds inserted 1972-2016; none since 2017"; "GPS time keeps no leaps: GPS is 18 s behind TAI today".
+Must show (exact spelling, values, and units): "From laboratory clocks to civil time: TAI into UTC"; "about 400 atomic clocks in 80 laboratories feed one weighted mean"; "Clocks worldwide"; "Cs, Rb, optical"; "BIPM mean"; "TAI scale"; "Steered UTC"; "TAI minus leap offset"; "Civil time"; "everywhere"; "TAI runs ahead of UTC by the leap-second count: 37 s since 2017"; "UTC inserts a leap second (23:59:60) to stay within 0.9 s of Earth rotation"; "27 leap seconds inserted 1972-2016; none since 2017"; "GPS time keeps no leaps: GPS is 19 s behind TAI today".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### atomic_clocks_standards-fig6 �?`atomic_clocks_standards-fig6.png`
@@ -241,7 +241,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Signals 90, 110 and 130 around the true common value 100: the winning signal overshoots by 30, so naive bidding loses 30 first-price or 10 second-price.".
 Meaning: Signal estimates 90, 110, 130 against true common value 100; naive second-price pays 110 and loses 10
-Must show (exact spelling, values, and units): "The winner's estimate is the most optimistic"; "one true value 100; three signals 90, 110, 130"; "90"; "signal A"; "110"; "signal B"; "130"; "signal C wins"; "true value V = 100"; "naive second-price pays 110 &gt; 100: loss 10; naive first-price pays 130: loss ".
+Must show (exact spelling, values, and units): "The winner's estimate is the most optimistic"; "one true value 100; three signals 90, 110, 130"; "90"; "signal A"; "110"; "signal B"; "130"; "signal C wins"; "true value V = 100"; "naive second-price pays 110 &gt; 100: loss 10; naive first-price pays 130: loss 30";.
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### auction_and_market_design-fig6 �?`auction_and_market_design-fig6.png`
@@ -275,21 +275,21 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Expected tickets per production in a 180-seat hall: two familiar anchors at 68% occupancy, two new pieces at 41%. The anchors sell 1,958 of the 2,770 expected tickets and fund the risk.".
 Meaning: Bars show expected tickets 979, 979, 443 and 369 for four productions, totalling 2770 of 4860 seats
-Must show (exact spelling, values, and units): "Familiar anchors carry the season; new work needs them"; "expected tickets per production at 180 seats a night"; "979"; "Anchor A · 8 perfs"; "Anchor B · 8 perfs"; "443"; "New piece · 6 perfs"; "369"; "Local piece · 5 perfs"; "Expected tickets 2,770 of 4,860 (57%) · anchors at 68% occupancy, new work at 41".
+Must show (exact spelling, values, and units): "Familiar anchors carry the season; new work needs them"; "expected tickets per production at 180 seats a night"; "979"; "Anchor A · 8 perfs"; "Anchor B · 8 perfs"; "443"; "New piece · 6 perfs"; "369"; "Local piece · 5 perfs"; "Expected tickets 2,770 of 4,860 (57%) · anchors at 68% occupancy, new work at 41%".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### audience_community_theatre-fig4 �?`audience_community_theatre-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The worked funnel: 25,000 impressions, 1,000 visits (4.0%), 180 bookings (18% of visits, 0.72% overall) from a £540 spend, which is £3.00 per booking.".
 Meaning: Funnel blocks show 25000 impressions, 1000 visits at 4 percent and 180 bookings at 18 percent of visits, cost 3 pounds per booking
-Must show (exact spelling, values, and units): "One campaign as a funnel: reach, visits, bookings"; "£540 of social posts and leaflets in the worked season"; "Impressions 25,000"; "25,000 people reached"; "Visits 1,000"; "1,000 visited · 4.0% of impressions"; "Bookings 180"; "180 booked · 18% of visits · 0.72% overall"; "Block widths use a square-root scale so bookings stay visible; labels give true ".
+Must show (exact spelling, values, and units): "One campaign as a funnel: reach, visits, bookings"; "£540 of social posts and leaflets in the worked season"; "Impressions 25,000"; "25,000 people reached"; "Visits 1,000"; "1,000 visited · 4.0% of impressions"; "Bookings 180"; "180 booked · 18% of visits · 0.72% overall"; "Block widths use a square-root scale so bookings stay visible; labels give true counts · £540 spend · £3.00 per booking".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### audience_community_theatre-fig5 �?`audience_community_theatre-fig5.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Who came back: 82 of 240 first-timers (34%) within the season, and 291 of 410 regulars (71%) the following season. Closing half the gap is worth more than any single advert.".
 Meaning: Bars show 240 first-timers of whom 82 returned at 34 percent, and 410 regulars of whom 291 returned at 71 percent
-Must show (exact spelling, values, and units): "Regulars return; first-timers need a second invitation"; "who came back, counted head by head"; "240"; "first-timers"; "82 · 34%"; "returned"; "410"; "regulars"; "291 · 71%"; "Return within the season (first-timers) and next season (regulars) · the 34% is ".
+Must show (exact spelling, values, and units): "Regulars return; first-timers need a second invitation"; "who came back, counted head by head"; "240"; "first-timers"; "82 · 34%"; "returned"; "410"; "regulars"; "291 · 71%"; "Return within the season (first-timers) and next season (regulars) · the 34% is the opportunity".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### audience_community_theatre-fig6 �?`audience_community_theatre-fig6.png`
@@ -357,7 +357,7 @@ File: `lessons/audiovisual_translation_subtitling.html` · Subject: Translation,
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Four lanes show the same foreign dialogue reaching the viewer four ways: dubbing replaces the voice, subtitling adds translated text, voice-over layers translation over a faint original, and SDH captions add same-language text plus sounds and speakers.".
 Meaning: Four AVT modes as lanes: dubbing replaces the voice, subtitling adds text, voice-over keeps the original faintly audible, SDH adds sound and speaker labels in the same language
-Must show (exact spelling, values, and units): "Four modes, one decision: what reaches the viewer?"; "same foreign dialogue on screen - four different contracts with the audience"; "Dubbing"; "translated voice replaces the actor voice"; "watch the lips"; "Subtitling"; "translated text at the foot of the picture"; "read while watching"; "Voice-over"; "translated voice over the faint original"; "original still audible"; "SDH captions"; "same-language text plus sounds and speakers"; "for deaf viewers"; "choice depends on audience, rights, budget and house rules - not on taste alone"; "audio description (Chapter 5) is a fifth service: a spoken track describing the ".
+Must show (exact spelling, values, and units): "Four modes, one decision: what reaches the viewer?"; "same foreign dialogue on screen - four different contracts with the audience"; "Dubbing"; "translated voice replaces the actor voice"; "watch the lips"; "Subtitling"; "translated text at the foot of the picture"; "read while watching"; "Voice-over"; "translated voice over the faint original"; "original still audible"; "SDH captions"; "same-language text plus sounds and speakers"; "for deaf viewers"; "choice depends on audience, rights, budget and house rules - not on taste alone"; "audio description (Chapter 5) is a fifth service: a spoken track describing the picture".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### audiovisual_translation_subtitling-fig2 �?`audiovisual_translation_subtitling-fig2.png`
@@ -405,14 +405,14 @@ File: `lessons/aurora_magnetosphere.html` · Subject: Earth Science · Static fi
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "(no caption)".
 Meaning: Parker spiral solar wind magnetic field with Earth at one astronomical unit
-Must show (exact spelling, values, and units): "Sun"; "Earth at 1 AU"; "Solar rotation winds frozen-in field into a spiral (about 45 degrees at Earth fo".
+Must show (exact spelling, values, and units): "Sun"; "Earth at 1 AU"; "Solar rotation winds frozen-in field into a spiral (about 45 degrees at Earth for 400 km/s wind".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aurora_magnetosphere-fig2 �?`aurora_magnetosphere-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "(no caption)".
 Meaning: Magnetosphere anatomy with magnetopause bow shock and tail
-Must show (exact spelling, values, and units): "Earth"; "Magnetopause"; "Bow shock"; "Tail lobes + plasma sheet"; "Dayside cavity squeezed by wind; long tail downstream. Sheath plasma flows aroun".
+Must show (exact spelling, values, and units): "Earth"; "Magnetopause"; "Bow shock"; "Tail lobes + plasma sheet"; "Dayside cavity squeezed by wind; long tail downstream. Sheath plasma flows around.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aurora_magnetosphere-fig3 �?`aurora_magnetosphere-fig3.png`
@@ -426,7 +426,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "(no caption)".
 Meaning: Substorm cycle growth onset recovery panels
-Must show (exact spelling, values, and units): "Growth: lobes load"; "Onset: breakup"; "Recovery: relax"; "About an hour: loading, explosive release near Earth, then relaxation toward dip".
+Must show (exact spelling, values, and units): "Growth: lobes load"; "Onset: breakup"; "Recovery: relax"; "About an hour: loading, explosive release near Earth, then relaxation toward dipole.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aurora_magnetosphere-fig5 �?`aurora_magnetosphere-fig5.png`
@@ -453,7 +453,7 @@ File: `lessons/autoimmunity_mechanisms.html` · Subject: Biology · Static figur
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 A model thymic day: 80,000,000 thymocytes narrow to 1,600,000 (2%) after positive selection, then 1,120,000 exported after 30% are deleted for strong self-binding. Central tolerance is severe but leaky at the margins.".
 Meaning: Funnel showing 80 million thymocytes, 1.6 million passing positive selection at 2 percent, and 1.12 million exported after negative selection deletes 30 percent
-Must show (exact spelling, values, and units): "Thymic selection is a strict funnel"; "one model day in a young adult thymus · band widths schematic, numbers exact"; "CD4+CD8+ thymocytes enter: 80,000,000"; "receptors freshly rearranged, mostly useless"; "Pass positive selection (2%): 1,600,000"; "weak self-MHC binding rescues the cell"; "Exported naive T cells: 1,120,000"; "30% strongly self-reactive clones deleted"; "Death by neglect removes 78,400,000 cells that bind no MHC usefully."; "AIRE shows tissue antigens in the medulla so tissue-reactive clones meet their f"; "Even after screening, low-affinity self-reactive clones reach the periphery.".
+Must show (exact spelling, values, and units): "Thymic selection is a strict funnel"; "one model day in a young adult thymus · band widths schematic, numbers exact"; "CD4+CD8+ thymocytes enter: 80,000,000"; "receptors freshly rearranged, mostly useless"; "Pass positive selection (2%): 1,600,000"; "weak self-MHC binding rescues the cell"; "Exported naive T cells: 1,120,000"; "30% strongly self-reactive clones deleted"; "Death by neglect removes 78,400,000 cells that bind no MHC usefully."; "AIRE shows tissue antigens in the medulla so tissue-reactive clones meet their fate early."; "Even after screening, low-affinity self-reactive clones reach the periphery.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autoimmunity_mechanisms-fig2 �?`autoimmunity_mechanisms-fig2.png`
@@ -467,14 +467,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 HLA-B27 carriage: about 85% in ankylosing spondylitis versus 8% in European-ancestry controls (odds ratio near 65). Strong genetic risk still requires environmental and repertoire events to declare disease.".
 Meaning: Bars showing HLA-B27 positive frequency 85 percent in ankylosing spondylitis patients versus 8 percent in controls, odds ratio about 65
-Must show (exact spelling, values, and units): "HLA-B27 is strikingly enriched in ankylosing spondylitis"; "European-ancestry cohorts · percent carrying HLA-B27"; "0%"; "25%"; "50%"; "75%"; "85%"; "AS patients"; "8%"; "controls"; "Odds ratio ≈ 65: B27 carriage massively raises AS odds, yet most carriers never ".
+Must show (exact spelling, values, and units): "HLA-B27 is strikingly enriched in ankylosing spondylitis"; "European-ancestry cohorts · percent carrying HLA-B27"; "0%"; "25%"; "50%"; "75%"; "85%"; "AS patients"; "8%"; "controls"; "Odds ratio ≈ 65: B27 carriage massively raises AS odds, yet most carriers never develop disease.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autoimmunity_mechanisms-fig4 �?`autoimmunity_mechanisms-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Type II (antibody fixed to tissue), type III (soluble complexes in vessels), and type IV (T-cell mediated) injury, with the diseases that exemplify each route.".
 Meaning: Three columns diagramming type II antibody binding to cells, type III immune complex deposition in vessels, and type IV T cell mediated damage with example diseases
-Must show (exact spelling, values, and units): "Three routes from autoimmunity to tissue damage"; "Type II · antibody"; "binds cell or matrix antigen"; "complement + Fc attack"; "Goodpasture · myasthenia"; "Graves (stimulatory)"; "Type III · complexes"; "soluble complexes deposit"; "C3a/C5a recruit neutrophils"; "lupus nephritis"; "serum sickness"; "Type IV · T cells"; "cytotoxic + cytokine damage"; "TNF · IFN-gamma · IL-17"; "type 1 diabetes · MS"; "celiac disease"; "Amplifiers in every route: complement fragments, Fc receptors, cytokines, and ep"; "Many diseases mix routes — lupus combines complexes, antibodies, and T cells.".
+Must show (exact spelling, values, and units): "Three routes from autoimmunity to tissue damage"; "Type II · antibody"; "binds cell or matrix antigen"; "complement + Fc attack"; "Goodpasture · myasthenia"; "Graves (stimulatory)"; "Type III · complexes"; "soluble complexes deposit"; "C3a/C5a recruit neutrophils"; "lupus nephritis"; "serum sickness"; "Type IV · T cells"; "cytotoxic + cytokine damage"; "TNF · IFN-gamma · IL-17"; "type 1 diabetes · MS"; "celiac disease"; "Amplifiers in every route: complement fragments, Fc receptors, cytokines, and epitope spreading."; "Many diseases mix routes — lupus combines complexes, antibodies, and T cells.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autoimmunity_mechanisms-fig5 �?`autoimmunity_mechanisms-fig5.png`
@@ -488,7 +488,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Treatment logic climbs from broad suppression to pathway-targeted biologics, with tolerance-restoring therapy as the goal. Teplizumab delayed stage 3 diabetes by a median of 24.0 months (48.4 versus 24.4).".
 Meaning: Ladder with three steps from broad suppression with steroids and methotrexate, to targeted biologics and JAK inhibitors, to tolerance-directed therapies still investigational
-Must show (exact spelling, values, and units): "From blanket suppression toward restored tolerance"; "1 · Suppress broadly"; "steroids · methotrexate"; "fast relief, broad toxicity"; "2 · Target pathways"; "anti-TNF · rituximab · JAKi"; "abatacept · belimumab"; "3 · Restore tolerance"; "teplizumab proof of concept"; "antigen-specific · Treg"; "Teplizumab: median 48.4 vs 24.4 months"; "Delay = 24.0 months in stage 2 T1D"; "Each step up trades breadth for precision; step 3 remains largely investigationa".
+Must show (exact spelling, values, and units): "From blanket suppression toward restored tolerance"; "1 · Suppress broadly"; "steroids · methotrexate"; "fast relief, broad toxicity"; "2 · Target pathways"; "anti-TNF · rituximab · JAKi"; "abatacept · belimumab"; "3 · Restore tolerance"; "teplizumab proof of concept"; "antigen-specific · Treg"; "Teplizumab: median 48.4 vs 24.4 months"; "Delay = 24.0 months in stage 2 T1D"; "Each step up trades breadth for precision; step 3 remains largely investigational.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -501,28 +501,28 @@ File: `lessons/automotive_design_body_engineering.html` · Subject: Automotive T
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Side view of a monocoque: a stiff safety cell in the middle, folding crumple zones at both ends, and continuous rails carrying loads along the sill line.".
 Meaning: Side view of a monocoque body: front crumple zone, stiff safety cell and rear crumple zone, with load-path arrows along the rails
-Must show (exact spelling, values, and units): "One shell, three jobs: fold, protect, fold"; "front crumple zone · safety cell · rear crumple zone"; "Folds first"; "front crumple zone"; "Safety cell: pillars, roof, sills"; "stays intact"; "Folds second"; "rear crumple zone"; "Red arrows: crash and chassis loads travel along continuous rails and sills, nev"; "A stiff cell plus soft, folding ends is the monocoque bargain: protect people, t".
+Must show (exact spelling, values, and units): "One shell, three jobs: fold, protect, fold"; "front crumple zone · safety cell · rear crumple zone"; "Folds first"; "front crumple zone"; "Safety cell: pillars, roof, sills"; "stays intact"; "Folds second"; "rear crumple zone"; "Red arrows: crash and chassis loads travel along continuous rails and sills, never across open door apertures."; "A stiff cell plus soft, folding ends is the monocoque bargain: protect people, t".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### automotive_design_body_engineering-fig2 �?`automotive_design_body_engineering-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Hood mass for the same 1.15 m2 panel: 6.77 kg in 0.75 mm steel against 3.42 kg in 1.10 mm aluminium, a saving of about 3.4 kg.".
 Meaning: Bar chart comparing a steel hood at 6.77 kilograms and an aluminium hood at 3.42 kilograms for the same 1.15 square metre panel
-Must show (exact spelling, values, and units): "Same hood, two materials: mass halves"; "panel area 1.15 m2 · steel 0.75 mm · aluminium 1.10 mm"; "6.77 kg"; "steel hood"; "0.75 mm"; "3.42 kg"; "aluminium hood"; "1.10 mm"; "Saving 3.35 kg on one panel — before counting lighter hinges, stays and crash re".
+Must show (exact spelling, values, and units): "Same hood, two materials: mass halves"; "panel area 1.15 m2 · steel 0.75 mm · aluminium 1.10 mm"; "6.77 kg"; "steel hood"; "0.75 mm"; "3.42 kg"; "aluminium hood"; "1.10 mm"; "Saving 3.35 kg on one panel — before counting lighter hinges, stays and crash repairs.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### automotive_design_body_engineering-fig3 �?`automotive_design_body_engineering-fig3.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Mean deceleration from 56 km/h against crush distance: 0.40 m gives 30.8 g, 0.65 m gives 19.0 g and 0.90 m gives 13.7 g, against a 20 g design guide.".
 Meaning: Bar chart of mean deceleration at 56 kilometres per hour for crush distances 0.40, 0.65 and 0.90 metres: 30.8, 19.0 and 13.7 g
-Must show (exact spelling, values, and units): "Crush distance buys gentler crashes"; "mean deceleration at 56 km/h · dashed line: 20 g design guide"; "30.8 g"; "0.40 m crush"; "short nose"; "19.0 g"; "0.65 m crush"; "typical sedan"; "13.7 g"; "0.90 m crush"; "long nose"; "20 g guide"; "Same speed, same car: double the crush distance and roughly half the mean decele".
+Must show (exact spelling, values, and units): "Crush distance buys gentler crashes"; "mean deceleration at 56 km/h · dashed line: 20 g design guide"; "30.8 g"; "0.40 m crush"; "short nose"; "19.0 g"; "0.65 m crush"; "typical sedan"; "13.7 g"; "0.90 m crush"; "long nose"; "20 g guide"; "Same speed, same car: double the crush distance and roughly half the mean deceleration.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### automotive_design_body_engineering-fig4 �?`automotive_design_body_engineering-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Drag area CdA by body shape: sports coupe 0.46 m2, sedan 0.61 m2, hatchback 0.80 m2 and SUV 1.07 m2 — shape and size multiply.".
 Meaning: Bar chart of drag area CdA for four body shapes: sports coupe 0.46, sedan 0.61, hatchback 0.80 and SUV 1.07 square metres
-Must show (exact spelling, values, and units): "Drag area: shape times size"; "CdA in m2 · lower is better · same air density 1.225 kg/m3"; "0.46"; "sports coupe"; "Cd 0.24 x A 1.9"; "0.61"; "sedan"; "Cd 0.28 x A 2.18"; "0.80"; "hatchback"; "Cd 0.32 x A 2.5"; "1.07"; "SUV"; "Cd 0.37 x A 2.9"; "Drag force follows CdA, so a blunt large body pays at every speed — and pays wit".
+Must show (exact spelling, values, and units): "Drag area: shape times size"; "CdA in m2 · lower is better · same air density 1.225 kg/m3"; "0.46"; "sports coupe"; "Cd 0.24 x A 1.9"; "0.61"; "sedan"; "Cd 0.28 x A 2.18"; "0.80"; "hatchback"; "Cd 0.32 x A 2.5"; "1.07"; "SUV"; "Cd 0.37 x A 2.9"; "Drag force follows CdA, so a blunt large body pays at every speed — and pays with the square of speed.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### automotive_design_body_engineering-fig5 �?`automotive_design_body_engineering-fig5.png`
@@ -536,7 +536,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Two panels spot-welded along a flange at 45 mm pitch, above the production chain from pressing through welding, e-coat and paint to cavity wax.".
 Meaning: Flange diagram with spot weld nuggets spaced at 45 millimetre pitch, above a process chain from pressing to cavity wax
-Must show (exact spelling, values, and units): "Thousands of welds hold the shell together"; "top: spot-welded flange · bottom: body-shop to paint-shop chain"; "outer panel"; "inner panel"; "pitch 45 mm"; "Press"; "Weld / bond"; "E-coat"; "Paint"; "Cavity wax"; "E-coat primer covers every surface including hidden faces; cavity wax then guard"; "Repairs cut at designed sections and re-weld on a jig, because a bent cell never".
+Must show (exact spelling, values, and units): "Thousands of welds hold the shell together"; "top: spot-welded flange · bottom: body-shop to paint-shop chain"; "outer panel"; "inner panel"; "pitch 45 mm"; "Press"; "Weld / bond"; "E-coat"; "Paint"; "Cavity wax"; "E-coat primer covers every surface including hidden faces; cavity wax then guard"; "Repairs cut at designed sections and re-weld on a jig, because a bent cell never folds twice the same way.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
