@@ -1,4 +1,4 @@
-# AI figure prompts �?batch 16
+# AI figure prompts �?batch 18
 
 How to use: generate one PNG per prompt, exactly 1600x900 px (16:9, matches the 800x450 figure frame at 2x).
 Save it as `assets/ai-figures/<key>.png` using the key under each heading, then add `"key": "<key>.png"`
@@ -40,7 +40,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_telescope_collimation-fig4 �?`astro_telescope_collimation-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 25 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 50 minutes nearly halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "13"; "rated"; "25"; "deep"; "50"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -67,7 +67,7 @@ File: `lessons/astro_ultraviolet_astronomy.html` · Subject: Astronomy &amp; Spa
 
 ### astro_ultraviolet_astronomy-fig1 �?`astro_ultraviolet_astronomy-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 6 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 6 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "6"; "double"; "24"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -88,7 +88,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_ultraviolet_astronomy-fig4 �?`astro_ultraviolet_astronomy-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 10 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 20 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "5"; "rated"; "10"; "deep"; "20"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -136,7 +136,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_xray_gamma_observatories-fig4 �?`astro_xray_gamma_observatories-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 30 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 60 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "15"; "rated"; "30"; "deep"; "60"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -165,19 +165,19 @@ File: `lessons/astrobiology_extremes.html` · Subject: Biology · Static figures
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Habitable-zone bands for a Sun-like star. The conservative zone runs 0.95 to 1.67 AU and the optimistic zone 0.75 to 1.80 AU. Earth sits at 1.00 AU; the worked example planet at 1.40 AU receives only 694 W/m2, so its greenhouse decides whether its ocean survives.".
 Meaning: The habitable zone is a flux band, not a distance
-Must show (exact spelling, values, and units): "The habitable zone is a flux band, not a distance"; "for a Sun-like star; the band moves inward for dim stars and outward for bright "; "0.5 AU"; "1.0"; "1.5"; "2.0 AU"; "optimistic zone 0.75 to 1.80 AU"; "conservative zone 0.95 to 1.67 AU"; "Earth 1.00 AU"; "worked planet 1.40 AU"; "star"; "Earth receives 1361 W/m&#178;; at 1.40 AU the flux falls to 694 W/m&#178;".
+Must show (exact spelling, values, and units): "The habitable zone is a flux band, not a distance"; "for a Sun-like star; the band moves inward for dim stars and outward for bright ones."; "0.5 AU"; "1.0"; "1.5"; "2.0 AU"; "optimistic zone 0.75 to 1.80 AU"; "conservative zone 0.95 to 1.67 AU"; "Earth 1.00 AU"; "worked planet 1.40 AU"; "star"; "Earth receives 1361 W/m&#178;; at 1.40 AU the flux falls to 694 W/m&#178;".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrobiology_extremes-fig2 �?`astrobiology_extremes-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Measured growth ranges: temperature about -15 to 122 Celsius across different organisms, acidity from pH 0.06 to about 12, and salt from seawater to near saturation. No single organism spans all three bars; each bar is a record held by specialists.".
 Meaning: Earth extremes already stretch the map
-Must show (exact spelling, values, and units): "Earth extremes already stretch the map"; "record holders from single organisms and communities, not one superbug"; "Temperature: growth from about -15 C to 122 C"; "-15 C"; "122 C: Methanopyrus kandleri"; "pH: from 0.06 to about 12"; "pH 0.06 Picrophilus"; "pH 12 alkaliphiles"; "Salt: saturated brine near 35 percent"; "0 percent seawater"; "25 to 35 percent halophiles"; "One organism need not span all three bars at once"; "Deinococcus radiodurans survives about 5000 Gy acute dose; a human LD50 is near ".
+Must show (exact spelling, values, and units): "Earth extremes already stretch the map"; "record holders from single organisms and communities, not one superbug"; "Temperature: growth from about -15 C to 122 C"; "-15 C"; "122 C: Methanopyrus kandleri"; "pH: from 0.06 to about 12"; "pH 0.06 Picrophilus"; "pH 12 alkaliphiles"; "Salt: saturated brine near 35 percent"; "3.5 percent seawater"; "25 to 35 percent halophiles"; "One organism need not span all three bars at once"; "Deinococcus radiodurans survives about 5000 Gy acute dose; a human LD50 is near 4 Gy".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrobiology_extremes-fig3 �?`astrobiology_extremes-fig3.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Europa schematic, not to scale: a 15 to 25 km ice shell over a salty ocean tens of kilometres deep, heated by tidal flexing maintained by the Io-Europa-Ganymede 1:2:4 resonance. Enceladus, at lower right, vents ocean spray through south-polar fractures.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Europa schematic, not to scale: a 15 to 25 km ice shell over a salty ocean 60 to 150 kilometres deep, heated by tidal flexing maintained by the Io-Europa-Ganymede 1:2:4 resonance. Enceladus, at lower right, vents ocean spray through south-polar fractures.".
 Meaning: Europa: an ocean under ice, heated by tides
 Must show (exact spelling, values, and units): "Europa: an ocean under ice, heated by tides"; "not to scale; shell and ocean ranges span the published uncertainty"; "ice shell about 15 to 25 km"; "ocean possibly 60 to 150 km deep"; "rocky mantle, tidal heating"; "Enceladus plume"; "core"; "Io:Europa:Ganymede periods 1.769 : 3.551 : 7.155 days, a 1 : 2 : 4 resonance".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -193,14 +193,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Model survival curves on a log scale, stated half-lives 30 days unshielded and 120 days shielded. At the 259-day Earth-Mars transfer scale the shielded model keeps about 22 percent viable while the unshielded model keeps about 0.25 percent. Curves are models, not measurements.".
 Meaning: Travel time only matters against a survival clock
-Must show (exact spelling, values, and units): "Travel time only matters against a survival clock"; "MODEL curves with stated half-lives; shielding moves the clock, it does not stop"; "1"; "0.1"; "0.01"; "0.001"; "0 days"; "300 days"; "viable fraction (log scale)"; "shielded model, half-life 120 days"; "unshielded model, half-life 30 days"; "259 days"; "Earth-Mars Hohmann transfer scale"; "after 259 days: shielded model 22 percent viable, unshielded model 0.25 percent".
+Must show (exact spelling, values, and units): "Travel time only matters against a survival clock"; "MODEL curves with stated half-lives; shielding moves the clock, it does not stop it."; "1"; "0.1"; "0.01"; "0.001"; "0 days"; "300 days"; "viable fraction (log scale)"; "shielded model, half-life 120 days"; "unshielded model, half-life 30 days"; "259 days"; "Earth-Mars Hohmann transfer scale"; "after 259 days: shielded model 22 percent viable, unshielded model 0.25 percent".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrobiology_extremes-fig6 �?`astrobiology_extremes-fig6.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Free energy released per mole of reaction as written, from aerobic respiration of glucose down to methanogenesis. Small yields suffice when fuel flows continuously; ecosystems budget flux and time, not just yield per reaction.".
 Meaning: Life budgets energy, reaction by reaction
-Must show (exact spelling, values, and units): "Life budgets energy, reaction by reaction"; "free energy released (negative delta-G shown as a positive release) for familiar"; "aerobic respiration of glucose: 2870"; "fermentation of glucose: 235"; "sulfate reduction with hydrogen: 152"; "methanogenesis from CO2 and H2: 131"; "kJ released per mol of reaction as written; small yields can still run an ecosys".
+Must show (exact spelling, values, and units): "Life budgets energy, reaction by reaction"; "free energy released (negative delta-G shown as a positive release) for familiar metabolisms,"; "aerobic respiration of glucose: 2870"; "fermentation of glucose: 235"; "sulfate reduction with hydrogen: 152"; "methanogenesis from CO2 and H2: 131"; "kJ released per mol of reaction as written; small yields can still run an ecosystem if fuel keeps flowing.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -211,14 +211,14 @@ File: `lessons/astrobiology_life_elsewhere.html` · Subject: Astronomy &amp; Spa
 
 ### astrobiology_life_elsewhere-fig1 �?`astrobiology_life_elsewhere-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 1 Known growth ranges of Earth life. Temperature tolerance spans roughly 140 degrees, pH spans nearly the full scale, and water activity shows life clinging to fairly wet niches.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 1 Known growth ranges of Earth life. Temperature records span 137 degrees (about -15 to 122 C), pH records run from 0.7 to above 10, and the driest known growth sits at water activity 0.585.".
 Meaning: Horizontal bars show the ranges where Earth life grows: temperature about minus 20 to 122 degrees Celsius, pH 0 to 14, and water activity 0.6 to 1.0
-Must show (exact spelling, values, and units): "Where Earth life grows"; "Record-setting microbes stretch each axis; most life sits in the middle."; "Temperature"; "-20 C"; "122 C"; "pH"; "0"; "14"; "Water activity a_w"; "0.0"; "1.0".
+Must show (exact spelling, values, and units): "Where Earth life grows"; "Record-setting microbes stretch each axis; most life sits in the middle."; "Temperature"; "-15 C"; "122 C"; "pH"; "0"; "14"; "Water activity a_w"; "0.0"; "1.0".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrobiology_life_elsewhere-fig2 �?`astrobiology_life_elsewhere-fig2.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 2 The Sun's habitable zone to scale in distance. Earth sits comfortably inside; Venus bakes outside the conservative inner edge and Mars freezes beyond the conservative outer edge.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 2 The Sun's habitable zone with planet distances labelled; positions are schematic, not to scale. Earth sits comfortably inside; Venus bakes outside the conservative inner edge and Mars freezes beyond the conservative outer edge.".
 Meaning: Diagram of the Sun with concentric orbit rings showing the optimistic habitable zone from 0.75 to 1.77 AU and the conservative zone from 0.95 to 1.37 AU, with Venus, Earth and Mars placed on their orbits
 Must show (exact spelling, values, and units): "Sun"; "Venus 0.72 AU"; "Earth 1.00 AU"; "Mars 1.52 AU"; "The Sun's habitable zone"; "Amber: optimistic 0.75-1.77 AU. Teal: conservative 0.95-1.37 AU.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -227,7 +227,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 3 Bulk gases say little about life, but the trace pair oxygen (21 percent) with methane (1.9 ppm) is chemically unstable and must be continuously resupplied, pointing to biology on Earth.".
 Meaning: Bar chart comparing modern Earth atmospheric abundances: nitrogen 78 percent, oxygen 21 percent, water vapor variable, carbon dioxide 0.04 percent, methane 0.00019 percent, showing trace gases on a logarithmic impression
-Must show (exact spelling, values, and units): "Modern Earth atmosphere"; "Bulk gases dominate; biosignature gases hide at trace levels."; "Nitrogen N2"; "78%"; "Oxygen O2"; "21%"; "Water vapor H2O"; "~1%"; "Carbon dioxide CO2"; "0.042%"; "Methane CH4"; "0.00019%".
+Must show (exact spelling, values, and units): "Modern Earth atmosphere"; "Bulk gases dominate; biosignature gases hide at trace levels."; "Nitrogen N2"; "78%"; "Oxygen O2"; "21%"; "Argon Ar"; "0.93%"; "Carbon dioxide CO2"; "0.042%"; "Methane CH4"; "0.00019%".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrobiology_life_elsewhere-fig4 �?`astrobiology_life_elsewhere-fig4.png`
@@ -239,7 +239,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astrobiology_life_elsewhere-fig5 �?`astrobiology_life_elsewhere-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 5 A transit light curve. The fractional depth $(R_p/R_*)^2$ sets the scale: $84$ ppm for Earth-Sun, but near $0.5$ percent for an Earth-size planet crossing the small TRAPPIST-1 star.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Fig. 5 A transit light curve. The fractional depth $(R_p/R_*)^2$ sets the scale: $84$ ppm for Earth-Sun, but near $0.5$ percent for TRAPPIST-1e (0.92 Earth radii) crossing the small TRAPPIST-1 star (a full Earth-size planet would give 0.59 percent).".
 Meaning: Transit light curve: flat stellar brightness drops by 84 parts per million while an Earth-size planet crosses the Sun, with the dip exaggerated for visibility
 Must show (exact spelling, values, and units): "Transit photometry"; "Depth equals the planet-to-star area ratio. Earth-Sun: 84 ppm."; "out of transit"; "in transit: planet blocks starlight"; "For TRAPPIST-1e the depth is about 0.5 percent because the star is tiny.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -259,16 +259,16 @@ File: `lessons/astrochemistry.html` · Subject: Physics · Static figures: 8
 
 ### astrochemistry-fig1 �?`astrochemistry-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Bar chart of molecular abundances in a dark cloud, from dominant H2 and CO down to trace complex organics at parts per billion.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Bar chart of molecular abundances in a dark cloud, from dominant H2 and CO down to trace complex organics near a tenth of a part per billion.".
 Meaning: Bar chart of molecular abundances in a dark cloud, from dominant H2 and CO down to trace c
-Must show (exact spelling, values, and units): "Molecular abundances in a dark cloud"; "log"; "abund."; "H2"; "CO"; "H2O"; "NH3"; "HCN"; "CH3OH"; "COMs"; "1.0"; "1e-4"; "1e-7"; "1e-8"; "1e-9"; "1e-10"; "CO traces H2 at 1 part in 10,000; complex organics hide at parts per billion".
+Must show (exact spelling, values, and units): "Molecular abundances in a dark cloud"; "log"; "abund."; "H2"; "CO"; "H2O"; "NH3"; "HCN"; "CH3OH"; "COMs"; "1.0"; "1e-4"; "1e-7"; "1e-8"; "1e-9"; "1e-9"; "1e-10"; "CO traces H2 at 1 part in 10,000; complex organics hide near 0.1 parts per billion".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry-fig2 �?`astrochemistry-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Rotational energy ladder of CO for J = 0 to 4 with arrows marking the 115, 230, and 345 GHz transitions.".
 Meaning: Rotational energy ladder of CO for J = 0 to 4 with arrows marking the 115, 230, and 345 GH
-Must show (exact spelling, values, and units): "CO rotational ladder: lines at 2B, 4B, 6B"; "J = 0"; "J = 1"; "J = 2"; "J = 3"; "J = 4"; "115.27 GHz"; "230.54 GHz"; "345.80 GHz"; "spacing = 2B"; "B/h = 57.64 GHz"; "each step up costs twice the base quantum: E = B J(J+1)".
+Must show (exact spelling, values, and units): "CO rotational ladder: lines at 2B, 4B, 6B"; "J = 0"; "J = 1"; "J = 2"; "J = 3"; "J = 4"; "115.27 GHz"; "230.54 GHz"; "345.80 GHz"; "spacing = 2B"; "B/h = 57.64 GHz"; "each step up adds twice the base quantum (2B): E = B J(J+1)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry-fig3 �?`astrochemistry-fig3.png`
@@ -289,7 +289,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Cross-section of a dust grain with an icy mantle, showing H atoms diffusing, H2 ejecting, and CO hydrogenating to methanol.".
 Meaning: Cross-section of a dust grain with an icy mantle, showing H atoms diffusing, H2 ejecting, 
-Must show (exact spelling, values, and units): "A dust grain builds molecules atom by atom"; "silicate"; "ice mantle, 10 K"; "H"; "H hops by tunneling"; "H2 ejected to gas"; "CO + H ladder"; "CO -&gt; HCO"; "-&gt; H2CO"; "-&gt; CH3OH ice"; "confirmed in labs".
+Must show (exact spelling, values, and units): "A dust grain builds molecules atom by atom"; "silicate"; "ice mantle, 10 K"; "H"; "H"; "H hops by tunneling"; "H2 ejected to gas"; "CO + H ladder"; "CO -&gt; HCO"; "-&gt; H2CO"; "-&gt; CH3OH ice"; "confirmed in labs".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry-fig6 �?`astrochemistry-fig6.png`
@@ -310,7 +310,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 8.1 ALMA antennas on baselines to 16 km, the resolution law theta = lambda/B, and a gapped planet-forming disk.".
 Meaning: ALMA antennas on baselines to 16 km, the resolution law theta = lambda/B, and a gapped pla
-Must show (exact spelling, values, and units): "ALMA: 16 km baselines resolve 0.017 arcsec"; "baseline B to 16 km"; "66 dishes"; "5000 m plateau"; "theta = L / B"; "1.3 mm / 16 km"; "= 0.017 arcsec"; "HL Tau: gaps at 2.4 AU"; "longer baseline, sharper eye: resolution sharpens as 1/B".
+Must show (exact spelling, values, and units): "ALMA: 16 km baselines resolve 0.017 arcsec"; "baseline B to 16 km"; "66 dishes"; "5000 m plateau"; "theta = L / B"; "1.3 mm / 16 km"; "= 0.017 arcsec"; "HL Tau at 140 pc: 2.4 AU resolution"; "longer baseline, sharper eye: resolution sharpens as 1/B".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -323,14 +323,14 @@ File: `lessons/astrochemistry_in_space.html` · Subject: Chemistry · Static fig
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Density ladder from diffuse gas (50 cm$^{-3}$, 100 K) through translucent and dark clouds to dense cores ($10^5$--$10^6$ cm$^{-3}$, 7--10 K); each regime enables different chemistry.".
 Meaning: Four neighbourhoods, four chemistries
-Must show (exact spelling, values, and units): "Four neighbourhoods, four chemistries"; "density in H nuclei per cm3; temperature in kelvin"; "n~50"; "diffuse"; "n~500"; "translucent"; "1e4"; "dark cloud"; "1e5-1e6"; "dense core"; "T~100 K, mostly H I"; "H2 forms, Av~1"; "T~10 K, CO bright"; "T~7-10 K, ices grow"; "bars are schematic (log density); chemistry changes regime at each step".
+Must show (exact spelling, values, and units): "Four neighbourhoods, four chemistries"; "density in H nuclei per cm3; temperature in kelvin"; "n~50"; "diffuse"; "n~500"; "translucent"; "1e4"; "dark cloud"; "1e5-1e6"; "dense core"; "T 50-100 K, mostly H I"; "H2 forms, Av~1"; "T~10 K, CO bright"; "T~7-10 K, ices grow"; "bars are schematic (log density); chemistry changes regime at each step".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry_in_space-fig2 �?`astrochemistry_in_space-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 CO rotational ladder (levels at 0, 5.53, 16.6 K) with Boltzmann populations at 10 K (solid) and 50 K (pale); warming spreads molecules up the ladder.".
 Meaning: Rotational ladder and Boltzmann populations
-Must show (exact spelling, values, and units): "Rotational ladder and Boltzmann populations"; "CO: E(J)/k = 2.77 x J(J+1) K; populations at 10 K and 50 K"; "J=2 E/k=16.6 K"; "J=1 E/k=5.53 K"; "J=0 E/k=0"; "115, 231 GHz (J=1-0, 2-1)"; "J=0"; "10 K"; "J=1"; "J=2"; "50 K spreads population higher"; "at 10 K about 44% of CO sits in J=1; warming to 50 K lifts J=1 and J=2 shares".
+Must show (exact spelling, values, and units): "Rotational ladder and Boltzmann populations"; "CO: E(J)/k = 2.77 x J(J+1) K; populations at 10 K and 50 K"; "J=2 E/k=16.6 K"; "J=1 E/k=5.53 K"; "J=0 E/k=0"; "115, 231 GHz (J=1-0, 2-1)"; "J=0"; "10 K"; "J=1"; "J=2"; "50 K spreads population higher"; "at 10 K about 44% of CO sits in J=1; warming to 50 K spreads it upward and the J=1 share falls to about 15%".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry_in_space-fig3 �?`astrochemistry_in_space-fig3.png`
@@ -344,14 +344,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Grain-surface chemistry: atoms land, hop between sites, meet partners (Langmuir--Hinshelwood), and products such as H$_2$ leave by reaction heat or later desorption.".
 Meaning: A grain surface at work
-Must show (exact spelling, values, and units): "A grain surface at work"; "atoms land, hop, meet, react, and sometimes leave"; "dust grain (silicate or carbon, ~0.1 um)"; "H"; "H2 leaves"; "CO"; "gas atom lands"; "hops and scans"; "CO + H -> HCO -> ... -> CH3OH ice (cold hydrogenation)"; "two atoms that meet before either evaporates can react; diffusion races evaporat".
+Must show (exact spelling, values, and units): "A grain surface at work"; "atoms land, hop, meet, react, and sometimes leave"; "dust grain (silicate or carbon, ~0.1 um)"; "H"; "H"; "H"; "H2 leaves"; "CO"; "gas atom lands"; "hops and scans"; "CO + H -> HCO -> ... -> CH3OH ice (cold hydrogenation)"; "two atoms that meet before either evaporates can react; diffusion races evaporation".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry_in_space-fig5 �?`astrochemistry_in_space-fig5.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Snowline radii for a solar-luminosity star: H$_2$O (150 K) at 3.5 AU, CO$_2$ (70 K) at 16 AU, CO (20 K) at $\sim$200 AU; radii scale as $L^{1/2}$.".
 Meaning: Snowlines around a young star
-Must show (exact spelling, values, and units): "Snowlines around a young star"; "where each ice gives up and joins the gas"; "star"; "H2O ~3.5 AU"; "150 K"; "CO2 ~16 AU"; "70 K"; "CO ~200 AU"; "20 K"; "inside: bare grains + rich gas chemistry (hot core near centre)"; "outside: mantles survive; chemistry slows to a crawl"; "for a solar-luminosity star; positions scale as L to the 1/2 (see worked example".
+Must show (exact spelling, values, and units): "Snowlines around a young star"; "where each ice gives up and joins the gas"; "star"; "H2O ~3.5 AU"; "150 K"; "CO2 ~16 AU"; "70 K"; "CO ~200 AU"; "20 K"; "inside: bare grains + rich gas chemistry (hot core near centre)"; "outside: mantles survive; chemistry slows to a crawl"; "for a solar-luminosity star; positions scale as L to the 1/2 (see worked example)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astrochemistry_in_space-fig6 �?`astrochemistry_in_space-fig6.png`
@@ -378,7 +378,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Each magnitude multiplies flux by 2.512; five magnitudes is a factor of 100. Doubling aperture gains 1.51 magnitudes.".
 Meaning: Bars showing flux ratios for 1, 2 and 5 magnitudes and aperture gain
-Must show (exact spelling, values, and units): "Pogson scale: log steps, huge ratios"; "m1 - m2 = -2.5 log10(F1/F2); smaller is brighter"; "1 mag = x2.512"; "step"; "2 mag = x6.31"; "gain 5 log10(2) area x4"; "5 mag = x100"; "definition"; "Sirius -1.5 vs naked-eye limit +6.5: 8 mag, flux ratio about 1,585".
+Must show (exact spelling, values, and units): "Pogson scale: log steps, huge ratios"; "m1 - m2 = -2.5 log10(F1/F2); smaller is brighter"; "1 mag = x2.512"; "step"; "2 mag = x6.31"; "doubling aperture gains 1.51 mag (area x4)"; "5 mag = x100"; "definition"; "Sirius -1.5 vs naked-eye limit +6.5: 8 mag, flux ratio about 1,585".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### astronomy_observation_basics-fig3 �?`astronomy_observation_basics-fig3.png`
@@ -406,7 +406,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 A planned night stacks cooling, adaptation and target culmination so the best sky meets a ready observer and telescope.".
 Meaning: Timeline from arrival through telescope cooling and dark adaptation to culmination observing window
-Must show (exact spelling, values, and units): "Plan backwards from culmination"; "culmination when LST = RA"; "arrive + setup"; "cool 30-60 min"; "adapt 30 min"; "transit: observe"; "collimate"; "red light only"; "rods sensitise"; "log everything"; "never aim at the Sun without a certified full-aperture filter"; "example: LST 3h20m, RA 5h40m - culmination in about 2h19m".
+Must show (exact spelling, values, and units): "Plan backwards from culmination"; "culmination when LST = RA"; "arrive + setup"; "cool 30-60 min"; "adapt 30 min"; "transit: observe"; "collimate"; "red light only"; "rods sensitise"; "log everything"; "never aim at the Sun without a certified full-aperture filter"; "example: LST 3h20m, RA 5h40m - culmination in about 2h20m".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -419,7 +419,7 @@ File: `lessons/asymmetric_catalysis.html` · Subject: Chemistry · Static figure
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 A stereogenic carbon (four different groups) creates non-superimposable mirror images R and S with equal and opposite optical rotation.".
 Meaning: Stereogenic centre with R and S mirror-image forms rotating light oppositely
-Must show (exact spelling, values, and units): "A stereogenic centre and its mirror image"; "four different groups on carbon; enantiomers rotate light oppositely"; "C*"; "central carbon with four different groups: a stereogenic centre"; "mirror image cannot be superimposed by rotation in the plane"; "R form"; "S form"; "rotates light +alpha"; "rotates light -alpha"; "R rotates +alpha, S rotates -alpha: identical scalar properties, opposite chiral".
+Must show (exact spelling, values, and units): "A stereogenic centre and its mirror image"; "four different groups on carbon; enantiomers rotate light oppositely"; "C*"; "central carbon with four different groups: a stereogenic centre"; "mirror image cannot be superimposed by rotation in the plane"; "R form"; "S form"; "rotates light +alpha"; "rotates light -alpha"; "R rotates +alpha, S rotates -alpha: identical scalar properties, opposite chirality".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### asymmetric_catalysis-fig2 �?`asymmetric_catalysis-fig2.png`
@@ -447,14 +447,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Chiral HPLC peak areas 880 and 120 give 76% ee; a racemate standard and baseline-resolution checks validate the number.".
 Meaning: Chiral HPLC peaks 880 major and 120 minor giving 76 percent ee
-Must show (exact spelling, values, and units): "Chiral HPLC turns areas into ee"; "validate with a racemate standard before trusting integration"; "major peak"; "880"; "minor peak"; "120"; "ee = (880-120)/(880+120) = 76%".
+Must show (exact spelling, values, and units): "Chiral HPLC turns areas into ee"; "validate with a racemate standard before trusting integration"; "major peak"; "880"; "minor peak"; "120"; "ee = (880-120)/(880+120) = 76%"; "ee = (880-120)/(880+120) = 76%".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### asymmetric_catalysis-fig6 �?`asymmetric_catalysis-fig6.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Matched catalyst-substrate pairs reinforce stereocontrol (98% ee) while mismatched pairs oppose it (30% ee); the remedy is the other catalyst enantiomer.".
 Meaning: Matched pair gives 98 percent ee while mismatched pair gives 30 percent ee
-Must show (exact spelling, values, and units): "Matched vs mismatched double stereodifferentiation"; "swap catalyst enantiomer to convert mismatched into matched"; "matched vs mismatched: catalyst + substrate reinforce or oppose"; "matched: 98% ee"; "ddG‡ reinforced"; "mismatched: 30% ee"; "ddG‡ opposed"; "matched 98% ee vs mismatched 30% ee: ddG‡ reinforced or opposed".
+Must show (exact spelling, values, and units): "Matched vs mismatched double stereodifferentiation"; "swap catalyst enantiomer to convert mismatched into matched"; "swap catalyst enantiomer to convert mismatched into matched"; "matched vs mismatched: catalyst + substrate reinforce or oppose"; "matched: 98% ee"; "ddG‡ reinforced"; "mismatched: 30% ee"; "ddG‡ opposed"; "matched 98% ee vs mismatched 30% ee: ddG‡ reinforced or opposed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -488,7 +488,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Destinations differed, but sugar, tobacco, and cotton everywhere meant enslaved labor.".
 Meaning: Brazil and the Caribbean absorbed the great majority of arrivals.
-Must show (exact spelling, values, and units): "Where twelve million were taken"; "Brazil"; "~5 million"; "nearly half"; "Caribbean"; "sugar islands"; "~4 million"; "Spanish Main"; "mines, farms"; "~2 million"; "N. America"; "~0.4 million"; "then natural rise"; "Brazil and the Caribbean absorbed the great majority of arrivals.".
+Must show (exact spelling, values, and units): "Where about 11 million arrivals landed"; "Brazil"; "~5 million"; "nearly half"; "Caribbean"; "sugar islands"; "~4 million"; "Spanish Main"; "mines, farms"; "~2 million"; "N. America"; "~0.4 million"; "then natural rise"; "Brazil and the Caribbean absorbed the great majority of arrivals.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### atlantic_slave_trade-fig5 �?`atlantic_slave_trade-fig5.png`
@@ -548,9 +548,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### atmosphere_layers_ozone-fig6 �?`atmosphere_layers_ozone-fig6.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 The 1987 treaty bent the curve: Antarctic ozone bottomed near 2000 and heals toward 2066.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 The 1987 treaty bent the curve: Antarctic ozone bottomed near 2000 and climbs back to 300 DU by about 2053.".
 Meaning: Ozone recovery timeline
-Must show (exact spelling, values, and units): "The rescue curve: Montreal bends ozone upward"; "year →"; "DU"; "1980: 300"; "2000: 220 min"; "2066: healed"; "Montreal 1987"; "+1.5 DU/yr".
+Must show (exact spelling, values, and units): "The rescue curve: Montreal bends ozone upward"; "year →"; "DU"; "1980: 300"; "2000: 220 min"; "2053: 300 DU again"; "Montreal 1987"; "+1.5 DU/yr".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -570,21 +570,21 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Lapse-rate profile from a $15$ $^\circ$C surface temperature. The standard environment falls at $6.5$ $^\circ$C/km to $-56.5$ $^\circ$C at 11 km, a dry parcel cools faster at $9.8$ $^\circ$C/km, and a moist parcel cools slower near $5$ $^\circ$C/km once condensation begins.".
 Meaning: Lapse-rate profile with temperature horizontal from minus 60 to plus 20 degrees and altitude vertical to 12 kilometres. Three lines start at 15 degrees at sea level: the standard environment falls at 6.5 degrees per kilometre to minus 56.5 at 11 kilometres, a dry parcel falls faster at 9.8 per kilom
-Must show (exact spelling, values, and units): "Three lapse rates from one surface parcel"; "Steeper line cools faster with height; parcel versus environment decides stabili"; "Freezing level"; "0 C at about 2.3 km"; "Surface parcel"; "15 C at sea level"; "Environment 6.5 C/km"; "-56.5 C at 11 km"; "Dry parcel 9.8 C/km"; "expands and cools fast"; "Moist parcel about 5 C/km"; "condensation slows cooling"; "-60 C"; "-40 C"; "-20 C"; "0 C"; "15 C"; "Temperature (horizontal) against altitude (vertical). Environment between dry an"; "0 km"; "2.3 km"; "6 km"; "10 km"; "11 km".
+Must show (exact spelling, values, and units): "Three lapse rates from one surface parcel"; "Steeper line cools faster with height; parcel versus environment decides stability"; "Freezing level"; "0 C at about 2.3 km"; "Surface parcel"; "15 C at sea level"; "Environment 6.5 C/km"; "-56.5 C at 11 km"; "Dry parcel 9.8 C/km"; "expands and cools fast"; "Moist parcel about 5 C/km"; "condensation slows cooling"; "-60 C"; "-40 C"; "-15 C"; "0 C"; "15 C"; "Temperature (horizontal) against altitude (vertical). Environment between dry and moist parcel rates."; "0 km"; "2.3 km"; "6 km"; "10 km"; "11 km".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### atmosphere_structure_weather-fig3 �?`atmosphere_structure_weather-fig3.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Standard pressure falls by roughly half every 5.5 km: 1013 hPa at sea level, 505 hPa at 5.5 km, 226 hPa at the 11 km tropopause and about 95 hPa at 16.5 km. Equal height steps give equal ratios, not equal drops.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Standard pressure falls by roughly half every 5.5 km: 1013 hPa at sea level, 505 hPa at 5.5 km, 226 hPa at the 11 km tropopause and about 95 hPa at 16.5 km. Each equal height step cuts pressure by a slightly smaller ratio as the air thins.".
 Meaning: Bar chart of standard pressure at sea level 1013 hectopascals, at 5.5 kilometres 505, at 11 kilometres 226, and at 16.5 kilometres about 95. A bracket marks the first halving from 1013 to about half near 5.5 kilometres.
-Must show (exact spelling, values, and units): "Pressure halves about every 5.5 kilometres"; "Standard atmosphere: 1013 hPa at sea level, about 505 hPa at 5.5 km"; "1013 hPa"; "Sea level, 0 km"; "505 hPa"; "about half"; "5.5 km"; "226 hPa"; "11 km, tropopause"; "95 hPa"; "16.5 km"; "first halving: 1013 to about 505"; "Each bar is the weight of air still overhead at that height, not the air below i"; "Exponentials shrink by ratios, never by equal steps: halving distance stays roug".
+Must show (exact spelling, values, and units): "Pressure halves about every 5.5 kilometres"; "Standard atmosphere: 1013 hPa at sea level, about 505 hPa at 5.5 km"; "1013 hPa"; "Sea level, 0 km"; "505 hPa"; "about half"; "5.5 km"; "226 hPa"; "11 km, tropopause"; "95 hPa"; "16.5 km"; "first halving: 1013 to about 505"; "Each bar is the weight of air still overhead at that height, not the air below it."; "Exponentials shrink by ratios, never by equal steps: halving distance stays roughly constant.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### atmosphere_structure_weather-fig4 �?`atmosphere_structure_weather-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 International Standard Atmosphere landmarks: sea level $15$ $^\circ$C, $1013$ hPa, $1.225$ kg/m$^3$; $5.5$ km at $-20.8$ $^\circ$C, $505$ hPa, $0.70$ kg/m$^3$; tropopause $11$ km at $-56.5$ $^\circ$C, $226$ hPa, $0.36$ kg/m$^3$; and $20$ km at $55$ hPa.".
 Meaning: Standard atmosphere landmark table drawn as rows: sea level 15 degrees, 1013 hectopascals, density 1.225; 5.5 kilometres minus 20.8 degrees, 505 hectopascals, density 0.70; 11 kilometres minus 56.5 degrees, 226 hectopascals, density 0.36; 20 kilometres minus 56.5 degrees, 55 hectopascals, density 0.
-Must show (exact spelling, values, and units): "Standard atmosphere landmarks"; "ISA sea level 288.15 K and 1013.25 hPa; lapse 6.5 K/km to 11 km, then flat"; "Altitude"; "Temperature"; "Pressure"; "Density"; "0 km, sea level"; "T0 = 288.15 K"; "15.0 C"; "reference point"; "1013 hPa"; "P0 = 1013.25"; "1.225 kg/m3"; "rho0 reference"; "5.5 km"; "half pressure height"; "-20.8 C"; "252.4 K"; "505 hPa"; "about P0 halved"; "0.70 kg/m3"; "57 percent of sea level"; "11 km, tropopause"; "temperature stops falling"; "-56.5 C"; "216.65 K, flat above"; "226 hPa"; "22 percent of P0"; "0.36 kg/m3"; "30 percent of rho0".
+Must show (exact spelling, values, and units): "Standard atmosphere landmarks"; "ISA sea level 288.15 K and 1013.25 hPa; lapse 6.5 K/km to 11 km, then flat"; "Altitude"; "Temperature"; "Pressure"; "Density"; "0 km, sea level"; "T0 = 288.15 K"; "15.0 C"; "reference point"; "1013 hPa"; "P0 = 1013.25"; "1.225 kg/m3"; "rho0 reference"; "5.5 km"; "half pressure height"; "-20.8 C"; "252.4 K"; "505 hPa"; "about P0 halved"; "0.70 kg/m3"; "57 percent of sea level"; "11 km, tropopause"; "temperature stops falling"; "-56.5 C"; "216.65 K, flat above"; "226 hPa"; "22 percent of P0"; "0.36 kg/m3"; "30 percent of rho0"; "20 km"; "isothermal stratosphere"; "-56.5 C"; "still 216.65 K"; "55 hPa"; "exponential decay"; "0.09 kg/m3"; "7 percent of rho0"; "Memorise the row, not the table: 0 km, 5.5 km and 11 km anchor every estimate aloft."; "Real soundings deviate, but the standard profile is the ruler measurements are quoted against."; "Density falls slower than pressure in the troposphere because cold air is denser at equal pressure.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### atmosphere_structure_weather-fig5 �?`atmosphere_structure_weather-fig5.png`
@@ -598,5 +598,5 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Oxygen partial pressure bars ($212$ hPa at sea level, $106$ hPa at $5.5$ km, $47$ hPa at $11$ km) beside density ratios ($1.00$, $0.57$, $0.30$). Composition stays constant; pressure and temperature set what lungs and wings can do.".
 Meaning: Horizontal bars for oxygen partial pressure: 212 hectopascals at sea level, 106 at 5.5 kilometres, and 47 at 11 kilometres. A second group shows density ratio falling from 1.00 to 0.57 to 0.30 at the same heights.
-Must show (exact spelling, values, and units): "Same fraction, falling push: oxygen aloft"; "Oxygen is always 20.95 percent; its partial pressure follows total pressure"; "Oxygen partial pressure pO2 = 0.2095 P"; "Sea level"; "212 hPa"; "5.5 km"; "106 hPa, half"; "11 km"; "47 hPa"; "Density ratio rho/rho0"; "Sea level 1.00"; "5.5 km: 0.57"; "0.57"; "11 km: 0.30"; "Density falls slower than pressure"; "because cold air packs tighter."; "Unpressurised breathing needs"; "added oxygen as pO2 falls."; "Altimeter rule: the dial reports standard altitude for sensed pressure."; "Set QNH (local sea-level pressure) near the ground; use 1013 hPa flight levels e"; "Hot or high field: density altitude exceeds true altitude, so take-off roll grow"; "At 5.5 km oxygen push has halved (212 to 106 hPa) while density sits at 57 perce"; "Compare todays sounding with the standard column to find inversions and instabil"; "Forecast charts are deviations from ISA drawn as weather.".
+Must show (exact spelling, values, and units): "Same fraction, falling push: oxygen aloft"; "Oxygen is always 20.95 percent; its partial pressure follows total pressure"; "Oxygen partial pressure pO2 = 0.2095 P"; "Sea level"; "212 hPa"; "5.5 km"; "106 hPa, half"; "11 km"; "47 hPa"; "Density ratio rho/rho0"; "Sea level 1.00"; "5.5 km: 0.57"; "0.57"; "11 km: 0.30"; "Density falls slower than pressure"; "because cold air packs tighter."; "Unpressurised breathing needs"; "added oxygen as pO2 falls."; "Altimeter rule: the dial reports standard altitude for sensed pressure."; "Set QNH (local sea-level pressure) near the ground; use 1013 hPa flight levels en route."; "Hot or high field: density altitude exceeds true altitude, so take-off roll grows."; "At 5.5 km oxygen push has halved (212 to 106 hPa) while density sits at 57 percent."; "Compare todays sounding with the standard column to find inversions and instability."; "Forecast charts are deviations from ISA drawn as weather.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
