@@ -19,7 +19,7 @@ File: `lessons/arach_orb_webs.html` · Subject: Spiders &amp; Arachnid Biology �
 
 ### arach_orb_webs-fig1 �?`arach_orb_webs-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 52 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 52 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "22"; "rated"; "42"; "whole"; "52"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -47,7 +47,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_orb_webs-fig5 �?`arach_orb_webs-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 129 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 129 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "45"; "rated"; "105"; "settled"; "129"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -67,7 +67,7 @@ File: `lessons/arach_rare_spider_conservation.html` · Subject: Spiders &amp; Ar
 
 ### arach_rare_spider_conservation-fig1 �?`arach_rare_spider_conservation-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 88 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 88 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "58"; "rated"; "78"; "whole"; "88"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -95,7 +95,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_rare_spider_conservation-fig5 �?`arach_rare_spider_conservation-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 219 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 219 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "135"; "rated"; "195"; "settled"; "219"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -115,7 +115,7 @@ File: `lessons/arach_scorpions_life.html` · Subject: Spiders &amp; Arachnid Bio
 
 ### arach_scorpions_life-fig1 �?`arach_scorpions_life-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 64 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 64 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "34"; "rated"; "54"; "whole"; "64"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -143,7 +143,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_scorpions_life-fig5 �?`arach_scorpions_life-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 159 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 159 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "75"; "rated"; "135"; "settled"; "159"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -163,7 +163,7 @@ File: `lessons/arach_sheet_funnel_webs.html` · Subject: Spiders &amp; Arachnid 
 
 ### arach_sheet_funnel_webs-fig1 �?`arach_sheet_funnel_webs-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 54 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 54 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "24"; "rated"; "44"; "whole"; "54"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -191,7 +191,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_sheet_funnel_webs-fig5 �?`arach_sheet_funnel_webs-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 134 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 134 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "50"; "rated"; "110"; "settled"; "134"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -211,7 +211,7 @@ File: `lessons/arach_social_spiders.html` · Subject: Spiders &amp; Arachnid Bio
 
 ### arach_social_spiders-fig1 �?`arach_social_spiders-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 80 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 80 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "50"; "rated"; "70"; "whole"; "80"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -239,7 +239,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_social_spiders-fig5 �?`arach_social_spiders-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 199 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 199 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "115"; "rated"; "175"; "settled"; "199"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -259,7 +259,7 @@ File: `lessons/arach_spider_silk.html` · Subject: Spiders &amp; Arachnid Biolog
 
 ### arach_spider_silk-fig1 �?`arach_spider_silk-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 50 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 50 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "20"; "rated"; "40"; "whole"; "50"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -287,7 +287,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_spider_silk-fig5 �?`arach_spider_silk-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 124 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 124 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "40"; "rated"; "100"; "settled"; "124"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -307,7 +307,7 @@ File: `lessons/arach_spider_wasps.html` · Subject: Spiders &amp; Arachnid Biolo
 
 ### arach_spider_wasps-fig1 �?`arach_spider_wasps-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 78 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 78 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "48"; "rated"; "68"; "whole"; "78"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -335,7 +335,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_spider_wasps-fig5 �?`arach_spider_wasps-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 194 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 194 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "110"; "rated"; "170"; "settled"; "194"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -355,7 +355,7 @@ File: `lessons/arach_spiders_pest_control.html` · Subject: Spiders &amp; Arachn
 
 ### arach_spiders_pest_control-fig1 �?`arach_spiders_pest_control-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 84 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 84 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "54"; "rated"; "74"; "whole"; "84"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -383,7 +383,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_spiders_pest_control-fig5 �?`arach_spiders_pest_control-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 209 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 209 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "125"; "rated"; "185"; "settled"; "209"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -403,7 +403,7 @@ File: `lessons/arach_tarantulas_burrows.html` · Subject: Spiders &amp; Arachnid
 
 ### arach_tarantulas_burrows-fig1 �?`arach_tarantulas_burrows-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 72 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 72 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "42"; "rated"; "62"; "whole"; "72"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -431,7 +431,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_tarantulas_burrows-fig5 �?`arach_tarantulas_burrows-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 179 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 179 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "95"; "rated"; "155"; "settled"; "179"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -451,7 +451,7 @@ File: `lessons/arach_venom_wrapping.html` · Subject: Spiders &amp; Arachnid Bio
 
 ### arach_venom_wrapping-fig1 �?`arach_venom_wrapping-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 60 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 60 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "30"; "rated"; "50"; "whole"; "60"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -479,7 +479,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_venom_wrapping-fig5 �?`arach_venom_wrapping-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 149 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 149 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "65"; "rated"; "125"; "settled"; "149"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -499,7 +499,7 @@ File: `lessons/arach_water_fishing_spiders.html` · Subject: Spiders &amp; Arach
 
 ### arach_water_fishing_spiders-fig1 �?`arach_water_fishing_spiders-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The rated web returns to 74 centimeters of silk once repairs complete.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The whole web returns to 74 centimeters of silk once repairs complete.".
 Meaning: Silk laid across three repair rounds
 Must show (exact spelling, values, and units): "Silk laid across three repair rounds"; "round 1"; "44"; "rated"; "64"; "whole"; "74"; "centimeters of silk".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -527,7 +527,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### arach_water_fishing_spiders-fig5 �?`arach_water_fishing_spiders-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The rated brood covers 184 meters before settling.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 The settled brood covers 184 meters before settling.".
 Meaning: Distance covered across three gust stages
 Must show (exact spelling, values, and units): "Distance covered across three gust stages"; "stage 1"; "100"; "rated"; "160"; "settled"; "184"; "meters dispersed".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -561,7 +561,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### architectural_acoustics-fig3 �?`architectural_acoustics-fig3.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 A room cross-section tallying absorption from floor, ceiling, walls, and audience into total sabins A, with the Sabine equation converting volume and absorption into RT60.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 A room cross-section tallying absorption from floor, ceiling, and walls into total sabins A, with the Sabine equation converting volume and absorption into RT60.".
 Meaning: A room cross-section tallying absorption from floor, ceiling, walls, and audience into tot
 Must show (exact spelling, values, and units): "Sabine tally: absorption adds up to RT60"; "4.0"; "48.0"; "10.8"; "floor"; "ceiling tile"; "walls"; "a=0.05"; "a=0.60"; "a=0.10"; "sabins (m2)"; "V = 240 m3"; "A = 62.8 sabins"; "RT60 = 0.161 V/A"; "RT60 = 0.62 s"; "open window a = 1.0"; "concrete a = 0.02".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -570,7 +570,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The first three axial standing waves between two walls 8 m apart, with nodes and antinodes marked and frequencies 21.4, 42.9, and 64.3 Hz.".
 Meaning: The first three axial standing waves between two walls 8 m apart, with nodes and antinodes
-Must show (exact spelling, values, and units): "Axial room modes: L = n times half-wave"; "wall"; "n=1: 21.4 Hz"; "n=2: 42.9 Hz"; "n=3: 64.3 Hz"; "node"; "antinode at wall (pressure max)"; "node (zero motion)"; "L = 8.0 m, f = n v / 2L".
+Must show (exact spelling, values, and units): "Axial room modes: L = n times half-wave"; "wall"; "wall"; "n=1: 21.4 Hz"; "n=2: 42.9 Hz"; "n=3: 64.3 Hz"; "node"; "antinode at wall (pressure max)"; "node (zero motion)"; "L = 8.0 m, f = n v / 2L".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### architectural_acoustics-fig5 �?`architectural_acoustics-fig5.png`
@@ -589,9 +589,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### architectural_acoustics-fig7 �?`architectural_acoustics-fig7.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 7.1 Plan views of shoebox, fan, and vineyard concert halls compared, with lateral reflection arrows, seat counts, and reverberation targets for each shape.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 7.1 Plan views of shoebox, fan, and vineyard concert halls compared, with lateral reflection arrows and reverberation targets for each shape.".
 Meaning: Plan views of shoebox, fan, and vineyard concert halls compared, with lateral reflection a
-Must show (exact spelling, values, and units): "Three hall shapes compared"; "stage"; "Shoebox"; "Vienna, Boston"; "RT 1.9 s, ITDG short"; "Fan"; "wide rear, weak sides"; "RT 1.6 s typical"; "Vineyard"; "Berlin Philharmonie"; "terraces, close seats"; "width under 25 m keeps lateral early energy strong".
+Must show (exact spelling, values, and units): "Three hall shapes compared"; "stage"; "stage"; "stage"; "Shoebox"; "Vienna, Boston"; "RT 1.9 s, ITDG short"; "Fan"; "wide rear, weak sides"; "RT 1.6 s typical"; "Vineyard"; "Berlin Philharmonie"; "terraces, close seats"; "width under 25 m keeps lateral early energy strong".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### architectural_acoustics-fig8 �?`architectural_acoustics-fig8.png`
