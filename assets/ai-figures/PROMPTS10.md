@@ -426,7 +426,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
 Meaning: Ripe honey per super
-Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "36"; "super 2"; "32"; "super 3"; "23"; "kilograms of honey per super".
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "36"; "super 2"; "32"; "super 3"; "22"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_bee_anatomy-fig3 �?`apiar_bee_anatomy-fig3.png`
