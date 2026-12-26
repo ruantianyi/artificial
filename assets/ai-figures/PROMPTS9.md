@@ -219,8 +219,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### adelic_methods-fig2 �?`adelic_methods-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The diagonal adele of $12$: the real component has size $12$, the $2$-adic and $3$-adic components are divisible by $2^2$ and $3$, and every later component is the unit $1$. Almost all components integral is the defining adele condition.".
-Meaning: A row of boxes labeled infinity, 2, 3, 5 and dots to prime 7 onwards. The infinity box shows the value 12 outside a unit interval. The 2 and 3 boxes show 12 inside nested unit balls. All later boxes show the value 1 inside the unit ball, marked almost all integral.
-Must show (exact spelling, values, and units): "An adele: one component per place, almost all integral"; "the diagonal adele of 12, component by component"; "R, place infinity"; "value 12"; "|x| = 12"; "Q2"; "value 12, v = 2"; "|x|2 = 1/4"; "Q3"; "value 12, v = 1"; "|x|3 = 1/3"; "Q5, Q7, ..."; "value 1"; "|x|p = 1"; "restricted product: 12 is integral at every prime, so the tuple is an adele and ".
+Meaning: A row of boxes labeled infinity, 2, 3, 5 and dots to prime 7 onwards. The infinity box shows the value 12 outside a unit interval. The 2 and 3 boxes show 12 inside nested unit balls. All later boxes show the value 12 inside the unit ball, marked almost all integral.
+Must show (exact spelling, values, and units): "An adele: one component per place, almost all integral"; "the diagonal adele of 12, component by component"; "R, place infinity"; "value 12"; "|x| = 12"; "Q2"; "value 12, v = 2"; "|x|2 = 1/4"; "Q3"; "value 12, v = 1"; "|x|3 = 1/3"; "Q5, Q7, ..."; "value 12, v = 0"; "|x|p = 1"; "restricted product: 12 is integral at every prime, so the tuple is an adele and ".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### adelic_methods-fig3 �?`adelic_methods-fig3.png`
