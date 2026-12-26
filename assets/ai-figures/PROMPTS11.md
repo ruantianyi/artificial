@@ -27,8 +27,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_castes-fig2 �?`apiar_castes-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "40"; "super 2"; "35"; "super 3"; "25"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "40"; "super 2"; "35"; "super 3"; "25"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_castes-fig3 �?`apiar_castes-fig3.png`
@@ -47,9 +47,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_castes-fig5 �?`apiar_castes-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "8"; "jan"; "9"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "8"; "jan"; "9"; "feb"; "9"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_castes-fig6 �?`apiar_castes-fig6.png`
@@ -75,8 +75,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_extraction-fig2 �?`apiar_extraction-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "100"; "super 2"; "88"; "super 3"; "63"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "100"; "super 2"; "88"; "super 3"; "62"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_extraction-fig3 �?`apiar_extraction-fig3.png`
@@ -95,9 +95,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_extraction-fig5 �?`apiar_extraction-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "17"; "jan"; "20"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "16"; "jan"; "20"; "feb"; "20"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_extraction-fig6 �?`apiar_extraction-fig6.png`
@@ -123,8 +123,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_feeding_bees-fig2 �?`apiar_feeding_bees-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "72"; "super 2"; "63"; "super 3"; "45"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "72"; "super 2"; "63"; "super 3"; "45"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_feeding_bees-fig3 �?`apiar_feeding_bees-fig3.png`
@@ -143,9 +143,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_feeding_bees-fig5 �?`apiar_feeding_bees-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "13"; "jan"; "15"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "12"; "jan"; "15"; "feb"; "15"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_feeding_bees-fig6 �?`apiar_feeding_bees-fig6.png`
@@ -171,8 +171,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_forage_planting-fig2 �?`apiar_forage_planting-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "116"; "super 2"; "102"; "super 3"; "73"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "116"; "super 2"; "102"; "super 3"; "72"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_forage_planting-fig3 �?`apiar_forage_planting-fig3.png`
@@ -193,7 +193,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "19"; "jan"; "22"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "19"; "jan"; "23"; "feb"; "23"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_forage_planting-fig6 �?`apiar_forage_planting-fig6.png`
@@ -219,8 +219,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_foulbrood-fig2 �?`apiar_foulbrood-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "80"; "super 2"; "70"; "super 3"; "50"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "80"; "super 2"; "70"; "super 3"; "50"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_foulbrood-fig3 �?`apiar_foulbrood-fig3.png`
@@ -239,9 +239,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_foulbrood-fig5 �?`apiar_foulbrood-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "14"; "jan"; "16"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "14"; "jan"; "16"; "feb"; "16"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_foulbrood-fig6 �?`apiar_foulbrood-fig6.png`
@@ -267,8 +267,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_grading_labeling-fig2 �?`apiar_grading_labeling-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "148"; "super 2"; "130"; "super 3"; "93"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "148"; "super 2"; "130"; "super 3"; "92"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_grading_labeling-fig3 �?`apiar_grading_labeling-fig3.png`
@@ -287,9 +287,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_grading_labeling-fig5 �?`apiar_grading_labeling-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "24"; "jan"; "28"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "24"; "jan"; "28"; "feb"; "28"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_grading_labeling-fig6 �?`apiar_grading_labeling-fig6.png`
@@ -315,8 +315,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_hive_types-fig2 �?`apiar_hive_types-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "56"; "super 2"; "49"; "super 3"; "35"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "56"; "super 2"; "49"; "super 3"; "35"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_hive_types-fig3 �?`apiar_hive_types-fig3.png`
@@ -335,9 +335,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_hive_types-fig5 �?`apiar_hive_types-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "10"; "jan"; "12"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "10"; "jan"; "12"; "feb"; "12"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_hive_types-fig6 �?`apiar_hive_types-fig6.png`
@@ -363,8 +363,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_honey_harvest-fig2 �?`apiar_honey_harvest-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "96"; "super 2"; "84"; "super 3"; "60"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "96"; "super 2"; "84"; "super 3"; "60"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_honey_harvest-fig3 �?`apiar_honey_harvest-fig3.png`
@@ -383,9 +383,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_honey_harvest-fig5 �?`apiar_honey_harvest-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "16"; "jan"; "19"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "16"; "jan"; "19"; "feb"; "19"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_honey_harvest-fig6 �?`apiar_honey_harvest-fig6.png`
@@ -411,8 +411,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_inspections-fig2 �?`apiar_inspections-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "68"; "super 2"; "60"; "super 3"; "43"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "68"; "super 2"; "60"; "super 3"; "42"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_inspections-fig3 �?`apiar_inspections-fig3.png`
@@ -431,9 +431,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_inspections-fig5 �?`apiar_inspections-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "12"; "jan"; "14"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "12"; "jan"; "14"; "feb"; "14"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_inspections-fig6 �?`apiar_inspections-fig6.png`
@@ -459,8 +459,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_installing_packages-fig2 �?`apiar_installing_packages-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "64"; "super 2"; "56"; "super 3"; "40"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "64"; "super 2"; "56"; "super 3"; "40"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_installing_packages-fig3 �?`apiar_installing_packages-fig3.png`
@@ -479,9 +479,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_installing_packages-fig5 �?`apiar_installing_packages-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "11"; "jan"; "13"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "12"; "jan"; "13"; "feb"; "13"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_installing_packages-fig6 �?`apiar_installing_packages-fig6.png`
@@ -507,8 +507,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_laws_neighbors-fig2 �?`apiar_laws_neighbors-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "132"; "super 2"; "116"; "super 3"; "83"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "132"; "super 2"; "116"; "super 3"; "82"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_laws_neighbors-fig3 �?`apiar_laws_neighbors-fig3.png`
@@ -527,9 +527,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_laws_neighbors-fig5 �?`apiar_laws_neighbors-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "22"; "jan"; "25"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "22"; "jan"; "25"; "feb"; "25"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_laws_neighbors-fig6 �?`apiar_laws_neighbors-fig6.png`
@@ -555,8 +555,8 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 ### apiar_lifecycle-fig2 �?`apiar_lifecycle-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The bottom super fills first and heaviest, so add new boxes underneath the full ones.".
-Meaning: Water fanned off per super
-Must show (exact spelling, values, and units): "Water fanned off per super"; "super 1"; "44"; "super 2"; "38"; "super 3"; "28"; "kilograms of honey per super".
+Meaning: Ripe honey per super
+Must show (exact spelling, values, and units): "Ripe honey per super"; "super 1"; "44"; "super 2"; "38"; "super 3"; "28"; "kilograms of honey per super".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_lifecycle-fig3 �?`apiar_lifecycle-fig3.png`
@@ -575,9 +575,9 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### apiar_lifecycle-fig5 �?`apiar_lifecycle-fig5.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February eats deepest as brood rearing restarts inside the cluster.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 February and January eat deepest as brood rearing restarts inside the cluster.".
 Meaning: Stores burned by month
-Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "8"; "jan"; "10"; "feb"; "kilograms eaten each month".
+Must show (exact spelling, values, and units): "Stores burned by month"; "dec"; "8"; "jan"; "10"; "feb"; "10"; "kilograms eaten each month".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### apiar_lifecycle-fig6 �?`apiar_lifecycle-fig6.png`
