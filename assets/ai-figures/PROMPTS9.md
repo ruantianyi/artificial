@@ -117,7 +117,7 @@ File: `lessons/additive_combinatorics.html` · Subject: Mathematics · Static fi
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Set A = {0,2,3,7} on top and its sumset A + A = {0,2,3,4,5,6,7,9,10,14} below: 10 distinct sums against the absolute minimum 7, a doubling ratio of 2.5.".
 Meaning: Set A with elements 0, 2, 3, 7 over a sumset row showing ten distinct sums
-Must show (exact spelling, values, and units): "A = {0, 2, 3, 7} has |A + A| = 10"; "top row: the set A; bottom row: every distinct pairwise sum"; "0"; "2"; "3"; "7"; "A (size 4)"; "4"; "5"; "6"; "9"; "10"; "14"; "A + A (size 10)"; "minimum for 4 integers is 2*4 - 1 = 7; this set gives 10, doubling ratio 10/4 = ".
+Must show (exact spelling, values, and units): "A = {0, 2, 3, 7} has |A + A| = 10"; "top row: the set A; bottom row: every distinct pairwise sum"; "0"; "2"; "3"; "7"; "A (size 4)"; "4"; "5"; "6"; "9"; "10"; "14"; "A + A (size 10)"; "minimum for 4 integers is 2*4 - 1 = 7; this set gives 10, doubling ratio 10/4 = 2.5".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### additive_combinatorics-fig2 �?`additive_combinatorics-fig2.png`
