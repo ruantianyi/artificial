@@ -40,7 +40,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_catadioptric_designs-fig4 �?`astro_catadioptric_designs-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 40 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 80 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "20"; "rated"; "40"; "deep"; "80"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -88,7 +88,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_ccd_cmos_sensors-fig4 �?`astro_ccd_cmos_sensors-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 38 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 76 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "19"; "rated"; "38"; "deep"; "76"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -115,7 +115,7 @@ File: `lessons/astro_coronagraphs_exoplanets.html` · Subject: Astronomy &amp; S
 
 ### astro_coronagraphs_exoplanets-fig1 �?`astro_coronagraphs_exoplanets-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 3 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 3 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "3"; "double"; "12"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -136,7 +136,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_coronagraphs_exoplanets-fig4 �?`astro_coronagraphs_exoplanets-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 20 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 40 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "10"; "rated"; "20"; "deep"; "40"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -152,7 +152,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 The rated site at Bortle 4 reaches magnitude 6.5 against 3 in town.".
 Meaning: Limiting magnitude by site
-Must show (exact spelling, values, and units): "Limiting magnitude by site"; "dark"; "6.5"; "rated"; "city"; "3"; "stellar magnitudes visible".
+Must show (exact spelling, values, and units): "Limiting magnitude by site"; "dark"; "6.5"; "rated"; "6.5"; "city"; "3"; "stellar magnitudes visible".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -163,7 +163,7 @@ File: `lessons/astro_data_archives_plate_solving.html` · Subject: Astronomy &am
 
 ### astro_data_archives_plate_solving-fig1 �?`astro_data_archives_plate_solving-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 6 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 6 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "6"; "double"; "24"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -184,7 +184,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_data_archives_plate_solving-fig4 �?`astro_data_archives_plate_solving-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 30 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 60 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "15"; "rated"; "30"; "deep"; "60"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -211,7 +211,7 @@ File: `lessons/astro_diffraction_gratings.html` · Subject: Astronomy &amp; Spac
 
 ### astro_diffraction_gratings-fig1 �?`astro_diffraction_gratings-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 3 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 3 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "3"; "double"; "12"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -232,7 +232,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_diffraction_gratings-fig4 �?`astro_diffraction_gratings-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 50 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 100 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "25"; "rated"; "50"; "deep"; "100"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -259,7 +259,7 @@ File: `lessons/astro_domes_enclosures.html` · Subject: Astronomy &amp; Space Sc
 
 ### astro_domes_enclosures-fig1 �?`astro_domes_enclosures-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 3 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 3 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "3"; "double"; "12"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -280,7 +280,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_domes_enclosures-fig4 �?`astro_domes_enclosures-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 40 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 80 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "20"; "rated"; "40"; "deep"; "80"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -307,7 +307,7 @@ File: `lessons/astro_equatorial_mounts.html` · Subject: Astronomy &amp; Space S
 
 ### astro_equatorial_mounts-fig1 �?`astro_equatorial_mounts-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 5 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 5 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "5"; "double"; "20"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -328,7 +328,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_equatorial_mounts-fig4 �?`astro_equatorial_mounts-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 25 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 50 minutes nearly halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "13"; "rated"; "25"; "deep"; "50"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -355,7 +355,7 @@ File: `lessons/astro_eyepieces_magnification.html` · Subject: Astronomy &amp; S
 
 ### astro_eyepieces_magnification-fig1 �?`astro_eyepieces_magnification-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 3 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 3 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "3"; "double"; "12"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -376,7 +376,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_eyepieces_magnification-fig4 �?`astro_eyepieces_magnification-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 30 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 60 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "15"; "rated"; "30"; "deep"; "60"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -392,7 +392,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 The rated site at Bortle 4 reaches magnitude 6.5 against 3 in town.".
 Meaning: Limiting magnitude by site
-Must show (exact spelling, values, and units): "Limiting magnitude by site"; "dark"; "6.5"; "rated"; "city"; "3"; "stellar magnitudes visible".
+Must show (exact spelling, values, and units): "Limiting magnitude by site"; "dark"; "6.5"; "rated"; "6.5"; "city"; "3"; "stellar magnitudes visible".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -403,7 +403,7 @@ File: `lessons/astro_filters_photometric_systems.html` · Subject: Astronomy &am
 
 ### astro_filters_photometric_systems-fig1 �?`astro_filters_photometric_systems-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 5 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 5 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "5"; "double"; "20"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -424,7 +424,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_filters_photometric_systems-fig4 �?`astro_filters_photometric_systems-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 23 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 46 minutes nearly halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "12"; "rated"; "23"; "deep"; "46"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -451,7 +451,7 @@ File: `lessons/astro_finderscopes_starhopping.html` · Subject: Astronomy &amp; 
 
 ### astro_finderscopes_starhopping-fig1 �?`astro_finderscopes_starhopping-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 3 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 3 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "3"; "double"; "12"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -472,7 +472,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_finderscopes_starhopping-fig4 �?`astro_finderscopes_starhopping-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 20 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 40 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "10"; "rated"; "20"; "deep"; "40"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -499,7 +499,7 @@ File: `lessons/astro_guiding_autoguiding.html` · Subject: Astronomy &amp; Space
 
 ### astro_guiding_autoguiding-fig1 �?`astro_guiding_autoguiding-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 5 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 5 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "5"; "double"; "20"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -520,7 +520,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_guiding_autoguiding-fig4 �?`astro_guiding_autoguiding-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 15 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 30 minutes nearly halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "8"; "rated"; "15"; "deep"; "30"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -547,7 +547,7 @@ File: `lessons/astro_image_stacking_calibration.html` · Subject: Astronomy &amp
 
 ### astro_image_stacking_calibration-fig1 �?`astro_image_stacking_calibration-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 6 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 6 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "6"; "double"; "24"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -568,7 +568,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_image_stacking_calibration-fig4 �?`astro_image_stacking_calibration-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 15 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 30 minutes nearly halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "8"; "rated"; "15"; "deep"; "30"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
