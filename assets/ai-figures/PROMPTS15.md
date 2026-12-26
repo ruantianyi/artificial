@@ -104,7 +104,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Style timeline 1820-2020, with Utzon's spherical shell geometry: one radius governs every rib of the Sydney Opera House.".
 Meaning: Timeline of architectural styles from 1820 to 2020 with Opera House spherical shell arc inset radius 185.2 metres
-Must show (exact spelling, values, and units): "Two centuries of styles on one timeline"; "each era keeps the previous era's tools and changes the meaning"; "Greek to"; "Beaux-Arts"; "Iron and"; "glass"; "International"; "Style"; "Postmodern"; "+ Decon"; "Parametric"; "today"; "1820"; "1870"; "1920"; "1970"; "2000"; "2020"; "sagitta s"; "Sydney Opera House shells: one sphere, R = 185.2 m, height about 65 m"; "Bilbao (1997) titanium sculpture · Pompidou (1977) exposed services · Burj Khali".
+Must show (exact spelling, values, and units): "Two centuries of styles on one timeline"; "each era keeps the previous era's tools and changes the meaning"; "Greek to"; "Beaux-Arts"; "Iron and"; "glass"; "International"; "Style"; "Postmodern"; "+ Decon"; "Parametric"; "today"; "1820"; "1870"; "1920"; "1970"; "2000"; "2020"; "sagitta s"; "Sydney Opera House shells: one sphere, R = 185.2 m, height about 65 m"; "Bilbao (1997) titanium sculpture · Pompidou (1977) exposed services · Burj Khalifa (2010) 828 m".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -131,14 +131,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Florence (left, octagon plan with 21 m apothem) against St Peter&rsquo;s (right, shell section with 20.74 m radius). Drawings are diagrammatic; dimensions are the measured spans.".
 Meaning: Florence octagonal dome plan beside a semicircular section of St Peter dome with radius marked
-Must show (exact spelling, values, and units): "Two domes, almost one span"; "Florence octagon across flats 42 m &middot; St Peter inner diameter 41.47 m (rad"; "apothem 21 m"; "FLORENCE PLAN (octagon)"; "r = 20.74 m"; "drum"; "ST PETER SECTION"; "side 17.4 m (Florence) &middot; spans differ by only 0.53 m".
+Must show (exact spelling, values, and units): "Two domes, almost one span"; "Florence octagon across flats 42 m &middot; St Peter inner diameter 41.47 m (radius 20.74 m)"; "apothem 21 m"; "FLORENCE PLAN (octagon)"; "r = 20.74 m"; "drum"; "ST PETER SECTION"; "side 17.4 m (Florence) &middot; spans differ by only 0.53 m".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### architecture_history_and_styles-fig4 �?`architecture_history_and_styles-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Heights at true relative scale: the glasshouse roofscape against the iron tower. Bars use 0.8 px per metre; labels give the measured values.".
 Meaning: Height bars compare Crystal Palace at 33 metres with Eiffel Tower at 330 metres, a tenfold difference
-Must show (exact spelling, values, and units): "Iron and glass change the scale (heights to scale)"; "Crystal Palace 32.9 m &middot; Eiffel Tower 330 m: one is ten times the other"; "32.9 m"; "Crystal Palace (1851)"; "330 m"; "Eiffel Tower (1889)"; "footprint near 70,200 m&sup2; (7.0 ha) &middot; about 294,000 panes &middot; 1,6".
+Must show (exact spelling, values, and units): "Iron and glass change the scale (heights to scale)"; "Crystal Palace 32.9 m &middot; Eiffel Tower 330 m: one is ten times the other"; "32.9 m"; "Crystal Palace (1851)"; "330 m"; "Eiffel Tower (1889)"; "footprint near 70,200 m&sup2; (7.0 ha) &middot; about 294,000 panes &middot; 1,665 steps to the top".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### architecture_history_and_styles-fig5 �?`architecture_history_and_styles-fig5.png`
@@ -152,7 +152,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Highest-point heights at a common 0.30 px/m scale. Medieval stone spires, a Renaissance dome, an iron tower and a supertall core on one honest ruler.".
 Meaning: Height bars compare Chartres spire 113 metres, St Peter 136.6 metres, Eiffel Tower 330 metres and Burj Khalifa 828 metres
-Must show (exact spelling, values, and units): "Height across eras (bars to scale, 0.30 px per metre)"; "Highest-point heights, approximate &middot; Burj Khalifa 828 m (2010) &middot; 1"; "113 m"; "Chartres spire"; "136.6 m"; "St Peter&rsquo;s"; "330 m"; "Eiffel Tower"; "828 m"; "Burj Khalifa"; "828/330 = 2.51 &middot; 828/136.6 = 6.06: supertall scale in two divisions".
+Must show (exact spelling, values, and units): "Height across eras (bars to scale, 0.30 px per metre)"; "Highest-point heights, approximate &middot; Burj Khalifa 828 m (2010) &middot; 163 floors"; "113 m"; "Chartres spire"; "136.6 m"; "St Peter&rsquo;s"; "330 m"; "Eiffel Tower"; "828 m"; "Burj Khalifa"; "828/330 = 2.51 &middot; 828/136.6 = 6.06: supertall scale in two divisions".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -179,7 +179,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 At 16 mm, f/8 focused at 1 m or 2 m holds everything to the far wall, while the same 2 m focus at f/2.8 ends at 5.82 m.".
 Meaning: Sharp distance ranges in a room at 16 millimetres: focus at 1 metre f/8 sharp to infinity, focus at 2 metres f/2.8 sharp from 1.2 to 5.8 metres
-Must show (exact spelling, values, and units): "What stays sharp across a deep room?"; "16 mm lens, c = 0.03 mm, axis runs 0 to 8 m from the camera"; "focus 1 m, f/8"; "0.52 m to infinity"; "focus 2 m, f/8"; "0.70 m to infinity"; "focus 2 m, f/2.8"; "1.21 to 5.82 m"; "0"; "1"; "2"; "3"; "4"; "5"; "6"; "7"; "8"; "hyperfocal 1.07 m at f/8: focus at or beyond it holds the far wall"; "wide apertures trade the far wall for background blur".
+Must show (exact spelling, values, and units): "What stays sharp across a deep room?"; "16 mm lens, c = 0.03 mm, axis runs 0 to 8 m from the camera"; "focus 1 m, f/8"; "0.52 m to about 16 m"; "focus 2 m, f/8"; "0.70 m to infinity"; "focus 2 m, f/2.8"; "1.21 to 5.82 m"; "0"; "1"; "2"; "3"; "4"; "5"; "6"; "7"; "8"; "hyperfocal 1.07 m at f/8: focus at or beyond it holds the far wall"; "wide apertures trade the far wall for background blur".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### architecture_interior_photography-fig4 �?`architecture_interior_photography-fig4.png`
@@ -220,7 +220,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Two target gauges for book stacks: temperature 18 to 20 degrees C (green) with cold-store and warm zones either side, and relative humidity 30 to 50 percent (green) with cockling risk when dry and mould germination above 65 percent sustained.".
 Meaning: Two storage target gauges: temperature from 0 to 35 degrees with a green target band at 18 to 20 degrees, and relative humidity from 0 to 100 percent with a green band at 30 to 50 percent and a red mould zone above 65 percent
-Must show (exact spelling, values, and units): "Storage targets: cool, mid-humidity, steady"; "green bands are the working targets for mixed book stacks"; "Temperature (degrees C)"; "cold store 0 to 10"; "18 to 20 target"; "warm: life halves each 10 degrees up"; "Photo and film cold stores run near 0 to 5 degrees C. Book stacks aim at 18 to 2"; "Relative humidity (percent)"; "dry: cockling risk"; "30 to 50 target"; "above 65: mould germinates"; "Paper holds near 7.5 percent moisture at 50 percent RH, near 10 percent at 65 pe"; "Steady beats perfect: daily swings under 5 percent RH and 2 degrees C"; "Keep books off cold outside walls and away from pipes, radiators and sunlit shel".
+Must show (exact spelling, values, and units): "Storage targets: cool, mid-humidity, steady"; "green bands are the working targets for mixed book stacks"; "Temperature (degrees C)"; "cold store 0 to 10"; "18 to 20 target"; "warm: life halves each 10 degrees up"; "Photo and film cold stores run near 0 to 5 degrees C. Book stacks aim at 18 to 20"; "Relative humidity (percent)"; "dry: cockling risk"; "30 to 50 target"; "above 65: mould germinates"; "Paper holds near 7.5 percent moisture at 50 percent RH, near 10 percent at 65 pe"; "Steady beats perfect: daily swings under 5 percent RH and 2 degrees C"; "Keep books off cold outside walls and away from pipes, radiators and sunlit shel".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### archival_book_care-fig3 �?`archival_book_care-fig3.png`
@@ -321,7 +321,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### aroma_chemistry_esters-fig3 �?`aroma_chemistry_esters-fig3.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Total carbons predict the boil far better than either half alone. Methyl formate (N2) boils at 31.5 °C; n-octyl acetate (N10) needs 210 °C. The fitted curve stays within about 2 °C of every anchor, which is good enough to place a note as top, heart or base.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Total carbons predict the boil far better than either half alone. Methyl formate (N2) boils at 31.5 °C; n-octyl acetate (N10) needs 210 °C. The fitted curve stays within about 3 °C of every anchor, which is good enough to place a note as top, heart or base.".
 Meaning: Boiling point versus total carbons: curve rising from methyl formate at 31.5 degrees to n-octyl acetate at 210 degrees with eight labelled anchor esters
 Must show (exact spelling, values, and units): "Boiling point climbs with chain length"; "eight real anchor esters and one fitted curve in total carbons N"; "total carbons N (acid + alcohol)"; "boiling point (°C)"; "methyl formate 31.5"; "methyl acetate 56.9"; "ethyl acetate 77.1"; "n-propyl acetate 101.6"; "n-butyl acetate 126.1"; "n-amyl acetate 149.2"; "n-hexyl acetate 171.5"; "n-octyl acetate 210"; "2"; "3"; "4"; "5"; "6"; "7"; "8"; "9"; "10"; "11"; "12"; "0"; "curve: bp estimate = -19.8 + 26.00N - 0.304N² (fit to the 8 red anchors)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -344,7 +344,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Short acetates need many molecules in the air to register; potency improves to the branched C7 banana ester, then heavier chains evaporate too slowly and thresholds climb again. The minimum is a volatility-versus-fit trade-off, not a longer-is-stronger rule.".
 Meaning: Odour threshold versus total carbons on a log scale: falling from methyl acetate at 24 ppm to isoamyl acetate at 0.005 ppm, then rising to octyl acetate at 7.5 ppm
-Must show (exact spelling, values, and units): "Threshold falls, then rises, with chain length"; "lesson panel values for the acetate series in ppm"; "total carbons N (acetate series, lesson panel)"; "threshold (ppm, log scale)"; "24"; "3"; "7"; "4"; "1.6"; "5"; "0.4"; "6"; "0.005"; "0.9"; "8"; "2.8"; "9"; "7.5"; "10"; "isoamyl acetate minimum"; "U-shape: potency rises to C7, then heaviness wins".
+Must show (exact spelling, values, and units): "Threshold falls, then rises, with chain length"; "lesson panel values for the acetate series in ppm"; "total carbons N (acetate series, lesson panel)"; "threshold (ppm, log scale)"; "24"; "3"; "7"; "4"; "1.6"; "5"; "0.4"; "6"; "0.005"; "7"; "0.9"; "8"; "2.8"; "9"; "7.5"; "10"; "isoamyl acetate minimum"; "U-shape: potency rises to C7, then heaviness wins".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -417,7 +417,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### art_movements-fig3 �?`art_movements-fig3.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Turner's dissolving seascape beside Courbet's grounded laborers: feeling and fact as rival programs.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Turner's dissolving seascape beside Millet's grounded laborers in The Gleaners (1857): feeling and fact as rival programs.".
 Meaning: Turner&#x27;s dissolving seascape beside Courbet&#x27;s grounded laborers: feeling and fact as rival
 Must show (exact spelling, values, and units): "Feeling vs Fact: Storm and Field, 1818-1857"; "tiny wanderer"; "FEELING"; "wild nature (sublime)"; "Turner: storm, c. 1842"; "FACT"; "peasant labor (Realism)"; "Millet: Gleaners, 1857".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -465,7 +465,7 @@ File: `lessons/astro_adaptive_optics.html` · Subject: Astronomy &amp; Space Sci
 
 ### astro_adaptive_optics-fig1 �?`astro_adaptive_optics-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 6 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 6 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "6"; "double"; "24"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -486,7 +486,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_adaptive_optics-fig4 �?`astro_adaptive_optics-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 40 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 80 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "20"; "rated"; "40"; "deep"; "80"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -513,7 +513,7 @@ File: `lessons/astro_altazimuth_goto_mounts.html` · Subject: Astronomy &amp; Sp
 
 ### astro_altazimuth_goto_mounts-fig1 �?`astro_altazimuth_goto_mounts-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 6 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 6 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "6"; "double"; "24"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -534,7 +534,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_altazimuth_goto_mounts-fig4 �?`astro_altazimuth_goto_mounts-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 15 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 30 minutes nearly halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "8"; "rated"; "15"; "deep"; "30"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -561,7 +561,7 @@ File: `lessons/astro_astrophotography_exposure.html` · Subject: Astronomy &amp;
 
 ### astro_astrophotography_exposure-fig1 �?`astro_astrophotography_exposure-fig1.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers 5 times the finder light, and doubling it would quadruple again.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Your aperture gathers about 5 times the finder light, and doubling it would quadruple again.".
 Meaning: Light grasp against the reference
 Must show (exact spelling, values, and units): "Light grasp against the reference"; "finder"; "1"; "yours"; "5"; "double"; "20"; "times the light of a 50 mm finder".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -582,7 +582,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### astro_astrophotography_exposure-fig4 �?`astro_astrophotography_exposure-fig4.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The rated run of 20 minutes halves the noise of the short run.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 The deep run of 40 minutes halves the noise of the short run.".
 Meaning: Depth across three run lengths
 Must show (exact spelling, values, and units): "Depth across three run lengths"; "short"; "10"; "rated"; "20"; "deep"; "40"; "minutes of total integration".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
