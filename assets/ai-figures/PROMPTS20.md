@@ -1,4 +1,4 @@
-# AI figure prompts �?batch 16
+# AI figure prompts �?batch 20
 
 How to use: generate one PNG per prompt, exactly 1600x900 px (16:9, matches the 800x450 figure frame at 2x).
 Save it as `assets/ai-figures/<key>.png` using the key under each heading, then add `"key": "<key>.png"`
@@ -21,7 +21,7 @@ File: `lessons/automotive_engine_technology.html` · Subject: Automotive Technol
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 The four strokes across 720 degrees of crank angle. Intake and exhaust move gas, compression stores work as pressure, and only the power stroke returns it as shaft work.".
 Meaning: Four panels show intake compression power and exhaust strokes with piston direction and crank angle
-Must show (exact spelling, values, and units): "One cycle, four strokes, 720 degrees of crank"; "each mini panel shows piston position and gas flow for that stroke"; "1 Intake"; "0 to 180 deg"; "2 Compression"; "180 to 360 deg"; "3 Power"; "360 to 540 deg"; "4 Exhaust"; "540 to 720 deg"; "piston down"; "fresh charge in"; "piston up"; "charge squeezed"; "burning gas pushes"; "burned gas out"; "only the power stroke delivers work; the other three strokes prepare and clear i".
+Must show (exact spelling, values, and units): "One cycle, four strokes, 720 degrees of crank"; "each mini panel shows piston position and gas flow for that stroke"; "1 Intake"; "0 to 180 deg"; "2 Compression"; "180 to 360 deg"; "3 Power"; "360 to 540 deg"; "4 Exhaust"; "540 to 720 deg"; "piston down"; "fresh charge in"; "piston up"; "charge squeezed"; "burning gas pushes"; "burned gas out"; "only the power stroke delivers work; the other three strokes prepare and clear it".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### automotive_engine_technology-fig2 �?`automotive_engine_technology-fig2.png`
@@ -152,7 +152,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Stacked cost per kilometre over 75000 km: petrol car totals 0.417 (capital 0.253, energy 0.119, maintenance 0.045) against electric 0.404 (capital 0.32, energy 0.054, maintenance 0.03).".
 Meaning: Stacked bars of cost per kilometre: petrol car 0.417 total against electric car 0.404, split into capital, energy and maintenance
-Must show (exact spelling, values, and units): "Cost per kilometre: capital, energy, servicing"; "currency per km over 75000 km, illustrative inputs from the worked example"; "0.253"; "0.119"; "0.045"; "total 0.417"; "Petrol car"; "0.32"; "0.054"; "0.03"; "total 0.404"; "Electric car"; "capital"; "energy"; "maintenance"; "electric running costs are lower here, but higher capital almost cancels the gai".
+Must show (exact spelling, values, and units): "Cost per kilometre: capital, energy, servicing"; "currency per km over 75000 km, illustrative inputs from the worked example"; "0.253"; "0.119"; "0.045"; "total 0.417"; "Petrol car"; "0.32"; "0.054"; "0.03"; "total 0.404"; "Electric car"; "capital"; "energy"; "maintenance"; "electric running costs are lower here, but higher capital almost cancels the gain".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -261,42 +261,42 @@ File: `lessons/autophagy_cellular.html` · Subject: Biology · Static figures: 6
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Three delivery routes compared: macroautophagy wraps cargo in a new autophagosome, microautophagy invaginates the lysosome itself, and chaperone-mediated autophagy threads unfolded proteins through LAMP2A.".
 Meaning: Three routes to the lysosome. macroautophagy, microautophagy and chaperone-mediated autophagy compared
-Must show (exact spelling, values, and units): "Three routes to the lysosome"; "macroautophagy, microautophagy and chaperone-mediated autophagy compared"; "MACRO"; "double membrane vesicle"; "lysosome"; "MICRO"; "lysosome engulfs directly"; "pocket"; "CMA"; "LAMP2A translocon"; "autophagosome then fusion"; "invagination at the lysosome"; "unfolded proteins thread through"; "All three end in acid hydrolysis (pH about 4.6) and metabolite export"; "Only macroautophagy builds a new double-membrane vesicle de novo."; "Three delivery routes compared: macroautophagy wraps cargo in a new autophagosom".
+Must show (exact spelling, values, and units): "Three routes to the lysosome"; "macroautophagy, microautophagy and chaperone-mediated autophagy compared"; "MACRO"; "double membrane vesicle"; "lysosome"; "MICRO"; "lysosome engulfs directly"; "pocket"; "CMA"; "LAMP2A translocon"; "autophagosome then fusion"; "invagination at the lysosome"; "unfolded proteins thread through"; "All three end in acid hydrolysis (pH about 4.6) and metabolite export"; "Only macroautophagy builds a new double-membrane vesicle de novo."; "Three delivery routes compared: macroautophagy wraps cargo in a new autophagosome, microautophagy invaginates the lysosome itself, and chaperone-mediated autophagy threads unfolded proteins through LAMP2A."
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autophagy_cellular-fig2 �?`autophagy_cellular-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The four building steps in order: ULK1 initiation, VPS34 PI3P marking with WIPI2 recruitment, ATG12-ATG5-ATG16L1-driven LC3 lipidation during elongation, and closure followed by ATG4 trimming.".
 Meaning: Building the autophagosome. initiation, PI3P signalling, LC3 lipidation and closure
-Must show (exact spelling, values, and units): "Building the autophagosome"; "initiation, PI3P signalling, LC3 lipidation and closure"; "1 INITIATE"; "ULK1 complex"; "2 MARK"; "VPS34 makes PI3P"; "3 ELONGATE"; "LC3-PE added"; "4 CLOSE"; "sealed vesicle"; "ULK1, ATG13, FIP200"; "WIPI2 recruits machinery"; "ATG12-5-16L1 is the E3"; "ATG4 trims LC3"; "Lipidated LC3-II decorates both faces of the growing cup"; "The four building steps in order: ULK1 initiation, VPS34 PI3P marking with WIPI2".
+Must show (exact spelling, values, and units): "Building the autophagosome"; "initiation, PI3P signalling, LC3 lipidation and closure"; "1 INITIATE"; "ULK1 complex"; "2 MARK"; "VPS34 makes PI3P"; "3 ELONGATE"; "LC3-PE added"; "4 CLOSE"; "sealed vesicle"; "ULK1, ATG13, FIP200"; "WIPI2 recruits machinery"; "ATG12-5-16L1 is the E3"; "ATG4 trims LC3"; "Lipidated LC3-II decorates both faces of the growing cup"; "The four building steps in order: ULK1 initiation, VPS34 PI3P marking with WIPI2 recruitment, ATG12-ATG5-ATG16L1-driven LC3 lipidation during elongation, and closure followed by ATG4 trimming."
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autophagy_cellular-fig3 �?`autophagy_cellular-fig3.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Mitophagy chain: loss of membrane potential stalls PINK1 import so PINK1 accumulates, recruits and activates Parkin, ubiquitin tags are read by receptors such as p62 and OPTN, and LC3-positive membranes engulf just that organelle.".
 Meaning: Selective mitophagy, step by step. PINK1 accumulation tags one damaged mitochondrion for disposal
-Must show (exact spelling, values, and units): "Selective mitophagy, step by step"; "PINK1 accumulation tags one damaged mitochondrion for disposal"; "DAMAGE"; "membrane potential lost"; "PINK1 STAYS"; "import blocked, kinase kept"; "PARKIN TAGS"; "ubiquitin on outer membrane"; "EATEN"; "LC3 vesicle closes"; "healthy mitophagy off"; "phospho-ubiquitin signal"; "p62, OPTN receptors read it"; "to the lysosome"; "Only the depolarized mitochondrion is tagged; neighbours are spared"; "Mitophagy chain: loss of membrane potential stalls PINK1 import so PINK1 accumul".
+Must show (exact spelling, values, and units): "Selective mitophagy, step by step"; "PINK1 accumulation tags one damaged mitochondrion for disposal"; "DAMAGE"; "membrane potential lost"; "PINK1 STAYS"; "import blocked, kinase kept"; "PARKIN TAGS"; "ubiquitin on outer membrane"; "EATEN"; "LC3 vesicle closes"; "healthy mitophagy off"; "phospho-ubiquitin signal"; "p62, OPTN receptors read it"; "to the lysosome"; "Only the depolarized mitochondrion is tagged; neighbours are spared"; "Mitophagy chain: loss of membrane potential stalls PINK1 import so PINK1 accumulates, recruits and activates Parkin, ubiquitin tags are read by receptors such as p62 and OPTN, and LC3-positive membranes engulf just that organelle."
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autophagy_cellular-fig4 �?`autophagy_cellular-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Two states of the same switchboard. Fed cells suppress ULK1 through mTORC1 and retain TFEB in the cytosol; starved cells activate AMPK, silence mTORC1, switch ULK1 on, and send TFEB to the nucleus to build more lysosomes.".
 Meaning: The fed-starved switch. mTORC1 inhibits and AMPK activates the ULK1 initiation complex
-Must show (exact spelling, values, and units): "The fed-starved switch"; "mTORC1 inhibits and AMPK activates the ULK1 initiation complex"; "FED"; "amino acids + insulin"; "mTORC1 ON at lysosome"; "ULK1 Ser757 phosphorylated: OFF"; "TFEB held in cytosol by 14-3-3"; "basal autophagy only"; "STARVED"; "low ATP raises AMP: AMPK ON"; "AMPK inhibits mTORC1 via TSC2"; "ULK1 Ser317/777 phosphorylated: ON"; "TFEB dephosphorylated: to nucleus"; "new phagophores + more lysosomes"; "Rapamycin partly release the brake; torin1 releases it fully"; "Two states of the same switchboard. Fed cells suppress ULK1 through mTORC1 and r".
+Must show (exact spelling, values, and units): "The fed-starved switch"; "mTORC1 inhibits and AMPK activates the ULK1 initiation complex"; "FED"; "amino acids + insulin"; "mTORC1 ON at lysosome"; "ULK1 Ser757 phosphorylated: OFF"; "TFEB held in cytosol by 14-3-3"; "basal autophagy only"; "STARVED"; "low ATP raises AMP: AMPK ON"; "AMPK inhibits mTORC1 via TSC2"; "ULK1 Ser317/777 phosphorylated: ON"; "TFEB dephosphorylated: to nucleus"; "new phagophores + more lysosomes"; "Rapamycin partly release the brake; torin1 releases it fully"; "Two states of the same switchboard. Fed cells suppress ULK1 through mTORC1 and retain TFEB in the cytosol; starved cells activate AMPK, silence mTORC1, switch ULK1 on, and send TFEB to the nucleus to build more lysosomes."
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autophagy_cellular-fig5 �?`autophagy_cellular-fig5.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Fusion brings STX17 on the autophagosome together with SNAP29 and lysosomal VAMP8. The autolysosome acidifies through its v-ATPase, cathepsins digest the cargo, and breakdown products are exported for reuse.".
 Meaning: Fusion and digestion. SNAREs fuse the vesicles; acid hydrolases do the chemistry
-Must show (exact spelling, values, and units): "Fusion and digestion"; "SNAREs fuse the vesicles; acid hydrolases do the chemistry"; "autophagosome"; "LC3-II both faces"; "lysosome"; "pH 4.6 v-ATPase"; "cathepsins B D L"; "autolysosome"; "cargo digested"; "STX17 SNAP29"; "VAMP8"; "amino acids and sugars exported and reused"; "Fusion brings STX17 on the autophagosome together with SNAP29 and lysosomal VAMP".
+Must show (exact spelling, values, and units): "Fusion and digestion"; "SNAREs fuse the vesicles; acid hydrolases do the chemistry"; "autophagosome"; "LC3-II both faces"; "lysosome"; "pH 4.6 v-ATPase"; "cathepsins B D L"; "autolysosome"; "cargo digested"; "STX17 SNAP29"; "VAMP8"; "amino acids and sugars exported and reused"; "Fusion brings STX17 on the autophagosome together with SNAP29 and lysosomal VAMP8. The autolysosome acidifies through its v-ATPase, cathepsins digest the cargo, and breakdown products are exported for reuse."
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### autophagy_cellular-fig6 �?`autophagy_cellular-fig6.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Tandem mRFP-GFP-LC3 counts from one field: 84 yellow autophagosomes and 36 red-only autolysosomes give a 30 percent autolysosome fraction. GFP dies in acid while RFP survives, so colour reports fusion directly.".
 Meaning: Reading the tandem reporter. mRFP-GFP-LC3 separates sealed vesicles from acidified autolysosomes
-Must show (exact spelling, values, and units): "Reading the tandem reporter"; "mRFP-GFP-LC3 separates sealed vesicles from acidified autolysosomes"; "yellow 84"; "autophagosomes"; "red-only 36"; "autolysosomes"; "GFP + RFP both visible"; "neutral pH vesicle"; "GFP quenched by acid"; "red only: digested"; "autolysosome fraction = 36 / 120 = 30%"; "a blocked drug pushes puncta back to yellow"; "Healthy flux shows both yellow autophagosomes and red-only autolysosomes; a fusi".
+Must show (exact spelling, values, and units): "Reading the tandem reporter"; "mRFP-GFP-LC3 separates sealed vesicles from acidified autolysosomes"; "yellow 84"; "autophagosomes"; "red-only 36"; "autolysosomes"; "GFP + RFP both visible"; "neutral pH vesicle"; "GFP quenched by acid"; "red only: digested"; "autolysosome fraction = 36 / 120 = 30%"; "a blocked drug pushes puncta back to yellow"; "Healthy flux shows both yellow autophagosomes and red-only autolysosomes; a fusion blocker leaves puncta yellow."
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -330,7 +330,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Intake air feeds the cylinders; wet exhaust rises, traps in the waterlock and leaves astern. The siphon break vent sits above the waterline.".
 Meaning: Air intake, cylinders, riser, waterlock, siphon break and hull outlet
-Must show (exact spelling, values, and units): "Breathing in, breathing out: air and wet exhaust"; "exhaust gases must leave uphill of the water they carry"; "Air filter"; "clean intake air"; "47 L/s at 3000 rpm"; "Cylinders"; "burn fuel + air"; "exhaust manifold"; "Riser"; "hot gases rise"; "water injected"; "Waterlock"; "muffler trap"; "stops back-flow"; "Siphon break (vent)"; "above waterline"; "Hull outlet astern"; "above static waterline"; "a flooded exhaust can fill cylinders at rest: height saves engines".
+Must show (exact spelling, values, and units): "Breathing in, breathing out: air and wet exhaust"; "exhaust gases must leave uphill of the water they carry"; "Air filter"; "clean intake air"; "47.5 L/s at 3000 rpm"; "Cylinders"; "burn fuel + air"; "exhaust manifold"; "Riser"; "hot gases rise"; "water injected"; "Waterlock"; "muffler trap"; "stops back-flow"; "Siphon break (vent)"; "above waterline"; "Hull outlet astern"; "above static waterline"; "a flooded exhaust can fill cylinders at rest: height saves engines".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### auxiliary_engine_systems-fig5 �?`auxiliary_engine_systems-fig5.png`
@@ -453,7 +453,7 @@ File: `lessons/aviation_history_pioneers.html` · Subject: Aviation &amp; Aerona
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Timeline from the first manned balloon (1783) through Cayley and Lilienthal to the first Zeppelin flight (1900), showing lift solved first, then control.".
 Meaning: A century of stepping stones, 1783 to 1900. balloons prove the air can carry people; gliders learn to steer heavier-than-air flight
-Must show (exact spelling, values, and units): "A century of stepping stones, 1783 to 1900"; "balloons prove the air can carry people; gliders learn to steer heavier-than-air"; "1783"; "first manned balloon"; "1799"; "Cayley silver disc"; "1853"; "Cayley manned glider"; "1891-96"; "Lilienthal: about 2000 glides"; "1900"; "first Zeppelin flight"; "each step solved one piece: lift, then control, then power"; "Chanute gathered glider data in Progress in Flying Machines (1894) for the Wrigh"; "powered flight needed all three pieces at once, which took until 1903".
+Must show (exact spelling, values, and units): "A century of stepping stones, 1783 to 1900"; "balloons prove the air can carry people; gliders learn to steer heavier-than-air"; "1783"; "first manned balloon"; "1799"; "Cayley silver disc"; "1853"; "Cayley manned glider"; "1891-96"; "Lilienthal: about 2000 glides"; "1900"; "first Zeppelin flight"; "each step solved one piece: lift, then control, then power"; "Chanute gathered glider data in Progress in Flying Machines (1894) for the Wrights to use"; "powered flight needed all three pieces at once, which took until 1903".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aviation_history_pioneers-fig2 �?`aviation_history_pioneers-fig2.png`
@@ -474,7 +474,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 From Lindbergh's piston record flight to the Comet's scheduled jet service in 1952: twenty-five years that replaced propellers with turbines.".
 Meaning: From propeller record-breakers to the first jets. key dates on the road from Lindbergh (1927) to scheduled jet service (1952)
-Must show (exact spelling, values, and units): "From propeller record-breakers to the first jets"; "key dates on the road from Lindbergh (1927) to scheduled jet service (1952)"; "1927"; "Lindbergh NY to Paris"; "1930"; "Whittle jet patent"; "1939"; "He 178 first jet flight"; "1942"; "Bell XP-59 in the USA"; "1952"; "Comet enters service"; "two decades separate the piston record-breakers from airline jets"; "the Comet proved passengers would fly by jet - and exposed metal fatigue the har".
+Must show (exact spelling, values, and units): "From propeller record-breakers to the first jets"; "key dates on the road from Lindbergh (1927) to scheduled jet service (1952)"; "1927"; "Lindbergh NY to Paris"; "1930"; "Whittle jet patent"; "1939"; "He 178 first jet flight"; "1942"; "Bell XP-59 in the USA"; "1952"; "Comet enters service"; "25 years separate the piston record-breakers from airline jets"; "the Comet proved passengers would fly by jet - and exposed metal fatigue the hard way".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aviation_history_pioneers-fig5 �?`aviation_history_pioneers-fig5.png`
@@ -488,7 +488,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Passenger capacity from the Comet to the A380. Capacity, load factor and engine efficiency together decided the price of a ticket.".
 Meaning: Bigger jets carry more people per flight. typical passenger capacity by type and year of entry into service
-Must show (exact spelling, values, and units): "Bigger jets carry more people per flight"; "typical passenger capacity by type and year of entry into service"; "about 44"; "Comet (1949)"; "about 140"; "707 (1958)"; "about 410"; "747 (1970)"; "about 525"; "A380 (2007)"; "more seats per flight spread fuel and crew costs over more passengers"; "capacity growth, with efficiency, is why flying became cheap enough for everyone".
+Must show (exact spelling, values, and units): "Bigger jets carry more people per flight"; "typical passenger capacity by type and year of entry into service"; "about 44"; "Comet (1952)"; "about 140"; "707 (1958)"; "about 410"; "747 (1970)"; "about 525"; "A380 (2007)"; "more seats per flight spread fuel and crew costs over more passengers"; "capacity growth, with efficiency, is why flying became cheap enough for everyone".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -501,7 +501,7 @@ File: `lessons/aviation_safety_human_factors.html` · Subject: Aviation &amp; Ae
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Reason Swiss-cheese picture: design, procedures, training and ATC are successive defenses. An accident needs latent conditions that open holes in several layers at the same moment, which is why fixing one crewmember fixes almost nothing.".
 Meaning: Four vertical barrier layers each with one hole, and a dashed red hazard path passing through all four aligned holes
-Must show (exact spelling, values, and units): "Four defenses, one aligned path to a hazard"; "A hazard reaches the operation only when the holes in every layer line up at onc"; "Design and"; "certification"; "Procedures and"; "checklists"; "Training and"; "proficiency"; "ATC and"; "traffic separation"; "Latent conditions widen the holes long before a crew meets them on the day".
+Must show (exact spelling, values, and units): "Four defenses, one aligned path to a hazard"; "A hazard reaches the operation only when the holes in every layer line up at once"; "Design and"; "certification"; "Procedures and"; "checklists"; "Training and"; "proficiency"; "ATC and"; "traffic separation"; "Latent conditions widen the holes long before a crew meets them on the day".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aviation_safety_human_factors-fig2 �?`aviation_safety_human_factors-fig2.png`
@@ -529,14 +529,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Closed-loop communication turns a clearance into a checked transaction: issue, readback, hearback with correction of any mismatch, then execution. The hearback step is the barrier that catches the error while it is still only words.".
 Meaning: Four boxes for issue, readback, hearback and execute, with a dashed correction loop returning from hearback to issue
-Must show (exact spelling, values, and units): "Closed-loop communication closes the error loop"; "issue, readback, hearback correction, execution, confirmation"; "1 Issue"; "2 Read back"; "3 Hear back"; "4 Execute"; "a wrong readback is caught and corrected here, before it becomes a trajectory"; "without hearback, a readback error is executed faithfully and discovered by the ".
+Must show (exact spelling, values, and units): "Closed-loop communication closes the error loop"; "issue, readback, hearback correction, execution, confirmation"; "1 Issue"; "2 Read back"; "3 Hear back"; "4 Execute"; "a wrong readback is caught and corrected here, before it becomes a trajectory"; "without hearback, a readback error is executed faithfully and discovered by the terrain".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aviation_safety_human_factors-fig6 �?`aviation_safety_human_factors-fig6.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 A bow-tie puts threats on the left and consequences on the right, with prevention barriers before the top event and recovery barriers after it. Safety management means evidencing that every barrier still works, which is safety assurance in practice.".
 Meaning: Bow-tie diagram with threats on the left, a central top event, and consequences on the right, joined by prevention and recovery barriers
-Must show (exact spelling, values, and units): "A bow-tie: manage threats on the left, recover on the right"; "prevention barriers stop escalation, recovery barriers stop consequences"; "Threats"; "fatigue, weather, traffic"; "Top event"; "loss of separation / excursion"; "Consequences"; "avoided or contained"; "prevent"; "recover"; "SMS assurance checks that each barrier still works, not only that outcomes were "; "Four SMS pillars: policy, risk management, assurance, promotion".
+Must show (exact spelling, values, and units): "A bow-tie: manage threats on the left, recover on the right"; "prevention barriers stop escalation, recovery barriers stop consequences"; "Threats"; "fatigue, weather, traffic"; "Top event"; "loss of separation / excursion"; "Consequences"; "avoided or contained"; "prevent"; "recover"; "SMS assurance checks that each barrier still works, not only that outcomes were lucky"; "Four SMS pillars: policy, risk management, assurance, promotion".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -549,7 +549,7 @@ File: `lessons/aviation_weather_metar.html` · Subject: Meteorology &amp; Weathe
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 undefined".
 Meaning: METAR group anatomy: METAR KJFK 121851Z 18015G25KT 10SM FEW045 22/14 A2992 with labels for report type, station, day and Zulu time, wind, visibility, sky cover, temperature and dewpoint, and altimeter
-Must show (exact spelling, values, and units): "Anatomy of a METAR: read left to right, group by group"; "example: METAR KJFK 121851Z 18015G25KT 10SM FEW045 22/14 A2992"; "METAR"; "KJFK"; "121851Z"; "18015G25KT"; "10SM"; "FEW045"; "22/14"; "A2992"; "report"; "station"; "day 12, 18:51Z"; "wind"; "visibility"; "sky cover"; "temp / dewpoint"; "altimeter"; "Options that slot in near the front: AUTO (automated), COR (correction), SPECI ("; "Weather groups sit between visibility and sky: -RA light rain, FG fog, +TSRA hea"; "End of report: remarks after RMK explain sensors and pressures, for example RMK "; "Fixed order means a decoder never guesses which group is which".
+Must show (exact spelling, values, and units): "Anatomy of a METAR: read left to right, group by group"; "example: METAR KJFK 121851Z 18015G25KT 10SM FEW045 22/14 A2992"; "METAR"; "KJFK"; "121851Z"; "18015G25KT"; "10SM"; "FEW045"; "22/14"; "A2992"; "report"; "station"; "day 12, 18:51Z"; "wind"; "visibility"; "sky cover"; "temp / dewpoint"; "altimeter"; "Options that slot in near the front: AUTO (automated), COR (correction), SPECI (unscheduled report)"; "Weather groups sit between visibility and sky: -RA light rain, FG fog, +TSRA heavy thunderstorm rain"; "End of report: remarks after RMK explain sensors and pressures, for example RMK AO2 SLP132"; "Fixed order means a decoder never guesses which group is which".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aviation_weather_metar-fig2 �?`aviation_weather_metar-fig2.png`
@@ -563,7 +563,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 undefined".
 Meaning: Temperature dewpoint spread gauge showing 22 degrees and dewpoint 14 with spread 8 and relative humidity about 60 percent, beside altimeter conversions Q1013 equals A29.92 and Q1008 equals A29.77
-Must show (exact spelling, values, and units): "Temperature, dewpoint and altimeter: spread and pressure"; "a small spread warns of saturation; the altimeter group differs by country"; "Spread gauge (22 / 14)"; "T = 22 C"; "Td = 14 C"; "spread 8 C, RH about 60%"; "spread 0 to 2 C: fog likely as air cools"; "spread above 10 C: dry, stable visibility"; "Altimeter settings"; "Q1013 = A29.92"; "Q1008 = A29.77"; "A3012 = Q1020"; "1 hPa = 0.02953 inHg; below 29.92 expect unsettled weather"; "A 0.10 inHg error misreads altitude by about 100 ft"; "Check the setting before departure: QNH flies the altimeter, QFE readings are hi".
+Must show (exact spelling, values, and units): "Temperature, dewpoint and altimeter: spread and pressure"; "a small spread warns of saturation; the altimeter group differs by country"; "Spread gauge (22 / 14)"; "T = 22 C"; "Td = 14 C"; "spread 8 C, RH about 60%"; "spread 0 to 2 C: fog likely as air cools"; "spread above 10 C: dry, stable visibility"; "Altimeter settings"; "Q1013 = A29.92"; "Q1008 = A29.77"; "A3012 = Q1020"; "1 hPa = 0.02953 inHg; below 29.92 expect unsettled weather"; "A 0.10 inHg error misreads altitude by about 100 ft"; "Check the setting before departure: QNH flies the altimeter, QFE readings are historical".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### aviation_weather_metar-fig4 �?`aviation_weather_metar-fig4.png`
