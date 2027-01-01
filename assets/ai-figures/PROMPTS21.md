@@ -28,7 +28,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Contingent causes pass the buck forever; the Necessary Existent grounds the chain.".
 Meaning: Causal chain of contingent dominoes terminating in Necessary Existent anchor
-Must show (exact spelling, values, and units): "Contingent causes hang; only the Necessary anchors"; "you"; "contingent"; "parents"; "…"; "stars"; "Necessary"; "Existent"; "needs no cause"; "hanging chains need a ceiling: infinite regress explains nothing, so the chain g".
+Must show (exact spelling, values, and units): "Contingent causes hang; only the Necessary anchors"; "you"; "contingent"; "parents"; "…"; "stars"; "Necessary"; "Existent"; "needs no cause"; "hanging chains need a ceiling: infinite regress explains nothing, "hanging chains need a ceiling: infinite regress explains nothing, so the chain grounds out".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### avicenna_averroes-fig3 �?`avicenna_averroes-fig3.png`
@@ -74,14 +74,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 ### baking_pastry_science-fig2 �?`baking_pastry_science-fig2.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Idealized doubling times with Q 10 = 2 anchored at 2 hours at 24 &#176;C: warming halves the wait, cooling doubles it, and refrigerated dough stretches toward 8 hours.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Idealized doubling times with Q10 = 2 anchored at 2 hours at 24 &#176;C: warming halves the wait, cooling doubles it, and refrigerated dough stretches toward 8 hours.".
 Meaning: Bars show idealized doubling time versus dough temperature with Q10 equals 2: 34 degrees 1 hour, 24 degrees 2 hours, 14 degrees 4 hours, 4 degrees 8 hours
-Must show (exact spelling, values, and units): "Colder dough, slower clock (Q10 = 2)"; "idealized doubling time from a 2-hour bulk at 24 &#176;C"; "1 h"; "34 &#176;C warm"; "2 h"; "24 &#176;C room"; "4 h"; "14 &#176;C cool"; "8 h"; "4 &#176;C fridge"; "each 10 &#176;C colder doubles the time; real doughs vary with yeast dose and fl".
+Must show (exact spelling, values, and units): "Colder dough, slower clock (Q10 = 2)"; "idealized doubling time from a 2-hour bulk at 24 &#176;C"; "1 h"; "34 &#176;C warm"; "2 h"; "24 &#176;C room"; "4 h"; "14 &#176;C cool"; "8 h"; "4 &#176;C fridge"; "each 10 &#176;C colder doubles the time; real doughs vary with yeast dose and flour".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### baking_pastry_science-fig3 �?`baking_pastry_science-fig3.png`
 
-Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Charles law expansion of 100 mL of trapped gas from 298 K to 458 K gives about 154 mL, a 1.54-fold rise before steam and chemical CO 2 contribute.".
+Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Charles law expansion of 100 mL of trapped gas from 298 K to 458 K gives about 154 mL, a 1.54-fold rise before steam and chemical CO2 contribute.".
 Meaning: Bars compare 100 milliliters of trapped gas at 25 degrees Celsius expanding to about 154 milliliters at 185 degrees Celsius
 Must show (exact spelling, values, and units): "Oven heat alone grows trapped gas by about 1.54&times;"; "Charles law in kelvin: 298 K to 458 K, before steam and new CO2"; "100 mL"; "at 25 &#176;C (298 K)"; "154 mL"; "at 185 &#176;C (458 K)"; "100 &times; 458/298 = 154 mL: expansion only, steam adds far more".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
@@ -90,14 +90,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Relative centre heating times 1, 4 and 9 for 2, 4 and 6 cm thicknesses, the direct consequence of diffusion time scaling with thickness squared.".
 Meaning: Bars show relative centre heating time 1, 4 and 9 for thicknesses 2, 4 and 6 centimeters, demonstrating squared scaling
-Must show (exact spelling, values, and units): "Centre heating time grows with thickness squared"; "relative units, same dough and oven; 2 cm batter sets the baseline"; "1&times;"; "2 cm thick"; "4&times;"; "4 cm thick"; "9&times;"; "6 cm thick"; "time ratios 1 : 4 : 9 = (1&sup2;) : (2&sup2;) : (3&sup2;) for thicknesses 2 : 4 ".
+Must show (exact spelling, values, and units): "Centre heating time grows with thickness squared"; "relative units, same dough and oven; 2 cm batter sets the baseline"; "1&times;"; "2 cm thick"; "4&times;"; "4 cm thick"; "9&times;"; "6 cm thick"; "time ratios 1 : 4 : 9 = (1&sup2;) : (2&sup2;) : (3&sup2;) for thicknesses 2 : 4 : 6 cm".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### baking_pastry_science-fig5 �?`baking_pastry_science-fig5.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Temperature ladder from crumb setting at 60&ndash;70 &#176;C through fructose caramelization near 110 &#176;C and Maillard browning above about 140 &#176;C to sucrose caramelization near 160 &#176;C.".
 Meaning: Temperature ladder: starch gelatinization 60 to 70 degrees, fructose caramelization about 110 degrees, Maillard significant above about 140 degrees, sucrose caramelization about 160 degrees
-Must show (exact spelling, values, and units): "Setting happens cool; browning happens hot"; "approximate onsets in dough and dry crusts; sugar and water shift them"; "starch gelatinizes ~60&ndash;70 &#176;C (crumb sets)"; "fructose caramelizes ~110 &#176;C"; "Maillard significant ~140 &#176;C+"; "sucrose caramelizes ~160 &#176;C"; "wet crumb is capped near 100 &#176;C, so only the dried crust reaches the browni"; "finished bread crumb centre: about 93&ndash;96 &#176;C".
+Must show (exact spelling, values, and units): "Setting happens cool; browning happens hot"; "approximate onsets in dough and dry crusts; sugar and water shift them"; "starch gelatinizes ~60&ndash;70 &#176;C (crumb sets)"; "fructose caramelizes ~110 &#176;C"; "Maillard significant ~140 &#176;C+"; "sucrose caramelizes ~160 &#176;C"; "wet crumb is capped near 100 &#176;C, so only the dried crust reaches the browning rungs"; "finished bread crumb centre: about 93&ndash;96 &#176;C".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### baking_pastry_science-fig6 �?`baking_pastry_science-fig6.png`
@@ -172,7 +172,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Caravaggio&#x27;s Light from Darkness: chiaroscuro in context.".
 Meaning: Baroque Drama: Caravaggio&#x27;s Light from Darkness
-Must show (exact spelling, values, and units): "Technique scaffold: chiaroscuro"; "armature 100 x 62"; "phi line"; "contrapposto"; "chiaroscuro"; "modeling volume through ligh"; "phi = 1.618"; "100 / 62 ideal"; "measure first, then place contrapposto".
+Must show (exact spelling, values, and units): "Technique scaffold: chiaroscuro"; "armature 100 x 62"; "phi line"; "contrapposto"; "chiaroscuro"; "modeling volume through light and shade"; "phi = 1.618"; "100 / 62 ideal"; "measure first, then place contrapposto".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### baroque_caravaggio_bernini-fig3 �?`baroque_caravaggio_bernini-fig3.png`
@@ -186,7 +186,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Bernini: Marble That Breathes: quadratura in context.".
 Meaning: Baroque Drama: Bernini: Marble That Breathes
-Must show (exact spelling, values, and units): "Palette logic: quadratura vs complement"; "30 deg orange"; "warm"; "210 deg blue"; "cool"; "contrast pair"; "D trompe-l&#x27;oei"; "delta theta = 180 deg"; "Gian Lorenzo Bernini advances warm, recesses cool".
+Must show (exact spelling, values, and units): "Palette logic: quadratura vs complement"; "30 deg orange"; "warm"; "210 deg blue"; "cool"; "contrast pair"; "3D trompe-l&#x27;oeil"; "delta theta = 180 deg"; "Gian Lorenzo Bernini advances warm, recesses cool".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### baroque_caravaggio_bernini-fig5 �?`baroque_caravaggio_bernini-fig5.png`
@@ -220,7 +220,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Four entries alternate tonic subject and dominant answer down through the voices.".
 Meaning: Fugue exposition entries across four voices
-Must show (exact spelling, values, and units): "Exposition: S–A–S–A across four voices"; "Soprano"; "Subject (tonic)"; "Alto"; "ANSWER (dominant)"; "Tenor"; "Subject"; "Bass"; "ANSWER"; "countersubject flows beneath each answer · devices: augment · diminish · invert ".
+Must show (exact spelling, values, and units): "Exposition: S–A–S–A across four voices"; "Soprano"; "Subject (tonic)"; "Alto"; "ANSWER (dominant)"; "Tenor"; "Subject"; "Bass"; "ANSWER"; "countersubject flows beneath each answer · devices: augment · diminish · invert · retrograde · stretto".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### baroque_music_bach-fig3 �?`baroque_music_bach-fig3.png`
@@ -261,7 +261,7 @@ File: `lessons/base_editing.html` · Subject: Biology · Static figures: 6
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Twelve point substitutions: the four transitions (green) are the only direct reach of standard CBE and ABE chemistry; the eight transversions need other tools.".
 Meaning: Grid of all 12 point substitutions: 4 transitions highlighted green, 8 transversions grey
-Must show (exact spelling, values, and units): "Twelve ways to change one base — four are transitions"; "purines A,G swap within family; pyrimidines C,T swap within family"; "A"; "A&gt;C"; "A&gt;G"; "A&gt;T"; "C"; "C&gt;A"; "C&gt;G"; "C&gt;T"; "G"; "G&gt;A"; "G&gt;C"; "G&gt;T"; "T"; "T&gt;A"; "T&gt;C"; "T&gt;G"; "Green C&gt;T and A&gt;G pairs (plus opposite-strand readings) are the standard C"; "4 transitions of 12 types; the other 8 types are transversions".
+Must show (exact spelling, values, and units): "Twelve ways to change one base — four are transitions"; "purines A,G swap within family; pyrimidines C,T swap within family"; "A"; "A&gt;C"; "A&gt;G"; "A&gt;T"; "C"; "C&gt;A"; "C&gt;G"; "C&gt;T"; "G"; "G&gt;A"; "G&gt;C"; "G&gt;T"; "T"; "T&gt;A"; "T&gt;C"; "T&gt;G"; "Green C&gt;T and A&gt;G pairs (plus opposite-strand readings) are the standard CBE and ABE reach"; "4 transitions of 12 types; the other 8 types are transversions".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### base_editing-fig2 �?`base_editing-fig2.png`
@@ -282,14 +282,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Window map on a 20-nt protospacer: target C5 in green, bystander C4 and C7 in amber, all inside the 4-8 window beside the NGG PAM.".
 Meaning: Protospacer map: positions 1 to 20, window 4 to 8, target C at position 5, bystander Cs at 4 and 7, PAM at right
-Must show (exact spelling, values, and units): "The editing window decides target vs bystander"; "protospacer 5' to 3' (positions 1-20), window 4-8, NGG PAM at right"; "window 4-8"; "T"; "1"; "A"; "G"; "2"; "C"; "3"; "4"; "5"; "6"; "7"; "8"; "9"; "10"; "11"; "12"; "13"; "14"; "15"; "16"; "17"; "18"; "19"; "20"; "NGG"; "PAM"; "Target C5 (green); bystander C4 and C7 (amber) sit inside the same window".
+Must show (exact spelling, values, and units): "The editing window decides target vs bystander"; "protospacer 5' to 3' (positions 1-20), window 4-8, NGG PAM at right"; "window 4-8"; "T"; "1"; "A"; "G"; "2"; "C"; "3"; "4"; "5"; "6"; "7"; "8"; "9"; "10"; "11"; "12"; "13"; "14"; "15"; "16"; "17"; "18"; "19"; "20"; "NGG"; "PAM"; "Target C5 (green); bystander C4 and C7 (amber) sit inside the same window"; "Guide choice moves the window; narrow variants shrink effective activity".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### base_editing-fig5 �?`base_editing-fig5.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Illustrative allele rates: 50% on-target dwarfs 0.4% guide-dependent and 0.05% guide-independent off-target editing — yet bulk doses still yield thousands of off-target alleles.".
 Meaning: Bars: on-target editing 50 percent, guide-dependent off-target 0.4 percent, guide-independent off-target 0.05 percent
-Must show (exact spelling, values, and units): "On-target wins by fold-change — and still needs guarding"; "illustrative allele rates at matched depth; bars to linear scale, values labelle"; "On-target edit"; "50% of alleles"; "Guide-dependent OT"; "0.4% of alleles (125-fold lower)"; "Guide-independent OT"; "0.05% of alleles (1000-fold lower)"; "Mitigations: better guides, high-fidelity Cas9, engineered deaminases, transient"; "0.05% in 8,000,000 alleles is still 4,000 off-target alleles: rare is not absent".
+Must show (exact spelling, values, and units): "On-target wins by fold-change — and still needs guarding"; "illustrative allele rates at matched depth; bars to linear scale, values labelled"; "On-target edit"; "50% of alleles"; "Guide-dependent OT"; "0.4% of alleles (125-fold lower)"; "Guide-independent OT"; "0.05% of alleles (1000-fold lower)"; "Mitigations: better guides, high-fidelity Cas9, engineered deaminases, transient dose"; "0.05% in 8,000,000 alleles is still 4,000 off-target alleles: rare is not absent".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### base_editing-fig6 �?`base_editing-fig6.png`
@@ -316,14 +316,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 Practical cathode capacities at typical voltages. Layered nickel-rich oxides lead on energy; olivine LFP wins on cost, life and safety at lower voltage.".
 Meaning: Horizontal bars of practical cathode specific capacity: NMC811 200, NCA 200, LFP 160, LCO 140, high-voltage spinel 135, LMO 120 milliampere-hours per gram, with average voltages labeled
-Must show (exact spelling, values, and units): "Practical cathode capacity (mAh/g)"; "higher voltage and capacity both raise material energy; labels show average V vs"; "NMC811"; "200 · 3.75 V"; "NCA"; "200 · 3.7 V"; "LFP"; "160 · 3.45 V"; "LCO"; "140 · 3.9 V"; "LNMO"; "135 · 4.7 V"; "LMO"; "120 · 4.0 V"; "0"; "100"; "200 mAh/g"; "material energy peaks with NMC811: 200 mAh/g × 3.75 V ≈ 750 Wh/kg".
+Must show (exact spelling, values, and units): "Practical cathode capacity (mAh/g)"; "higher voltage and capacity both raise material energy; labels show average V vs Li+/Li"; "NMC811"; "200 · 3.75 V"; "NCA"; "200 · 3.7 V"; "LFP"; "160 · 3.45 V"; "LCO"; "140 · 3.9 V"; "LNMO"; "135 · 4.7 V"; "LMO"; "120 · 4.0 V"; "0"; "100"; "200 mAh/g"; "material energy peaks with NMC811: 200 mAh/g × 3.75 V ≈ 750 Wh/kg".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### battery_materials_electrodes-fig3 �?`battery_materials_electrodes-fig3.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Anode capacity rises with swelling. Zero-strain LTO trades energy for life; silicon trades life for energy; graphite sits at the durable middle that ships today.".
 Meaning: Bars comparing anode volume change on lithiation: lithium titanate zero percent, graphite about ten percent, silicon about 280 percent, with capacities 175, 372 and 3579 milliampere-hours per gram
-Must show (exact spelling, values, and units): "Volume change on lithiation vs capacity"; "the anode trade: capacity bought with swelling that the electrode must survive"; "0% · 175"; "LTO"; "10% · 372"; "graphite"; "280% · 3579"; "silicon"; "numbers after each bar: volume change (%) · capacity (mAh/g). Lithium metal: 386".
+Must show (exact spelling, values, and units): "Volume change on lithiation vs capacity"; "the anode trade: capacity bought with swelling that the electrode must survive"; "0% · 175"; "LTO"; "10% · 372"; "graphite"; "280% · 3579"; "silicon"; "numbers after each bar: volume change (%) · capacity (mAh/g). Lithium metal: 3862 mAh/g, hostless".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### battery_materials_electrodes-fig4 �?`battery_materials_electrodes-fig4.png`
@@ -337,14 +337,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 Retention curves for gentle, moderate and harsh aging. The gap between 400 and 1000 cycles to 80% comes from per-cycle losses below 0.05%.".
 Meaning: Capacity retention curves versus cycle number: gentle fade reaching 80 percent at 1000 cycles, moderate fade reaching 80 percent at 400 cycles, and fast fade reaching 60 percent at 400 cycles
-Must show (exact spelling, values, and units): "Capacity retention vs cycles"; "80% retention is the usual end-of-life line for electric vehicles"; "80%"; "gentle: 80% at 1000 cycles"; "moderate: 80% at 400"; "harsh / hot: fades fast"; "cycles →"; "capacity retained (%)"; "0"; "500"; "1000"; "compounding a tiny per-cycle loss decides whether a cell lasts 400 or 1000 cycle".
+Must show (exact spelling, values, and units): "Capacity retention vs cycles"; "80% retention is the usual end-of-life line for electric vehicles"; "80%"; "gentle: 80% at 1000 cycles"; "moderate: 80% at 400"; "harsh / hot: fades fast"; "cycles →"; "capacity retained (%)"; "0"; "500"; "1000"; "compounding a tiny per-cycle loss decides whether a cell lasts 400 or 1000 cycles".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### battery_materials_electrodes-fig6 �?`battery_materials_electrodes-fig6.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Cell-level specific energies. Sodium-ion already rivals LFP; lithium-sulfur and solid-state lead only as projections until life and manufacturing catch up.".
 Meaning: Bars of cell-level specific energy: LFP lithium-ion about 160, sodium-ion about 155, NMC lithium-ion about 255, lithium-sulfur projected about 400, solid-state projected about 400 watt-hours per kilogram
-Must show (exact spelling, values, and units): "Cell-level specific energy (Wh/kg)"; "commercial today vs projected leaders; cost and life decide the winner by market"; "LFP Li-ion"; "160 today"; "Na-ion"; "155 today"; "NMC Li-ion"; "255 today"; "Li–S"; "~400 projected"; "Solid-state"; "0"; "200"; "400 Wh/kg"; "sulfur offers 1672 mAh/g on paper; shuttling, not capacity, blocks it".
+Must show (exact spelling, values, and units): "Cell-level specific energy (Wh/kg)"; "commercial today vs projected leaders; cost and life decide the winner by market"; "LFP Li-ion"; "160 today"; "Na-ion"; "155 today"; "NMC Li-ion"; "255 today"; "Li–S"; "~400 projected"; "Solid-state"; "~400 projected"; "0"; "200"; "400 Wh/kg"; "sulfur offers 1672 mAh/g on paper; shuttling, not capacity, blocks it".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -357,14 +357,14 @@ File: `lessons/bauhaus_design.html` · Subject: Art & Music · Static figures: 6
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 Three cities, fourteen years: Weimar dreams it, Dessau builds it, Berlin closes it — then the world hires it.".
 Meaning: Bauhaus timeline across Weimar Dessau and Berlin with directors and dates
-Must show (exact spelling, values, and units): "WEIMAR"; "1919–1925"; "Gropius · craft"; "Vorkurs founded"; "DESSAU"; "1925–1932"; "Gropius · Meyer · Mies"; "iconic building 1926"; "BERLIN"; "1932–33"; "Mies"; "closed by Nazis"; "manifesto: unite art + craft + technology"; "Dessau building (1925–26): curtain wall, asymmetry, workshop wings — the school "; "Diaspora: Albers to Black Mountain, Gropius + Breuer to Harvard, Mies to Chicago"; "14 years total: 6 in Weimar, 7 in Dessau, 1 in Berlin.".
+Must show (exact spelling, values, and units): "WEIMAR"; "1919–1925"; "Gropius · craft"; "Vorkurs founded"; "DESSAU"; "1925–1932"; "Gropius · Meyer · Mies"; "iconic building 1926"; "BERLIN"; "1932–33"; "Mies"; "closed by Nazis"; "manifesto: unite art + craft + technology"; "Dessau building (1925–26): curtain wall, asymmetry, workshop wings — the school as its own diploma piece."; "Diaspora: Albers to Black Mountain, Gropius + Breuer to Harvard, Mies to Chicago — the style goes global."; "14 years total: 6 in Weimar, 7 in Dessau, 1 in Berlin.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bauhaus_design-fig2 �?`bauhaus_design-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 The Vorkurs alphabet: three shapes, three primaries, one surveyed consensus binding them.".
 Meaning: Kandinsky shape-color pairings triangle-yellow square-red circle-blue
-Must show (exact spelling, values, and units): "TRIANGLE = YELLOW"; "sharp · active · diagonal tension"; "SQUARE = RED"; "grounded · material · at rest"; "CIRCLE = BLUE"; "cosmic · calm · endless"; "Kandinsky's 1923 survey: most respondents matched yellow to triangle, red to squ"; "Klee's drill: fill pages with one shape in one color before combining — the Vork".
+Must show (exact spelling, values, and units): "TRIANGLE = YELLOW"; "sharp · active · diagonal tension"; "SQUARE = RED"; "grounded · material · at rest"; "CIRCLE = BLUE"; "cosmic · calm · endless"; "Kandinsky's 1923 survey: most respondents matched yellow to triangle, red to square, blue to circle."; "Klee's drill: fill pages with one shape in one color before combining — the Vorkurs alphabet.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bauhaus_design-fig3 �?`bauhaus_design-fig3.png`
@@ -392,7 +392,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 One diaspora, four heirs: Ulm systematizes, Braun productizes, architects curtain-wall, screens flatten.".
 Meaning: Legacy tree from Bauhaus to Ulm Braun International Style and flat design
-Must show (exact spelling, values, and units): "BAUHAUS"; "1919–1933"; "HfG ULM 1953"; "Bill · Maldonado"; "systems + ergonomics"; "BRAUN / RAMS"; "less, but better"; "10 principles"; "INTERNATIONAL"; "glass · pilotis"; "open plan"; "FLAT / DIGITAL DESIGN"; "grids · sans type · primary accents"; "iOS, Material, Swiss web style"; "Lineage check: every node keeps grid + sans + primaries and sheds whatever its m".
+Must show (exact spelling, values, and units): "BAUHAUS"; "1919–1933"; "HfG ULM 1953"; "Bill · Maldonado"; "systems + ergonomics"; "BRAUN / RAMS"; "less, but better"; "10 principles"; "INTERNATIONAL"; "glass · pilotis"; "open plan"; "FLAT / DIGITAL DESIGN"; "grids · sans type · primary accents"; "iOS, Material, Swiss web style"; "Lineage check: every node keeps grid + sans + primaries and sheds whatever its medium forbids.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -426,7 +426,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 Top: Beta(9, 5) with its 95% equal-tailed credible band 0.39 to 0.86. Bottom: 24 Wald confidence intervals at true theta 0.6, green covering and red missing as repeat-coverage promises.".
 Meaning: Figure 4.1 Top: Beta(9, 5) with its 95% equal-tailed credible band 0.39 to 0.86. Bottom: 24 Wald confidence in
-Must show (exact spelling, values, and units): "Credible mass vs confidence coverage"; "top: Beta(9, 5) 95% credible band; bottom: 24 repeat intervals, true theta = 0.6"; "0"; "1"; "2.5%: 0.39"; "97.5%: 0.86"; "true 0.6"; "credible: P(theta in band | data) = 0.95; confidence: 95% of repeats trap the tr"; "simulation: 22 of 24 Wald intervals cover 0.6 (red misses expected 5% of the tim".
+Must show (exact spelling, values, and units): "Credible mass vs confidence coverage"; "top: Beta(9, 5) 95% credible band; bottom: 24 repeat intervals, true theta = 0.6"; "0"; "1"; "2.5%: 0.39"; "97.5%: 0.86"; "true 0.6"; "credible: P(theta in band | data) = 0.95; confidence: 95% of repeats trap the truth"; "simulation: 22 of 24 Wald intervals cover 0.6 (red misses expected 5% of the time)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference-fig5 �?`bayesian_inference-fig5.png`
@@ -440,14 +440,14 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 6.1 Raw school means (open) and shrunk posterior means (filled) under overall mean 65, tau 10, sigma 15: two-student School H shrinks most, 25-student School C least.".
 Meaning: Figure 6.1 Raw school means (open) and shrunk posterior means (filled) under overall mean 65, tau 10, sigma 15
-Must show (exact spelling, values, and units): "Partial pooling: raw means shrink toward 65"; "small schools (few students) shrink most; large schools barely move"; "overall 65"; "A"; "raw 78 (n=9)"; "B"; "raw 82 (n=4)"; "C"; "raw 71 (n=25)"; "D"; "raw 55 (n=3)"; "E"; "raw 60 (n=16)"; "F"; "raw 74 (n=6)"; "G"; "raw 66 (n=12)"; "H"; "raw 90 (n=2)"; "50"; "95"; "open circles: raw school means; filled: shrunk posterior means (tau = 10, sigma "; "school H (n = 2) borrows the most strength; school C (n = 25) stands almost alon".
+Must show (exact spelling, values, and units): "Partial pooling: raw means shrink toward 65"; "small schools (few students) shrink most; large schools barely move"; "overall 65"; "A"; "raw 78 (n=9)"; "B"; "raw 82 (n=4)"; "C"; "raw 71 (n=25)"; "D"; "raw 55 (n=3)"; "E"; "raw 60 (n=16)"; "F"; "raw 74 (n=6)"; "G"; "raw 66 (n=12)"; "H"; "raw 90 (n=2)"; "50"; "95"; "open circles: raw school means; filled: shrunk posterior means (tau = 10, sigma = 15)"; "school H (n = 2) borrows the most strength; school C (n = 25) stands almost alone".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference-fig7 �?`bayesian_inference-fig7.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 7.1 Log Bayes-factor scale from decisive-for-M0 to decisive-for-M1, marking BF 2.1 for 8 heads in 10 flips (barely anecdotal) and BF 20 (95% at even prior odds).".
 Meaning: Figure 7.1 Log Bayes-factor scale from decisive-for-M0 to decisive-for-M1, marking BF 2.1 for 8 heads in 10 fl
-Must show (exact spelling, values, and units): "Bayes factor scale (log) with two markers"; "BF above 1 favours M1; reciprocal values favour M0 by the same factor"; "1000:1 for M0"; "10:1 for M0"; "1 (even)"; "3"; "10"; "100"; "decisive M1"; "8 heads: BF 2.1"; "BF 20: 95% at even odds"; "labels: 1-3 anecdotal, 3-10 substantial, 10-30 strong, 30-100 very strong, over "; "posterior odds = prior odds x BF; wide vague priors dilute evidence (Occam penal"; "always state the priors behind a quoted factor".
+Must show (exact spelling, values, and units): "Bayes factor scale (log) with two markers"; "BF above 1 favours M1; reciprocal values favour M0 by the same factor"; "1000:1 for M0"; "10:1 for M0"; "1 (even)"; "3"; "10"; "100"; "decisive M1"; "8 heads: BF 2.1"; "BF 20: 95% at even odds"; "labels: 1-3 anecdotal, 3-10 substantial, 10-30 strong, 30-100 very strong, over 100 decisive"; "posterior odds = prior odds x BF; wide vague priors dilute evidence (Occam penalty)"; "always state the priors behind a quoted factor".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ---
@@ -460,35 +460,35 @@ File: `lessons/bayesian_inference_methods.html` · Subject: Mathematics · Stati
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 1.1 A flat prior (dashed) times the likelihood of 7 successes in 10 trials gives the filled posterior peaking near $\theta = 0.64$, its mean $9/14$.".
 Meaning: Flat prior becomes a bell-shaped posterior after data; posterior peaks near theta 0.64
-Must show (exact spelling, values, and units): "Data turn a flat prior into a peaked posterior"; "posterior Beta(9,5) after 7 successes in 10 trials, uniform prior before"; "0"; "0.5"; "1"; "theta: coin bias. Dashed line is the flat prior density; filled curve is the pos"; "prior (flat)"; "posterior Beta(9,5)".
+Must show (exact spelling, values, and units): "Data turn a flat prior into a peaked posterior"; "posterior Beta(9,5) after 7 successes in 10 trials, uniform prior before"; "0"; "0.5"; "1"; "theta: coin bias. Dashed line is the flat prior density; filled curve is the posterior."; "prior (flat)"; "posterior Beta(9,5)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference_methods-fig2 �?`bayesian_inference_methods-fig2.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 2.1 On one scale, stronger priors peak higher and narrower. Updating Beta$(2,2)$ with 7 successes in 10 trials shifts the peak right to Beta$(9,5)$.".
 Meaning: Beta(1,1) flat, Beta(2,2) centered bell, and Beta(9,5) shifted bell on a common scale
-Must show (exact spelling, values, and units): "One family, three strengths of belief"; "common density scale; Beta(9,5) is Beta(2,2) after 7 successes in 10 trials"; "0"; "0.5"; "1"; "Flat dashed: Beta(1,1). Centered bell: Beta(2,2) prior. Shifted bell: Beta(9,5) "; "Beta(9,5) posterior"; "Beta(2,2) prior"; "Beta(1,1)".
+Must show (exact spelling, values, and units): "One family, three strengths of belief"; "common density scale; Beta(9,5) is Beta(2,2) after 7 successes in 10 trials"; "0"; "0.5"; "1"; "Flat dashed: Beta(1,1). Centered bell: Beta(2,2) prior. Shifted bell: Beta(9,5) posterior."; "Beta(9,5) posterior"; "Beta(2,2) prior"; "Beta(1,1)".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference_methods-fig3 �?`bayesian_inference_methods-fig3.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Sixteen observations at $\sigma = 8$ carry precision $0.25$ against prior precision $0.01$, so the posterior mean $62.5$ sits almost on the data mean $63$ (curves scaled for visibility).".
 Meaning: Broad prior bell at 50, narrow likelihood bell at 63, posterior bell at 62.5
-Must show (exact spelling, values, and units): "Precision weighting pulls the posterior to the data"; "prior N(50, 10^2), data mean 63 with n = 16, sigma = 8; curves scaled for visibi"; "20"; "40"; "50"; "60"; "80"; "mu axis. Broad dashed: prior. Amber: likelihood. Filled: posterior at 62.5, far "; "prior at 50"; "likelihood at 63"; "posterior at 62.5".
+Must show (exact spelling, values, and units): "Precision weighting pulls the posterior to the data"; "prior N(50, 10^2), data mean 63 with n = 16, sigma = 8; curves scaled for visibility"; "20"; "40"; "50"; "60"; "80"; "mu axis. Broad dashed: prior. Amber: likelihood. Filled: posterior at 62.5, far closer to the data."; "prior at 50"; "likelihood at 63"; "posterior at 62.5".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference_methods-fig4 �?`bayesian_inference_methods-fig4.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 4.1 With a Beta$(2,2)$ prior the posterior mean starts at $0.5$, jumps with the first flips, then converges toward the true bias $0.65$ as counts accumulate.".
 Meaning: Posterior mean starts at 0.5 and walks toward 0.65 as observations accumulate to 40
-Must show (exact spelling, values, and units): "Early flips swing belief; later flips settle it"; "Beta(2,2) prior, true bias 0.65, one seeded coin sequence (schematic)"; "true bias 0.65"; "0"; "20 flips"; "40"; "0.8"; "0.5"; "Posterior mean after each flip. Wild early swings shrink as pseudo-counts are ou".
+Must show (exact spelling, values, and units): "Early flips swing belief; later flips settle it"; "Beta(2,2) prior, true bias 0.65, one seeded coin sequence (schematic)"; "true bias 0.65"; "0"; "20 flips"; "40"; "0.8"; "0.5"; "Posterior mean after each flip. Wild early swings shrink as pseudo-counts are outvoted.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference_methods-fig5 �?`bayesian_inference_methods-fig5.png`
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 5.1 A well-mixed chain (top) spends time in proportion to posterior mass, so its histogram (bottom) rebuilds the Beta$(9,5)$ curve from samples alone.".
 Meaning: MCMC trace wandering across the top and matching posterior histogram bars below
-Must show (exact spelling, values, and units): "A mixing chain traces out the posterior"; "top: one chain wandering (schematic); bottom: histogram of draws matching Beta(9"; "0"; "0.5"; "1"; "chain value"; "theta. Bars are sample frequencies; where the chain lingers, posterior mass live".
+Must show (exact spelling, values, and units): "A mixing chain traces out the posterior"; "top: one chain wandering (schematic); bottom: histogram of draws matching Beta(9,5)"; "0"; "0.5"; "1"; "chain value"; "theta. Bars are sample frequencies; where the chain lingers, posterior mass lives.".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### bayesian_inference_methods-fig6 �?`bayesian_inference_methods-fig6.png`
@@ -522,7 +522,7 @@ Layout: same information hierarchy as the meaning line above; axes with tick lab
 
 Generate a 1600x900 px educational diagram replacing the figure captioned "Figure 3.1 Catalogue, indictment, benediction: the mad generation seen, the machine named, the world declared holy.".
 Meaning: Howl three parts who moloch holy diagram
-Must show (exact spelling, values, and units): "Howl in three breaths"; "I. WHO"; "“I saw the best minds...”"; "catalogue of ecstasies;"; "who bared, who burned,"; "who crashed..."; "II. MOLOCH!"; "“Moloch! Moloch!..."; "Robot apartments!"; "invisible suburbs!”"; "the devourer named"; "HOLY!"; "“Holy! Holy!...”"; "15 benedictions;"; "everything Moloch"; "ate, redeemed"; "for Carl Solomon · Six Gallery, Oct 7, 1955 · Kerouac: “Go!” · Ferlinghetti wire".
+Must show (exact spelling, values, and units): "Howl in three breaths"; "I. WHO"; "“I saw the best minds...”"; "catalogue of ecstasies;"; "who bared, who burned,"; "who crashed..."; "II. MOLOCH!"; "“Moloch! Moloch!..."; "Robot apartments!"; "invisible suburbs!”"; "the devourer named"; "HOLY!"; "“Holy! Holy!...”"; "15 benedictions;"; "everything Moloch"; "ate, redeemed"; "for Carl Solomon · Six Gallery, Oct 7, 1955 · Kerouac: “Go!” · Ferlinghetti wires Emerson's greeting".
 Layout: same information hierarchy as the meaning line above; axes with tick labels where a plot is described, legend where series are named.
 
 ### beat_generation_ginsberg-fig4 �?`beat_generation_ginsberg-fig4.png`
