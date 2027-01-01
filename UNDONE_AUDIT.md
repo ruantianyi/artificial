@@ -156,3 +156,11 @@ HEAD `df589ec`, remote == local. Statuses: DONE-VERIFIED / DONE-UNVERIFIED (code
 - `about.html` says “Local AI models are coming soon” while `ai_hub.js` already ships `downloadedLocals()` — stale copy, fix with the v9.0 repoint.
 - Totals mismatch: 1,957 lesson files vs 1,956 pools vs 1,940 catalogue cards (4 orphans + 1 pool-less lesson).
 - Direction #9 (“delete from this computer”) stays open until Tianyi names what to delete.
+
+## AI-figure rollout (static → AI-generated, batches 1–19) — evidence 2026-12-20/31
+
+- [x] Batches 1–18: 1,348 AI figures live across 216 lessons (pre-batch-19 total; batch 19 added 72 → 1,420). Each lesson: `manifest.json` entry + PNGs + `verify_fig_lesson.js` Chrome(9333)+Edge(9334) PASS (0 page/console errors, swapped==N, all widths 1536, captions==N, no h-overflow).
+- [x] Batch 19: 72 figs across 12 lessons, 1,420 live total. Commits `d8178537` (aerosols), `aa8bb8d6` (clocks), `a1f530af` (spectrometry), `fdf057c0` (attosecond), `ab00c67c` (auction), `08c92edc` (theatre), `334e3a44` (audio), `0ca3e65e` (subtitling), `9793999c` (aurora), `3f161740` (autoimmunity), `3c2d687e` (auto body), `caeb557a` (electrical) — all pushed to `main`.
+- [x] Aurora fix found by the verifier: all 6 figures shipped with “(no caption)” so `captions==6` failed (`caps=0`); added real `Figure N.1` figcaptions to `lessons/aurora_magnetosphere.html` (same commit), then Chrome+Edge VERIFY-OK.
+- [x] QA infra rebuilt after a runtime restart killed it: `node .qa_tmp/serve.js` (port 8917), headless Chrome `--remote-debugging-port=9333`, headless Edge `--remote-debugging-port=9334`, both `--mute-audio`.
+- [~] Batch 20 (Spark generation, 12 lessons) and batch 21 (Spark fact-check, 12 lessons) launched as background workflows; Ember-1.1 strict audit of all 2,590 lessons (100 groups × 26) launched and running. Manifest/verify/commit per lesson follows when generation lands.
